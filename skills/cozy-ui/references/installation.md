@@ -17,10 +17,9 @@ package manager (from the lock file) for every install.
 ```
 npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button
 ```
-Then install `@fontsource/nunito` and add to the global CSS file:
+Then install `@0xtrou/cozy-ui` (it ships the Cozy Paper font files) and add to the global CSS file:
 ```
-@import "@fontsource/nunito/400.css";
-@import "@fontsource/nunito/200.css";
+@import "@0xtrou/cozy-ui/fonts.css";
 @import "<relative path to the cozy.css the CLI wrote, usually styles/cozy.css>";
 ```
 No registries entry in `components.json` is needed. The source is copied into the repo, so never overwrite files that

@@ -31,7 +31,7 @@
   --cz-size-control-sm: 36px;
   --cz-size-control-md: 48px;
   --cz-size-control-lg: 56px;
-  --cz-font-family: "Nunito", ui-rounded, system-ui, sans-serif; /* Nunito (SIL OFL 1.1): rounded sans with full Latin Extended coverage */
+  --cz-font-family: "Cozy Paper", ui-rounded, system-ui, sans-serif; /* Cozy Paper (SIL OFL 1.1): rounded sans, Latin, Latin Extended-A and full Vietnamese */
   --cz-font-weight-regular: 400;
   --cz-font-weight-thin: 200; /* display only, 24px and up */
   --cz-font-weight-strong: 700; /* numeric readouts and small labels that must stay legible when small */

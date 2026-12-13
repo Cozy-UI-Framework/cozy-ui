@@ -10,13 +10,13 @@ const require = createRequire(join(root, "package.json"));
 let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
 const css = readFileSync(join(root, "public/r/cozy.css"), "utf8");
-const font = (w) => `data:font/ttf;base64,${readFileSync(join(root, `src/fonts/Nunito-${w}.ttf`)).toString("base64")}`;
+const font = (w) => `data:font/ttf;base64,${readFileSync(join(root, `scripts/fonts/CozyPaper-${w}.ttf`)).toString("base64")}`;
 const wordmark = readFileSync(join(root, "public/logo-wordmark.svg"), "utf8");
 const mark = readFileSync(join(root, "public/logo.svg"), "utf8");
 
 const og = `<!doctype html><html><head><style>
-@font-face{font-family:"Nunito";src:url(${font("Regular")});font-weight:400}
-@font-face{font-family:"Nunito";src:url(${font("ExtraLight")});font-weight:200}
+@font-face{font-family:"Cozy Paper";src:url(${font("Regular")});font-weight:400}
+@font-face{font-family:"Cozy Paper";src:url(${font("ExtraLight")});font-weight:200}
 ${css}
 *{box-sizing:border-box}html,body{margin:0}
 body{width:1200px;height:630px;overflow:hidden;font-family:var(--cz-font-family);color:var(--cz-text);

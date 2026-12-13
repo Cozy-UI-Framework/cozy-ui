@@ -253,7 +253,7 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     controlLg: 56,
   },
   font: {
-    family: "\"Nunito\", ui-rounded, system-ui, sans-serif",
+    family: "\"Cozy Paper\", ui-rounded, system-ui, sans-serif",
     weightRegular: 400,
     weightThin: 200,
     weightStrong: 700,

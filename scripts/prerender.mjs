@@ -42,7 +42,7 @@ template = template.replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (
 });
 // Both weights are above the fold: ExtraLight for the h1 (the LCP element), Regular for everything else.
 const fontPreload = readdirSync(join(dist, "assets"))
-  .filter((f) => /^Nunito-(ExtraLight|Regular).*\.woff2$/.test(f))
+  .filter((f) => /^CozyPaper-(ExtraLight|Regular).*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join("\n    ");
 
@@ -219,8 +219,8 @@ full.push(`## Installation
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. \`npx shadcn@latest init\` if there is no components.json.
-2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme\` and \`npm install @fontsource/nunito\`.
-3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@fontsource/nunito/400.css"; @import "@fontsource/nunito/200.css"; @import "./styles/cozy.css";\` (cozy-theme writes styles/cozy.css; use the relative path to it).
+2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme\` and \`npm install @0xtrou/cozy-ui\` (for the font files).
+3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@0xtrou/cozy-ui/fonts.css"; @import "./styles/cozy.css";\` (cozy-theme writes styles/cozy.css; use the relative path to it).
 4. Add components directly:
    - Core UI: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/button ${REGISTRY_NAMESPACE}/card\`
    - Game Kit & GameShell: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/game-shell ${REGISTRY_NAMESPACE}/inventory ${REGISTRY_NAMESPACE}/game-map\`
@@ -334,7 +334,7 @@ Every docs page below links to its Markdown version (\`<page>.md\`). The HTML pa
 Quick install:
 
 - npm (React 18 or 19, no Tailwind needed): \`npm install @0xtrou/cozy-ui\`, then in the root entry file \`import "@0xtrou/cozy-ui/fonts.css"\` and \`import "@0xtrou/cozy-ui/styles.css"\` (on Tailwind CSS v4 import \`@0xtrou/cozy-ui/cozy.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, CozySoundProvider } from "@0xtrou/cozy-ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@0xtrou/cozy-ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
-- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @fontsource/nunito\`, then in the global CSS after the shadcn variables: \`@import "@fontsource/nunito/400.css"; @import "@fontsource/nunito/200.css"; @import "./styles/cozy.css";\`.
+- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @0xtrou/cozy-ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@0xtrou/cozy-ui/fonts.css"; @import "./styles/cozy.css";\`.
 - CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />\`, then classes such as \`cz-button cz-button--reward\`.
 - Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a section. Three materials, set with \`data-material\` on the page or a section: Plastic (the default, no attribute), Liquid Glass (\`glass\`) and Paper (\`paper\`).
 - MCP server: \`claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp\`, or \`{ "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }\` in other clients.

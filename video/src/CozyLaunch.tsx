@@ -15,9 +15,9 @@ function useFonts() {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     const faces = [
-      new FontFace("Nunito", `url(${staticFile("Nunito-Regular.woff2")})`, { weight: "400" }),
-      new FontFace("Nunito", `url(${staticFile("Nunito-ExtraLight.woff2")})`, { weight: "200" }),
-      new FontFace("Nunito", `url(${staticFile("Nunito-ExtraBold.woff2")})`, { weight: "800" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-Regular.woff2")})`, { weight: "400" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraLight.woff2")})`, { weight: "200" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraBold.woff2")})`, { weight: "800" }),
     ];
     Promise.all(faces.map((f) => f.load())).then((loaded) => { loaded.forEach((f) => document.fonts.add(f)); continueRender(handle); });
   }, [handle]);
@@ -52,7 +52,7 @@ const Coin = ({ size = 40 }: { size?: number }) => (
 function SceneFade({ f, len, children, palette, material }: { f: number; len: number; children: ReactNode; palette?: string; material?: string }) {
   const o = interpolate(f, [0, 10, len - 8, len], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill className="cz-glass-backdrop" data-palette={palette} data-material={material} style={{ opacity: o, fontFamily: "Nunito, sans-serif", color: "var(--cz-text)" }}>
+    <AbsoluteFill className="cz-glass-backdrop" data-palette={palette} data-material={material} style={{ opacity: o, fontFamily: "\"Cozy Paper\", sans-serif", color: "var(--cz-text)" }}>
       {children}
     </AbsoluteFill>
   );

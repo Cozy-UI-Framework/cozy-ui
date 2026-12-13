@@ -9,7 +9,7 @@
       "title": "Cozy theme",
       "description": "Tokens, five palettes, component skins and motion (cozy.css). Import it after your shadcn variables.",
       "dependencies": [
-        "@fontsource/nunito"
+        "@0xtrou/cozy-ui"
       ],
       "files": [
         {

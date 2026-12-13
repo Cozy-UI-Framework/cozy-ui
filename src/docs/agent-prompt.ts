@@ -88,14 +88,13 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Cozy Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @fontsource/nunito. More components: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - A. npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @0xtrou/cozy-ui (it ships the Cozy Paper font files). More components: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @0xtrou/cozy-ui. For 3D / VR / AR also install the optional peers of @0xtrou/cozy-ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
-       @import "@fontsource/nunito/400.css";
-       @import "@fontsource/nunito/200.css";
+       @import "@0xtrou/cozy-ui/fonts.css";
        @import "<relative path to the cozy.css the CLI wrote, usually styles/cozy.css>";
      New project: after the shadcn theme variables. Existing project: with the file's other @import lines at the top (CSS needs @import first), so the app's own :root variables come later and keep their values; cozy.css also defines shadcn-style variables such as --background and --primary, so check the existing screens afterwards.
    - B. In the root entry file (Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Vite: src/main.tsx; Remix / React Router: app/root.tsx):

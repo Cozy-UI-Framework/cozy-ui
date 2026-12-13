@@ -1,5 +1,5 @@
 """Builds the Cozy UI logo files in public/ (mark, wordmark, favicon).
-The wordmark's letters are converted to SVG paths from Nunito (SIL OFL 1.1),
+The wordmark's letters are converted to SVG paths from Cozy Paper (SIL OFL 1.1),
 so the files render the same everywhere (GitHub README, social cards)."""
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -8,8 +8,8 @@ from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public"
-FONT_BOLD = ROOT / "scripts/fonts/Nunito-ExtraBold.ttf"
-FONT_REG = ROOT / "src/fonts/Nunito-Regular.ttf"
+FONT_BOLD = ROOT / "scripts/fonts/CozyPaper-ExtraBold.ttf"
+FONT_REG = ROOT / "scripts/fonts/CozyPaper-Regular.ttf"
 
 INK, PRIMARY, WALL, FACE_HI, CREAM = "#3B2618", "#C65A3A", "#8C3920", "#E07F5C", "#FFF3DC"
 

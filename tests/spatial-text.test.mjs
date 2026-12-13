@@ -50,7 +50,7 @@ test("the ramp stays in step with the 2D rules it mirrors", () => {
 });
 
 test("fontShorthand and lineHeightPx", () => {
-  assert.equal(fontShorthand(resolveTextStyle(t, "label"), t.font.family), '400 16px "Nunito", ui-rounded, system-ui, sans-serif');
+  assert.equal(fontShorthand(resolveTextStyle(t, "label"), t.font.family), '400 16px "Cozy Paper", ui-rounded, system-ui, sans-serif');
   assert.equal(fontShorthand({ size: 14, weight: 700, lineHeight: 1.45 }, "Cozy"), "700 14px Cozy");
   assert.equal(lineHeightPx(resolveTextStyle(t, "title")), 26);
 });

@@ -17,9 +17,9 @@ function useFonts() {
   const [ok, setOk] = useState(false);
   useEffect(() => {
     const faces = [
-      new FontFace("Nunito", `url(${staticFile("Nunito-Regular.woff2")})`, { weight: "400" }),
-      new FontFace("Nunito", `url(${staticFile("Nunito-ExtraLight.woff2")})`, { weight: "200" }),
-      new FontFace("Nunito", `url(${staticFile("Nunito-ExtraBold.woff2")})`, { weight: "800" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-Regular.woff2")})`, { weight: "400" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraLight.woff2")})`, { weight: "200" }),
+      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraBold.woff2")})`, { weight: "800" }),
     ];
     Promise.all(faces.map((f) => f.load())).then((loaded) => { loaded.forEach((f) => document.fonts.add(f)); setOk(true); continueRender(handle); });
   }, [handle]);
@@ -29,7 +29,7 @@ function useFonts() {
 /** The sheet of paper everything sits on: warm, with a soft grain and a vignette. */
 function Sheet({ children, palette = "village" }: { children: ReactNode; palette?: string }) {
   return (
-    <AbsoluteFill data-palette={palette} style={{ background: "var(--cz-page)", fontFamily: "Nunito, sans-serif", color: "var(--cz-text)" }}>
+    <AbsoluteFill data-palette={palette} style={{ background: "var(--cz-page)", fontFamily: "\"Cozy Paper\", sans-serif", color: "var(--cz-text)" }}>
       <AbsoluteFill style={{ opacity: 0.5, mixBlendMode: "multiply", backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(120 80 50 / .16))" }} />
       {children}

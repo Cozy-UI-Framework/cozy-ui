@@ -301,14 +301,14 @@ test("the painter paints the plot from the rule's own words, read through the th
 
   // The thresholds: dashed 5 4 at 1.8px in the tone, the 10px strong label above the line at the right end.
   const limits = recorder();
-  assert.ok(paintChartThresholds(limits.ctx, [{ value: 5, label: "Limit 5 bar", tone: "danger" }], bounds, theme, "Nunito"));
+  assert.ok(paintChartThresholds(limits.ctx, [{ value: 5, label: "Limit 5 bar", tone: "danger" }], bounds, theme, "Cozy Paper"));
   assert.deepEqual(limits.calls.filter(([call, dash]) => call === "setLineDash" && dash.length).at(-1), ["setLineDash", [5, 4]]);
   assert.ok(limits.calls.some(([call, width]) => call === "=lineWidth" && width === 1.8), "the threshold line is 1.8px");
   assert.deepEqual(
     limits.calls.filter(([call]) => call === "fillText").map(([, text, x, y]) => [text, x, y]),
     [["Limit 5 bar", 540, 89]],
   );
-  assert.deepEqual(limits.calls.filter(([call]) => call === "=font").at(-1), ["=font", "700 10px Nunito"]);
+  assert.deepEqual(limits.calls.filter(([call]) => call === "=font").at(-1), ["=font", "700 10px Cozy Paper"]);
 
   // The scrubber: its dashed 1.5px cursor, and the 5.5px dots of the series that have a sample at its time.
   const cursor = recorder();
@@ -323,8 +323,8 @@ test("the painter paints the plot from the rule's own words, read through the th
   assert.deepEqual(arcRadii(dot.calls), [4]);
   assert.equal(dot.calls.filter(([call]) => call === "=strokeStyle").at(-1)[1], palette.outline.toLowerCase());
   const label = recorder();
-  assert.ok(paintChartLabel(label.ctx, "Nunito", theme, "3.9", 36, 94, "right"));
-  assert.deepEqual(label.calls.filter(([call]) => call === "=font").at(-1), ["=font", "400 10px Nunito"]);
+  assert.ok(paintChartLabel(label.ctx, "Cozy Paper", theme, "3.9", 36, 94, "right"));
+  assert.deepEqual(label.calls.filter(([call]) => call === "=font").at(-1), ["=font", "400 10px Cozy Paper"]);
   assert.deepEqual(label.calls.filter(([call]) => call === "=textAlign").at(-1), ["=textAlign", "right"]);
   assert.deepEqual(label.calls.filter(([call]) => call === "=fillStyle").at(-1), ["=fillStyle", palette.textMuted.toLowerCase()]);
 });
@@ -339,7 +339,7 @@ test("the pill and the tooltip are painted at the rule's sizes, and the state bo
   assert.equal(CHART_TOOLTIP.size, 12);
   // Under node the canvas measures no text: the fallback is 0.6 of a size per letter, which both sides of the
   // width run through, so the layout is exact either way.
-  const family = "Nunito";
+  const family = "Cozy Paper";
   const pill = chartPillSize("V-101", "3.9 bar", family);
   assert.deepEqual([pill.width, pill.height], [2 * 10 + 10 + 6 + 5 * 7.2 + 6 + 7 * 7.2, 32]);
 
@@ -349,7 +349,7 @@ test("the pill and the tooltip are painted at the rule's sizes, and the state bo
   const [swatch] = painted.calls.filter(([call]) => call === "fill").map(([, path]) => path);
   assert.deepEqual(swatch.ops, [["arc", 15, 16, 5]], "the 10px swatch, centred in the row");
   assert.deepEqual(painted.calls.filter(([call]) => call === "=lineWidth").at(-1), ["=lineWidth", 1.5]);
-  assert.deepEqual(painted.calls.filter(([call]) => call === "=font").map(([, font]) => font), ["400 12px Nunito", "700 12px Nunito"]);
+  assert.deepEqual(painted.calls.filter(([call]) => call === "=font").map(([, font]) => font), ["400 12px Cozy Paper", "700 12px Cozy Paper"]);
   assert.deepEqual(painted.calls.filter(([call]) => call === "fillText").map(([, text]) => text), ["V-101", "3.9 bar"]);
 
   // The tooltip: 6px 10px of padding, 3px between its rows, its swatch 6px from the words.
