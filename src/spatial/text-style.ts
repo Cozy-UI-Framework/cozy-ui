@@ -4,7 +4,7 @@
 import type { SpatialTokens } from "./tokens";
 
 export type SpatialTextVariant =
-  /** size-3xl, weight-thin: hero numbers. */
+  /** size-3xl, weight-regular: hero numbers. */
   | "display"
   /** size-lg: card titles (.gz-card__title). */
   | "title"
@@ -53,7 +53,7 @@ export function resolveTextStyle(tokens: SpatialTokens, variant: SpatialTextSpec
   const f = tokens.font;
   switch (variant) {
     case "display":
-      return { size: f.size3xl, weight: f.weightThin, lineHeight: f.lineHeightHeading };
+      return { size: f.size3xl, weight: f.weightRegular, lineHeight: f.lineHeightHeading };
     case "title":
       return { size: f.sizeLg, weight: f.weightRegular, lineHeight: f.lineHeightHeading };
     case "heading":
