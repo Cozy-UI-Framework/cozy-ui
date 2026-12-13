@@ -63,7 +63,7 @@ export function Hero() {
           <Button asChild size="lg" variant="outline"><a href="#install-with-ai">Install with AI</a></Button>
         </div>
         <p className="home-meta"><a href={NPM_URL} rel="noopener">v{VERSION}</a> · Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · 3D / VR / AR</p>
-        <a className="home-ph" href="https://www.producthunt.com/posts/cozy-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-cozy-ui" target="_blank" rel="noopener noreferrer" aria-label="Goozz UI on Product Hunt">
+        <a className="home-ph" href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank" rel="noopener noreferrer" aria-label="Goozz UI on Product Hunt">
           <img className="home-ph__light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width={250} height={54} loading="lazy" />
           <img className="home-ph__dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=dark" alt="" width={250} height={54} loading="lazy" />
         </a>
