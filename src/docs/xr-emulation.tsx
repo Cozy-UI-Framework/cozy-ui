@@ -47,6 +47,11 @@ function applyControls(): void {
   devui.devUICanvas.style.display = display;
 }
 
+/** The emulated headset (IWER XRDevice) while installed, for tooling that poses it, such as the launch-shots harness. */
+export function xrEmulatorDevice(): XREmulatorHandle["device"] | undefined {
+  return handle?.device;
+}
+
 /** Chooses how the emulated controllers are driven. */
 export function setXrControls(controls: State["controls"]): void {
   set({ controls });

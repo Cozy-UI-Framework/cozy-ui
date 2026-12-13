@@ -6,6 +6,10 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "@/styles/index.css";
 import { SCENES } from "./scenes";
+import { xrEmulatorDevice } from "@/docs/xr-emulation";
+
+// The launch-shots script poses the emulated headset and controllers through this (actions { xr: ... }).
+(window as unknown as { __cozyXrDevice: typeof xrEmulatorDevice }).__cozyXrDevice = xrEmulatorDevice;
 
 const params = new URLSearchParams(location.search);
 const name = params.get("scene") ?? "";

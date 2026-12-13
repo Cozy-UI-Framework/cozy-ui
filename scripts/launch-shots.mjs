@@ -24,12 +24,14 @@ const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf
  *  scene/palette/material choose what is mounted; actions run before the capture (click a mode by its text, press a
  *  button by its name, wait); float is a cutout scene placed beside the frame; tiles makes a 2x2 hero instead. */
 const PAPER = { palette: "village", material: "paper" };
-// With Emulated Quest 3 on (the default), choosing VR or AR enters the emulated session at once.
-const VR = [{ click: "VR" }, { wait: 8000 }];
-const AR = [{ click: "AR" }, { wait: 8000 }];
+// With Emulated Quest 3 on (the default), choosing VR or AR enters the emulated session at once. Then the headset
+// steps closer and the controllers come in, so the panel and the Quest controllers fill the shot (metres, world space).
+const POSE = { head: [0, 0.82, -0.25], left: [-0.2, 0.66, -0.52], right: [0.2, 0.66, -0.52] };
+const VR = [{ click: "VR" }, { wait: 8000 }, { xr: POSE }, { wait: 1500 }];
+const AR = [{ click: "AR" }, { wait: 8000 }, { xr: POSE }, { wait: 1500 }];
 const SPATIAL = { w: 1000, h: 800 };
-// In a WebXR session the headset view is wide: zoom into its middle (fractions of the stage), same aspect.
-const XR_CROP = { x: 0.16, y: 0.2, w: 0.68, h: 0.68 };
+// In a WebXR session IWER draws the headset view on its own canvas: capture that canvas.
+const XR_CROP = "xr";
 export const SLIDES = [
   { id: "01-everywhere", title: ["One kit for", "2D, 3D, VR and AR."], sub: "143 cozy React components, hand-drawn in Paper, on screens, in 3D scenes and in headsets",
     ...PAPER, tiles: [
@@ -74,15 +76,30 @@ async function shoot(scene, q, out, { w, h } = {}, actions = [], crop = null) {
   for (const a of actions) {
     if (a.click) await p.getByText(a.click, { exact: true }).first().click();
     if (a.button) await p.getByRole("button", { name: a.button }).click();
+    if (a.xr) await p.evaluate((pose) => {
+      const d = window.__cozyXrDevice();
+      d.position.set(...pose.head);
+      d.controllers.left.position.set(...pose.left);
+      d.controllers.right.position.set(...pose.right);
+    }, a.xr);
     if (a.wait) await p.waitForTimeout(a.wait);
   }
+  // The docs' "Emulated Quest 3 session" bar floats over the view: not part of the shot.
+  await p.addStyleTag({ content: "[data-slot=xr-emulated-bar]{display:none!important}" });
   // The scene's target (the 3D stage), inside its 3px border; else the whole #shot.
   const clip = await p.evaluate((c) => {
     const t = document.body.dataset.target;
     const el = (t && document.querySelector(t)) || document.querySelector("#shot");
     const r = el.getBoundingClientRect(), b = t ? 3 : 0;
-    const box = { x: r.x + b, y: r.y + b, width: r.width - 2 * b, height: r.height - 2 * b };
-    return c ? { x: box.x + box.width * c.x, y: box.y + box.height * c.y, width: box.width * c.w, height: box.height * c.h } : box;
+    if (c === "xr") {
+      // IWER's layer covers the whole viewport: hide the page under it, on the stage's colour, and take its middle.
+      const stage = getComputedStyle(el).backgroundColor;
+      document.querySelector("#shot").style.visibility = "hidden";
+      document.documentElement.style.background = document.body.style.background = stage;
+      const w = innerWidth * 0.92, h = w / 1.6;
+      return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, width: w, height: h };
+    }
+    return { x: r.x + b, y: r.y + b, width: r.width - 2 * b, height: r.height - 2 * b };
   }, crop);
   await p.screenshot({ path: out, clip, omitBackground: true, animations: "disabled" });
   await p.close();
@@ -145,6 +162,11 @@ try {
   mkdirSync(join(OUT, "slides"), { recursive: true });
   const deco = {};
   for (const name of ["tree", "lantern"]) { deco[name] = join(OUT, "raw", `${name}.png`); await shoot(name, "palette=village", deco[name]); }
+  // The launch thumbnail: the logo's C as a Paper button, square.
+  if (!only || "thumb".includes(only)) {
+    await shoot("thumb", "palette=village&material=paper", join(OUT, "slides", "thumb.png"), { w: 240, h: 240 });
+    console.log("thumb");
+  }
   for (const s of SLIDES.filter((x) => !only || x.id.includes(only))) {
     const html = join(OUT, `${s.id}.html`);
     if (s.tiles) {

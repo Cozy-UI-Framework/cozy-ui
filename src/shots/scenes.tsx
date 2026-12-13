@@ -100,6 +100,17 @@ const columns = (child: (m: (typeof MATERIALS)[number]) => ReactNode) => (
 );
 
 export const SCENES: Record<string, SceneDef> = {
+  thumb: {
+    about: "Square thumbnail: the logo's C as a real Cozy button (Paper draws it in pencil). Shoot at w=240&h=240",
+    kind: "stage",
+    render: () => (
+      <div className="grid h-full w-full place-items-center">
+        <Button variant="default" aria-label="Cozy UI" className="!h-[150px] !w-[168px] !rounded-[44px] !p-0 !text-[118px] !font-black !leading-none">
+          C
+        </Button>
+      </div>
+    ),
+  },
   hud: { about: "Village HUD block: map, harvest button, level-up perk cards", kind: "stage", render: () => <VillageHud /> },
   character: { about: "Character screen block: sheet, backpack, collection", kind: "stage", render: () => <CharacterScreen /> },
   shop: { about: "Village shop block: wallet, tabs, deal, shelves", kind: "stage", render: () => <VillageShop /> },
