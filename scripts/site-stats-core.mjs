@@ -10,18 +10,21 @@ export const DEFAULT_PROJECT_ID = "233876";
 /** The only site counted: the public Goozz UI docs. */
 export const SITE_HOST = "framework.solo.engineer";
 export const SITE_PATH = "/goozz-ui/";
+/** The docs' name and base before the 2026-12-13 rename. Kept only so the counts include the traffic recorded under it. */
+export const OLD_APP = "cozy-ui";
+export const OLD_PATH = "/cozy-ui/";
 /** The only fields that ever leave this module, in this order. */
 export const PUBLIC_FIELDS = ["visitors", "sessions", "pageviews", "countries", "componentsExplored", "since", "updatedAt"];
 
 /**
- * The scope every public query must use: pageviews of the Goozz UI docs only, tagged app = "goozz-ui"
+ * The scope every public query must use: pageviews of the Goozz UI docs only, tagged app = "goozz-ui" (or the pre-rename "cozy-ui")
  * (src/docs/analytics.ts), on the public host, under /goozz-ui/. Bots that run JavaScript are dropped with PostHog's
  * traffic classifier. tests/site-stats-worker.test.mjs checks that every query carries it.
  */
 export const DOCS_PAGEVIEWS = `event = '$pageview'
-  AND properties.app = 'goozz-ui'
+  AND properties.app IN ('goozz-ui', '${OLD_APP}')
   AND properties.$host = '${SITE_HOST}'
-  AND startsWith(properties.$pathname, '${SITE_PATH}')
+  AND (startsWith(properties.$pathname, '${SITE_PATH}') OR startsWith(properties.$pathname, '${OLD_PATH}'))
   AND NOT isLikelyBot(properties.$raw_user_agent)`;
 
 export const QUERY = `

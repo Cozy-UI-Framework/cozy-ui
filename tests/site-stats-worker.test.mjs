@@ -61,9 +61,9 @@ test("every metric's queries carry the Goozz UI docs scope", () => {
     assert.ok(m.queries.length > 0, name);
     for (const q of m.queries) assert.ok(q.includes(`WHERE ${DOCS_PAGEVIEWS}`), `${name} query is not scoped`);
   }
-  assert.match(DOCS_PAGEVIEWS, /properties\.app = 'goozz-ui'/);
+  assert.match(DOCS_PAGEVIEWS, /properties\.app IN \('goozz-ui', 'cozy-ui'\)/);
   assert.match(DOCS_PAGEVIEWS, /properties\.\$host = 'framework\.solo\.engineer'/);
-  assert.match(DOCS_PAGEVIEWS, /startsWith\(properties\.\$pathname, '\/goozz-ui\/'\)/);
+  assert.match(DOCS_PAGEVIEWS, /startsWith\(properties\.\$pathname, '\/goozz-ui\/'\) OR startsWith\(properties\.\$pathname, '\/cozy-ui\/'\)/);
   assert.match(DOCS_PAGEVIEWS, /event = '\$pageview'/);
   assert.match(DOCS_PAGEVIEWS, /NOT isLikelyBot/);
 });

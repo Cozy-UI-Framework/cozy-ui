@@ -31,8 +31,8 @@ const count = (v) => {
 const DAY = 86_400_000;
 const isoDay = (d) => new Date(d).toISOString().slice(0, 10);
 
-// The docs path without the /goozz-ui base and the trailing slash: "/goozz-ui/docs/mcp/" -> "/docs/mcp", "/goozz-ui/" -> "/".
-const PAGE_PATH = `if(replaceRegexpOne(properties.$pathname, '^/goozz-ui(/.*?)/?$', '\\\\1') = '', '/', replaceRegexpOne(properties.$pathname, '^/goozz-ui(/.*?)/?$', '\\\\1'))`;
+// The docs path without the /goozz-ui base (or the pre-rename /cozy-ui base) and the trailing slash: "/goozz-ui/docs/mcp/" -> "/docs/mcp", "/goozz-ui/" -> "/".
+const PAGE_PATH = `if(replaceRegexpOne(properties.$pathname, '^/(?:goozz|cozy)-ui(/.*?)/?$', '\\\\1') = '', '/', replaceRegexpOne(properties.$pathname, '^/(?:goozz|cozy)-ui(/.*?)/?$', '\\\\1'))`;
 
 export const PAGES_QUERY = `
 SELECT ${PAGE_PATH} AS path, count(DISTINCT person_id) AS explorers
