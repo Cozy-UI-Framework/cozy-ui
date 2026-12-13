@@ -47,7 +47,9 @@ function Pencil({ color }: { color: string }) {
  * drawn in DOM order: a child starts when its container is mostly drawn, siblings a few frames apart, as on the site.
  * A piece that mounts later (a toast) can name its own start with data-draw-at (local frame).
  */
-export function DrawScope({ phases, speed = 1, children, style, className }: { phases: Phase[]; speed?: number; children: ReactNode; style?: CSSProperties; className?: string }) {
+/** motion: "cartoon" (on twos, a pencil draws, the lines boil, the piece lands with a squash; the site's "pencil") or "draw"
+ *  (the same drawing order, smooth, no pencil, no landing; the site's "draw"). A phase with `instant` is the site's default: no motion. */
+export function DrawScope({ phases, speed = 1, motion = "cartoon", children, style, className }: { phases: Phase[]; speed?: number; motion?: "cartoon" | "draw"; children: ReactNode; style?: CSSProperties; className?: string }) {
   const ref = useRef<HTMLDivElement>(null), pens = useRef<HTMLDivElement>(null);
   const cache = useRef(new WeakMap<Element, Map<string, Drawn>>());
   const f = useCurrentFrame();
@@ -99,7 +101,7 @@ export function DrawScope({ phases, speed = 1, children, style, className }: { p
       const start = own !== null ? Number(own) : (pt ? pt.start + pt.dur * CHILD_AFTER : phase.at) + n * STAGGER_F;
       const dur = Math.max(6, Math.round((durationFor(d.area, mode) / 1000) * fps * speed));
       timing.set(el, { start, dur });
-      const t = phase.instant ? 1 : (f - start) / dur;
+      const t = phase.instant ? (f >= phase.at ? 1 : 0) : (f - start) / dur;
       el.style.setProperty("--pp-pad", d.pad + "px"); el.style.setProperty("--pp-lift", d.lift + "px");
       if (getComputedStyle(el).position === "static") el.style.position = "relative";
       const under = prev >= 0 ? drawnFor(prev, el) : null;
@@ -112,26 +114,28 @@ export function DrawScope({ phases, speed = 1, children, style, className }: { p
       el.removeAttribute("data-pp-wait"); el.setAttribute("data-paper-art", "");
       if (t >= 1) { el.style.setProperty("--pp-art", d.url); el.removeAttribute("data-pp-drawing"); el.style.removeProperty("--pp-c"); el.style.removeProperty("scale"); continue; }
       // on twos: the drawing steps at 12 per second, like hand-drawn animation
-      const step = Math.floor(t * dur * (MOTION.fps / fps)) / (dur * (MOTION.fps / fps));
+      const cartoon = motion === "cartoon";
+      const step = cartoon ? Math.floor(t * dur * (MOTION.fps / fps)) / (dur * (MOTION.fps / fps)) : t;
       const s = ease(step) * (1 + MOTION.ramp);
       const m = d.motion, c = document.createElement("canvas"); c.width = m.W; c.height = m.H;
       const g = c.getContext("2d")!;
       if (under && under.canvas.width === m.W && under.canvas.height === m.H) g.drawImage(under.canvas, 0, 0);
       const img = g.createImageData(m.W, m.H); motionFrame(m, s, img);
       const layer = document.createElement("canvas"); layer.width = m.W; layer.height = m.H; layer.getContext("2d")!.putImageData(img, 0, 0);
-      const boil = s < MOTION.fill[1] ? ((Math.floor(step * 97) % 3) - 1) * 0.6 * m.dpr : 0;   // line boil, a fraction of a pixel
+      const boil = cartoon && s < MOTION.fill[1] ? ((Math.floor(step * 97) % 3) - 1) * 0.6 * m.dpr : 0;   // line boil, a fraction of a pixel
       g.drawImage(layer, boil, -boil * 0.5);
       el.style.setProperty("--pp-art", `url(${c.toDataURL("image/png")})`);
       el.setAttribute("data-pp-drawing", mode);
       const [c0, c1] = MOTION.content;
-      el.style.setProperty("--pp-c", String(mode === "enter" ? Math.floor(Math.min(1, Math.max(0, (step - c0) / (c1 - c0))) * 4) / 4 : 1));
+      const sweep = Math.min(1, Math.max(0, (step - c0) / (c1 - c0)));
+      el.style.setProperty("--pp-c", String(mode === "enter" ? (cartoon ? Math.floor(sweep * 4) / 4 : sweep) : 1));
       // squash and stretch as the last stroke lands
       const land = [[0.8, 1, 1], [0.85, 1.03, 0.955], [0.91, 0.985, 1.025], [0.96, 1.006, 0.995], [1, 1, 1]];
       let sx = 1, sy = 1;
-      if (mode === "enter") for (let i = 0; i < land.length - 1; i++) { const [a, ax, ay] = land[i], [b, bx, by] = land[i + 1]; if (t >= a && t < b) { const u = (t - a) / (b - a); sx = ax + (bx - ax) * u; sy = ay + (by - ay) * u; } }
+      if (mode === "enter" && cartoon) for (let i = 0; i < land.length - 1; i++) { const [a, ax, ay] = land[i], [b, bx, by] = land[i + 1]; if (t >= a && t < b) { const u = (t - a) / (b - a); sx = ax + (bx - ax) * u; sy = ay + (by - ay) * u; } }
       if (sx !== 1 || sy !== 1) el.style.setProperty("scale", `${sx} ${sy}`); else el.style.removeProperty("scale");
       // the pencil, while there is something left to draw
-      if (s < MOTION.fill[1] + MOTION.ramp) {
+      if (cartoon && s < MOTION.fill[1] + MOTION.ramp) {
         const path = pencilPath(m), b = Math.min(path.length - 1, Math.round(Math.min(1, s) * (path.length - 1)));
         const [px, py] = path[b];
         if (!Number.isNaN(px)) {

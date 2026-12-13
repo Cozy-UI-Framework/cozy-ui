@@ -65,8 +65,11 @@ function pencil(seconds, { rate, smooth, bright, crackle }) {
   const fade = Math.round(0.03 * SR); for (let i = 0; i < fade; i++) { a[i] *= i / fade; a[a.length - 1 - i] *= i / fade; }
   return a;
 }
-{ const L = pencil(2.4, { rate: 3.2, smooth: 1.5, bright: 3600, crackle: 0.0012 }); const R = Float32Array.from(L); for (let i = 40; i < R.length; i++) R[i] = 0.8 * L[i] + 0.2 * L[i - 40]; normalize(0.6, L, R); wav("sketch.wav", L, R); }
-{ const L = pencil(3.2, { rate: 10, smooth: 0.8, bright: 4600, crackle: 0.002 }); const R = Float32Array.from(L); for (let i = 60; i < R.length; i++) R[i] = 0.75 * L[i] + 0.25 * L[i - 60]; normalize(0.6, L, R); wav("hatch.wav", L, R); }
+// Long takes (8 s and 10 s): every drawing in the video starts somewhere else in them, so no two sound alike. The two channels
+// are the same strokes on a slightly different patch of paper (no delayed copy: that read as an echo).
+const stereoPencil = (seconds, o) => { const s0 = seed; const L = pencil(seconds, o); seed = s0; const env = pencil(seconds, { ...o, crackle: 0 }); const R = Float32Array.from(L); for (let i = 0; i < R.length; i++) R[i] = 0.7 * L[i] + 0.3 * env[i]; return [L, R]; };
+{ const [L, R] = stereoPencil(8, { rate: 3.2, smooth: 1.5, bright: 3600, crackle: 0.0012 }); normalize(0.6, L, R); wav("sketch.wav", L, R); }
+{ const [L, R] = stereoPencil(10, { rate: 10, smooth: 0.8, bright: 4600, crackle: 0.002 }); normalize(0.6, L, R); wav("hatch.wav", L, R); }
 
 // ---------------------------------------------------------------- one-shots
 // tap: a press on a paper sheet over card: a soft low thump and a light crinkle
@@ -87,9 +90,9 @@ function pencil(seconds, { rate, smooth, bright, crackle }) {
   normalize(0.5, a); wav("pop.wav", a); }
 // kalimba: a struck tine: the fundamental, a quick inharmonic overtone and a little click
 const tine = (f, t) => t < 0 ? 0 : (Math.sin(TAU * f * t) + 0.32 * Math.sin(TAU * f * 5.4 * t) * Math.exp(-t * 26) + 0.12 * Math.sin(TAU * f * 2 * t) * Math.exp(-t * 6)) * Math.exp(-t * 3.2) * Math.min(1, t * 900);
-// coin: two kalimba notes up a fourth, with a short echo
+// coin: two kalimba notes up a fourth
 { const L = len(1.1), R = len(1.1);
-  for (let i = 0; i < L.length; i++) { const t = i / SR; const v = tine(hz(84), t) * 0.7 + tine(hz(89), t - 0.08); const e = (tine(hz(84), t - 0.16) * 0.7 + tine(hz(89), t - 0.24)) * 0.25; L[i] = v + e; R[i] = v * 0.85 + e * 1.3; }
+  for (let i = 0; i < L.length; i++) { const t = i / SR; const v = tine(hz(84), t) * 0.7 + tine(hz(89), t - 0.08); L[i] = v; R[i] = v * 0.9; }
   normalize(0.5, L, R); wav("coin.wav", L, R); }
 // glass: a soft shimmer of high partials, swelling in
 { const L = len(1.2), R = len(1.2), parts = [1568, 2093, 2637, 3136, 3951];
@@ -97,6 +100,12 @@ const tine = (f, t) => t < 0 ? 0 : (Math.sin(TAU * f * t) + 0.32 * Math.sin(TAU 
     let l = 0, r = 0; parts.forEach((f, k) => { const tr = 1 + 0.5 * Math.sin(TAU * (5 + k) * t + k); l += Math.sin(TAU * f * t) * tr / (k + 1); r += Math.sin(TAU * f * 1.002 * t + k) * tr / (k + 1); });
     L[i] = l * env; R[i] = r * env; }
   normalize(0.35, L, R); wav("glass.wav", L, R); }
+// draw: a piece drawn in without the pencil: a soft airy rise, like a sheet slid into the light
+{ const s = 1.6, L = noise(s), R = noise(s);
+  const sweep = (i) => 500 + 1800 * (i / (s * SR));
+  biquad(L, "bp", sweep, 0.7); biquad(R, "bp", sweep, 0.7);
+  for (let i = 0; i < L.length; i++) { const t = i / (s * SR), env = Math.sin(Math.PI * t) ** 1.5; const tone = Math.sin(TAU * hz(76) * (i / SR)) * 0.05 + Math.sin(TAU * hz(83) * (i / SR)) * 0.03; L[i] = (L[i] + tone) * env; R[i] = (R[i] + tone) * env; }
+  normalize(0.35, L, R); wav("draw.wav", L, R); }
 // chime: the end card: a kalimba arpeggio up a C major ninth
 { const L = len(2.6), R = len(2.6), notes = [72, 76, 79, 83, 86];
   for (let i = 0; i < L.length; i++) { const t = i / SR; let l = 0, r = 0;
@@ -106,7 +115,7 @@ const tine = (f, t) => t < 0 ? 0 : (Math.sin(TAU * f * t) + 0.32 * Math.sin(TAU 
 
 // ---------------------------------------------------------------- music: 88 bpm, Cmaj9 · Am9 · Fmaj9 · G6, 14 bars
 {
-  const bpm = 88, beat = 60 / bpm, bar = beat * 4, bars = 14, dur = bars * bar + 3;
+  const bpm = 88, beat = 60 / bpm, bar = beat * 4, bars = 15, dur = bars * bar + 3;
   const L = len(dur), R = len(dur), sendL = len(dur), sendR = len(dur);
   const chords = [[48, 55, 59, 62, 64], [45, 52, 55, 59, 60], [41, 48, 52, 55, 57], [43, 50, 55, 57, 59]];
   const roots = [36, 33, 29, 31];
@@ -131,13 +140,13 @@ const tine = (f, t) => t < 0 ? 0 : (Math.sin(TAU * f * t) + 0.32 * Math.sin(TAU 
       pick(t0 + (s * beat) / 2 + swing + human, c[idx] + 12 * (idx === 0 ? 0 : 0), s % 4 === 0 ? 0.9 : 0.6, 0.35 + 0.3 * (idx / 4));
     });
   }
-  // kalimba melody: a small tune over each pair of bars, with a dotted echo
+  // kalimba melody: a small tune over every four bars
   const tune = [[0, 76, 1], [1, 79, 0.5], [1.5, 81, 0.5], [2, 79, 1], [3, 76, 1], [4, 72, 1], [5, 74, 0.5], [5.5, 76, 1.5], [7, 79, 1],
     [8, 81, 1], [9, 79, 0.5], [9.5, 76, 0.5], [10, 74, 1.5], [12, 72, 1], [13, 74, 1], [14, 76, 2]];
   for (let b = 2; b < bars - 1; b += 4) for (const [at, m, ] of tune) {
     const t0 = b * bar + at * beat, st = Math.round(t0 * SR), n = Math.round(1.8 * SR);
-    for (let j = 0; j < n; j++) { const t = j / SR, v = tine(hz(m), t) * 0.16, e = tine(hz(m), t - beat * 0.75) * 0.06;
-      add(L, st + j, v * 0.7 + e * 0.3); add(R, st + j, v * 0.45 + e * 0.8); add(sendL, st + j, v * 0.5); add(sendR, st + j, v * 0.5); }
+    for (let j = 0; j < n; j++) { const t = j / SR, v = tine(hz(m), t) * 0.16;
+      add(L, st + j, v * 0.65); add(R, st + j, v * 0.5); add(sendL, st + j, v * 0.5); add(sendR, st + j, v * 0.5); }
   }
   // upright bass: a round pluck on 1 and 3, a passing note into the next bar
   for (let b = 0; b < bars; b++) {
@@ -185,4 +194,4 @@ const tine = (f, t) => t < 0 ? 0 : (Math.sin(TAU * f * t) + 0.32 * Math.sin(TAU 
   normalize(0.62, L, R);
   wav("music.wav", L, R);
 }
-console.log("audio: sketch, hatch, tap, page, pop, coin, glass, chime, music -> video/public/paper/");
+console.log("audio: sketch, hatch, tap, page, pop, coin, glass, draw, chime, music -> video/public/paper/");
