@@ -349,7 +349,12 @@ function End() {
 // ---------- sound ----------
 // frame, file, volume, frames to play, where in the file to start (frames), playback rate
 type Cue = { at: number; src: string; vol: number; len?: number; from?: number; rate?: number };
-const cue = (at: number, src: string, vol: number, len?: number): Cue => ({ at, src: `paper/${src}.wav`, vol, len });
+// a one-shot heard again (a press, a page turn, a coin) comes at its own pitch each time, a hand is never twice the same
+const shots: Record<string, number> = {};
+const cue = (at: number, src: string, vol: number, len?: number): Cue => {
+  const n = (shots[src] = (shots[src] ?? -1) + 1);
+  return { at, src: `paper/${src}.wav`, vol: vol * (1 - (n % 3) * 0.08), len, rate: [1, 0.94, 1.06, 0.97, 1.03][n % 5] };
+};
 // The pencil takes are long (sketch 8 s, hatch 10 s): every drawing starts at its own place in them and at its own pitch,
 // so no two drawings sound like one sound played again.
 let pens = 0;
