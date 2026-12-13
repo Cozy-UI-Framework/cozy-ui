@@ -21,7 +21,7 @@ export function Spatial() {
       <h1 className="doc-h1">Cozy Spatial (3D / VR / AR)</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">@0xtrou/cozy-ui/spatial</Badge>
-        <Badge variant="outline">React Three Fiber + WebXR · Shared system version</Badge>
+        <Badge variant="outline">three.js r159+ · React Three Fiber v9 · WebXR</Badge>
         <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
       </div>
       <p className="doc-lead">
@@ -30,6 +30,11 @@ export function Spatial() {
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a
         synchronized keyboard/screen-reader DOM mirror.
+      </p>
+      <p className="doc-p">
+        <strong>Works with three.js.</strong> Cozy Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and{" "}
+        <code className="doc-inline">@react-three/xr</code> v6. The controls are real meshes in your scene: they share its camera, lights and depth,
+        so you can add them to an existing R3F project without changing how it renders.
       </p>
 
       <div className="my-5 flex flex-wrap items-center gap-3 rounded-2xl border-3 border-[var(--cz-outline)] bg-[var(--cz-surface)] p-5 shadow-md">
