@@ -74,6 +74,8 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .doc-toc a { display: block; padding: 4px 0; color: var(--gz-text-muted); text-decoration: none; transition: color var(--gz-motion-fast); }
 .doc-toc a:hover, .doc-toc a[aria-current] { color: var(--gz-text); }
 .doc-toc a[aria-current] { margin-left: -10px; padding-left: 10px; box-shadow: inset 2px 0 0 var(--gz-primary); }
+/* Painted docs art (src/docs/art/plate.tsx) cannot follow the palette; Lantern dims it to dusk. */
+[data-palette="lantern"] .gz-art-plate { filter: brightness(0.66) saturate(0.85) sepia(0.12); }
 
 .doc-h1 { margin: 0; font-size: clamp(32px, 4.5vw, 42px); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; }
 .doc-lead { max-width: 62ch; margin: 10px 0 0; color: var(--gz-text-muted); font-size: 17px; }

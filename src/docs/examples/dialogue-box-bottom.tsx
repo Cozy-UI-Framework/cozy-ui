@@ -21,7 +21,7 @@ export default function Demo() {
   const line = LINES[i] ?? null;
   return (
     <div className="relative h-[420px] w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-[3px] border-[var(--gz-outline)]">
-      <div className="absolute inset-0" aria-hidden><Scene width="100%" height="100%" preserveAspectRatio="xMidYMid slice" /></div>
+      <div className="absolute inset-0" aria-hidden><Scene className="h-full w-full" /></div>
       <DialogueBox
         position="bottom"
         speed={60}
