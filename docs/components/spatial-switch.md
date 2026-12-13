@@ -2,7 +2,7 @@
 
 3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-switch/
+Docs: https://www.goozz.io/docs/components/spatial-switch/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-switch`
 

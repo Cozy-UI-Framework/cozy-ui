@@ -12,10 +12,10 @@ An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is se
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 
-[Open Goozz Paper](https://goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://goozz.io/fonts/goozz-paper.zip)
+[Open Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://www.goozz.io/fonts/goozz-paper.zip)
 
 ## Licence
 
 Every family in the kit is released under the SIL Open Font License 1.1 unless its page says otherwise. The licence file is in each download and on each family page. Families are listed here as they are added.
 
-Docs: https://goozz.io/docs/fonts/
+Docs: https://www.goozz.io/docs/fonts/

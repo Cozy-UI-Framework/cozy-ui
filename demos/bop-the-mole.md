@@ -116,4 +116,4 @@ export default function BopTheMole() {
 }
 ```
 
-Docs: https://goozz.io/demos/bop-the-mole/
+Docs: https://www.goozz.io/demos/bop-the-mole/

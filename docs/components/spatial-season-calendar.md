@@ -2,7 +2,7 @@
 
 3D season calendar, the kit's month grid for a season: four weeks of days by default, with today highlighted and the earlier days dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and title above, and the events of the selected day in a list under the grid. Press a day to select it; the list follows.
 
-Docs: https://goozz.io/docs/components/spatial-season-calendar/
+Docs: https://www.goozz.io/docs/components/spatial-season-calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-season-calendar`
 

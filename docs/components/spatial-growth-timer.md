@@ -2,7 +2,7 @@
 
 3D growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says "Ready!" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.
 
-Docs: https://goozz.io/docs/components/spatial-growth-timer/
+Docs: https://www.goozz.io/docs/components/spatial-growth-timer/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-growth-timer`
 

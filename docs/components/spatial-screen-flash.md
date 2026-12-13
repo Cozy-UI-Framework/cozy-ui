@@ -2,7 +2,7 @@
 
 3D screen flash, the .gz-flash of the kit: a full-frame wash that peaks at each clock time in `at` and fades over `width` seconds either side, in the surface top colour lightened toward white, or in the reward colour for the reward tone. One plane on a moment layer in front of the camera, its opacity the flash's own curve of the clock. It draws nothing between its peaks, and nothing under reduced motion. In a WebXR session its peak is halved.
 
-Docs: https://goozz.io/docs/components/spatial-screen-flash/
+Docs: https://www.goozz.io/docs/components/spatial-screen-flash/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-screen-flash`
 

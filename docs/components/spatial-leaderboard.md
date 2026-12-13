@@ -2,7 +2,7 @@
 
 3D leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.
 
-Docs: https://goozz.io/docs/components/spatial-leaderboard/
+Docs: https://www.goozz.io/docs/components/spatial-leaderboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-leaderboard`
 

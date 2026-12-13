@@ -312,4 +312,4 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-tooltip`: #F3E7C9
 - `--gz-tooltip-text`: #1B1828
 
-Docs: https://goozz.io/docs/palettes/
+Docs: https://www.goozz.io/docs/palettes/

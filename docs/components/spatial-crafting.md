@@ -2,7 +2,7 @@
 
 The 2D crafting workbench on the kit's surfaces: a recipe book (a search box, category tabs, and the recipes in a list where a locked recipe shows its reason) beside a bench (the picked recipe, its ingredients with have and need, what it makes and how long it takes, a quantity stepper capped at what the player can make, and Craft). Under them a queue of running jobs, each with a progress bar, a timer and Collect when it is done. The game owns the inventory and the queue.
 
-Docs: https://goozz.io/docs/components/spatial-crafting/
+Docs: https://www.goozz.io/docs/components/spatial-crafting/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-crafting`
 

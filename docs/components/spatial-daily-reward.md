@@ -2,7 +2,7 @@
 
 3D daily reward calendar, the .gz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.
 
-Docs: https://goozz.io/docs/components/spatial-daily-reward/
+Docs: https://www.goozz.io/docs/components/spatial-daily-reward/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-daily-reward`
 

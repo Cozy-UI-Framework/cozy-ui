@@ -2,7 +2,7 @@
 
 A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed.
 
-Docs: https://goozz.io/docs/components/skill-tree/
+Docs: https://www.goozz.io/docs/components/skill-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skill-tree`
 

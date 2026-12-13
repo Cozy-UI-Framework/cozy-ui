@@ -2,7 +2,7 @@
 
 3D toast, the `.gz-toast` of the kit with real depth: a 360px board in the tint its kind sets (`--gz-tint-success`, `--gz-tint-info` for info and warning, `--gz-tint-danger` for error), with the kit's satin dome, its dark lip and its 6px drop. Say `toast("Rice is ripe")` or `toast.success`, `.info`, `.warning`, `.error`, `.loading`, and mount `<SpatialToaster />` once: it hangs the stack at the top of what the camera sees, the newest board in front, three shown and the rest waiting. A toast lasts 4s; resting the pointer on the stack expands it and pauses every timer.
 
-Docs: https://goozz.io/docs/components/spatial-toaster/
+Docs: https://www.goozz.io/docs/components/spatial-toaster/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toaster`
 

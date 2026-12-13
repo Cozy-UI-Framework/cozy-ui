@@ -2,7 +2,7 @@
 
 Goozz UI is an open-source (MIT) UI kit of 143 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
-Registry: https://goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). License: MIT.
+Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). License: MIT.
 
 ## Installation
 
@@ -35,7 +35,7 @@ New project: let the kit own the page with `body { background: var(--gz-page); c
 ### Agent install prompt
 
 ~~~~text
-Install Goozz UI in this project, then start working with it. Read https://goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.
+Install Goozz UI in this project, then start working with it. Read https://www.goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.
 
 What I chose:
 - Surfaces: no restriction. Decide from the docs and the project.
@@ -129,13 +129,13 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
-- **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://goozz.io/docs/sound/).
+- **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://www.goozz.io/docs/sound/).
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
-- The class names map one-to-one to [Unity UI Toolkit (USS)](https://goozz.io/docs/unity/), for games that share the look across web and native engines.
+- The class names map one-to-one to [Unity UI Toolkit (USS)](https://www.goozz.io/docs/unity/), for games that share the look across web and native engines.
 
 Goozz UI is open source under the MIT license: use it in any project, commercial or not.
 
-Docs: https://goozz.io/docs/
+Docs: https://www.goozz.io/docs/
 
 ## Palettes
 
@@ -451,13 +451,13 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-tooltip`: #F3E7C9
 - `--gz-tooltip-text`: #1B1828
 
-Docs: https://goozz.io/docs/palettes/
+Docs: https://www.goozz.io/docs/palettes/
 
 ## Materials
 
 Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
 
-[**Plastic**Toys you can press.](https://goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://goozz.io/docs/materials/#paper)
+[**Plastic**Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
 
 ### Turn it on
 
@@ -585,7 +585,7 @@ Lower values make the glass clearer but can drop text contrast; run your colours
 
 #### 3D, VR & AR (Goozz Spatial)
 
-[Goozz Spatial](https://goozz.io/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://goozz.io/demos/pump-station/) playground.
+[Goozz Spatial](https://www.goozz.io/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://www.goozz.io/demos/pump-station/) playground.
 
 ### Paper
 
@@ -600,7 +600,7 @@ data-material="paper"
 3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
 4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
 5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
-6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://goozz.io/docs/materials/#paper-motion)).
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#paper-motion)).
 
 #### Anatomy
 
@@ -724,7 +724,7 @@ The same part, in each material:
 
 - ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
-Docs: https://goozz.io/docs/materials/
+Docs: https://www.goozz.io/docs/materials/
 
 ## Motion
 
@@ -784,11 +784,11 @@ Keyframes animate the individual `translate`, `scale` and `rotate` properties, s
 }
 ```
 
-Docs: https://goozz.io/docs/motion/
+Docs: https://www.goozz.io/docs/motion/
 
 ## Tokens
 
-One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://goozz.io/docs/palettes/).
+One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://www.goozz.io/docs/palettes/).
 
 ### Radius
 
@@ -925,7 +925,7 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 | `--gz-paper-cta-contrast` | `6` | label on a pencilled CTA: WCAG ratio the painter solves for (AA is 4.5, specks lighten the face) |
 | `--gz-paper-label-floor` | `5` | 3D: no texel under a label gets worse than this ratio |
 
-Docs: https://goozz.io/docs/tokens/
+Docs: https://www.goozz.io/docs/tokens/
 
 ## UI Sound & Theme Packs
 
@@ -1025,13 +1025,13 @@ registerSoundPreset("custom", {
 
 Goozz is the default theme pack (`data-theme="goozz"`). The token and bridge selectors (`:root, [data-palette], [data-theme]`) keep named theme packs isolated from the system dark fallback so future packs (such as an industrial Forge skin in Phase 2) can swap geometry, surface material, motion curves and sound presets without changing a single component API.
 
-Docs: https://goozz.io/docs/sound/
+Docs: https://www.goozz.io/docs/sound/
 
 ## Goozz Spatial (3D / VR / AR)
 
 @goozz-ui/ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -1039,7 +1039,7 @@ Interactive Pump Station Playground
 
 Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2D time-series chart update together, orbit behind the pump for real occlusion, and switch between Desktop 3D, VR and AR placement.
 
-[Open Pump Station →](https://goozz.io/demos/pump-station/)
+[Open Pump Station →](https://www.goozz.io/demos/pump-station/)
 
 ### Spatial components
 
@@ -1221,7 +1221,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 ### Usage
 
-For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://goozz.io/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
+For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://www.goozz.io/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
 
 PumpControls.tsx:
 
@@ -1255,13 +1255,13 @@ export function PumpControls({ pressure, testing, onTest }: Props) {
 }
 ```
 
-Docs: https://goozz.io/docs/spatial/
+Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
 Game Kit25 2D components · 3 full screens · 3D / VR / AR Spatial ready
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
 ### Browse the kit
 
@@ -1363,35 +1363,35 @@ Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / 
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game Shell](https://goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open``onOpenChange``onStageFocus` |
-| [Inventory](https://goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items``onItemsChange(next``change)` |
-| [Item Info](https://goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item``compareTo``actions` |
-| [Character Info](https://goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character``onEquipmentSelect` |
-| [Gallery](https://goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries``onOpenChange` |
-| [Item Card](https://goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card``onSelect``owned` |
-| [Currency Bar](https://goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet``onAdd``highlight` |
-| [Shop](https://goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items``wallet``onBuy` |
-| [Purchase Dialog](https://goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item``wallet``onConfirm` |
-| [Perk Picker](https://goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks``onConfirm``onReroll` |
-| [Skill Tree](https://goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes``ranks``onRanksChange``points` |
-| [Buff Bar](https://goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs``onExpire` |
-| [Crafting](https://goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes``have``onCraft` |
-| [Order Board](https://goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders``have``onDeliver` |
-| [Leaderboard](https://goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries``currentPlayerId``onSelect` |
-| [Dialogue Box](https://goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line``onAdvance``onChoose` |
-| [Reward Reveal](https://goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards``onClaim` |
-| [Game Menu](https://goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items``settings``values``onAction` |
-| [Plot Grid](https://goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles``tool``onTileAction` |
-| [Growth Timer](https://goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt``endsAt``onComplete` |
-| [Day Clock](https://goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes``day``season``weather` |
-| [Quest Log](https://goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests``onClaim``onTrack` |
-| [Achievements](https://goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements``onSelect` |
-| [Daily Reward](https://goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days``claimedDays``onClaim` |
-| [Game Map and MiniMap](https://goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers``regions``player``onMarkerSelect` |
+| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open``onOpenChange``onStageFocus` |
+| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items``onItemsChange(next``change)` |
+| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item``compareTo``actions` |
+| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character``onEquipmentSelect` |
+| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries``onOpenChange` |
+| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card``onSelect``owned` |
+| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet``onAdd``highlight` |
+| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items``wallet``onBuy` |
+| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item``wallet``onConfirm` |
+| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks``onConfirm``onReroll` |
+| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes``ranks``onRanksChange``points` |
+| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs``onExpire` |
+| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes``have``onCraft` |
+| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders``have``onDeliver` |
+| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries``currentPlayerId``onSelect` |
+| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line``onAdvance``onChoose` |
+| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards``onClaim` |
+| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items``settings``values``onAction` |
+| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles``tool``onTileAction` |
+| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt``endsAt``onComplete` |
+| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes``day``season``weather` |
+| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests``onClaim``onTrack` |
+| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements``onSelect` |
+| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days``claimedDays``onClaim` |
+| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers``regions``player``onMarkerSelect` |
 
 ### Install
 
-With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full [Installation guide](https://goozz.io/docs/installation/) for 3D / VR / AR Spatial setup, styles and palettes):
+With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full [Installation guide](https://www.goozz.io/docs/installation/) for 3D / VR / AR Spatial setup, styles and palettes):
 
 Terminal:
 
@@ -1533,7 +1533,7 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 - Rarity colours come from the palette (`--gz-rarity-common` … `--gz-rarity-legendary`). Pass `rarities` to use your own names and colours.
 - Card elements come from `DEFAULT_ELEMENTS`; pass `elements` with your own set.
 - Every `render*` prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.
-- All five [palettes](https://goozz.io/docs/palettes/) and the [glass material](https://goozz.io/docs/materials/) apply to the game components too.
+- All five [palettes](https://www.goozz.io/docs/palettes/) and the [glass material](https://www.goozz.io/docs/materials/) apply to the game components too.
 
 ### Input and accessibility
 
@@ -1543,9 +1543,9 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 
 ### 2D, 3D, VR, AR & game engines
 
-For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://goozz.io/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://goozz.io/docs/spatial/) (`@goozz-ui/ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://goozz.io/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://goozz.io/docs/unity/).
+For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://www.goozz.io/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://www.goozz.io/docs/spatial/) (`@goozz-ui/ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://www.goozz.io/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://www.goozz.io/docs/unity/).
 
-Docs: https://goozz.io/docs/game-ui/
+Docs: https://www.goozz.io/docs/game-ui/
 
 ## MCP server
 
@@ -1611,9 +1611,9 @@ fusermount3 -u -- /tmp/goozz
 | `search_docs` | `query, limit?` | Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt |
 | `get_install_command` | `components[], method? (npm \| shadcn)` | The exact install command and import |
 
-Prefer plain text? The same content is at [llms.txt](https://goozz.io/llms.txt) and [llms-full.txt](https://goozz.io/llms-full.txt).
+Prefer plain text? The same content is at [llms.txt](https://www.goozz.io/llms.txt) and [llms-full.txt](https://www.goozz.io/llms-full.txt).
 
-Docs: https://goozz.io/docs/mcp/
+Docs: https://www.goozz.io/docs/mcp/
 
 ## Unity UI Toolkit
 
@@ -1661,7 +1661,7 @@ Button.uss:
 
 Tip: the 9-slice sprites can be captured from this site with a headless browser, one per variant and state, so the game and the web stay identical.
 
-Docs: https://goozz.io/docs/unity/
+Docs: https://www.goozz.io/docs/unity/
 
 ## Fonts
 
@@ -1677,13 +1677,13 @@ An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is se
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 
-[Open Goozz Paper](https://goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://goozz.io/fonts/goozz-paper.zip)
+[Open Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://www.goozz.io/fonts/goozz-paper.zip)
 
 ### Licence
 
 Every family in the kit is released under the SIL Open Font License 1.1 unless its page says otherwise. The licence file is in each download and on each family page. Families are listed here as they are added.
 
-Docs: https://goozz.io/docs/fonts/
+Docs: https://www.goozz.io/docs/fonts/
 
 ## Goozz Paper
 
@@ -1691,7 +1691,7 @@ An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is se
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 
-[Download the family (.zip)](https://goozz.io/fonts/goozz-paper.zip)[All fonts](https://goozz.io/docs/fonts/)
+[Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
 The zip has every weight as TTF and WOFF2, and the licence (19 files).
 
@@ -2273,7 +2273,7 @@ fonts.css:
 ```css
 @font-face {
   font-family: "Goozz Paper";
-  src: url("https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2") format("woff2");
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -2281,7 +2281,7 @@ fonts.css:
 
 @font-face {
   font-family: "Goozz Paper";
-  src: url("https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -2292,23 +2292,23 @@ body {
 }
 ```
 
-To serve them yourself, download the zip and copy the WOFF2 files next to your CSS; the same rules work with your own path in place of `https://goozz.io/fonts/goozz-paper`.
+To serve them yourself, download the zip and copy the WOFF2 files next to your CSS; the same rules work with your own path in place of `https://www.goozz.io/fonts/goozz-paper`.
 
 ### Downloads
 
 | Weight | Name | TTF | WOFF2 |
 |---|---|---|---|
-| 100 | Thin | [GoozzPaper-Thin.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Thin.ttf) | [GoozzPaper-Thin.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Thin.woff2) |
-| 200 | ExtraLight | [GoozzPaper-ExtraLight.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.ttf) | [GoozzPaper-ExtraLight.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.woff2) |
-| 300 | Light | [GoozzPaper-Light.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Light.ttf) | [GoozzPaper-Light.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Light.woff2) |
-| 400 | Regular | [GoozzPaper-Regular.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.ttf) | [GoozzPaper-Regular.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2) |
-| 500 | Medium | [GoozzPaper-Medium.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Medium.ttf) | [GoozzPaper-Medium.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Medium.woff2) |
-| 600 | SemiBold | [GoozzPaper-SemiBold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.ttf) | [GoozzPaper-SemiBold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.woff2) |
-| 700 | Bold | [GoozzPaper-Bold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
-| 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
-| 900 | Black | [GoozzPaper-Black.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Black.woff2) |
+| 100 | Thin | [GoozzPaper-Thin.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Thin.ttf) | [GoozzPaper-Thin.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Thin.woff2) |
+| 200 | ExtraLight | [GoozzPaper-ExtraLight.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.ttf) | [GoozzPaper-ExtraLight.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.woff2) |
+| 300 | Light | [GoozzPaper-Light.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Light.ttf) | [GoozzPaper-Light.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Light.woff2) |
+| 400 | Regular | [GoozzPaper-Regular.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.ttf) | [GoozzPaper-Regular.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2) |
+| 500 | Medium | [GoozzPaper-Medium.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Medium.ttf) | [GoozzPaper-Medium.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Medium.woff2) |
+| 600 | SemiBold | [GoozzPaper-SemiBold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.ttf) | [GoozzPaper-SemiBold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.woff2) |
+| 700 | Bold | [GoozzPaper-Bold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
+| 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
+| 900 | Black | [GoozzPaper-Black.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.woff2) |
 
-[Download everything (.zip)](https://goozz.io/fonts/goozz-paper.zip)
+[Download everything (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)
 
 ### Licence
 
@@ -2319,9 +2319,9 @@ Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open
 - You may modify it, but a modified version must not use the Reserved Font Name “Goozz Paper”.
 - The font may not be sold on its own.
 
-This is a short summary; the licence text is what applies: [OFL.txt](https://goozz.io/fonts/goozz-paper/OFL.txt).
+This is a short summary; the licence text is what applies: [OFL.txt](https://www.goozz.io/fonts/goozz-paper/OFL.txt).
 
-Docs: https://goozz.io/docs/fonts/goozz-paper/
+Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ## FAQ
 
@@ -2361,7 +2361,7 @@ Yes. It ships a built-in Game Kit (GameShell with desktop/mobile layers and LIFO
 
 A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.
 
-Docs: https://goozz.io/docs/components/button/
+Docs: https://www.goozz.io/docs/components/button/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/button`
 
@@ -2491,7 +2491,7 @@ export { Button, buttonVariants };
 
 A text field carved into the surface: the opposite of a button, it sinks in.
 
-Docs: https://goozz.io/docs/components/input/
+Docs: https://www.goozz.io/docs/components/input/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/input`
 
@@ -2532,7 +2532,7 @@ export { Input };
 
 Multi-line version of Input with the same sunken well.
 
-Docs: https://goozz.io/docs/components/textarea/
+Docs: https://www.goozz.io/docs/components/textarea/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/textarea`
 
@@ -2577,7 +2577,7 @@ export { Textarea };
 
 Accessible label that also lays out an inline control and its text.
 
-Docs: https://goozz.io/docs/components/label/
+Docs: https://www.goozz.io/docs/components/label/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/label`
 
@@ -2622,7 +2622,7 @@ export { Label };
 
 Ticks with a little jelly wobble and a stamped check mark.
 
-Docs: https://goozz.io/docs/components/checkbox/
+Docs: https://www.goozz.io/docs/components/checkbox/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/checkbox`
 
@@ -2676,7 +2676,7 @@ export { Checkbox };
 
 A marble that rolls along a sunken groove and squashes as it lands.
 
-Docs: https://goozz.io/docs/components/switch/
+Docs: https://www.goozz.io/docs/components/switch/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/switch`
 
@@ -2755,7 +2755,7 @@ export { Switch };
 
 Groove and marble thumbs. Supports one value or a range.
 
-Docs: https://goozz.io/docs/components/slider/
+Docs: https://www.goozz.io/docs/components/slider/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/slider`
 
@@ -2877,7 +2877,7 @@ export { Slider };
 
 A thick paper board with a wall and a soft contact shadow.
 
-Docs: https://goozz.io/docs/components/card/
+Docs: https://www.goozz.io/docs/components/card/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/card`
 
@@ -2958,7 +2958,7 @@ export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, C
 
 A sunken tray with one raised tile that slides, with a bounce, to the active tab.
 
-Docs: https://goozz.io/docs/components/tabs/
+Docs: https://www.goozz.io/docs/components/tabs/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/tabs`
 
@@ -3050,7 +3050,7 @@ export { Tabs, TabsList, TabsTrigger, TabsContent };
 
 Small raised chips for status and counts.
 
-Docs: https://goozz.io/docs/components/badge/
+Docs: https://www.goozz.io/docs/components/badge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/badge`
 
@@ -3134,7 +3134,7 @@ export { Badge, badgeVariants };
 
 Big, chunky outlined lettering for titles, callouts and game moments: the kit's font at its heaviest, an outline in the palette's outline colour and a solid wall under it, like a toy block.
 
-Docs: https://goozz.io/docs/components/display-text/
+Docs: https://www.goozz.io/docs/components/display-text/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/display-text`
 
@@ -3216,7 +3216,7 @@ export type { DisplayTextProps };
 
 Draws the kit one frame at a time, for video and capture (Remotion, a canvas recorder, a server render). It gives every piece inside one clock in seconds and switches off the kit's wall-clock transitions and animations, so the same frame always draws the same picture.
 
-Docs: https://goozz.io/docs/components/goozz-frame/
+Docs: https://www.goozz.io/docs/components/goozz-frame/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/goozz-frame`
 
@@ -3373,7 +3373,7 @@ export type { GoozzFrameProps };
 
 A rounded tube that fills with a springy ease and rolling stripes. It glints when full.
 
-Docs: https://goozz.io/docs/components/progress/
+Docs: https://www.goozz.io/docs/components/progress/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/progress`
 
@@ -3462,7 +3462,7 @@ export { Progress };
 
 Round token with a wall. Tilts on hover.
 
-Docs: https://goozz.io/docs/components/avatar/
+Docs: https://www.goozz.io/docs/components/avatar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/avatar`
 
@@ -3526,7 +3526,7 @@ export { Avatar, AvatarImage, AvatarFallback };
 
 A little hanging tag that swings into place.
 
-Docs: https://goozz.io/docs/components/tooltip/
+Docs: https://www.goozz.io/docs/components/tooltip/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/tooltip`
 
@@ -3589,7 +3589,7 @@ export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };
 
 A framed board that bounces in over a warm dimmed backdrop, and drops away on close.
 
-Docs: https://goozz.io/docs/components/dialog/
+Docs: https://www.goozz.io/docs/components/dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialog`
 
@@ -3707,7 +3707,7 @@ export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 
 Sonner, unstyled, wearing the kit's skin. Pops in; warnings use a rain cloud, never red.
 
-Docs: https://goozz.io/docs/components/toast/
+Docs: https://www.goozz.io/docs/components/toast/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/sonner`
 
@@ -3783,7 +3783,7 @@ export { Toaster, toast };
 
 A plain, semantic table on a board: grey sentence-case headers, no header band, no zebra rows, numbers right-aligned.
 
-Docs: https://goozz.io/docs/components/table/
+Docs: https://www.goozz.io/docs/components/table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/table`
 
@@ -3899,7 +3899,7 @@ export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 
 A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.
 
-Docs: https://goozz.io/docs/components/data-table/
+Docs: https://www.goozz.io/docs/components/data-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/data-table`
 
@@ -4620,7 +4620,7 @@ export function DataTable<T>({
 
 A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones.
 
-Docs: https://goozz.io/docs/components/sheet/
+Docs: https://www.goozz.io/docs/components/sheet/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/sheet`
 
@@ -4742,7 +4742,7 @@ export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter
 
 A board of date tiles. Pick one day or a range; marked days get a dot. Full keyboard support and no date library.
 
-Docs: https://goozz.io/docs/components/calendar/
+Docs: https://www.goozz.io/docs/components/calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/calendar`
 
@@ -4980,7 +4980,7 @@ export { Calendar };
 
 A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.
 
-Docs: https://goozz.io/docs/components/select/
+Docs: https://www.goozz.io/docs/components/select/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/select`
 
@@ -5091,7 +5091,7 @@ export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSepa
 
 Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items, and an optional full-text search.
 
-Docs: https://goozz.io/docs/components/dropdown-menu/
+Docs: https://www.goozz.io/docs/components/dropdown-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dropdown-menu`
 
@@ -5333,7 +5333,7 @@ export {
 
 A small board that pops out of its trigger.
 
-Docs: https://goozz.io/docs/components/popover/
+Docs: https://www.goozz.io/docs/components/popover/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/popover`
 
@@ -5406,7 +5406,7 @@ export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
 
 Stacked boards; the open one unfolds and its chevron flips with a bounce.
 
-Docs: https://goozz.io/docs/components/accordion/
+Docs: https://www.goozz.io/docs/components/accordion/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/accordion`
 
@@ -5480,7 +5480,7 @@ export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
 
 Marbles dropped into sunken cups. Works as plain rows or as choice cards.
 
-Docs: https://goozz.io/docs/components/radio-group/
+Docs: https://www.goozz.io/docs/components/radio-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/radio-group`
 
@@ -5534,7 +5534,7 @@ export { RadioGroup, RadioGroupItem };
 
 A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.
 
-Docs: https://goozz.io/docs/components/toggle-group/
+Docs: https://www.goozz.io/docs/components/toggle-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/toggle-group`
 
@@ -5594,7 +5594,7 @@ export { Toggle, ToggleGroup, ToggleGroupItem };
 
 An inline notice board with a glyph, a title and a line of detail.
 
-Docs: https://goozz.io/docs/components/alert/
+Docs: https://www.goozz.io/docs/components/alert/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/alert`
 
@@ -5659,7 +5659,7 @@ export { Alert, AlertTitle, AlertDescription };
 
 Sunken clay placeholders with a slow sheen. Size them like the real content so nothing jumps.
 
-Docs: https://goozz.io/docs/components/skeleton/
+Docs: https://www.goozz.io/docs/components/skeleton/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skeleton`
 
@@ -5706,7 +5706,7 @@ export { Skeleton };
 
 Page links as small blocks; the current page is the raised primary one.
 
-Docs: https://goozz.io/docs/components/pagination/
+Docs: https://www.goozz.io/docs/components/pagination/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/pagination`
 
@@ -5810,7 +5810,7 @@ export { Pagination, PaginationContent, PaginationLink, PaginationItem, Paginati
 
 Where you are, and the way back. Used on detail screens opened from a table.
 
-Docs: https://goozz.io/docs/components/breadcrumb/
+Docs: https://www.goozz.io/docs/components/breadcrumb/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/breadcrumb`
 
@@ -5989,7 +5989,7 @@ export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 
 A carved groove between groups, horizontal or vertical.
 
-Docs: https://goozz.io/docs/components/separator/
+Docs: https://www.goozz.io/docs/components/separator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/separator`
 
@@ -6038,7 +6038,7 @@ export { Separator };
 
 A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled.
 
-Docs: https://goozz.io/docs/components/inventory/
+Docs: https://www.goozz.io/docs/components/inventory/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/inventory`
 
@@ -6448,7 +6448,7 @@ export type { InventoryProps };
 
 The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel.
 
-Docs: https://goozz.io/docs/components/item-info/
+Docs: https://www.goozz.io/docs/components/item-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/item-info`
 
@@ -6615,7 +6615,7 @@ export type { ItemInfoProps, ItemTooltipProps };
 
 A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list.
 
-Docs: https://goozz.io/docs/components/character-info/
+Docs: https://www.goozz.io/docs/components/character-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/character-info`
 
@@ -6797,7 +6797,7 @@ export type { CharacterInfoProps };
 
 A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.
 
-Docs: https://goozz.io/docs/components/gallery/
+Docs: https://www.goozz.io/docs/components/gallery/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/gallery`
 
@@ -7061,7 +7061,7 @@ export type { GalleryProps };
 
 Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder.
 
-Docs: https://goozz.io/docs/components/item-card/
+Docs: https://www.goozz.io/docs/components/item-card/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/item-card`
 
@@ -7398,7 +7398,7 @@ export type { ItemCardProps, CardHandProps, CardGridProps };
 
 A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
 
-Docs: https://goozz.io/docs/components/game-map/
+Docs: https://www.goozz.io/docs/components/game-map/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-map`
 
@@ -8523,7 +8523,7 @@ export type { GameMapProps, MiniMapProps };
 
 The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it.
 
-Docs: https://goozz.io/docs/components/currency-bar/
+Docs: https://www.goozz.io/docs/components/currency-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/currency-bar`
 
@@ -8869,7 +8869,7 @@ export type { CurrencyBarProps };
 
 The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.
 
-Docs: https://goozz.io/docs/components/purchase-dialog/
+Docs: https://www.goozz.io/docs/components/purchase-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/purchase-dialog`
 
@@ -9380,7 +9380,7 @@ export type { PurchaseDialogProps };
 
 An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event.
 
-Docs: https://goozz.io/docs/components/shop/
+Docs: https://www.goozz.io/docs/components/shop/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/shop`
 
@@ -9903,7 +9903,7 @@ export type { ShopProps };
 
 A "Level up! Pick one" screen: a few perk cards pop in, the player chooses one and confirms. Rarity colours the card edge, upgrades show "Lv 2 → 3" or "New", and the game can offer rerolls and a skip. Cards are a row on wide containers and a vertical list on narrow ones. Controlled or uncontrolled, with radiogroup keyboard support.
 
-Docs: https://goozz.io/docs/components/perk-picker/
+Docs: https://www.goozz.io/docs/components/perk-picker/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/perk-picker`
 
@@ -10262,7 +10262,7 @@ export type { PerkPickerProps };
 
 Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times.
 
-Docs: https://goozz.io/docs/components/buff-bar/
+Docs: https://www.goozz.io/docs/components/buff-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/buff-bar`
 
@@ -10623,7 +10623,7 @@ export type { BuffBarProps };
 
 A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed.
 
-Docs: https://goozz.io/docs/components/skill-tree/
+Docs: https://www.goozz.io/docs/components/skill-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skill-tree`
 
@@ -11582,7 +11582,7 @@ export { SkillTree };
 
 A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
 
-Docs: https://goozz.io/docs/components/crafting/
+Docs: https://www.goozz.io/docs/components/crafting/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/crafting`
 
@@ -12021,7 +12021,7 @@ export type { CraftingProps };
 
 A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
 
-Docs: https://goozz.io/docs/components/order-board/
+Docs: https://www.goozz.io/docs/components/order-board/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/order-board`
 
@@ -12347,7 +12347,7 @@ export type { OrderBoardProps };
 
 A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
 
-Docs: https://goozz.io/docs/components/leaderboard/
+Docs: https://www.goozz.io/docs/components/leaderboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/leaderboard`
 
@@ -12698,7 +12698,7 @@ export type { LeaderboardProps };
 
 An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
 
-Docs: https://goozz.io/docs/components/dialogue-box/
+Docs: https://www.goozz.io/docs/components/dialogue-box/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialogue-box`
 
@@ -13083,7 +13083,7 @@ export type { DialogueBoxProps };
 
 A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2".
 
-Docs: https://goozz.io/docs/components/reward-reveal/
+Docs: https://www.goozz.io/docs/components/reward-reveal/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/reward-reveal`
 
@@ -13372,7 +13372,7 @@ export type { RewardRevealProps };
 
 The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
 
-Docs: https://goozz.io/docs/components/game-menu/
+Docs: https://www.goozz.io/docs/components/game-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-menu`
 
@@ -13809,7 +13809,7 @@ export type { GameMenuProps };
 
 Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration.
 
-Docs: https://goozz.io/docs/components/game-shell/
+Docs: https://www.goozz.io/docs/components/game-shell/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-shell`
 
@@ -14614,7 +14614,7 @@ export type { ShellLayer, ShellLayerKind };
 
 A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots.
 
-Docs: https://goozz.io/docs/components/plot-grid/
+Docs: https://www.goozz.io/docs/components/plot-grid/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/plot-grid`
 
@@ -15149,7 +15149,7 @@ export type { PlotGridProps };
 
 A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
 
-Docs: https://goozz.io/docs/components/growth-timer/
+Docs: https://www.goozz.io/docs/components/growth-timer/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/growth-timer`
 
@@ -15427,7 +15427,7 @@ export type { GrowthTimerProps };
 
 In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it.
 
-Docs: https://goozz.io/docs/components/day-clock/
+Docs: https://www.goozz.io/docs/components/day-clock/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/day-clock`
 
@@ -15974,7 +15974,7 @@ export type { DayClockProps, SeasonCalendarProps };
 
 Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
 
-Docs: https://goozz.io/docs/components/game-moments/
+Docs: https://www.goozz.io/docs/components/game-moments/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/moment-core`
 
@@ -16195,7 +16195,7 @@ export function momentStyle(scale?: number, style: React.CSSProperties = {}): Re
 
 Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
 
-Docs: https://goozz.io/docs/components/speed-lines/
+Docs: https://www.goozz.io/docs/components/speed-lines/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/speed-lines`
 
@@ -16318,7 +16318,7 @@ export function SpeedLines({ kind = "radial", count, speed, color, at, className
 
 A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
-Docs: https://goozz.io/docs/components/screen-flash/
+Docs: https://www.goozz.io/docs/components/screen-flash/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/screen-flash`
 
@@ -16408,7 +16408,7 @@ export function ScreenFlash({ at, width, peak, tone = "surface", className, styl
 
 A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
 
-Docs: https://goozz.io/docs/components/character-portrait/
+Docs: https://www.goozz.io/docs/components/character-portrait/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/character-portrait`
 
@@ -16622,7 +16622,7 @@ export function CharacterPortrait({
 
 A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
-Docs: https://goozz.io/docs/components/cut-in/
+Docs: https://www.goozz.io/docs/components/cut-in/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/cut-in`
 
@@ -16816,7 +16816,7 @@ export function CutIn({
 
 A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier.
 
-Docs: https://goozz.io/docs/components/combo-counter/
+Docs: https://www.goozz.io/docs/components/combo-counter/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/combo-counter`
 
@@ -16947,7 +16947,7 @@ export function ComboCounter({
 
 A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
 
-Docs: https://goozz.io/docs/components/scoreboard/
+Docs: https://www.goozz.io/docs/components/scoreboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/scoreboard`
 
@@ -17086,7 +17086,7 @@ export function Scoreboard({ home, away, separator = "–", live = false, classN
 
 A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
 
-Docs: https://goozz.io/docs/components/skill-charge/
+Docs: https://www.goozz.io/docs/components/skill-charge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skill-charge`
 
@@ -17265,7 +17265,7 @@ export function SkillCharge({
 
 A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
 
-Docs: https://goozz.io/docs/components/victory-banner/
+Docs: https://www.goozz.io/docs/components/victory-banner/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/victory-banner`
 
@@ -17494,7 +17494,7 @@ export function VictoryBanner({
 
 A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
 
-Docs: https://goozz.io/docs/components/quest-log/
+Docs: https://www.goozz.io/docs/components/quest-log/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/quest-log`
 
@@ -18015,7 +18015,7 @@ export type { QuestLogProps, QuestTrackerProps };
 
 A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge.
 
-Docs: https://goozz.io/docs/components/achievements/
+Docs: https://www.goozz.io/docs/components/achievements/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/achievements`
 
@@ -18357,7 +18357,7 @@ export type { AchievementsProps, AchievementToastLabels, AchievementToastOptions
 
 A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
 
-Docs: https://goozz.io/docs/components/daily-reward/
+Docs: https://www.goozz.io/docs/components/daily-reward/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/daily-reward`
 
@@ -18656,7 +18656,7 @@ export type { DailyRewardProps };
 
 Tactile 3D rotary dial for throttle, pump speed, frequency or mix controls. Supports vertical pointer/touch drag, mouse wheel, keyboard arrows and standardized pending, error and disabled states.
 
-Docs: https://goozz.io/docs/components/knob/
+Docs: https://www.goozz.io/docs/components/knob/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/knob`
 
@@ -19014,7 +19014,7 @@ export { Knob };
 
 Native SVG Goozz meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.
 
-Docs: https://goozz.io/docs/components/gauge/
+Docs: https://www.goozz.io/docs/components/gauge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/gauge`
 
@@ -19328,7 +19328,7 @@ export { Gauge };
 
 Glowing jewel status lamp and pill for live telemetry, valves, servers and simulation nodes. Uses distinct shapes alongside colour so states never rely on hue alone.
 
-Docs: https://goozz.io/docs/components/status-indicator/
+Docs: https://www.goozz.io/docs/components/status-indicator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/status-indicator`
 
@@ -19504,7 +19504,7 @@ export { StatusIndicator, DEFAULT_STATUS_LABELS };
 
 Zero-dependency native SVG time-series chart in a Goozz telemetry frame: multiple series, threshold lines, live streaming updates, pointer/keyboard scrubber tooltip and shared selectedId highlight.
 
-Docs: https://goozz.io/docs/components/time-series-chart/
+Docs: https://www.goozz.io/docs/components/time-series-chart/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/time-series-chart`
 
@@ -20012,7 +20012,7 @@ export { TimeSeriesChart };
 
 3D plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural GoozzSound click and keyboard/screen-reader DOM mirror.
 
-Docs: https://goozz.io/docs/components/spatial-button/
+Docs: https://www.goozz.io/docs/components/spatial-button/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-button`
 
@@ -20432,7 +20432,7 @@ export { SpatialButton };
 
 High-DPI 3D anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.
 
-Docs: https://goozz.io/docs/components/spatial-label/
+Docs: https://www.goozz.io/docs/components/spatial-label/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-label`
 
@@ -20788,7 +20788,7 @@ export { SpatialLabel };
 
 Sculpted 3D board for machine-mounted or beside-object telemetry and controls in WebGL, VR and AR scenes. Displays title, subtitle, tone-coded metrics, an optional close SpatialButton, child 3D controls mounted flush on its face, real depth occlusion and DOM accessibility mirroring.
 
-Docs: https://goozz.io/docs/components/spatial-panel/
+Docs: https://www.goozz.io/docs/components/spatial-panel/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-panel`
 
@@ -21289,7 +21289,7 @@ export { SpatialPanel };
 
 3D beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.
 
-Docs: https://goozz.io/docs/components/spatial-gauge/
+Docs: https://www.goozz.io/docs/components/spatial-gauge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gauge`
 
@@ -21743,7 +21743,7 @@ export { SpatialGauge };
 
 3D checkbox, the .gz-checkbox of the kit with real depth: a well in the surface that turns into a raised success block carrying the check mark. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror checkbox. Tactile plastic or Liquid Glass, coloured by the active Goozz palette.
 
-Docs: https://goozz.io/docs/components/spatial-checkbox/
+Docs: https://www.goozz.io/docs/components/spatial-checkbox/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-checkbox`
 
@@ -21946,7 +21946,7 @@ export { SpatialCheckbox };
 
 3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-switch/
+Docs: https://www.goozz.io/docs/components/spatial-switch/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-switch`
 
@@ -22197,7 +22197,7 @@ export { SpatialSwitch };
 
 3D radio group, the .gz-radio-group of the kit with real depth: round wells in a row or a column, one of which holds the success jewel. Press an option with the pointer, a touch or a controller ray; on the keyboard it is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-radio-group/
+Docs: https://www.goozz.io/docs/components/spatial-radio-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-radio-group`
 
@@ -22483,7 +22483,7 @@ export { SpatialRadioGroup, SpatialRadioGroupItem };
 
 3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-toggle-group/
+Docs: https://www.goozz.io/docs/components/spatial-toggle-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toggle-group`
 
@@ -22793,7 +22793,7 @@ export { SpatialToggleGroup, SpatialToggleGroupItem };
 
 3D slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to its jewel thumb. Drag the thumb or the track with the pointer, a touch or a controller ray; the keyboard steps it. With pending, error and disabled states. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-slider/
+Docs: https://www.goozz.io/docs/components/spatial-slider/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-slider`
 
@@ -23165,7 +23165,7 @@ export { SpatialSlider };
 
 3D input, the .gz-input of the kit cut into a 3D face: a well with its text, its caret and its selection painted on it, and a real text field behind it in the DOM. Press in it and type, drag to select, double click for a word. With invalid, disabled and read-only states. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-input/
+Docs: https://www.goozz.io/docs/components/spatial-input/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-input`
 
@@ -23293,7 +23293,7 @@ export { SpatialInput };
 
 3D textarea, textarea.gz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-textarea/
+Docs: https://www.goozz.io/docs/components/spatial-textarea/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-textarea`
 
@@ -23409,7 +23409,7 @@ export { SpatialTextarea };
 
 3D calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.
 
-Docs: https://goozz.io/docs/components/spatial-calendar/
+Docs: https://www.goozz.io/docs/components/spatial-calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-calendar`
 
@@ -24086,7 +24086,7 @@ export { SpatialCalendar };
 
 3D select, the `.gz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
 
-Docs: https://goozz.io/docs/components/spatial-select/
+Docs: https://www.goozz.io/docs/components/spatial-select/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-select`
 
@@ -24582,7 +24582,7 @@ export { SpatialSelect, SpatialSelectOption };
 
 3D knob, the `.gz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.
 
-Docs: https://goozz.io/docs/components/spatial-knob/
+Docs: https://www.goozz.io/docs/components/spatial-knob/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-knob`
 
@@ -25078,7 +25078,7 @@ export { SpatialKnob };
 
 3D time-series chart, the `.gz-chart` of the kit with real depth: a card board with the title and legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — grid, dashed thresholds, series lines, areas and end dots, the scrubber and the axis labels — with the scrub tooltip at the plot's top right. Press a pill to select its series; scrub by hovering or pressing the plot or by the arrow keys of its mirror node. Pending, error and empty states stand in for the plot.
 
-Docs: https://goozz.io/docs/components/spatial-time-series-chart/
+Docs: https://www.goozz.io/docs/components/spatial-time-series-chart/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-time-series-chart`
 
@@ -25936,7 +25936,7 @@ export { SpatialTimeSeriesChart };
 
 3D status indicator, the `.gz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`gz-status-ring`); a pending one spins. It reads to screen readers as `role="status"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.
 
-Docs: https://goozz.io/docs/components/spatial-status-indicator/
+Docs: https://www.goozz.io/docs/components/spatial-status-indicator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-status-indicator`
 
@@ -26293,7 +26293,7 @@ export { SpatialStatusIndicator };
 
 3D accordion, the `.gz-accordion` of the kit with real depth: rows stacked `--gz-space-3` apart on their 4px walls, each a board in `--gz-border-thick` and `--gz-radius-lg` with its trigger strip at the top and its content below. The open row's content unfolds on the rule's own `gz-unfold` and `gz-fold`, the rows below standing where the fold has reached, and the chevron turns from down to up on the rule's own transition. Single or multiple, collapsible or not, as Radix's root is.
 
-Docs: https://goozz.io/docs/components/spatial-accordion/
+Docs: https://www.goozz.io/docs/components/spatial-accordion/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-accordion`
 
@@ -26768,7 +26768,7 @@ export { SpatialAccordion };
 
 3D separator, the .gz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --gz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.
 
-Docs: https://goozz.io/docs/components/spatial-separator/
+Docs: https://www.goozz.io/docs/components/spatial-separator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-separator`
 
@@ -26987,7 +26987,7 @@ export { SpatialSeparator };
 
 3D dialog, the `.gz-dialog` of the kit with real depth: a framed board 440px wide, centred in the view, as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in (`gz-bounce-in`, on `--gz-motion-slow`) over a dimmed scene and drops away (`gz-drop-out`) when it closes. A press on the trigger opens it; the close control in its corner, Escape, or a press outside closes it. The board, its scrim, where it stands and how it is read are the floating layer's, from the rule.
 
-Docs: https://goozz.io/docs/components/spatial-dialog/
+Docs: https://www.goozz.io/docs/components/spatial-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialog`
 
@@ -27354,7 +27354,7 @@ export { SpatialDialog };
 
 3D sheet, the `.gz-sheet` of the kit with real depth: a framed board along an edge of the view — 400px across from a side, running the edge's whole length, the whole width from the top or the bottom edge — that slides in (`gz-slide-r`, `-l`, `-t` or `-b`, on `--gz-motion-slow` on `--gz-motion-ease-bounce`) and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber. A press on the trigger opens it; the close control, Escape, or a press outside closes it.
 
-Docs: https://goozz.io/docs/components/spatial-sheet/
+Docs: https://www.goozz.io/docs/components/spatial-sheet/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-sheet`
 
@@ -27646,7 +27646,7 @@ export { SpatialSheet };
 
 3D popover, the `.gz-popover` of the kit with real depth: a framed board 300px wide on a 3px outline — under Liquid Glass a clear pane with the glass rim and no arrow — that pops in (`gz-pop`, on `--gz-motion-base`) under the control that opens it, side bottom, align centre, 8px away, with an arrow of `--gz-outline` pointing at it, and fades out (`gz-fade-out`, on `--gz-motion-fast`) when it closes. Give it the one control and what the board holds, in design px of the room its rule keeps (useSpatialFrame): the board, its place beside the trigger, its arrow, how it is read and how it moves are the floating layer's, from the rule. It shows all of what it holds: `.gz-popover` scrolls nothing, so the board grows as tall as its content.
 
-Docs: https://goozz.io/docs/components/spatial-popover/
+Docs: https://www.goozz.io/docs/components/spatial-popover/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-popover`
 
@@ -27908,7 +27908,7 @@ export { SpatialPopover };
 
 3D tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.
 
-Docs: https://goozz.io/docs/components/spatial-tooltip/
+Docs: https://www.goozz.io/docs/components/spatial-tooltip/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tooltip`
 
@@ -28175,7 +28175,7 @@ export { SpatialTooltip };
 
 3D dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a highlight that lifts the row 2px on a 3px drop. The row parts are exported for the select.
 
-Docs: https://goozz.io/docs/components/spatial-dropdown-menu/
+Docs: https://www.goozz.io/docs/components/spatial-dropdown-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dropdown-menu`
 
@@ -29171,7 +29171,7 @@ export { MenuBoard };
 
 3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
 
-Docs: https://goozz.io/docs/components/spatial-alert/
+Docs: https://www.goozz.io/docs/components/spatial-alert/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-alert`
 
@@ -29455,7 +29455,7 @@ export { SpatialAlert };
 
 3D progress, the .gz-progress of the kit with real depth: a sunken tube in a thick outline, and in it a fill that springs to its value on --gz-motion-slow with ease-bounce while stripes roll across it. A full bar glints; a pending one narrows and sweeps the tube; an invalid one turns to danger behind a flush ring. It reads to screen readers as a progressbar on its SpatialA11yMirror. Under Liquid Glass the tube is a strip of tinted glass and the fill wears an inner light along its top edge.
 
-Docs: https://goozz.io/docs/components/spatial-progress/
+Docs: https://www.goozz.io/docs/components/spatial-progress/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-progress`
 
@@ -29818,7 +29818,7 @@ export { SpatialProgress };
 
 3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well in --gz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.
 
-Docs: https://goozz.io/docs/components/spatial-skeleton/
+Docs: https://www.goozz.io/docs/components/spatial-skeleton/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skeleton`
 
@@ -29994,7 +29994,7 @@ export { SpatialSkeleton };
 
 3D toast, the `.gz-toast` of the kit with real depth: a 360px board in the tint its kind sets (`--gz-tint-success`, `--gz-tint-info` for info and warning, `--gz-tint-danger` for error), with the kit's satin dome, its dark lip and its 6px drop. Say `toast("Rice is ripe")` or `toast.success`, `.info`, `.warning`, `.error`, `.loading`, and mount `<SpatialToaster />` once: it hangs the stack at the top of what the camera sees, the newest board in front, three shown and the rest waiting. A toast lasts 4s; resting the pointer on the stack expands it and pauses every timer.
 
-Docs: https://goozz.io/docs/components/spatial-toaster/
+Docs: https://www.goozz.io/docs/components/spatial-toaster/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toaster`
 
@@ -30514,7 +30514,7 @@ export { SpatialToaster, toast };
 
 3D table, the `.gz-table` of the kit with real depth: the board of `.gz-table-wrap` with a head strip 44px tall on the 2px outline rule, and the rows a window scrolls (`SpatialScroller`) while a `SpatialList` mounts only the ones it shows. A column that sorts carries the 2D sort button, cycling ascending → descending → off with its arrow swinging, shown on the active column only. The hovered and chosen tints of the rule lie over the board; a footer strip and a caption close it; a row that opens is a control of the mirror.
 
-Docs: https://goozz.io/docs/components/spatial-table/
+Docs: https://www.goozz.io/docs/components/spatial-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-table`
 
@@ -31233,7 +31233,7 @@ export { SpatialTable, SpatialTableSortButton };
 
 3D data table, the `.gz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `gz-rise`. The pager: the range, Rows per page, the page and the four steps.
 
-Docs: https://goozz.io/docs/components/spatial-data-table/
+Docs: https://www.goozz.io/docs/components/spatial-data-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-data-table`
 
@@ -32611,7 +32611,7 @@ export { SpatialDataTable };
 
 3D badge, the .gz-badge of the kit with real depth: a chip sized by its label in --gz-border-thin and --gz-radius-sm, its face the rule's own --face under the satin dome with the two inset lines of its box-shadow, and 3px of outline thrown under it. Under Liquid Glass it lies flat, cut --gz-radius-full: the tint of --face (deepened for the prominent set, --gz-glass-tint-info for info), the kit's sheen and rim, and the rule's soft drop behind it. A bouncing chip plays gz-bob, the rule's own shorthand.
 
-Docs: https://goozz.io/docs/components/spatial-badge/
+Docs: https://www.goozz.io/docs/components/spatial-badge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-badge`
 
@@ -32834,7 +32834,7 @@ export { SpatialBadge };
 
 3D avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in --gz-border-thick, standing on 4px of outline, with the picture fitted to the circle as the 2D img is (object-fit: cover). Until the picture is there, the fallback shows: the radial gem of --gz-secondary the rule paints, with the initials in --gz-secondary-text. Hovering leans the disc 6deg back and stands it 2px taller, on the rule's own transition. Under Liquid Glass the disc keeps its colour and floats on the glass token's shadow.
 
-Docs: https://goozz.io/docs/components/spatial-avatar/
+Docs: https://www.goozz.io/docs/components/spatial-avatar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-avatar`
 
@@ -33066,7 +33066,7 @@ export { SpatialAvatar };
 
 3D breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.
 
-Docs: https://goozz.io/docs/components/spatial-breadcrumb/
+Docs: https://www.goozz.io/docs/components/spatial-breadcrumb/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-breadcrumb`
 
@@ -33360,7 +33360,7 @@ export { SpatialBreadcrumb };
 
 3D pagination, the .gz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .gz-button--icon .gz-button--sm, outline until it is the page the user is on and then the primary face — on the --gz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.
 
-Docs: https://goozz.io/docs/components/spatial-pagination/
+Docs: https://www.goozz.io/docs/components/spatial-pagination/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-pagination`
 
@@ -33698,7 +33698,7 @@ export { SpatialPagination };
 
 3D tabs, the `.gz-tabs` of the kit with real depth: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one while the label rises onto it, and the panel coming in on the rule's `gz-rise`. The list is a window that scrolls along its row and hides its scrollbar, as the 2D one does. Press a trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-tabs/
+Docs: https://www.goozz.io/docs/components/spatial-tabs/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tabs`
 
@@ -34148,7 +34148,7 @@ export { SpatialTabs, SpatialTabsTrigger, SpatialTabsContent };
 
 3D display text, the .gz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for "LEVEL UP!" and "PERFECT!". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.
 
-Docs: https://goozz.io/docs/components/spatial-display-text/
+Docs: https://www.goozz.io/docs/components/spatial-display-text/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-display-text`
 
@@ -34318,7 +34318,7 @@ export { SpatialDisplayText };
 
 3D frame, the GoozzFrame of the kit in depth: it sets the clock time of every moment and time-driven piece beneath it, so a scene is drawn at one time, the same at every render. Give it a time from a slider, from a video frame, or from your own timeline. Its children are the moment pieces (the cut-in, the skill charge, the victory banner, the scoreboard's bump, the combo's pop), and any piece with its own `t` keeps it.
 
-Docs: https://goozz.io/docs/components/spatial-goozz-frame/
+Docs: https://www.goozz.io/docs/components/spatial-goozz-frame/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-goozz-frame`
 
@@ -34391,7 +34391,7 @@ export { SpatialGoozzFrame };
 
 3D game map, the `.gz-map` of the kit as a block you orbit: water inside its 3px outline on its outline band, with the regions in their dashed colour, the clouds of what is not discovered yet and the names; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, and the flag of a waypoint. Press a pin with the pointer, a touch or a controller ray. Drag the water to pan the map and wheel over it to zoom, as the 2D map does; the search, the filter chips, the zoom controls and the place sheet are on the board.
 
-Docs: https://goozz.io/docs/components/spatial-game-map/
+Docs: https://www.goozz.io/docs/components/spatial-game-map/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-map`
 
@@ -35851,7 +35851,7 @@ export { SpatialGameMap };
 
 3D item card, the `.gz-iteminfo` of the kit: the rarity wash fading into the surface under a 4px band of rarity, the icon in its sunken tile, the name with the ×n of a stack, the rarity chip and meta line, the sunken block of stats with the +/- the compare item gives them, and in the foot the value and the item's actions. `card` grows with its content, `compact` is the 260px card a tooltip shows, `panel` fills its container. Under Liquid Glass every variant is the glass board the rule makes of it.
 
-Docs: https://goozz.io/docs/components/spatial-item-info/
+Docs: https://www.goozz.io/docs/components/spatial-item-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-info`
 
@@ -36462,7 +36462,7 @@ export { SpatialItemInfo };
 
 3D character sheet, the `.gz-character` of the kit with real depth: the shared game board with the portrait on its radial stage, the level chip, the name and title with the rarity chip, the xp bar, the stat bars, the status chips, the description, the grid of attribute tiles with the +/- of the gear, the grid of equipment slots, each the `.gz-slot` tile, and the app's actions under the sheet, each the kit's own small button. `full` is the 460px sheet; `compact` the 300px one of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it.
 
-Docs: https://goozz.io/docs/components/spatial-character-info/
+Docs: https://www.goozz.io/docs/components/spatial-character-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-info`
 
@@ -37412,7 +37412,7 @@ export { SpatialCharacterInfo };
 
 The 2D perk picker drawn in depth: a title, a row of perk cards (a column when the board is narrow) with their rarity edges, level lines and bodies, and a foot of Skip, Reroll and Take it. A card is chosen by a press and raised under a reward ring; a press on the chosen card, or Enter on it, confirms it. On the DOM mirror the cards are one radiogroup of radios, and the arrow keys choose the next card.
 
-Docs: https://goozz.io/docs/components/spatial-perk-picker/
+Docs: https://www.goozz.io/docs/components/spatial-perk-picker/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-perk-picker`
 
@@ -37928,7 +37928,7 @@ export { SpatialPerkPicker };
 
 The 2D skill tree on the kit's surfaces: nodes on a grid (small, notable and keystone), lines between them lit when the prerequisite has a rank, a bar with the points, the branches and Reset all, and a details panel for the chosen node with its rank button, Refund, what it does and what it needs. Drag the stage to pan it and wheel over it to zoom about the pointer, or use the zoom buttons. Enter learns the focused node; the arrows walk the nodes.
 
-Docs: https://goozz.io/docs/components/spatial-skill-tree/
+Docs: https://www.goozz.io/docs/components/spatial-skill-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-tree`
 
@@ -39078,7 +39078,7 @@ export { SpatialSkillTree };
 
 3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.
 
-Docs: https://goozz.io/docs/components/spatial-buff-bar/
+Docs: https://www.goozz.io/docs/components/spatial-buff-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-buff-bar`
 
@@ -39453,7 +39453,7 @@ export { SpatialBuffBar };
 
 3D inventory, the `.gz-inventory` of the kit with real depth: the shared game board — the title and the used/capacity chip, the tools (category tabs in their sunken tray, search, sorts) over a grid of `.gz-slot` tiles: rarity wash, icon, stack count, corner chip and meter strip. A filled tile rises under the pointer; the chosen one stands in its reward ring. An item moves: a ghost follows the pointer and letting go swaps or merges the two slots. The grid is a list in a `SpatialScroller`, from the first row.
 
-Docs: https://goozz.io/docs/components/spatial-inventory/
+Docs: https://www.goozz.io/docs/components/spatial-inventory/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-inventory`
 
@@ -41185,7 +41185,7 @@ export { SpatialInventory, SpatialInventoryTools };
 
 3D collectible card, the `.gz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid — head, art window, type pill, abilities, flavour and foot — every length read against the card's own width, so one `size` (sm 160, md 240, lg 320 or a width) scales the whole card; the back is the primary slab, standing turned round. It flips on the rule's 520ms bounce and leans toward the pointer, its foil and glare following. An unowned card is the rule's sunken silhouette.
 
-Docs: https://goozz.io/docs/components/spatial-item-card/
+Docs: https://www.goozz.io/docs/components/spatial-item-card/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-card`
 
@@ -42262,7 +42262,7 @@ export { SpatialItemCard };
 
 3D gallery, the `.gz-gallery` of the kit with real depth: the shared game board with the title and the found/total bar in its head, the tools row the bag shows too (the group tabs and the search), and the grid, a list of card rows in a `SpatialScroller`, from the first row whatever the length. A card is the 2D `.gz-gallery__card`: rarity wash and edge, art, name, caption and reward badge; locked ones are the rule's silhouettes. Opening an entry shows the viewer on the dialog package's `SpatialDialog`, stepping prev and next over what opens.
 
-Docs: https://goozz.io/docs/components/spatial-gallery/
+Docs: https://www.goozz.io/docs/components/spatial-gallery/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gallery`
 
@@ -43513,7 +43513,7 @@ export { SpatialGallery };
 
 3D quest log: the player's quests. The Active tab holds the quests in progress and the ones complete and waiting to be claimed; the Completed tab holds the claimed and the failed ones. Press a quest to see its details: who gave it, its objectives with their bars, its rewards, its time left. Claim pays a complete quest, Track pins it for the HUD, and Abandon asks first, in a dialog, before it removes the quest. The game owns every quest and its status; the log draws them and reports what the player did.
 
-Docs: https://goozz.io/docs/components/spatial-quest-log/
+Docs: https://www.goozz.io/docs/components/spatial-quest-log/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-quest-log`
 
@@ -43968,7 +43968,7 @@ export { SpatialQuestLog };
 
 3D achievements: the badges the player can earn. The header counts the unlocked ones and their points, with a meter; a filter shows all, the unlocked, or the locked. Each badge has its medal and name; a locked one with a progress shows a bar of how far along it is, and a hidden one shows "???" until it is unlocked. Press a badge to see its details below the grid; press it again to close them. The game decides what is unlocked and how far each one has got.
 
-Docs: https://goozz.io/docs/components/spatial-achievements/
+Docs: https://www.goozz.io/docs/components/spatial-achievements/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-achievements`
 
@@ -44328,7 +44328,7 @@ export { SpatialAchievements };
 
 3D daily reward calendar, the .gz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.
 
-Docs: https://goozz.io/docs/components/spatial-daily-reward/
+Docs: https://www.goozz.io/docs/components/spatial-daily-reward/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-daily-reward`
 
@@ -44884,7 +44884,7 @@ export { SpatialDailyReward };
 
 The 2D plot grid on a tray: a tile in its state's face (empty, tilled, watered, planted, growing, ready, withered, or locked), a crop standing in it at its growth stage, and a growing plot's progress. A press is a click on a plot; a drag across plots paints them once on release; an item from a bag, dragged over a plot and released, is dropped on it. On the DOM mirror the plots are a group of buttons named as the 2D grid is, and the arrow keys move between them.
 
-Docs: https://goozz.io/docs/components/spatial-plot-grid/
+Docs: https://www.goozz.io/docs/components/spatial-plot-grid/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-plot-grid`
 
@@ -45481,7 +45481,7 @@ export { SpatialPlotGrid };
 
 3D growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says "Ready!" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.
 
-Docs: https://goozz.io/docs/components/spatial-growth-timer/
+Docs: https://www.goozz.io/docs/components/spatial-growth-timer/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-growth-timer`
 
@@ -45868,7 +45868,7 @@ export { SpatialGrowthTimer };
 
 3D day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.
 
-Docs: https://goozz.io/docs/components/spatial-day-clock/
+Docs: https://www.goozz.io/docs/components/spatial-day-clock/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-day-clock`
 
@@ -46155,7 +46155,7 @@ export { SpatialDayClock };
 
 3D season calendar, the kit's month grid for a season: four weeks of days by default, with today highlighted and the earlier days dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and title above, and the events of the selected day in a list under the grid. Press a day to select it; the list follows.
 
-Docs: https://goozz.io/docs/components/spatial-season-calendar/
+Docs: https://www.goozz.io/docs/components/spatial-season-calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-season-calendar`
 
@@ -46585,7 +46585,7 @@ export { SpatialSeasonCalendar };
 
 The 2D game shell on the kit's boards: the playable stage with a HUD over it, side panels (a sheet on the view's left or right edge, a bottom sheet on a narrow view) and a centred overlay (a dialog over a dimmed stage). Each panel and the overlay has its own open state. Escape closes the top layer, a layer that keeps Escape holds it, and focus goes back to the stage when the last layer closes. The layers are reported through onLayersChange, last one on top.
 
-Docs: https://goozz.io/docs/components/spatial-game-shell/
+Docs: https://www.goozz.io/docs/components/spatial-game-shell/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-shell`
 
@@ -47002,7 +47002,7 @@ export { SpatialGameShell };
 
 The 2D conversation box on the kit's board: one line typed out at a time, a speaker's name on a plate over the top edge, a portrait on the side, and the numbered choices (or a Next control) under the line. A press on the board finishes a line still typing and advances a finished one; a choice is chosen by a press, by Enter, or by its number. Under reduced motion the whole line shows at once. Every choice, Next and Skip is a control on the DOM mirror.
 
-Docs: https://goozz.io/docs/components/spatial-dialogue-box/
+Docs: https://www.goozz.io/docs/components/spatial-dialogue-box/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialogue-box`
 
@@ -47502,7 +47502,7 @@ export { SpatialDialogueBox };
 
 3D reward reveal, the .gz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.
 
-Docs: https://goozz.io/docs/components/spatial-reward-reveal/
+Docs: https://www.goozz.io/docs/components/spatial-reward-reveal/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-reward-reveal`
 
@@ -47887,7 +47887,7 @@ export { SpatialRewardReveal };
 
 The 2D pause menu on the kit's dialog board: a column of big buttons (Resume, Settings, Save, Quit), an item with a question asks first, and the settings view holds rows built from data: a slider, a switch, a select or a segmented control, grouped into sections and shown as tabs when they are wide enough. Its open state is the app's. Escape goes back a step, then closes; with escapeToOpen a closed menu opens on Escape.
 
-Docs: https://goozz.io/docs/components/spatial-game-menu/
+Docs: https://www.goozz.io/docs/components/spatial-game-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-menu`
 
@@ -48451,7 +48451,7 @@ export { SpatialGameMenu };
 
 3D game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.
 
-Docs: https://goozz.io/docs/components/spatial-game-moments/
+Docs: https://www.goozz.io/docs/components/spatial-game-moments/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-moments`
 
@@ -48586,7 +48586,7 @@ export { SpatialGameMoments };
 
 3D cut-in, the .gz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.
 
-Docs: https://goozz.io/docs/components/spatial-cut-in/
+Docs: https://www.goozz.io/docs/components/spatial-cut-in/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-cut-in`
 
@@ -48810,7 +48810,7 @@ export { SpatialCutIn };
 
 3D skill charge, the .gz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://goozz.io/docs/components/spatial-skill-charge/
+Docs: https://www.goozz.io/docs/components/spatial-skill-charge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-charge`
 
@@ -49042,7 +49042,7 @@ export { SpatialSkillCharge };
 
 3D victory banner, the .gz-banner of the kit: each letter of the text is display text, popping in one after another from `at` (0.06 s apart by default), rising, tilting and bobbing as the letter motion says, alternating the surface and reward faces. Behind them a burst of 90 outlined paper bits (the kit's confetti) launches from the bottom corners, flies up and falls off the view. Its children sit in a slot under the letters, popping in 0.45 s after `at`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://goozz.io/docs/components/spatial-victory-banner/
+Docs: https://www.goozz.io/docs/components/spatial-victory-banner/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-victory-banner`
 
@@ -49253,7 +49253,7 @@ export { SpatialVictoryBanner };
 
 3D combo counter, the .gz-combo of the kit: a raised badge that reads the label and the count (COMBO ×3), at 1.1em of the root size, in primary from three hits up and secondary below. Each time the count rises it pops from 40% to full size over a third of a second, as counterScale says from its clock. It draws nothing at zero unless you ask for it. It is a world piece: place it with position, or in a box of a surface.
 
-Docs: https://goozz.io/docs/components/spatial-combo-counter/
+Docs: https://www.goozz.io/docs/components/spatial-combo-counter/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-combo-counter`
 
@@ -49385,7 +49385,7 @@ export { SpatialComboCounter };
 
 3D scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.
 
-Docs: https://goozz.io/docs/components/spatial-scoreboard/
+Docs: https://www.goozz.io/docs/components/spatial-scoreboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-scoreboard`
 
@@ -49576,7 +49576,7 @@ export { SpatialScoreboard };
 
 3D character portrait, the face of a character as the character sheet shows it: a big round head with cheeks and simple eyes, one of four moods, one of five toppers (ears, a sprout, a beanie, a cap), and its colours from the palette or your own. Framed, it sits in a round plastic badge. It is static art: it does not press and it does not move.
 
-Docs: https://goozz.io/docs/components/spatial-character-portrait/
+Docs: https://www.goozz.io/docs/components/spatial-character-portrait/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-portrait`
 
@@ -49752,7 +49752,7 @@ export { SpatialCharacterPortrait };
 
 3D speed lines, the .gz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.
 
-Docs: https://goozz.io/docs/components/spatial-speed-lines/
+Docs: https://www.goozz.io/docs/components/spatial-speed-lines/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-speed-lines`
 
@@ -49884,7 +49884,7 @@ export { SpatialSpeedLines };
 
 3D screen flash, the .gz-flash of the kit: a full-frame wash that peaks at each clock time in `at` and fades over `width` seconds either side, in the surface top colour lightened toward white, or in the reward colour for the reward tone. One plane on a moment layer in front of the camera, its opacity the flash's own curve of the clock. It draws nothing between its peaks, and nothing under reduced motion. In a WebXR session its peak is halved.
 
-Docs: https://goozz.io/docs/components/spatial-screen-flash/
+Docs: https://www.goozz.io/docs/components/spatial-screen-flash/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-screen-flash`
 
@@ -50011,7 +50011,7 @@ export { SpatialScreenFlash };
 
 3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
 
-Docs: https://goozz.io/docs/components/spatial-currency-bar/
+Docs: https://www.goozz.io/docs/components/spatial-currency-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-currency-bar`
 
@@ -50393,7 +50393,7 @@ export { SpatialCurrencyBar };
 
 3D shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.
 
-Docs: https://goozz.io/docs/components/spatial-shop/
+Docs: https://www.goozz.io/docs/components/spatial-shop/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-shop`
 
@@ -50846,7 +50846,7 @@ export { SpatialShop };
 
 3D purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.
 
-Docs: https://goozz.io/docs/components/spatial-purchase-dialog/
+Docs: https://www.goozz.io/docs/components/spatial-purchase-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-purchase-dialog`
 
@@ -51501,7 +51501,7 @@ export { SpatialPurchaseDialog };
 
 The 2D crafting workbench on the kit's surfaces: a recipe book (a search box, category tabs, and the recipes in a list where a locked recipe shows its reason) beside a bench (the picked recipe, its ingredients with have and need, what it makes and how long it takes, a quantity stepper capped at what the player can make, and Craft). Under them a queue of running jobs, each with a progress bar, a timer and Collect when it is done. The game owns the inventory and the queue.
 
-Docs: https://goozz.io/docs/components/spatial-crafting/
+Docs: https://www.goozz.io/docs/components/spatial-crafting/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-crafting`
 
@@ -52264,7 +52264,7 @@ export { SpatialCrafting };
 
 3D order board, the .gz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.
 
-Docs: https://goozz.io/docs/components/spatial-order-board/
+Docs: https://www.goozz.io/docs/components/spatial-order-board/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-order-board`
 
@@ -52928,7 +52928,7 @@ export { SpatialOrderBoard };
 
 3D leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.
 
-Docs: https://goozz.io/docs/components/spatial-leaderboard/
+Docs: https://www.goozz.io/docs/components/spatial-leaderboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-leaderboard`
 
@@ -53322,7 +53322,7 @@ export { SpatialLeaderboard };
 
 A snug tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.
 
-Docs: https://goozz.io/docs/components/spatial-tree/
+Docs: https://www.goozz.io/docs/components/spatial-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tree`
 
@@ -53465,7 +53465,7 @@ export { SpatialTree };
 
 A keyframed camera as a kit piece. Each key says where the camera stands, what it looks at and how wide it sees at time `at`; between keys all three ease with the kit's in-out curve. A portrait canvas pulls the camera back 1.55 times and adds 14 degrees of field of view, and shake impulses add a short wobble. The camera is a function of time alone, so the same frame always draws the same shot. It renders nothing: it assigns the canvas camera on every render, so the orbit controls must be off while it runs.
 
-Docs: https://goozz.io/docs/components/spatial-camera-path/
+Docs: https://www.goozz.io/docs/components/spatial-camera-path/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-camera-path`
 

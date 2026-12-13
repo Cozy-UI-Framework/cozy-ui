@@ -2,7 +2,7 @@
 
 3D day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.
 
-Docs: https://goozz.io/docs/components/spatial-day-clock/
+Docs: https://www.goozz.io/docs/components/spatial-day-clock/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-day-clock`
 

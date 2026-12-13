@@ -2,7 +2,7 @@
 
 3D avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in --gz-border-thick, standing on 4px of outline, with the picture fitted to the circle as the 2D img is (object-fit: cover). Until the picture is there, the fallback shows: the radial gem of --gz-secondary the rule paints, with the initials in --gz-secondary-text. Hovering leans the disc 6deg back and stands it 2px taller, on the rule's own transition. Under Liquid Glass the disc keeps its colour and floats on the glass token's shadow.
 
-Docs: https://goozz.io/docs/components/spatial-avatar/
+Docs: https://www.goozz.io/docs/components/spatial-avatar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-avatar`
 

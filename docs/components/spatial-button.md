@@ -2,7 +2,7 @@
 
 3D plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural GoozzSound click and keyboard/screen-reader DOM mirror.
 
-Docs: https://goozz.io/docs/components/spatial-button/
+Docs: https://www.goozz.io/docs/components/spatial-button/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-button`
 

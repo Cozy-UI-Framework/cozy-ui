@@ -2,7 +2,7 @@
 
 A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier.
 
-Docs: https://goozz.io/docs/components/combo-counter/
+Docs: https://www.goozz.io/docs/components/combo-counter/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/combo-counter`
 

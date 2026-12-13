@@ -2,7 +2,7 @@
 
 3D input, the .gz-input of the kit cut into a 3D face: a well with its text, its caret and its selection painted on it, and a real text field behind it in the DOM. Press in it and type, drag to select, double click for a word. With invalid, disabled and read-only states. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-input/
+Docs: https://www.goozz.io/docs/components/spatial-input/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-input`
 

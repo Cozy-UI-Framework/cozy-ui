@@ -189,4 +189,4 @@ export default function TinyFarm() {
 }
 ```
 
-Docs: https://goozz.io/demos/tiny-farm/
+Docs: https://www.goozz.io/demos/tiny-farm/

@@ -2,7 +2,7 @@
 
 Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
 
-[**Plastic**Toys you can press.](https://goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://goozz.io/docs/materials/#paper)
+[**Plastic**Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
 
 ## Turn it on
 
@@ -130,7 +130,7 @@ Lower values make the glass clearer but can drop text contrast; run your colours
 
 ### 3D, VR & AR (Goozz Spatial)
 
-[Goozz Spatial](https://goozz.io/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://goozz.io/demos/pump-station/) playground.
+[Goozz Spatial](https://www.goozz.io/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://www.goozz.io/demos/pump-station/) playground.
 
 ## Paper
 
@@ -145,7 +145,7 @@ data-material="paper"
 3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
 4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
 5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
-6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://goozz.io/docs/materials/#paper-motion)).
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#paper-motion)).
 
 ### Anatomy
 
@@ -269,4 +269,4 @@ The same part, in each material:
 
 - ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
-Docs: https://goozz.io/docs/materials/
+Docs: https://www.goozz.io/docs/materials/

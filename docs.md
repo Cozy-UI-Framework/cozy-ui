@@ -16,10 +16,10 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
-- **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://goozz.io/docs/sound/).
+- **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://www.goozz.io/docs/sound/).
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
-- The class names map one-to-one to [Unity UI Toolkit (USS)](https://goozz.io/docs/unity/), for games that share the look across web and native engines.
+- The class names map one-to-one to [Unity UI Toolkit (USS)](https://www.goozz.io/docs/unity/), for games that share the look across web and native engines.
 
 Goozz UI is open source under the MIT license: use it in any project, commercial or not.
 
-Docs: https://goozz.io/docs/
+Docs: https://www.goozz.io/docs/

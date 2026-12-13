@@ -2,7 +2,7 @@
 
 Big, chunky outlined lettering for titles, callouts and game moments: the kit's font at its heaviest, an outline in the palette's outline colour and a solid wall under it, like a toy block.
 
-Docs: https://goozz.io/docs/components/display-text/
+Docs: https://www.goozz.io/docs/components/display-text/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/display-text`
 

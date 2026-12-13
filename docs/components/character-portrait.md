@@ -2,7 +2,7 @@
 
 A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
 
-Docs: https://goozz.io/docs/components/character-portrait/
+Docs: https://www.goozz.io/docs/components/character-portrait/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/character-portrait`
 

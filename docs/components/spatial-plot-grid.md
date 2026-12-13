@@ -2,7 +2,7 @@
 
 The 2D plot grid on a tray: a tile in its state's face (empty, tilled, watered, planted, growing, ready, withered, or locked), a crop standing in it at its growth stage, and a growing plot's progress. A press is a click on a plot; a drag across plots paints them once on release; an item from a bag, dragged over a plot and released, is dropped on it. On the DOM mirror the plots are a group of buttons named as the 2D grid is, and the arrow keys move between them.
 
-Docs: https://goozz.io/docs/components/spatial-plot-grid/
+Docs: https://www.goozz.io/docs/components/spatial-plot-grid/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-plot-grid`
 

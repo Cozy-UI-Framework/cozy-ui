@@ -508,4 +508,4 @@ export default function Demo() {
 }
 ```
 
-Docs: https://goozz.io/demos/pump-station/
+Docs: https://www.goozz.io/demos/pump-station/

@@ -2,7 +2,7 @@
 
 3D character portrait, the face of a character as the character sheet shows it: a big round head with cheeks and simple eyes, one of four moods, one of five toppers (ears, a sprout, a beanie, a cap), and its colours from the palette or your own. Framed, it sits in a round plastic badge. It is static art: it does not press and it does not move.
 
-Docs: https://goozz.io/docs/components/spatial-character-portrait/
+Docs: https://www.goozz.io/docs/components/spatial-character-portrait/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-portrait`
 

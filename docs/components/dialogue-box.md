@@ -2,7 +2,7 @@
 
 An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
 
-Docs: https://goozz.io/docs/components/dialogue-box/
+Docs: https://www.goozz.io/docs/components/dialogue-box/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialogue-box`
 

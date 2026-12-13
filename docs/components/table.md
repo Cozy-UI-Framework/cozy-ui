@@ -2,7 +2,7 @@
 
 A plain, semantic table on a board: grey sentence-case headers, no header band, no zebra rows, numbers right-aligned.
 
-Docs: https://goozz.io/docs/components/table/
+Docs: https://www.goozz.io/docs/components/table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/table`
 

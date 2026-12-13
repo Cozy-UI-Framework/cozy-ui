@@ -121,4 +121,4 @@ export default function VillageHud() {
 }
 ```
 
-Docs: https://goozz.io/blocks/village-hud/
+Docs: https://www.goozz.io/blocks/village-hud/

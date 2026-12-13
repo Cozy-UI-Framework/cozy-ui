@@ -2,7 +2,7 @@
 
 3D separator, the .gz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --gz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.
 
-Docs: https://goozz.io/docs/components/spatial-separator/
+Docs: https://www.goozz.io/docs/components/spatial-separator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-separator`
 

@@ -2,7 +2,7 @@
 
 3D skill charge, the .gz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://goozz.io/docs/components/spatial-skill-charge/
+Docs: https://www.goozz.io/docs/components/spatial-skill-charge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-charge`
 

@@ -2,7 +2,7 @@
 
 3D speed lines, the .gz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.
 
-Docs: https://goozz.io/docs/components/spatial-speed-lines/
+Docs: https://www.goozz.io/docs/components/spatial-speed-lines/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-speed-lines`
 

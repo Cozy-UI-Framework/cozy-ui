@@ -2,7 +2,7 @@
 
 A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones.
 
-Docs: https://goozz.io/docs/components/sheet/
+Docs: https://www.goozz.io/docs/components/sheet/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/sheet`
 

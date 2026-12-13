@@ -89,4 +89,4 @@ export default function VillageShop() {
 }
 ```
 
-Docs: https://goozz.io/blocks/village-shop/
+Docs: https://www.goozz.io/blocks/village-shop/

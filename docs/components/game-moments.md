@@ -2,7 +2,7 @@
 
 Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
 
-Docs: https://goozz.io/docs/components/game-moments/
+Docs: https://www.goozz.io/docs/components/game-moments/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/moment-core`
 

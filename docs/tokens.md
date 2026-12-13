@@ -1,6 +1,6 @@
 # Tokens
 
-One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://goozz.io/docs/palettes/).
+One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://www.goozz.io/docs/palettes/).
 
 ## Radius
 
@@ -137,4 +137,4 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 | `--gz-paper-cta-contrast` | `6` | label on a pencilled CTA: WCAG ratio the painter solves for (AA is 4.5, specks lighten the face) |
 | `--gz-paper-label-floor` | `5` | 3D: no texel under a label gets worse than this ratio |
 
-Docs: https://goozz.io/docs/tokens/
+Docs: https://www.goozz.io/docs/tokens/

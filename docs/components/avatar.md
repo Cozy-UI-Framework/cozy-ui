@@ -2,7 +2,7 @@
 
 Round token with a wall. Tilts on hover.
 
-Docs: https://goozz.io/docs/components/avatar/
+Docs: https://www.goozz.io/docs/components/avatar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/avatar`
 

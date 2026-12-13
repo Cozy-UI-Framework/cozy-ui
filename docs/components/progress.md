@@ -2,7 +2,7 @@
 
 A rounded tube that fills with a springy ease and rolling stripes. It glints when full.
 
-Docs: https://goozz.io/docs/components/progress/
+Docs: https://www.goozz.io/docs/components/progress/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/progress`
 

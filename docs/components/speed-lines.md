@@ -2,7 +2,7 @@
 
 Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
 
-Docs: https://goozz.io/docs/components/speed-lines/
+Docs: https://www.goozz.io/docs/components/speed-lines/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/speed-lines`
 

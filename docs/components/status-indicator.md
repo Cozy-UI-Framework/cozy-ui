@@ -2,7 +2,7 @@
 
 Glowing jewel status lamp and pill for live telemetry, valves, servers and simulation nodes. Uses distinct shapes alongside colour so states never rely on hue alone.
 
-Docs: https://goozz.io/docs/components/status-indicator/
+Docs: https://www.goozz.io/docs/components/status-indicator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/status-indicator`
 

@@ -2,7 +2,7 @@
 
 A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
 
-Docs: https://goozz.io/docs/components/daily-reward/
+Docs: https://www.goozz.io/docs/components/daily-reward/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/daily-reward`
 

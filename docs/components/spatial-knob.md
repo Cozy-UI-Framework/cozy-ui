@@ -2,7 +2,7 @@
 
 3D knob, the `.gz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.
 
-Docs: https://goozz.io/docs/components/spatial-knob/
+Docs: https://www.goozz.io/docs/components/spatial-knob/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-knob`
 

@@ -2,7 +2,7 @@
 
 The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel.
 
-Docs: https://goozz.io/docs/components/item-info/
+Docs: https://www.goozz.io/docs/components/item-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/item-info`
 

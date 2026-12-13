@@ -2,7 +2,7 @@
 
 3D tabs, the `.gz-tabs` of the kit with real depth: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one while the label rises onto it, and the panel coming in on the rule's `gz-rise`. The list is a window that scrolls along its row and hides its scrollbar, as the 2D one does. Press a trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-tabs/
+Docs: https://www.goozz.io/docs/components/spatial-tabs/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tabs`
 

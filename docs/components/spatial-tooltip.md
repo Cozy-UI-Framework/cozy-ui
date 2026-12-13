@@ -2,7 +2,7 @@
 
 3D tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.
 
-Docs: https://goozz.io/docs/components/spatial-tooltip/
+Docs: https://www.goozz.io/docs/components/spatial-tooltip/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tooltip`
 

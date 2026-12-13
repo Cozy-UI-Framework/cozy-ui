@@ -2,7 +2,7 @@
 
 A little hanging tag that swings into place.
 
-Docs: https://goozz.io/docs/components/tooltip/
+Docs: https://www.goozz.io/docs/components/tooltip/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/tooltip`
 

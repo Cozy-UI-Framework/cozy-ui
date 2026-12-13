@@ -2,7 +2,7 @@
 
 The 2D pause menu on the kit's dialog board: a column of big buttons (Resume, Settings, Save, Quit), an item with a question asks first, and the settings view holds rows built from data: a slider, a switch, a select or a segmented control, grouped into sections and shown as tabs when they are wide enough. Its open state is the app's. Escape goes back a step, then closes; with escapeToOpen a closed menu opens on Escape.
 
-Docs: https://goozz.io/docs/components/spatial-game-menu/
+Docs: https://www.goozz.io/docs/components/spatial-game-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-menu`
 

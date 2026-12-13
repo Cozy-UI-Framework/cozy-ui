@@ -2,7 +2,7 @@
 
 3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
 
-Docs: https://goozz.io/docs/components/spatial-currency-bar/
+Docs: https://www.goozz.io/docs/components/spatial-currency-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-currency-bar`
 

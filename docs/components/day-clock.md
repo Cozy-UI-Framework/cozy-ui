@@ -2,7 +2,7 @@
 
 In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it.
 
-Docs: https://goozz.io/docs/components/day-clock/
+Docs: https://www.goozz.io/docs/components/day-clock/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/day-clock`
 

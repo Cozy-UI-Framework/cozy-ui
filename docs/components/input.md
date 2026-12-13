@@ -2,7 +2,7 @@
 
 A text field carved into the surface: the opposite of a button, it sinks in.
 
-Docs: https://goozz.io/docs/components/input/
+Docs: https://www.goozz.io/docs/components/input/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/input`
 

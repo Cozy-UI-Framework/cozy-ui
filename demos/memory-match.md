@@ -132,4 +132,4 @@ export default function MemoryMatch() {
 }
 ```
 
-Docs: https://goozz.io/demos/memory-match/
+Docs: https://www.goozz.io/demos/memory-match/

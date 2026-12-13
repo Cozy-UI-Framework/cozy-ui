@@ -2,7 +2,7 @@
 
 A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.
 
-Docs: https://goozz.io/docs/components/button/
+Docs: https://www.goozz.io/docs/components/button/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/button`
 

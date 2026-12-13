@@ -2,7 +2,7 @@
 
 3D data table, the `.gz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `gz-rise`. The pager: the range, Rows per page, the page and the four steps.
 
-Docs: https://goozz.io/docs/components/spatial-data-table/
+Docs: https://www.goozz.io/docs/components/spatial-data-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-data-table`
 

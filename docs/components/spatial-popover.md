@@ -2,7 +2,7 @@
 
 3D popover, the `.gz-popover` of the kit with real depth: a framed board 300px wide on a 3px outline — under Liquid Glass a clear pane with the glass rim and no arrow — that pops in (`gz-pop`, on `--gz-motion-base`) under the control that opens it, side bottom, align centre, 8px away, with an arrow of `--gz-outline` pointing at it, and fades out (`gz-fade-out`, on `--gz-motion-fast`) when it closes. Give it the one control and what the board holds, in design px of the room its rule keeps (useSpatialFrame): the board, its place beside the trigger, its arrow, how it is read and how it moves are the floating layer's, from the rule. It shows all of what it holds: `.gz-popover` scrolls nothing, so the board grows as tall as its content.
 
-Docs: https://goozz.io/docs/components/spatial-popover/
+Docs: https://www.goozz.io/docs/components/spatial-popover/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-popover`
 

@@ -2,7 +2,7 @@
 
 Groove and marble thumbs. Supports one value or a range.
 
-Docs: https://goozz.io/docs/components/slider/
+Docs: https://www.goozz.io/docs/components/slider/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/slider`
 

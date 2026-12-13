@@ -2,7 +2,7 @@
 
 A thick paper board with a wall and a soft contact shadow.
 
-Docs: https://goozz.io/docs/components/card/
+Docs: https://www.goozz.io/docs/components/card/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/card`
 

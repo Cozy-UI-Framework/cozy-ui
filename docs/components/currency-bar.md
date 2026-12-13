@@ -2,7 +2,7 @@
 
 The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it.
 
-Docs: https://goozz.io/docs/components/currency-bar/
+Docs: https://www.goozz.io/docs/components/currency-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/currency-bar`
 

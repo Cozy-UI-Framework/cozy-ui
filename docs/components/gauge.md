@@ -2,7 +2,7 @@
 
 Native SVG Goozz meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.
 
-Docs: https://goozz.io/docs/components/gauge/
+Docs: https://www.goozz.io/docs/components/gauge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/gauge`
 

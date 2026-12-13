@@ -2,7 +2,7 @@
 
 Small raised chips for status and counts.
 
-Docs: https://goozz.io/docs/components/badge/
+Docs: https://www.goozz.io/docs/components/badge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/badge`
 

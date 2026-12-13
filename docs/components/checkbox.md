@@ -2,7 +2,7 @@
 
 Ticks with a little jelly wobble and a stamped check mark.
 
-Docs: https://goozz.io/docs/components/checkbox/
+Docs: https://www.goozz.io/docs/components/checkbox/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/checkbox`
 

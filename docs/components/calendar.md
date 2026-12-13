@@ -2,7 +2,7 @@
 
 A board of date tiles. Pick one day or a range; marked days get a dot. Full keyboard support and no date library.
 
-Docs: https://goozz.io/docs/components/calendar/
+Docs: https://www.goozz.io/docs/components/calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/calendar`
 

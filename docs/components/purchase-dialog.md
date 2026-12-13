@@ -2,7 +2,7 @@
 
 The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.
 
-Docs: https://goozz.io/docs/components/purchase-dialog/
+Docs: https://www.goozz.io/docs/components/purchase-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/purchase-dialog`
 

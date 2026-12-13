@@ -2,7 +2,7 @@
 
 A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
 
-Docs: https://goozz.io/docs/components/order-board/
+Docs: https://www.goozz.io/docs/components/order-board/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/order-board`
 

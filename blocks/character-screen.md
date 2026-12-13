@@ -103,4 +103,4 @@ export default function CharacterScreen() {
 }
 ```
 
-Docs: https://goozz.io/blocks/character-screen/
+Docs: https://www.goozz.io/blocks/character-screen/

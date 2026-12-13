@@ -56,4 +56,4 @@ Keyframes animate the individual `translate`, `scale` and `rotate` properties, s
 }
 ```
 
-Docs: https://goozz.io/docs/motion/
+Docs: https://www.goozz.io/docs/motion/

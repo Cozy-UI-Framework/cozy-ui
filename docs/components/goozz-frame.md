@@ -2,7 +2,7 @@
 
 Draws the kit one frame at a time, for video and capture (Remotion, a canvas recorder, a server render). It gives every piece inside one clock in seconds and switches off the kit's wall-clock transitions and animations, so the same frame always draws the same picture.
 
-Docs: https://goozz.io/docs/components/goozz-frame/
+Docs: https://www.goozz.io/docs/components/goozz-frame/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/goozz-frame`
 

@@ -2,7 +2,7 @@
 
 3D frame, the GoozzFrame of the kit in depth: it sets the clock time of every moment and time-driven piece beneath it, so a scene is drawn at one time, the same at every render. Give it a time from a slider, from a video frame, or from your own timeline. Its children are the moment pieces (the cut-in, the skill charge, the victory banner, the scoreboard's bump, the combo's pop), and any piece with its own `t` keeps it.
 
-Docs: https://goozz.io/docs/components/spatial-goozz-frame/
+Docs: https://www.goozz.io/docs/components/spatial-goozz-frame/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-goozz-frame`
 

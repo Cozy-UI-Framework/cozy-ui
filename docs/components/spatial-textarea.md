@@ -2,7 +2,7 @@
 
 3D textarea, textarea.gz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-textarea/
+Docs: https://www.goozz.io/docs/components/spatial-textarea/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-textarea`
 

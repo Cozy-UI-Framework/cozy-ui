@@ -2,7 +2,7 @@
 
 3D radio group, the .gz-radio-group of the kit with real depth: round wells in a row or a column, one of which holds the success jewel. Press an option with the pointer, a touch or a controller ray; on the keyboard it is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.
 
-Docs: https://goozz.io/docs/components/spatial-radio-group/
+Docs: https://www.goozz.io/docs/components/spatial-radio-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-radio-group`
 

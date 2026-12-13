@@ -2,7 +2,7 @@
 
 A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.
 
-Docs: https://goozz.io/docs/components/data-table/
+Docs: https://www.goozz.io/docs/components/data-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/data-table`
 

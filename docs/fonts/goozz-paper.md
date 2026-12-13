@@ -4,7 +4,7 @@ An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is se
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 
-[Download the family (.zip)](https://goozz.io/fonts/goozz-paper.zip)[All fonts](https://goozz.io/docs/fonts/)
+[Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
 The zip has every weight as TTF and WOFF2, and the licence (19 files).
 
@@ -586,7 +586,7 @@ fonts.css:
 ```css
 @font-face {
   font-family: "Goozz Paper";
-  src: url("https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2") format("woff2");
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -594,7 +594,7 @@ fonts.css:
 
 @font-face {
   font-family: "Goozz Paper";
-  src: url("https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -605,23 +605,23 @@ body {
 }
 ```
 
-To serve them yourself, download the zip and copy the WOFF2 files next to your CSS; the same rules work with your own path in place of `https://goozz.io/fonts/goozz-paper`.
+To serve them yourself, download the zip and copy the WOFF2 files next to your CSS; the same rules work with your own path in place of `https://www.goozz.io/fonts/goozz-paper`.
 
 ## Downloads
 
 | Weight | Name | TTF | WOFF2 |
 |---|---|---|---|
-| 100 | Thin | [GoozzPaper-Thin.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Thin.ttf) | [GoozzPaper-Thin.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Thin.woff2) |
-| 200 | ExtraLight | [GoozzPaper-ExtraLight.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.ttf) | [GoozzPaper-ExtraLight.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.woff2) |
-| 300 | Light | [GoozzPaper-Light.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Light.ttf) | [GoozzPaper-Light.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Light.woff2) |
-| 400 | Regular | [GoozzPaper-Regular.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.ttf) | [GoozzPaper-Regular.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2) |
-| 500 | Medium | [GoozzPaper-Medium.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Medium.ttf) | [GoozzPaper-Medium.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Medium.woff2) |
-| 600 | SemiBold | [GoozzPaper-SemiBold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.ttf) | [GoozzPaper-SemiBold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.woff2) |
-| 700 | Bold | [GoozzPaper-Bold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
-| 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
-| 900 | Black | [GoozzPaper-Black.ttf](https://goozz.io/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://goozz.io/fonts/goozz-paper/GoozzPaper-Black.woff2) |
+| 100 | Thin | [GoozzPaper-Thin.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Thin.ttf) | [GoozzPaper-Thin.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Thin.woff2) |
+| 200 | ExtraLight | [GoozzPaper-ExtraLight.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.ttf) | [GoozzPaper-ExtraLight.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLight.woff2) |
+| 300 | Light | [GoozzPaper-Light.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Light.ttf) | [GoozzPaper-Light.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Light.woff2) |
+| 400 | Regular | [GoozzPaper-Regular.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.ttf) | [GoozzPaper-Regular.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Regular.woff2) |
+| 500 | Medium | [GoozzPaper-Medium.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Medium.ttf) | [GoozzPaper-Medium.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Medium.woff2) |
+| 600 | SemiBold | [GoozzPaper-SemiBold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.ttf) | [GoozzPaper-SemiBold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBold.woff2) |
+| 700 | Bold | [GoozzPaper-Bold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
+| 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
+| 900 | Black | [GoozzPaper-Black.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.woff2) |
 
-[Download everything (.zip)](https://goozz.io/fonts/goozz-paper.zip)
+[Download everything (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)
 
 ## Licence
 
@@ -632,6 +632,6 @@ Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open
 - You may modify it, but a modified version must not use the Reserved Font Name “Goozz Paper”.
 - The font may not be sold on its own.
 
-This is a short summary; the licence text is what applies: [OFL.txt](https://goozz.io/fonts/goozz-paper/OFL.txt).
+This is a short summary; the licence text is what applies: [OFL.txt](https://www.goozz.io/fonts/goozz-paper/OFL.txt).
 
-Docs: https://goozz.io/docs/fonts/goozz-paper/
+Docs: https://www.goozz.io/docs/fonts/goozz-paper/

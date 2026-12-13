@@ -2,7 +2,7 @@
 
 3D display text, the .gz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for "LEVEL UP!" and "PERFECT!". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.
 
-Docs: https://goozz.io/docs/components/spatial-display-text/
+Docs: https://www.goozz.io/docs/components/spatial-display-text/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-display-text`
 

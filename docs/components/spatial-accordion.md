@@ -2,7 +2,7 @@
 
 3D accordion, the `.gz-accordion` of the kit with real depth: rows stacked `--gz-space-3` apart on their 4px walls, each a board in `--gz-border-thick` and `--gz-radius-lg` with its trigger strip at the top and its content below. The open row's content unfolds on the rule's own `gz-unfold` and `gz-fold`, the rows below standing where the fold has reached, and the chevron turns from down to up on the rule's own transition. Single or multiple, collapsible or not, as Radix's root is.
 
-Docs: https://goozz.io/docs/components/spatial-accordion/
+Docs: https://www.goozz.io/docs/components/spatial-accordion/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-accordion`
 

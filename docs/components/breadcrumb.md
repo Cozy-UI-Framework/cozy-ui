@@ -2,7 +2,7 @@
 
 Where you are, and the way back. Used on detail screens opened from a table.
 
-Docs: https://goozz.io/docs/components/breadcrumb/
+Docs: https://www.goozz.io/docs/components/breadcrumb/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/breadcrumb`
 

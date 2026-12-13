@@ -2,7 +2,7 @@
 
 3D order board, the .gz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.
 
-Docs: https://goozz.io/docs/components/spatial-order-board/
+Docs: https://www.goozz.io/docs/components/spatial-order-board/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-order-board`
 

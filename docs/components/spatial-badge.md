@@ -2,7 +2,7 @@
 
 3D badge, the .gz-badge of the kit with real depth: a chip sized by its label in --gz-border-thin and --gz-radius-sm, its face the rule's own --face under the satin dome with the two inset lines of its box-shadow, and 3px of outline thrown under it. Under Liquid Glass it lies flat, cut --gz-radius-full: the tint of --face (deepened for the prominent set, --gz-glass-tint-info for info), the kit's sheen and rim, and the rule's soft drop behind it. A bouncing chip plays gz-bob, the rule's own shorthand.
 
-Docs: https://goozz.io/docs/components/spatial-badge/
+Docs: https://www.goozz.io/docs/components/spatial-badge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-badge`
 

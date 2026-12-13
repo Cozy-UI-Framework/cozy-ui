@@ -2,7 +2,7 @@
 
 3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
 
-Docs: https://goozz.io/docs/components/spatial-alert/
+Docs: https://www.goozz.io/docs/components/spatial-alert/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-alert`
 

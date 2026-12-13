@@ -2,7 +2,7 @@
 
 A small board that pops out of its trigger.
 
-Docs: https://goozz.io/docs/components/popover/
+Docs: https://www.goozz.io/docs/components/popover/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/popover`
 

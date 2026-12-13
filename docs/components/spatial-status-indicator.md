@@ -2,7 +2,7 @@
 
 3D status indicator, the `.gz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`gz-status-ring`); a pending one spins. It reads to screen readers as `role="status"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.
 
-Docs: https://goozz.io/docs/components/spatial-status-indicator/
+Docs: https://www.goozz.io/docs/components/spatial-status-indicator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-status-indicator`
 
