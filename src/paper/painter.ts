@@ -1,7 +1,7 @@
 // Paper painter: binds the canvas painter to the DOM. Every DOM access stays inside a function, so importing this
 // module on the server is safe (prerender): nothing is painted until initPaperPencil runs in the browser.
 import { clamp, jitterColor, mix, rng, shade, toRGB } from "./color";
-import { CTA_CONTRAST, labelSafe, sheetFor } from "./contrast";
+import { CTA_CONTRAST, labelSafe, relL, sheetFor } from "./contrast";
 import { paintPencil } from "./grain";
 import { detectFeatures, kitMotionScale, resolveMotionMode, resolvePencilShown } from "./modes";
 import { makeMotion, type MotionController, type PaperEl } from "./motion";
@@ -17,18 +17,56 @@ type TargetOptions = {
   pale?: boolean;
   tint?: number;
   pad?: number;
+  solid?: boolean;   // a strong colour that is not a button (a checked box, the selected toggle...): its outline and wall are the button's, from its own colour
+  light?: number;    // mix the colour toward white first: a sunken field's own colour is darker than the sheet around it, and the pencil on it must stay light
+  bg?: boolean;      // the element cannot hold a ::before (input, textarea): the art is its own background, with no room for a lift or a pad
 };
 
-// [selector, options]: which components are painted, and how
+// [selector, options]: which components are painted, and how. The first entry that matches wins, so a state (selected, checked,
+// highlighted) is listed before the component it belongs to. Each entry is a kind of surface:
+//   sheet   a big pale sheet on a clay wall         tile   a card, row or tile in a list      field  a sunken input, tray or track
+//   strong  a colour (button, badge, checked box, selected tab) with a label or mark on it      bar    the fill of a gauge, bar or range
+const sel = (...c: string[]) => c.join(", ");
+const SHEET: Readonly<TargetOptions> = { lift: 6, pale: true, tint: 0.42, ink: 0.55 };
+const TILE: Readonly<TargetOptions> = { lift: 4, pale: true, tint: 0.2, ink: 0.6 };
+const FIELD: Readonly<TargetOptions> = { lift: 0, pale: true, tint: 0.1, ink: 0.35, light: 0.4, pad: 3 };
+const STRONG: Readonly<TargetOptions> = { lift: 2, ink: 0.7, label: true, under: 0.55, solid: true };
+const MARK: Readonly<TargetOptions> = { lift: 2, ink: 0.75, under: 0.55, solid: true, pad: 3 };   // a strong colour without a label: a checked box, a dot, a thumb
+const SKEL: Readonly<TargetOptions> = { lift: 0, pale: true, ink: 0.45, pad: 2 };   // a loading placeholder: sunken, quiet
+const BAR: Readonly<TargetOptions> = { lift: 0, pad: 2 };
 export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> = [
   [".cz-button:not(.cz-button--ghost)", { lift: 6, kind: "button", ink: 0.9, pressure: 1.9, under: 0.55 }],
-  [".cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-gauge", { lift: 6, pale: true, tint: 0.42, ink: 0.55 }],
-  [".cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-orders__note, .cz-reward__item", { lift: 4, pale: true, tint: 0.2, ink: 0.6 }],
+  // ---- states: the colour the kit gives them is the colour they are drawn in
+  [sel(".cz-toggle[data-state=\"on\"]", ".cz-checkbox[data-state=\"checked\"]", ".cz-switch[data-state=\"checked\"]", ".cz-calendar__day[data-selected]", ".cz-calendar__day[data-today]",
+    ".cz-inventory__tab[aria-selected=\"true\"]", ".cz-shop__tab[aria-selected=\"true\"]", ".cz-craft__tab[aria-selected=\"true\"]", ".cz-ranks__tab[aria-selected=\"true\"]", ".cz-radio-card:has([data-state=\"checked\"])"), STRONG],
+  [sel(".cz-menu__item[data-highlighted]", ".cz-accordion__trigger[data-state=\"open\"]"), { lift: 0, pale: true, tint: 0.4, ink: 0.6, pad: 2 }],
+  // ---- sheets and containers
+  [".cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-gauge", SHEET],
+  [sel(".cz-accordion__item", ".cz-table-wrap", ".cz-inventory", ".cz-character", ".cz-gallery", ".cz-calendar", ".cz-cal", ".cz-dialogue", ".cz-gamemenu__panel", ".cz-map__panel",
+    ".cz-skill__panel", ".cz-skill__sheet", ".cz-skill__stage", ".cz-dt__board", ".cz-craft__bench", ".cz-quests__detail", ".cz-rwd", ".cz-clock", ".cz-ranks__spot", ".cz-chart", ".cz-scoreboard", ".cz-gameshell__panel", ".cz-tcard__front", ".cz-tcard__back"), { ...SHEET, lift: 5 }],
+  [sel(".cz-craft__recipe", ".cz-quests__row", ".cz-ach__badge", ".cz-daily__tile", ".cz-dialogue__choice", ".cz-orders__note", ".cz-reward__item", ".cz-gallery__card", ".cz-perks__card", ".cz-shop__item",
+    ".cz-buffs__buff", ".cz-gamemenu__row", ".cz-radio-card", ".cz-cal__item", ".cz-character__attr", ".cz-purchase__item", ".cz-purchase__need", ".cz-purchase__total", ".cz-ranks__step",
+    ".cz-ranks__row", ".cz-map__chip", ".cz-map__fab", ".cz-map__results", ".cz-map__panel-close", ".cz-map__zoom", ".cz-minimap__zoom", ".cz-craft__job", ".cz-dialogue__next",
+    ".cz-dialogue__portrait", ".cz-orders__portrait", ".cz-orders__refresh", ".cz-quests__back", ".cz-calendar__nav", ".cz-inventory__sort", ".cz-clock__tag", ".cz-dt__facet",
+    ".cz-dt__select-bar", ".cz-character__portrait", ".cz-ach__detail", ".cz-chart__tooltip", ".cz-skill__node", ".cz-skill__face", ".cz-skill__points", ".cz-skill__zoom", ".cz-skill__name", ".cz-cal__day", ".cz-craft__recipe-icon", ".cz-craft__title-icon", ".cz-perks__icon", ".cz-currency__add", ".cz-shop__refresh", ".cz-ranks__avatar", ".cz-timer", ".cz-timer__dial", ".cz-iteminfo__icon", ".cz-portrait--framed", ".cz-minimap__view", ".cz-iteminfo__kbd", ".cz-toggle", ".cz-avatar", ".cz-switch__thumb", ".cz-radio", ".cz-checkbox"), TILE],
   [".cz-slot, .cz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
-  [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name", { lift: 2, ink: 0.7, label: true, under: 0.55 }],
-  [".cz-timer__fill, .cz-gauge__bar-fill", { lift: 0, pad: 2 }],
+  // ---- fields, trays and tracks: sunken, no wall
+  [sel(".cz-input", ".cz-textarea"), { ...FIELD, bg: true }],
+  [sel(".cz-select", ".cz-menu__search", ".cz-map__search", ".cz-toggle-group", ".cz-tabs__list", ".cz-ranks__tabs", ".cz-shop__tabs", ".cz-inventory__tabs", ".cz-gamemenu__tabs", ".cz-craft__tabs",
+    ".cz-switch", ".cz-slider__track", ".cz-progress", ".cz-statbar__track", ".cz-timer__bar", ".cz-ach__meter", ".cz-qtrack", ".cz-tooltip", ".cz-tcard__head",
+    ".cz-tcard__body", ".cz-tcard__art", ".cz-tcard__type", ".cz-iteminfo__stats", ".cz-slot__meter", ".cz-chart__plot", ".cz-currency__cap", ".cz-gauge__bar", ".cz-quests__row-bar"), FIELD],
+  [sel(".cz-skeleton", ".cz-ranks__skeleton"), SKEL],
+  // ---- colour
+  [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name", STRONG],
+  [sel(".cz-slider__thumb", ".cz-radio__dot", ".cz-chart__swatch", ".cz-status__lamp", ".cz-knob__pointer", ".cz-gauge__bar-marker", ".cz-skill__dot"), MARK],
+  [sel(".cz-tabs__indicator", ".cz-knob__cap", ".cz-tcard__badge", ".cz-tcard__cost", ".cz-tcard__element", ".cz-map__cluster", ".cz-plot__tile", ".cz-ach__medal",
+    ".cz-ach-toast__medal", ".cz-orders__pin", ".cz-orders__stamp", ".cz-ranks__crown", ".cz-ranks__pin", ".cz-ranks__you", ".cz-shop__badge", ".cz-shop__ribbon", ".cz-quests__tag", ".cz-daily__pill",
+    ".cz-daily__streak", ".cz-daily__done", ".cz-craft__ready", ".cz-qtrack__ready", ".cz-gallery__badge", ".cz-quests__check", ".cz-rarity", ".cz-slot__corner", ".cz-inventory__cap", ".cz-buffs__mark", ".cz-buffs__stacks", ".cz-buffs__time", ".cz-cal__mark", ".cz-chart__pill", ".cz-craft__time", ".cz-dialogue__key",
+    ".cz-orders__time", ".cz-perks__check", ".cz-perks__level", ".cz-perks__tag", ".cz-quests__count-pill", ".cz-quests__giver", ".cz-shop__bonus", ".cz-shop__deal", ".cz-shop__discount", ".cz-shop__state",
+    ".cz-skill__badge", ".cz-skill__lock"), STRONG],
+  [sel(".cz-timer__fill", ".cz-gauge__bar-fill", ".cz-progress__fill", ".cz-statbar__fill", ".cz-slider__range", ".cz-craft__job-bar", ".cz-quests__bar", ".cz-quests__bar-fill", ".cz-currency__cap-fill", ".cz-gauge__zone-bar", ".cz-ach__prog", ".cz-clock__sky"), BAR],
 ];
-const ALL = TARGETS.map((t) => t[0]).join(",");
+export const ALL = TARGETS.map((t) => t[0]).join(",");
 let uid = 1;
 
 function optionsFor(el: Element): Readonly<TargetOptions> | null {
@@ -40,26 +78,49 @@ function inPaper(el: Element): boolean {
   return !!m && m.getAttribute("data-material") === "paper";
 }
 const rgb3 = (c: RGBA): RGB => [c[0], c[1], c[2]];
+/** The colour an element is painted in: its background-color, or when that is clear (plastic paints a gradient) the mean of the solid
+ *  stops of its gradient, so a sheet keeps its own hue and a selected state keeps its own colour. */
+function faceColor(cs: CSSStyleDeclaration): RGBA {
+  const bg = toRGB(cs.backgroundColor);
+  if (bg[3] > 0.2) return bg;
+  const stops: RGBA[] = [];
+  for (const m of cs.backgroundImage.matchAll(/rgba?\([^)]*\)|color\([^)]*\)/g)) { const c = toRGB(m[0]); if (c[3] > 0.6) stops.push(c); }
+  if (stops.length) return [stops.reduce((a, c) => a + c[0], 0) / stops.length, stops.reduce((a, c) => a + c[1], 0) / stops.length, stops.reduce((a, c) => a + c[2], 0) / stops.length, 1];
+  return bg;
+}
 /** A CSS colour token read through the browser (so var() and color-mix() resolve); the fallback when it is transparent. */
 function resolveVar(el: HTMLElement, name: string, fallback: RGB): RGB {
-  const p = document.createElement("i"); p.style.cssText = `position:absolute;visibility:hidden;color:var(${name}, transparent)`; el.appendChild(p);
+  const p = document.createElement("i"); p.style.cssText = `position:absolute;visibility:hidden;color:var(${name}, transparent)`; const host = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.parentElement ?? el : el;   // an input holds no children: a probe inside it has no style
+  host.appendChild(p);
   const c = getComputedStyle(p).color; p.remove(); const rgb = toRGB(c); return rgb[3] > 0.05 ? rgb3(rgb) : fallback;
+}
+
+/** Takes the drawing off a piece that no longer matches a target. */
+function clearArt(el: PaperEl, motionCtl?: MotionController): void {
+  if (!el.hasAttribute("data-paper-art") && !el.__ppDrawn) return;
+  motionCtl?.cancel(el);
+  el.removeAttribute("data-paper-art"); el.removeAttribute("data-pp-bg"); el.style.removeProperty("--pp-art");
+  delete el.dataset.paperKey; el.__ppDrawn = false;
 }
 
 function paint(el: PaperEl, ctx: InitState): void {
   const motionCtl = ctx.motionCtl;
-  const o = optionsFor(el); if (!o) return;
+  const o = optionsFor(el);
+  if (!o) { clearArt(el, motionCtl); return; }   // a state that was drawn has ended (unselected, unchecked, no longer highlighted)
   const r = el.getBoundingClientRect(); const w = el.offsetWidth, h = el.offsetHeight; if (w < 4 || h < 4) return;
-  el.setAttribute("data-paper-raw", ""); const cs = getComputedStyle(el); const bg = toRGB(cs.backgroundColor); const rr = parseFloat(cs.borderTopLeftRadius) || 12; el.removeAttribute("data-paper-raw");
+  // (a % radius, 50% for a circle, is a share of the smaller side)
+  el.setAttribute("data-paper-raw", ""); const cs = getComputedStyle(el); const bg = faceColor(cs); const rr = cs.borderTopLeftRadius.endsWith("%") ? (parseFloat(cs.borderTopLeftRadius) / 100) * Math.min(w, h) : parseFloat(cs.borderTopLeftRadius) || 12; el.removeAttribute("data-paper-raw");
   const surface = resolveVar(el, "--cz-surface", [250, 240, 232]);
-  let fill: RGB = bg[3] > 0.2 ? rgb3(bg) : surface;
+  let fill: RGB = bg[3] > 0.2 ? mix(surface, rgb3(bg), Math.min(1, bg[3] * 1.15)) : surface;   // a translucent patch (a highlighted row) is that colour over the sheet
   if (o.tint) { const tone = resolveVar(el, "--cz-secondary", [244, 195, 207]); fill = mix(fill, tone, o.tint); }
+  const strong = o.kind === "button" || !!o.solid;
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
+  if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
   const pencil = resolveVar(el, "--cz-outline", [140, 90, 104]);
-  const line = o.kind === "button" ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
-  const wallVar = resolveVar(el, o.kind === "button" ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3));
-  const wall = o.kind === "button" ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  const wallVar = resolveVar(el, strong ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3));
+  const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
+  const dpr = w * h > 250000 ? 1 : Math.min(2, window.devicePixelRatio || 1);   // a big sheet (a table, a board) is drawn at 1x: four times the pixels cost four times the freeze
   // randomness: CSS hands each element a position in four co-prime cycles (2,3,5,7 -> 210 combinations, see paper.css);
   // that picks its own pencil out of the box: a slightly different hue/chroma/lightness, hand pressure and stroke angle.
   const num = (n: string) => parseFloat(cs.getPropertyValue(n)) || 0;
@@ -71,7 +132,7 @@ function paint(el: PaperEl, ctx: InitState): void {
   const ink = clamp(cs.getPropertyValue("--pp-ink").trim() ? num("--pp-ink") : (o.ink ?? 1), 0.1, 1);
   const hatch = 145 + sg() * 5 * amt, pressure = clamp((o.pressure ?? (o.pale ? 1.5 : 1.7)) + sg() * 0.08 * amt, 0.3, 2);
   const seed = Number(el.dataset.paperSeed || (el.dataset.paperSeed = String(uid++ * 7919 + c1 * 13 + c2 * 101 + c3 * 1009 + c4 * 10007)));
-  const key = `${w}x${h}|${fill.map((x) => x | 0)}|${o.kind}|${ink}`, size = `${w}x${h}`;
+  const key = `${w}x${h}|${fill.map((x) => x | 0)}|${o.kind}|${o.solid}|${o.pale}|${ink}`, size = `${w}x${h}`;
   if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return;
   // motion: the first time a component shows up it is drawn in front of you; a new colour at the same size is drawn over the old one
   const mode: "enter" | "redraw" | null = !motionCtl || motionOf(el, cs, ctx.motionDefault) === "none" ? null : !el.__ppDrawn ? "enter" : el.__ppSize === size ? "redraw" : null;
@@ -83,12 +144,13 @@ function paint(el: PaperEl, ctx: InitState): void {
   }
   // the label's contrast target: the CSS token, or the 6:1 default
   const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
-  const { canvas, pad, lift, motion } = paintPencil(w, h, { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode });
+  const { canvas, pad, lift, motion } = paintPencil(w, h, { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode });
   const art = `url(${canvas.toDataURL("image/png")})`;
   if (motionCtl) motionCtl.cancel(el);
   el.style.setProperty("--pp-pad", pad + "px"); el.style.setProperty("--pp-lift", lift + "px");
-  if (getComputedStyle(el).position === "static") el.style.position = "relative";
+  if (!o.bg && getComputedStyle(el).position === "static") el.style.position = "relative";   // (an input stays as it is: positioned, it would paint over its icon)
   el.dataset.paperKey = key; el.__ppDrawn = true; el.__ppSize = size;
+  if (o.bg) el.setAttribute("data-pp-bg", ""); else el.removeAttribute("data-pp-bg");
   if (mode && motion) motionCtl?.add(el, { mode, art, motion, pad, cssW: w + pad * 2, cssH: h + pad * 2 + lift, area: w * h });
   else { el.style.setProperty("--pp-art", art); el.setAttribute("data-paper-art", ""); el.removeAttribute("data-pp-wait"); }
 }
@@ -195,13 +257,16 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
       if (m.type === "childList") m.addedNodes.forEach((n) => scan(n));
       else if (m.attributeName === "data-material" || m.attributeName === "data-palette") document.querySelectorAll(ALL).forEach((x) => watch(x));
       else if (m.target instanceof Element && !m.target.hasAttribute("data-paper-raw") && m.attributeName !== "data-paper-art" && m.attributeName !== "style") {
-        const t = m.target.closest(ALL); if (t) schedule(t);
+        const own = m.target as PaperEl;
+        if (watched.has(own)) schedule(own);   // it may have stopped matching (a state ended): paint() takes the drawing off
+        else if (own.matches(ALL)) watch(own);   // ... or started to (highlighted, selected)
+        const t = own.closest(ALL); if (t && t !== own) schedule(t);
       }
     }
   });
   mo.observe(top, {
     subtree: true, childList: true, attributes: true,
-    attributeFilter: ["class", "data-state", "data-selected", "aria-selected", "aria-pressed", "disabled", "data-rarity", "data-material", "data-palette", "data-today", "data-big"],
+    attributeFilter: ["class", "data-state", "data-selected", "aria-selected", "aria-pressed", "disabled", "data-rarity", "data-material", "data-palette", "data-today", "data-big", "data-highlighted", "aria-checked", "aria-expanded", "aria-current", "data-locked", "data-unowned", "data-complete", "data-error", "data-disabled", "data-marked", "data-active"],
   });
   document.fonts?.ready.then(() => document.querySelectorAll(ALL).forEach((x) => schedule(x)));
   let disposed = false;

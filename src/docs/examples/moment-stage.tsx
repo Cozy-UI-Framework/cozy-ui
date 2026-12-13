@@ -10,13 +10,40 @@ import { cn } from "@/lib/utils";
 const STAGE =
   "relative aspect-video w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-2 border-[var(--cz-outline)] bg-[var(--cz-page-sky,var(--cz-surface-sunken))]";
 
-/** A live moment. Replay remounts its children, so the clock starts again from zero. */
-export function ReplayStage({ children, className }: { children: React.ReactNode; className?: string }) {
+/** Seconds a live moment is left alone after it has finished before the stage plays it again. */
+const LOOP_REST = 1.2;
+
+/**
+ * A live moment. A moment's clock starts when it mounts and the moment ends and leaves an empty stage, so a stage
+ * that mounted it at page load (below the fold, or while the painter was busy) was already empty by the time anyone
+ * looked at it, in every material. The moment is therefore mounted only while the stage is on screen, and is played
+ * again `duration` seconds (plus a short rest) after it started, for as long as the stage stays in view.
+ * Replay remounts its children, so the clock starts again from zero. Reduced motion shows the moment's end state and
+ * does not loop.
+ */
+export function ReplayStage({ children, className, duration = 5 }: { children: React.ReactNode; className?: string; duration?: number }) {
   const [run, setRun] = React.useState(0);
+  const [live, setLive] = React.useState(false);
+  const stage = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const el = stage.current;
+    if (!el || typeof IntersectionObserver === "undefined") return setLive(true);
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    if (!live || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => setRun((r) => r + 1), (duration + LOOP_REST) * 1000);
+    return () => window.clearTimeout(id);
+  }, [live, run, duration]);
+
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <div className={cn(STAGE, className)}>
-        <React.Fragment key={run}>{children}</React.Fragment>
+      <div ref={stage} className={cn(STAGE, className)}>
+        {live && <React.Fragment key={run}>{children}</React.Fragment>}
       </div>
       <Button size="sm" variant="secondary" onClick={() => setRun((r) => r + 1)}>
         Replay
