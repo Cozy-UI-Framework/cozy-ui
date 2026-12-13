@@ -99,6 +99,30 @@
         0 1px 0 var(--paper-wall), 0 2px 0 2px color-mix(in srgb, var(--paper-line) 55%, var(--paper-wall));
     }
 
+    /* ---- Ghost button: no sheet at rest; hover and press colour a pencil patch under the label, not plastic's flat
+       pill with a sunken well (components.css restyles both states, so both are drawn here) ---- */
+    .cz-button--ghost:hover:not(:disabled), .cz-button--ghost[data-force="hover"] {
+      border-radius: 15px;
+      background-color: color-mix(in srgb, var(--cz-secondary) 32%, transparent);
+      background-image: var(--cz-crayon-light);
+      background-size: 192px 192px;
+      background-blend-mode: multiply;
+      box-shadow: none;
+      rotate: -.5deg;
+    }
+    .cz-button--ghost:active:not(:disabled), .cz-button--ghost[data-force="active"] {
+      border-radius: 15px;
+      background-color: color-mix(in srgb, var(--cz-secondary) 58%, transparent);
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light);
+      background-size: 192px 56px, 192px 192px;
+      background-repeat: repeat-x, repeat;
+      background-position: 0 100%, 0 0;
+      background-blend-mode: multiply, multiply;
+      box-shadow: inset 0 2px 5px -2px rgb(120 40 60 / .28);
+      translate: 0 1px;
+      rotate: 0deg;
+    }
+
     /* ---- Pale sheets (card, dialog, popover, menu, rows, tiles, containers): paper tooth + pencil shading, no streak overlay ---- */
     :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily, .cz-cal,
         .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-calendar__nav, .cz-inventory__sort,

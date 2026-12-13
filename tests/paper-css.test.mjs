@@ -192,3 +192,15 @@ test("the registry's cozy.css points at the site's crayon tiles; the package's p
   const pack = readFileSync(new URL("../scripts/pack-assets.mjs", import.meta.url), "utf8");
   assert.match(pack, /replaceAll\('url\("https:\/\/framework\.solo\.engineer\/cozy-ui\/r\/paper-tex\/', 'url\("\.\/paper-tex\/'\)/);
 });
+
+test("paper draws the ghost button's hover and press, not plastic's flat pill and well", () => {
+  // components.css restyles .cz-button--ghost on :hover and :active (background, box-shadow); paper must restyle both
+  // states itself, or a pressed ghost CTA on a paper page turns back into a flat plastic pill with a sunken well.
+  const css = readFileSync(new URL("../src/styles/paper.css", import.meta.url), "utf8");
+  for (const state of ["hover", "active"]) {
+    const m = css.match(new RegExp(`\\.cz-button--ghost:${state}:not\\(:disabled\\), \\.cz-button--ghost\\[data-force="${state}"\\] \\{([^}]*)\\}`));
+    assert.ok(m, `paper.css has no ghost ${state} rule`);
+    assert.match(m[1], /background-image:\s*var\(--cz-crayon-/, `ghost ${state}: pencil texture`);
+    assert.match(m[1], /box-shadow:/, `ghost ${state}: must set box-shadow, or plastic's leaks`);
+  }
+});
