@@ -1,0 +1,1 @@
+import{bt as e,dt as t,ft as n}from"./index-C705Uvit.js";e();var r=n();function i({className:e,...n}){return(0,r.jsx)(`div`,{"data-slot":`skeleton`,"aria-hidden":!0,className:t(`cz-skeleton`,e),...n})}export{i as t};
