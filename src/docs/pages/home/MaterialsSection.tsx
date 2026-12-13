@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +11,7 @@ import { Grain } from "@/docs/art";
 import { SITE } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link } from "../../site/router";
-import { setMaterial, useMaterial } from "../../site/palette";
+import { setMaterial, setPalette, useMaterial, usePalette } from "../../site/palette";
 import { MATERIALS, readyMaterials, soonMaterials } from "./materials-data";
 
 /** One set of components; the stage around it only changes `data-material` (and `data-palette`). No portals inside: a
@@ -52,7 +51,7 @@ function Scene() {
 
 export function MaterialsSection() {
   const material = useMaterial();
-  const [palette, setPalette] = useState("auto");
+  const palette = usePalette();   // the site's palette, like the material: a pick here is kept in the link (?palette=)
   const active = readyMaterials().find((m) => m.id === material) ?? MATERIALS[0];
   const soon = soonMaterials();
   return (

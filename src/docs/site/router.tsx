@@ -1,4 +1,6 @@
 import * as React from "react";
+import { syncThemeUrl } from "./palette";
+import { themeOnly } from "./theme-url";
 
 /** Site base, e.g. "/" (or "/cozy-ui/" on a project page). Paths inside the app are written without it ("/docs/components/button"). */
 export const BASE = import.meta.env.BASE_URL;
@@ -16,7 +18,8 @@ export const useRouter = () => React.useContext(RouterContext);
 export function RouterProvider({ initialPath, children }: { initialPath: string; children: React.ReactNode }) {
   const [path, setPath] = React.useState(initialPath);
   React.useEffect(() => {
-    const on = () => setPath(stripBase(window.location.pathname));
+    const on = () => { setPath(stripBase(window.location.pathname)); syncThemeUrl(); };
+    syncThemeUrl();   // the address shows the look from the first page on, so it can be shared as it is
     window.addEventListener("popstate", on);
     return () => window.removeEventListener("popstate", on);
   }, []);
@@ -24,7 +27,8 @@ export function RouterProvider({ initialPath, children }: { initialPath: string;
     const [p, hash] = to.split("#");
     const target = p || path;
     if (target !== path) {
-      window.history.pushState(null, "", withBase(target) + (target === "/" ? "" : "/") + (hash ? `#${hash}` : ""));
+      // the look's parameters (?palette= ?material= ?motion=) travel with the visitor from page to page
+      window.history.pushState(null, "", withBase(target) + (target === "/" ? "" : "/") + themeOnly(window.location.search) + (hash ? `#${hash}` : ""));
       setPath(target);
       window.scrollTo({ top: 0 });
     } else if (hash) {

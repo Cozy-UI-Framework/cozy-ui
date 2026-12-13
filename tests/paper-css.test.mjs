@@ -263,3 +263,16 @@ test("the painter takes data-paper-raw off in the same statement that puts it on
   assert.ok(line.includes('removeAttribute("data-paper-raw")'), "removeAttribute must be on the same line: a trailing // comment would swallow it");
   assert.doesNotMatch(line.replace(/"[^"]*"/g, ""), /\/\//, "no line comment on that line");
 });
+
+test("the painter hands canvas memory back and does not redraw a resizing piece every frame", () => {
+  const painter = read("../src/paper/painter.ts"), grain = read("../src/paper/grain.ts"), motion = read("../src/paper/motion.ts");
+  // iOS Safari caps the memory all canvases may hold: a canvas per paint left pieces blank once it was reached
+  assert.match(painter, /canvas\.width = canvas\.height = 0;/, "the output canvas is released after toDataURL");
+  assert.match(motion, /c\.width = c\.height = 0;/, "motion's frames release their canvas");
+  assert.match(grain, /const g = scratch2d\(this\.W, this\.H\);/, "shape masks share one scratch canvas");
+  assert.doesNotMatch(grain.slice(grain.indexOf("mask(fn"), grain.indexOf("coverage(")), /createElement\("canvas"\)/);
+  // an accordion opening resized its item on every frame, and each resize was a full repaint
+  assert.match(painter, /RESIZE_SETTLE_MS = \d+/);
+  assert.match(painter, /if \(!el\.hasAttribute\("data-paper-art"\)\) \{ schedule\(el\); return; \}/, "a piece not drawn yet is drawn at once");
+  assert.match(painter, /settling\.forEach\(\(t\) => clearTimeout\(t\)\)/, "dispose clears the pending redraws");
+});

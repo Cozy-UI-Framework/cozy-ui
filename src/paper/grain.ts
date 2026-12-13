@@ -96,11 +96,24 @@ export class Paper {
   waxOf(pencil: Pencil): Float32Array { let a = this.wax.get(pencil); if (!a) { a = new Float32Array(this.W * this.H); this.wax.set(pencil, a); } return a; }
   /** a shape mask (0..1 per pixel) rasterised from a canvas path builder fn(g) in CSS px */
   mask(fn: (g: CanvasRenderingContext2D) => void): Float32Array {
-    const c = document.createElement("canvas"); c.width = this.W; c.height = this.H; const g = c.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
-    g.scale(this.dpr, this.dpr); g.translate(this.origin[0], this.origin[1]); g.fillStyle = "#fff"; fn(g);
+    const g = scratch2d(this.W, this.H);
+    g.save(); g.scale(this.dpr, this.dpr); g.translate(this.origin[0], this.origin[1]); g.fillStyle = "#fff"; fn(g);
+    g.restore();
     const d = g.getImageData(0, 0, this.W, this.H).data, m = new Float32Array(this.W * this.H); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] / 255; return m;
   }
   coverage(pencil: Pencil, mask: Float32Array): number { const a = this.waxOf(pencil); let s = 0, n = 0; for (let i = 0; i < a.length; i += 3) if (mask[i] > 0.99) { s += a[i]; n++; } return n ? s / n : 0; }
+}
+
+/** One scratch canvas for every shape mask, cleared and sized per use. A canvas per mask piles up until the garbage
+ *  collector runs, and iOS Safari caps the memory all canvases may hold: past it a new canvas cannot be drawn, so a
+ *  piece came out blank (a card with no background) and the page slowed down. */
+let scratch: CanvasRenderingContext2D | null = null;
+export function scratch2d(W: number, H: number): CanvasRenderingContext2D {
+  if (!scratch) scratch = document.createElement("canvas").getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+  const c = scratch.canvas;
+  if (c.width < W || c.height < H) { c.width = Math.max(c.width, W); c.height = Math.max(c.height, H); } else scratch.setTransform(1, 0, 0, 1, 0, 0);
+  scratch.clearRect(0, 0, W, H);
+  return scratch;
 }
 
 /* ---------------------------------------------------------------- the pencil */
