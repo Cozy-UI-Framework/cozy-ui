@@ -45,3 +45,10 @@ export function resolveStyle(motion: boolean | string | undefined, reduced: bool
   if (isStyle(motion)) return motion;
   return "none";
 }
+
+/** When a piece starts drawing. A piece that appears after its component has finished drawing (Spatial adds the check mark when
+ *  a checkbox is ticked, swaps a material on hover or press) is shown at once: it does not draw in again on its own.
+ *  rootDoneAt: when the component's first drawing ends (undefined before it starts); scheduled: the start the stagger gives. */
+export function pieceStart(rootDoneAt: number | undefined, now: number, scheduled: number): number {
+  return rootDoneAt !== undefined && now >= rootDoneAt ? -1e9 : scheduled;
+}
