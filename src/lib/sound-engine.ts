@@ -36,13 +36,14 @@ export const COZY_THEME_PACK: CozyThemePack = {
 // physical model, rendered sample by sample into a buffer (resonant modes that ring and die away,
 // filtered noise for contact, friction and air). Each material sounds like what it looks like:
 //   Plastic: toys you can press. A short, round "thock" of a face sinking into its wall, a springy
-//            pop when a board lifts, a little bounce when something lands. Warm, low, never sharp.
+//            pop when a board lifts, a little bounce when something lands. Light and round, never sharp.
 //   Glass:   clear glass and water. The press is a drop (a bubble's pitch rises, like the swell on
 //            screen), edges are light: thin, high, slightly inharmonic glass partials, a breath of air.
 //   Paper:   pencil on paper, matte. Taps, pencil grazes, page turns and an eraser; no ringing tone
 //            except the soft wooden knock of the pencil itself.
 // Each cue is rendered in a few takes with small differences, so repeated presses never sound
-// identical (a hand is never twice the same).
+// identical (a hand is never twice the same). Everything goes through the same small lofi "tape" (see Take.done):
+// bright and cheerful, nothing low or boomy, outcomes in a major key.
 // ---------------------------------------------------------------------------------------------
 
 export type CozySoundMaterial = "plastic" | "glass" | "paper";
@@ -134,10 +135,30 @@ class Take {
   }
 
   /** Finish: gentle saturation, a short fade-out, then scale the peak to `level`. */
+  /**
+   * Finish, through a small lofi "tape": lows below ~220 Hz are cut (nothing boomy), the top is rolled off from
+   * ~5.5 kHz so nothing is harsh, a gentle flutter wobbles the pitch like a cassette, and warm saturation rounds the
+   * transients. Then a short fade-out and the peak is scaled to `level`.
+   */
   done(level: number): Float32Array {
+    const { sr } = this;
+    const src = this.out, out = new Float32Array(src.length);
+    const hp1 = biquad("hp", sr), hp2 = biquad("hp", sr), lp = biquad("lp", sr);
+    hp1.set(220, 0.7); hp2.set(220, 0.7); lp.set(5500, 0.6);
+    const depth = sr * 0.00025, rate = 5.5 + this.r() * 1.5, phase = this.r() * Math.PI * 2;
+    for (let i = 0; i < src.length; i++) {
+      const d = depth * (1 + Math.sin(phase + (2 * Math.PI * rate * i) / sr)), at = i - d, j = Math.floor(at), f = at - j;
+      const x = j < 0 ? 0 : src[j] * (1 - f) + (j + 1 < src.length ? src[j + 1] : 0) * f; // fractional delay: flutter
+      out[i] = lp.run(hp2.run(hp1.run(x)));
+    }
+    this.out.set(out);
+    return this.master(level);
+  }
+
+  private master(level: number): Float32Array {
     const { out, sr } = this;
     let peak = 0;
-    for (let i = 0; i < out.length; i++) { out[i] = Math.tanh(out[i] * 1.2); peak = Math.max(peak, Math.abs(out[i])); }
+    for (let i = 0; i < out.length; i++) { out[i] = Math.tanh(out[i] * 1.6) / 1.1; peak = Math.max(peak, Math.abs(out[i])); }
     const fade = Math.min(out.length, Math.floor(sr * 0.004));
     for (let i = 0; i < fade; i++) out[out.length - 1 - i] *= i / fade;
     const k = peak > 0 ? level / peak : 0;
@@ -169,8 +190,8 @@ const ting = (t: Take, at: number, f: number, amp: number, ring: number) => {
 };
 // Paper: graphite and fibre. Rough noise, a dull thump, and the pencil's own small wooden knock.
 const thump = (t: Take, at: number, f: number, amp: number, decay = 0.035) => {
-  t.mode(at, f, decay, amp, { to: f * 0.8, time: decay });
-  t.noise(at, decay * 1.5, 0.4 * amp, "lp", 500, 0.7, ENV.click);
+  t.mode(at, f, decay, amp, { to: f * 0.88, time: decay });
+  t.noise(at, decay * 1.5, 0.4 * amp, "bp", 1100, 0.7, ENV.click); // the paper, not the desk
 };
 const scratch = (t: Take, at: number, dur: number, f: number, fTo: number, amp: number) => t.noise(at, dur, amp, "bp", f, 1.4, ENV.stroke, fTo, 0.75);
 const rustle = (t: Take, at: number, dur: number, f: number, fTo: number, amp: number) => {
@@ -178,123 +199,121 @@ const rustle = (t: Take, at: number, dur: number, f: number, fTo: number, amp: n
   t.noise(at, dur, amp * 0.18, "hp", 4500, 0.7, ENV.swell, 4500, 0.95); // the crinkle on top
 };
 
-const C6 = 1046.5, E6 = 1318.5, G6 = 1568, C7 = 2093, E7 = 2637;
+const G5 = 784, C6 = 1046.5, E6 = 1318.5, G6 = 1568, C7 = 2093, E7 = 2637, G7 = 3136;
 
+// Bright and light on purpose: nothing sits low. Bodies start around 300 Hz (a toy, not a door), outcomes are
+// major and go up, and an error is a soft two-note "oops", never a low buzz.
 const RECIPES: Record<CozySoundMaterial, Record<CozySoundCue, Recipe>> = {
   plastic: {
-    press: { seconds: 0.2, level: 0.9, draw: (t, p) => plasticThock(t, 0, 190 * p, 1, 0.84) },
-    release: { seconds: 0.15, level: 0.5, draw: (t, p) => {
+    press: { seconds: 0.16, level: 0.85, draw: (t, p) => plasticThock(t, 0, 420 * p, 1, 0.88) },
+    release: { seconds: 0.12, level: 0.48, draw: (t, p) => {
       t.noise(0, 0.005, 0.3, "bp", 3200, 1.2, ENV.click);
-      t.body(0, 260 * p, SHELL, [0.03, 0.012, 0.006], [0.7, 0.25, 0.1], 1, 1.15, 0.03);
+      t.body(0, 560 * p, SHELL, [0.026, 0.01, 0.005], [0.7, 0.25, 0.1], 1, 1.15, 0.03);
     } },
-    hover: { seconds: 0.06, level: 0.16, draw: (t, p) => {
+    hover: { seconds: 0.05, level: 0.15, draw: (t, p) => {
       t.noise(0, 0.003, 0.2, "bp", 4000, 1, ENV.click);
-      t.mode(0, 1150 * p, 0.012, 0.5);
+      t.mode(0, 1400 * p, 0.012, 0.5);
     } },
-    tick: { seconds: 0.06, level: 0.38, draw: (t, p) => {
-      t.noise(0, 0.004, 0.6, "bp", 2200 * p, 1.4, ENV.click);
-      t.body(0, 900 * p, [1, 2.55], [0.01, 0.005], [0.5, 0.2], 1);
+    tick: { seconds: 0.05, level: 0.36, draw: (t, p) => {
+      t.noise(0, 0.004, 0.6, "bp", 2600 * p, 1.4, ENV.click);
+      t.body(0, 1200 * p, [1, 2.55], [0.01, 0.005], [0.5, 0.2], 1);
     } },
-    panelOpen: { seconds: 0.32, level: 0.6, draw: (t, p) => {
-      t.noise(0, 0.14, 0.35, "bp", 500, 0.8, ENV.rise, 1400);
+    panelOpen: { seconds: 0.4, level: 0.58, draw: (t, p) => {
+      t.noise(0, 0.13, 0.3, "bp", 800, 0.8, ENV.rise, 2200);
       t.noise(0.12, 0.006, 0.4, "bp", 2800, 1.2, ENV.click);
-      t.body(0.12, 280 * p, SHELL, [0.06, 0.02, 0.008], [0.8, 0.25, 0.1], 1, 1.2, 0.025); // the springy pop
+      t.body(0.12, 520 * p, SHELL, [0.05, 0.018, 0.007], [0.8, 0.25, 0.1], 1, 1.25, 0.025); // the springy pop
+      bar(t, 0.15, E6 * p, 0.35, 0.12); // and a little ping on top
     } },
-    panelClose: { seconds: 0.3, level: 0.6, draw: (t, p) => {
-      t.noise(0, 0.12, 0.3, "bp", 1300, 0.8, ENV.rise, 450);
-      plasticThock(t, 0.1, 170 * p, 1, 0.88);
+    panelClose: { seconds: 0.26, level: 0.56, draw: (t, p) => {
+      t.noise(0, 0.11, 0.28, "bp", 2000, 0.8, ENV.rise, 800);
+      plasticThock(t, 0.09, 400 * p, 1, 0.9);
     } },
-    drag: { seconds: 0.14, level: 0.45, draw: (t, p) => {
+    drag: { seconds: 0.12, level: 0.44, draw: (t, p) => {
       t.noise(0, 0.005, 0.3, "bp", 3000, 1.2, ENV.click);
-      t.body(0, 300 * p, SHELL, [0.04, 0.015, 0.006], [0.8, 0.25, 0.1], 1, 1.4, 0.04);
+      t.body(0, 600 * p, SHELL, [0.035, 0.013, 0.006], [0.8, 0.25, 0.1], 1, 1.35, 0.04);
     } },
-    drop: { seconds: 0.3, level: 0.8, draw: (t, p) => {
-      plasticThock(t, 0, 140 * p, 1, 0.86);
-      plasticThock(t, 0.075 * t.vary(0.1), 147 * p, 0.3, 0.9); // a little bounce
+    drop: { seconds: 0.26, level: 0.75, draw: (t, p) => {
+      plasticThock(t, 0, 340 * p, 1, 0.88);
+      plasticThock(t, 0.075 * t.vary(0.1), 380 * p, 0.35, 0.92); // a little bounce
     } },
-    success: { seconds: 0.75, level: 0.7, draw: (t, p) => {
-      bar(t, 0, C6 * p, 0.8, 0.18);
-      bar(t, 0.07, E6 * p, 0.85, 0.2);
-      bar(t, 0.14, G6 * p, 1, 0.32);
+    success: { seconds: 0.8, level: 0.68, draw: (t, p) => {
+      [C6, E6, G6, C7].forEach((f, i) => bar(t, i * 0.065, f * p, 0.75 + i * 0.08, i === 3 ? 0.32 : 0.16));
     } },
-    error: { seconds: 0.4, level: 0.55, draw: (t, p) => {
-      t.body(0, 220 * p, SHELL, [0.09, 0.03, 0.01], [1, 0.2, 0.06], 1, 0.82, 0.08);
-      t.body(0.12, 175 * p, SHELL, [0.11, 0.03, 0.01], [1, 0.2, 0.06], 0.9, 0.8, 0.1);
+    error: { seconds: 0.4, level: 0.5, draw: (t, p) => {
+      bar(t, 0, G5 * p, 0.9, 0.12);
+      bar(t, 0.13, 659.3 * p, 0.8, 0.16); // E5, down a minor third, soft: "oops"
     } },
   },
   glass: {
-    press: { seconds: 0.4, level: 0.7, draw: (t, p) => {
-      bloop(t, 0, 520 * p, 1, 0.06);
-      ting(t, 0.012, 2350 * p, 0.16, 0.25);
+    press: { seconds: 0.35, level: 0.68, draw: (t, p) => {
+      bloop(t, 0, 700 * p, 1, 0.05);
+      ting(t, 0.012, 2600 * p, 0.18, 0.22);
       t.noise(0, 0.02, 0.08, "hp", 6000, 0.7, ENV.click);
     } },
-    release: { seconds: 0.2, level: 0.42, draw: (t, p) => bloop(t, 0, 760 * p, 1, 0.04) },
-    hover: { seconds: 0.25, level: 0.13, draw: (t, p) => ting(t, 0, 3600 * p, 0.5, 0.08) },
-    tick: { seconds: 0.2, level: 0.33, draw: (t, p) => {
+    release: { seconds: 0.16, level: 0.42, draw: (t, p) => bloop(t, 0, 950 * p, 1, 0.035) },
+    hover: { seconds: 0.22, level: 0.13, draw: (t, p) => ting(t, 0, 3600 * p, 0.5, 0.07) },
+    tick: { seconds: 0.18, level: 0.32, draw: (t, p) => {
       t.noise(0, 0.003, 0.4, "hp", 5000, 0.7, ENV.click);
-      ting(t, 0, 2900 * p, 0.6, 0.05);
+      ting(t, 0, 2900 * p, 0.6, 0.045);
     } },
-    panelOpen: { seconds: 0.9, level: 0.55, draw: (t, p) => {
-      t.noise(0, 0.18, 0.3, "bp", 2500, 0.7, ENV.swell, 5500);
-      ting(t, 0.05, G6 * p, 0.35, 0.35);
-      ting(t, 0.09, C7 * p, 0.25, 0.35);
+    panelOpen: { seconds: 0.85, level: 0.55, draw: (t, p) => {
+      t.noise(0, 0.16, 0.26, "bp", 2500, 0.7, ENV.swell, 5500);
+      ting(t, 0.05, C7 * p, 0.35, 0.32);
+      ting(t, 0.1, E7 * p, 0.28, 0.32);
     } },
-    panelClose: { seconds: 0.7, level: 0.5, draw: (t, p) => {
-      t.noise(0, 0.15, 0.3, "bp", 5000, 0.7, ENV.swell, 2000);
-      ting(t, 0.06, E6 * p, 0.3, 0.3);
+    panelClose: { seconds: 0.65, level: 0.5, draw: (t, p) => {
+      t.noise(0, 0.14, 0.26, "bp", 5000, 0.7, ENV.swell, 2200);
+      ting(t, 0.06, G6 * p, 0.3, 0.28);
     } },
-    drag: { seconds: 0.2, level: 0.42, draw: (t, p) => bloop(t, 0, 600 * p, 1, 0.045) },
-    drop: { seconds: 0.6, level: 0.6, draw: (t, p) => {
+    drag: { seconds: 0.16, level: 0.42, draw: (t, p) => bloop(t, 0, 800 * p, 1, 0.04) },
+    drop: { seconds: 0.55, level: 0.58, draw: (t, p) => {
       t.noise(0, 0.004, 0.5, "bp", 3500, 1.2, ENV.click);
-      t.mode(0, 420 * p, 0.02, 0.6);
-      ting(t, 0.002, 1975 * p, 0.45, 0.3);
+      t.mode(0, 700 * p, 0.018, 0.5);
+      ting(t, 0.002, 2350 * p, 0.45, 0.28);
     } },
     success: { seconds: 1.4, level: 0.55, draw: (t, p) => {
-      ting(t, 0, G6 * p, 0.8, 0.7);
-      ting(t, 0.08, C7 * p, 0.85, 0.75);
-      ting(t, 0.16, E7 * p, 1, 0.9);
+      [G6, C7, E7, G7].forEach((f, i) => ting(t, i * 0.075, f * p, 0.75 + i * 0.08, 0.6 + i * 0.1));
     } },
-    error: { seconds: 0.5, level: 0.5, draw: (t, p) => {
-      ting(t, 0, 600 * p, 1, 0.1);
-      t.mode(0, 300 * p, 0.04, 0.5);
-      ting(t, 0.12, 470 * p, 1, 0.12);
-      t.mode(0.12, 235 * p, 0.05, 0.5);
+    error: { seconds: 0.45, level: 0.46, draw: (t, p) => {
+      ting(t, 0, E6 * p, 0.9, 0.14);
+      ting(t, 0.13, C6 * p * 1.06, 0.8, 0.18); // down a little: "oops", still glass
     } },
   },
   paper: {
-    press: { seconds: 0.16, level: 0.75, draw: (t, p) => {
-      t.noise(0, 0.02, 0.6, "lp", 1800 * p, 0.7, ENV.click);
-      t.noise(0, 0.03, 0.4, "bp", 900 * p, 0.9, ENV.click);
-      thump(t, 0, 110 * p, 0.7, 0.03);
+    press: { seconds: 0.12, level: 0.72, draw: (t, p) => {
+      t.noise(0, 0.018, 0.6, "lp", 2600 * p, 0.7, ENV.click);
+      t.noise(0, 0.025, 0.45, "bp", 1500 * p, 0.9, ENV.click);
+      thump(t, 0, 360 * p, 0.45, 0.022);
     } },
-    release: { seconds: 0.08, level: 0.38, draw: (t, p) => {
-      t.noise(0, 0.014, 0.5, "bp", 3500 * p, 0.9, ENV.click, 3500, 0.5);
-      thump(t, 0, 150 * p, 0.3, 0.015);
+    release: { seconds: 0.07, level: 0.38, draw: (t, p) => {
+      t.noise(0, 0.014, 0.5, "bp", 3800 * p, 0.9, ENV.click, 3800, 0.5);
+      thump(t, 0, 420 * p, 0.25, 0.012);
     } },
     hover: { seconds: 0.05, level: 0.12, draw: (t, p) => scratch(t, 0, 0.025, 4500 * p, 4200 * p, 0.4) },
     tick: { seconds: 0.05, level: 0.34, draw: (t, p) => {
-      scratch(t, 0, 0.008, 3000 * p, 3000 * p, 0.8);
-      t.noise(0, 0.006, 0.4, "lp", 1500, 0.7, ENV.click);
+      scratch(t, 0, 0.008, 3200 * p, 3200 * p, 0.8);
+      t.noise(0, 0.006, 0.4, "bp", 2200, 0.9, ENV.click);
     } },
-    panelOpen: { seconds: 0.3, level: 0.5, draw: (t, p) => rustle(t, 0, 0.24 * t.vary(0.1), 800 * p, 3200 * p, 1) },
-    panelClose: { seconds: 0.3, level: 0.55, draw: (t, p) => {
-      rustle(t, 0, 0.16, 3000 * p, 700 * p, 1);
-      thump(t, 0.14, 95 * p, 0.8, 0.04);
+    panelOpen: { seconds: 0.3, level: 0.5, draw: (t, p) => rustle(t, 0, 0.24 * t.vary(0.1), 1200 * p, 3800 * p, 1) },
+    panelClose: { seconds: 0.28, level: 0.52, draw: (t, p) => {
+      rustle(t, 0, 0.16, 3400 * p, 1100 * p, 1);
+      thump(t, 0.14, 330 * p, 0.6, 0.028);
     } },
-    drag: { seconds: 0.12, level: 0.4, draw: (t, p) => rustle(t, 0, 0.08, 1500 * p, 2800 * p, 1) },
-    drop: { seconds: 0.16, level: 0.7, draw: (t, p) => {
-      thump(t, 0, 95 * p, 1, 0.05);
-      rustle(t, 0.008, 0.07, 1200 * p, 900 * p, 0.6);
+    drag: { seconds: 0.12, level: 0.4, draw: (t, p) => rustle(t, 0, 0.08, 1800 * p, 3200 * p, 1) },
+    drop: { seconds: 0.14, level: 0.66, draw: (t, p) => {
+      thump(t, 0, 310 * p, 0.8, 0.035);
+      rustle(t, 0.008, 0.07, 1600 * p, 1300 * p, 0.6);
     } },
-    success: { seconds: 0.4, level: 0.6, draw: (t, p) => {
-      // a pencil tick mark: a short stroke down, a long stroke up, then the pencil set down on the desk
+    success: { seconds: 0.45, level: 0.6, draw: (t, p) => {
+      // a pencil tick mark, a short stroke down and a long stroke up, then two happy taps of the pencil, going up
       scratch(t, 0, 0.05, 2600 * p, 2200 * p, 0.9);
       scratch(t, 0.07, 0.13, 2400 * p, 4200 * p, 1);
-      t.body(0.24, 1200 * p, [1, 2.9], [0.035, 0.012], [0.5, 0.2], 1);
+      t.body(0.23, 1600 * p, [1, 2.9], [0.03, 0.01], [0.5, 0.18], 1);
+      t.body(0.3, 2130 * p, [1, 2.9], [0.04, 0.012], [0.55, 0.18], 1);
     } },
-    error: { seconds: 0.32, level: 0.5, draw: (t, p) => {
-      // an eraser rubbing back and forth
-      [0, 0.09, 0.18].forEach((at, i) => t.noise(at, 0.07, 1, "bp", (i % 2 ? 900 : 650) * p, 0.8, ENV.stroke, (i % 2 ? 650 : 900) * p, 0.4));
+    error: { seconds: 0.3, level: 0.48, draw: (t, p) => {
+      // an eraser rubbing back and forth, a light one
+      [0, 0.085, 0.17].forEach((at, i) => t.noise(at, 0.065, 1, "bp", (i % 2 ? 1500 : 1100) * p, 0.8, ENV.stroke, (i % 2 ? 1100 : 1500) * p, 0.4));
     } },
   },
 };
