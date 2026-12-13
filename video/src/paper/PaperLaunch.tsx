@@ -18,7 +18,6 @@ function useFonts() {
   useEffect(() => {
     const faces = [
       new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-Regular.woff2")})`, { weight: "400" }),
-      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraLight.woff2")})`, { weight: "200" }),
       new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraBold.woff2")})`, { weight: "800" }),
     ];
     Promise.all(faces.map((f) => f.load())).then((loaded) => { loaded.forEach((f) => document.fonts.add(f)); setOk(true); continueRender(handle); });
@@ -104,7 +103,7 @@ const WAYS: Way[] = [
   { f: P.press + 66, x: 252, y: 300 }, { f: P.press + 74, x: 252, y: 300, click: true },
   { f: P.press + 110, x: 358, y: 300 }, { f: P.press + 118, x: 358, y: 300, click: true },
   { f: P.press + 170, x: 560, y: 470 },
-  { f: P.end + 96, x: 560, y: 420 }, { f: P.end + 110, x: 480, y: 358 }, { f: P.end + 118, x: 480, y: 358, click: true },
+  { f: P.end + 96, x: 560, y: 420 }, { f: P.end + 110, x: 480, y: 374 }, { f: P.end + 118, x: 480, y: 374, click: true },
   { f: P.end + 150, x: 640, y: 470 },
 ];
 const CURSOR_ON: [number, number][] = [[P.material, P.end + 180]];
@@ -155,14 +154,14 @@ function Intro() {
   return (
     <SceneFade len={150}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 128 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, scale: logo, rotate: `${(1 - logo) * -14}deg` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, scale: logo, opacity: Math.min(1, logo) }}>
           <img src={staticFile("logo.svg")} width={62} height={62} />
-          <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: "-0.02em" }}>goozz <span style={{ color: "var(--gz-primary)", fontWeight: 400 }}>ui</span></div>
+          <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: "-0.02em" }}>Goozz <span style={{ color: "var(--gz-primary)" }}>UI</span></div>
         </div>
-        <div style={{ display: "flex", gap: 12, marginTop: 26, fontSize: 44, fontWeight: 200, letterSpacing: "-0.02em" }}>
+        <div style={{ display: "flex", gap: 12, marginTop: 26, fontSize: 34, fontWeight: 400, letterSpacing: "-0.02em" }}>
           {words.map((w, i) => {
             const t = spring({ frame: f - 14 - i * 4, fps, config: { damping: 13 } });
-            return <span key={w} style={{ opacity: t, translate: `0 ${(1 - t) * 18}px`, rotate: `${(1 - t) * (i % 2 ? 5 : -5)}deg`, display: "inline-block", fontWeight: i >= 4 ? 800 : 200 }}>{w}</span>;
+            return <span key={w} style={{ opacity: t, translate: `0 ${(1 - t) * 18}px`, rotate: `${(1 - t) * (i % 2 ? 5 : -5)}deg`, display: "inline-block", fontWeight: i >= 4 ? 800 : 400 }}>{w}</span>;
           })}
         </div>
       </AbsoluteFill>
@@ -326,19 +325,20 @@ function End() {
   const c = spring({ frame: f - 24, fps, config: { damping: 14 } });
   return (
     <SceneFade len={180}>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 64 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 52 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, scale: a }}>
           <img src={staticFile("logo.svg")} width={74} height={74} />
-          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: "-0.02em" }}>goozz <span style={{ color: "var(--gz-primary)", fontWeight: 400 }}>ui</span></div>
+          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: "-0.02em" }}>Goozz <span style={{ color: "var(--gz-primary)" }}>UI</span></div>
         </div>
         <div style={{ marginTop: 22, opacity: b, translate: `0 ${(1 - b) * 12}px`, padding: "10px 18px", borderRadius: 12, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 22, boxShadow: "0 4px 0 #1a1424" }}>
           <span style={{ color: "#E2A93A" }}>npm</span> i @goozz-ui/ui
         </div>
         <div style={{ marginTop: 16, opacity: c, fontSize: 21 }}>framework.solo.engineer/goozz-ui</div>
         <div style={{ marginTop: 6, opacity: c, fontSize: 15, color: "var(--gz-text-muted)" }}>Free &amp; MIT · Plastic · Liquid Glass · Paper · 3D, VR &amp; AR</div>
+        <div style={{ marginTop: 6, opacity: c, fontSize: 14, color: "var(--gz-text-muted)" }}>music and sound made in code</div>
       </AbsoluteFill>
       <DrawScope phases={[{ at: 40 }]}>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", justifyContent: "center", gap: 18 }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 346, display: "flex", justifyContent: "center", gap: 18 }}>
           <button className="gz-button gz-button--reward gz-button--lg" data-force={pressed(f, 118) ? "active" : undefined} style={{ fontFamily: "inherit" }}>Try Paper on the site</button>
         </div>
       </DrawScope>
@@ -353,15 +353,17 @@ type Cue = { at: number; src: string; vol: number; len?: number; from?: number; 
 const shots: Record<string, number> = {};
 const cue = (at: number, src: string, vol: number, len?: number): Cue => {
   const n = (shots[src] = (shots[src] ?? -1) + 1);
-  return { at, src: `paper/${src}.wav`, vol: vol * (1 - (n % 3) * 0.08), len, rate: [1, 0.94, 1.06, 0.97, 1.03][n % 5] };
+  return { at, src: `paper/${src}.wav`, vol: SFX * vol * (1 - (n % 3) * 0.08), len, rate: [1, 0.94, 1.06, 0.97, 1.03][n % 5] };
 };
 // The pencil takes are long (sketch 8 s, hatch 10 s): every drawing starts at its own place in them and at its own pitch,
 // so no two drawings sound like one sound played again.
 let pens = 0;
 const pen = (at: number, kind: "sketch" | "hatch", vol: number, len: number): Cue => {
   const n = pens++, frames = kind === "sketch" ? 240 : 300;
-  return { at, src: `paper/${kind}.wav`, vol, len, from: (n * 67 + 11) % (frames - len - 4), rate: 0.9 + ((n * 0.071) % 0.2) };
+  return { at, src: `paper/${kind}.wav`, vol: SFX * vol, len, from: (n * 67 + 11) % (frames - len - 4), rate: 0.9 + ((n * 0.071) % 0.2) };
 };
+// every effect sits a little under the song (they always sound louder in the mix); the song is laid by scripts/make-paper-music.sh
+const SFX = 0.75;
 const CUES: Cue[] = [
   cue(P.intro + 4, "page", 0.45), cue(P.intro + 6, "pop", 0.5),
   pen(P.intro + 46, "sketch", 0.5, 34), pen(P.intro + 72, "hatch", 0.4, 44),
@@ -392,7 +394,7 @@ export function PaperLaunch() {
       <Sequence from={P.press} durationInFrames={P.end - P.press}><Press /></Sequence>
       <Sequence from={P.end} durationInFrames={PAPER_TOTAL - P.end}><End /></Sequence>
       <Cursor />
-      <Audio src={staticFile("paper/music.wav")} volume={(f) => interpolate(f, [0, 20, PAPER_TOTAL - 60, PAPER_TOTAL], [0, 0.6, 0.6, 0], { extrapolateRight: "clamp" })} />
+      <Audio src={staticFile("paper/music.wav")} volume={(f) => interpolate(f, [0, 20, PAPER_TOTAL - 60, PAPER_TOTAL], [0, 0.85, 0.85, 0], { extrapolateRight: "clamp" })} />
       {CUES.map(({ at, src, vol, len, from, rate }, i) => (
         <Sequence key={i} from={at} durationInFrames={len ?? 75}>
           <Audio src={staticFile(src)} trimBefore={from} playbackRate={rate} volume={(fr) => vol * (len ? interpolate(fr, [0, 3, len - 8, len], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)} />

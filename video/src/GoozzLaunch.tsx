@@ -113,7 +113,7 @@ function Intro() {
     <SceneFade f={f} len={90}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 36 }}>
         <img src={staticFile("logo.svg")} width={170} height={170} style={{ scale: logo, rotate: `${(1 - logo) * -20}deg` }} />
-        <div style={{ display: "flex", gap: 26, fontSize: 104, fontWeight: 200, letterSpacing: "-0.02em" }}>
+        <div style={{ display: "flex", gap: 26, fontSize: 104, fontWeight: 400, letterSpacing: "-0.02em" }}>
           {words.map((w, i) => {
             const t = spring({ frame: f - 14 - i * 5, fps, config: { damping: 14 } });
             return <span key={w} style={{ opacity: t, translate: `0 ${(1 - t) * 40}px`, fontWeight: i === 4 ? 800 : 200 }}>{w}</span>;
