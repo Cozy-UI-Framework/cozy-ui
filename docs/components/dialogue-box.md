@@ -2,9 +2,9 @@
 
 An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/dialogue-box/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/dialogue-box/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/dialogue-box`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialogue-box`
 
 ### Usage
 
@@ -99,7 +99,7 @@ export default function Demo() {
 
   return (
     <div className="grid w-full gap-6">
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">Coins: <strong>{coins}</strong></p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">Coins: <strong>{coins}</strong></p>
       {line ? (
         <div className="pt-4">
           <DialogueBox
@@ -116,7 +116,7 @@ export default function Demo() {
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <span className="text-sm text-[var(--cz-text-muted)]">The conversation ended.</span>
+          <span className="text-sm text-[var(--gz-text-muted)]">The conversation ended.</span>
           <Button size="sm" onClick={() => setNode("hello")}>Talk again</Button>
         </div>
       )}
@@ -303,7 +303,7 @@ function DialogueBox<T = unknown>({
   if (!line) return null;
   const sp = line.speaker;
   const tone = sp?.tone ?? "reward";
-  const toneColor = TONES.includes(tone) ? `var(--cz-${tone})` : tone;
+  const toneColor = TONES.includes(tone) ? `var(--gz-${tone})` : tone;
 
   return (
     <div
@@ -318,7 +318,7 @@ function DialogueBox<T = unknown>({
       aria-label={sp ? `${L.box}: ${sp.name}` : L.box}
       tabIndex={0}
       style={{ "--speaker": toneColor, ...style } as React.CSSProperties}
-      className={cn("cz-dialogue", className)}
+      className={cn("gz-dialogue", className)}
       onClick={(e) => {
         onClick?.(e);
         if (e.defaultPrevented || (e.target as HTMLElement).closest("button")) return;
@@ -333,31 +333,31 @@ function DialogueBox<T = unknown>({
       {...props}
     >
       {sp?.portrait != null && (
-        <div className="cz-dialogue__portrait" aria-hidden>
+        <div className="gz-dialogue__portrait" aria-hidden>
           <GameIcon icon={sp.portrait} alt="" />
         </div>
       )}
-      <div className="cz-dialogue__main">
-        {sp && <div className="cz-dialogue__name">{sp.name}</div>}
+      <div className="gz-dialogue__main">
+        {sp && <div className="gz-dialogue__name">{sp.name}</div>}
         {/* Screen readers get the whole line at once; the typed text is visual only. */}
-        <p className="cz-dialogue__sr" aria-live="polite" aria-atomic="true">{sp ? `${sp.name}: ${text}` : text}</p>
-        <p className="cz-dialogue__text" aria-hidden>
+        <p className="gz-dialogue__sr" aria-live="polite" aria-atomic="true">{sp ? `${sp.name}: ${text}` : text}</p>
+        <p className="gz-dialogue__text" aria-hidden>
           <span>{shown}</span>
-          <span className="cz-dialogue__rest">{rest}</span>
+          <span className="gz-dialogue__rest">{rest}</span>
         </p>
         {choices && done && (
-          <ol className="cz-dialogue__choices" aria-label={L.choices}>
+          <ol className="gz-dialogue__choices" aria-label={L.choices}>
             {choices.map((c, i) => (
               <li key={c.id}>
                 <button
                   type="button"
-                  className="cz-dialogue__choice"
+                  className="gz-dialogue__choice"
                   aria-disabled={c.disabled || undefined}
                   aria-label={`${i < 9 ? `${i + 1}. ` : ""}${plain(c)}${c.hint != null && typeof c.hint === "string" ? `, ${c.hint}` : ""}`}
                   onClick={() => { if (!c.disabled) onChoose?.(c, line); }}
                 >
-                  <span className="cz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
-                  <span className="cz-dialogue__label" aria-hidden>
+                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
+                  <span className="gz-dialogue__label" aria-hidden>
                     {c.label}
                     {c.hint != null && <small>{c.hint}</small>}
                   </span>
@@ -368,10 +368,10 @@ function DialogueBox<T = unknown>({
         )}
       </div>
       {onSkip && (
-        <Button type="button" variant="ghost" size="sm" className="cz-dialogue__skip" onClick={(e) => { e.stopPropagation(); onSkip(); }}>{L.skip}</Button>
+        <Button type="button" variant="ghost" size="sm" className="gz-dialogue__skip" onClick={(e) => { e.stopPropagation(); onSkip(); }}>{L.skip}</Button>
       )}
       {done && !choices && (
-        <button type="button" className="cz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
+        <button type="button" className="gz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
           <svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 7 6-7z" fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /></svg>
         </button>
       )}
@@ -383,6 +383,6 @@ export { DialogueBox };
 export type { DialogueBoxProps };
 ```
 
-npm: `import { DialogueBox } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { DialogueBox } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { DialogueChoice, DialogueSpeaker, DialogueLine } from "@0xtrou/cozy-ui"`
+Types: `import type { DialogueChoice, DialogueSpeaker, DialogueLine } from "@0xtrou/goozz-ui"`

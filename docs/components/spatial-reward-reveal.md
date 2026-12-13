@@ -1,16 +1,16 @@
 # Spatial Reward Reveal
 
-3D Cozy reward reveal, the .cz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.
+3D reward reveal, the .gz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-reward-reveal/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-reward-reveal/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-reward-reveal`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-reward-reveal`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -64,7 +64,7 @@ Not a `SpatialList` in a `SpatialScroller`: the reveal is the rewards of one cla
 ```tsx
 import * as React from "react";
 import { SpatialButton, SpatialRewardReveal, type SpatialRevealReward } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
@@ -84,7 +84,7 @@ export default function SpatialRewardRevealDemo() {
   const [status, setStatus] = React.useState("Open the chest on the console.");
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialButton id="demo-reveal-open" label="Open the chest" width={OPEN.width} position={[OPEN.x, OPEN.y, 0.02]} onPress={() => setOpen(true)} />
       <SpatialRewardReveal
         open={open}
@@ -111,13 +111,13 @@ export default function SpatialRewardRevealDemo() {
 ### Source (spatial/components/spatial-reward-reveal.tsx)
 
 ```tsx
-// The kit's reward reveal with real depth (.cz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D by
+// The kit's reward reveal with real depth (.gz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D by
 // RewardReveal in src/components/ui/reward-reveal.tsx): a celebration over the scene, a hero (a chest, a level badge, or a
 // star), then the rewards pop in one after another and the Claim button. It is the kit's dialog, with the rewards as a list on
 // the mirror. The game decides what was won; this shows it and reports the claim. The arithmetic and the rule's words, the
 // delay of each reward's pop, are in reward-reveal-state.ts.
 import * as React from "react";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { useSpatialNote, useSpatialGroup, SpatialGroupContext } from "../input";
@@ -126,7 +126,7 @@ import { SpatialPoseGroup } from "../pose-group";
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { rarityLabel } from "../item-info-state";
 import { SpatialButton } from "./spatial-button";
 import { SpatialDialog, useSpatialDialogFlow } from "./spatial-dialog";
@@ -183,7 +183,7 @@ export type SpatialRewardRevealProps<T = unknown> = {
   labels?: Partial<RewardRevealLabels>;
   /** How far in front of the camera the board stands, in metres: farther, the whole of a long reveal is in view. Default: the dialog's own. */
   distance?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 const style = (size: number, weight: number, lineHeight: number): SpatialTextStyle => ({ size, weight, lineHeight });
@@ -196,10 +196,10 @@ function RewardTile<T>({ reward, index, open, stagger, rarities, box, material }
   stagger: number;
   rarities?: Record<string, { label: string; color: string }>;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const pop = useSpatialPose(useKitAnimation(popAnimation(index, stagger)), open, open);
   useSpatialNote(`reward-${reward.id}`, "listitem", revealRewardText(reward, rarities));
@@ -252,10 +252,10 @@ function RewardTile<T>({ reward, index, open, stagger, rarities, box, material }
 }
 
 /** The hero at the top of the reveal: a chest, a level badge or a star, or the node the app gives, on its box of the board. */
-function RevealHero({ variant, level, hero, material }: { variant: "chest" | "level-up" | "generic"; level?: React.ReactNode; hero?: React.ReactNode; material?: CozySpatialMaterial }) {
+function RevealHero({ variant, level, hero, material }: { variant: "chest" | "level-up" | "generic"; level?: React.ReactNode; hero?: React.ReactNode; material?: GoozzSpatialMaterial }) {
   const flow = useSpatialDialogFlow();
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   if (!flow || !frame) return null;
   const R = REVEAL_RULE;
   const width = flow.width;
@@ -304,11 +304,11 @@ function RevealBody<T>({ rewards, open, stagger, rarities, labels, variant, leve
   hero?: React.ReactNode;
   onClaim?: () => void;
   secondaryAction?: { label: string; onClick: () => void; disabled?: boolean };
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   id: string;
 }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const summary = revealSummary(labels, rewards.map((r) => revealRewardText(r, rarities)));
   const group = useSpatialGroup(`${id}-rewards`, labels.rewards, "list");
@@ -383,6 +383,6 @@ function SpatialRewardReveal<T = unknown>({
 export { SpatialRewardReveal };
 ```
 
-npm: `import { SpatialRewardReveal } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialRewardReveal } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialRevealReward } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialRevealReward } from "@0xtrou/goozz-ui/spatial"`

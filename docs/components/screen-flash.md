@@ -2,9 +2,9 @@
 
 A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/screen-flash/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/screen-flash/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/screen-flash`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/screen-flash`
 
 ### Usage
 
@@ -28,11 +28,11 @@ import { ScreenFlash } from "@/components/ui/screen-flash"
 | tone | `"surface" \| "reward"` | `"surface"` | A surface-coloured wash, or a reward-coloured one. |
 | className / style | `string / CSSProperties` | – | Added to the flash element. Any other div attribute is passed through. |
 
-`at` is the clock time in seconds a moment starts. Outside a CozyFrame the clock starts when the component mounts, so the default `at={0}` means now.
+`at` is the clock time in seconds a moment starts. Outside a GoozzFrame the clock starts when the component mounts, so the default `at={0}` means now.
 
-Inside a CozyFrame the same time always draws the same picture.
+Inside a GoozzFrame the same time always draws the same picture.
 
-Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a CozyFrame ignores the setting so renders stay identical.
+Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a GoozzFrame ignores the setting so renders stay identical.
 
 Both fill the nearest positioned ancestor.
 
@@ -84,8 +84,8 @@ export function ScreenFlash({ at, width, peak, tone = "surface", className, styl
   const { t, reduced } = useMoment({ rest: 0 });
   const o = flashOpacity(t, at ?? 0, { width, peak });
   if (reduced || o <= 0.01) return null;
-  return <div data-slot="screen-flash" aria-hidden="true" data-tone={tone} className={cn("cz-flash", className)} style={{ opacity: o, ...style }} {...props} />;
+  return <div data-slot="screen-flash" aria-hidden="true" data-tone={tone} className={cn("gz-flash", className)} style={{ opacity: o, ...style }} {...props} />;
 }
 ```
 
-npm: `import { ScreenFlash } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { ScreenFlash } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

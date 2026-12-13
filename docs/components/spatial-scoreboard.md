@@ -1,16 +1,16 @@
 # Spatial Scoreboard
 
-3D Cozy scoreboard, the .cz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.
+3D scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-scoreboard/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-scoreboard/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-scoreboard`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-scoreboard`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -33,9 +33,9 @@ import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/cozy-u
 | material | `"plastic" \| "glass"` | `inherits data-material` | Override surface material. |
 | id | `string` | – | The name of the piece in the scene. |
 
-Carried from `.cz-scoreboard`: the names in capitals at 1.1em and the scores at 1.5em of the root size, weight 900, the score block of at least 3.2em with 0.15em between its parts, the row's gap of --cz-space-3, the padding of --cz-space-2 by --cz-space-4, and the border of --cz-border-thick. The bump is bumpScale of each score's own change time.
+Carried from `.gz-scoreboard`: the names in capitals at 1.1em and the scores at 1.5em of the root size, weight 900, the score block of at least 3.2em with 0.15em between its parts, the row's gap of --gz-space-3, the padding of --gz-space-2 by --gz-space-4, and the border of --gz-border-thick. The bump is bumpScale of each score's own change time.
 
-The card is the kit's raised card face (`finish="card"`) with the rule's radius (--cz-radius-lg), not the scoreboard rule's own box-shadow stack: the stack's insets and drops are the card's. The face's gradient is the card's.
+The card is the kit's raised card face (`finish="card"`) with the rule's radius (--gz-radius-lg), not the scoreboard rule's own box-shadow stack: the stack's insets and drops are the card's. The face's gradient is the card's.
 
 Not carried: the screen-reader line of the 2D (its sr-only text is the mirror's note instead). Names use the kit's accent inks, which keep 4.5:1 contrast on the face, where the 2D uses the colour itself.
 
@@ -44,7 +44,7 @@ Not carried: the screen-reader line of the 2D (its sr-only text is the mirror's 
 ```tsx
 import * as React from "react";
 import { SpatialClock, SpatialScoreboard, SpatialSlider } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The slider counts hundredths of a second: 0 to 4 s. The home side scores at 1 s, the away side at 2.4 s. */
 const HUNDREDTHS = 400;
@@ -58,7 +58,7 @@ export default function SpatialScoreboardDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-scoreboard-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialClock time={time}>
         <SpatialScoreboard
@@ -75,17 +75,17 @@ export default function SpatialScoreboardDemo() {
 ### Source (spatial/components/spatial-scoreboard.tsx)
 
 ```tsx
-// The scoreboard of a game moment (.cz-scoreboard in components.css, drawn in 2D by src/components/ui/scoreboard.tsx):
+// The scoreboard of a game moment (.gz-scoreboard in components.css, drawn in 2D by src/components/ui/scoreboard.tsx):
 // a compact score card, two names and two scores, the scores bumping when they change. The card is a raised card
 // face; its texts are SpatialText laid out inside it in design px, left to right, the scores centred in their block as
 // the 2D block centres them. Each score's bump is bumpScale of its own changedAt. A world piece: position, box, rotation.
 import { bumpScale } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialChangedAt, useSpatialMoment } from "../moment";
 import { useSpatialNote } from "../input";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SCOREBOARD, SCOREBOARD_TONE, scoreWidth } from "../scoreboard-state";
 
 export type ScoreboardSide = {
@@ -113,14 +113,14 @@ export type SpatialScoreboardProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   id?: string;
 };
 
 function SpatialScoreboard({ home, away, separator = "–", live = false, box, lift = 0, position = [0, 0, 0], rotation, scale, material, id }: SpatialScoreboardProps) {
   const moment = useSpatialMoment();
   const { t, frame, reduced } = moment;
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const homeChangedAt = useSpatialChangedAt(home.score, { t, frame, given: home.changedAt });
   const awayChangedAt = useSpatialChangedAt(away.score, { t, frame, given: away.changedAt });
@@ -189,6 +189,6 @@ function SpatialScoreboard({ home, away, separator = "–", live = false, box, l
 export { SpatialScoreboard };
 ```
 
-npm: `import { SpatialScoreboard } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { ScoreboardSide } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { ScoreboardSide } from "@0xtrou/goozz-ui/spatial"`

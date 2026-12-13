@@ -2,9 +2,9 @@
 
 A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/crafting/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/crafting/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/crafting`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/crafting`
 
 ### Usage
 
@@ -81,7 +81,7 @@ export default function Demo() {
       <Crafting recipes={RECIPES} have={have} categories={CRAFT_CATEGORIES} defaultSelectedId="dumpling" onCraft={craft} queue={queue} onCollect={collect} />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setHave((h) => ({ ...h, wood: (h.wood ?? 0) + 5, scrap: (h.scrap ?? 0) + 5, gem: (h.gem ?? 0) + 2 }))}>Gather materials</Button>
-        <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Pick a recipe, set a quantity and press Craft."}</p>
+        <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Pick a recipe, set a quantity and press Craft."}</p>
       </div>
     </div>
   );
@@ -280,14 +280,14 @@ function Crafting<T = unknown, J = unknown>({
   const queueNow = useNow(500, !!queue?.length);
 
   return (
-    <div data-slot="crafting" className={cn("cz-craft", className)} {...props}>
-      <div className="cz-craft__main">
-      <div className="cz-craft__book">
+    <div data-slot="crafting" className={cn("gz-craft", className)} {...props}>
+      <div className="gz-craft__main">
+      <div className="gz-craft__book">
         {search && (
-          <Input type="search" className="cz-craft__search" placeholder={L.search} aria-label={L.search} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input type="search" className="gz-craft__search" placeholder={L.search} aria-label={L.search} value={query} onChange={(e) => setQuery(e.target.value)} />
         )}
         {tabs.length > 0 && (
-          <div className="cz-craft__tabs" role="tablist" aria-label={L.recipes} onKeyDown={onTabKeyDown}>
+          <div className="gz-craft__tabs" role="tablist" aria-label={L.recipes} onKeyDown={onTabKeyDown}>
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -297,10 +297,10 @@ function Crafting<T = unknown, J = unknown>({
                 aria-selected={category === t.id}
                 aria-controls={`${uid}-list`}
                 tabIndex={category === t.id ? 0 : -1}
-                className="cz-craft__tab"
+                className="gz-craft__tab"
                 onClick={() => setCategory(t.id)}
               >
-                {"icon" in t && t.icon != null && <span className="cz-craft__tab-icon"><GameIcon icon={t.icon} alt="" /></span>}
+                {"icon" in t && t.icon != null && <span className="gz-craft__tab-icon"><GameIcon icon={t.icon} alt="" /></span>}
                 {t.label}
               </button>
             ))}
@@ -310,7 +310,7 @@ function Crafting<T = unknown, J = unknown>({
           id={`${uid}-list`}
           role="listbox"
           aria-label={L.recipes}
-          className="cz-craft__list"
+          className="gz-craft__list"
           onKeyDown={onListKeyDown}
         >
           {list.map((r, i) => {
@@ -326,82 +326,82 @@ function Crafting<T = unknown, J = unknown>({
                 aria-disabled={r.locked ? true : undefined}
                 data-state={r.locked ? "locked" : n > 0 ? "ready" : "short"}
                 tabIndex={tab}
-                className="cz-craft__recipe"
+                className="gz-craft__recipe"
                 onClick={() => select(r)}
               >
-                <span className="cz-craft__recipe-icon" aria-hidden><GameIcon icon={r.icon ?? r.output.icon} alt="" /></span>
-                <span className="cz-craft__recipe-text">
-                  <span className="cz-craft__recipe-name">{r.name}</span>
-                  <span className="cz-craft__recipe-sub">{r.locked ? r.locked.reason : r.ingredients.map((g) => `${g.qty} ${g.name}`).join(", ")}</span>
+                <span className="gz-craft__recipe-icon" aria-hidden><GameIcon icon={r.icon ?? r.output.icon} alt="" /></span>
+                <span className="gz-craft__recipe-text">
+                  <span className="gz-craft__recipe-name">{r.name}</span>
+                  <span className="gz-craft__recipe-sub">{r.locked ? r.locked.reason : r.ingredients.map((g) => `${g.qty} ${g.name}`).join(", ")}</span>
                 </span>
-                {!r.locked && n > 0 && <span className="cz-craft__ready">{L.ready}</span>}
+                {!r.locked && n > 0 && <span className="gz-craft__ready">{L.ready}</span>}
                 {r.locked && (
-                  <svg className="cz-craft__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+                  <svg className="gz-craft__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
                 )}
               </button>
             );
           })}
-          {list.length === 0 && <div className="cz-craft__empty" role="status">{L.empty}</div>}
+          {list.length === 0 && <div className="gz-craft__empty" role="status">{L.empty}</div>}
         </div>
       </div>
 
-      <div className="cz-craft__bench" data-empty={!recipe || undefined}>
+      <div className="gz-craft__bench" data-empty={!recipe || undefined}>
         {!recipe ? (
-          <div className="cz-craft__pick">{L.pick}</div>
+          <div className="gz-craft__pick">{L.pick}</div>
         ) : (
           <>
-            <div className="cz-craft__title">
-              <span className="cz-craft__title-icon" aria-hidden><GameIcon icon={recipe.icon ?? recipe.output.icon} alt="" /></span>
-              <h3 className="cz-craft__name">{recipe.name}</h3>
+            <div className="gz-craft__title">
+              <span className="gz-craft__title-icon" aria-hidden><GameIcon icon={recipe.icon ?? recipe.output.icon} alt="" /></span>
+              <h3 className="gz-craft__name">{recipe.name}</h3>
             </div>
 
-            <div className="cz-craft__section">
-              <div className="cz-craft__heading">{L.ingredients}</div>
-              <ul className="cz-craft__ings">
+            <div className="gz-craft__section">
+              <div className="gz-craft__heading">{L.ingredients}</div>
+              <ul className="gz-craft__ings">
                 {recipe.ingredients.map((g) => {
                   const need = g.qty * qty;
                   const got = have[g.id] ?? 0;
                   const short = got < need;
                   return (
-                    <li key={g.id} className="cz-craft__ing" data-short={short || undefined} aria-label={`${g.name}, ${fill(L.haveOf, { have: got, need })}${short ? `, ${L.missing}` : ""}`}>
-                      <ItemSlot item={{ id: g.id, name: g.name, icon: g.icon, quantity: need }} size={52} tabIndex={-1} aria-hidden hideSingleQuantity className="cz-craft__slot" />
-                      <span className="cz-craft__ing-name" aria-hidden>{g.name}</span>
-                      <span className="cz-craft__ing-count" aria-hidden><b>{got}</b>/{need}</span>
+                    <li key={g.id} className="gz-craft__ing" data-short={short || undefined} aria-label={`${g.name}, ${fill(L.haveOf, { have: got, need })}${short ? `, ${L.missing}` : ""}`}>
+                      <ItemSlot item={{ id: g.id, name: g.name, icon: g.icon, quantity: need }} size={52} tabIndex={-1} aria-hidden hideSingleQuantity className="gz-craft__slot" />
+                      <span className="gz-craft__ing-name" aria-hidden>{g.name}</span>
+                      <span className="gz-craft__ing-count" aria-hidden><b>{got}</b>/{need}</span>
                     </li>
                   );
                 })}
               </ul>
             </div>
 
-            <div className="cz-craft__section">
-              <div className="cz-craft__heading">{L.makes}</div>
-              <div className="cz-craft__out">
-                <ItemSlot item={{ id: "out", name: recipe.output.name, icon: recipe.output.icon ?? recipe.icon, quantity: recipe.output.qty * qty }} size={52} tabIndex={-1} aria-hidden className="cz-craft__slot" />
-                <span className="cz-craft__out-name">{recipe.output.name}{recipe.output.qty * qty > 1 ? ` ×${recipe.output.qty * qty}` : ""}</span>
-                {recipe.time != null && <span className="cz-craft__time"><span className="cz-craft__time-label">{L.time}</span> {formatDuration(recipe.time * qty, "short")}</span>}
+            <div className="gz-craft__section">
+              <div className="gz-craft__heading">{L.makes}</div>
+              <div className="gz-craft__out">
+                <ItemSlot item={{ id: "out", name: recipe.output.name, icon: recipe.output.icon ?? recipe.icon, quantity: recipe.output.qty * qty }} size={52} tabIndex={-1} aria-hidden className="gz-craft__slot" />
+                <span className="gz-craft__out-name">{recipe.output.name}{recipe.output.qty * qty > 1 ? ` ×${recipe.output.qty * qty}` : ""}</span>
+                {recipe.time != null && <span className="gz-craft__time"><span className="gz-craft__time-label">{L.time}</span> {formatDuration(recipe.time * qty, "short")}</span>}
               </div>
             </div>
 
-            <div className="cz-craft__actions">
-              <div className="cz-craft__stepper" role="group" aria-label={L.quantity}>
+            <div className="gz-craft__actions">
+              <div className="gz-craft__stepper" role="group" aria-label={L.quantity}>
                 <Button size="icon-sm" variant="secondary" aria-label={L.decrease} disabled={qty <= 1} onClick={() => setQty(qty - 1)}>−</Button>
-                <output className="cz-craft__qty" aria-live="polite">{qty}</output>
+                <output className="gz-craft__qty" aria-live="polite">{qty}</output>
                 <Button size="icon-sm" variant="secondary" aria-label={L.increase} disabled={qty >= max} onClick={() => setQty(qty + 1)}>+</Button>
               </div>
-              <Button variant="success" className="cz-craft__go" disabled={!canCraft} onClick={() => canCraft && onCraft?.(recipe, qty)}>
+              <Button variant="success" className="gz-craft__go" disabled={!canCraft} onClick={() => canCraft && onCraft?.(recipe, qty)}>
                 {qty > 1 ? fill(L.craftQty, { qty }) : L.craft}
               </Button>
             </div>
-            {!canCraft && <p className="cz-craft__hint" role="status">{recipe.locked ? recipe.locked.reason : L.missing}</p>}
+            {!canCraft && <p className="gz-craft__hint" role="status">{recipe.locked ? recipe.locked.reason : L.missing}</p>}
           </>
         )}
       </div>
       </div>
 
       {queue && queue.length > 0 && (
-        <div className="cz-craft__queue">
-          <div className="cz-craft__heading">{L.queue}</div>
-          <ul className="cz-craft__jobs" aria-label={L.queue}>
+        <div className="gz-craft__queue">
+          <div className="gz-craft__heading">{L.queue}</div>
+          <ul className="gz-craft__jobs" aria-label={L.queue}>
             {queue.map((job) => {
               const r = recipes.find((x) => x.id === job.recipeId);
               const total = Math.max(1, job.endsAt - job.startedAt);
@@ -410,18 +410,18 @@ function Crafting<T = unknown, J = unknown>({
               const pct = Math.max(0, Math.min(1, 1 - left / total));
               const name = r?.output.name ?? job.recipeId;
               return (
-                <li key={job.id} className="cz-craft__job" data-done={finished || undefined}>
-                  <span className="cz-craft__job-icon" aria-hidden><GameIcon icon={r?.output.icon ?? r?.icon} alt="" /></span>
-                  <span className="cz-craft__job-body">
-                    <span className="cz-craft__job-name">{name}{r ? ` ×${r.output.qty * job.qty}` : job.qty > 1 ? ` ×${job.qty}` : ""}</span>
-                    <span className="cz-craft__job-bar" role="progressbar" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
-                      <span className="cz-craft__job-fill" style={{ width: `${pct * 100}%` }} />
+                <li key={job.id} className="gz-craft__job" data-done={finished || undefined}>
+                  <span className="gz-craft__job-icon" aria-hidden><GameIcon icon={r?.output.icon ?? r?.icon} alt="" /></span>
+                  <span className="gz-craft__job-body">
+                    <span className="gz-craft__job-name">{name}{r ? ` ×${r.output.qty * job.qty}` : job.qty > 1 ? ` ×${job.qty}` : ""}</span>
+                    <span className="gz-craft__job-bar" role="progressbar" aria-label={name} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
+                      <span className="gz-craft__job-fill" style={{ width: `${pct * 100}%` }} />
                     </span>
                   </span>
                   {finished ? (
-                    <Button size="sm" variant="reward" className="cz-craft__job-btn" onClick={() => onCollect?.(job, r)}>{L.collect}</Button>
+                    <Button size="sm" variant="reward" className="gz-craft__job-btn" onClick={() => onCollect?.(job, r)}>{L.collect}</Button>
                   ) : (
-                    <span className="cz-craft__job-time">{fill(L.timeLeft, { time: formatDuration(left, "short") })}</span>
+                    <span className="gz-craft__job-time">{fill(L.timeLeft, { time: formatDuration(left, "short") })}</span>
                   )}
                 </li>
               );
@@ -437,6 +437,6 @@ export { Crafting, DEFAULT_LABELS as DEFAULT_CRAFTING_LABELS };
 export type { CraftingProps };
 ```
 
-npm: `import { Crafting, DEFAULT_CRAFTING_LABELS, maxCraftable } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Crafting, DEFAULT_CRAFTING_LABELS, maxCraftable } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { RecipeIngredient, Recipe, CraftJob } from "@0xtrou/cozy-ui"`
+Types: `import type { RecipeIngredient, Recipe, CraftJob } from "@0xtrou/goozz-ui"`

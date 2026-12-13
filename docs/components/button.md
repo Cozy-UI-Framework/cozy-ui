@@ -2,9 +2,9 @@
 
 A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/button/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/button/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/button`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/button`
 
 ### Usage
 
@@ -50,25 +50,25 @@ import * as React from "react";
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import { useOptionalCozySound } from "./sound";
+import { useOptionalGoozzSound } from "./sound";
 
-const buttonVariants = cva("cz-button", {
+const buttonVariants = cva("gz-button", {
   variants: {
     variant: {
-      default: "cz-button--primary",
-      secondary: "cz-button--secondary",
-      success: "cz-button--success",
-      reward: "cz-button--reward",
-      outline: "cz-button--outline",
-      ghost: "cz-button--ghost",
-      destructive: "cz-button--destructive",
+      default: "gz-button--primary",
+      secondary: "gz-button--secondary",
+      success: "gz-button--success",
+      reward: "gz-button--reward",
+      outline: "gz-button--outline",
+      ghost: "gz-button--ghost",
+      destructive: "gz-button--destructive",
     },
     size: {
       default: "",
-      sm: "cz-button--sm",
-      lg: "cz-button--lg",
-      icon: "cz-button--icon",
-      "icon-sm": "cz-button--icon cz-button--sm",
+      sm: "gz-button--sm",
+      lg: "gz-button--lg",
+      icon: "gz-button--icon",
+      "icon-sm": "gz-button--icon gz-button--sm",
     },
   },
   defaultVariants: { variant: "default", size: "default" },
@@ -83,13 +83,13 @@ type ButtonProps = React.ComponentProps<"button"> &
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
-    /** Play the Cozy press sound cue when mounted inside CozySoundProvider (default true). */
+    /** Play the Goozz press sound cue when mounted inside GoozzSoundProvider (default true). */
     sound?: boolean;
   };
 
 function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const busy = loading || pending;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -117,7 +117,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
     >
       {asChild ? children : (
         <>
-          {busy && <span className="cz-spinner" aria-hidden />}
+          {busy && <span className="gz-spinner" aria-hidden />}
           {children}
         </>
       )}
@@ -128,4 +128,4 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
 export { Button, buttonVariants };
 ```
 
-npm: `import { Button, buttonVariants } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Button, buttonVariants } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

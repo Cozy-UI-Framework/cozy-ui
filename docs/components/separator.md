@@ -2,9 +2,9 @@
 
 A carved groove between groups, horizontal or vertical.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/separator/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/separator/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/separator`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/separator`
 
 ### Usage
 
@@ -41,10 +41,10 @@ import { Separator as SeparatorPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 function Separator({ className, orientation = "horizontal", decorative = true, ...props }: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
-  return <SeparatorPrimitive.Root data-slot="separator" decorative={decorative} orientation={orientation} className={cn("cz-separator", className)} {...props} />;
+  return <SeparatorPrimitive.Root data-slot="separator" decorative={decorative} orientation={orientation} className={cn("gz-separator", className)} {...props} />;
 }
 
 export { Separator };
 ```
 
-npm: `import { Separator } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Separator } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

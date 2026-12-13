@@ -2,9 +2,9 @@
 
 Where you are, and the way back. Used on detail screens opened from a table.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/breadcrumb/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/breadcrumb/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/breadcrumb`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/breadcrumb`
 
 ### Usage
 
@@ -33,7 +33,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
     ["Crop", plot.crop], ["Owner", plot.owner], ["Area", `${plot.area} tiles`], ["Planted", plot.planted], ["Yield", `${fmt.format(plot.yield)} coins`],
   ];
   return (
-    <div className="cz-motion-rise grid gap-4">
+    <div className="gz-motion-rise grid gap-4">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={onBack}>Plots</button></BreadcrumbLink></BreadcrumbItem>
@@ -45,7 +45,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
         <h3 className="m-0 text-2xl font-normal">{plot.name}</h3>
         <Badge variant={statusTone[plot.status]}>{plot.status}</Badge>
       </div>
-      <dl className="cz-card m-0 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <dl className="gz-card m-0 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {fields.map(([k, v]) => (
           <div key={k} className="grid gap-1"><dt className="text-xs text-text-muted">{k}</dt><dd className="m-0">{v}</dd></div>
         ))}
@@ -98,11 +98,11 @@ export default function DataTableDemo() {
       id: "actions", size: 100, enableSorting: false, enableHiding: false, meta: { title: "Actions", align: "end", skeleton: "60px" },
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
-        <div className="cz-dt__row-actions">
+        <div className="gz-dt__row-actions">
           <IconAction label="Open" onClick={() => setOpen(row.original)}><OpenGlyph /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="cz-button cz-button--ghost cz-button--icon cz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><DropGlyph className="size-4" /> Water</DropdownMenuItem>
@@ -154,21 +154,21 @@ function Breadcrumb(props: React.ComponentProps<"nav">) {
   return <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} />;
 }
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
-  return <ol data-slot="breadcrumb-list" className={cn("cz-breadcrumb", className)} {...props} />;
+  return <ol data-slot="breadcrumb-list" className={cn("gz-breadcrumb", className)} {...props} />;
 }
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="breadcrumb-item" className={cn("cz-breadcrumb__item", className)} {...props} />;
+  return <li data-slot="breadcrumb-item" className={cn("gz-breadcrumb__item", className)} {...props} />;
 }
 function BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<"a"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "a";
-  return <Comp data-slot="breadcrumb-link" className={cn("cz-breadcrumb__link", className)} {...props} />;
+  return <Comp data-slot="breadcrumb-link" className={cn("gz-breadcrumb__link", className)} {...props} />;
 }
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" className={cn("cz-breadcrumb__page", className)} {...props} />;
+  return <span data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" className={cn("gz-breadcrumb__page", className)} {...props} />;
 }
 function BreadcrumbSeparator({ children, className, ...props }: React.ComponentProps<"li">) {
   return (
-    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden className={cn("cz-breadcrumb__sep", className)} {...props}>
+    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden className={cn("gz-breadcrumb__sep", className)} {...props}>
       {children ?? <ChevronGlyph />}
     </li>
   );
@@ -177,4 +177,4 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator };
 ```
 
-npm: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

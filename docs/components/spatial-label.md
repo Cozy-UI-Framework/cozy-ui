@@ -1,16 +1,16 @@
 # Spatial Label
 
-High-DPI 3D Cozy anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.
+High-DPI 3D anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-label/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-label/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-label`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-label`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/cozy-ui/spatial"
+import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
 
 <Canvas camera={{ position: [0.6, 0.9, 2.5], fov: 40 }}>
   {/* Mark solid scene meshes with userData.spatialOccluder for hide/fade occlusion */}
@@ -37,31 +37,31 @@ import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/cozy-ui/spatial"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| text | `string` | – | Primary label text rendered on the Cozy pill. |
+| text | `string` | – | Primary label text rendered on the Goozz pill. |
 | subtitle | `string` | – | Optional second line for status, value or unit telemetry. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: raised Cozy plastic pill or translucent frosted Liquid Glass capsule. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: raised Goozz UI plastic pill or translucent frosted Liquid Glass capsule. |
 | position / rotation | `[number, number, number]` | `[0, 0, 0]` | 3D anchor position and fixed-mode Euler rotation. |
 | facing | `"camera" \| "fixed"` | `"camera"` | Billboard toward the active camera or stay locked to rotation. |
 | occlusion | `"depth" \| "hide" \| "fade"` | `"hide"` | Depth-buffer occlusion, raycast hide behind spatialOccluder meshes, or fade to 22% opacity. |
-| tone | `"surface" \| "primary" \| "reward" \| "success" \| "danger" \| "info"` | `"surface"` | Status dot and selected border accent tone from the active Cozy palette. |
-| selected | `boolean` | `false` | Wears the 3px --cz-ring selection band of .cz-status[data-selected]. |
+| tone | `"surface" \| "primary" \| "reward" \| "success" \| "danger" \| "info"` | `"surface"` | Status dot and selected border accent tone from the active Goozz palette. |
+| selected | `boolean` | `false` | Wears the 3px --gz-ring selection band of .gz-status[data-selected]. |
 | width / height | `number` | `0.54 / auto` | Physical pill size in scene units (height auto-sizes for subtitle). |
 | onSelect | `() => void` | – | Called when the user clicks or taps the 3D label. |
 
 Set `userData={{ spatialOccluder: true }}` on machine housings or walls so `occlusion="hide"` and `occlusion="fade"` raycast cleanly against them.
 
-Colors read from `--cz-*` CSS variables and update automatically across all five Cozy palettes including Lantern dark.
+Colors read from `--gz-*` CSS variables and update automatically across all five Goozz palettes including Lantern dark.
 
-The pill follows the 2D `StatusIndicator` (`.cz-status`): a 12px jewel lamp in an outline ring, 8px before its label, set in the type of `.cz-status__label`. A selected label wears the same 3px `--cz-ring` band as `.cz-status[data-selected]`.
+The pill follows the 2D `StatusIndicator` (`.gz-status`): a 12px jewel lamp in an outline ring, 8px before its label, set in the type of `.gz-status__label`. A selected label wears the same 3px `--gz-ring` band as `.gz-status[data-selected]`.
 
-The text is the kit's font at `.cz-status__label` size and never wraps or squeezes. A line too wide for the pill, or a pair of lines too tall, shrinks in both directions alike.
+The text is the kit's font at `.gz-status__label` size and never wraps or squeezes. A line too wide for the pill, or a pair of lines too tall, shrinks in both directions alike.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialLabel, useCozySpatialColors, type SpatialLabelFacing, type SpatialLabelOcclusion } from "@/spatial";
+import { SpatialLabel, useGoozzSpatialColors, type SpatialLabelFacing, type SpatialLabelOcclusion } from "@/spatial";
 import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function LabelScene({
@@ -75,7 +75,7 @@ function LabelScene({
   selected: string;
   onSelect: (id: string) => void;
 }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />
@@ -170,12 +170,12 @@ export default function SpatialLabelDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { spatialAccent, type CozySpatialMaterial, type SpatialAccent } from "../material";
+import { spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { SpatialDimContext } from "../materials";
 import { fitText } from "../layout";
 import { SpatialSurface } from "../surface";
 import { SpatialText, useSpatialMeasure, type SpatialTextAnchor } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { paintLamp } from "../paint";
 
 export type SpatialLabelFacing = "camera" | "fixed";
@@ -185,7 +185,7 @@ export type SpatialLabelProps = {
   text: string;
   subtitle?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   facing?: SpatialLabelFacing;
@@ -198,7 +198,7 @@ export type SpatialLabelProps = {
   onSelect?: () => void;
 };
 
-/** .cz-status__lamp is 12px wide; the pill keeps --cz-space-2 between the lamp and its label (.cz-status). */
+/** .gz-status__lamp is 12px wide; the pill keeps --gz-space-2 between the lamp and its label (.gz-status). */
 const LAMP = { size: 12 } as const;
 /** Opacity a faded label keeps when something stands in front of it. */
 const FADED = 0.22;
@@ -211,7 +211,7 @@ function anchor(x: number, y: number, width: number, height: number): SpatialTex
 }
 
 /**
- * 3D Cozy anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
+ * 3D anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
  * optional second line. It faces the camera or a fixed angle, and hides or fades behind scene geometry.
  */
 function SpatialLabel({
@@ -228,7 +228,7 @@ function SpatialLabel({
   height,
   onSelect,
 }: SpatialLabelProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px } = theme;
   const measure = useSpatialMeasure();
   const { camera, scene } = useThree();
@@ -244,7 +244,7 @@ function SpatialLabel({
   const resolvedHeight = height ?? (subtitle ? 0.2 : 0.15);
   const accent = spatialAccent(colors, tone);
 
-  // Layout in design px, as .cz-status--pill: 12px in from each end, the lamp, 8px, then the label, which has
+  // Layout in design px, as .gz-status--pill: 12px in from each end, the lamp, 8px, then the label, which has
   // the width left to it; the pill keeps 4px above and below its content.
   const padX = tokens.space["3"];
   const dot = LAMP.size;
@@ -354,6 +354,6 @@ function SpatialLabel({
 export { SpatialLabel };
 ```
 
-npm: `import { SpatialLabel } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialLabel } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialLabelFacing, SpatialLabelOcclusion } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialLabelFacing, SpatialLabelOcclusion } from "@0xtrou/goozz-ui/spatial"`

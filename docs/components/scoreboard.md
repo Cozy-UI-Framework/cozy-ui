@@ -2,9 +2,9 @@
 
 A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/scoreboard/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/scoreboard/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/scoreboard`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/scoreboard`
 
 ### Usage
 
@@ -17,7 +17,7 @@ import { Scoreboard } from "@/components/ui/scoreboard"
   away={{ name: "Moon", score: awayScore, tone: "info" }}
 />
 
-// In a CozyFrame, pass the time each score last changed
+// In a GoozzFrame, pass the time each score last changed
 <Scoreboard home={{ name: "Sun", score: 1, changedAt: 1.0 }} away={{ name: "Moon", score: 0 }} />
 ```
 
@@ -33,7 +33,7 @@ import { Scoreboard } from "@/components/ui/scoreboard"
 
 ScoreSide `tone` is `primary`, `info`, `success` or `reward`; the home name defaults to `primary` and the away name to `info`.
 
-In a CozyFrame pass `changedAt` on each side: the clock time in seconds the score last changed. The component draws a pure function of the frame time.
+In a GoozzFrame pass `changedAt` on each side: the clock time in seconds the score last changed. The component draws a pure function of the frame time.
 
 Live, a change is noticed when `score` changes, so you do not need to pass `changedAt`.
 
@@ -83,7 +83,7 @@ export type ScoreSide = {
   name: string;
   /** The score. */
   score: number;
-  /** Clock time in seconds the score last changed. Pass it in a CozyFrame; live it is noticed on its own. */
+  /** Clock time in seconds the score last changed. Pass it in a GoozzFrame; live it is noticed on its own. */
   changedAt?: number;
   /** Colour of the name. Default: `primary` for home, `info` for away. */
   tone?: "primary" | "info" | "success" | "reward";
@@ -99,7 +99,7 @@ export type ScoreboardProps = Omit<React.ComponentProps<"div">, "children"> & {
 };
 
 /**
- * A compact score card: two names and two scores, the scores bump when they change. Inside a CozyFrame it is a pure
+ * A compact score card: two names and two scores, the scores bump when they change. Inside a GoozzFrame it is a pure
  * function of the frame time and each side's `changedAt`; live it notices the change itself.
  */
 export function Scoreboard({ home, away, separator = "–", live = false, className, ...props }: ScoreboardProps) {
@@ -115,20 +115,20 @@ export function Scoreboard({ home, away, separator = "–", live = false, classN
       role={announce ? "status" : undefined}
       aria-live={announce ? "polite" : undefined}
       aria-atomic={live ? true : undefined}
-      className={cn("cz-scoreboard", className)}
+      className={cn("gz-scoreboard", className)}
       {...props}
     >
-      <span className="cz-sr-only">{`${home.name} ${home.score}, ${away.name} ${away.score}`}</span>
-      <div className="cz-scoreboard__row" aria-hidden="true">
-        <span className="cz-scoreboard__name" data-tone={home.tone ?? "primary"}>
+      <span className="gz-sr-only">{`${home.name} ${home.score}, ${away.name} ${away.score}`}</span>
+      <div className="gz-scoreboard__row" aria-hidden="true">
+        <span className="gz-scoreboard__name" data-tone={home.tone ?? "primary"}>
           {home.name}
         </span>
-        <span className="cz-scoreboard__score">
+        <span className="gz-scoreboard__score">
           <span style={{ scale: homeScale }}>{home.score}</span>
-          <span className="cz-scoreboard__sep">{separator}</span>
+          <span className="gz-scoreboard__sep">{separator}</span>
           <span style={{ scale: awayScale }}>{away.score}</span>
         </span>
-        <span className="cz-scoreboard__name" data-tone={away.tone ?? "info"}>
+        <span className="gz-scoreboard__name" data-tone={away.tone ?? "info"}>
           {away.name}
         </span>
       </div>
@@ -137,6 +137,6 @@ export function Scoreboard({ home, away, separator = "–", live = false, classN
 }
 ```
 
-npm: `import { Scoreboard } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Scoreboard } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { ScoreSide } from "@0xtrou/cozy-ui"`
+Types: `import type { ScoreSide } from "@0xtrou/goozz-ui"`

@@ -1,16 +1,16 @@
 # Spatial Shop
 
-3D Cozy shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.
+3D shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-shop/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-shop/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-shop`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-shop`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -60,7 +60,7 @@ On the SpatialA11yMirror the tabs are a tab list; the cards are a list of listit
 ```tsx
 import * as React from "react";
 import { SpatialShop, type SpatialShopItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain } from "@/docs/art";
 import { Lantern, Teapot } from "@/docs/art/game";
@@ -81,7 +81,7 @@ export default function SpatialShopDemo() {
   const [status, setStatus] = React.useState("Choose a tab, then buy something");
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialShop
         id="demo-shop"
         title="Village shop"
@@ -108,7 +108,7 @@ export default function SpatialShopDemo() {
 ### Source (spatial/components/spatial-shop.tsx)
 
 ```tsx
-// The kit's shop with real depth (.cz-shop in components.css, glass.css, drawn in 2D by src/components/ui/shop.tsx): the
+// The kit's shop with real depth (.gz-shop in components.css, glass.css, drawn in 2D by src/components/ui/shop.tsx): the
 // category tabs over a grid of cards, each card a picture, a name, a price and a buy button. A card that cannot be
 // afforded shows its price in the danger colour, and its buy button is disabled: pressing it does nothing. The grid is a
 // list of rows on the mirror; each card is an item, and the tabs are a tab list. Not carried: the featured row, the
@@ -118,7 +118,7 @@ import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialPriceTag, usePriceTagSize } from "../price-tag";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
@@ -128,7 +128,7 @@ import { SpatialButton } from "./spatial-button";
 import { SHOP_GAP, SHOP_GRID, SHOP_LABELS, shopArtSide, shopButtonText, shopItemState, type ShopItemState } from "../shop-state";
 import { canAfford, isRealPrice, type Price, type Wallet } from "../economy-state";
 import type { Currency } from "@/components/ui/economy-core";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One thing for sale, as the 2D ShopItem is, with a single price. */
 export type SpatialShopItem<T = unknown> = {
@@ -185,7 +185,7 @@ export type SpatialShopProps<T = unknown> = {
   labels?: Partial<typeof SHOP_LABELS>;
   /** Accessible name of the item lists. Defaults to the title, else "Shop". */
   label?: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -209,11 +209,11 @@ function ShopCard<T>({
   labels: typeof SHOP_LABELS;
   currencies: Record<string, Currency>;
   wallet?: Wallet;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onBuy: () => void;
   onSelect?: () => void;
 }) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const name = item.label ?? item.name;
   const group = useSpatialGroup(`${id}-item`, name, "listitem");
@@ -274,7 +274,7 @@ function ShopGrid<T>({
   layout: CardLayout;
   lowStock: number;
   label: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onBuy: (item: SpatialShopItem<T>) => void;
   onSelect?: (item: SpatialShopItem<T>) => void;
   emptyText: string;
@@ -319,7 +319,7 @@ function ShopGrid<T>({
 }
 
 /** A card placed at its box of the row's frame. */
-function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopItem<T>; layout: CardLayout; state: ShopItemState; labels: typeof SHOP_LABELS; currencies: Record<string, Currency>; wallet?: Wallet; material?: CozySpatialMaterial; onBuy: () => void; onSelect?: () => void }) {
+function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopItem<T>; layout: CardLayout; state: ShopItemState; labels: typeof SHOP_LABELS; currencies: Record<string, Currency>; wallet?: Wallet; material?: GoozzSpatialMaterial; onBuy: () => void; onSelect?: () => void }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   const { box, ...rest } = props;
@@ -331,7 +331,7 @@ function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopIt
 }
 
 /**
- * 3D Cozy shop: the category tabs over a grid of cards for sale, each with its picture, name, price and buy button.
+ * 3D shop: the category tabs over a grid of cards for sale, each with its picture, name, price and buy button.
  */
 function SpatialShop<T = unknown>({
   id,
@@ -360,7 +360,7 @@ function SpatialShop<T = unknown>({
   box,
   lift = 0,
 }: SpatialShopProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = { ...SHOP_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -425,7 +425,7 @@ function SpatialShop<T = unknown>({
 }
 
 /** The tabs of the categories, in the board's frame at their box. */
-function TabBar({ id, label, tabs, value, onChange, box, material }: { id: string; label: string; tabs: SpatialShopCategory[]; value: string; onChange: (id: string) => void; box: SpatialBox; material?: CozySpatialMaterial }) {
+function TabBar({ id, label, tabs, value, onChange, box, material }: { id: string; label: string; tabs: SpatialShopCategory[]; value: string; onChange: (id: string) => void; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
@@ -451,6 +451,6 @@ function isBuyable<T>(item: SpatialShopItem<T>, wallet?: Wallet): boolean {
 export { SpatialShop };
 ```
 
-npm: `import { SpatialShop } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialShop } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialShopItem, SpatialShopCategory } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialShopItem, SpatialShopCategory } from "@0xtrou/goozz-ui/spatial"`

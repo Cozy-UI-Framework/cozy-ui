@@ -2,9 +2,9 @@
 
 An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/shop/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/shop/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/shop`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/shop`
 
 ### Usage
 
@@ -51,7 +51,7 @@ The Buy button reads "Buy" with the price shown above it. Real-money prices and 
 
 Cards use a roving tabindex: Tab enters the grid once, arrow keys, Home and End move between cards, Enter buys or selects. Sold-out and owned cards say so to screen readers. Announcing a purchase (toast, aria-live) is up to your game.
 
-Cozy UI never charges real money. For `{ real: "$4.99" }` items, call your store SDK (App Store, Google Play, Stripe) from `onBuy`.
+Goozz UI never charges real money. For `{ real: "$4.99" }` items, call your store SDK (App Store, Google Play, Stripe) from `onBuy`.
 
 ### Example
 
@@ -389,9 +389,9 @@ function Shop<T = unknown>({
     const off = item.discount != null && item.discount > 0;
 
     return (
-      <div role="listitem" key={item.id} className="cz-shop__cell">
+      <div role="listitem" key={item.id} className="gz-shop__cell">
         <div
-          className="cz-shop__item"
+          className="gz-shop__item"
           data-featured={isFeatured || undefined}
           data-kind={isPack ? "pack" : "item"}
           data-sold-out={soldOut || undefined}
@@ -402,61 +402,61 @@ function Shop<T = unknown>({
           data-has-tag={item.tag != null || undefined}
           style={rarityStyle(item.rarity, rarities)}
         >
-          <button type="button" className="cz-shop__body" data-pos={pos} tabIndex={roving} onFocus={() => setFocus(pos)} onClick={onBody}>
+          <button type="button" className="gz-shop__body" data-pos={pos} tabIndex={roving} onFocus={() => setFocus(pos)} onClick={onBody}>
             {renderItem ? renderItem(item, state) : (
               <>
-                <span className="cz-shop__art"><GameIcon icon={item.icon} alt="" /></span>
-                <span className="cz-shop__text">
-                  {isPack && item.amount != null && <span className="cz-shop__amount">×{formatAmount(item.amount)}</span>}
-                  <span className="cz-shop__name">{item.name}</span>
-                  {item.description != null && <span className="cz-shop__desc">{item.description}</span>}
-                  {!isPack && item.rarity && <RarityBadge rarity={item.rarity} rarities={rarities} className="cz-shop__rarity" />}
+                <span className="gz-shop__art"><GameIcon icon={item.icon} alt="" /></span>
+                <span className="gz-shop__text">
+                  {isPack && item.amount != null && <span className="gz-shop__amount">×{formatAmount(item.amount)}</span>}
+                  <span className="gz-shop__name">{item.name}</span>
+                  {item.description != null && <span className="gz-shop__desc">{item.description}</span>}
+                  {!isPack && item.rarity && <RarityBadge rarity={item.rarity} rarities={rarities} className="gz-shop__rarity" />}
                   {(low || item.limit || item.endsAt != null) && (
-                    <span className="cz-shop__meta">
-                      {low && <span className="cz-shop__stock">{L.left(item.stock as number)}</span>}
-                      {item.limit && <span className="cz-shop__limit">{item.limit}</span>}
-                      {item.endsAt != null && <Countdown endsAt={item.endsAt} format={L.endsIn} className="cz-shop__deal" />}
+                    <span className="gz-shop__meta">
+                      {low && <span className="gz-shop__stock">{L.left(item.stock as number)}</span>}
+                      {item.limit && <span className="gz-shop__limit">{item.limit}</span>}
+                      {item.endsAt != null && <Countdown endsAt={item.endsAt} format={L.endsIn} className="gz-shop__deal" />}
                     </span>
                   )}
                 </span>
               </>
             )}
-            {(soldOut || owned) && <span className="cz-sr-only">, {soldOut ? L.soldOut : L.owned}</span>}
-            {off && <span className="cz-sr-only">, {L.discount(item.discount as number)}</span>}
-            {item.badge != null && <span className="cz-shop__badge">{item.badge}</span>}
+            {(soldOut || owned) && <span className="gz-sr-only">, {soldOut ? L.soldOut : L.owned}</span>}
+            {off && <span className="gz-sr-only">, {L.discount(item.discount as number)}</span>}
+            {item.badge != null && <span className="gz-shop__badge">{item.badge}</span>}
             {(off || item.bonus != null) && (
-              <span className="cz-shop__flags">
-                {off && <span className="cz-shop__discount" aria-hidden>-{item.discount}%</span>}
-                {item.bonus != null && <span className="cz-shop__bonus">{L.bonus(item.bonus)}</span>}
+              <span className="gz-shop__flags">
+                {off && <span className="gz-shop__discount" aria-hidden>-{item.discount}%</span>}
+                {item.bonus != null && <span className="gz-shop__bonus">{L.bonus(item.bonus)}</span>}
               </span>
             )}
           </button>
-          {item.tag != null && <span className="cz-shop__ribbon">{item.tag}</span>}
-          <div className="cz-shop__foot">
+          {item.tag != null && <span className="gz-shop__ribbon">{item.tag}</span>}
+          <div className="gz-shop__foot">
             {soldOut ? (
-              <span className="cz-shop__state" data-state="sold-out">{L.soldOut}</span>
+              <span className="gz-shop__state" data-state="sold-out">{L.soldOut}</span>
             ) : owned ? (
-              <span className="cz-shop__state" data-state="owned">
+              <span className="gz-shop__state" data-state="owned">
                 <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
                 {L.owned}
               </span>
             ) : (
               <>
                 {!real && !isFree && (
-                  <span className="cz-shop__price" aria-hidden>
+                  <span className="gz-shop__price" aria-hidden>
                     {plist.map((p, i) => <PriceTag key={i} price={p} currencies={currencies} wallet={wallet} freeLabel={L.free} />)}
                   </span>
                 )}
                 <Button
                   size="sm"
                   variant={real ? "reward" : "success"}
-                  className="cz-shop__buy"
+                  className="gz-shop__buy"
                   disabled={!canBuy}
                   tabIndex={roving}
                   aria-label={`${L.buy} ${n}, ${priceText}${!affordable ? `, ${L.notEnough}` : ""}`}
                   onClick={buyHere}
                 >
-                  {real?.was != null && <s className="cz-shop__was">{real.was}</s>}
+                  {real?.was != null && <s className="gz-shop__was">{real.was}</s>}
                   {buttonText}
                 </Button>
               </>
@@ -471,16 +471,16 @@ function Shop<T = unknown>({
   const panelProps = tabs.length ? { role: "tabpanel", id: `${uid}-panel`, "aria-labelledby": `${uid}-tab-${category}` } : {};
 
   return (
-    <div ref={rootRef} data-slot="shop" className={cn("cz-shop", className)} style={{ "--card": `${cardSize}px`, ...style } as React.CSSProperties} {...props}>
+    <div ref={rootRef} data-slot="shop" className={cn("gz-shop", className)} style={{ "--card": `${cardSize}px`, ...style } as React.CSSProperties} {...props}>
       {(title != null || refreshAt != null || headerEnd != null) && (
-        <div className="cz-shop__head">
-          {title != null && <div className="cz-shop__title">{title}</div>}
-          {refreshAt != null && <Countdown endsAt={refreshAt} format={L.newStockIn} className="cz-shop__refresh" />}
-          {headerEnd != null && <div className="cz-shop__head-end">{headerEnd}</div>}
+        <div className="gz-shop__head">
+          {title != null && <div className="gz-shop__title">{title}</div>}
+          {refreshAt != null && <Countdown endsAt={refreshAt} format={L.newStockIn} className="gz-shop__refresh" />}
+          {headerEnd != null && <div className="gz-shop__head-end">{headerEnd}</div>}
         </div>
       )}
       {tabs.length > 0 && (
-        <div className="cz-shop__tabs" role="tablist" aria-label={`${name} categories`} onKeyDown={onTabKeyDown}>
+        <div className="gz-shop__tabs" role="tablist" aria-label={`${name} categories`} onKeyDown={onTabKeyDown}>
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -491,27 +491,27 @@ function Shop<T = unknown>({
               aria-selected={category === t.id}
               aria-controls={`${uid}-panel`}
               tabIndex={category === t.id ? 0 : -1}
-              className="cz-shop__tab"
+              className="gz-shop__tab"
               onClick={() => setCategory(t.id)}
             >
-              {t.icon != null && <span className="cz-shop__tab-icon"><GameIcon icon={t.icon} alt="" /></span>}
+              {t.icon != null && <span className="gz-shop__tab-icon"><GameIcon icon={t.icon} alt="" /></span>}
               {t.label}
             </button>
           ))}
         </div>
       )}
-      <div className="cz-shop__panel" {...panelProps} onKeyDown={onGridKeyDown}>
+      <div className="gz-shop__panel" {...panelProps} onKeyDown={onGridKeyDown}>
         {nf > 0 && (
-          <div ref={featRef} role="list" aria-label={`${name}, featured`} className="cz-shop__featured">
+          <div ref={featRef} role="list" aria-label={`${name}, featured`} className="gz-shop__featured">
             {featured.map((it, i) => renderCard(it, i, true))}
           </div>
         )}
         {regular.length > 0 && (
-          <div ref={mainRef} role="list" aria-label={name} className="cz-shop__grid" data-fixed={columns ? "" : undefined} style={gridStyle}>
+          <div ref={mainRef} role="list" aria-label={name} className="gz-shop__grid" data-fixed={columns ? "" : undefined} style={gridStyle}>
             {regular.map((it, i) => renderCard(it, nf + i, false))}
           </div>
         )}
-        {all.length === 0 && <div className="cz-shop__empty">{emptyText}</div>}
+        {all.length === 0 && <div className="gz-shop__empty">{emptyText}</div>}
       </div>
     </div>
   );
@@ -521,6 +521,6 @@ export { Shop, DEFAULT_LABELS as DEFAULT_SHOP_LABELS };
 export type { ShopProps };
 ```
 
-npm: `import { Shop, DEFAULT_SHOP_LABELS } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Shop, DEFAULT_SHOP_LABELS } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { ShopItem, ShopCategory, ShopItemState } from "@0xtrou/cozy-ui"`
+Types: `import type { ShopItem, ShopCategory, ShopItemState } from "@0xtrou/goozz-ui"`

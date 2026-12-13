@@ -2,9 +2,9 @@
 
 A framed board that bounces in over a warm dimmed backdrop, and drops away on close.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/dialog/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/dialog/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/dialog`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialog`
 
 ### Usage
 
@@ -67,7 +67,7 @@ function DialogClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) 
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return <DialogPrimitive.Overlay data-slot="dialog-overlay" className={cn("cz-overlay", className)} {...props} />;
+  return <DialogPrimitive.Overlay data-slot="dialog-overlay" className={cn("gz-overlay", className)} {...props} />;
 }
 function DialogContent({
   className,
@@ -87,11 +87,11 @@ function DialogContent({
           onOpenAutoFocus?.(e);
         }}
         tabIndex={-1}
-        data-slot="dialog-content" className={cn("cz-dialog", className)} {...props}>
+        data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="cz-dialog__close" aria-label="Close">
+            <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
               <CloseGlyph />
             </Button>
           </DialogPrimitive.Close>
@@ -107,13 +107,13 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="dialog-footer" className={cn("flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)} {...props} />;
 }
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title data-slot="dialog-title" className={cn("cz-dialog__title", className)} {...props} />;
+  return <DialogPrimitive.Title data-slot="dialog-title" className={cn("gz-dialog__title", className)} {...props} />;
 }
 function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("cz-dialog__description", className)} {...props} />;
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("gz-dialog__description", className)} {...props} />;
 }
 
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger };
 ```
 
-npm: `import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -2,9 +2,9 @@
 
 A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/gallery/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/gallery/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/gallery`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/gallery`
 
 ### Usage
 
@@ -175,43 +175,43 @@ function Gallery<T = unknown>({
   const locked = current ? !(current.unlocked ?? true) : false;
 
   return (
-    <div data-slot="gallery" className={cn("cz-gallery", className)} style={{ "--card": `${cardSize}px`, ...(cardHeight ? { "--card-h": `${cardHeight}px` } : null), ...(artScale ? { "--art": `${artScale * 100}%` } : null), ...style } as React.CSSProperties} {...props}>
+    <div data-slot="gallery" className={cn("gz-gallery", className)} style={{ "--card": `${cardSize}px`, ...(cardHeight ? { "--card-h": `${cardHeight}px` } : null), ...(artScale ? { "--art": `${artScale * 100}%` } : null), ...style } as React.CSSProperties} {...props}>
       {(title != null || showProgress) && (
-        <div className="cz-gallery__head">
-          {title != null && <div className="cz-gallery__title">{title}</div>}
+        <div className="gz-gallery__head">
+          {title != null && <div className="gz-gallery__title">{title}</div>}
           {showProgress && (
-            <div className="cz-gallery__progress">
+            <div className="gz-gallery__progress">
               <span>{progressLabel} {found} / {entries.length}</span>
-              <div className="cz-statbar__track" role="meter" aria-label={`${found} of ${entries.length} found`} aria-valuemin={0} aria-valuemax={entries.length} aria-valuenow={found}>
-                <div className="cz-statbar__fill" style={{ width: `${entries.length ? (found / entries.length) * 100 : 0}%`, "--fill": "var(--cz-reward)" } as React.CSSProperties} />
+              <div className="gz-statbar__track" role="meter" aria-label={`${found} of ${entries.length} found`} aria-valuemin={0} aria-valuemax={entries.length} aria-valuenow={found}>
+                <div className="gz-statbar__fill" style={{ width: `${entries.length ? (found / entries.length) * 100 : 0}%`, "--fill": "var(--gz-reward)" } as React.CSSProperties} />
               </div>
             </div>
           )}
         </div>
       )}
       {(groups?.length || search) ? (
-        <div className="cz-inventory__tools">
+        <div className="gz-inventory__tools">
           {groups?.length ? (
-            <div className="cz-inventory__tabs" role="tablist" aria-label="Groups">
+            <div className="gz-inventory__tabs" role="tablist" aria-label="Groups">
               {[{ id: "__all", label: allLabel }, ...groups].map((g) => (
-                <button key={g.id} type="button" role="tab" aria-selected={group === g.id} className="cz-inventory__tab" onClick={() => { setGroup(g.id); setFocus(0); }}>{g.label}</button>
+                <button key={g.id} type="button" role="tab" aria-selected={group === g.id} className="gz-inventory__tab" onClick={() => { setGroup(g.id); setFocus(0); }}>{g.label}</button>
               ))}
             </div>
           ) : null}
-          {search ? <input type="search" className="cz-input cz-inventory__search" placeholder={typeof search === "string" ? search : "Search…"} aria-label="Search" value={query} onChange={(e) => { setQuery(e.target.value); setFocus(0); }} /> : null}
+          {search ? <input type="search" className="gz-input gz-inventory__search" placeholder={typeof search === "string" ? search : "Search…"} aria-label="Search" value={query} onChange={(e) => { setQuery(e.target.value); setFocus(0); }} /> : null}
         </div>
       ) : null}
-      <div ref={gridRef} role="list" aria-label={name} className="cz-gallery__grid" onKeyDown={onKeyDown}>
-        {visible.length === 0 && <div className="cz-inventory__empty">{emptyText}</div>}
+      <div ref={gridRef} role="list" aria-label={name} className="gz-gallery__grid" onKeyDown={onKeyDown}>
+        {visible.length === 0 && <div className="gz-inventory__empty">{emptyText}</div>}
         {visible.map((e, pos) => {
           const isLocked = !(e.unlocked ?? true);
           return (
-            <div role="listitem" key={e.id} className="cz-gallery__cell">
+            <div role="listitem" key={e.id} className="gz-gallery__cell">
               <button
                 type="button"
                 data-pos={pos}
                 tabIndex={pos === Math.min(focus, visible.length - 1) ? 0 : -1}
-                className="cz-gallery__card"
+                className="gz-gallery__card"
                 data-locked={isLocked || undefined}
                 data-rarity={e.rarity}
                 style={rarityStyle(isLocked ? undefined : e.rarity, rarities)}
@@ -222,10 +222,10 @@ function Gallery<T = unknown>({
               >
                 {renderCard ? renderCard(e, { locked: isLocked }) : (
                   <>
-                    <span className="cz-gallery__art"><GameIcon icon={e.image} alt="" /></span>
-                    <span className="cz-gallery__name">{isLocked ? lockedName : e.name}</span>
-                    {!isLocked && e.caption != null && <span className="cz-gallery__caption">{e.caption}</span>}
-                    {!isLocked && e.badge != null && <span className="cz-gallery__badge">{e.badge}</span>}
+                    <span className="gz-gallery__art"><GameIcon icon={e.image} alt="" /></span>
+                    <span className="gz-gallery__name">{isLocked ? lockedName : e.name}</span>
+                    {!isLocked && e.caption != null && <span className="gz-gallery__caption">{e.caption}</span>}
+                    {!isLocked && e.badge != null && <span className="gz-gallery__badge">{e.badge}</span>}
                   </>
                 )}
               </button>
@@ -236,18 +236,18 @@ function Gallery<T = unknown>({
 
       <Dialog open={!!current} onOpenChange={(o) => !o && setOpen(null)}>
         {current && (
-          <DialogContent className="cz-gallery__viewer" style={rarityStyle(locked ? undefined : current.rarity, rarities)}>
-            <div className="cz-gallery__stage" data-locked={locked || undefined}><GameIcon icon={current.image} alt="" /></div>
-            <DialogTitle className="cz-gallery__vname">{locked ? lockedName : current.name}</DialogTitle>
+          <DialogContent className="gz-gallery__viewer" style={rarityStyle(locked ? undefined : current.rarity, rarities)}>
+            <div className="gz-gallery__stage" data-locked={locked || undefined}><GameIcon icon={current.image} alt="" /></div>
+            <DialogTitle className="gz-gallery__vname">{locked ? lockedName : current.name}</DialogTitle>
             {!locked && (current.rarity || current.caption != null) && (
-              <div className="cz-gallery__vmeta"><RarityBadge rarity={current.rarity} rarities={rarities} />{current.caption}</div>
+              <div className="gz-gallery__vmeta"><RarityBadge rarity={current.rarity} rarities={rarities} />{current.caption}</div>
             )}
             {renderDetail && !locked ? renderDetail(current) : (
-              <DialogDescription className="cz-gallery__vdesc">{locked ? "Not found yet. Keep exploring!" : current.description ?? ""}</DialogDescription>
+              <DialogDescription className="gz-gallery__vdesc">{locked ? "Not found yet. Keep exploring!" : current.description ?? ""}</DialogDescription>
             )}
-            <div className="cz-gallery__vnav" onKeyDown={(e) => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } }}>
+            <div className="gz-gallery__vnav" onKeyDown={(e) => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } }}>
               <Button size="sm" variant="outline" onClick={() => step(-1)} disabled={openIdx < 0} aria-label="Previous">‹ Prev</Button>
-              {openIdx >= 0 && <span className="cz-gallery__count">{openIdx + 1} / {visible.length}</span>}
+              {openIdx >= 0 && <span className="gz-gallery__count">{openIdx + 1} / {visible.length}</span>}
               {!locked && detailActions?.(current)}
               <Button size="sm" variant="outline" onClick={() => step(1)} disabled={openIdx < 0} aria-label="Next">Next ›</Button>
             </div>
@@ -262,6 +262,6 @@ export { Gallery };
 export type { GalleryProps };
 ```
 
-npm: `import { Gallery } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Gallery } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { GalleryEntry, GalleryGroup } from "@0xtrou/cozy-ui"`
+Types: `import type { GalleryEntry, GalleryGroup } from "@0xtrou/goozz-ui"`

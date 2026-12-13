@@ -4,10 +4,10 @@
 
 Paste it into Claude Code, Cursor or GitHub Copilot. The agent detects your stack, picks the npm package, the shadcn registry or CSS only, installs it, adds the imports, renders one sample button and runs your build.
 
-Install Cozy UI (prompt):
+Install Goozz UI (prompt):
 
 ```text
-Install Cozy UI in this project, then start working with it. Read https://framework.solo.engineer/cozy-ui/llms.txt first: it has the install procedure, the components, the materials and the palettes.
+Install Goozz UI in this project, then start working with it. Read https://framework.solo.engineer/goozz-ui/llms.txt first: it has the install procedure, the components, the materials and the palettes.
 
 What I chose:
 - Surfaces: no restriction. Decide from the docs and the project.
@@ -18,103 +18,103 @@ What I chose:
 You detect the stack, the package manager, the install path (npm package, shadcn registry or CSS only), whether this is a new or an existing project, and whether it is a monorepo.
 
 Rules:
-1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Cozy UI with data-material on the section that uses it.
+1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
-Cozy UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
+Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 
-One installation guide for every Cozy UI surface — React apps, 2D web games, simulation dashboards, tactile Web Audio sound, and 3D / VR / AR Spatial controls.
+One installation guide for every Goozz UI surface — React apps, 2D web games, simulation dashboards, tactile Web Audio sound, and 3D / VR / AR Spatial controls.
 
 | You are | Use | Why this path |
 |---|---|---|
-| Anyone with an AI coding agent | [Agent prompt](https://framework.solo.engineer/cozy-ui/docs/installation/#agent-prompt) | Paste one prompt; the agent picks the right path and installs it. |
-| React app, web game or simulation | [npm package](https://framework.solo.engineer/cozy-ui/docs/installation/#npm) | One install for core UI, Game Kit, simulation controls and UI sound — no Tailwind needed. |
-| Project already on shadcn/ui | [shadcn GitHub Registry](https://framework.solo.engineer/cozy-ui/docs/installation/#shadcn) | Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial. |
-| 3D, VR or AR scene (R3F + WebXR) | [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/installation/#spatial) | 3D controls mounted on objects via @0xtrou/cozy-ui/spatial with shared versioning. |
-| Game HUDs, telemetry & tactile audio | [GameShell, controls & sound](https://framework.solo.engineer/cozy-ui/docs/installation/#games-and-sound) | LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues. |
-| Any other stack (Vue, Svelte, plain HTML) | [CSS only](https://framework.solo.engineer/cozy-ui/docs/installation/#css) | Plain CSS classes in one file; no React required. |
-| Team using an AI coding assistant | [MCP server](https://framework.solo.engineer/cozy-ui/docs/installation/#ai) | Reads live component docs, props and install commands directly. |
-| Game team on Unity | [Unity guide](https://framework.solo.engineer/cozy-ui/docs/installation/#unity) | Same tokens and class names mapped to USS. |
-| Designer | [Tokens](https://framework.solo.engineer/cozy-ui/docs/installation/#design) | One JSON file holds every colour, depth, material and timing token. |
+| Anyone with an AI coding agent | [Agent prompt](https://framework.solo.engineer/goozz-ui/docs/installation/#agent-prompt) | Paste one prompt; the agent picks the right path and installs it. |
+| React app, web game or simulation | [npm package](https://framework.solo.engineer/goozz-ui/docs/installation/#npm) | One install for core UI, Game Kit, simulation controls and UI sound — no Tailwind needed. |
+| Project already on shadcn/ui | [shadcn GitHub Registry](https://framework.solo.engineer/goozz-ui/docs/installation/#shadcn) | Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial. |
+| 3D, VR or AR scene (R3F + WebXR) | [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial) | 3D controls mounted on objects via @0xtrou/goozz-ui/spatial with shared versioning. |
+| Game HUDs, telemetry & tactile audio | [GameShell, controls & sound](https://framework.solo.engineer/goozz-ui/docs/installation/#games-and-sound) | LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues. |
+| Any other stack (Vue, Svelte, plain HTML) | [CSS only](https://framework.solo.engineer/goozz-ui/docs/installation/#css) | Plain CSS classes in one file; no React required. |
+| Team using an AI coding assistant | [MCP server](https://framework.solo.engineer/goozz-ui/docs/installation/#ai) | Reads live component docs, props and install commands directly. |
+| Game team on Unity | [Unity guide](https://framework.solo.engineer/goozz-ui/docs/installation/#unity) | Same tokens and class names mapped to USS. |
+| Designer | [Tokens](https://framework.solo.engineer/goozz-ui/docs/installation/#design) | One JSON file holds every colour, depth, material and timing token. |
 
 ## React app: npm package
 
-Fastest to ship. Works with React 18 or 19 in Vite, Next.js or Remix — Tailwind is optional. One package includes core UI components, the 2D [Game Kit](https://framework.solo.engineer/cozy-ui/docs/game-ui/) (including `GameShell`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`), procedural [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) (`CozySoundProvider`), and the optional [Cozy Spatial (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/docs/spatial/) subpath.
+Fastest to ship. Works with React 18 or 19 in Vite, Next.js or Remix — Tailwind is optional. One package includes core UI components, the 2D [Game Kit](https://framework.solo.engineer/goozz-ui/docs/game-ui/) (including `GameShell`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`), procedural [UI Sound](https://framework.solo.engineer/goozz-ui/docs/sound/) (`GoozzSoundProvider`), and the optional [Goozz Spatial (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/docs/spatial/) subpath.
 
 Import the styles once in your root entry file: `src/main.tsx` (Vite), `app/layout.tsx` (Next.js App Router), `pages/_app.tsx` (Pages Router) or `app/root.tsx` (Remix, React Router).
 
 ```bash
-npm install @0xtrou/cozy-ui
+npm install @0xtrou/goozz-ui
 ```
 
 app.tsx:
 
 ```tsx
-import "@0xtrou/cozy-ui/fonts.css";
-import "@0xtrou/cozy-ui/styles.css";
-import { Button, CozySoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/cozy-ui";
+import "@0xtrou/goozz-ui/fonts.css";
+import "@0xtrou/goozz-ui/styles.css";
+import { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";
 
 export default function App() {
   return (
-    <CozySoundProvider>
+    <GoozzSoundProvider>
       <TooltipProvider>
         <Toaster />
         <Button variant="reward" onClick={() => toast.success("Harvested!")}>Harvest</Button>
       </TooltipProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   );
 }
 ```
 
-- On Tailwind CSS v4: import `@0xtrou/cozy-ui/cozy.css` instead of `styles.css`.
-- Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: `@0xtrou/cozy-ui/button`, `@0xtrou/cozy-ui/game-shell`, `@0xtrou/cozy-ui/knob`.
+- On Tailwind CSS v4: import `@0xtrou/goozz-ui/goozz.css` instead of `styles.css`.
+- Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: `@0xtrou/goozz-ui/button`, `@0xtrou/goozz-ui/game-shell`, `@0xtrou/goozz-ui/knob`.
 
 ## shadcn/ui project: own the code (GitHub Registry)
 
-Best when you want to customise every component. Cozy UI ships as a native [shadcn GitHub Registry](https://ui.shadcn.com/docs/registry/github) — no `components.json` registry config required. Needs shadcn/ui with Tailwind CSS v4; run `npx shadcn@latest init` first if you have no `components.json`.
+Best when you want to customise every component. Goozz UI ships as a native [shadcn GitHub Registry](https://ui.shadcn.com/docs/registry/github) — no `components.json` registry config required. Needs shadcn/ui with Tailwind CSS v4; run `npx shadcn@latest init` first if you have no `components.json`.
 
 ### 1. Add the theme, font and components
 
 Core UI:
 
 ```bash
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button Cozy-UI-Framework/cozy-ui/card
-npm install @0xtrou/cozy-ui
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button goozz-ui/goozz-ui/card
+npm install @0xtrou/goozz-ui
 ```
 
 Game Kit, Simulation Controls, UI Sound & 3D / VR / AR Spatial:
 
 ```bash
 # GameShell & Game Kit
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/game-shell Cozy-UI-Framework/cozy-ui/inventory Cozy-UI-Framework/cozy-ui/item-info Cozy-UI-Framework/cozy-ui/game-map
+npx shadcn@latest add goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/game-map
 
 # Simulation controls & synced selection
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/selection-core Cozy-UI-Framework/cozy-ui/knob Cozy-UI-Framework/cozy-ui/gauge Cozy-UI-Framework/cozy-ui/status-indicator Cozy-UI-Framework/cozy-ui/time-series-chart
+npx shadcn@latest add goozz-ui/goozz-ui/selection-core goozz-ui/goozz-ui/knob goozz-ui/goozz-ui/gauge goozz-ui/goozz-ui/status-indicator goozz-ui/goozz-ui/time-series-chart
 
 # Procedural Web Audio UI sound
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/sound
+npx shadcn@latest add goozz-ui/goozz-ui/sound
 
-# Cozy Spatial (3D / VR / AR on React Three Fiber + WebXR)
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-button Cozy-UI-Framework/cozy-ui/spatial-gauge Cozy-UI-Framework/cozy-ui/spatial-label Cozy-UI-Framework/cozy-ui/spatial-panel
+# Goozz Spatial (3D / VR / AR on React Three Fiber + WebXR)
+npx shadcn@latest add goozz-ui/goozz-ui/spatial-button goozz-ui/goozz-ui/spatial-gauge goozz-ui/goozz-ui/spatial-label goozz-ui/goozz-ui/spatial-panel
 ```
 
-Browse what is available with `npx shadcn@latest list Cozy-UI-Framework/cozy-ui` and `npx shadcn@latest search Cozy-UI-Framework/cozy-ui -q knob`. To pin a release, add the tag to the item, for example `Cozy-UI-Framework/cozy-ui/button#v0.7.2`. A pin applies to that item only: the Cozy items it depends on are read from the default branch. When every part must come from one version, install the [npm package](https://framework.solo.engineer/cozy-ui/docs/installation/#npm) instead.
+Browse what is available with `npx shadcn@latest list goozz-ui/goozz-ui` and `npx shadcn@latest search goozz-ui/goozz-ui -q knob`. To pin a release, add the tag to the item, for example `goozz-ui/goozz-ui/button#v0.7.2`. A pin applies to that item only: the Goozz items it depends on are read from the default branch. When every part must come from one version, install the [npm package](https://framework.solo.engineer/goozz-ui/docs/installation/#npm) instead.
 
 ### 2. Import the styles
 
-In your global CSS file, after the shadcn variables, so the cozy palette wins. `cozy-theme` writes `styles/cozy.css`; use the relative path to it:
+In your global CSS file, after the shadcn variables, so the Goozz palette wins. `goozz-theme` writes `styles/goozz.css`; use the relative path to it:
 
 app/globals.css:
 
 ```css
-@import "@0xtrou/cozy-ui/fonts.css";
-@import "./styles/cozy.css";
+@import "@0xtrou/goozz-ui/fonts.css";
+@import "./styles/goozz.css";
 
 body {
-  background: var(--cz-page);
-  color: var(--cz-text);
-  font-family: var(--cz-font-family);
+  background: var(--gz-page);
+  color: var(--gz-text);
+  font-family: var(--gz-font-family);
 }
 ```
 
@@ -127,43 +127,43 @@ components.json:
 ```json
 {
   "registries": {
-    "@cozy": "https://framework.solo.engineer/cozy-ui/r/{name}.json"
+    "@goozz": "https://framework.solo.engineer/goozz-ui/r/{name}.json"
   }
 }
 ```
 
-**No CLI? Copy cozy.css by hand**
+**No CLI? Copy goozz.css by hand**
 
 Then copy component files from each page's **Manual** tab. They need `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge` (and `sonner` for toasts).
 
-## 3D, VR & AR: Cozy Spatial
+## 3D, VR & AR: Goozz Spatial
 
-Cozy Spatial ships inside `@0xtrou/cozy-ui` under the `@0xtrou/cozy-ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Cozy UI (or copy the source via the GitHub Registry command above):
+Goozz Spatial ships inside `@0xtrou/goozz-ui` under the `@0xtrou/goozz-ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
 
 Terminal:
 
 ```bash
-npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr
+npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr
 # or copy source directly via shadcn GitHub Registry
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-button Cozy-UI-Framework/cozy-ui/spatial-gauge Cozy-UI-Framework/cozy-ui/spatial-label Cozy-UI-Framework/cozy-ui/spatial-panel
+npx shadcn@latest add goozz-ui/goozz-ui/spatial-button goozz-ui/goozz-ui/spatial-gauge goozz-ui/goozz-ui/spatial-label goozz-ui/goozz-ui/spatial-panel
 ```
 
 SpatialScene.tsx:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { CozySoundProvider } from "@0xtrou/cozy-ui";
+import { GoozzSoundProvider } from "@0xtrou/goozz-ui";
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialGauge,
   SpatialOrbitControls,
-} from "@0xtrou/cozy-ui/spatial";
+} from "@0xtrou/goozz-ui/spatial";
 
 export function SpatialScene({ pressure, testing, onTest }: Props) {
   return (
-    <CozySoundProvider>
+    <GoozzSoundProvider>
       <SpatialProvider>
         <Canvas shadows camera={{ position: [0, 1.3, 3], fov: 42 }}>
           <SpatialGauge label="PRESSURE" value={pressure} min={0} max={10} unit="bar" position={[-0.22, 0.75, 0.48]} />
@@ -172,20 +172,20 @@ export function SpatialScene({ pressure, testing, onTest }: Props) {
         </Canvas>
         <SpatialA11yMirror />
       </SpatialProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   );
 }
 ```
 
-See [Cozy Spatial (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/docs/spatial/) for Desktop 3D, VR controller ray, AR tabletop placement and occlusion rules, or try the live [Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/) playground.
+See [Goozz Spatial (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/docs/spatial/) for Desktop 3D, VR controller ray, AR tabletop placement and occlusion rules, or try the live [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground.
 
 ## Games, simulations & UI sound
 
-Everything below is included in `@0xtrou/cozy-ui` (and individually installable from the GitHub Registry):
+Everything below is included in `@0xtrou/goozz-ui` (and individually installable from the GitHub Registry):
 
-- **Viewport & layer stack:** wrap playable 2D/3D stages in [GameShell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) for HUD slots, desktop docked panels that turn into mobile touch bottom sheets, and LIFO `Escape` focus return.
-- **Simulation controls & shared selection:** combine `SelectionProvider` with [Knob](https://framework.solo.engineer/cozy-ui/docs/components/knob/), [Gauge](https://framework.solo.engineer/cozy-ui/docs/components/gauge/), [StatusIndicator](https://framework.solo.engineer/cozy-ui/docs/components/status-indicator/) and [TimeSeriesChart](https://framework.solo.engineer/cozy-ui/docs/components/time-series-chart/) so your 3D scene, 2D schematic, chart and inspector stay synced on one `selectedId` with standard `pending` / `error` / `disabled` states.
-- **Tactile Web Audio sound:** wrap any screen in `CozySoundProvider` for zero-asset procedural press, panel, tick, drag/drop, success and error cues with mute, volume and per-cue overrides. See [UI Sound & Theme Packs](https://framework.solo.engineer/cozy-ui/docs/sound/).
+- **Viewport & layer stack:** wrap playable 2D/3D stages in [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) for HUD slots, desktop docked panels that turn into mobile touch bottom sheets, and LIFO `Escape` focus return.
+- **Simulation controls & shared selection:** combine `SelectionProvider` with [Knob](https://framework.solo.engineer/goozz-ui/docs/components/knob/), [Gauge](https://framework.solo.engineer/goozz-ui/docs/components/gauge/), [StatusIndicator](https://framework.solo.engineer/goozz-ui/docs/components/status-indicator/) and [TimeSeriesChart](https://framework.solo.engineer/goozz-ui/docs/components/time-series-chart/) so your 3D scene, 2D schematic, chart and inspector stay synced on one `selectedId` with standard `pending` / `error` / `disabled` states.
+- **Tactile Web Audio sound:** wrap any screen in `GoozzSoundProvider` for zero-asset procedural press, panel, tick, drag/drop, success and error cues with mute, volume and per-cue overrides. See [UI Sound & Theme Packs](https://framework.solo.engineer/goozz-ui/docs/sound/).
 
 ## Any stack: CSS only
 
@@ -194,11 +194,11 @@ For Vue, Svelte, server-rendered pages or a quick prototype. You get the look an
 index.html:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />
+<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />
+<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />
 
-<button class="cz-button cz-button--reward">Harvest</button>
-<div class="cz-card"><div class="cz-card__title">Rice field</div></div>
+<button class="gz-button gz-button--reward">Harvest</button>
+<div class="gz-card"><div class="gz-card__title">Rice field</div></div>
 ```
 
 ## AI assistant: MCP server
@@ -206,21 +206,21 @@ index.html:
 Your assistant looks up components, props and install commands from the real docs, so it writes working code the first time.
 
 ```bash
-claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp
+claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
 ```
 
-Cursor, VS Code, mcpfs and other clients: see [MCP server](https://framework.solo.engineer/cozy-ui/docs/mcp/).
+Cursor, VS Code, mcpfs and other clients: see [MCP server](https://framework.solo.engineer/goozz-ui/docs/mcp/).
 
 ## Game team: Unity UI Toolkit
 
-Keep one visual language between your web pages and your game. Tokens become USS variables and class names stay the same: [Unity guide](https://framework.solo.engineer/cozy-ui/docs/unity/).
+Keep one visual language between your web pages and your game. Tokens become USS variables and class names stay the same: [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
 
 ## Designer: tokens
 
-`@0xtrou/cozy-ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the five palettes. See [Tokens](https://framework.solo.engineer/cozy-ui/docs/tokens/) and [Palettes](https://framework.solo.engineer/cozy-ui/docs/palettes/).
+`@0xtrou/goozz-ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the five palettes. See [Tokens](https://framework.solo.engineer/goozz-ui/docs/tokens/) and [Palettes](https://framework.solo.engineer/goozz-ui/docs/palettes/).
 
 ## Choose a palette, material & theme
 
-Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper (see [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)). `cozy.css` already includes Paper; with `styles.css` also import `@0xtrou/cozy-ui/paper.css`. Use `data-theme="cozy"` for custom theme pack extensions.
+Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper (see [Materials](https://framework.solo.engineer/goozz-ui/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@0xtrou/goozz-ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/installation/
+Docs: https://framework.solo.engineer/goozz-ui/docs/installation/

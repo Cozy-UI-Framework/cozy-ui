@@ -2,9 +2,9 @@
 
 An inline notice board with a glyph, a title and a line of detail.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/alert/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/alert/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/alert`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/alert`
 
 ### Usage
 
@@ -43,9 +43,9 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const alertVariants = cva("cz-alert", {
+const alertVariants = cva("gz-alert", {
   variants: {
-    variant: { default: "", success: "cz-alert--success", info: "cz-alert--info", destructive: "cz-alert--destructive" },
+    variant: { default: "", success: "gz-alert--success", info: "gz-alert--info", destructive: "gz-alert--destructive" },
   },
   defaultVariants: { variant: "default" },
 });
@@ -54,13 +54,13 @@ function Alert({ className, variant, ...props }: React.ComponentProps<"div"> & V
   return <div data-slot="alert" role="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
 }
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-title" className={cn("cz-alert__title", className)} {...props} />;
+  return <div data-slot="alert-title" className={cn("gz-alert__title", className)} {...props} />;
 }
 function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-description" className={cn("cz-alert__description", className)} {...props} />;
+  return <div data-slot="alert-description" className={cn("gz-alert__description", className)} {...props} />;
 }
 
 export { Alert, AlertTitle, AlertDescription };
 ```
 
-npm: `import { Alert, AlertTitle, AlertDescription } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Alert, AlertTitle, AlertDescription } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -1,16 +1,16 @@
 # Spatial Growth Timer
 
-3D Cozy growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says "Ready!" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.
+3D growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says "Ready!" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-growth-timer/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-growth-timer/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-growth-timer`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-growth-timer`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -50,11 +50,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/
 | id / material | `string / "plastic" \| "glass"` | `auto / inherits` | Stable id for SpatialA11yMirror; plastic or Liquid Glass. |
 | position / rotation / scale / box / lift | `` | – | Placement, as every Spatial piece: in metres, or centred on a box of a board in design px. |
 
-The ring's arc is the 2D svg's circle (r 18 of 44, stroke 5, from the top, clockwise) painted by `ring-paint.ts`; its track is --cz-text at 14%, its arc --cz-success, and --cz-reward once done. Paused, the arc is dashed `4 3.2`.
+The ring's arc is the 2D svg's circle (r 18 of 44, stroke 5, from the top, clockwise) painted by `ring-paint.ts`; its track is --gz-text at 14%, its arc --gz-success, and --gz-reward once done. Paused, the arc is dashed `4 3.2`.
 
 The speed-up is a SpatialButton (variant reward, size sm) with the price beside it, not inside it as the 2D button has it. A speed-up the wallet cannot cover is disabled, and the press does nothing.
 
-Not carried: the pop of the ring when it finishes (cz-pop), and the glass tint of the bar's fill. The bar has no width of its own in the 2D page; here it is 240 px unless its box says otherwise.
+Not carried: the pop of the ring when it finishes (gz-pop), and the glass tint of the bar's fill. The bar has no width of its own in the 2D page; here it is 240 px unless its box says otherwise.
 
 On the SpatialA11yMirror the timer is a `timer` group named "Rice paddy: 4:32 left" (or "Ready!", or "left, paused"), holding its speed-up button.
 
@@ -63,7 +63,7 @@ On the SpatialA11yMirror the timer is a `timer` group named "Rice paddy: 4:32 le
 ```tsx
 import * as React from "react";
 import { SpatialButton, SpatialGrowthTimer } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { CURRENCIES, START_WALLET } from "@/docs/examples/economy-data";
 
@@ -94,7 +94,7 @@ export default function SpatialGrowthTimerDemo() {
   const cannot = wallet.coin === undefined || wallet.coin < cost.amount;
   return (
     <SpatialDemoFrame toggles={[{ id: "pause", label: "Pause the paddy", checked: paused, onChange: setPaused }]} status={status} camera={STAGE.camera} target={STAGE.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialGrowthTimer
         id="demo-timer-paddy"
         label="Rice paddy"
@@ -139,7 +139,7 @@ export default function SpatialGrowthTimerDemo() {
 ### Source (spatial/components/spatial-growth-timer.tsx)
 
 ```tsx
-// The kit's growth timer with real depth (.cz-timer in components.css, glass.css, drawn in 2D by
+// The kit's growth timer with real depth (.gz-timer in components.css, glass.css, drawn in 2D by
 // src/components/ui/growth-timer.tsx): a countdown for crops, crafting and building, in three shapes. The ring is a round
 // dial with its countdown arc, the time in its centre (or "Ready!" when done); the bar is a progress track with the time
 // on its head; the chip is one pill with a mini ring, the label and the time. Each can offer a paid speed-up: a button
@@ -161,10 +161,10 @@ import {
   type GrowthTimerSpatialSize, type GrowthTimerSpatialVariant,
 } from "../growth-timer-state";
 import { TimerDial } from "../growth-timer-parts";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 
 /** Every built-in string. `{time}` and `{cost}` are replaced. The keys of the 2D GrowthTimerLabels. */
@@ -211,7 +211,7 @@ export type SpatialGrowthTimerProps = {
   /** Override built-in text for translation. */
   labels?: Partial<SpatialGrowthTimerLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -222,7 +222,7 @@ export type SpatialGrowthTimerProps = {
 };
 
 /** A dial of the timer at a point of the frame it stands in (its centre), as a child of the timer's face. */
-function DialAt({ side, x, y, fraction, done, paused, material }: { side: number; x: number; y: number; fraction: number; done: boolean; paused: boolean; material?: CozySpatialMaterial }) {
+function DialAt({ side, x, y, fraction, done, paused, material }: { side: number; x: number; y: number; fraction: number; done: boolean; paused: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
@@ -234,7 +234,7 @@ function DialAt({ side, x, y, fraction, done, paused, material }: { side: number
 
 /** The speed-up button, and its price beside it, in the frame of the timer's face. */
 function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box, material }: {
-  id: string; label: string; disabled: boolean; onPress: () => void; price: CurrencyPrice; currencies: Record<string, Currency>; wallet?: Wallet; box: SpatialBox; material?: CozySpatialMaterial;
+  id: string; label: string; disabled: boolean; onPress: () => void; price: CurrencyPrice; currencies: Record<string, Currency>; wallet?: Wallet; box: SpatialBox; material?: GoozzSpatialMaterial;
 }) {
   return (
     <>
@@ -245,7 +245,7 @@ function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box
 }
 
 /**
- * 3D Cozy growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
+ * 3D growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
  */
 function SpatialGrowthTimer({
   id,
@@ -271,7 +271,7 @@ function SpatialGrowthTimer({
   box,
   lift = 0,
 }: SpatialGrowthTimerProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -385,4 +385,4 @@ function SpatialGrowthTimer({
 export { SpatialGrowthTimer };
 ```
 
-npm: `import { SpatialGrowthTimer } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialGrowthTimer } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

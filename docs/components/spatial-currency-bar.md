@@ -1,16 +1,16 @@
 # Spatial Currency Bar
 
-3D Cozy wallet, the .cz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
+3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-currency-bar/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-currency-bar/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-currency-bar`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-currency-bar`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -25,7 +25,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@0xtrou/
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | wallet | `Record<string, number>` | `required` | How much of each currency the player has: { coin: 1250, gem: 40 }. |
-| currencies | `Record<string, Currency>` | `coin and gem` | Currency definitions by id: label, icon (a React node that renders one <svg>, or an image URL) and color. The kit's own art, which draws with var(--cz-outline), keeps its outline. |
+| currencies | `Record<string, Currency>` | `coin and gem` | Currency definitions by id: label, icon (a React node that renders one <svg>, or an image URL) and color. The kit's own art, which draws with var(--gz-outline), keeps its outline. |
 | show | `string[]` | `the wallet's keys` | Which currencies to show, in this order. |
 | onAdd / addable | `(id) => void / string[]` | – | Puts a green + on each chip (or those in addable). Gets the currency id. |
 | caps | `Record<string, number>` | – | Upper limit per currency: shows "35 / 60" and a thin bar, which turns success-green when full. |
@@ -41,11 +41,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@0xtrou/
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box / lift | `SpatialBox / number` | – | Where the bar stands on a board, in design px, centred on the box; how far it stands off the face. `position` is then not read. |
 
-Built from the same numbers as the 2D `.cz-currency`: every length the rule writes in em is held in `currency-bar-state.ts` and resolved against the bar's font size (--cb-fs), the chip is 2.75em tall at least, and the icon is 1.7em.
+Built from the same numbers as the 2D `.gz-currency`: every length the rule writes in em is held in `currency-bar-state.ts` and resolved against the bar's font size (--cb-fs), the chip is 2.75em tall at least, and the icon is 1.7em.
 
 A chip is as wide as its final amount: the count runs inside it, so the bar does not shift while a number counts (the 2D chip grows with its digits). Under `prefers-reduced-motion` the amount is simply the new one.
 
-Each animation is the rule's own shorthand read by `kitAnimation`: `cz-currency-rise` for the delta pill, `cz-currency-shake-a` and `-b` for the alert.
+Each animation is the rule's own shorthand read by `kitAnimation`: `gz-currency-rise` for the delta pill, `gz-currency-shake-a` and `-b` for the alert.
 
 On the SpatialA11yMirror the bar is a `role="group"` named "Wallet" (`labels.label`) and each chip in it is a status that says its amount and, once the changes have settled, what changed ("Coins up 50, now 1,300"); a chip with onCurrencySelect is a button, the + a button named "Get more Coins".
 
@@ -62,7 +62,7 @@ A chip whose icon is an image URL draws it with SpatialImage; an icon that is a 
 ```tsx
 import * as React from "react";
 import { SpatialButton, SpatialCurrencyBar } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { CURRENCIES, START_WALLET } from "./economy-data";
 
@@ -93,7 +93,7 @@ export default function SpatialCurrencyBarDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialCurrencyBar
         id="demo-wallet"
         wallet={wallet}
@@ -121,12 +121,12 @@ export default function SpatialCurrencyBarDemo() {
 ### Source (spatial/components/spatial-currency-bar.tsx)
 
 ```tsx
-// The kit's wallet bar with real depth (.cz-currency-bar and .cz-currency in components.css, their Liquid Glass half in
+// The kit's wallet bar with real depth (.gz-currency-bar and .gz-currency in components.css, their Liquid Glass half in
 // glass.css, drawn in 2D by src/components/ui/currency-bar.tsx on the money of economy-core.tsx): one pill chip for each
 // currency in the wallet, a sunken well on its 3px drop of outline, with the currency's icon, the amount in the kit's
 // heaviest weight, and — for a capped currency — "/ max" and a thin bar under the amount. An amount that changes counts
-// to its new value on an ease-out cubic while a delta pill rises off the chip (the rule's cz-currency-rise); a chip
-// that is hit ("not enough coins") turns danger and shakes (cz-currency-shake). A chip is a button when the app gives
+// to its new value on an ease-out cubic while a delta pill rises off the chip (the rule's gz-currency-rise); a chip
+// that is hit ("not enough coins") turns danger and shakes (gz-currency-shake). A chip is a button when the app gives
 // onCurrencySelect, and carries a green "+" button when it gives onAdd. Every length is read once from the rule in
 // currency-bar-state.ts, in em of the bar's own font size. To assistive technology a chip is a status that says its
 // amount (a button, when it can be pressed), the "+" a button, and what changed is said once it has settled.
@@ -151,11 +151,11 @@ import {
 import { ChipBody, useCount, type ChipProps } from "../currency-bar-parts";
 import { formatAmount } from "../economy-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
-import { prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { useSpatialPlacement, type SpatialBox } from "../surface";
 import { useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialCurrencyBarProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. Every chip takes `${id}-${currencyId}`. */
@@ -192,7 +192,7 @@ export type SpatialCurrencyBarProps = {
   /** Overrides any built-in string (for translation). */
   labels?: Partial<CurrencyBarLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -265,7 +265,7 @@ function SelectableChip(props: ChipProps & { shown: number; deltas: CurrencyDelt
 }
 
 /**
- * 3D Cozy wallet bar, the .cz-currency-bar of the kit with real depth: a chip for each currency with its icon and a
+ * 3D wallet bar, the .gz-currency-bar of the kit with real depth: a chip for each currency with its icon and a
  * heavy amount that counts to its new value, optional caps with a thin bar, a "+" button, a delta that rises off the
  * chip, and a "not enough" shake. A chip is as wide as its final amount; the count runs inside it.
  */
@@ -294,9 +294,9 @@ function SpatialCurrencyBar({
 }: SpatialCurrencyBarProps) {
   const barId = id ?? `spatial-currency-bar-${React.useId()}`;
   const labels = React.useMemo(() => ({ ...CURRENCY_LABELS, ...labelsProp }), [labelsProp]);
-  // .cz-currency-bar: role="group" aria-label="Wallet": the chips are read inside it.
+  // .gz-currency-bar: role="group" aria-label="Wallet": the chips are read inside it.
   const group = useSpatialGroup(`${barId}-group`, labels.label, "group");
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const r = CURRENCY_RULE;
   const u = CURRENCY_FONT[size];
@@ -380,4 +380,4 @@ function SpatialCurrencyBar({
 export { SpatialCurrencyBar };
 ```
 
-npm: `import { SpatialCurrencyBar } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialCurrencyBar } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

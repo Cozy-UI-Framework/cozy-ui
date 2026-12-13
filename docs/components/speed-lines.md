@@ -1,10 +1,10 @@
 # Speed Lines
 
-Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a CozyFrame can render any moment exactly.
+Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/speed-lines/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/speed-lines/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/speed-lines`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/speed-lines`
 
 ### Usage
 
@@ -12,11 +12,11 @@ Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/speed-lines`
 import { SpeedLines } from "@/components/ui/speed-lines"
 
 <div className="relative aspect-square overflow-hidden">
-  <div className="absolute inset-0 bg-[var(--cz-primary)]" />
+  <div className="absolute inset-0 bg-[var(--gz-primary)]" />
   <SpeedLines kind="radial" />
 </div>
 
-<SpeedLines kind="streak" count={30} color="var(--cz-reward)" at={1.2} />
+<SpeedLines kind="streak" count={30} color="var(--gz-reward)" at={1.2} />
 ```
 
 ### Props
@@ -30,11 +30,11 @@ import { SpeedLines } from "@/components/ui/speed-lines"
 | at | `number` | `0` | Clock time in seconds at which the lines start. |
 | className / style | `string / CSSProperties` | – | Added to the SVG. Any other SVG attribute is passed through. |
 
-`at` is the clock time in seconds a moment starts. Outside a CozyFrame the clock starts when the component mounts, so the default `at={0}` means now.
+`at` is the clock time in seconds a moment starts. Outside a GoozzFrame the clock starts when the component mounts, so the default `at={0}` means now.
 
-Inside a CozyFrame the same time always draws the same picture.
+Inside a GoozzFrame the same time always draws the same picture.
 
-Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a CozyFrame ignores the setting so renders stay identical.
+Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a GoozzFrame ignores the setting so renders stay identical.
 
 Both fill the nearest positioned ancestor.
 
@@ -46,12 +46,12 @@ import { SpeedLines } from "@/components/ui/speed-lines";
 export default function SpeedLinesDemo() {
   return (
     <div className="grid w-full max-w-xl grid-cols-2 gap-3">
-      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-2 border-[var(--cz-outline)] bg-[var(--cz-page-sky,var(--cz-surface-sunken))]">
-        <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 48%, var(--cz-reward), var(--cz-primary))" }} />
+      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-2 border-[var(--gz-outline)] bg-[var(--gz-page-sky,var(--gz-surface-sunken))]">
+        <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 48%, var(--gz-reward), var(--gz-primary))" }} />
         <SpeedLines kind="radial" />
       </div>
-      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-2 border-[var(--cz-outline)] bg-[var(--cz-page-sky,var(--cz-surface-sunken))]">
-        <div className="absolute inset-0 bg-[var(--cz-primary)]" />
+      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-2 border-[var(--gz-outline)] bg-[var(--gz-page-sky,var(--gz-surface-sunken))]">
+        <div className="absolute inset-0 bg-[var(--gz-primary)]" />
         <SpeedLines kind="streak" />
       </div>
     </div>
@@ -82,7 +82,7 @@ export type SpeedLinesProps = Omit<React.ComponentProps<"svg">, "color"> & {
 
 /**
  * Action lines for a moment. Fills the nearest positioned ancestor. Radial lines fan out from the centre; streaks run
- * across. The same time always draws the same lines inside a CozyFrame. Under reduced motion they hold still.
+ * across. The same time always draws the same lines inside a GoozzFrame. Under reduced motion they hold still.
  */
 export function SpeedLines({ kind = "radial", count, speed, color, at, className, style, ...props }: SpeedLinesProps) {
   const m = useMoment({ at, rest: 0.5 });
@@ -93,7 +93,7 @@ export function SpeedLines({ kind = "radial", count, speed, color, at, className
       preserveAspectRatio="none"
       aria-hidden="true"
       data-slot="speed-lines"
-      className={cn("cz-speed-lines", className)}
+      className={cn("gz-speed-lines", className)}
       style={color ? { color, ...style } : style}
       {...props}
     >
@@ -121,4 +121,4 @@ export function SpeedLines({ kind = "radial", count, speed, color, at, className
 }
 ```
 
-npm: `import { SpeedLines } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpeedLines } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

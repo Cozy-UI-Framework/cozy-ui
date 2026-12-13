@@ -2,9 +2,9 @@
 
 A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/skill-charge/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/skill-charge/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/skill-charge`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/skill-charge`
 
 ### Usage
 
@@ -43,11 +43,11 @@ import { CharacterPortrait } from "@/components/ui/character-portrait"
 
 The panel shakes more as the bar nears full, as a pure function of the clock.
 
-Colours come from `--cz-reward` and `--cz-primary`, so the panel follows the palette.
+Colours come from `--gz-reward` and `--gz-primary`, so the panel follows the palette.
 
-Under `prefers-reduced-motion` a live panel shows the charged state with no shake. A CozyFrame ignores the setting so renders stay identical.
+Under `prefers-reduced-motion` a live panel shows the charged state with no shake. A GoozzFrame ignores the setting so renders stay identical.
 
-It fills the nearest positioned parent; give it a CozyFrame or a `relative` box.
+It fills the nearest positioned parent; give it a GoozzFrame or a `relative` box.
 
 ### Example
 
@@ -108,7 +108,7 @@ export type SkillChargeProps = Omit<React.ComponentProps<"div">, "children"> & {
 /**
  * A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a portrait,
  * the move's name and a power bar that fills to 100% while the panel shakes more as it nears full. It fills the nearest
- * positioned parent. Inside a CozyFrame it is a pure function of the frame time; under reduced motion a live panel
+ * positioned parent. Inside a GoozzFrame it is a pure function of the frame time; under reduced motion a live panel
  * shows the charged state with no shake.
  */
 export function SkillCharge({
@@ -136,7 +136,7 @@ export function SkillCharge({
       data-slot="skill-charge"
       role="group"
       aria-label={lines.join(" ")}
-      className={cn("cz-charge", className)}
+      className={cn("gz-charge", className)}
       style={momentStyle(scale, {
         clipPath: `circle(${s.open * 120}% at 50% 50%)`,
         opacity: 1 - s.close,
@@ -144,30 +144,30 @@ export function SkillCharge({
       })}
       {...props}
     >
-      <div className="cz-charge__bg" aria-hidden="true" />
+      <div className="gz-charge__bg" aria-hidden="true" />
       <SpeedLines kind="radial" at={at} />
       <div
-        className="cz-charge__stage"
+        className="gz-charge__stage"
         style={{
-          translate: `calc(${shake.x.toFixed(4)} * 1.2 * var(--cz-moment-u)) calc(${shake.y.toFixed(4)} * 1.2 * var(--cz-moment-u))`,
+          translate: `calc(${shake.x.toFixed(4)} * 1.2 * var(--gz-moment-u)) calc(${shake.y.toFixed(4)} * 1.2 * var(--gz-moment-u))`,
         }}
       >
         {portrait && (
-          <div className="cz-charge__portrait" style={{ scale: s.portraitScale }}>
+          <div className="gz-charge__portrait" style={{ scale: s.portraitScale }}>
             {portrait}
           </div>
         )}
-        <div className="cz-charge__name" style={{ scale: s.nameScale, rotate: "-4deg" }}>
+        <div className="gz-charge__name" style={{ scale: s.nameScale, rotate: "-4deg" }}>
           {lines.map((line, i) => (
-            <DisplayText key={i} tone={i === 0 ? "primary" : "reward"} className="cz-charge__line">
+            <DisplayText key={i} tone={i === 0 ? "primary" : "reward"} className="gz-charge__line">
               {line}
             </DisplayText>
           ))}
         </div>
-        <div className="cz-charge__power">
+        <div className="gz-charge__power">
           <Badge variant="secondary">{label}</Badge>
           <Progress value={s.percent} tone="reward" aria-label={label} />
-          <Badge variant={s.ready ? "success" : "outline"} className="cz-charge__percent">
+          <Badge variant={s.ready ? "success" : "outline"} className="gz-charge__percent">
             {s.percent}%
           </Badge>
         </div>
@@ -177,4 +177,4 @@ export function SkillCharge({
 }
 ```
 
-npm: `import { SkillCharge } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SkillCharge } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

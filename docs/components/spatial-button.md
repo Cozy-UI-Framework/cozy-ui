@@ -1,24 +1,24 @@
 # Spatial Button
 
-3D Cozy plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural CozySound click and keyboard/screen-reader DOM mirror.
+3D plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural GoozzSound click and keyboard/screen-reader DOM mirror.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-button/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-button/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-button`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-button`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { CozySoundProvider } from "@0xtrou/cozy-ui"
+import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/cozy-ui/spatial"
+} from "@0xtrou/goozz-ui/spatial"
 
-<CozySoundProvider>
+<GoozzSoundProvider>
   <SpatialProvider>
     <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
       <SpatialButton
@@ -32,7 +32,7 @@ import {
     </Canvas>
     <SpatialA11yMirror />
   </SpatialProvider>
-</CozySoundProvider>
+</GoozzSoundProvider>
 ```
 
 ### Props
@@ -40,18 +40,18 @@ import {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | – | Text rendered on the high-DPI button face. |
-| variant | `"primary" \| "reward" \| "success" \| "secondary" \| "destructive" \| "outline"` | `"reward"` | Face and wall colours read live from the active Cozy palette. `outline` is the kit's quiet button: the surface colour on its wall, as `.cz-button--outline`. |
+| variant | `"primary" \| "reward" \| "success" \| "secondary" \| "destructive" \| "outline"` | `"reward"` | Face and wall colours read live from the active Goozz palette. `outline` is the kit's quiet button: the surface colour on its wall, as `.gz-button--outline`. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: tactile plastic (local -Z press) or Liquid Glass (translucent capsule with press swell). |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | width / height | `number` | `0.42 / 0.18` | Physical button dimensions in scene units. |
-| travel | `number` | `lift - press` | How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --cz-depth-lift minus --cz-depth-press, so a pressed block keeps exactly the wall the kit leaves it. |
-| pending | `boolean` | `false` | Holds the cap half-depressed, shows the kit's .cz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses. |
+| travel | `number` | `lift - press` | How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it. |
+| pending | `boolean` | `false` | Holds the cap half-depressed, shows the kit's .gz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses. |
 | disabled | `boolean` | `false` | Flattens the face with a dashed outline and disables pointer, VR ray and keyboard activation. |
-| sound | `boolean` | `true` | Plays CozySound press and release cues when wrapped in CozySoundProvider. |
+| sound | `boolean` | `true` | Plays GoozzSound press and release cues when wrapped in GoozzSoundProvider. |
 | onPress | `() => void` | – | Called on release inside the hit area (mouse, touch, VR controller ray or keyboard Enter/Space on SpatialA11yMirror). |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
 
-Imports from `@0xtrou/cozy-ui/spatial` share the exact system version with `@0xtrou/cozy-ui` while adding zero Three.js footprint to 2D apps.
+Imports from `@0xtrou/goozz-ui/spatial` share the exact system version with `@0xtrou/goozz-ui` while adding zero Three.js footprint to 2D apps.
 
 Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so every `SpatialButton` is keyboard-focusable (`Tab`/`Enter`/`Space`) with a rounded keyboard-only focus halo — never a square border on hover or pointer click.
 
@@ -59,18 +59,18 @@ Supports Liquid Glass automatically via `data-material="glass"` or `material="gl
 
 Press travel, glass press swell and spinner rotation automatically respect `prefers-reduced-motion`.
 
-The block is built from the same numbers as the 2D `.cz-button`: its outline band, the wall it stands on, the glint bar and the pressed squash all come from the tokens.
+The block is built from the same numbers as the 2D `.gz-button`: its outline band, the wall it stands on, the glint bar and the pressed squash all come from the tokens.
 
-A pending button shows the kit's `.cz-spinner` before its label: 1.1em across, a `--cz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.
+A pending button shows the kit's `.gz-spinner` before its label: 1.1em across, a `--gz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.
 
-A label is set in the kit's font at `.cz-button` size and never wraps or squeezes. One too wide for the room the padding and the ring leave shrinks in both directions alike, so it keeps its letterforms.
+A label is set in the kit's font at `.gz-button` size and never wraps or squeezes. One too wide for the room the padding and the ring leave shrinks in both directions alike, so it keeps its letterforms.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { SpatialButton } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function ButtonRows({
   pending,
@@ -164,7 +164,7 @@ export default function SpatialButtonDemo() {
       target={[0, 0.24, 0]}
       orbit={{ minDistance: 1.1, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <ButtonRows pending={pending} disabled={disabled} onPress={handlePress} />
     </SpatialDemoFrame>
   );
@@ -177,9 +177,9 @@ export default function SpatialButtonDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { BUTTON, type ButtonSize } from "../button-state";
-import type { CozySpatialMaterial, SpatialSurfaceState, SpatialTone } from "../material";
+import type { GoozzSpatialMaterial, SpatialSurfaceState, SpatialTone } from "../material";
 import { useSpatialControl } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { fitText, type LayoutBox } from "../layout";
 import { SpatialLoop } from "../pose-group";
 import { makeSpinnerTexture } from "../texture";
@@ -189,7 +189,7 @@ import { SpatialUnlitMaterial } from "../materials";
 
 export type SpatialButtonVariant = "primary" | "reward" | "success" | "secondary" | "destructive" | "outline";
 
-/** The text a button's label is set in, by size: .cz-button at size-md, .cz-button--sm at size-sm, both on .cz-button's own line. */
+/** The text a button's label is set in, by size: .gz-button at size-md, .gz-button--sm at size-sm, both on .gz-button's own line. */
 const LABEL_VARIANT = { md: "label", sm: "label-sm" } as const;
 
 export type SpatialButtonProps = {
@@ -200,13 +200,13 @@ export type SpatialButtonProps = {
   label: string;
   variant?: SpatialButtonVariant;
   /**
-   * The 2D Button's size: md by default, or sm (.cz-button--sm — 36px tall at least, standing --cz-depth-lift-sm
-   * off its wall, its label at size-sm in --cz-space-3 of room either side). How big the button is, and where,
+   * The 2D Button's size: md by default, or sm (.gz-button--sm — 36px tall at least, standing --gz-depth-lift-sm
+   * off its wall, its label at size-sm in --gz-space-3 of room either side). How big the button is, and where,
    * is for `box` or for `width` and `height` to say, as for the md one.
    */
   size?: ButtonSize;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * Where the button stands in the frame around it (useSpatialFrame: a board, a window that scrolls), in
    * design px, and how big it is there: the way a button is sized and placed on a board, as it is in 2D.
@@ -223,7 +223,7 @@ export type SpatialButtonProps = {
   height?: number;
   /**
    * How far the block sinks along its local -Z axis when pressed (plastic mode), in scene units. Default:
-   * --cz-depth-lift minus --cz-depth-press, so a pressed block keeps exactly the wall the kit leaves it.
+   * --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it.
    */
   travel?: number;
   disabled?: boolean;
@@ -240,32 +240,32 @@ const TONE = {
   success: "success",
   secondary: "secondary",
   destructive: "danger",
-  // .cz-button--outline: the face is --cz-surface on its --cz-surface-wall
+  // .gz-button--outline: the face is --gz-surface on its --gz-surface-wall
   outline: "surface",
 } as const satisfies Record<SpatialButtonVariant, SpatialTone>;
 
 /**
- * The shade a tinted button's label throws under itself, as its rule writes it (.cz-button--primary,
+ * The shade a tinted button's label throws under itself, as its rule writes it (.gz-button--primary,
  * --success, --destructive); a secondary, a reward or an outline one throws none. Glass.css gives every button
  * text-shadow: none, as components.css does a disabled one, so it is painted in plastic alone.
  */
 const LABEL_SHADOW: Partial<Record<SpatialButtonVariant, string>> = {
-  primary: "0 1px 0 var(--cz-primary-wall)",
-  success: "0 1px 0 var(--cz-success-wall)",
-  destructive: "0 1px 0 var(--cz-danger-wall)",
+  primary: "0 1px 0 var(--gz-primary-wall)",
+  success: "0 1px 0 var(--gz-success-wall)",
+  destructive: "0 1px 0 var(--gz-danger-wall)",
 };
 
-/** .cz-spinner: a 1.1em ring, border-thick wide, three quarters drawn; cz-spin turns it once in 0.8 s. */
+/** .gz-spinner: a 1.1em ring, border-thick wide, three quarters drawn; gz-spin turns it once in 0.8 s. */
 const SPINNER = { diameterEm: 1.1, arc: Math.PI * 1.5 } as const;
 
 /**
- * The pending ring of a button (.cz-spinner): a line border-thick wide with a round, solid head whose tail
+ * The pending ring of a button (.gz-spinner): a line border-thick wide with a round, solid head whose tail
  * runs out into nothing. It is painted once, in the ink of the face, and turned as a whole, so it spins in
  * VR and AR as it does on a screen.
  */
 function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; em: number }) {
   const frame = useSpatialFrame();
-  const { tokens, px, scale } = useCozySpatialTheme();
+  const { tokens, px, scale } = useGoozzSpatialTheme();
   const order = React.useContext(SpatialOrderContext);
   const texture = React.useMemo(
     () => makeSpinnerTexture(SPINNER.diameterEm * em, tokens.border.thick, SPINNER.arc, colour, scale),
@@ -275,9 +275,9 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 
   if (!frame) return null;
   return (
-    // The ring turns about its own centre, the way 2D spins, clockwise (cz-spin).
+    // The ring turns about its own centre, the way 2D spins, clockwise (gz-spin).
     <group position={frame.place(box)}>
-      <SpatialLoop animation="cz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
         <mesh renderOrder={order + 3}>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -288,20 +288,20 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 }
 
 /**
- * The button's content on its face, as the 2D .cz-button lays it out: a pending ring before the label with
+ * The button's content on its face, as the 2D .gz-button lays it out: a pending ring before the label with
  * the button gap between, the two centred. A label never wraps. It has the width the padding and the ring
  * leave, and never less than half the face; one too wide, or too tall for the face, shrinks in both
  * directions alike, with its ring and gap, so it keeps the letterforms of the kit's font.
  */
 function ButtonFace({ label, pending, shadow, size }: { label: string; pending: boolean; shadow: string; size: ButtonSize }) {
   const frame = useSpatialFrame();
-  const { tokens, colors } = useCozySpatialTheme();
+  const { tokens, colors } = useGoozzSpatialTheme();
   const ink = React.useContext(SpatialInkContext);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const ring = pending ? SPINNER.diameterEm * tokens.font[size === "sm" ? "sizeSm" : "sizeMd"] : 0;
   const gap = ring ? tokens.space["2"] : 0;
-  // The label is set in its size's own type (.cz-button--sm: font-size var(--cz-font-size-sm)) and has the
+  // The label is set in its size's own type (.gz-button--sm: font-size var(--gz-font-size-sm)) and has the
   // padding of its size either side.
   const text = measure(label, LABEL_VARIANT[size]);
   const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size] - ring - gap);
@@ -324,8 +324,8 @@ function ButtonFace({ label, pending, shadow, size }: { label: string; pending: 
 }
 
 /**
- * 3D Cozy button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
- * Liquid Glass capsule that swells like a drop. Same anatomy as the 2D .cz-button, read from the tokens.
+ * 3D button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
+ * Liquid Glass capsule that swells like a drop. Same anatomy as the 2D .gz-button, read from the tokens.
  */
 function SpatialButton({
   id,
@@ -349,7 +349,7 @@ function SpatialButton({
   onPress,
 }: SpatialButtonProps) {
   const controlId = id ?? `spatial-btn-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress });
   // The label's shade is thrown in plastic alone, and not by a disabled button.
   const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");
@@ -368,8 +368,8 @@ function SpatialButton({
           ? "hover"
           : "rest";
 
-  // How far the block stands on its wall at rest: what the state asks of the material, or what .cz-button--sm
-  // asks (--cz-depth-lift-sm). A small button in plastic is the one whose wall is its size's own: hovered it
+  // How far the block stands on its wall at rest: what the state asks of the material, or what .gz-button--sm
+  // asks (--gz-depth-lift-sm). A small button in plastic is the one whose wall is its size's own: hovered it
   // stands 2px higher, pending it takes the drop off its own rest. Under glass there is no wall: a capsule is a
   // slab of the thickness the material gives it, whatever its size.
   const small = size === "sm" && !colors.isGlass;
@@ -399,7 +399,7 @@ function SpatialButton({
       // Only a keyboard earns the halo (SpatialA11yMirror :focus-visible), never a hover or a pointer press.
       focus={state.focused && !disabled}
       depth={depth}
-      // The small button's corner and glint are its rule's own in plastic (.cz-button--sm: --cz-radius-sm, the bar
+      // The small button's corner and glint are its rule's own in plastic (.gz-button--sm: --gz-radius-sm, the bar
       // 3px down and 6px in); a glass capsule is round, with no glint, at either size.
       radius={small ? tokens.radius.sm : undefined}
       glint={small ? BUTTON.glintSm : undefined}
@@ -418,6 +418,6 @@ function SpatialButton({
 export { SpatialButton };
 ```
 
-npm: `import { SpatialButton } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialButton } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialButtonVariant } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialButtonVariant } from "@0xtrou/goozz-ui/spatial"`

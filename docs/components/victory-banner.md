@@ -2,9 +2,9 @@
 
 A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/victory-banner/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/victory-banner/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/victory-banner`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/victory-banner`
 
 ### Usage
 
@@ -47,11 +47,11 @@ Every bit's position is a function of the clock, so the same frame always draws 
 
 `at` is the clock time in seconds the letters start; each letter follows `stagger` seconds later.
 
-Under `prefers-reduced-motion` a live banner shows the letters settled and the confetti at rest. A CozyFrame ignores the setting so renders stay identical.
+Under `prefers-reduced-motion` a live banner shows the letters settled and the confetti at rest. A GoozzFrame ignores the setting so renders stay identical.
 
 Letters do not wrap: reduce `scale` for long words.
 
-The banner fills the nearest positioned parent; give it a CozyFrame or a `relative` box. Confetti does the same and takes no pointer events.
+The banner fills the nearest positioned parent; give it a GoozzFrame or a `relative` box. Confetti does the same and takes no pointer events.
 
 ### Example
 
@@ -106,12 +106,12 @@ export type ConfettiProps = Omit<React.ComponentProps<"div">, "children"> & {
 };
 
 const CONFETTI_COLOURS: readonly string[] = [
-  "var(--cz-primary)",
-  "var(--cz-reward)",
-  "var(--cz-info)",
-  "var(--cz-success-bright)",
-  "var(--cz-surface-top)",
-  "var(--cz-secondary)",
+  "var(--gz-primary)",
+  "var(--gz-reward)",
+  "var(--gz-info)",
+  "var(--gz-success-bright)",
+  "var(--gz-surface-top)",
+  "var(--gz-secondary)",
 ];
 
 /**
@@ -125,20 +125,20 @@ export function Confetti({ at = 0, count = 90, origin = "corners", colors = CONF
   const since = t - at;
   if (since < 0) return null;
   return (
-    <div data-slot="confetti" aria-hidden="true" className={cn("cz-confetti", className)} style={momentStyle(scale, style)} {...props}>
-      <div className="cz-confetti__field">
+    <div data-slot="confetti" aria-hidden="true" className={cn("gz-confetti", className)} style={momentStyle(scale, style)} {...props}>
+      <div className="gz-confetti__field">
         {bits.map((bit, i) => {
           const p = confettiAt(bit, since, origin);
           if (!p.visible) return null;
           return (
             <span
               key={i}
-              className="cz-confetti__bit"
+              className="gz-confetti__bit"
               style={{
                 left: `${p.x * 100}%`,
                 top: `${p.y * 100}%`,
-                width: `calc(var(--cz-confetti-u) * ${bit.w * 100})`,
-                height: `calc(var(--cz-confetti-u) * ${bit.h * 100})`,
+                width: `calc(var(--gz-confetti-u) * ${bit.w * 100})`,
+                height: `calc(var(--gz-confetti-u) * ${bit.h * 100})`,
                 background: colors[bit.color % colors.length],
                 rotate: `${p.rotation}deg`,
               }}
@@ -168,7 +168,7 @@ export type VictoryBannerProps = Omit<React.ComponentProps<"div">, "children"> &
 /**
  * A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a
  * confetti burst behind them and an optional slot under them for a result card. It fills the nearest positioned
- * parent. Inside a CozyFrame it is a pure function of the frame time; a live banner announces its text once, and under
+ * parent. Inside a GoozzFrame it is a pure function of the frame time; a live banner announces its text once, and under
  * reduced motion it shows the letters settled and the confetti at rest.
  */
 export function VictoryBanner({
@@ -188,20 +188,20 @@ export function VictoryBanner({
     <div
       data-slot="victory-banner"
       role={frame ? undefined : "status"}
-      className={cn("cz-banner", className)}
+      className={cn("gz-banner", className)}
       style={momentStyle(scale, style)}
       {...props}
     >
       {confetti !== false && <Confetti at={at} count={typeof confetti === "number" ? confetti : 90} />}
-      <div className="cz-banner__inner">
-        <div className="cz-banner__letters" role="img" aria-label={text}>
+      <div className="gz-banner__inner">
+        <div className="gz-banner__letters" role="img" aria-label={text}>
           {letters.map((ch, i) => {
-            if (ch === " ") return <span key={i} className="cz-banner__space" />;
+            if (ch === " ") return <span key={i} className="gz-banner__space" />;
             const s = letterState(t, at, i, letters.length, { stagger });
             return (
               <span
                 key={i}
-                className="cz-banner__letter"
+                className="gz-banner__letter"
                 aria-hidden="true"
                 style={{
                   translate: `0 calc((${s.rise} * 0.9 + ${s.bob} * 0.04) * 1em)`,
@@ -209,7 +209,7 @@ export function VictoryBanner({
                   rotate: `${s.rotate}deg`,
                 }}
               >
-                <DisplayText tone={i % 2 ? "reward" : "surface"} className="cz-banner__text">
+                <DisplayText tone={i % 2 ? "reward" : "surface"} className="gz-banner__text">
                   {ch}
                 </DisplayText>
               </span>
@@ -217,7 +217,7 @@ export function VictoryBanner({
           })}
         </div>
         {children && (
-          <div className="cz-banner__slot" style={{ scale: pop(t, at + 0.45, 0.45) }}>
+          <div className="gz-banner__slot" style={{ scale: pop(t, at + 0.45, 0.45) }}>
             {children}
           </div>
         )}
@@ -227,4 +227,4 @@ export function VictoryBanner({
 }
 ```
 
-npm: `import { Confetti, VictoryBanner } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Confetti, VictoryBanner } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

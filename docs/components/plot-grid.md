@@ -2,9 +2,9 @@
 
 A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/plot-grid/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/plot-grid/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/plot-grid`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/plot-grid`
 
 ### Usage
 
@@ -50,7 +50,7 @@ A growing plot past `endsAt` is drawn as ready even before your state changes, a
 
 Keyboard: arrow keys move focus (Home and End go to the row ends, with Ctrl to the first and last plot), Enter and Space use the tool. Plot names say state, crop, progress and time left to screen readers.
 
-Inventory announces dragged items on window (`cz-item-drag`, `cz-item-drop` released outside the bag, `cz-item-dragend`, each with detail { item, x, y }); PlotGrid listens for them, so no wiring is needed between the two.
+Inventory announces dragged items on window (`gz-item-drag`, `gz-item-drop` released outside the bag, `gz-item-dragend`, each with detail { item, x, y }); PlotGrid listens for them, so no wiring is needed between the two.
 
 Reduced motion stops the bounce, sparkle and pop.
 
@@ -118,10 +118,10 @@ export default function Demo() {
           onDropItem={(tile, item) => { setSelectedId(tile.id); run([tile], (item.data ?? null) as FarmTool | null); }}
           onTileReady={(tile) => setTiles((all) => all.map((x) => (x.id === tile.id ? { ...x, state: "ready" } : x)))}
         />
-        <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log}</p>
+        <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log}</p>
       </div>
-      <div className="grid min-w-0 gap-3 rounded-[var(--cz-radius-lg)] border-[length:var(--cz-border-thick)] border-[var(--cz-outline)] bg-[var(--cz-surface)] p-4">
-        <strong className="text-[var(--cz-text)]">{selected ? (selected.crop?.name && selected.state !== "tilled" ? `${selected.crop.name}: ` : "") + STATE_TEXT[selected.state] : "Pick a plot"}</strong>
+      <div className="grid min-w-0 gap-3 rounded-[var(--gz-radius-lg)] border-[length:var(--gz-border-thick)] border-[var(--gz-outline)] bg-[var(--gz-surface)] p-4">
+        <strong className="text-[var(--gz-text)]">{selected ? (selected.crop?.name && selected.state !== "tilled" ? `${selected.crop.name}: ` : "") + STATE_TEXT[selected.state] : "Pick a plot"}</strong>
         {selected?.state === "growing" && selected.plantedAt != null && selected.endsAt != null && (
           <GrowthTimer
             key={`${selected.id}${selected.endsAt}`}
@@ -135,9 +135,9 @@ export default function Demo() {
             onSpeedUp={() => { setGems((g) => g - 2); setTiles((all) => all.map((x) => (x.id === selected.id ? { ...x, endsAt: Date.now() } : x))); }}
           />
         )}
-        {selected?.state === "ready" && <p className="m-0 text-sm text-[var(--cz-text)]">Pick it with the basket.</p>}
-        <p className="m-0 text-sm text-[var(--cz-text-muted)]">Gems: {gems} · Basket: {Object.keys(basket).length ? Object.entries(basket).map(([k, v]) => `${k} ×${v}`).join(", ") : "empty"}</p>
-        <p className="m-0 text-sm text-[var(--cz-text-muted)]">Tip: drag a seed from the hotbar straight onto a tilled plot.</p>
+        {selected?.state === "ready" && <p className="m-0 text-sm text-[var(--gz-text)]">Pick it with the basket.</p>}
+        <p className="m-0 text-sm text-[var(--gz-text-muted)]">Gems: {gems} · Basket: {Object.keys(basket).length ? Object.entries(basket).map(([k, v]) => `${k} ×${v}`).join(", ") : "empty"}</p>
+        <p className="m-0 text-sm text-[var(--gz-text-muted)]">Tip: drag a seed from the hotbar straight onto a tilled plot.</p>
       </div>
     </div>
   );
@@ -241,7 +241,7 @@ type PlotGridProps<T = unknown> = Omit<React.ComponentProps<"div">, "children" |
   labels?: Partial<PlotGridLabels>;
 };
 
-const DROP_EVENTS = ["cz-item-drag", "cz-item-drop", "cz-item-dragend"] as const;
+const DROP_EVENTS = ["gz-item-drag", "gz-item-drop", "gz-item-dragend"] as const;
 
 /** Elapsed share of a growing plot, 0 to 1. */
 export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: number): number {
@@ -250,25 +250,25 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
 }
 
 const Lock = () => (
-  <svg className="cz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+  <svg className="gz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
 );
 const Seed = () => (
-  <svg className="cz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--cz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
+  <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
 );
 const Drops = () => (
-  <svg className="cz-plot__drops" viewBox="0 0 24 24" aria-hidden>
-    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--cz-outline)" strokeWidth="1.2" />)}
+  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden>
+    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--gz-outline)" strokeWidth="1.2" />)}
   </svg>
 );
 const Spark = () => (
-  <svg className="cz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--cz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+  <svg className="gz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
 );
 
 function ProgressRing({ value }: { value: number }) {
   return (
-    <svg className="cz-plot__ring" viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="9.5" className="cz-plot__ring-bg" />
-      <circle cx="12" cy="12" r="9.5" className="cz-plot__ring-fg" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - value * 100} />
+    <svg className="gz-plot__ring" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" className="gz-plot__ring-bg" />
+      <circle cx="12" cy="12" r="9.5" className="gz-plot__ring-fg" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - value * 100} />
     </svg>
   );
 }
@@ -331,7 +331,7 @@ function TileView<T>({ tile, index, now, state, L, focus, selected, painting, dr
       aria-label={bits.join(", ")}
       aria-disabled={state === "locked" || undefined}
       aria-current={selected || undefined}
-      className="cz-plot__tile"
+      className="gz-plot__tile"
       onPointerDown={(e) => onPointerDown(e, tile)}
       onClick={(e) => onClick(e, tile)}
       onKeyDown={(e) => onKeyDown(e, tile, index)}
@@ -340,21 +340,21 @@ function TileView<T>({ tile, index, now, state, L, focus, selected, painting, dr
       onDrop={(e) => onHtmlDrop(e, tile)}
     >
       {state === "locked" && <Lock />}
-      {state === "tilled" && <span className="cz-plot__furrows" aria-hidden />}
-      {state === "planted" && (stages?.length ? <span className="cz-plot__crop" data-stage={0}><GameIcon icon={stages[0]} alt="" /></span> : <Seed />)}
+      {state === "tilled" && <span className="gz-plot__furrows" aria-hidden />}
+      {state === "planted" && (stages?.length ? <span className="gz-plot__crop" data-stage={0}><GameIcon icon={stages[0]} alt="" /></span> : <Seed />)}
       {state === "growing" && (
         <>
-          <span className="cz-plot__crop" data-stage={stages?.length ? Math.min(stages.length - 1, Math.floor(progress * stages.length)) : undefined} style={stages?.length ? undefined : ({ "--grow": 0.45 + progress * 0.55 } as React.CSSProperties)}>
+          <span className="gz-plot__crop" data-stage={stages?.length ? Math.min(stages.length - 1, Math.floor(progress * stages.length)) : undefined} style={stages?.length ? undefined : ({ "--grow": 0.45 + progress * 0.55 } as React.CSSProperties)}>
             <GameIcon icon={stage ?? ripeIcon} alt="" />
           </span>
           <ProgressRing value={progress} />
         </>
       )}
-      {state === "ready" && <span className="cz-plot__crop cz-plot__crop--ready"><GameIcon icon={ripeIcon} alt="" /></span>}
-      {state === "withered" && <span className="cz-plot__crop cz-plot__crop--withered"><GameIcon icon={stages?.[0] ?? ripeIcon} alt="" /></span>}
+      {state === "ready" && <span className="gz-plot__crop gz-plot__crop--ready"><GameIcon icon={ripeIcon} alt="" /></span>}
+      {state === "withered" && <span className="gz-plot__crop gz-plot__crop--withered"><GameIcon icon={stages?.[0] ?? ripeIcon} alt="" /></span>}
       {tile.watered && state !== "locked" && <Drops />}
       {tile.fertilized && state !== "locked" && <Spark />}
-      {pop && <span key={pop.n} className="cz-plot__pop" aria-hidden><GameIcon icon={pop.icon} alt="" /></span>}
+      {pop && <span key={pop.n} className="gz-plot__pop" aria-hidden><GameIcon icon={pop.icon} alt="" /></span>}
     </button>
   );
 }
@@ -472,10 +472,10 @@ function PlotGrid<T = unknown>({
   React.useEffect(() => {
     const handler = (e: Event) => {
       const { item, x, y } = (e as CustomEvent<{ item: GameItem; x: number; y: number }>).detail;
-      if (e.type === "cz-item-dragend") { setOver(null); return; }
+      if (e.type === "gz-item-dragend") { setOver(null); return; }
       const tile = tileAtPoint(x, y);
       const ok = tile && tile.state !== "locked" && !!live.current.onDropItem;
-      if (e.type === "cz-item-drag") { setOver(ok ? tile.id : null); return; }
+      if (e.type === "gz-item-drag") { setOver(ok ? tile.id : null); return; }
       setOver(null);
       if (ok) live.current.onDropItem?.(tile, item);
     };
@@ -497,11 +497,11 @@ function PlotGrid<T = unknown>({
       data-slot="plot-grid"
       data-painting={stroke.length > 1 || undefined}
       data-paint={paint || undefined}
-      className={cn("cz-plot", className)}
+      className={cn("gz-plot", className)}
       style={{ "--tile": `${tileSize}px`, "--cols": columns, ...style } as React.CSSProperties}
       {...props}
     >
-      <div role="group" aria-label={L.grid} aria-describedby={`${baseId}-help`} className="cz-plot__grid">
+      <div role="group" aria-label={L.grid} aria-describedby={`${baseId}-help`} className="gz-plot__grid">
         {tiles.map((tile, i) => (
           <TileView
             key={tile.id}
@@ -523,8 +523,8 @@ function PlotGrid<T = unknown>({
           />
         ))}
       </div>
-      <span id={`${baseId}-help`} className="cz-sr-only">{L.help}</span>
-      <span className="cz-sr-only" role="status" aria-live="polite">{announce}</span>
+      <span id={`${baseId}-help`} className="gz-sr-only">{L.help}</span>
+      <span className="gz-sr-only" role="status" aria-live="polite">{announce}</span>
     </div>
   );
 }
@@ -533,6 +533,6 @@ export { PlotGrid };
 export type { PlotGridProps };
 ```
 
-npm: `import { PlotGrid, plotProgress } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { PlotGrid, plotProgress } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { PlotState, PlotCrop, PlotTile } from "@0xtrou/cozy-ui"`
+Types: `import type { PlotState, PlotCrop, PlotTile } from "@0xtrou/goozz-ui"`

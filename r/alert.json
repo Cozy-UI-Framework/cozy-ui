@@ -8,12 +8,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme"
+    "goozz-ui/goozz-ui/goozz-theme"
   ],
   "files": [
     {
       "path": "src/components/ui/alert.tsx",
-      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst alertVariants = cva(\"cz-alert\", {\n  variants: {\n    variant: { default: \"\", success: \"cz-alert--success\", info: \"cz-alert--info\", destructive: \"cz-alert--destructive\" },\n  },\n  defaultVariants: { variant: \"default\" },\n});\n\nfunction Alert({ className, variant, ...props }: React.ComponentProps<\"div\"> & VariantProps<typeof alertVariants>) {\n  return <div data-slot=\"alert\" role=\"alert\" className={cn(alertVariants({ variant }), className)} {...props} />;\n}\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-title\" className={cn(\"cz-alert__title\", className)} {...props} />;\n}\nfunction AlertDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-description\" className={cn(\"cz-alert__description\", className)} {...props} />;\n}\n\nexport { Alert, AlertTitle, AlertDescription };\n",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst alertVariants = cva(\"gz-alert\", {\n  variants: {\n    variant: { default: \"\", success: \"gz-alert--success\", info: \"gz-alert--info\", destructive: \"gz-alert--destructive\" },\n  },\n  defaultVariants: { variant: \"default\" },\n});\n\nfunction Alert({ className, variant, ...props }: React.ComponentProps<\"div\"> & VariantProps<typeof alertVariants>) {\n  return <div data-slot=\"alert\" role=\"alert\" className={cn(alertVariants({ variant }), className)} {...props} />;\n}\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-title\" className={cn(\"gz-alert__title\", className)} {...props} />;\n}\nfunction AlertDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-description\" className={cn(\"gz-alert__description\", className)} {...props} />;\n}\n\nexport { Alert, AlertTitle, AlertDescription };\n",
       "type": "registry:ui"
     }
   ],

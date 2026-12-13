@@ -2,15 +2,15 @@
 
 The 2D plot grid on a tray: a tile in its state's face (empty, tilled, watered, planted, growing, ready, withered, or locked), a crop standing in it at its growth stage, and a growing plot's progress. A press is a click on a plot; a drag across plots paints them once on release; an item from a bag, dragged over a plot and released, is dropped on it. On the DOM mirror the plots are a group of buttons named as the 2D grid is, and the arrow keys move between them.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-plot-grid/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-plot-grid/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-plot-grid`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-plot-grid`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.6], fov: 38 }}>
@@ -36,7 +36,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@0xtrou/coz
 | tool | `unknown` | – | The active tool. The grid never looks inside it; it hands it back in every callback. |
 | onTileAction | `(tile, tool) => void` | – | A press on a plot, or Enter on it. Also called for each plot of a stroke when onTilesAction is missing. |
 | onTilesAction | `(tiles, tool) => void` | – | A drag across plots paints them: called once on release, with every plot touched, in order (two or more). |
-| onDropItem | `(tile, item) => void` | – | An item dragged from a bag and released over a plot. The bag announces the drag with the window events cz-item-drag, cz-item-drop and cz-item-dragend, as the 2D inventory does. |
+| onDropItem | `(tile, item) => void` | – | An item dragged from a bag and released over a plot. The bag announces the drag with the window events gz-item-drag, gz-item-drop and gz-item-dragend, as the 2D inventory does. |
 | onTileReady | `(tile) => void` | – | Called once when a growing plot reaches its end time. Move it to ready in your state. |
 | selectedId | `string \| null` | `null` | The plot to highlight, e.g. the one whose details are shown. |
 | paint | `boolean` | `true` | Whether a drag paints plots. |
@@ -48,11 +48,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@0xtrou/coz
 
 Carried: the tray's sunken face and padding, the tile size and the four-to-a-row layout (shrinking to a narrow box), each state's face and wall from the rule's words, the watered face, a crop at its growth stage (--grow from 45% to full), a growing plot's percentage, the ready state, the selected plot's reward ring, the press, the stroke of a paint drag, the drop of an item (with the drop lift), and the arrow keys between plots on the mirror.
 
-The growth ring (.cz-plot__ring) is not drawn yet: a growing plot shows its percentage as text. The watered drops and the fertiliser spark are not drawn; the watered face is. The bounce of a ready crop and the twinkle of a fertilised plot are not played.
+The growth ring (.gz-plot__ring) is not drawn yet: a growing plot shows its percentage as text. The watered drops and the fertiliser spark are not drawn; the watered face is. The bounce of a ready crop and the twinkle of a fertilised plot are not played.
 
 The mirror's group is named as the 2D grid is (Farm plots); its plots are buttons, read with the 2D aria labels, and the arrow keys move the focus between them.
 
-A drop is a window event, as the 2D grid listens for it: any bag that announces cz-item-drag, cz-item-drop and cz-item-dragend with the item and the pointer's position is dropped on the plot under that point.
+A drop is a window event, as the 2D grid listens for it: any bag that announces gz-item-drag, gz-item-drop and gz-item-dragend with the item and the pointer's position is dropped on the plot under that point.
 
 Not a `SpatialList` in a `SpatialScroller`: the tray is the farm's plots, a fixed grid laid out by the rule (four to a row, fewer in a narrow box) that does not scroll, as the 2D grid does not. A farm's plots are the board's own layout, not a list of rows.
 
@@ -60,9 +60,9 @@ Not a `SpatialList` in a `SpatialScroller`: the tray is the farm's plots, a fixe
 
 ```tsx
 import * as React from "react";
-import { SpatialIcon, SpatialPlotGrid, SpatialText, type SpatialPlotTile, useCozySpatialTheme } from "@/spatial";
+import { SpatialIcon, SpatialPlotGrid, SpatialText, type SpatialPlotTile, useGoozzSpatialTheme } from "@/spatial";
 import { SpatialSurface } from "@/spatial/surface";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { plotName } from "@/spatial/plot-grid-state";
 import type { GameItem } from "@/components/ui/game-core";
@@ -99,7 +99,7 @@ const BAG: GameItem[] = [
 
 /** An item of the bag: a press-and-drag token. It announces the drag to the plots with the window events the 2D bag uses. */
 function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number; label: string }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const side = 56;
   const [dragging, setDragging] = React.useState(false);
   const announce = React.useCallback((type: string, e: PointerEvent) => {
@@ -121,13 +121,13 @@ function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number
         handlers={{
           onPointerDown: () => {
             setDragging(true);
-            const move = (e: PointerEvent) => announce("cz-item-drag", e);
+            const move = (e: PointerEvent) => announce("gz-item-drag", e);
             const up = (e: PointerEvent) => {
               window.removeEventListener("pointermove", move);
               window.removeEventListener("pointerup", up);
               setDragging(false);
-              announce("cz-item-drop", e);
-              announce("cz-item-dragend", e);
+              announce("gz-item-drop", e);
+              announce("gz-item-dragend", e);
             };
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", up);
@@ -152,7 +152,7 @@ export default function SpatialPlotGridDemo() {
   };
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <group position={[FRAME.position[0], FRAME.position[1] + SHIFT * PX * FRAME.scale, FRAME.position[2]]} scale={FRAME.scale}>
         <SpatialPlotGrid
           id="demo-plots"
@@ -178,11 +178,11 @@ export default function SpatialPlotGridDemo() {
 ### Source (spatial/components/spatial-plot-grid.tsx)
 
 ```tsx
-// The kit's plot grid with real depth (.cz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D by
+// The kit's plot grid with real depth (.gz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D by
 // src/components/ui/plot-grid.tsx): a sunken tray of tiles, each tile a face in its state's own colour (tilled, planted,
 // growing, ready, withered, locked), a crop standing in it at its growth stage, and a ring of progress on a growing one.
 // A press on a tile is a click; a drag across tiles paints them and reports once on release; a drag from an item bag
-// (the window's cz-item-drag, cz-item-drop and cz-item-dragend, as the 2D grid listens for them) drops the item on the
+// (the window's gz-item-drag, gz-item-drop and gz-item-dragend, as the 2D grid listens for them) drops the item on the
 // tile under the pointer. The arithmetic is plot-grid-state.ts; every plot is a control on the DOM mirror, in a group
 // named as the 2D grid is.
 import * as React from "react";
@@ -191,10 +191,10 @@ import { useThree } from "@react-three/fiber";
 import { cssColorText, withVars } from "../css";
 import { SpatialIcon } from "../icon";
 import { useSpatialControl, useSpatialGroup } from "../input";
-import { prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { paintBackground } from "../gradient";
 import { drawRoundedRect } from "../paint";
@@ -248,14 +248,14 @@ export type SpatialPlotGridProps<T = unknown> = {
   selectedId?: string | null;
   paint?: boolean;
   labels?: Partial<PlotGridLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
   box?: SpatialBox;
 };
 
-const DROP_EVENTS = ["cz-item-drag", "cz-item-drop", "cz-item-dragend"] as const;
+const DROP_EVENTS = ["gz-item-drag", "gz-item-drop", "gz-item-dragend"] as const;
 
 /** The tile's face and wall, as its state draws them (the rule's words, read through the theme). */
 function tileWords(state: PlotState, watered: boolean | undefined): { face: string; wall: string } {
@@ -276,7 +276,7 @@ type TileProps<T> = {
   groupId: string;
   selected: boolean;
   dropOver: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress: (tile: SpatialPlotTile<T>) => void;
   onEnter: (tile: SpatialPlotTile<T>) => void;
   onDown: (tile: SpatialPlotTile<T>) => void;
@@ -285,7 +285,7 @@ type TileProps<T> = {
 
 /** One plot: a control on the mirror, a tile whose face is its state's, and what stands in it. */
 function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, selected, dropOver, material, onPress, onEnter, onDown, register }: TileProps<T>) {
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const controlId = `${groupId}-plot-${tile.id}`;
   const { state: control, pointerHandlers } = useSpatialControl({
@@ -371,7 +371,7 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
 }
 
 /**
- * 3D Cozy plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
+ * 3D plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
  * item dropped on a plot is handed to onDropItem.
  */
 function SpatialPlotGrid<T = unknown>({
@@ -395,7 +395,7 @@ function SpatialPlotGrid<T = unknown>({
 }: SpatialPlotGridProps<T>) {
   const groupId = id ?? `spatial-plot-grid-${React.useId()}`;
   const L: PlotGridLabels = { ...PLOT_GRID_LABELS, ...labelsProp };
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const growing = tiles.some((t) => t.state === "growing" && t.endsAt != null);
   const reduced = prefersReducedMotion();
   const now = useSpatialNow(500, growing && !reduced);
@@ -529,13 +529,13 @@ function SpatialPlotGrid<T = unknown>({
   React.useEffect(() => {
     const handler = (e: Event) => {
       const { item, x, y } = (e as CustomEvent<{ item: GameItem; x: number; y: number }>).detail;
-      if (e.type === "cz-item-dragend") {
+      if (e.type === "gz-item-dragend") {
         setDropOver(null);
         return;
       }
       const tile = tileAt(x, y);
       const ok = !!tile && !!live.current.onDropItem;
-      if (e.type === "cz-item-drag") {
+      if (e.type === "gz-item-drag") {
         setDropOver(ok && tile ? tile.id : null);
         return;
       }
@@ -595,6 +595,6 @@ function SpatialPlotGrid<T = unknown>({
 export { SpatialPlotGrid };
 ```
 
-npm: `import { SpatialPlotGrid } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialPlotGrid } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialPlotTile } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialPlotTile } from "@0xtrou/goozz-ui/spatial"`

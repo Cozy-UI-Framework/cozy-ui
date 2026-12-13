@@ -1,16 +1,16 @@
 # Spatial Character Info
 
-3D Cozy character sheet, the `.cz-character` of the kit with real depth: the shared game board with the portrait on its radial stage, the level chip, the name and title with the rarity chip, the xp bar, the stat bars, the status chips, the description, the grid of attribute tiles with the +/- of the gear, the grid of equipment slots, each the `.cz-slot` tile, and the app's actions under the sheet, each the kit's own small button. `full` is the 460px sheet; `compact` the 300px one of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it.
+3D character sheet, the `.gz-character` of the kit with real depth: the shared game board with the portrait on its radial stage, the level chip, the name and title with the rarity chip, the xp bar, the stat bars, the status chips, the description, the grid of attribute tiles with the +/- of the gear, the grid of equipment slots, each the `.gz-slot` tile, and the app's actions under the sheet, each the kit's own small button. `full` is the 460px sheet; `compact` the 300px one of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-character-info/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-character-info/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-character-info`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-info`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.15, 0.85, 3.4], fov: 38 }}>
@@ -41,38 +41,38 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@0xtro
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | character | `SpatialCharacter` | `required` | The sheet's content, as the 2D component reads it off its Character: name, portrait (one <svg>) or portraitImage (a URL, at 84% of the stage), rarity, title, level, xp, bars, status, description, attributes and equipment. The React nodes of the 2D Character are DOM, so labels, values and titles are strings here; a stat's icon, a bar's icon and a portrait are one <svg> or a URL. |
-| variant | `"full" \| "compact"` | `"full"` | full is the 460px sheet; compact the 300px one of portrait, name, title, xp and bars (--cz-space-3 of padding, --cz-space-2 of gap, a 64px portrait) — no status, description, attributes or equipment, as the 2D compact renders none. |
+| variant | `"full" \| "compact"` | `"full"` | full is the 460px sheet; compact the 300px one of portrait, name, title, xp and bars (--gz-space-3 of padding, --gz-space-2 of gap, a 64px portrait) — no status, description, attributes or equipment, as the 2D compact renders none. |
 | rarities | `Record<string, RarityConfig>` | `game-core's five` | What each rarity is called and what colour it is; --rarity and --edge are set to it, and the portrait's ring, the chips and the slots read their rules through them. |
 | slotSize | `number` | `56` | The equipment tile size in px (--slot), as the 2D slotSize is. The tiles share the grid's columns, never smaller than --slot + 8px. |
-| selectedEquipment | `string \| null` | `null` | The slot whose tile wears .cz-slot[data-selected]'s ring — 3px of --cz-reward at 55% round the outside of the border. |
+| selectedEquipment | `string \| null` | `null` | The slot whose tile wears .gz-slot[data-selected]'s ring — 3px of --gz-reward at 55% round the outside of the border. |
 | onEquipmentSelect | `(slot) => void` | – | Pressing a slot — pointer, touch, controller ray or the mirror — hands the slot back, as the 2D onEquipmentSelect does. |
-| actions | `SpatialCharacterAction[]` | `[]` | The app's actions under the sheet, as the 2D component's actions: each the kit's own small button (.cz-button--sm) by the words of its label and the Button variant it asks for — default is the primary, and ghost falls back to the outline — laid out in .cz-character__actions' row, which wraps as the 2D one does. |
+| actions | `SpatialCharacterAction[]` | `[]` | The app's actions under the sheet, as the 2D component's actions: each the kit's own small button (.gz-button--sm) by the words of its label and the Button variant it asks for — default is the primary, and ghost falls back to the outline — laid out in .gz-character__actions' row, which wraps as the 2D one does. |
 | width | `number` | `the variant's own` | Width in design px: 460 for full, 300 for compact — the max-widths their rules lay out with. The height is always the content's own. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the glass board the rule makes of it, the portrait's ring pulled to white over the rim and the float, the slots over the clear fill, the attribute tiles at half their sunken tone. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 
-The board is the shared game board's rule composed once (components.css, the rule `.cz-inventory, .cz-character, .cz-gallery` shares): the surface fading top → 40% → bottom painted from the rule's own words, the `inset 0 3px 0` light the first entry of its box-shadow, `--cz-space-4` of padding and `--cz-space-3` of gap (space-3 and space-2 on compact), a --cz-border-thick outline in --cz-radius-lg; the drop is the wall the raised block stands on at --cz-depth-lift, in the board's own --cz-surface-wall, on the outline band. The rule's blurred contact shadow is the shadow the scene's directional light casts for real, as on every raised piece.
+The board is the shared game board's rule composed once (components.css, the rule `.gz-inventory, .gz-character, .gz-gallery` shares): the surface fading top → 40% → bottom painted from the rule's own words, the `inset 0 3px 0` light the first entry of its box-shadow, `--gz-space-4` of padding and `--gz-space-3` of gap (space-3 and space-2 on compact), a --gz-border-thick outline in --gz-radius-lg; the drop is the wall the raised block stands on at --gz-depth-lift, in the board's own --gz-surface-wall, on the outline band. The rule's blurred contact shadow is the shadow the scene's directional light casts for real, as on every raised piece.
 
-The bars are the kit's own progress bars (SpatialProgress at its sm size — the 14px, thin-bordered, full-rounded sunken track its own rule writes, which `.cz-statbar__track` stands at too), with `.cz-statbar`'s head laid around them: the 18px icon, a 6px gap, the label in --cz-text at the left, the value in --cz-text-muted at the right, 4px of gap to the track, `--cz-space-2` between the bars. The fill's tones are the ones spatialAccent names — success, info, reward, primary, danger — which is `ProgressTone`'s own set now that info has joined it. Not carried: a tone given as a CSS colour of the app's own, and the gloss layer of `.cz-statbar__fill` (a fill of `.cz-progress` wears its own rule's stripes when full or pending), and the width transition of the 2D fill (the 3D fill slides on its transform).
+The bars are the kit's own progress bars (SpatialProgress at its sm size — the 14px, thin-bordered, full-rounded sunken track its own rule writes, which `.gz-statbar__track` stands at too), with `.gz-statbar`'s head laid around them: the 18px icon, a 6px gap, the label in --gz-text at the left, the value in --gz-text-muted at the right, 4px of gap to the track, `--gz-space-2` between the bars. The fill's tones are the ones spatialAccent names — success, info, reward, primary, danger — which is `ProgressTone`'s own set now that info has joined it. Not carried: a tone given as a CSS colour of the app's own, and the gloss layer of `.gz-statbar__fill` (a fill of `.gz-progress` wears its own rule's stripes when full or pending), and the width transition of the 2D fill (the 3D fill slides on its transform).
 
-The status chips are the kit's own badges (SpatialBadge) on the board, sized by badge-state's own arithmetic so the row the layout makes is the row the badges draw; the tone of a chip is the badge variant of the same name. The rarity chip in the title line is `.cz-rarity`, kept to its rule as the item card's is.
+The status chips are the kit's own badges (SpatialBadge) on the board, sized by badge-state's own arithmetic so the row the layout makes is the row the badges draw; the tone of a chip is the badge variant of the same name. The rarity chip in the title line is `.gz-rarity`, kept to its rule as the item card's is.
 
-An equipment slot is the 2D `.cz-slot` tile composed: the radial wash of the rarity over the sunken face (or the rule's stripes on a locked tile), the well of --cz-shadow-well inside the rarity-tinted edge (pulled to white over the clear fill under glass, at calc(--cz-radius-md + 4px)), the icon at 72% of the tile, the stack count in white over the rule's own stroke at right 4px bottom 2px, the corner chip in the outline, the meter strip filled to --meter in --cz-success, and on a chosen tile the 3px ring of --cz-reward at 55%. Each slot is a button on the mirror named as the 2D aria-label is ("Head: Straw hat"), and presses hand the slot back, as the 2D onClick does.
+An equipment slot is the 2D `.gz-slot` tile composed: the radial wash of the rarity over the sunken face (or the rule's stripes on a locked tile), the well of --gz-shadow-well inside the rarity-tinted edge (pulled to white over the clear fill under glass, at calc(--gz-radius-md + 4px)), the icon at 72% of the tile, the stack count in white over the rule's own stroke at right 4px bottom 2px, the corner chip in the outline, the meter strip filled to --meter in --gz-success, and on a chosen tile the 3px ring of --gz-reward at 55%. Each slot is a button on the mirror named as the 2D aria-label is ("Head: Straw hat"), and presses hand the slot back, as the 2D onClick does.
 
-The level chip stands right -10px bottom -10px of the portrait, as the 2D absolute places it — it may lie over what comes below, as the 2D chip does. It is the dome of the kit over --cz-reward (the rule's `var(--cz-shadow-plastic), var(--cz-reward)`) in a thin outline, its level in --cz-reward-text, 2px of outline under it.
+The level chip stands right -10px bottom -10px of the portrait, as the 2D absolute places it — it may lie over what comes below, as the 2D chip does. It is the dome of the kit over --gz-reward (the rule's `var(--gz-shadow-plastic), var(--gz-reward)`) in a thin outline, its level in --gz-reward-text, 2px of outline under it.
 
 On the mirror the sheet is a named board (kind "panel", the character's name), each bar a progressbar with its value and range (the 2D track's role="meter"), and each equipment slot a button.
 
-Not carried yet: the `ItemTooltip` on the equipment (the compact item card a hover opens beside a slot — it comes with the item card's own tooltip piece); the `actions` row (the 2D one is a React node of the app's own buttons, which a WebGL face cannot draw from nodes); `renderPortrait` and `children` (React nodes); the `placeholder` of an empty slot (the 2D one draws the app's icon at opacity 0.3, which a 3D tile has no way to fade — the locked tile keeps the rule's stripes and its muted ink); the lock's own `<svg>` of the 2D ItemSlot (the kit has no glyph of it; a locked tile paints the rule's stripes in the muted ink); `hideSingleQuantity` (the count shows from two up, as the 2D default does); a bar tone given as a CSS colour of the app's own; the gloss layer and the width transition of `.cz-statbar__fill`; `font-variant-numeric: tabular-nums` (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container (the width is the sheet's own); the blurred contact shadow of the board's box-shadow; the hover lift and scale of `.cz-slot` (the 3D tile presses in place, as a button of the kit does).
+Not carried yet: the `ItemTooltip` on the equipment (the compact item card a hover opens beside a slot — it comes with the item card's own tooltip piece); the `actions` row (the 2D one is a React node of the app's own buttons, which a WebGL face cannot draw from nodes); `renderPortrait` and `children` (React nodes); the `placeholder` of an empty slot (the 2D one draws the app's icon at opacity 0.3, which a 3D tile has no way to fade — the locked tile keeps the rule's stripes and its muted ink); the lock's own `<svg>` of the 2D ItemSlot (the kit has no glyph of it; a locked tile paints the rule's stripes in the muted ink); `hideSingleQuantity` (the count shows from two up, as the 2D default does); a bar tone given as a CSS colour of the app's own; the gloss layer and the width transition of `.gz-statbar__fill`; `font-variant-numeric: tabular-nums` (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container (the width is the sheet's own); the blurred contact shadow of the board's box-shadow; the hover lift and scale of `.gz-slot` (the 3D tile presses in place, as a button of the kit does).
 
-In detail: 3D Cozy character sheet, the `.cz-character` of the kit with real depth: the shared game board — the surface fading from top through 40% to the bottom inside its 3px outline, the 3px light along its top edge, the block standing on its own wall and outline ring — with the portrait on the radial stage of `--cz-surface-top` and `--cz-page-sky` behind the rarity-tinted ring, the level chip of `--cz-reward` standing out of the portrait's corner, the name on the rule's own 1.15 line, the title line with the rarity chip, the xp bar, the bars of the sheet — the kit's own progress bars in the tones `.cz-statbar`'s `--fill` names, the head of label and value around them — the status chips, which are the kit's own badges, the description, the grid of attribute tiles with the +/- of the gear after each value, and the grid of equipment slots, each the `.cz-slot` tile — the radial wash of the rarity over the sunken face, the well, the rarity-tinted edge, the stack count over its stroke, the corner mark, the meter strip — a button on the mirror, chosen in the 3px ring of `--cz-reward`. full is the 460px sheet; compact is the 300px sheet of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it, the tiles lying at half their sunken tone over the glass.
+In detail: 3D character sheet, the `.gz-character` of the kit with real depth: the shared game board — the surface fading from top through 40% to the bottom inside its 3px outline, the 3px light along its top edge, the block standing on its own wall and outline ring — with the portrait on the radial stage of `--gz-surface-top` and `--gz-page-sky` behind the rarity-tinted ring, the level chip of `--gz-reward` standing out of the portrait's corner, the name on the rule's own 1.15 line, the title line with the rarity chip, the xp bar, the bars of the sheet — the kit's own progress bars in the tones `.gz-statbar`'s `--fill` names, the head of label and value around them — the status chips, which are the kit's own badges, the description, the grid of attribute tiles with the +/- of the gear after each value, and the grid of equipment slots, each the `.gz-slot` tile — the radial wash of the rarity over the sunken face, the well, the rarity-tinted edge, the stack count over its stroke, the corner mark, the meter strip — a button on the mirror, chosen in the 3px ring of `--gz-reward`. full is the 460px sheet; compact is the 300px sheet of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it, the tiles lying at half their sunken tone over the glass.
 
 ### Example
 
 ```tsx
 import * as React from "react";
-import { SpatialCharacterInfo, useCozySpatialTheme, type SpatialCharacterAction } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialCharacterInfo, useGoozzSpatialTheme, type SpatialCharacterAction } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MeasuredBoard, MEASURED_STAND } from "@/docs/spatial/stage-measure";
 import { Grain, Pumpkin } from "@/docs/art";
@@ -134,7 +134,7 @@ const FRAME = fitStage(ROW.width, ROW.height, { centre: MEASURED_STAND, distance
 export default function SpatialCharacterInfoDemo() {
   const [picked, setPicked] = React.useState<string | null>("head");
   const [log, setLog] = React.useState("Press an equipment slot of Mai's sheet.");
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const pick = (slot: { id: string; label: string }) => {
     setPicked(slot.id);
     setLog(`${slot.label} picked.`);
@@ -146,9 +146,9 @@ export default function SpatialCharacterInfoDemo() {
   ];
   return (
     <SpatialDemoFrame status={log} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       {/* The two sheets stand in a row by the stage rule, for what they draw. Mai's is the sheet of the 2D demo:
-          its slots pressable, the chosen one in the ring of --cz-reward, and the demo's two actions under it. Bình's
+          its slots pressable, the chosen one in the ring of --gz-reward, and the demo's two actions under it. Bình's
           is the compact sheet of the HUD — portrait, name, level, xp and the bars, no status, description,
           attributes or equipment, as the 2D compact renders none. */}
       <MeasuredBoard distance={CAMERA.distance} gap={tokens.space["6"]}>
@@ -163,15 +163,15 @@ export default function SpatialCharacterInfoDemo() {
 ### Source (spatial/components/spatial-character-info.tsx)
 
 ```tsx
-// The kit's character sheet with real depth (.cz-character in components.css, its Liquid Glass half in
+// The kit's character sheet with real depth (.gz-character in components.css, its Liquid Glass half in
 // glass.css, drawn in 2D by src/components/ui/character-info.tsx on game-core.tsx and item-info.tsx): the
 // shared game board — the surface fading from top through 40% to the bottom, the light along its top edge,
 // the block's wall and outline ring under it — with the portrait on its rarity-tinted radial stage, the
 // level chip standing out of the portrait's corner, the name, the title line with the rarity chip, the xp
-// and the bars of the sheet (the kit's own progress bars, filled in .cz-statbar's tones), the status chips
+// and the bars of the sheet (the kit's own progress bars, filled in .gz-statbar's tones), the status chips
 // (the kit's own badges), the description, the grid of attribute tiles with the +/- of the gear, and the
-// grid of equipment slots — each the 2D .cz-slot tile, a button on the mirror, chosen in the ring of
-// --cz-reward. Every number and colour is read once from the rule in character-state.ts; the numbers the
+// grid of equipment slots — each the 2D .gz-slot tile, a button on the mirror, chosen in the ring of
+// --gz-reward. Every number and colour is read once from the rule in character-state.ts; the numbers the
 // bars and the status chips lay out with come from progress-state and badge-state. The sheet grows with its
 // content as the 2D one does.
 import * as React from "react";
@@ -204,12 +204,12 @@ import {
 import { BUTTON } from "../button-state";
 import { ITEMINFO_ACTION_VARIANT, rarityColour, rarityLabel } from "../item-info-state";
 import { useOptionalSpatialContext, useSpatialControl } from "../input";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { drawRoundedRect, measureTextBlock, paintTextBlock } from "../paint";
 import { SpatialPaint } from "../paint-plane";
 import { paintInsetShadows } from "../shadows";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext, SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialBadge } from "./spatial-badge";
 import { SpatialButton, type SpatialButtonVariant } from "./spatial-button";
@@ -221,7 +221,7 @@ export type SpatialCharacterBar = {
   label: string;
   value: number;
   max: number;
-  /** The tone .cz-statbar's --fill names; the success by default. A CSS colour of the app's own is not carried. */
+  /** The tone .gz-statbar's --fill names; the success by default. A CSS colour of the app's own is not carried. */
   tone?: CharacterBarTone;
   /** The value line's own words; "value / max" by default, as the 2D StatBar writes it. */
   valueText?: string;
@@ -243,7 +243,7 @@ export type SpatialCharacterAttribute = {
   value: string;
   /** An icon before the label that renders one <svg> (the 2D tile's 16px one). */
   icon?: React.ReactNode;
-  /** The +/- a piece of gear gives, in --cz-danger-ink, or in --cz-success when positive. */
+  /** The +/- a piece of gear gives, in --gz-danger-ink, or in --gz-success when positive. */
   bonus?: number;
 };
 
@@ -254,9 +254,9 @@ export type SpatialCharacterSlotItem = {
   iconImage?: string;
   rarity?: string;
   quantity?: number;
-  /** The strip at the bottom of the tile, 0–1 (.cz-slot__meter, filled in --cz-success). */
+  /** The strip at the bottom of the tile, 0–1 (.gz-slot__meter, filled in --gz-success). */
   meter?: number;
-  /** The mark in the tile's top-left corner (.cz-slot__corner, e.g. "E"). */
+  /** The mark in the tile's top-left corner (.gz-slot__corner, e.g. "E"). */
   corner?: string;
   locked?: boolean;
 };
@@ -298,17 +298,17 @@ export type SpatialCharacterInfoProps = {
   rarities?: Record<string, RarityConfig>;
   /** The equipment tile size in px (--slot), as the 2D slotSize defaults to 56. */
   slotSize?: number;
-  /** The slot whose tile wears the ring of --cz-reward (the 2D selectedEquipment). */
+  /** The slot whose tile wears the ring of --gz-reward (the 2D selectedEquipment). */
   selectedEquipment?: string | null;
   /** Pressing an equipment slot hands the slot back, as the 2D onEquipmentSelect does. */
   onEquipmentSelect?: (slot: SpatialCharacterEquipment) => void;
   /**
    * The app's actions under the sheet (the 2D component's `actions`): each the kit's own small button, laid out
-   * in a row that wraps as .cz-character__actions does. None by default, as a sheet without them shows none.
+   * in a row that wraps as .gz-character__actions does. None by default, as a sheet without them shows none.
    */
   actions?: SpatialCharacterAction[];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -317,7 +317,7 @@ export type SpatialCharacterInfoProps = {
 };
 
 /**
- * One action of the sheet (.cz-character__actions), as the 2D demo's are: the kit's own small button, by the
+ * One action of the sheet (.gz-character__actions), as the 2D demo's are: the kit's own small button, by the
  * words of its label and the Button variant the 2D one has. ghost, which the 3D kit has none of, is an outline one.
  */
 export type SpatialCharacterAction = {
@@ -356,7 +356,7 @@ const LEVEL_Z = { over: 3 * SPATIAL_PLANE_GAP, label: 2 * SPATIAL_PLANE_GAP };
  */
 const LEVEL_ORDER = { over: 4, label: 3 };
 
-/** The sm type of the sheet: .cz-character's font-size (sm) on the kit's own line, what variant "small" resolves to. */
+/** The sm type of the sheet: .gz-character's font-size (sm) on the kit's own line, what variant "small" resolves to. */
 function sheetStyle(tokens: { font: { sizeSm: number; weightRegular: number; lineHeight: number } }) {
   return { size: tokens.font.sizeSm, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight };
 }
@@ -366,7 +366,7 @@ function tinyStyle(tokens: { font: { sizeXs: number; weightRegular: number; line
   return { size: tokens.font.sizeXs, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight };
 }
 
-/** One equipment slot of the sheet: the 2D .cz-slot tile — a button on the mirror — in its cell. */
+/** One equipment slot of the sheet: the 2D .gz-slot tile — a button on the mirror — in its cell. */
 function EquipTile({
   box,
   label,
@@ -386,15 +386,15 @@ function EquipTile({
   selected: boolean;
   reads: CssRead;
   glass: boolean;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   controlId: string;
   onPress: () => void;
 }) {
   const frame = useSpatialFrame();
-  const { px, read } = useCozySpatialTheme();
+  const { px, read } = useGoozzSpatialTheme();
   const inkOf = (words: string): string => {
     const ink = cssColorText(words, reads);
-    if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as a colour of the character sheet`);
+    if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as a colour of the character sheet`);
     return ink;
   };
   const { state, pointerHandlers } = useSpatialControl({
@@ -411,8 +411,8 @@ function EquipTile({
   const qtyBlock = qty ? measureTextBlock(qty, sheetStyle(tokens), tokens.font.family) : null;
   const corner = item?.corner;
   const cornerBlock = corner ? measureTextBlock(corner, tinyStyle(tokens), tokens.font.family) : null;
-  const rim = glass ? cssInsetShadows("var(--cz-glass-rim)", read) : null;
-  if (glass && !rim) throw new Error(`Cozy Spatial: "var(--cz-glass-rim)" cannot be read as the rim of a slot tile`);
+  const rim = glass ? cssInsetShadows("var(--gz-glass-rim)", read) : null;
+  if (glass && !rim) throw new Error(`Goozz Spatial: "var(--gz-glass-rim)" cannot be read as the rim of a slot tile`);
 
   return (
     <group position={frame.place(box)}>
@@ -438,7 +438,7 @@ function EquipTile({
           ctx.restore();
           if (!glass) {
             const well = cssInsetShadows(look.boxShadow, read);
-            if (!well) throw new Error(`Cozy Spatial: "${String(look.boxShadow)}" cannot be read as the well of a slot tile`);
+            if (!well) throw new Error(`Goozz Spatial: "${String(look.boxShadow)}" cannot be read as the well of a slot tile`);
             ctx.save();
             drawRoundedRect(ctx, 0, 0, wide, wide, radius * k);
             ctx.clip();
@@ -451,21 +451,21 @@ function EquipTile({
             paintInsetShadows(ctx, rim, { x: 0, y: 0, w: wide, h: wide }, k, radius * k);
             ctx.restore();
           }
-          // The rarity-tinted edge (--cz-border-thick), dashed nowhere: the 2D locked cursor is a DOM style.
+          // The rarity-tinted edge (--gz-border-thick), dashed nowhere: the 2D locked cursor is a DOM style.
           const line = tokens.border.thick * k;
           ctx.lineWidth = line;
           ctx.strokeStyle = inkOf(look.border);
           drawRoundedRect(ctx, line / 2, line / 2, wide - line, wide - line, radius * k - line / 2);
           ctx.stroke();
           if (selected) {
-            // .cz-slot[data-selected]: the 3px ring of --cz-reward at 55% round the outside of the border.
+            // .gz-slot[data-selected]: the 3px ring of --gz-reward at 55% round the outside of the border.
             ctx.lineWidth = 3 * k;
-            ctx.strokeStyle = inkOf("color-mix(in srgb, var(--cz-reward) 55%, transparent)");
+            ctx.strokeStyle = inkOf("color-mix(in srgb, var(--gz-reward) 55%, transparent)");
             drawRoundedRect(ctx, 1.5 * k, 1.5 * k, wide - 3 * k, wide - 3 * k, (radius - 1.5) * k);
             ctx.stroke();
           }
           if (meter != null) {
-            // .cz-slot__meter: the 4px strip inset 5px of the sides and 4px of the foot, filled to --meter.
+            // .gz-slot__meter: the 4px strip inset 5px of the sides and 4px of the foot, filled to --meter.
             const trackX = CHARACTER.meterInsetX * k;
             const trackY = (side - CHARACTER.meterBottom - CHARACTER.meterHeight) * k;
             const trackW = (side - 2 * CHARACTER.meterInsetX) * k;
@@ -477,7 +477,7 @@ function EquipTile({
             ctx.fill();
           }
           if (corner && cornerBlock) {
-            // .cz-slot__corner: the outline chip in the top-left corner, its mark in white.
+            // .gz-slot__corner: the outline chip in the top-left corner, its mark in white.
             const chipW = Math.max(CHARACTER.cornerSide, cornerBlock.width + 2 * CHARACTER.cornerPadX) * k;
             drawRoundedRect(ctx, CHARACTER.cornerLeft * k, CHARACTER.cornerTop * k, chipW, CHARACTER.cornerSide * k, 6 * k);
             ctx.fillStyle = inkOf(CHARACTER_SLOT.cornerBackground);
@@ -494,7 +494,7 @@ function EquipTile({
             );
           }
           if (qtyBlock) {
-            // .cz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px.
+            // .gz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px.
             paintTextBlock(
               ctx,
               qtyBlock,
@@ -525,15 +525,15 @@ function EquipTile({
 function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText, selectedEquipment, onEquipmentSelect, actions }: SheetFaceProps) {
   const frame = useSpatialFrame();
   const order = React.useContext(SpatialOrderContext);
-  const { tokens, colors, read, px } = useCozySpatialTheme();
+  const { tokens, colors, read, px } = useGoozzSpatialTheme();
   const inkOf = (words: string): string => {
     const ink = cssColorText(words, reads);
-    if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as a colour of the character sheet`);
+    if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as a colour of the character sheet`);
     return ink;
   };
   if (!frame) return null;
   const family = tokens.font.family;
-  // .cz-character__name: the rule's own size (xl) on its own line (1.15).
+  // .gz-character__name: the rule's own size (xl) on its own line (1.15).
   const nameStyle = { size: tokens.font.sizeXl, weight: tokens.font.weightRegular, lineHeight: CHARACTER.nameLine };
   const small = sheetStyle(tokens);
   const tiny = tinyStyle(tokens);
@@ -551,7 +551,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
 
   return (
     <>
-      {/* .cz-character__portrait: the radial stage on the rarity-tinted ring, the art at 84% of it. */}
+      {/* .gz-character__portrait: the radial stage on the rarity-tinted ring, the art at 84% of it. */}
       {layout.portrait && (
         <group position={frame.place(layout.portrait)}>
           {/* The rule's box-shadow: 4px of outline under the stage, or the float of glass.css under Liquid Glass. */}
@@ -582,8 +582,8 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
               drawRoundedRect(ctx, line / 2, line / 2, side - line, side - line, r - line / 2);
               ctx.stroke();
               if (glass) {
-                const rim = cssInsetShadows("var(--cz-glass-rim)", read);
-                if (!rim) throw new Error(`Cozy Spatial: "var(--cz-glass-rim)" cannot be read as the rim of the portrait`);
+                const rim = cssInsetShadows("var(--gz-glass-rim)", read);
+                if (!rim) throw new Error(`Goozz Spatial: "var(--gz-glass-rim)" cannot be read as the rim of the portrait`);
                 ctx.save();
                 drawRoundedRect(ctx, 0, 0, side, side, r);
                 ctx.clip();
@@ -604,7 +604,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           </SpatialSurface>
         </group>
       )}
-      {/* .cz-character__level: the dome of the kit over --cz-reward, standing out of the portrait's corner. In 2D
+      {/* .gz-character__level: the dome of the kit over --gz-reward, standing out of the portrait's corner. In 2D
           it is absolute in the portrait, drawn over it: here it stands a plane's gap above the portrait's face and
           its art, and its label a gap above its own face (LEVEL_Z) — on one plane with either, it fought them for
           depth and showed in fragments. */}
@@ -624,16 +624,16 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
               const wide = layout.level!.width * k;
               const tall = layout.level!.height * k;
               const line = tokens.border.thin * k;
-              // var(--cz-shadow-plastic), var(--cz-reward): the two layers of the chip's background, on the padding
+              // var(--gz-shadow-plastic), var(--gz-reward): the two layers of the chip's background, on the padding
               // box and inside its rounded edge, as a 2D background is. The face is a square plane: the dome painted
               // to its corners showed as a light square round the chip.
               const inner = { x: line, y: line, w: wide - 2 * line, h: tall - 2 * line };
               ctx.save();
               drawRoundedRect(ctx, inner.x, inner.y, inner.w, inner.h, inner.h / 2);
               ctx.clip();
-              ctx.fillStyle = inkOf("var(--cz-reward)");
+              ctx.fillStyle = inkOf("var(--gz-reward)");
               ctx.fillRect(inner.x, inner.y, inner.w, inner.h);
-              paintGradient(ctx, "var(--cz-shadow-plastic)", read, inner, k);
+              paintGradient(ctx, "var(--gz-shadow-plastic)", read, inner, k);
               ctx.restore();
               ctx.lineWidth = line;
               ctx.strokeStyle = inkOf(CHARACTER_LEVEL.border);
@@ -658,14 +658,14 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           </SpatialOrderContext.Provider>
         </group>
       )}
-      {/* .cz-character__name: the rule's own size on its own line. */}
+      {/* .gz-character__name: the rule's own size on its own line. */}
       <group position={frame.place({ x: layout.name.x - 1, y: layout.name.y - 1, width: layout.name.width + 2, height: layout.name.height + 2 })}>
         <SpatialPaint
           size={{ width: layout.name.width + 2, height: layout.name.height + 2 }}
           paint={(ctx, k) => paintTextBlock(ctx, measureTextBlock(character.name, nameStyle, family), nameStyle, family, colors.text, { x: k, y: k }, "left", k)}
         />
       </group>
-      {/* .cz-character__title: the title in --cz-text-muted, the rarity chip after it. */}
+      {/* .gz-character__title: the title in --gz-text-muted, the rarity chip after it. */}
       {layout.title && character.title != null && (
         <group position={frame.place({ x: layout.title.x - 1, y: layout.title.y - 1, width: layout.title.width + 2, height: layout.title.height + 2 })}>
           <SpatialPaint
@@ -683,11 +683,11 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
               const wide = layout.rarity!.width * k;
               const tall = layout.rarity!.height * k;
               drawRoundedRect(ctx, 0, 0, wide, tall, tall / 2);
-              ctx.fillStyle = inkOf("color-mix(in srgb, var(--rarity, var(--cz-surface)) 24%, var(--cz-surface))");
+              ctx.fillStyle = inkOf("color-mix(in srgb, var(--rarity, var(--gz-surface)) 24%, var(--gz-surface))");
               ctx.fill();
               const line = tokens.border.thin * k;
               ctx.lineWidth = line;
-              ctx.strokeStyle = inkOf("color-mix(in srgb, var(--rarity, var(--cz-outline)) 75%, var(--cz-outline))");
+              ctx.strokeStyle = inkOf("color-mix(in srgb, var(--rarity, var(--gz-outline)) 75%, var(--gz-outline))");
               drawRoundedRect(ctx, line / 2, line / 2, wide - line, tall - line, (tall - line) / 2);
               ctx.stroke();
             }}
@@ -699,7 +699,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           </SpatialText>
         </group>
       )}
-      {/* The xp bar of the id block, and the bars of the sheet: .cz-statbar's head around the kit's own bars. */}
+      {/* The xp bar of the id block, and the bars of the sheet: .gz-statbar's head around the kit's own bars. */}
       {bars.map((bar) => (
         <React.Fragment key={bar.key}>
           {bar.icon && bar.boxes.icon && (
@@ -711,17 +711,17 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           <SpatialText variant="small" tone="muted" box={bar.boxes.value}>
             {bar.valueText ?? `${bar.value} / ${bar.max}`}
           </SpatialText>
-          {/* .cz-statbar__track is the 14px, thin-bordered, full-rounded sunken track of --cz-progress--sm. */}
+          {/* .gz-statbar__track is the 14px, thin-bordered, full-rounded sunken track of --gz-progress--sm. */}
           <SpatialProgress id={`${controlId}-${bar.key}`} label={bar.label} value={bar.value} max={bar.max} tone={bar.tone ?? "success"} size="sm" box={bar.boxes.track} />
         </React.Fragment>
       ))}
-      {/* .cz-character__status: the sheet's own badges. */}
+      {/* .gz-character__status: the sheet's own badges. */}
       {layout.status.map((box, i) => {
         const chip = character.status?.[i];
         if (!chip) return null;
         return <SpatialBadge key={chip.id} label={chip.label} variant={chip.tone ?? "default"} box={box} />;
       })}
-      {/* .cz-character__desc, wrapped across the board, in --cz-text-muted. */}
+      {/* .gz-character__desc, wrapped across the board, in --gz-text-muted. */}
       {layout.desc && character.description != null && (
         <group position={frame.place({ x: layout.desc.x - 1, y: layout.desc.y - 1, width: layout.desc.width + 2, height: layout.desc.height + 2 })}>
           <SpatialPaint
@@ -730,7 +730,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           />
         </group>
       )}
-      {/* .cz-character__attrs: the sunken tiles of the sheet, each the label, its value and the gear's +/- after. */}
+      {/* .gz-character__attrs: the sunken tiles of the sheet, each the label, its value and the gear's +/- after. */}
       {layout.attrs.map((attr, i) => {
         const data = character.attributes?.[i];
         if (!data) return null;
@@ -775,7 +775,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
                     size={{ width: attr.bonus.width + 2, height: attr.bonus.height + 2 }}
                     paint={(ctx, k) => {
                       const ink = cssColorText(attr.good ? CHARACTER_BONUS.good : CHARACTER_BONUS.ink, read);
-                      if (!ink) throw new Error(`Cozy Spatial: cannot read the colour of a gear bonus`);
+                      if (!ink) throw new Error(`Goozz Spatial: cannot read the colour of a gear bonus`);
                       paintTextBlock(ctx, measureTextBlock(characterBonus(data.bonus ?? 0).text, tiny, family), tiny, family, ink, { x: k, y: k }, "left", k);
                     }}
                   />
@@ -785,7 +785,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           </group>
         );
       })}
-      {/* .cz-character__equip: the slots of the sheet, each a button on the mirror, and its label under it. */}
+      {/* .gz-character__equip: the slots of the sheet, each a button on the mirror, and its label under it. */}
       {layout.equip.map((cell, i) => {
         const data = character.equipment?.[i];
         if (!data) return null;
@@ -809,7 +809,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
           </React.Fragment>
         );
       })}
-      {/* .cz-character__actions: the app's own buttons, each the kit's small one, wrapping as the row does. */}
+      {/* .gz-character__actions: the app's own buttons, each the kit's small one, wrapping as the row does. */}
       {actions.map(({ action, box, id, variant }) => (
         <SpatialButton key={id} id={id} label={action.label} variant={variant} disabled={action.disabled} onPress={action.onPress} box={box} size="sm" />
       ))}
@@ -818,7 +818,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
 }
 
 /**
- * 3D Cozy character sheet, the .cz-character of the kit with real depth: the shared game board (the surface
+ * 3D character sheet, the .gz-character of the kit with real depth: the shared game board (the surface
  * fading top to bottom, the light along its top edge, the wall and outline ring under the block), the portrait
  * on its rarity-tinted radial stage with the level chip standing out of its corner, the name, the title line
  * with the rarity chip, the xp and the bars of the sheet, the status chips, the description, the attribute
@@ -844,7 +844,7 @@ function SpatialCharacterInfo({
   const controlId = id ?? `spatial-character-info-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
   const inherited = material ?? parentMaterial;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const measureBase = useSpatialMeasure();
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -862,7 +862,7 @@ function SpatialCharacterInfo({
   const colour = rarityColour(character.rarity, rarities);
   const reads = withVars(read, {
     ...(colour ? { "--rarity": colour } : {}),
-    "--edge": colour ?? "var(--cz-outline-soft)",
+    "--edge": colour ?? "var(--gz-outline-soft)",
   });
   const metrics = characterMetrics(variant, slotSize, glass ? 0 : 2, glass ? 0 : BUTTON.border);
   const boardWidth = width ?? CHARACTER[variant].width;
@@ -884,7 +884,7 @@ function SpatialCharacterInfo({
     (text: string, role: "name" | "title" | "meta" | "badge" | "label", maxWidth?: number) => {
       // The name is the rule's own size on its own line; title and meta are the kit's variants of the same
       // numbers (sm and xs on the kit's line); badge is the label SpatialBadge itself measures its chips by;
-      // label is the label a small SpatialButton sets its width by (.cz-button--sm).
+      // label is the label a small SpatialButton sets its width by (.gz-button--sm).
       if (role === "name") return measureTextBlock(text, { size: tokens.font.sizeXl, weight: tokens.font.weightRegular, lineHeight: CHARACTER.nameLine }, tokens.font.family, maxWidth);
       return measureBase(text, role === "title" ? "small" : role === "meta" ? "tiny" : role === "label" ? "label-sm" : "tooltip", maxWidth);
     },
@@ -905,7 +905,7 @@ function SpatialCharacterInfo({
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: layout.height * k - 2 * line };
       paintBackground(ctx, CHARACTER_BOARD.background, read, face, k);
       const light = cssInsetShadows(CHARACTER_BOARD.boxShadow, read);
-      if (!light) throw new Error(`Cozy Spatial: "CHARACTER_BOARD.boxShadow" cannot be read as the light of the character board`);
+      if (!light) throw new Error(`Goozz Spatial: "CHARACTER_BOARD.boxShadow" cannot be read as the light of the character board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
     },
     [glass, read, boardWidth, layout.height, tokens.radius.lg, tokens.border.thick],
@@ -948,6 +948,6 @@ function SpatialCharacterInfo({
 export { SpatialCharacterInfo };
 ```
 
-npm: `import { SpatialCharacterInfo } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialCharacterInfo } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialCharacterBar, SpatialCharacterStatus, SpatialCharacterAttribute, SpatialCharacterSlotItem, SpatialCharacterEquipment, SpatialCharacter, SpatialCharacterAction } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialCharacterBar, SpatialCharacterStatus, SpatialCharacterAttribute, SpatialCharacterSlotItem, SpatialCharacterEquipment, SpatialCharacter, SpatialCharacterAction } from "@0xtrou/goozz-ui/spatial"`

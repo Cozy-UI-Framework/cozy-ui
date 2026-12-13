@@ -1,16 +1,16 @@
 # Spatial Separator
 
-3D Cozy separator, the .cz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --cz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.
+3D separator, the .gz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --gz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-separator/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-separator/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-separator`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-separator`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialSeparator, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialSeparator, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -27,14 +27,14 @@ import { SpatialSeparator, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
 |---|---|---|---|
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | How the groove runs. Under Liquid Glass the sheet keeps one rule for both orientations, so the vertical groove keeps the light line under it, as it is written. |
 | length | `number` | `1.44 (384px)` | How long the groove is, in scene units (meters): across for a horizontal one, down for a vertical one. The full width of a max-w-sm, the block the 2D demos give their separator. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a strip of tinted glass, --cz-outline at 18%. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a strip of tinted glass, --gz-outline at 18%. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box | `SpatialBox` | – | Where the groove stands in the frame around it (useSpatialFrame), in design px: as long as the box runs along its orientation, 2px across. `length` and `position` are then not read. |
 | lift | `number` | `0` | How far the groove stands off the face it is on, in design px, when `box` places it. |
 
-Built from the same numbers as the 2D `.cz-separator`: 2px of groove (height on a horizontal one, width on a vertical one), `--cz-outline-soft` in plastic and `color-mix(in srgb, var(--cz-outline) 18%, transparent)` under Liquid Glass.
+Built from the same numbers as the 2D `.gz-separator`: 2px of groove (height on a horizontal one, width on a vertical one), `--gz-outline-soft` in plastic and `color-mix(in srgb, var(--gz-outline) 18%, transparent)` under Liquid Glass.
 
-The light line of the rule (`0 1px 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent)`; `1px 0 0 …` on a vertical one) is drawn as a SpatialCast on a plane just behind the piece, its colour resolved by the kit's own reader. glass.css keeps one rule for both orientations, so the vertical groove keeps the line under it there, exactly as it is written.
+The light line of the rule (`0 1px 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent)`; `1px 0 0 …` on a vertical one) is drawn as a SpatialCast on a plane just behind the piece, its colour resolved by the kit's own reader. glass.css keeps one rule for both orientations, so the vertical groove keeps the line under it there, exactly as it is written.
 
 It is a flat piece: no relief, no border, no radius — it stands on the face it is laid on and casts no block of its own.
 
@@ -44,9 +44,9 @@ Decorative, as the 2D one is by default: it takes no place on the SpatialA11yMir
 
 ```tsx
 import * as React from "react";
-import { SpatialSeparator, SpatialText, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
+import { SpatialSeparator, SpatialText, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
 import { SEPARATOR, SEPARATOR_LENGTH } from "@/spatial/separator-state";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 
 /** The camera: 1.55 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
@@ -59,13 +59,13 @@ const LINE = "A village in the clouds, population 12.";
 const WORDS = ["Fields", "Barn", "Market"];
 
 /**
- * The 2D demo's block (w-full max-w-sm): a title and a line under it a --cz-space-1 apart, the groove a
- * --cz-space-4 under them and above the row, and the row (h-6) of words a --cz-space-4 apart, parted by vertical
+ * The 2D demo's block (w-full max-w-sm): a title and a line under it a --gz-space-1 apart, the groove a
+ * --gz-space-4 under them and above the row, and the row (h-6) of words a --gz-space-4 apart, parted by vertical
  * grooves as tall as itself. A text given only a position is centred on it, so each stands where its measured
  * width puts its left edge on the block's.
  */
 function Block() {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const title = measure(TITLE, "body");
   const line = measure(LINE, "small");
@@ -121,7 +121,7 @@ export default function SpatialSeparatorDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Block />
     </SpatialDemoFrame>
   );
@@ -131,7 +131,7 @@ export default function SpatialSeparatorDemo() {
 ### Source (spatial/components/spatial-separator.tsx)
 
 ```tsx
-// The kit's separator with real depth (.cz-separator in components.css, drawn in 2D by
+// The kit's separator with real depth (.gz-separator in components.css, drawn in 2D by
 // src/components/ui/separator.tsx): a carved groove 2px thick, as long as it is given, painted with the words
 // of its rule — the soft outline of the groove, or a strip of tinted glass — and the light line its box-shadow
 // throws beside it, drawn on a plane behind the piece (SpatialCast). It is a flat piece: it stands on the face
@@ -144,16 +144,16 @@ import { SEPARATOR, SEPARATOR_GLASS, SEPARATOR_LENGTH, SEPARATOR_PLASTIC, type S
 import { SpatialCast } from "../cast";
 import { colorWithAlpha } from "../material";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
-import type { CozySpatialMaterial } from "../material";
+import { useGoozzSpatialTheme } from "../theme";
+import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialSeparatorProps = {
-  /** .cz-separator[data-orientation]: the groove runs across, or down. */
+  /** .gz-separator[data-orientation]: the groove runs across, or down. */
   orientation?: SeparatorOrientation;
   /** How long the groove is, in scene units (meters): across for a horizontal one, down for a vertical one. Default: the max-w-sm (384px) the 2D demos give their block. `box` is then read instead when it is given. */
   length?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -164,7 +164,7 @@ export type SpatialSeparatorProps = {
 };
 
 /**
- * 3D Cozy separator, the .cz-separator of the kit with real depth: a groove of --cz-outline-soft with the light
+ * 3D separator, the .gz-separator of the kit with real depth: a groove of --gz-outline-soft with the light
  * line of its box-shadow, or a strip of tinted glass under Liquid Glass.
  */
 function SpatialSeparator({
@@ -177,7 +177,7 @@ function SpatialSeparator({
   box,
   lift = 0,
 }: SpatialSeparatorProps) {
-  const { px, colors, read } = useCozySpatialTheme(material);
+  const { px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const each = px(1);
   // On a board the groove is as long as its box runs along its orientation; on its own, its length.
@@ -217,4 +217,4 @@ function SpatialSeparator({
 export { SpatialSeparator };
 ```
 
-npm: `import { SpatialSeparator } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSeparator } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

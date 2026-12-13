@@ -2,9 +2,9 @@
 
 A sunken tray with one raised tile that slides, with a bounce, to the active tab.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/tabs/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/tabs/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/tabs`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/tabs`
 
 ### Usage
 
@@ -68,11 +68,11 @@ function TabsList({ className, children, ...props }: React.ComponentProps<typeof
   }, []);
 
   return (
-    <TabsPrimitive.List ref={ref} data-slot="tabs-list" data-measured={box ? "" : undefined} className={cn("cz-tabs__list", className)} {...props}>
+    <TabsPrimitive.List ref={ref} data-slot="tabs-list" data-measured={box ? "" : undefined} className={cn("gz-tabs__list", className)} {...props}>
       {box && (
         <span
           aria-hidden
-          className="cz-tabs__indicator"
+          className="gz-tabs__indicator"
           style={{ width: box.w, height: box.h, translate: `${box.x}px ${box.y - 3}px`, top: 0 }}
         />
       )}
@@ -81,13 +81,13 @@ function TabsList({ className, children, ...props }: React.ComponentProps<typeof
   );
 }
 function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
-  return <TabsPrimitive.Trigger data-slot="tabs-trigger" className={cn("cz-tabs__trigger", className)} {...props} />;
+  return <TabsPrimitive.Trigger data-slot="tabs-trigger" className={cn("gz-tabs__trigger", className)} {...props} />;
 }
 function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content data-slot="tabs-content" className={cn("cz-tabs__content", className)} {...props} />;
+  return <TabsPrimitive.Content data-slot="tabs-content" className={cn("gz-tabs__content", className)} {...props} />;
 }
 
 export { Tabs, TabsList, TabsTrigger, TabsContent };
 ```
 
-npm: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -6,7 +6,7 @@ Optional UI sounds that match the material on screen: Plastic thocks and pops, G
 
 ## Sound design language
 
-A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm saturation round it off. Cozy sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm saturation round it off. Goozz sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
 
 | Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
 |---|---|---|---|
@@ -25,19 +25,19 @@ A sound is part of the material, like its light and its edge. Each cue is render
 - **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
 - **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
 
-The default pack, `cozy`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
+The default pack, `goozz`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
 
 ## Add sound to your app
 
-Wrap your app (or just a game/simulation screen) in `CozySoundProvider`. Controls like `Button`, `Switch`, `Slider`, `Knob`, `GameShell` and `Inventory` play their tactile cues automatically when inside the provider, and stay silent outside it. Pass `sound={false}` to silence an individual control.
+Wrap your app (or just a game/simulation screen) in `GoozzSoundProvider`. Controls like `Button`, `Switch`, `Slider`, `Knob`, `GameShell` and `Inventory` play their tactile cues automatically when inside the provider, and stay silent outside it. Pass `sound={false}` to silence an individual control.
 
 App.tsx:
 
 ```tsx
-import { CozySoundProvider, useCozySound, Button } from "@0xtrou/cozy-ui"
+import { GoozzSoundProvider, useGoozzSound, Button } from "@0xtrou/goozz-ui"
 
 function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
-  const { play } = useCozySound()
+  const { play } = useGoozzSound()
   const [pending, setPending] = useState(false)
   return (
     <Button
@@ -62,9 +62,9 @@ function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
 
 export function App() {
   return (
-    <CozySoundProvider defaultVolume={0.7}>
+    <GoozzSoundProvider defaultVolume={0.7}>
       <RunTestButton onRun={runPumpTest} />
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   )
 }
 ```
@@ -76,12 +76,12 @@ Override any cue with a custom Web Audio synth function or a URL to your own aud
 Custom cues:
 
 ```tsx
-import { CozySoundProvider, registerSoundPreset } from "@0xtrou/cozy-ui"
+import { GoozzSoundProvider, registerSoundPreset } from "@0xtrou/goozz-ui"
 
 // Per-cue override (audio URL or Web Audio synth function)
-<CozySoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>
+<GoozzSoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>
   {children}
-</CozySoundProvider>
+</GoozzSoundProvider>
 
 // Reusable pack for a custom theme pack (target: the element that made the sound, when known)
 registerSoundPreset("custom", {
@@ -89,11 +89,11 @@ registerSoundPreset("custom", {
 })
 
 // Or fix one material for the whole app
-<CozySoundProvider preset="paper">{children}</CozySoundProvider>
+<GoozzSoundProvider preset="paper">{children}</GoozzSoundProvider>
 ```
 
 ## Theme pack extension hook
 
-Cozy is the default theme pack (`data-theme="cozy"`). The token and bridge selectors (`:root, [data-palette], [data-theme]`) keep named theme packs isolated from the system dark fallback so future packs (such as an industrial Forge skin in Phase 2) can swap geometry, surface material, motion curves and sound presets without changing a single component API.
+Goozz is the default theme pack (`data-theme="goozz"`). The token and bridge selectors (`:root, [data-palette], [data-theme]`) keep named theme packs isolated from the system dark fallback so future packs (such as an industrial Forge skin in Phase 2) can swap geometry, surface material, motion curves and sound presets without changing a single component API.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/sound/
+Docs: https://framework.solo.engineer/goozz-ui/docs/sound/

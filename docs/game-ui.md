@@ -1,8 +1,8 @@
-# Cozy Game Kit
+# Goozz Game Kit
 
 Game Kit25 2D components · 3 full screens · 3D / VR / AR Spatial ready
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
 ## Browse the kit
 
@@ -58,7 +58,7 @@ Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / 
 
 ### Moments
 
-- Game MomentsNew: Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a CozyFrame the same time always draws the same picture, and outside one they run live.
+- Game MomentsNew: Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
 
 - Cut-inNew: A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
@@ -72,7 +72,7 @@ Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / 
 
 - Character PortraitNew: A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
 
-- Speed LinesNew: Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a CozyFrame can render any moment exactly.
+- Speed LinesNew: Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
 
 - Screen FlashNew: A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
@@ -94,58 +94,58 @@ Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / 
 
 ### Full-screen blocks
 
-- Village Shop: An in-game store from Cozy UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
+- Village Shop: An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
 
-- Character Screen: A full game character screen from Cozy UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.
+- Character Screen: A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.
 
-- Village HUD: A game HUD over a little village scene built only from Cozy UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
+- Village HUD: A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
 
 ## Quick reference
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game Shell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open``onOpenChange``onStageFocus` |
-| [Inventory](https://framework.solo.engineer/cozy-ui/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items``onItemsChange(next``change)` |
-| [Item Info](https://framework.solo.engineer/cozy-ui/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item``compareTo``actions` |
-| [Character Info](https://framework.solo.engineer/cozy-ui/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character``onEquipmentSelect` |
-| [Gallery](https://framework.solo.engineer/cozy-ui/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries``onOpenChange` |
-| [Item Card](https://framework.solo.engineer/cozy-ui/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card``onSelect``owned` |
-| [Currency Bar](https://framework.solo.engineer/cozy-ui/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet``onAdd``highlight` |
-| [Shop](https://framework.solo.engineer/cozy-ui/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items``wallet``onBuy` |
-| [Purchase Dialog](https://framework.solo.engineer/cozy-ui/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item``wallet``onConfirm` |
-| [Perk Picker](https://framework.solo.engineer/cozy-ui/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks``onConfirm``onReroll` |
-| [Skill Tree](https://framework.solo.engineer/cozy-ui/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes``ranks``onRanksChange``points` |
-| [Buff Bar](https://framework.solo.engineer/cozy-ui/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs``onExpire` |
-| [Crafting](https://framework.solo.engineer/cozy-ui/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes``have``onCraft` |
-| [Order Board](https://framework.solo.engineer/cozy-ui/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders``have``onDeliver` |
-| [Leaderboard](https://framework.solo.engineer/cozy-ui/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries``currentPlayerId``onSelect` |
-| [Dialogue Box](https://framework.solo.engineer/cozy-ui/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line``onAdvance``onChoose` |
-| [Reward Reveal](https://framework.solo.engineer/cozy-ui/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards``onClaim` |
-| [Game Menu](https://framework.solo.engineer/cozy-ui/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items``settings``values``onAction` |
-| [Plot Grid](https://framework.solo.engineer/cozy-ui/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles``tool``onTileAction` |
-| [Growth Timer](https://framework.solo.engineer/cozy-ui/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt``endsAt``onComplete` |
-| [Day Clock](https://framework.solo.engineer/cozy-ui/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes``day``season``weather` |
-| [Quest Log](https://framework.solo.engineer/cozy-ui/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests``onClaim``onTrack` |
-| [Achievements](https://framework.solo.engineer/cozy-ui/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements``onSelect` |
-| [Daily Reward](https://framework.solo.engineer/cozy-ui/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days``claimedDays``onClaim` |
-| [Game Map and MiniMap](https://framework.solo.engineer/cozy-ui/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers``regions``player``onMarkerSelect` |
+| [Game Shell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open``onOpenChange``onStageFocus` |
+| [Inventory](https://framework.solo.engineer/goozz-ui/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items``onItemsChange(next``change)` |
+| [Item Info](https://framework.solo.engineer/goozz-ui/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item``compareTo``actions` |
+| [Character Info](https://framework.solo.engineer/goozz-ui/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character``onEquipmentSelect` |
+| [Gallery](https://framework.solo.engineer/goozz-ui/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries``onOpenChange` |
+| [Item Card](https://framework.solo.engineer/goozz-ui/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card``onSelect``owned` |
+| [Currency Bar](https://framework.solo.engineer/goozz-ui/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet``onAdd``highlight` |
+| [Shop](https://framework.solo.engineer/goozz-ui/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items``wallet``onBuy` |
+| [Purchase Dialog](https://framework.solo.engineer/goozz-ui/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item``wallet``onConfirm` |
+| [Perk Picker](https://framework.solo.engineer/goozz-ui/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks``onConfirm``onReroll` |
+| [Skill Tree](https://framework.solo.engineer/goozz-ui/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes``ranks``onRanksChange``points` |
+| [Buff Bar](https://framework.solo.engineer/goozz-ui/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs``onExpire` |
+| [Crafting](https://framework.solo.engineer/goozz-ui/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes``have``onCraft` |
+| [Order Board](https://framework.solo.engineer/goozz-ui/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders``have``onDeliver` |
+| [Leaderboard](https://framework.solo.engineer/goozz-ui/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries``currentPlayerId``onSelect` |
+| [Dialogue Box](https://framework.solo.engineer/goozz-ui/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line``onAdvance``onChoose` |
+| [Reward Reveal](https://framework.solo.engineer/goozz-ui/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards``onClaim` |
+| [Game Menu](https://framework.solo.engineer/goozz-ui/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items``settings``values``onAction` |
+| [Plot Grid](https://framework.solo.engineer/goozz-ui/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles``tool``onTileAction` |
+| [Growth Timer](https://framework.solo.engineer/goozz-ui/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt``endsAt``onComplete` |
+| [Day Clock](https://framework.solo.engineer/goozz-ui/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes``day``season``weather` |
+| [Quest Log](https://framework.solo.engineer/goozz-ui/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests``onClaim``onTrack` |
+| [Achievements](https://framework.solo.engineer/goozz-ui/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements``onSelect` |
+| [Daily Reward](https://framework.solo.engineer/goozz-ui/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days``claimedDays``onClaim` |
+| [Game Map and MiniMap](https://framework.solo.engineer/goozz-ui/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers``regions``player``onMarkerSelect` |
 
 ## Install
 
-With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full [Installation guide](https://framework.solo.engineer/cozy-ui/docs/installation/) for 3D / VR / AR Spatial setup, styles and palettes):
+With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full [Installation guide](https://framework.solo.engineer/goozz-ui/docs/installation/) for 3D / VR / AR Spatial setup, styles and palettes):
 
 Terminal:
 
 ```bash
-npm install @0xtrou/cozy-ui
+npm install @0xtrou/goozz-ui
 ```
 
 main.tsx:
 
 ```tsx
-import "@0xtrou/cozy-ui/fonts.css"
-import "@0xtrou/cozy-ui/styles.css"
-import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/cozy-ui"
+import "@0xtrou/goozz-ui/fonts.css"
+import "@0xtrou/goozz-ui/styles.css"
+import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/goozz-ui"
 ```
 
 Or copy the source directly from the shadcn GitHub Registry and customise anything:
@@ -153,7 +153,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/game-shell Cozy-UI-Framework/cozy-ui/inventory Cozy-UI-Framework/cozy-ui/item-info Cozy-UI-Framework/cozy-ui/character-info Cozy-UI-Framework/cozy-ui/gallery Cozy-UI-Framework/cozy-ui/item-card Cozy-UI-Framework/cozy-ui/game-map Cozy-UI-Framework/cozy-ui/currency-bar Cozy-UI-Framework/cozy-ui/shop Cozy-UI-Framework/cozy-ui/purchase-dialog Cozy-UI-Framework/cozy-ui/perk-picker Cozy-UI-Framework/cozy-ui/skill-tree Cozy-UI-Framework/cozy-ui/buff-bar Cozy-UI-Framework/cozy-ui/crafting Cozy-UI-Framework/cozy-ui/order-board Cozy-UI-Framework/cozy-ui/leaderboard Cozy-UI-Framework/cozy-ui/dialogue-box Cozy-UI-Framework/cozy-ui/reward-reveal Cozy-UI-Framework/cozy-ui/game-menu Cozy-UI-Framework/cozy-ui/plot-grid Cozy-UI-Framework/cozy-ui/growth-timer Cozy-UI-Framework/cozy-ui/day-clock Cozy-UI-Framework/cozy-ui/quest-log Cozy-UI-Framework/cozy-ui/achievements Cozy-UI-Framework/cozy-ui/daily-reward
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward
 ```
 
 ## Data in, events out
@@ -163,7 +163,7 @@ Every game component takes plain objects and calls you back. Keep the real state
 Backpack.tsx:
 
 ```tsx
-import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/cozy-ui"
+import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/goozz-ui"
 
 // Your game state: a store, a server snapshot or ECS components.
 const bag: InventorySlots = useGame((s) => s.bag)
@@ -191,7 +191,7 @@ A card is one object. Art can be a React node (SVG, sprite, canvas) or an image 
 Deck.tsx:
 
 ```tsx
-import { ItemCard, CardHand, type CardData } from "@0xtrou/cozy-ui"
+import { ItemCard, CardHand, type CardData } from "@0xtrou/goozz-ui"
 
 const toCard = (c: MyCard): CardData<MyCard> => ({
   id: c.id, name: c.name, art: c.imageUrl, rarity: c.rarity, element: c.element,
@@ -211,7 +211,7 @@ Use your game's own coordinates. Both components take the same object, so the mi
 WorldMap.tsx:
 
 ```tsx
-import { GameMap, MiniMap, useRegionChange } from "@0xtrou/cozy-ui"
+import { GameMap, MiniMap, useRegionChange } from "@0xtrou/goozz-ui"
 
 const world = {
   mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",
@@ -230,12 +230,12 @@ useRegionChange(world.regions, world.player, (r) => r && toast(`Entering ${r.nam
 
 ## Shop and payments
 
-Cozy UI draws the store; it never charges anyone. In-game prices use your currencies (`{ currency: "coin", amount: 120 }`); real-money prices are strings your store SDK already formatted (`{ real: "$4.99" }`). Call the App Store or Google Play in-app purchase API (required for digital goods in mobile apps) or Stripe on the web from `onConfirm`, and return its Promise: the dialog shows busy, then success or the error with a retry.
+Goozz UI draws the store; it never charges anyone. In-game prices use your currencies (`{ currency: "coin", amount: 120 }`); real-money prices are strings your store SDK already formatted (`{ real: "$4.99" }`). Call the App Store or Google Play in-app purchase API (required for digital goods in mobile apps) or Stripe on the web from `onConfirm`, and return its Promise: the dialog shows busy, then success or the error with a retry.
 
 Store.tsx:
 
 ```tsx
-import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/cozy-ui"
+import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/goozz-ui"
 
 <Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
@@ -258,7 +258,7 @@ The game keeps the rules: which perks are offered, how many points the player ha
 LevelUp.tsx:
 
 ```tsx
-import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/cozy-ui"
+import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
 
 <PerkPicker perks={offer} rerolls={rerolls} onReroll={reroll} onConfirm={(perk) => game.takePerk(perk.id)} />
 
@@ -271,10 +271,10 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/cozy-ui"
 
 ## Rarities, elements and look
 
-- Rarity colours come from the palette (`--cz-rarity-common` … `--cz-rarity-legendary`). Pass `rarities` to use your own names and colours.
+- Rarity colours come from the palette (`--gz-rarity-common` … `--gz-rarity-legendary`). Pass `rarities` to use your own names and colours.
 - Card elements come from `DEFAULT_ELEMENTS`; pass `elements` with your own set.
 - Every `render*` prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.
-- All five [palettes](https://framework.solo.engineer/cozy-ui/docs/palettes/) and the [glass material](https://framework.solo.engineer/cozy-ui/docs/materials/) apply to the game components too.
+- All five [palettes](https://framework.solo.engineer/goozz-ui/docs/palettes/) and the [glass material](https://framework.solo.engineer/goozz-ui/docs/materials/) apply to the game components too.
 
 ## Input and accessibility
 
@@ -284,6 +284,6 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/cozy-ui"
 
 ## 2D, 3D, VR, AR & game engines
 
-For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) (`@0xtrou/cozy-ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/cozy-ui/docs/unity/).
+For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) (`@0xtrou/goozz-ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/game-ui/
+Docs: https://framework.solo.engineer/goozz-ui/docs/game-ui/

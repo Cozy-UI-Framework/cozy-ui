@@ -1,16 +1,16 @@
 # Spatial Order Board
 
-3D Cozy order board, the .cz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.
+3D order board, the .gz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-order-board/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-order-board/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-order-board`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-order-board`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -41,7 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@0xtrou/c
 | box / lift | `SpatialBox / number` | – | Where the board stands in the frame around it, in design px; how far it stands off the face. Default: the whole frame. |
 | position / rotation / scale | `[x, y, z] / [x, y, z] / number` | `[0, 0, 0] / [0, 0, 0] / 1` | Where the board's centre stands, in metres, how it is turned, and its scale: what fitStage gives a demo. |
 
-Built from the same numbers as the 2D `.cz-orders`: the grid's gaps and padding, the note's padding, drop and border, the pin, the portrait, the item slots, the dashed rule of the reward and the stamp are held in `order-board-state.ts`, each checked against the stylesheet by `tests/spatial-order-board.test.mjs`.
+Built from the same numbers as the 2D `.gz-orders`: the grid's gaps and padding, the note's padding, drop and border, the pin, the portrait, the item slots, the dashed rule of the reward and the stamp are held in `order-board-state.ts`, each checked against the stylesheet by `tests/spatial-order-board.test.mjs`.
 
 The notes lay out as the 2D grid does: `repeat(auto-fill, minmax(cardSize, 1fr))`, so a wide board holds more notes to a row. Each row is a `SpatialList` row in a `SpatialScroller`.
 
@@ -49,14 +49,14 @@ Each note is tilted by its place, as the 2D `--tilt` is; the countdown runs on t
 
 On the SpatialA11yMirror the board is a group named "Orders" (`labels.board`); each note is a listitem named by its customer with its needs; each item is a listitem that says what the player has of it; a closed note is a status that says Delivered or Expired.
 
-Not carried yet: the 2D note's readiness border (a tint of --cz-success), the 45% of a closed note's contents (the surface has no opacity), the rule's glass tint of a note under Liquid Glass (the surface's own glass is shown), and a non-text title (the header takes a string).
+Not carried yet: the 2D note's readiness border (a tint of --gz-success), the 45% of a closed note's contents (the surface has no opacity), the rule's glass tint of a note under Liquid Glass (the surface's own glass is shown), and a non-text title (the header takes a string).
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { SpatialOrderBoard } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain, Sprout } from "@/docs/art";
 import { BuffaloFace, CatFace, Gem, Hoe, RabbitFace } from "@/docs/art/game";
@@ -114,7 +114,7 @@ export default function SpatialOrderBoardDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       {/* The board on the console's wall, framed by fitStage as a board is: it fills the stage, its notes at the size the row allows. */}
       <SpatialOrderBoard
         id="demo-orders"
@@ -139,7 +139,7 @@ export default function SpatialOrderBoardDemo() {
 ### Source (spatial/components/spatial-order-board.tsx)
 
 ```tsx
-// The kit's order board with real depth (.cz-orders in components.css, its Liquid Glass half in glass.css, drawn in 2D by
+// The kit's order board with real depth (.gz-orders in components.css, its Liquid Glass half in glass.css, drawn in 2D by
 // OrderBoard in src/components/ui/order-board.tsx): delivery orders pinned like paper notes, each with its customer and the
 // clock it has left, what it needs (have over need, per item), what it pays, and a Deliver button that is only on when the
 // stock covers the order. The notes are rows of a SpatialList in a SpatialScroller, as many to a row as the board's width
@@ -164,10 +164,10 @@ import { centredFrame } from "../frame";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { SpatialButton } from "./spatial-button";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import {
   DEFAULT_ORDER_BOARD_LABELS,
   ORDER_PAINT,
@@ -219,7 +219,7 @@ export type SpatialOrderBoardProps<T = unknown> = {
   /** Override built-in text for translation. */
   labels?: Partial<OrderBoardLabels>;
   id?: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Where the board stands in the frame around it, in design px. Default: the whole frame. */
   box?: SpatialBox;
   /** How far the board stands off the face it is on, in design px, when `box` places it. */
@@ -234,7 +234,7 @@ export type SpatialOrderBoardProps<T = unknown> = {
 const textStyle = (size: number, weight: number): SpatialTextStyle => ({ size, weight, lineHeight: ORDER_RULE.textLineHeight });
 
 /** The icon of an item, a prize or a customer: an image URL, or a node the app gives. */
-function OrderIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: CozySpatialMaterial }) {
+function OrderIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: GoozzSpatialMaterial }) {
   if (icon == null) return null;
   if (typeof icon === "string") return <SpatialImage src={icon} fit="contain" size={{ width: size, height: size }} />;
   return <SpatialIcon icon={icon as React.ReactNode} size={size} at={at} lift={1} material={material} />;
@@ -248,9 +248,9 @@ function priceWidth(price: { currency: string; amount: number }, measure: Return
 }
 
 /** One item of a note: its slot, its name and its count, and the listitem it is on the mirror (the 2D item row). */
-function OrderItemRow({ id, item, have, labels, box, material }: { id: string; item: OrderItemLike; have: Record<string, number>; labels: OrderBoardLabels; box: SpatialBox; material?: CozySpatialMaterial }) {
+function OrderItemRow({ id, item, have, labels, box, material }: { id: string; item: OrderItemLike; have: Record<string, number>; labels: OrderBoardLabels; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const got = have[item.id] ?? 0;
   const short = isShort(item, have);
   useSpatialNote(id, "listitem", itemLabel(item, have, labels));
@@ -275,7 +275,7 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
   );
 }
 
-/** The paint of a note's face: the rule's gradient over the tint of --cz-reward, and the light inside its top edge. */
+/** The paint of a note's face: the rule's gradient over the tint of --gz-reward, and the light inside its top edge. */
 function notePaint(closed: boolean, width: number, height: number, border: number, radius: number, read: Parameters<typeof paintBackground>[2]) {
   return (ctx: CanvasRenderingContext2D, k: number) => {
     const pad = { x: border * k, y: border * k, w: (width - 2 * border) * k, h: (height - 2 * border) * k };
@@ -289,9 +289,9 @@ function notePaint(closed: boolean, width: number, height: number, border: numbe
 }
 
 /** A closed note's stamp, rotated as the rule turns it: the status the mirror reads (role status) for a note that is delivered or expired. */
-function OrderStamp({ id, label, status, width, height, material }: { id: string; label: string; status: OrderStatus; width: number; height: number; material?: CozySpatialMaterial }) {
+function OrderStamp({ id, label, status, width, height, material }: { id: string; label: string; status: OrderStatus; width: number; height: number; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   useSpatialNote(id, "status", label);
   if (!frame) return null;
@@ -323,9 +323,9 @@ function OrderStamp({ id, label, status, width, height, material }: { id: string
 }
 
 /** A note's discard: a round button with a close glyph. Its `label` is the control's name (the mirror and the lookups read it). */
-function DiscardControl({ id, label, size, onPress, material }: { id: string; label: string; size: number; onPress: () => void; material?: CozySpatialMaterial }) {
+function DiscardControl({ id, label, size, onPress, material }: { id: string; label: string; size: number; onPress: () => void; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const discard = useSpatialControl({ id, label, onPress });
   if (!frame) return null;
   return (
@@ -354,10 +354,10 @@ function NoteFace<T>({
   labelHeight: number;
   onDeliver?: (order: OrderLike<T>) => void;
   onDiscard?: (order: OrderLike<T>) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const name = order.customer.name;
   const discardable = onDiscard !== undefined && status !== "delivered";
@@ -429,7 +429,7 @@ function NoteFace<T>({
         <SpatialPaint
           size={{ width: innerW, height: ORDER_RULE.rewardBorder }}
           paint={(ctx, k) => {
-            // border-top: 2px dashed, in --cz-text-muted at 45%: a dash of three times the border's width, then the gap.
+            // border-top: 2px dashed, in --gz-text-muted at 45%: a dash of three times the border's width, then the gap.
             const colour = cssColor(ORDER_PAINT.dashed, read);
             if (!colour) return;
             ctx.fillStyle = cssColorString(colour);
@@ -483,12 +483,12 @@ function OrderNote<T>({
   urgentBelow: number;
   onDeliver?: (order: OrderLike<T>) => void;
   onDiscard?: (order: OrderLike<T>) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   prizeHeight: number;
   labelHeight: number;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, read, colors, px } = useCozySpatialTheme(material);
+  const { tokens, read, colors, px } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const status: OrderStatus = orderStatus(order, now);
   const left = timeLeftOf(order, now);
@@ -550,7 +550,7 @@ function SpatialOrderBoard<T = unknown>({
   position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
 }: SpatialOrderBoardProps<T>) {
   const parent = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const labels: OrderBoardLabels = { ...DEFAULT_ORDER_BOARD_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-order-board-${React.useId()}`;
@@ -662,4 +662,4 @@ function SpatialOrderBoard<T = unknown>({
 export { SpatialOrderBoard };
 ```
 
-npm: `import { SpatialOrderBoard } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialOrderBoard } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

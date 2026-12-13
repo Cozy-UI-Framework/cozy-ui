@@ -9,12 +9,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme"
+    "goozz-ui/goozz-ui/goozz-theme"
   ],
   "files": [
     {
       "path": "src/components/ui/badge.tsx",
-      "content": "import * as React from \"react\";\nimport { Slot } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst badgeVariants = cva(\"cz-badge\", {\n  variants: {\n    variant: {\n      default: \"\",\n      reward: \"cz-badge--reward\",\n      primary: \"cz-badge--primary\",\n      secondary: \"cz-badge--secondary\",\n      success: \"cz-badge--success\",\n      info: \"cz-badge--info\",\n      accent: \"cz-badge--accent\",\n      destructive: \"cz-badge--destructive\",\n      outline: \"cz-badge--outline\",\n    },\n    bounce: { true: \"cz-badge--bounce\", false: \"\" },\n  },\n  defaultVariants: { variant: \"default\", bounce: false },\n});\n\nfunction Badge({\n  className,\n  variant,\n  bounce,\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : \"span\";\n  return <Comp data-slot=\"badge\" className={cn(badgeVariants({ variant, bounce }), className)} {...props} />;\n}\n\nexport { Badge, badgeVariants };\n",
+      "content": "import * as React from \"react\";\nimport { Slot } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst badgeVariants = cva(\"gz-badge\", {\n  variants: {\n    variant: {\n      default: \"\",\n      reward: \"gz-badge--reward\",\n      primary: \"gz-badge--primary\",\n      secondary: \"gz-badge--secondary\",\n      success: \"gz-badge--success\",\n      info: \"gz-badge--info\",\n      accent: \"gz-badge--accent\",\n      destructive: \"gz-badge--destructive\",\n      outline: \"gz-badge--outline\",\n    },\n    bounce: { true: \"gz-badge--bounce\", false: \"\" },\n  },\n  defaultVariants: { variant: \"default\", bounce: false },\n});\n\nfunction Badge({\n  className,\n  variant,\n  bounce,\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : \"span\";\n  return <Comp data-slot=\"badge\" className={cn(badgeVariants({ variant, bounce }), className)} {...props} />;\n}\n\nexport { Badge, badgeVariants };\n",
       "type": "registry:ui"
     }
   ],

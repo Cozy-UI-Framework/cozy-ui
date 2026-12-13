@@ -2,9 +2,9 @@
 
 The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/game-menu/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/game-menu/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/game-menu`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-menu`
 
 ### Usage
 
@@ -49,7 +49,7 @@ const settings: GameSetting[] = [
 | settingsLayout | `"auto" \| "tabs" \| "list"` | `"auto"` | auto: tabs from 640 px wide, a list below. |
 | labels | `Partial<GameMenuLabels>` | `English` | settings, back, cancel, sure, menu. |
 
-Built on Cozy Dialog, Slider, Switch, Select, Tabs and Toggle Group, so every control keeps its keyboard support.
+Built on Goozz Dialog, Slider, Switch, Select, Tabs and Toggle Group, so every control keeps its keyboard support.
 
 Focus goes to the first button on open, to Cancel in a confirm step and to Back in settings; the menu always reopens on the main view.
 
@@ -92,9 +92,9 @@ export default function Demo() {
     <div className="grid w-full gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setOpen(true)}>Pause</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]">or press Escape</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">or press Escape</span>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
       <GameMenu
         open={open}
         onOpenChange={setOpen}
@@ -312,9 +312,9 @@ function GameMenu<T = unknown>({
       const min = s.min ?? 0, max = s.max ?? 100;
       const n = typeof v === "number" ? v : min;
       control = (
-        <div className="cz-gamemenu__slider">
+        <div className="gz-gamemenu__slider">
           <Slider min={min} max={max} step={s.step ?? 1} value={[n]} onValueChange={([x]) => set(x)} aria-labelledby={labelId} />
-          <output className="cz-gamemenu__value" aria-hidden>{formatValue ? formatValue(s, n) : n}</output>
+          <output className="gz-gamemenu__value" aria-hidden>{formatValue ? formatValue(s, n) : n}</output>
         </div>
       );
     } else if (s.type === "switch") {
@@ -322,24 +322,24 @@ function GameMenu<T = unknown>({
     } else if (s.type === "select") {
       control = (
         <Select value={typeof v === "string" ? v : undefined} onValueChange={set}>
-          <SelectTrigger aria-labelledby={labelId} className="cz-gamemenu__select"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-labelledby={labelId} className="gz-gamemenu__select"><SelectValue /></SelectTrigger>
           <SelectContent>{(s.options ?? []).map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
         </Select>
       );
     } else {
       control = (
-        <ToggleGroup type="single" value={typeof v === "string" ? v : ""} onValueChange={(x) => { if (x) set(x); }} aria-labelledby={labelId} className="cz-gamemenu__segments">
+        <ToggleGroup type="single" value={typeof v === "string" ? v : ""} onValueChange={(x) => { if (x) set(x); }} aria-labelledby={labelId} className="gz-gamemenu__segments">
           {(s.options ?? []).map((o) => <ToggleGroupItem key={o.value} value={o.value}>{o.label}</ToggleGroupItem>)}
         </ToggleGroup>
       );
     }
     return (
-      <div key={s.id} className="cz-gamemenu__row" data-type={s.type}>
-        <div className="cz-gamemenu__info">
-          <span id={labelId} className="cz-gamemenu__label">{s.label}</span>
-          {s.description && <span className="cz-gamemenu__desc">{s.description}</span>}
+      <div key={s.id} className="gz-gamemenu__row" data-type={s.type}>
+        <div className="gz-gamemenu__info">
+          <span id={labelId} className="gz-gamemenu__label">{s.label}</span>
+          {s.description && <span className="gz-gamemenu__desc">{s.description}</span>}
         </div>
-        <div className="cz-gamemenu__control">{control}</div>
+        <div className="gz-gamemenu__control">{control}</div>
       </div>
     );
   };
@@ -347,12 +347,12 @@ function GameMenu<T = unknown>({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
-        <DialogOverlay className="cz-gamemenu__overlay" />
+        <DialogOverlay className="gz-gamemenu__overlay" />
         <DialogPrimitive.Content
           data-slot="game-menu"
           data-view={asking ? "confirm" : view}
           tabIndex={-1}
-          className={cn("cz-dialog cz-gamemenu", className)}
+          className={cn("gz-dialog gz-gamemenu", className)}
           onOpenAutoFocus={(e) => { e.preventDefault(); focusIn(listRef.current, "button:not([aria-disabled=true])"); }}
           onEscapeKeyDown={(e) => {
             if (asking) { e.preventDefault(); setAsking(null); }
@@ -360,38 +360,38 @@ function GameMenu<T = unknown>({
           }}
         >
           {asking ? (
-            <div className="cz-gamemenu__confirm">
-              <DialogTitle className="cz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
-              <DialogDescription className="cz-sr-only">{asking.label}</DialogDescription>
-              <div className="cz-gamemenu__buttons">
+            <div className="gz-gamemenu__confirm">
+              <DialogTitle className="gz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
+              <DialogDescription className="gz-sr-only">{asking.label}</DialogDescription>
+              <div className="gz-gamemenu__buttons">
                 <Button ref={cancelRef} variant="secondary" size="lg" onClick={() => setAsking(null)}>{L.cancel}</Button>
                 <Button variant={asking.destructive ? "destructive" : "default"} size="lg" onClick={() => { const id = asking.id; setAsking(null); onAction?.(id); }}>{asking.label}</Button>
               </div>
             </div>
           ) : view === "settings" ? (
-            <div className="cz-gamemenu__settings">
-              <div className="cz-gamemenu__bar">
+            <div className="gz-gamemenu__settings">
+              <div className="gz-gamemenu__bar">
                 <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
                   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </Button>
-                <DialogTitle className="cz-gamemenu__title">{L.settings}</DialogTitle>
+                <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
               </div>
-              <DialogDescription className="cz-sr-only">{title}</DialogDescription>
+              <DialogDescription className="gz-sr-only">{title}</DialogDescription>
               {tabs && sections.length > 1 ? (
-                <Tabs value={activeTab} onValueChange={setTab} className="cz-gamemenu__tabs">
+                <Tabs value={activeTab} onValueChange={setTab} className="gz-gamemenu__tabs">
                   <TabsList aria-label={L.settings}>
                     {sections.map(([name]) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
                   </TabsList>
                   {sections.map(([name, list]) => (
-                    <TabsContent key={name} value={name} className="cz-gamemenu__panel">{list.map(row)}</TabsContent>
+                    <TabsContent key={name} value={name} className="gz-gamemenu__panel">{list.map(row)}</TabsContent>
                   ))}
                 </Tabs>
               ) : (
-                <div className="cz-gamemenu__sections">
+                <div className="gz-gamemenu__sections">
                   {sections.map(([name, list]) => (
-                    <section key={name} className="cz-gamemenu__section" aria-label={name}>
-                      {sections.length > 1 && <h3 className="cz-gamemenu__heading">{name}</h3>}
-                      <div className="cz-gamemenu__panel">{list.map(row)}</div>
+                    <section key={name} className="gz-gamemenu__section" aria-label={name}>
+                      {sections.length > 1 && <h3 className="gz-gamemenu__heading">{name}</h3>}
+                      <div className="gz-gamemenu__panel">{list.map(row)}</div>
                     </section>
                   ))}
                 </div>
@@ -399,11 +399,11 @@ function GameMenu<T = unknown>({
             </div>
           ) : (
             <>
-              <div className="cz-gamemenu__head">
-                <DialogTitle className="cz-gamemenu__title">{title}</DialogTitle>
-                {description != null ? <DialogDescription className="cz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="cz-sr-only">{L.menu}</DialogDescription>}
+              <div className="gz-gamemenu__head">
+                <DialogTitle className="gz-gamemenu__title">{title}</DialogTitle>
+                {description != null ? <DialogDescription className="gz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="gz-sr-only">{L.menu}</DialogDescription>}
               </div>
-              <div ref={listRef} className="cz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
+              <div ref={listRef} className="gz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
                 {all.map((it) => (
                   <Button
                     key={it.id}
@@ -412,11 +412,11 @@ function GameMenu<T = unknown>({
                     variant={it.destructive ? "destructive" : it.id === primaryId ? "default" : "secondary"}
                     aria-disabled={it.disabled || undefined}
                     data-id={it.id}
-                    className="cz-gamemenu__item"
+                    className="gz-gamemenu__item"
                     onClick={() => pick(it)}
                   >
-                    {it.icon != null && <span className="cz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
-                    <span className="cz-gamemenu__text">
+                    {it.icon != null && <span className="gz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
+                    <span className="gz-gamemenu__text">
                       {it.label}
                       {it.hint && <small>{it.hint}</small>}
                     </span>
@@ -435,6 +435,6 @@ export { GameMenu };
 export type { GameMenuProps };
 ```
 
-npm: `import { GameMenu } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { GameMenu } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { GameMenuItem, GameSettingOption, GameSetting } from "@0xtrou/cozy-ui"`
+Types: `import type { GameMenuItem, GameSettingOption, GameSetting } from "@0xtrou/goozz-ui"`

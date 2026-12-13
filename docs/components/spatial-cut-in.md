@@ -1,16 +1,16 @@
 # Spatial Cut In
 
-3D Cozy cut-in, the .cz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.
+3D cut-in, the .gz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-cut-in/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-cut-in/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-cut-in`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-cut-in`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialCutIn, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialCutIn, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -39,7 +39,7 @@ import { SpatialClock, SpatialCutIn, SpatialProvider } from "@0xtrou/cozy-ui/spa
 | material | `"plastic" \| "glass"` | `inherits data-material` | Override surface material. The cut-in is the same under both: the rule has no glass version. |
 | id | `string` | – | The name of the piece in the scene. |
 
-Carried from `.cz-cutin*`: the band (120cqw wide, 26u tall, tilted 6 degrees from the left and the reverse from the right), the outline of 1.1u above and below it, the wall of 1.4u under it, the streaks in its fill (35% of the surface top), the tone's fill and wall, the title at 9u in the display text, the portrait slot at 19u and the gaps of the text column.
+Carried from `.gz-cutin*`: the band (120cqw wide, 26u tall, tilted 6 degrees from the left and the reverse from the right), the outline of 1.1u above and below it, the wall of 1.4u under it, the streaks in its fill (35% of the surface top), the tone's fill and wall, the title at 9u in the display text, the portrait slot at 19u and the gaps of the text column.
 
 The motion is `cutInState` of the moment module, the 2D function copied and held to it: the band slides across by the offset, the title by its own shift, the portrait tilts, and the cut-in is gone once it has left.
 
@@ -47,14 +47,14 @@ A 3D band is rotated about its centre rather than skewed: the same angle, so the
 
 Approximations: a badge row is as tall as its font size (2.6u) and is centred over the title, since a badge sizes itself; the badges keep their own size, not the 2.6u of the 2D. The portrait is whatever node is given, drawn at its own size in the 19u slot.
 
-A live cut-in is a status on the mirror (its title as the note), as the 2D one is a status region while it is not drawn in a CozyFrame.
+A live cut-in is a status on the mirror (its title as the note), as the 2D one is a status region while it is not drawn in a GoozzFrame.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { SpatialBadge, SpatialClock, SpatialCutIn, SpatialSlider } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The slider counts hundredths of a second: 0 to 2 s. */
 const HUNDREDTHS = 200;
@@ -68,7 +68,7 @@ export default function SpatialCutInDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-cut-in-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialClock time={time}>
         <SpatialCutIn
@@ -86,7 +86,7 @@ export default function SpatialCutInDemo() {
 ### Source (spatial/components/spatial-cut-in.tsx)
 
 ```tsx
-// The cut-in of a game moment (.cz-cutin in components.css, drawn in 2D by src/components/ui/cut-in.tsx): a banner
+// The cut-in of a game moment (.gz-cutin in components.css, drawn in 2D by src/components/ui/cut-in.tsx): a banner
 // band tilted across the view, with a wall under it, streaks in it, a portrait slot, the badges and a big title. It
 // slides in from one side, holds, and slides out, as cutInState (moment-state.ts) says from its clock. One painted
 // band and its pieces on a moment layer; used alone it stands its own layer in front of the camera.
@@ -96,14 +96,14 @@ import { cssColorText } from "../css";
 import { cutInPlaneHeight, paintCutInBand } from "../cut-in-paint";
 import { CUT_IN_BAND, CUT_IN_BORDER, CUT_IN_CONTENT, CUT_IN_DEFAULT, CUT_IN_SPEED_LINES, CUT_IN_TEXT, CUT_IN_TITLE_SHIFT_U, CUT_IN_TONE, cutInBandCentre, cutInSkewDeg, cutInTextLeft, type CutInSide, type CutInTone } from "../cut-in-state";
 import { cutInState } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialNote } from "../input";
 import { SPATIAL_PLANE_GAP } from "../surface";
 import { useSpatialMeasure } from "../text";
 import { speedLinesStreak, speedLinesTime, SPEED_LINES_DEFAULT } from "../speed-lines-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { BADGE } from "../badge-state";
 import { SpatialDisplayText } from "./spatial-display-text";
 
@@ -131,19 +131,19 @@ export type SpatialCutInProps = {
   /** Multiplies the size unit u (the heights and the text; the band's width is the view's). Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
 
 type Motion = ReturnType<typeof cutInState>;
 
-/** .cz-badge line-height 1.4 (its text sits on that line). */
+/** .gz-badge line-height 1.4 (its text sits on that line). */
 const BADGE_LINE = 1.4;
 
 function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFAULT.y, title, badges, portrait, scale = 1, material, id }: Omit<SpatialCutInProps, "at" | "hold" | "slideIn" | "slideOut"> & { s: Motion; t: number; at: number }) {
   const frame = useSpatialMomentFrame();
-  const { read, tokens, px } = useCozySpatialTheme(material);
+  const { read, tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   useSpatialNote(id ?? "cut-in", "status", title);
   const u = frame.u * scale;
@@ -154,7 +154,7 @@ function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFA
   const wallColour = cssColorText(CUT_IN_TONE[tone].wall, read);
   const outline = cssColorText(CUT_IN_BORDER, read);
   const streakColour = cssColorText(CUT_IN_SPEED_LINES, read);
-  if (!fill || !wallColour || !outline || !streakColour) throw new Error("Cozy Spatial: a cut-in colour cannot be read");
+  if (!fill || !wallColour || !outline || !streakColour) throw new Error("Goozz Spatial: a cut-in colour cannot be read");
 
   const streaks = React.useMemo(() => speedLinesStreak(SPEED_LINES_DEFAULT.streak, speedLinesTime(t, at)), [t, at]);
   const bandWidth = CUT_IN_BAND.width * frame.u;
@@ -173,7 +173,7 @@ function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFA
   const hasPortrait = portrait !== undefined && portrait !== null && portrait !== false;
   const titleSize = CUT_IN_TEXT.titleU * u;
   const titleBox = measure(title, { size: titleSize, weight: 900, lineHeight: 0.95 });
-  // A badge keeps its own font (--cz-font-size-sm); the group scales it to the 2D row (2.6u of font), so its row is
+  // A badge keeps its own font (--gz-font-size-sm); the group scales it to the 2D row (2.6u of font), so its row is
   // its line of text and its padding at that scale.
   const badgeScale = (CUT_IN_TEXT.badgesU * u) / tokens.font.sizeSm;
   const badgeRow = badges ? badgeScale * (tokens.font.sizeSm * BADGE_LINE + 2 * BADGE.padY) : 0;
@@ -222,4 +222,4 @@ function SpatialCutIn({ title, badges, portrait, tone = "primary", side = "left"
 export { SpatialCutIn };
 ```
 
-npm: `import { SpatialCutIn } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialCutIn } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

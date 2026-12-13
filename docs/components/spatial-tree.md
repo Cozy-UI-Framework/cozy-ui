@@ -1,16 +1,16 @@
 # Spatial Tree
 
-A cozy tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.
+A snug tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-tree/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-tree/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-tree`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tree`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialTree } from "@0xtrou/cozy-ui/spatial"
+import { SpatialTree } from "@0xtrou/goozz-ui/spatial"
 
 <Canvas shadows camera={{ position: [0, 3, 8], fov: 38 }}>
   <ambientLight intensity={0.6} />
@@ -35,7 +35,7 @@ The three tones wrap: tone 3 is tone 0, and -1 is tone 2. Each tone is a differe
 
 With sway 0 the tree needs no clock and nothing re-renders. Only a tree with sway above 0 reads time.
 
-Inside a video, pass t or wrap the scene in SpatialClock: a CozyFrame's time does not cross a Canvas.
+Inside a video, pass t or wrap the scene in SpatialClock: a GoozzFrame's time does not cross a Canvas.
 
 Under prefers-reduced-motion a swaying tree without t stands still.
 
@@ -84,12 +84,12 @@ export default function SpatialTreeDemo() {
 ### Source (spatial/components/spatial-tree.tsx)
 
 ```tsx
-// The round, cozy tree of Cozy Spatial: a short trunk under a round crown in three greens of the palette. It takes its
+// The round, snug tree of Goozz Spatial: a short trunk under a round crown in three greens of the palette. It takes its
 // colours from treePaint and its materials from the kit, and it decides no colour or shape of its own. With sway 0 it
 // reads no clock and stands still; with sway it rocks as a function of time (t, else the nearest SpatialClock, else the
 // live clock), so a frame of a video draws the same tree. Not on the a11y mirror (decorative), plastic only.
 import * as React from "react";
-import { useCozySpatialColors } from "../theme";
+import { useGoozzSpatialColors } from "../theme";
 import { SpatialLitMaterial, SpatialUnlitMaterial } from "../materials";
 import { treePaint } from "../prop-look";
 import { useSpatialTime } from "../clock";
@@ -109,7 +109,7 @@ export type SpatialTreeProps = {
 };
 
 function SpatialTree({ t, position = [0, 0, 0], scale = 1, tone = 0, sway = 0, shadow = true }: SpatialTreeProps) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const paint = React.useMemo(() => treePaint(colors, tone), [colors, tone]);
   const time = useSpatialTime(t, { active: sway > 0 });
   const rock = sway > 0 ? Math.sin(time * 1.3 + position[0] * 0.7) * sway : 0;
@@ -141,4 +141,4 @@ function SpatialTree({ t, position = [0, 0, 0], scale = 1, tone = 0, sway = 0, s
 export { SpatialTree };
 ```
 
-npm: `import { SpatialTree } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialTree } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

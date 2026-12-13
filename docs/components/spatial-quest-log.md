@@ -1,16 +1,16 @@
 # Spatial Quest Log
 
-3D Cozy quest log: the player's quests. The Active tab holds the quests in progress and the ones complete and waiting to be claimed; the Completed tab holds the claimed and the failed ones. Press a quest to see its details: who gave it, its objectives with their bars, its rewards, its time left. Claim pays a complete quest, Track pins it for the HUD, and Abandon asks first, in a dialog, before it removes the quest. The game owns every quest and its status; the log draws them and reports what the player did.
+3D quest log: the player's quests. The Active tab holds the quests in progress and the ones complete and waiting to be claimed; the Completed tab holds the claimed and the failed ones. Press a quest to see its details: who gave it, its objectives with their bars, its rewards, its time left. Claim pays a complete quest, Track pins it for the HUD, and Abandon asks first, in a dialog, before it removes the quest. The game owns every quest and its status; the log draws them and reports what the player did.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-quest-log/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-quest-log/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-quest-log`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-quest-log`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -54,7 +54,7 @@ On the SpatialA11yMirror the quests are a `list` named "Quest log" of listitems,
 ```tsx
 import * as React from "react";
 import { SpatialQuestLog, type SpatialQuest } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { CURRENCIES } from "@/docs/examples/economy-data";
@@ -76,7 +76,7 @@ export default function SpatialQuestLogDemo() {
   const update = (id: string, change: Partial<SpatialQuest>) => setQuests((list) => list.map((q) => (q.id === id ? { ...q, ...change } : q)));
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <MeasuredBoard distance={1.5}>
       <SpatialQuestLog
         id="demo-quests"
@@ -99,7 +99,7 @@ export default function SpatialQuestLogDemo() {
 ### Source (spatial/components/spatial-quest-log.tsx)
 
 ```tsx
-// The kit's quest log with real depth (.cz-quests in components.css, glass.css; drawn in 2D by
+// The kit's quest log with real depth (.gz-quests in components.css, glass.css; drawn in 2D by
 // src/components/ui/quest-log.tsx): a journal with Active and Completed tabs, a list of quests (each with its status and a
 // bar of how far it has got), and a details panel for the one picked: its giver, what it asks (each objective with a bar),
 // its rewards as reward chips, its time left, and its buttons. Claim pays a complete quest; Track pins it for the HUD;
@@ -110,7 +110,7 @@ import * as React from "react";
 import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialList } from "../list";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialProgress } from "./spatial-progress";
 import { SpatialRewardChip, type RewardChipCurrency } from "../reward-chip";
 import type { Reward } from "../reward-state";
@@ -124,7 +124,7 @@ import {
   QUEST_LOG_LABELS, type QuestSpatialLabels, type QuestSpatialStatus, type QuestSpatialTab, fill, objectiveDone, questFraction, questsOn, statusWord, summaryText, timeLeftText,
 } from "../quest-log-state";
 import { formatDuration } from "../game-time";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One goal inside a quest, as the 2D QuestObjective is. */
 export type SpatialQuestObjective = { id: string; label: string; current: number; target: number };
@@ -168,7 +168,7 @@ export type SpatialQuestLogProps<T = unknown> = {
   onAbandon?: (quest: SpatialQuest<T>) => void;
   /** Override built-in text for translation. */
   labels?: Partial<QuestSpatialLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -186,7 +186,7 @@ const LOG = { width: 360, row: 60, gap: 8, bar: 10, chip: 36 } as const;
 /** One row of the list: its title, its status or summary, and a bar of how far it has got. */
 function QuestRow<T>({ id, q, selected, labels, onPick, label: _label }: { id: string; q: SpatialQuest<T>; selected: boolean; labels: QuestSpatialLabels; onPick: () => void; /** The quest's title, as the row is named for the proofs. */ label: string }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const item = useSpatialGroup(`${id}-item`, q.title, "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: q.title, onPress: onPick });
@@ -233,11 +233,11 @@ function Details<T>({
   onTrack?: (tracked: boolean) => void;
   onAbandon?: () => void;
   top: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   distance?: number;
 }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const pad = tokens.space["3"];
@@ -318,7 +318,7 @@ function AbandonDialog({ id, title, labels, onConfirm, x, y, distance }: { id: s
 /** The confirm and the keep buttons of the abandon dialog, in its flow. */
 function AbandonButtons({ id, labels, onConfirm, onCancel }: { id: string; labels: QuestSpatialLabels; onConfirm: () => void; onCancel: () => void }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!flow) return null;
   const w = 120;
   const h = BUTTON.minHeight.sm;
@@ -332,7 +332,7 @@ function AbandonButtons({ id, labels, onConfirm, onCancel }: { id: string; label
 }
 
 /**
- * 3D Cozy quest log: the journal of the player's quests, Active and Completed, with the details of the one picked.
+ * 3D quest log: the journal of the player's quests, Active and Completed, with the details of the one picked.
  */
 function SpatialQuestLog<T = unknown>({
   id,
@@ -356,7 +356,7 @@ function SpatialQuestLog<T = unknown>({
   lift = 0,
   distance,
 }: SpatialQuestLogProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: QuestSpatialLabels = { ...QUEST_LOG_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -453,6 +453,6 @@ function TrackerLine({ text, y }: { text: string; y: number }) {
 export { SpatialQuestLog };
 ```
 
-npm: `import { SpatialQuestLog } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialQuestObjective, SpatialQuest } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialQuestObjective, SpatialQuest } from "@0xtrou/goozz-ui/spatial"`

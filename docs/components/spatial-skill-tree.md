@@ -2,15 +2,15 @@
 
 The 2D skill tree on the kit's surfaces: nodes on a grid (small, notable and keystone), lines between them lit when the prerequisite has a rank, a bar with the points, the branches and Reset all, and a details panel for the chosen node with its rank button, Refund, what it does and what it needs. Drag the stage to pan it and wheel over it to zoom about the pointer, or use the zoom buttons. Enter learns the focused node; the arrows walk the nodes.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-skill-tree/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-skill-tree/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-skill-tree`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-tree`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -69,7 +69,7 @@ The chosen node is named on the mirror as the 2D node is ('Name, rank r of m, st
 import * as React from "react";
 import { SpatialSkillTree, type SpatialSkillBranch, type SpatialSkillNode } from "@/spatial";
 import { spentPoints } from "@/spatial/skill-tree-state";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Fish, Grain, Pumpkin, Sprout, Sun, Tools, Tree } from "@/docs/art";
 import { Gem, Lantern, StrawHat, WateringCan } from "@/docs/art/game";
@@ -106,7 +106,7 @@ export default function SpatialSkillTreeDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <group position={FRAME.position} scale={FRAME.scale}>
         <SpatialSkillTree
           id="demo-skill-tree"
@@ -142,7 +142,7 @@ export default function SpatialSkillTreeDemo() {
 ### Source (spatial/components/spatial-skill-tree.tsx)
 
 ```tsx
-// The kit's skill tree with real depth (.cz-skill in components.css, drawn in 2D by src/components/ui/skill-tree.tsx): a bar
+// The kit's skill tree with real depth (.gz-skill in components.css, drawn in 2D by src/components/ui/skill-tree.tsx): a bar
 // of points, the branches and Reset all; a stage of nodes on a grid with the lines between them (lit when the prerequisite
 // has a rank); and a details panel for the chosen node (its rank button, Refund, what it does, what it needs), beside the
 // stage on a wide tree and under it on a narrow one. The stage is panned by a drag, with navigation held so the camera does
@@ -152,14 +152,14 @@ export default function SpatialSkillTreeDemo() {
 import * as React from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import type { CozySpatialMaterial, SpatialTone } from "../material";
+import type { GoozzSpatialMaterial, SpatialTone } from "../material";
 import { SpatialGroupContext, useOptionalSpatialContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialWindow } from "../window";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialIcon } from "../icon";
 import { SpatialGlyph } from "../glyph";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import {
   SKILL_TREE,
   SKILL_TREE_ZOOM_GLYPHS,
@@ -216,7 +216,7 @@ type Point = { x: number; y: number };
 
 /** The tones a branch's colour can be, as the kit names them, in the 2D default order. */
 const BRANCH_TONES: SpatialTone[] = ["primary", "success", "info", "secondary"];
-/** The gap between the bar, the stage and the details, in design px (.cz-skill { gap: 12px }). */
+/** The gap between the bar, the stage and the details, in design px (.gz-skill { gap: 12px }). */
 const GAP = SKILL_TREE.gap;
 /** The bar of points, the legend and Reset all, in design px. */
 const BAR = 36;
@@ -281,14 +281,14 @@ function SkillStage({
   branches?: Record<string, SpatialSkillBranch>;
   branchKeys: string[];
   level?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   labels: Labels;
   onView: (next: View) => void;
   onPick: (n: SpatialSkillNode<unknown>) => void;
   onLearn: (n: SpatialSkillNode<unknown>) => void;
   group: { id: string };
 }) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const gl = useThree((state) => state.gl);
   const spatial = useOptionalSpatialContext();
   const groupRef = React.useRef<THREE.Group>(null);
@@ -429,7 +429,7 @@ function StageContent({
   onFit: () => void;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const unit = px(1);
@@ -506,7 +506,7 @@ function StageContent({
 /** One zoom key: a control of the mirror named as the 2D key is; the key is its hit area, the glyph is drawn on the column. */
 function ZoomKey({ id, label, disabled, box, onPress }: { id: string; label: string; disabled: boolean; box: SpatialBox; onPress: () => void }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled, onPress });
   if (!frame) return null;
   const unit = px(1);
@@ -534,10 +534,10 @@ function ZoomKey({ id, label, disabled, box, onPress }: { id: string; label: str
 /** How far a node's name stands off the stage, in design px: over the lines that run through its label, which lie 0.2 px up. */
 const NAME_LIFT = 6;
 
-/** The zoom keys of the stage (.cz-skill__zoom): a column of three 40px keys in a raised block at the top right, each a glyph of the 2D tree. */
+/** The zoom keys of the stage (.gz-skill__zoom): a column of three 40px keys in a raised block at the top right, each a glyph of the 2D tree. */
 function ZoomControls({ stageW, keys }: { stageW: number; keys: { id: string; key: keyof typeof SKILL_TREE_ZOOM_GLYPHS; label: string; disabled: boolean; size: number; onPress: () => void }[] }) {
   const frame = useSpatialFrame();
-  const { px, colors } = useCozySpatialTheme();
+  const { px, colors } = useGoozzSpatialTheme();
   if (!frame) return null;
   const unit = px(1);
   const key = SKILL_TREE.zoomButton;
@@ -590,7 +590,7 @@ function SkillNodeFace({
   measure: ReturnType<typeof useSpatialMeasure>;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const status = statusOf(node, ranks, level);
   const max = maxRankOf(node);
   const rank = Math.min(ranks[node.id] ?? 0, max);
@@ -665,10 +665,10 @@ function SkillBar({
   reset?: () => void;
   resetDisabled: boolean;
   labels: Labels;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const unit = px(1);
@@ -734,10 +734,10 @@ function SkillPanel({
   close: () => void;
   labels: Labels;
   requires: { id: string; name: string; met: boolean }[];
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const at = frame.place({ x, y, width, height }, 0);
   return (
@@ -770,10 +770,10 @@ function SkillDetails({
   refund: () => void;
   close: () => void;
   requires: { id: string; name: string; met: boolean }[];
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const unit = px(1);
@@ -901,14 +901,14 @@ export type SpatialSkillTreeProps<T = unknown> = {
   labels?: SpatialSkillTreeLabels;
   /** Accessible name of the tree. Default "Skill tree". */
   label?: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
 };
 
 /**
- * 3D Cozy skill tree: a bar of points, the branches and Reset all; a stage of nodes and their lines, panned by a drag and
+ * 3D skill tree: a bar of points, the branches and Reset all; a stage of nodes and their lines, panned by a drag and
  * zoomed about the pointer; and the details of the chosen node, beside the stage on a wide tree and under it on a narrow one.
  */
 function SpatialSkillTree<T = unknown>({
@@ -940,7 +940,7 @@ function SpatialSkillTree<T = unknown>({
 }: SpatialSkillTreeProps<T>) {
   const L: Labels = { ...LABELS, ...labelsProp };
   const groupId = id ?? `spatial-skill-tree-${React.useId()}`;
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const [innerRanks, setInnerRanks] = React.useState<Record<string, number>>(defaultRanks ?? {});
   const ranksControlled = ranksProp !== undefined;
   const ranks = ranksProp ?? innerRanks;
@@ -1148,6 +1148,6 @@ function StageFrame({ y, width, height, children }: { y: number; width: number; 
 export { SpatialSkillTree };
 ```
 
-npm: `import { SpatialSkillTree } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSkillTree } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialSkillNode, SpatialSkillTreeChange, SpatialSkillBranch } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialSkillNode, SpatialSkillTreeChange, SpatialSkillBranch } from "@0xtrou/goozz-ui/spatial"`

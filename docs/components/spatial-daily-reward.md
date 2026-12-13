@@ -1,16 +1,16 @@
 # Spatial Daily Reward
 
-3D Cozy daily reward calendar, the .cz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.
+3D daily reward calendar, the .gz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-daily-reward/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-daily-reward/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-daily-reward`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-daily-reward`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -48,7 +48,7 @@ import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/
 | box / lift | `SpatialBox / number` | – | Where the calendar stands in the frame around it, in design px; how far it stands off the face. Default: the whole frame. |
 | position / rotation / scale | `[x, y, z] / [x, y, z] / number` | `[0, 0, 0] / [0, 0, 0] / 1` | Where the calendar's centre stands, in metres, how it is turned, and its scale. |
 
-Built from the numbers of the 2D `.cz-daily`: the panel's padding and gap, the grid's gap and the tile's minimum height (108 px, 132 px in a wide calendar, the container query's one row), the day, title, streak, status and pill sizes, all held in `daily-reward-state.ts` and the stylesheet by the test.
+Built from the numbers of the 2D `.gz-daily`: the panel's padding and gap, the grid's gap and the tile's minimum height (108 px, 132 px in a wide calendar, the container query's one row), the day, title, streak, status and pill sizes, all held in `daily-reward-state.ts` and the stylesheet by the test.
 
 The grid places its days as CSS grid auto-placement does: a big day spans two columns, and a span that does not fit the row starts the next one. A wide calendar is one row of every slot; a narrow one is four columns.
 
@@ -63,7 +63,7 @@ Not a `SpatialList`: the calendar is seven to thirty days that never scroll, so 
 ```tsx
 import * as React from "react";
 import { SpatialDailyReward, type SpatialDailyRewardDay } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { Coin } from "@/docs/art";
 import { Gem, Hoe } from "@/docs/art/game";
 import { fitStage } from "@/docs/spatial/stage-fit";
@@ -97,7 +97,7 @@ export default function SpatialDailyRewardDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDailyReward
         id="demo-daily"
         days={DAYS}
@@ -130,7 +130,7 @@ export default function SpatialDailyRewardDemo() {
 ### Source (spatial/components/spatial-daily-reward.tsx)
 
 ```tsx
-// The kit's daily reward calendar with real depth (.cz-daily in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The kit's daily reward calendar with real depth (.gz-daily in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by DailyReward in src/components/ui/daily-reward.tsx): N days of rewards as tiles that are claimed, today, missed or upcoming,
 // a streak, a countdown to the next reward and the Claim button for today. The game owns the clock and the claim rules: this
 // draws the board and reports the tap. The arithmetic and the rule's words are in daily-reward-state.ts.
@@ -145,10 +145,10 @@ import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type Spati
 import { centredFrame } from "../frame";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { SpatialButton } from "./spatial-button";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import {
   DAILY_RULE,
   DEFAULT_DAILY_LABELS,
@@ -204,7 +204,7 @@ export type SpatialDailyRewardProps<T = unknown> = {
   bare?: boolean;
   /** Override built-in text for translation. */
   labels?: Partial<DailyRewardLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Where the calendar stands in the frame around it, in design px. Default: the whole frame. */
   box?: SpatialBox;
   /** How far it stands off the face it is on, in design px, when `box` places it. */
@@ -238,12 +238,12 @@ type DayFaceProps<T> = {
   pressed: boolean;
   focused: boolean;
   handlers?: ReturnType<typeof useSpatialControl>["pointerHandlers"];
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 function DayFace<T>({ day, state, big, reward, currencies, rightLabels, box, claimable, hovered, pressed, focused, handlers, material }: DayFaceProps<T>) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const pad = DAILY_RULE.tilePadY;
@@ -346,7 +346,7 @@ function SpatialDailyReward<T = unknown>({
   currencies = {}, columns, bare = false, labels: labelsProp, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
 }: SpatialDailyRewardProps<T>) {
   const parent = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: DailyRewardLabels = { ...DEFAULT_DAILY_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-daily-reward-${React.useId()}`;
@@ -496,7 +496,7 @@ function SpatialDailyGrid<T>({
   canClaim: boolean;
   currencies: Record<string, Currency>;
   labels: DailyRewardLabels;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onClaim: (day: SpatialDailyRewardDay<T>) => void;
 }) {
   return (
@@ -534,9 +534,9 @@ function BarLine({ id, y, height, width, pad, claimable, claimLabel, onClaim, st
   onClaim: () => void;
   statusText: string;
   timer: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   useSpatialNote(`${id}-bar`, timer ? "timer" : "status", statusText);
   const statusStyle = style(DAILY_RULE.statusPx, DAILY_RULE.statusWeight, tokens.font.lineHeight);
   return (
@@ -554,6 +554,6 @@ function BarLine({ id, y, height, width, pad, claimable, claimLabel, onClaim, st
 export { SpatialDailyReward };
 ```
 
-npm: `import { SpatialDailyReward } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialDailyReward } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialDailyRewardDay } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialDailyRewardDay } from "@0xtrou/goozz-ui/spatial"`

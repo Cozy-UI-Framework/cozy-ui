@@ -1,0 +1,159 @@
+var e=`import * as React from "react";
+import {
+  GameShell,
+  GameShellHud,
+  GameShellOverlay,
+  GameShellPanel,
+  GameShellStage,
+  useGameShell,
+} from "@/components/ui/game-shell";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Inventory } from "@/components/ui/inventory";
+import { ItemInfo } from "@/components/ui/item-info";
+import type { GameItem } from "@/components/ui/game-core";
+import { BAG, ITEMS } from "./game-data";
+
+function ShellStatusBadge() {
+  const { layers, isMobile } = useGameShell();
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge variant="secondary">{isMobile ? "Mobile sheet" : "Desktop dock"}</Badge>
+      <Badge variant={layers.length ? "primary" : "outline"}>
+        Layers: {layers.length ? layers.map((l) => l.id).join(" → ") : "stage active"}
+      </Badge>
+    </div>
+  );
+}
+
+export default function Demo() {
+  const [bag, setBag] = React.useState(BAG);
+  const [bagOpen, setBagOpen] = React.useState(false);
+  const [inspected, setInspected] = React.useState<GameItem | null>(null);
+  const [stageClicks, setStageClicks] = React.useState(0);
+  const [events, setEvents] = React.useState<string[]>(["Stage ready. Open Inventory, pick an item, then press Escape twice."]);
+
+  const log = React.useCallback((msg: string) => {
+    setEvents((prev) => [msg, ...prev].slice(0, 5));
+  }, []);
+
+  return (
+    <div className="grid w-full gap-3">
+      <GameShell
+        onStageFocus={() => log("Focus returned to stage (gameplay input active)")}
+        onLayersChange={(layers) => log(layers.length ? \`Stack: [\${layers.map((l) => l.id).join(" → ")}]\` : "All layers closed")}
+      >
+        <GameShellStage
+          label="Cloudvale meadow stage"
+          onClick={() => {
+            setStageClicks((c) => c + 1);
+            log(\`Stage tap #\${stageClicks + 1}\`);
+          }}
+        >
+          <div
+            className="flex h-full min-h-[520px] flex-col items-center justify-center gap-3 p-6 text-center"
+            style={{
+              background:
+                "radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--gz-reward) 24%, var(--gz-page-sky)), var(--gz-page))",
+            }}
+          >
+            <div className="text-xl font-bold">Playable Stage</div>
+            <p className="max-w-sm text-sm text-[var(--gz-text-muted)]">
+              Click or tap anywhere here to verify scene input passes through empty HUD space. Taps received:{" "}
+              <strong>{stageClicks}</strong>
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button variant="default" onClick={(e) => { e.stopPropagation(); setBagOpen(true); }}>
+                Open Inventory
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setBagOpen(true);
+                  setInspected(ITEMS.gem);
+                }}
+              >
+                Open Inventory + Item Info
+              </Button>
+            </div>
+          </div>
+        </GameShellStage>
+
+        <GameShellHud position="top">
+          <ShellStatusBadge />
+          <div className="flex items-center gap-2">
+            <Button size="sm" variant="reward" onClick={() => setBagOpen((o) => !o)}>
+              {bagOpen ? "Hide Bag" : "Bag"}
+            </Button>
+          </div>
+        </GameShellHud>
+
+        <GameShellHud position="bottom">
+          <Badge variant="outline">Tip: Escape closes 1 layer at a time</Badge>
+        </GameShellHud>
+
+        <GameShellPanel
+          layerId="inventory"
+          open={bagOpen}
+          onOpenChange={(open) => {
+            setBagOpen(open);
+            if (!open) setInspected(null);
+          }}
+          title="Backpack"
+          description="Pick any item to inspect it in a stacked overlay."
+        >
+          <Inventory
+            items={bag}
+            onItemsChange={setBag}
+            slots={18}
+            columns={3}
+            onSelect={(item) => {
+              if (item) {
+                setInspected(item);
+                log(\`Opened Item Info for \${item.name}\`);
+              }
+            }}
+          />
+        </GameShellPanel>
+
+        <GameShellOverlay
+          layerId="item-info"
+          open={!!inspected}
+          onOpenChange={(open) => {
+            if (!open) setInspected(null);
+          }}
+          title={inspected?.name ?? "Item details"}
+          description="Press Escape or tap outside to close only this layer."
+          size="sm"
+        >
+          {inspected && (
+            <ItemInfo
+              item={inspected}
+              variant="panel"
+              actions={[
+                {
+                  id: "use",
+                  label: "Use",
+                  variant: "reward",
+                  onSelect: (it) => {
+                    log(\`Used \${it.name}\`);
+                    setInspected(null);
+                  },
+                },
+              ]}
+            />
+          )}
+        </GameShellOverlay>
+      </GameShell>
+
+      <div className="rounded-xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-3 text-xs text-[var(--gz-text-muted)]" aria-live="polite">
+        <div className="mb-1 font-semibold text-[var(--gz-text)]">Callback &amp; focus log</div>
+        {events.map((line, i) => (
+          <div key={i}>{line}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+`;export{e as default};

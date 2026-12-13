@@ -2,9 +2,9 @@
 
 A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/toggle-group/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/toggle-group/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/toggle-group`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/toggle-group`
 
 ### Usage
 
@@ -46,16 +46,16 @@ import { ToggleGroup as ToggleGroupPrimitive, Toggle as TogglePrimitive } from "
 import { cn } from "@/lib/utils";
 
 function Toggle({ className, ...props }: React.ComponentProps<typeof TogglePrimitive.Root>) {
-  return <TogglePrimitive.Root data-slot="toggle" className={cn("cz-toggle", className)} {...props} />;
+  return <TogglePrimitive.Root data-slot="toggle" className={cn("gz-toggle", className)} {...props} />;
 }
 function ToggleGroup({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Root>) {
-  return <ToggleGroupPrimitive.Root data-slot="toggle-group" className={cn("cz-toggle-group", className)} {...props} />;
+  return <ToggleGroupPrimitive.Root data-slot="toggle-group" className={cn("gz-toggle-group", className)} {...props} />;
 }
 function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
-  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn("cz-toggle", className)} {...props} />;
+  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn("gz-toggle", className)} {...props} />;
 }
 
 export { Toggle, ToggleGroup, ToggleGroupItem };
 ```
 
-npm: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

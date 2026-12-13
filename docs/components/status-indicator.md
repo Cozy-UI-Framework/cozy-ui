@@ -2,9 +2,9 @@
 
 Glowing jewel status lamp and pill for live telemetry, valves, servers and simulation nodes. Uses distinct shapes alongside colour so states never rely on hue alone.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/status-indicator/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/status-indicator/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/status-indicator`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/status-indicator`
 
 ### Usage
 
@@ -23,7 +23,7 @@ import { StatusIndicator } from "@/components/ui/status-indicator"
 |---|---|---|---|
 | status | `"online" \| "idle" \| "pending" \| "warning" \| "error" \| "offline"` | – | State hue, lamp geometry (circle, diamond, square, spinner) and default label. |
 | label | `ReactNode` | `status label` | Custom text next to the lamp. |
-| variant | `"pill" \| "inline" \| "dot"` | `"pill"` | Framed Cozy pill, bare inline row or compact status lamp. |
+| variant | `"pill" \| "inline" \| "dot"` | `"pill"` | Framed Goozz pill, bare inline row or compact status lamp. |
 | pulse | `boolean` | `auto` | Subtle ambient ring pulse on active states (stops under prefers-reduced-motion). |
 | entityId / selected | `string / boolean` | – | Highlights when matching SelectionProvider's selectedId. |
 
@@ -60,7 +60,7 @@ export default function Demo() {
         <StatusIndicator variant="dot" status="error" label="Error dot" />
       </div>
 
-      <div className="grid gap-3 rounded-2xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-4">
+      <div className="grid gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <strong className="text-sm">Standardized control states</strong>
           <div className="flex flex-wrap gap-1.5">
@@ -160,13 +160,13 @@ function StatusIndicator({
       data-selected={isSelected || undefined}
       role="status"
       aria-label={variant === "dot" && typeof text === "string" ? text : undefined}
-      className={cn("cz-status", `cz-status--${status}`, `cz-status--${variant}`, className)}
+      className={cn("gz-status", `gz-status--${status}`, `gz-status--${variant}`, className)}
       {...props}
     >
-      <span className="cz-status__lamp" aria-hidden>
-        {status === "pending" && <span className="cz-status__spin" />}
+      <span className="gz-status__lamp" aria-hidden>
+        {status === "pending" && <span className="gz-status__spin" />}
       </span>
-      {variant !== "dot" && <span className="cz-status__label">{text}</span>}
+      {variant !== "dot" && <span className="gz-status__label">{text}</span>}
     </span>
   );
 }
@@ -174,6 +174,6 @@ function StatusIndicator({
 export { StatusIndicator, DEFAULT_STATUS_LABELS };
 ```
 
-npm: `import { StatusIndicator, DEFAULT_STATUS_LABELS } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { StatusIndicator, DEFAULT_STATUS_LABELS } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { StatusKind } from "@0xtrou/cozy-ui"`
+Types: `import type { StatusKind } from "@0xtrou/goozz-ui"`

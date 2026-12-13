@@ -2,9 +2,9 @@
 
 A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/quest-log/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/quest-log/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/quest-log`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/quest-log`
 
 ### Usage
 
@@ -93,7 +93,7 @@ export default function QuestLogDemo() {
         <Button size="sm" variant="secondary" onClick={advance}>Work on Planting season</Button>
         <Button size="sm" variant="outline" onClick={() => setQuests(makeQuests())}>Reset</Button>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Select a quest, track it, claim the finished one."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Select a quest, track it, claim the finished one."}</p>
     </div>
   );
 }
@@ -220,7 +220,7 @@ function Bar({ value, target, label, labels }: { value: number; target: number; 
   const v = Math.max(0, Math.min(target, value));
   return (
     <span
-      className="cz-quests__bar"
+      className="gz-quests__bar"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
@@ -228,7 +228,7 @@ function Bar({ value, target, label, labels }: { value: number; target: number; 
       aria-valuenow={v}
       aria-valuetext={fill(labels.progress, { current: v, target })}
     >
-      <span className="cz-quests__bar-fill" style={{ width: `${target > 0 ? (v / target) * 100 : 100}%` }} />
+      <span className="gz-quests__bar-fill" style={{ width: `${target > 0 ? (v / target) * 100 : 100}%` }} />
     </span>
   );
 }
@@ -236,15 +236,15 @@ function Bar({ value, target, label, labels }: { value: number; target: number; 
 function Pin(props: React.ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="currentColor" stroke="var(--cz-outline)" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="12" cy="10" r="2.4" fill="var(--cz-surface-top)" />
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="currentColor" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="12" cy="10" r="2.4" fill="var(--gz-surface-top)" />
     </svg>
   );
 }
 
 function Giver({ giver, fallback }: { giver?: Quest["giver"]; fallback: string }) {
   return (
-    <span className="cz-quests__giver" aria-hidden>
+    <span className="gz-quests__giver" aria-hidden>
       {giver?.icon != null ? <GameIcon icon={giver.icon} alt="" /> : <span>{(giver?.name ?? fallback).charAt(0).toUpperCase()}</span>}
     </span>
   );
@@ -337,25 +337,25 @@ function QuestLog<T = unknown>({
       <li key={q.id}>
         <button
           type="button"
-          className="cz-quests__row"
+          className="gz-quests__row"
           data-status={q.status}
           data-selected={current?.id === q.id || undefined}
           aria-current={current?.id === q.id ? "true" : undefined}
           onClick={() => select(q)}
         >
           <Giver giver={q.giver} fallback={q.title} />
-          <span className="cz-quests__row-main">
-            <span className="cz-quests__row-title">{q.title}</span>
-            <span className="cz-quests__row-sub">
+          <span className="gz-quests__row-main">
+            <span className="gz-quests__row-title">{q.title}</span>
+            <span className="gz-quests__row-sub">
               {q.category && <span>{q.category}</span>}
               <span>{fill(L.summary, { done: doneCount, total: q.objectives.length })}</span>
               {t && <span data-late={(q.endsAt ?? 0) <= now || undefined}>{t}</span>}
             </span>
-            <span className="cz-quests__row-bar" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
+            <span className="gz-quests__row-bar" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
           </span>
-          <span className="cz-quests__row-tags">
-            {q.tracked && isOpen(q) && <Pin className="cz-quests__pin" />}
-            {status && <span className="cz-quests__tag" data-status={q.status}>{status}</span>}
+          <span className="gz-quests__row-tags">
+            {q.tracked && isOpen(q) && <Pin className="gz-quests__pin" />}
+            {status && <span className="gz-quests__tag" data-status={q.status}>{status}</span>}
           </span>
         </button>
       </li>
@@ -363,55 +363,55 @@ function QuestLog<T = unknown>({
   };
 
   const list = (items: Quest<T>[]) =>
-    items.length ? <ul className="cz-quests__list">{items.map(row)}</ul> : <p className="cz-quests__empty">{L.empty}</p>;
+    items.length ? <ul className="gz-quests__list">{items.map(row)}</ul> : <p className="gz-quests__empty">{L.empty}</p>;
 
   const detail = (q: Quest<T>) => {
     const t = q.status === "active" || q.status === "complete" ? timeText(q) : null;
     const rewards = q.rewards ?? [];
     return (
-      <div className="cz-quests__detail-body" key={q.id}>
-        <button type="button" className="cz-quests__back" onClick={() => select(null)}>
+      <div className="gz-quests__detail-body" key={q.id}>
+        <button type="button" className="gz-quests__back" onClick={() => select(null)}>
           <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
           {L.back}
         </button>
-        <header className="cz-quests__head">
+        <header className="gz-quests__head">
           <Giver giver={q.giver} fallback={q.title} />
-          <div className="cz-quests__titles">
+          <div className="gz-quests__titles">
             <h3>{q.title}</h3>
             <p>
               {q.category && <span>{q.category}</span>}
               {q.giver && <span>{L.from} {q.giver.name}</span>}
             </p>
           </div>
-          {q.status !== "active" && <span className="cz-quests__tag" data-status={q.status}>{q.status === "complete" ? L.ready : q.status === "failed" ? L.failed : L.claimed}</span>}
+          {q.status !== "active" && <span className="gz-quests__tag" data-status={q.status}>{q.status === "complete" ? L.ready : q.status === "failed" ? L.failed : L.claimed}</span>}
         </header>
-        {q.description != null && <div className="cz-quests__desc">{q.description}</div>}
-        <section className="cz-quests__section" aria-labelledby={`${uid}-${q.id}-obj`}>
+        {q.description != null && <div className="gz-quests__desc">{q.description}</div>}
+        <section className="gz-quests__section" aria-labelledby={`${uid}-${q.id}-obj`}>
           <h4 id={`${uid}-${q.id}-obj`}>{L.objectives}</h4>
-          <ul className="cz-quests__objectives">
+          <ul className="gz-quests__objectives">
             {q.objectives.map((o) => (
               <li key={o.id} data-done={objDone(o) || undefined}>
-                <span className="cz-quests__check" aria-hidden>{objDone(o) && <CheckGlyph />}</span>
-                <span className="cz-quests__objective">{o.label}</span>
-                <span className="cz-quests__count">{Math.min(o.current, o.target)} / {o.target}</span>
+                <span className="gz-quests__check" aria-hidden>{objDone(o) && <CheckGlyph />}</span>
+                <span className="gz-quests__objective">{o.label}</span>
+                <span className="gz-quests__count">{Math.min(o.current, o.target)} / {o.target}</span>
                 <Bar value={o.current} target={o.target} label={typeof o.label === "string" ? o.label : o.id} labels={L} />
               </li>
             ))}
           </ul>
         </section>
         {rewards.length > 0 && (
-          <section className="cz-quests__section" aria-labelledby={`${uid}-${q.id}-rwd`}>
+          <section className="gz-quests__section" aria-labelledby={`${uid}-${q.id}-rwd`}>
             <h4 id={`${uid}-${q.id}-rwd`}>{L.rewards}</h4>
             <RewardList rewards={rewards} currencies={currencies} />
           </section>
         )}
-        {t && <p className="cz-quests__time" data-late={(q.endsAt ?? 0) <= now || undefined} role="timer" aria-live="off">{t}</p>}
-        {q.endsAt == null && isOpen(q) && <p className="cz-quests__time" data-muted>{L.noLimit}</p>}
-        <div className="cz-quests__actions">
+        {t && <p className="gz-quests__time" data-late={(q.endsAt ?? 0) <= now || undefined} role="timer" aria-live="off">{t}</p>}
+        {q.endsAt == null && isOpen(q) && <p className="gz-quests__time" data-muted>{L.noLimit}</p>}
+        <div className="gz-quests__actions">
           {q.status === "complete" && onClaim && <Button variant="reward" onClick={() => onClaim(q)}>{L.claim}</Button>}
           {isOpen(q) && onTrack && (
             <Button variant="secondary" aria-pressed={!!q.tracked} onClick={() => onTrack(q, !q.tracked)}>
-              <Pin className="cz-quests__btn-pin" />{q.tracked ? L.tracking : L.track}
+              <Pin className="gz-quests__btn-pin" />{q.tracked ? L.tracking : L.track}
             </Button>
           )}
           {q.status === "active" && onAbandon && <Button variant="outline" onClick={() => setConfirm(q)}>{L.abandon}</Button>}
@@ -426,23 +426,23 @@ function QuestLog<T = unknown>({
       data-slot="quest-log"
       role="region"
       aria-label={L.log}
-      className={cn("cz-quests", className)}
+      className={cn("gz-quests", className)}
       style={{ "--q-h": typeof height === "number" ? `${height}px` : height, ...style } as React.CSSProperties}
       {...props}
     >
-      <div className="cz-quests__layout" data-detail={current ? "" : undefined}>
-      <div className="cz-quests__list-pane">
-      <Tabs value={filter} onValueChange={(v) => setFilter(v as "active" | "completed")} className="cz-quests__tabs-root">
-        <TabsList className="cz-quests__tabs">
-          <TabsTrigger value="active">{L.active}<span className="cz-quests__count-pill">{open.length}</span></TabsTrigger>
-          <TabsTrigger value="completed">{L.completed}<span className="cz-quests__count-pill">{done.length}</span></TabsTrigger>
+      <div className="gz-quests__layout" data-detail={current ? "" : undefined}>
+      <div className="gz-quests__list-pane">
+      <Tabs value={filter} onValueChange={(v) => setFilter(v as "active" | "completed")} className="gz-quests__tabs-root">
+        <TabsList className="gz-quests__tabs">
+          <TabsTrigger value="active">{L.active}<span className="gz-quests__count-pill">{open.length}</span></TabsTrigger>
+          <TabsTrigger value="completed">{L.completed}<span className="gz-quests__count-pill">{done.length}</span></TabsTrigger>
         </TabsList>
-        <TabsContent value="active" className="cz-quests__scroll">{list(open)}</TabsContent>
-        <TabsContent value="completed" className="cz-quests__scroll">{list(done)}</TabsContent>
+        <TabsContent value="active" className="gz-quests__scroll">{list(open)}</TabsContent>
+        <TabsContent value="completed" className="gz-quests__scroll">{list(done)}</TabsContent>
       </Tabs>
       </div>
-      <section className="cz-quests__detail" data-empty={!current || undefined} aria-live="polite">
-        {current ? detail(current) : <p className="cz-quests__placeholder">{L.pick}</p>}
+      <section className="gz-quests__detail" data-empty={!current || undefined} aria-live="polite">
+        {current ? detail(current) : <p className="gz-quests__placeholder">{L.pick}</p>}
       </section>
       </div>
       <Dialog open={confirm != null} onOpenChange={(o) => !o && setConfirm(null)}>
@@ -481,32 +481,32 @@ function QuestTracker<T = unknown>({ quests, max = 3, onSelect, showObjectives =
   const list = quests.filter((q) => q.tracked && isOpen(q)).slice(0, max);
   if (!list.length) return null;
   return (
-    <div data-slot="quest-tracker" role="region" aria-label={L.tracker} className={cn("cz-qtrack", className)} {...props}>
-      {title != null && <div className="cz-qtrack__title">{title}</div>}
-      <ul className="cz-qtrack__list">
+    <div data-slot="quest-tracker" role="region" aria-label={L.tracker} className={cn("gz-qtrack", className)} {...props}>
+      {title != null && <div className="gz-qtrack__title">{title}</div>}
+      <ul className="gz-qtrack__list">
         {list.map((q) => (
-          <li key={q.id} className="cz-qtrack__quest" data-status={q.status}>
+          <li key={q.id} className="gz-qtrack__quest" data-status={q.status}>
             {onSelect ? (
-              <button type="button" className="cz-qtrack__name" onClick={() => onSelect(q)}>{q.title}</button>
+              <button type="button" className="gz-qtrack__name" onClick={() => onSelect(q)}>{q.title}</button>
             ) : (
-              <span className="cz-qtrack__name">{q.title}</span>
+              <span className="gz-qtrack__name">{q.title}</span>
             )}
             {q.status === "complete" ? (
-              <span className="cz-qtrack__ready">{L.turnIn}</span>
+              <span className="gz-qtrack__ready">{L.turnIn}</span>
             ) : showObjectives ? (
-              <ul className="cz-qtrack__objs">
+              <ul className="gz-qtrack__objs">
                 {q.objectives.map((o) => (
                   <li key={o.id} data-done={objDone(o) || undefined}>
-                    <span className="cz-qtrack__obj-row">
-                      <span className="cz-qtrack__obj">{o.label}</span>
-                      <span className="cz-qtrack__n">{Math.min(o.current, o.target)}/{o.target}</span>
+                    <span className="gz-qtrack__obj-row">
+                      <span className="gz-qtrack__obj">{o.label}</span>
+                      <span className="gz-qtrack__n">{Math.min(o.current, o.target)}/{o.target}</span>
                     </span>
                     <Bar value={o.current} target={o.target} label={typeof o.label === "string" ? o.label : o.id} labels={L} />
                   </li>
                 ))}
               </ul>
             ) : (
-              <span className="cz-qtrack__bar"><Bar value={Math.round(fraction(q) * 100)} target={100} label={q.title} labels={{ ...L, progress: "{current}%" }} /></span>
+              <span className="gz-qtrack__bar"><Bar value={Math.round(fraction(q) * 100)} target={100} label={q.title} labels={{ ...L, progress: "{current}%" }} /></span>
             )}
           </li>
         ))}
@@ -519,6 +519,6 @@ export { QuestLog, QuestTracker };
 export type { QuestLogProps, QuestTrackerProps };
 ```
 
-npm: `import { QuestLog, QuestTracker } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { QuestLog, QuestTracker } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { QuestObjective, QuestStatus, Quest } from "@0xtrou/cozy-ui"`
+Types: `import type { QuestObjective, QuestStatus, Quest } from "@0xtrou/goozz-ui"`

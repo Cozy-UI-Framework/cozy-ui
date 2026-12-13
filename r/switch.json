@@ -8,13 +8,13 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme",
-    "Cozy-UI-Framework/cozy-ui/sound"
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/sound"
   ],
   "files": [
     {
       "path": "src/components/ui/switch.tsx",
-      "content": "import * as React from \"react\";\nimport { Switch as SwitchPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { useOptionalCozySound } from \"./sound\";\n\ntype SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {\n  /** Blocks interaction with a busy indicator while an async action resolves. */\n  pending?: boolean;\n  /** Marks the switch in an error state (danger rim + shake). */\n  error?: boolean | string;\n  /** Play a tactile cue when toggled inside CozySoundProvider (default true). */\n  sound?: boolean;\n};\n\nfunction Switch({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: SwitchProps) {\n  const sfx = useOptionalCozySound();\n  const hasError = Boolean(error);\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      data-pending={pending || undefined}\n      data-error={hasError || undefined}\n      aria-busy={pending || undefined}\n      aria-invalid={hasError || undefined}\n      title={typeof error === \"string\" ? error : props.title}\n      disabled={disabled || pending}\n      onCheckedChange={(checked) => {\n        if (sound) sfx?.play(checked ? \"press\" : \"release\");\n        onCheckedChange?.(checked);\n      }}\n      className={cn(\"cz-switch\", className)}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb data-slot=\"switch-thumb\" className=\"cz-switch__thumb\" />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n",
+      "content": "import * as React from \"react\";\nimport { Switch as SwitchPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { useOptionalGoozzSound } from \"./sound\";\n\ntype SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {\n  /** Blocks interaction with a busy indicator while an async action resolves. */\n  pending?: boolean;\n  /** Marks the switch in an error state (danger rim + shake). */\n  error?: boolean | string;\n  /** Play a tactile cue when toggled inside GoozzSoundProvider (default true). */\n  sound?: boolean;\n};\n\nfunction Switch({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: SwitchProps) {\n  const sfx = useOptionalGoozzSound();\n  const hasError = Boolean(error);\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      data-pending={pending || undefined}\n      data-error={hasError || undefined}\n      aria-busy={pending || undefined}\n      aria-invalid={hasError || undefined}\n      title={typeof error === \"string\" ? error : props.title}\n      disabled={disabled || pending}\n      onCheckedChange={(checked) => {\n        if (sound) sfx?.play(checked ? \"press\" : \"release\");\n        onCheckedChange?.(checked);\n      }}\n      className={cn(\"gz-switch\", className)}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb data-slot=\"switch-thumb\" className=\"gz-switch__thumb\" />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n",
       "type": "registry:ui"
     }
   ],

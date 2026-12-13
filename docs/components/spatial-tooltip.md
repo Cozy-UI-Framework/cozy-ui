@@ -1,16 +1,16 @@
 # Spatial Tooltip
 
-3D Cozy tooltip, the `.cz-tooltip` of the kit with real depth: a little tag in `--cz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`cz-swing`, on `--cz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.
+3D tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-tooltip/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-tooltip/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-tooltip`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tooltip`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialTooltip } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialTooltip } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -27,7 +27,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialTooltip } fro
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | children | `ReactElement` | `required` | The one control the tooltip explains (a SpatialButton, a SpatialCheckbox, ...). It stands where it would without the tooltip. |
-| content | `string` | `required` | What the tooltip says. The tag is as wide as this line, up to 260px (.cz-tooltip max-width); a longer one wraps. Assistive technology reads it as role="tooltip". |
+| content | `string` | `required` | What the tooltip says. The tag is as wide as this line, up to 260px (.gz-tooltip max-width); a longer one wraps. Assistive technology reads it as role="tooltip". |
 | side | `"top" \| "right" \| "bottom" \| "left"` | `"top"` | The side of the control the tag stands on, 6px away (TooltipContent's sideOffset). Where it would leave the frame it is turned to the side that keeps it inside. |
 | open | `boolean` | `uncontrolled` | Opens and closes the tag yourself; leave it out and the pointer and the keyboard do. |
 | defaultOpen | `boolean` | `false` | Whether the tag is open when it first appears. |
@@ -41,7 +41,7 @@ When it opens is the arithmetic of `tooltip-state.ts`, as the 2D tooltip does it
 
 The control tells the tooltip what it is doing through `SpatialTriggerContext`, without knowing what wraps it: every control built on `useSpatialControl` can take a tooltip, and nothing in the control changes.
 
-The text is size-sm on a line 1.4 times its size, in `--cz-tooltip-text`, as `.cz-tooltip` writes it.
+The text is size-sm on a line 1.4 times its size, in `--gz-tooltip-text`, as `.gz-tooltip` writes it.
 
 Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so the tag is a real `role="tooltip"` node for screen readers. While the tag is open the control names it in `aria-describedby` on the mirror, as the 2D trigger does.
 
@@ -49,8 +49,8 @@ Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so the tag is a real `r
 
 ```tsx
 import * as React from "react";
-import { SpatialButton, SpatialCheckbox, SpatialText, SpatialTooltip, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialCheckbox, SpatialText, SpatialTooltip, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of the buttons of the demo, in metres, and the row they stand on. */
 const WIDTH = 0.4;
@@ -59,13 +59,13 @@ const ROW = 0.36;
 const COLUMNS = [-0.6, -0.14, 0.32];
 /** Where the checkbox of the last row stands, in metres. */
 const CHECK = { x: -0.3, y: 0.04, z: 0.02 };
-/** .cz-checkbox: 28px square. */
+/** .gz-checkbox: 28px square. */
 const CHECK_SIDE = 28;
 const WATER = "Water at dawn";
 
-/** A checkbox and its name on one line: .cz-label sets them var(--cz-space-2) apart, centred on the line. */
+/** A checkbox and its name on one line: .gz-label sets them var(--gz-space-2) apart, centred on the line. */
 function WaterRow({ water, onChange }: { water: boolean; onChange: (on: boolean) => void }) {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   // The name begins a gap past the checkbox's right edge; a text given only a position is centred on it.
   const caption = measure(WATER, "small");
@@ -98,7 +98,7 @@ export default function SpatialTooltipDemo() {
       target={[0, 0.3, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* Above the control (the 2D default), open from the start: the tag and its arrow, standing off the console. */}
       <SpatialTooltip content="Save the village" defaultOpen>
         <SpatialButton id="demo-tooltip-save" label="Save" variant="primary" width={WIDTH} position={[COLUMNS[0], ROW, 0.02]} />
@@ -120,7 +120,7 @@ export default function SpatialTooltipDemo() {
 ### Source (spatial/components/spatial-tooltip.tsx)
 
 ```tsx
-// The kit's tooltip (.cz-tooltip in components.css, drawn in 2D by src/components/ui/tooltip.tsx on Radix): a little
+// The kit's tooltip (.gz-tooltip in components.css, drawn in 2D by src/components/ui/tooltip.tsx on Radix): a little
 // tag that swings in beside the control it explains when the pointer rests on the control, or at once when the
 // keyboard reaches it. The board, where it stands, how it comes in and goes out and how it is read are
 // SpatialLayer's, once, from the rule (LAYER_RULE.tooltip); this is the rest: when the tag opens
@@ -128,14 +128,14 @@ export default function SpatialTooltipDemo() {
 // through SpatialTriggerContext without knowing what wraps it.
 import * as React from "react";
 import * as THREE from "three";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialTriggerContext, SpatialTriggerDescribedContext, useSpatialTrigger } from "../input";
 import { mirrorLayerDom } from "../mirror-state";
 import { SPATIAL_HOLDS_TRIGGER, SpatialLayer } from "../layer";
 import { LAYER_RULE } from "../layer-rule";
 import type { SpatialLayerSide } from "../layer-layout";
 import { spatialBorderPx } from "../surface";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { layoutTip, reduceTooltip, TOOLTIP, type TipRow } from "../tooltip-state";
 import { SpatialDimContext } from "../materials";
 import { useOpenState } from "../use-open";
@@ -150,10 +150,10 @@ export type SpatialTooltipProps = {
   /**
    * What the tooltip says. Assistive technology reads it as the control's tooltip. A string is one wrapped line in
    * the kit's tooltip type; rows are lines of a rule's own (a name, a description, a meta line), laid out by
-   * layoutTip, as a tag with a head and details has them (.cz-buffs__tipbody).
+   * layoutTip, as a tag with a head and details has them (.gz-buffs__tipbody).
    */
   content: string | TipRow[];
-  /** The widest the tag may be: .cz-tooltip's 260px, or what a rule gives its own (.cz-buffs__tip: 280px). */
+  /** The widest the tag may be: .gz-tooltip's 260px, or what a rule gives its own (.gz-buffs__tip: 280px). */
   maxWidth?: number;
   /** The side of the control the tag stands on. The 2D default: "top". */
   side?: SpatialLayerSide;
@@ -163,7 +163,7 @@ export type SpatialTooltipProps = {
   /** TooltipProvider's delayDuration: how long the pointer rests on the control before the tag comes in, in ms. */
   delay?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** Runs `effect` when `value` is no longer what it was on the render before, and not on the first one: a tag that starts open is not closed for a pointer that was never there. */
@@ -181,7 +181,7 @@ function useOnChange<T>(value: T, effect: (value: T) => void) {
 function SpatialTooltip({ children, content, maxWidth = TOOLTIP.maxWidth, side = "top", open: controlledOpen, defaultOpen = false, onOpenChange, delay = TOOLTIP.delay, material }: SpatialTooltipProps) {
   // What the control is doing, told through the context it is given below.
   const trigger = useSpatialTrigger();
-  const { tokens, colors } = useCozySpatialTheme(material);
+  const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   // The control's own group: what it draws is what the tag is stood beside.
   const control = React.useRef<THREE.Group>(null);
@@ -210,7 +210,7 @@ function SpatialTooltip({ children, content, maxWidth = TOOLTIP.maxWidth, side =
 
   // ---- how wide the tag is
 
-  // .cz-tooltip: max-width 260px. A line that fits has only its own width round it, inside the border and the padding.
+  // .gz-tooltip: max-width 260px. A line that fits has only its own width round it, inside the border and the padding.
   const { padding } = LAYER_RULE.tooltip;
   const border = spatialBorderPx("tag", colors.isGlass, tokens);
   const round = 2 * border + padding.left + padding.right;
@@ -244,7 +244,7 @@ function SpatialTooltip({ children, content, maxWidth = TOOLTIP.maxWidth, side =
         material={material}
       >
         {typeof content === "string" ? (
-          // .cz-tooltip: size-sm on a line 1.4 times its size, in --cz-tooltip-text (the ink of the tag).
+          // .gz-tooltip: size-sm on a line 1.4 times its size, in --gz-tooltip-text (the ink of the tag).
           <SpatialText variant="tooltip" box={{ x: 0, y: 0, width: width - round, height: text.height }} maxWidth={width - round}>
             {content}
           </SpatialText>
@@ -265,4 +265,4 @@ function SpatialTooltip({ children, content, maxWidth = TOOLTIP.maxWidth, side =
 export { SpatialTooltip };
 ```
 
-npm: `import { SpatialTooltip } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialTooltip } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

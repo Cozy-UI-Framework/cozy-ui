@@ -2,15 +2,15 @@
 
 The 2D pause menu on the kit's dialog board: a column of big buttons (Resume, Settings, Save, Quit), an item with a question asks first, and the settings view holds rows built from data: a slider, a switch, a select or a segmented control, grouped into sections and shown as tabs when they are wide enough. Its open state is the app's. Escape goes back a step, then closes; with escapeToOpen a closed menu opens on Escape.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-game-menu/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-game-menu/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-game-menu`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-menu`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -50,13 +50,13 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@0xtrou/coz
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 
-The board is the kit's SpatialDialog: its look, its place in the view, its bounce in and its drop out, its scrim and its close control are the dialog's, from the rule. The menu is 420px wide, and 680px wide on its settings view, as `.cz-gamemenu` and its settings view write.
+The board is the kit's SpatialDialog: its look, its place in the view, its bounce in and its drop out, its scrim and its close control are the dialog's, from the rule. The menu is 420px wide, and 680px wide on its settings view, as `.gz-gamemenu` and its settings view write.
 
 Carried: the item buttons (56px minimum, 14px apart), the Settings item added at the end, the primary and destructive items, the question step with Cancel and the item's own button (side by side from 480px), the Back button, the rows (a switch on the right of its name, the other controls under it), the sections as headings, and the press and Escape rules of game-menu-state.ts.
 
 The 2D row's two-column layout from 640px is not drawn: the menu's board is 420px, so its rows always stack. The settings view's board is 680px wide, so its rows are as wide as the board allows; the segmented control's segments are the twin's own width.
 
-Not carried yet: the 2D cross-fade of the view changes (the dialog's bounce plays only once, when the menu opens); the 2D `:focus` order between the items is the mirror's, not the browser's; a slider's value text is set in the label's size, not the 2D `.cz-gamemenu__value` size.
+Not carried yet: the 2D cross-fade of the view changes (the dialog's bounce plays only once, when the menu opens); the 2D `:focus` order between the items is the mirror's, not the browser's; a slider's value text is set in the label's size, not the 2D `.gz-gamemenu__value` size.
 
 Not a `SpatialList` in a `SpatialScroller`: the menu is a short set of items (the 2D menu's few entries, with Settings at the end) that stands whole in its board and never scrolls. A game menu that needs to scroll would need a list of its own.
 
@@ -65,7 +65,7 @@ Not a `SpatialList` in a `SpatialScroller`: the menu is a short set of items (th
 ```tsx
 import * as React from "react";
 import { SpatialGameMenu, type SpatialGameMenuItem, type SpatialGameSetting } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ITEMS: SpatialGameMenuItem[] = [
   { id: "resume", label: "Resume", primary: true },
@@ -112,7 +112,7 @@ export default function SpatialGameMenuDemo() {
       target={[0, 0.3, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialGameMenu
         id="demo-game-menu"
         open={open}
@@ -145,7 +145,7 @@ export default function SpatialGameMenuDemo() {
 ### Source (spatial/components/spatial-game-menu.tsx)
 
 ```tsx
-// The kit's pause menu with real depth (.cz-gamemenu in components.css, drawn in 2D by
+// The kit's pause menu with real depth (.gz-gamemenu in components.css, drawn in 2D by
 // src/components/ui/game-menu.tsx): a dialog board over the dimmed game, holding a list of big buttons (Resume,
 // Settings, Save, Quit), a question step (the item's own text, Cancel and the item's button), and a settings view of
 // rows built from data (a slider, a switch, a select or a segmented control), in a list or under tabs. The board is
@@ -164,7 +164,7 @@ import { SpatialSwitch } from "./spatial-switch";
 import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger } from "./spatial-tabs";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 
 /** One item of the menu, as the 2D GameMenuItem carries it. */
 export type SpatialGameMenuItem = {
@@ -209,7 +209,7 @@ export type SpatialGameMenuProps<T = unknown> = {
   settingsId?: string;
   settingsLayout?: "auto" | "tabs" | "list";
   labels?: Partial<GameMenuLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** How far in front of the camera the board stands, in metres: a longer one shows the whole menu on a small view. */
   distance?: number;
   position?: [number, number, number];
@@ -220,9 +220,9 @@ export type SpatialGameMenuProps<T = unknown> = {
 /** The heights of the controls a row holds, in design px: the twins' own (slider 44, select 48, switch 36, segments 40). */
 const CONTROL = { slider: 44, select: 48, switch: 36, segments: 40 } as const;
 const BACK = 36;
-/** The value a slider shows beside it (.cz-gamemenu__value: min-width 3.2em, at the body's size). */
+/** The value a slider shows beside it (.gz-gamemenu__value: min-width 3.2em, at the body's size). */
 const SLIDER_VALUE = 64;
-/** The switch's own box, its right-hand side in a row (.cz-switch: 64 x 36). */
+/** The switch's own box, its right-hand side in a row (.gz-switch: 64 x 36). */
 const SWITCH = { width: 64 } as const;
 
 type View = "main" | "settings";
@@ -430,7 +430,7 @@ function Row<T>({
 }
 
 /**
- * 3D Cozy pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
+ * 3D pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
  * (a slider, a switch, a select or a segmented control, in sections, under tabs when the settings are wide enough).
  */
 function SpatialGameMenu<T = unknown>({
@@ -562,6 +562,6 @@ function SpatialGameMenu<T = unknown>({
 export { SpatialGameMenu };
 ```
 
-npm: `import { SpatialGameMenu } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialGameMenu } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialGameMenuItem, SpatialGameSetting } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialGameMenuItem, SpatialGameSetting } from "@0xtrou/goozz-ui/spatial"`

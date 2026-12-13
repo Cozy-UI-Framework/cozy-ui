@@ -1,16 +1,16 @@
 # Spatial Breadcrumb
 
-3D Cozy breadcrumb, the .cz-breadcrumb of the kit with real depth: links in --cz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.
+3D breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-breadcrumb/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-breadcrumb/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-breadcrumb`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-breadcrumb`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -38,9 +38,9 @@ import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
 | box | `SpatialBox` | – | Where the trail stands in the frame around it (useSpatialFrame), in design px: centred on the box, and wrapped whole pieces to box.width, as flex-wrap: wrap wraps to the container. On its own, box.width is still the room the trail wraps into, and it stands at `position`. |
 | lift | `number` | `0` | How far the trail stands off the face it is on, in design px, when `box` places it. |
 
-Built from the same numbers as the 2D `.cz-breadcrumb`: 6px between neighbours and between wrapped lines, links padded 2px 4px on their own 6px radius, the chevrons 14px, labels at the small type of the kit.
+Built from the same numbers as the 2D `.gz-breadcrumb`: 6px between neighbours and between wrapped lines, links padded 2px 4px on their own 6px radius, the chevrons 14px, labels at the small type of the kit.
 
-A hovered link takes the face its rule gives: `--cz-surface-sunken` in plastic, `--cz-glass-fill` on a capsule under Liquid Glass, and the label from --cz-text-muted to the text's own ink.
+A hovered link takes the face its rule gives: `--gz-surface-sunken` in plastic, `--gz-glass-fill` on a capsule under Liquid Glass, and the label from --gz-text-muted to the text's own ink.
 
 It is a flat piece: it stands on the face it is laid on and casts no board of its own.
 
@@ -51,7 +51,7 @@ On the mirror the page at the end of the trail is a control nothing can activate
 ```tsx
 import * as React from "react";
 import { SpatialBreadcrumb } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The trail the demo walks, root last when the user walks back up it. */
 const TRAIL = [
@@ -98,7 +98,7 @@ export default function SpatialBreadcrumbDemo() {
       target={[0, 0.42, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Trails onWalk={setWhere} />
     </SpatialDemoFrame>
   );
@@ -108,8 +108,8 @@ export default function SpatialBreadcrumbDemo() {
 ### Source (spatial/components/spatial-breadcrumb.tsx)
 
 ```tsx
-// The kit's breadcrumb trail with real depth (.cz-breadcrumb in components.css, drawn in 2D by
-// src/components/ui/breadcrumb.tsx): links in --cz-text-muted, the page at the end in the text's own ink,
+// The kit's breadcrumb trail with real depth (.gz-breadcrumb in components.css, drawn in 2D by
+// src/components/ui/breadcrumb.tsx): links in --gz-text-muted, the page at the end in the text's own ink,
 // the kit's chevron between neighbours, all laid on the gap of 6px the rule keeps and wrapped whole pieces
 // to the lines its flex-wrap: wrap wraps. A link is a control on the mirror (a button, as the 2D one is an
 // anchor); a hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under
@@ -123,7 +123,7 @@ import { BREADCRUMB, breadcrumbLayout, linkHeight, linkWidth, type BreadcrumbPie
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox, type SpatialSurfaceFrame } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { spatialChoiceState } from "../state";
-import { useCozySpatialTheme, type CozySpatialMaterial } from "../theme";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 
 export type SpatialBreadcrumbProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
@@ -135,7 +135,7 @@ export type SpatialBreadcrumbProps = {
   /** The page the user is on: the last crumb, which no press leaves. */
   page: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -149,7 +149,7 @@ export type SpatialBreadcrumbProps = {
   lift?: number;
 };
 
-/** One link of the trail, as .cz-breadcrumb__link draws it: a label at small size in --cz-text-muted on
+/** One link of the trail, as .gz-breadcrumb__link draws it: a label at small size in --gz-text-muted on
  * nothing at all; hovered, the sunken face of the rule — or the clear fill on a capsule under Liquid Glass —
  * and the label in the text's own ink. */
 function BreadcrumbLink({
@@ -163,9 +163,9 @@ function BreadcrumbLink({
   label: string;
   onPress?: () => void;
   box?: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
-  const { px, tokens, colors } = useCozySpatialTheme(material);
+  const { px, tokens, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const { state, pointerHandlers } = useSpatialControl({ id, label, onPress });
   if (!frame || !box) return null;
@@ -174,8 +174,8 @@ function BreadcrumbLink({
   const glass = colors.isGlass;
   return (
     <group position={frame.place(box)}>
-      {/* At rest the link is its label alone (.cz-breadcrumb__link: background: none); hovered, the face the
-          rule gives it: --cz-surface-sunken in plastic, --cz-glass-fill on a capsule under glass. The face
+      {/* At rest the link is its label alone (.gz-breadcrumb__link: background: none); hovered, the face the
+          rule gives it: --gz-surface-sunken in plastic, --gz-glass-fill on a capsule under glass. The face
           keeps its rest state: the rule brightens and sinks nothing here, it paints and unpaints the face. */}
       <SpatialSurface
         size={[box.width * px(1), box.height * px(1)]}
@@ -202,7 +202,7 @@ function BreadcrumbLink({
   );
 }
 
-/** The page at the end of the trail, as .cz-breadcrumb__page draws it: the label in the text's own ink, on
+/** The page at the end of the trail, as .gz-breadcrumb__page draws it: the label in the text's own ink, on
  * nothing at all, and on the mirror a disabled control that announces it as the page the user is on — the 2D
  * span's aria-disabled="true" aria-current="page". Nothing activates it, as nothing activates the page the user
  * is on. */
@@ -217,7 +217,7 @@ function BreadcrumbPage({ id, label, box }: { id: string; label: string; box?: S
 }
 
 /**
- * 3D Cozy breadcrumb, the .cz-breadcrumb of the kit with real depth: the trail of links behind the page,
+ * 3D breadcrumb, the .gz-breadcrumb of the kit with real depth: the trail of links behind the page,
  * the kit's chevron between neighbours, wrapped whole pieces when its room is narrow.
  */
 function SpatialBreadcrumb({
@@ -233,7 +233,7 @@ function SpatialBreadcrumb({
   lift = 0,
 }: SpatialBreadcrumbProps) {
   const trailId = id ?? `spatial-breadcrumb-${React.useId()}`;
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   // The trail reads as one set under its name (the 2D nav's aria-label).
   const group = useSpatialGroup(trailId, label, "navigation");
@@ -274,7 +274,7 @@ function SpatialBreadcrumb({
         <SpatialGroupContext.Provider value={group}>
           {laid.pieces.map((piece: BreadcrumbPiece, at) => {
             if (piece.kind === "sep") {
-              // .cz-breadcrumb__sep: the kit's chevron, role="presentation" aria-hidden in the 2D one.
+              // .gz-breadcrumb__sep: the kit's chevron, role="presentation" aria-hidden in the 2D one.
               return <SpatialGlyph key={`sep-${at}`} glyph="chevron" size={BREADCRUMB.sep} tone="muted" at={{ x: piece.box.x + piece.box.width / 2, y: piece.box.y + piece.box.height / 2 }} material={material} />;
             }
             if (piece.kind === "page") {
@@ -292,4 +292,4 @@ function SpatialBreadcrumb({
 export { SpatialBreadcrumb };
 ```
 
-npm: `import { SpatialBreadcrumb } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialBreadcrumb } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

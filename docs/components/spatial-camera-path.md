@@ -2,15 +2,15 @@
 
 A keyframed camera as a kit piece. Each key says where the camera stands, what it looks at and how wide it sees at time `at`; between keys all three ease with the kit's in-out curve. A portrait canvas pulls the camera back 1.55 times and adds 14 degrees of field of view, and shake impulses add a short wobble. The camera is a function of time alone, so the same frame always draws the same shot. It renders nothing: it assigns the canvas camera on every render, so the orbit controls must be off while it runs.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-camera-path/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-camera-path/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-camera-path`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-camera-path`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/cozy-ui/spatial"
+import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/goozz-ui/spatial"
 
 const KEYS: CameraKey[] = [
   { at: 0, position: [-3.4, 1.3, 3.2], target: [0, 0.6, -0.5], fov: 42 },
@@ -52,7 +52,7 @@ portrait: "auto" reads the canvas: taller than wide is a portrait frame.
 
 The pure arithmetic is cameraAt, cameraShake, cameraPortrait and cameraFrame. They are exported and usable in a video composition or a test.
 
-To drive it from a video frame give t={frame / fps}, or wrap the scene in <SpatialClock time={frame / fps}>. A CozyFrame around the <Canvas> does not reach inside it: React context does not cross the canvas, which is why t and SpatialClock exist.
+To drive it from a video frame give t={frame / fps}, or wrap the scene in <SpatialClock time={frame / fps}>. A GoozzFrame around the <Canvas> does not reach inside it: React context does not cross the canvas, which is why t and SpatialClock exist.
 
 Under prefers-reduced-motion without t it rests on the last shot.
 
@@ -138,7 +138,7 @@ export default function GroveDemo() {
 ### Source (spatial/components/spatial-camera-path.tsx)
 
 ```tsx
-// The keyframed camera of Cozy Spatial: keys of position, target and field of view, eased in time, with a portrait
+// The keyframed camera of Goozz Spatial: keys of position, target and field of view, eased in time, with a portrait
 // pull-back and shake impulses. It takes its time from t, else the nearest SpatialClock, else the live clock, and
 // assigns the canvas camera on every render; it renders nothing. So it needs the orbit controls off while it is
 // enabled (SpatialOrbitControls enabled={false}), or the two fight over the camera. enabled={false} leaves the camera
@@ -188,4 +188,4 @@ function SpatialCameraPath({ keys, t, shakes, portrait = "auto", enabled = true,
 export { SpatialCameraPath };
 ```
 
-npm: `import { SpatialCameraPath } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialCameraPath } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

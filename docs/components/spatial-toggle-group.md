@@ -1,16 +1,16 @@
 # Spatial Toggle Group
 
-3D Cozy toggle group, the .cz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.
+3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-toggle-group/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-toggle-group/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-toggle-group`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toggle-group`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGroupItem } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGroupItem } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -31,14 +31,14 @@ import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGr
 | SpatialToggleGroup: type | `"single" \| "multiple"` | `"single"` | "single" chooses one segment, and pressing it again clears the choice, as the 2D group does; "multiple" toggles each segment. |
 | SpatialToggleGroup: value / defaultValue | `string \| string[]` | `""` | The chosen segment, or the chosen segments for "multiple". Controlled with `value`, kept by the group with `defaultValue`. |
 | SpatialToggleGroup: onValueChange | `(value: string \| string[]) => void` | – | Called with the choice as the group now holds it: a string for "single", an array for "multiple", as the 2D group reports it. |
-| SpatialToggleGroup: gap | `number` | `0.015` | Space between two segments in scene units. Default: the --cz-space-1 gap of .cz-toggle-group. |
+| SpatialToggleGroup: gap | `number` | `0.015` | Space between two segments in scene units. Default: the --gz-space-1 gap of .gz-toggle-group. |
 | SpatialToggleGroup: disabled | `boolean` | `false` | Disables every segment of the group. |
 | SpatialToggleGroup: material / position / rotation / scale / id / children | `` | – | As every Spatial control takes them. Children are SpatialToggleGroupItem elements; the group measures their labels and lays them out. |
 | SpatialToggleGroupItem: value | `string` | `required` | What the segment is worth to the group. |
-| SpatialToggleGroupItem: label | `string` | `required` | The text of the segment, set at .cz-toggle size (the small type of the kit). |
-| SpatialToggleGroupItem: disabled | `boolean` | `false` | Disables this segment alone: it dims to 0.5 (.cz-toggle:disabled), where the other controls keep 0.55. |
+| SpatialToggleGroupItem: label | `string` | `required` | The text of the segment, set at .gz-toggle size (the small type of the kit). |
+| SpatialToggleGroupItem: disabled | `boolean` | `false` | Disables this segment alone: it dims to 0.5 (.gz-toggle:disabled), where the other controls keep 0.55. |
 
-Built from the same numbers as the 2D `.cz-toggle-group` and `.cz-toggle`: a tray with 4px around its keys and 4px more below, and keys 40px tall inside a 2px outline, standing 4px on the outline (5px hovered). A chosen key is pressed into the tray, 1px thick, with the shadows of a well and the `--cz-reward` face.
+Built from the same numbers as the 2D `.gz-toggle-group` and `.gz-toggle`: a tray with 4px around its keys and 4px more below, and keys 40px tall inside a 2px outline, standing 4px on the outline (5px hovered). A chosen key is pressed into the tray, 1px thick, with the shadows of a well and the `--gz-reward` face.
 
 The group measures its labels in the kit's font and gives each key the width it needs, never less than a touch target (44px). A label is never squeezed sideways.
 
@@ -51,7 +51,7 @@ Mount `<SpatialA11yMirror />` inside `<SpatialProvider>`: one choice is a real `
 ```tsx
 import * as React from "react";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function ToggleRows({ range, layers, disabled, onRange, onLayers }: { range: string; layers: string[]; disabled: boolean; onRange: (value: string) => void; onLayers: (value: string[]) => void }) {
   // Two trays, one under the other: one choice, then several
@@ -93,7 +93,7 @@ export default function SpatialToggleGroupDemo() {
       target={[0, 0.42, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <ToggleRows range={range} layers={layers} disabled={disabled} onRange={setRange} onLayers={setLayers} />
     </SpatialDemoFrame>
   );
@@ -105,9 +105,9 @@ export default function SpatialToggleGroupDemo() {
 ```tsx
 import * as React from "react";
 import { fitText } from "../layout";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialGroup, useSpatialToggle } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { GLASS_INSET } from "../paint";
 import { SpatialSurface, useSpatialFrame } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
@@ -126,11 +126,11 @@ export type SpatialToggleGroupProps = {
   onValueChange?: (value: string | string[]) => void;
   disabled?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  /** Space between two items in scene units (meters). Default: the --cz-space-1 gap of .cz-toggle-group. */
+  /** Space between two items in scene units (meters). Default: the --gz-space-1 gap of .gz-toggle-group. */
   gap?: number;
   /** SpatialToggleGroupItem elements. */
   children: React.ReactNode;
@@ -138,14 +138,14 @@ export type SpatialToggleGroupProps = {
 
 export type SpatialToggleGroupItemProps = {
   value: string;
-  /** Text of the segment, set at .cz-toggle size. */
+  /** Text of the segment, set at .gz-toggle size. */
   label: string;
   disabled?: boolean;
   /** Where the group places the item, in design px from the top-left corner of the tray. The group sets it. */
   box?: { x: number; y: number; width: number; height: number };
 };
 
-/** .cz-toggle: 40px tall and at least --cz-size-touch wide, 12px padding; .cz-toggle-group keeps 4px around it and 4px more below. */
+/** .gz-toggle: 40px tall and at least --gz-size-touch wide, 12px padding; .gz-toggle-group keeps 4px around it and 4px more below. */
 const TOGGLE = { height: 40, wall: 4, wallHover: 5, wallOn: 1 } as const;
 
 type Group = {
@@ -154,7 +154,7 @@ type Group = {
   toggle: (value: string) => void;
   disabled: boolean;
   role: "radio" | "toggle";
-  material: CozySpatialMaterial | undefined;
+  material: GoozzSpatialMaterial | undefined;
 };
 const ToggleGroupContext = React.createContext<Group | null>(null);
 
@@ -163,8 +163,8 @@ const toList = (value: string | string[] | undefined): string[] | undefined =>
   value === undefined ? undefined : Array.isArray(value) ? value : value === "" ? [] : [value];
 
 /**
- * 3D Cozy toggle group, the .cz-toggle-group of the kit with real depth: a sunken tray of segments, each a
- * small block that sits pressed in the tray (--cz-reward) while it is the one chosen. Under Liquid Glass the
+ * 3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of segments, each a
+ * small block that sits pressed in the tray (--gz-reward) while it is the one chosen. Under Liquid Glass the
  * tray is a strip of tinted glass and a chosen segment a clear drop. Items are SpatialToggleGroupItem
  * children; the group measures their labels and lays them out.
  */
@@ -183,7 +183,7 @@ function SpatialToggleGroup({
   gap,
   children,
 }: SpatialToggleGroupProps) {
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const [selected, setSelected] = useSpatialValue(toList(value), toList(defaultValue) ?? [], (next) =>
     onValueChange?.(type === "single" ? next[0] ?? "" : next),
@@ -226,7 +226,7 @@ function SpatialToggleGroup({
         material={material}
         relief={glass ? "flat" : "sunken"}
         finish={glass ? "button" : "plain"}
-        // glass.css, .cz-toggle-group: inset 0 2px 6px rgb(0 0 0 / 0.1) in place of the well.
+        // glass.css, .gz-toggle-group: inset 0 2px 6px rgb(0 0 0 / 0.1) in place of the well.
         glassShade={GLASS_INSET.tray}
         radius={glass ? tokens.radius.full : tokens.radius.lg}
         position={position}
@@ -242,14 +242,14 @@ function SpatialToggleGroup({
 }
 
 /**
- * One segment of a SpatialToggleGroup, the .cz-toggle of the kit with real depth: a small block standing on the
- * tray, pressed in and turned --cz-reward while it is chosen. Press it with the pointer, a touch, a controller
+ * One segment of a SpatialToggleGroup, the .gz-toggle of the kit with real depth: a small block standing on the
+ * tray, pressed in and turned --gz-reward while it is chosen. Press it with the pointer, a touch, a controller
  * ray, or Enter and Space on its SpatialA11yMirror button.
  */
 function SpatialToggleGroupItem({ value, label, disabled = false, box }: SpatialToggleGroupItemProps) {
   const group = React.useContext(ToggleGroupContext);
   const frame = useSpatialFrame();
-  const { tokens, px, colors } = useCozySpatialTheme(group?.material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(group?.material);
   const measure = useSpatialMeasure();
   const on = Boolean(group?.selected.includes(value));
   const off = disabled || Boolean(group?.disabled);
@@ -266,7 +266,7 @@ function SpatialToggleGroupItem({ value, label, disabled = false, box }: Spatial
   if (!frame || !box) return null;
   const visual = spatialChoiceState(state, { disabled: off, hover: true });
   const glass = colors.isGlass && !off;
-  // .cz-toggle stands 4px on its outline, 5px while hovered; chosen, it is 1px deep.
+  // .gz-toggle stands 4px on its outline, 5px while hovered; chosen, it is 1px deep.
   const depth = on ? TOGGLE.wallOn : visual === "hover" ? TOGGLE.wallHover : TOGGLE.wall;
   const padX = tokens.space["3"];
   const text = measure(label, "small");
@@ -287,13 +287,13 @@ function SpatialToggleGroupItem({ value, label, disabled = false, box }: Spatial
         wall={colors.outline}
         border={tokens.border.thin}
         radius={glass ? tokens.radius.full : tokens.radius.md}
-        // .cz-toggle: the satin dome in the rim light, without the bevel and the glint of a button; chosen, the dome in the shadows of the well.
+        // .gz-toggle: the satin dome in the rim light, without the bevel and the glint of a button; chosen, the dome in the shadows of the well.
         finish={on ? "well" : glass ? (visual === "hover" ? "plain" : "none") : "plastic"}
         veil={glass && (on || visual === "hover") ? (on ? "hover" : "fill") : undefined}
-        // A segment that is only hovered takes the clear fill and nothing else (.cz-toggle:hover under glass).
+        // A segment that is only hovered takes the clear fill and nothing else (.gz-toggle:hover under glass).
         sheen={!glass || on}
         focus={state.focused}
-        // .cz-toggle:disabled keeps 0.5, where the other controls keep 0.55.
+        // .gz-toggle:disabled keeps 0.5, where the other controls keep 0.55.
         opacity={off ? DISABLED.toggle : undefined}
         handlers={pointerHandlers}
       >
@@ -308,4 +308,4 @@ function SpatialToggleGroupItem({ value, label, disabled = false, box }: Spatial
 export { SpatialToggleGroup, SpatialToggleGroupItem };
 ```
 
-npm: `import { SpatialToggleGroup, SpatialToggleGroupItem } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialToggleGroup, SpatialToggleGroupItem } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

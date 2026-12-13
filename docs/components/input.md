@@ -2,9 +2,9 @@
 
 A text field carved into the surface: the opposite of a button, it sinks in.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/input/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/input/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/input`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/input`
 
 ### Usage
 
@@ -33,10 +33,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return <input type={type} data-slot="input" className={cn("cz-input", className)} {...props} />;
+  return <input type={type} data-slot="input" className={cn("gz-input", className)} {...props} />;
 }
 
 export { Input };
 ```
 
-npm: `import { Input } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Input } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

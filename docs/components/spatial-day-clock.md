@@ -1,16 +1,16 @@
 # Spatial Day Clock
 
-3D Cozy day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.
+3D day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-day-clock/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-day-clock/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-day-clock`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-day-clock`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -41,7 +41,7 @@ The sky is the 2D component's own `<svg viewBox="0 0 200 120">`, drawn through S
 
 Not carried: the animations of the sky (the stars' twinkle, the clouds' drift, the rain, the snow and the storm's lightning). The sky is a still picture, redrawn when `minutes` or the weather changes. Under `prefers-reduced-motion` the 2D sky does not move either.
 
-The readout is the rule's: the time at 1.9rem (1.5 and 2.4 on sm and lg) at weight 800, the line at --cz-font-size-sm, and the tags as pills 30px high with a 22px glyph. The year is on the same line as the day, not in its muted colour.
+The readout is the rule's: the time at 1.9rem (1.5 and 2.4 on sm and lg) at weight 800, the line at --gz-font-size-sm, and the tags as pills 30px high with a 22px glyph. The year is on the same line as the day, not in its muted colour.
 
 On the SpatialA11yMirror the clock is one `group` named "Game clock: Mon, Day 12, Spring, 7:30 AM, Sunny" (the 2D group's name). It is not a control and takes no keyboard focus.
 
@@ -50,7 +50,7 @@ On the SpatialA11yMirror the clock is one `group` named "Game clock: Mon, Day 12
 ```tsx
 import * as React from "react";
 import { SpatialButton, SpatialDayClock, type SpatialDayClockProps } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 
 /** The camera: 1.5 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
@@ -72,7 +72,7 @@ export default function SpatialDayClockDemo() {
   const clock = `${hh}:${String(minutes % 60).padStart(2, "0")}`;
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDayClock id="demo-day-clock" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} year={2} position={CLOCK_AT} />
       <SpatialDayClock id="demo-day-chip" variant="chip" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} position={CHIP_AT} />
       <SpatialButton id="demo-day-later" label="Two hours on" variant="success" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(0), 0.02]} onPress={() => (setMinutes((t) => (t + 120) % 1440), setStatus(`Time moved on to ${clock}`))} />
@@ -86,7 +86,7 @@ export default function SpatialDayClockDemo() {
 ### Source (spatial/components/spatial-day-clock.tsx)
 
 ```tsx
-// The kit's day clock with real depth (.cz-clock in components.css, glass.css, drawn in 2D by src/components/ui/day-clock.tsx):
+// The kit's day clock with real depth (.gz-clock in components.css, glass.css, drawn in 2D by src/components/ui/day-clock.tsx):
 // a sky dial, 5 by 3, with the sun and the moon crossing it, drawn by the 2D component's own svg through SpatialIcon with
 // its height; under it the time in big figures, the day, and the season and weather tags (the 2D season and weather
 // glyphs). The chip variant is one row: the season glyph, the day and the time, and the weather glyph. It is a statement,
@@ -100,10 +100,10 @@ import {
 } from "../day-clock-state";
 import { SpatialGroupContext, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialDayClockProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
@@ -127,7 +127,7 @@ export type SpatialDayClockProps = {
   /** Override built-in text for translation. */
   labels?: Partial<DayClockSpatialLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -152,7 +152,7 @@ function ClockSky({ id, label }: { id: string; label: string }) {
   return null;
 }
 
-/** A tag: the kit's pill with a glyph on its left and its label, as .cz-clock__tag is. Placed in the readout's face. */
+/** A tag: the kit's pill with a glyph on its left and its label, as .gz-clock__tag is. Placed in the readout's face. */
 function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; box: SpatialBox }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
@@ -168,7 +168,7 @@ function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; 
 }
 
 /**
- * 3D Cozy day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
+ * 3D day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
  * the time, the day and the season and weather tags; or the chip, one row.
  */
 function SpatialDayClock({
@@ -190,7 +190,7 @@ function SpatialDayClock({
   box,
   lift = 0,
 }: SpatialDayClockProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = React.useMemo<DayClockSpatialLabels>(() => ({ ...DAY_CLOCK_LABELS, ...labelsProp }), [labelsProp]);
   const generated = React.useId();
@@ -216,12 +216,12 @@ function SpatialDayClock({
     () => (
       <svg viewBox="0 0 200 120" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="cz-day-clock-sky" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="gz-day-clock-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={skyTop} />
             <stop offset="1" stopColor={skyBottom} />
           </linearGradient>
         </defs>
-        <rect width="200" height="120" fill="url(#cz-day-clock-sky)" />
+        <rect width="200" height="120" fill="url(#gz-day-clock-sky)" />
       </svg>
     ),
     [skyTop, skyBottom],
@@ -285,4 +285,4 @@ function SpatialDayClock({
 export { SpatialDayClock };
 ```
 
-npm: `import { SpatialDayClock } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialDayClock } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

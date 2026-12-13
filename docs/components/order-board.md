@@ -2,9 +2,9 @@
 
 A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/order-board/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/order-board/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/order-board`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/order-board`
 
 ### Usage
 
@@ -226,13 +226,13 @@ function OrderBoard<T = unknown>({
     const cur = Object.entries(o.reward.currencies ?? {}).filter(([, n]) => n > 0);
     const items = o.reward.items ?? [];
     return (
-      <div className="cz-orders__reward">
-        <span className="cz-orders__label">{L.reward}</span>
-        <span className="cz-orders__prizes">
+      <div className="gz-orders__reward">
+        <span className="gz-orders__label">{L.reward}</span>
+        <span className="gz-orders__prizes">
           {cur.map(([id, amount]) => <PriceTag key={id} price={{ currency: id, amount }} currencies={currencies} size="sm" />)}
           {items.map((it) => (
-            <span key={it.id} className="cz-orders__prize">
-              <span className="cz-orders__prize-icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>
+            <span key={it.id} className="gz-orders__prize">
+              <span className="gz-orders__prize-icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>
               <span>{it.qty > 1 ? `${it.qty}× ` : ""}{it.name}</span>
             </span>
           ))}
@@ -242,17 +242,17 @@ function OrderBoard<T = unknown>({
   };
 
   return (
-    <div data-slot="order-board" className={cn("cz-orders", className)} style={{ "--card": `${cardSize}px`, ...style } as React.CSSProperties} {...props}>
+    <div data-slot="order-board" className={cn("gz-orders", className)} style={{ "--card": `${cardSize}px`, ...style } as React.CSSProperties} {...props}>
       {(title != null || refreshAt != null) && (
-        <div className="cz-orders__head">
-          {title != null && <div className="cz-orders__title">{title}</div>}
-          {refreshAt != null && refreshAt > now && <span className="cz-orders__refresh">{fill(L.newOrdersIn, { time: formatDuration(refreshAt - now, "short") })}</span>}
+        <div className="gz-orders__head">
+          {title != null && <div className="gz-orders__title">{title}</div>}
+          {refreshAt != null && refreshAt > now && <span className="gz-orders__refresh">{fill(L.newOrdersIn, { time: formatDuration(refreshAt - now, "short") })}</span>}
         </div>
       )}
       {orders.length === 0 ? (
-        <div className="cz-orders__empty" role="status">{emptyText ?? L.empty}</div>
+        <div className="gz-orders__empty" role="status">{emptyText ?? L.empty}</div>
       ) : (
-        <ul className="cz-orders__grid" aria-label={L.board}>
+        <ul className="gz-orders__grid" aria-label={L.board}>
           {orders.map((o, i) => {
             const left = o.endsAt != null ? o.endsAt - now : null;
             const status = o.status === "delivered" ? "delivered" : o.status === "expired" || (left != null && left <= 0) ? "expired" : "open";
@@ -266,35 +266,35 @@ function OrderBoard<T = unknown>({
                 data-status={status}
                 data-ready={ready || undefined}
                 data-urgent={urgent || undefined}
-                className="cz-orders__note"
+                className="gz-orders__note"
                 style={{ "--tilt": `${[-1.2, 0.8, -0.5, 1.1, -0.9, 0.5][i % 6]}deg` } as React.CSSProperties}
               >
-                <span className="cz-orders__pin" aria-hidden />
+                <span className="gz-orders__pin" aria-hidden />
                 {onDiscard && status !== "delivered" && (
-                  <button type="button" className="cz-orders__discard" aria-label={fill(L.discard, { name })} onClick={() => onDiscard(o)}>
+                  <button type="button" className="gz-orders__discard" aria-label={fill(L.discard, { name })} onClick={() => onDiscard(o)}>
                     <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
                   </button>
                 )}
-                <div className="cz-orders__who">
-                  <span className="cz-orders__portrait" aria-hidden>{o.customer.portrait != null ? <GameIcon icon={o.customer.portrait} alt="" /> : name.charAt(0).toUpperCase()}</span>
-                  <div className="cz-orders__who-text">
-                    <span className="cz-orders__customer">{name}</span>
-                    <span className="cz-orders__time" data-urgent={urgent || undefined}>
+                <div className="gz-orders__who">
+                  <span className="gz-orders__portrait" aria-hidden>{o.customer.portrait != null ? <GameIcon icon={o.customer.portrait} alt="" /> : name.charAt(0).toUpperCase()}</span>
+                  <div className="gz-orders__who-text">
+                    <span className="gz-orders__customer">{name}</span>
+                    <span className="gz-orders__time" data-urgent={urgent || undefined}>
                       {left != null ? (status === "open" ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : "") : L.noLimit}
                     </span>
                   </div>
                 </div>
 
-                <div className="cz-orders__label">{L.needs}</div>
-                <ul className="cz-orders__items">
+                <div className="gz-orders__label">{L.needs}</div>
+                <ul className="gz-orders__items">
                   {o.items.map((it) => {
                     const got = have[it.id] ?? 0;
                     const short = got < it.qty;
                     return (
-                      <li key={it.id} className="cz-orders__item" data-short={short || undefined} aria-label={`${it.name}, ${got} of ${it.qty}${short ? `, ${L.missing}` : ""}`}>
-                        <ItemSlot item={{ id: it.id, name: it.name, icon: it.icon }} size={44} tabIndex={-1} aria-hidden className="cz-orders__slot" />
-                        <span className="cz-orders__item-name" aria-hidden>{it.name}</span>
-                        <span className="cz-orders__item-count" aria-hidden><b>{got}</b>/{it.qty}</span>
+                      <li key={it.id} className="gz-orders__item" data-short={short || undefined} aria-label={`${it.name}, ${got} of ${it.qty}${short ? `, ${L.missing}` : ""}`}>
+                        <ItemSlot item={{ id: it.id, name: it.name, icon: it.icon }} size={44} tabIndex={-1} aria-hidden className="gz-orders__slot" />
+                        <span className="gz-orders__item-name" aria-hidden>{it.name}</span>
+                        <span className="gz-orders__item-count" aria-hidden><b>{got}</b>/{it.qty}</span>
                       </li>
                     );
                   })}
@@ -302,12 +302,12 @@ function OrderBoard<T = unknown>({
 
                 {rewardRow(o)}
 
-                <Button variant="success" size="sm" className="cz-orders__deliver" disabled={!ready} onClick={() => ready && onDeliver?.(o)}>
+                <Button variant="success" size="sm" className="gz-orders__deliver" disabled={!ready} onClick={() => ready && onDeliver?.(o)}>
                   {L.deliver}
                 </Button>
 
                 {status !== "open" && (
-                  <div className="cz-orders__stamp" data-status={status} role="status">
+                  <div className="gz-orders__stamp" data-status={status} role="status">
                     <span>{status === "delivered" ? L.delivered : L.expired}</span>
                   </div>
                 )}
@@ -324,6 +324,6 @@ export { OrderBoard, DEFAULT_LABELS as DEFAULT_ORDER_BOARD_LABELS };
 export type { OrderBoardProps };
 ```
 
-npm: `import { OrderBoard, DEFAULT_ORDER_BOARD_LABELS, canDeliver } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { OrderBoard, DEFAULT_ORDER_BOARD_LABELS, canDeliver } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { OrderItem, OrderReward, Order } from "@0xtrou/cozy-ui"`
+Types: `import type { OrderItem, OrderReward, Order } from "@0xtrou/goozz-ui"`

@@ -1,16 +1,16 @@
 # Spatial Purchase Dialog
 
-3D Cozy purchase dialog, the .cz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.
+3D purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-purchase-dialog/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-purchase-dialog/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-purchase-dialog`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-purchase-dialog`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -50,7 +50,7 @@ import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialo
 | id | `string` | `auto` | Stable id for the mirror; the controls take it as their own. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 
-Built from the numbers of the 2D `.cz-purchase`: the item, the icon, the total, the balances, the need box, the error, the success pop and the stepper's glyph, all held in `purchase-dialog-state.ts` and the stylesheet by the test.
+Built from the numbers of the 2D `.gz-purchase`: the item, the icon, the total, the balances, the need box, the error, the success pop and the stepper's glyph, all held in `purchase-dialog-state.ts` and the stylesheet by the test.
 
 The stepper's hold: a press that lasts past 500 ms adds ten and repeats every 120 ms while it is held (the 2D long press adds ten once). The mirror and the pointer both press it.
 
@@ -63,7 +63,7 @@ Not carried yet: `renderDetails` (a 3D piece lays out its own rows, and cannot m
 ```tsx
 import * as React from "react";
 import { SpatialButton, SpatialPurchaseDialog, type SpatialPurchaseItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { Coin } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
 
@@ -91,7 +91,7 @@ export default function SpatialPurchaseDialogDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={{ position: [0.1, 0.5, 1.55], fov: 38 }} target={[0, 0.3, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialPurchaseDialog
         trigger={<SpatialButton id="demo-purchase-trigger" label="Buy lucky charm" width={TRIGGER.width} position={[TRIGGER.x, TRIGGER.y, 0.02]} />}
         item={CHARM}
@@ -123,13 +123,13 @@ export default function SpatialPurchaseDialogDemo() {
 ### Source (spatial/components/spatial-purchase-dialog.tsx)
 
 ```tsx
-// The kit's purchase dialog with real depth (.cz-purchase in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The kit's purchase dialog with real depth (.gz-purchase in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by PurchaseDialog in src/components/ui/purchase-dialog.tsx): the confirm step of a purchase, on the kit's dialog. It shows
 // the item, a quantity stepper (a held stepper repeats: the 2D long press), the total as price tags, the balance before and
 // after, what is missing with a Get more button, and the busy, success and error states. It charges nothing: onConfirm does.
 // Its rows are the dialog's rows (useSpatialDialogFlow); the dialog, its scrim and its open state are SpatialDialog's.
 import * as React from "react";
-import type { CozySpatialMaterial, SpatialSurfaceState } from "../material";
+import type { GoozzSpatialMaterial, SpatialSurfaceState } from "../material";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
@@ -139,7 +139,7 @@ import { PRICE_FONT, layoutPrice, priceParts, type PriceTagSize } from "../price
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useOpenState } from "../use-open";
 import type { Currency } from "@/components/ui/economy-core";
 import { formatAmount, type Price, type Wallet } from "../economy-state";
@@ -225,14 +225,14 @@ export type SpatialPurchaseDialogProps<T = unknown> = {
   className?: string;
   /** How far in front of the camera the board stands, in metres: farther, the whole of a long purchase is in view. Default: the dialog's own. */
   distance?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** The text style of the rule's words: a size and weight in px, and a line height. */
 const style = (size: number, weight: number, lineHeight: number): SpatialTextStyle => ({ size, weight, lineHeight });
 
 /** The icon of the item: an image URL, or a node the app gives. */
-function ItemIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: CozySpatialMaterial }) {
+function ItemIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: GoozzSpatialMaterial }) {
   if (icon == null || icon === "") return null;
   if (typeof icon === "string") return <SpatialImage src={icon} fit="contain" size={{ width: size, height: size }} />;
   return <SpatialIcon icon={icon as React.ReactNode} size={size} at={at} lift={1} material={material} />;
@@ -247,10 +247,10 @@ function StepButton({ id, label, glyph, disabled, onStep, box, material }: {
   disabled: boolean;
   onStep: (delta: number) => void;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const dir = glyph === "plus" ? 1 : -1;
   // The steps a held press has already paid for; the release of such a press pays nothing more.
   const paid = React.useRef(0);
@@ -317,9 +317,9 @@ function StepButton({ id, label, glyph, disabled, onStep, box, material }: {
 }
 
 /** A flat face of the dialog's rows, at a box of the board (the rule's border, radius and tone; no depth of its own). */
-function Face({ box, tone, radius, border, material }: { box: SpatialBox; tone: "surface" | "sunken" | "tint-danger" | "danger"; radius: number; border: number; material?: CozySpatialMaterial }) {
+function Face({ box, tone, radius, border, material }: { box: SpatialBox; tone: "surface" | "sunken" | "tint-danger" | "danger"; radius: number; border: number; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   if (!frame || box.height <= 0) return null;
   return (
     <group position={frame.place(box)}>
@@ -355,10 +355,10 @@ function PurchaseRows<T>({
   onConfirm: () => void;
   onCancel: () => void;
   onGetMore?: (currencyId: string, missing: number) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const material_ = material;
   if (!flow) return null;
@@ -653,6 +653,6 @@ function SpatialPurchaseDialog<T = unknown>({
 export { SpatialPurchaseDialog };
 ```
 
-npm: `import { SpatialPurchaseDialog } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialPurchaseItem, SpatialPurchaseStatus } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialPurchaseItem, SpatialPurchaseStatus } from "@0xtrou/goozz-ui/spatial"`

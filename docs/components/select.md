@@ -2,9 +2,9 @@
 
 A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/select/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/select/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/select`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/select`
 
 ### Usage
 
@@ -64,7 +64,7 @@ function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) 
 }
 function SelectTrigger({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   return (
-    <SelectPrimitive.Trigger data-slot="select-trigger" className={cn("cz-select", className)} {...props}>
+    <SelectPrimitive.Trigger data-slot="select-trigger" className={cn("gz-select", className)} {...props}>
       {children}
       <SelectPrimitive.Icon asChild>
         <ChevronGlyph />
@@ -79,7 +79,7 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
         data-slot="select-content"
         position={position}
         sideOffset={sideOffset}
-        className={cn("cz-menu", position === "popper" && "cz-menu--select", className)}
+        className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
         {...props}
       >
         <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
@@ -88,12 +88,12 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
   );
 }
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
-  return <SelectPrimitive.Label data-slot="select-label" className={cn("cz-menu__label", className)} {...props} />;
+  return <SelectPrimitive.Label data-slot="select-label" className={cn("gz-menu__label", className)} {...props} />;
 }
 function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
   return (
-    <SelectPrimitive.Item data-slot="select-item" className={cn("cz-menu__item", className)} {...props}>
-      <span className="cz-menu__indicator">
+    <SelectPrimitive.Item data-slot="select-item" className={cn("gz-menu__item", className)} {...props}>
+      <span className="gz-menu__indicator">
         <SelectPrimitive.ItemIndicator>
           <CheckGlyph />
         </SelectPrimitive.ItemIndicator>
@@ -103,10 +103,10 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
   );
 }
 function SelectSeparator({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
-  return <SelectPrimitive.Separator data-slot="select-separator" className={cn("cz-menu__separator", className)} {...props} />;
+  return <SelectPrimitive.Separator data-slot="select-separator" className={cn("gz-menu__separator", className)} {...props} />;
 }
 
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue };
 ```
 
-npm: `import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

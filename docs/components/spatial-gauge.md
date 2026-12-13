@@ -1,17 +1,17 @@
 # Spatial Gauge
 
-3D Cozy beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Cozy housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.
+3D beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-gauge/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-gauge/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-gauge`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gauge`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import type { GaugeZone } from "@0xtrou/cozy-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/cozy-ui/spatial"
+import type { GaugeZone } from "@0xtrou/goozz-ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
 
 const zones: GaugeZone[] = [
   { from: 0, to: 6, tone: "success" },
@@ -46,7 +46,7 @@ const zones: GaugeZone[] = [
 | min / max | `number` | `0 / 10` | Scale range mapped across the 270° dial sweep. |
 | unit | `string` | `"bar"` | Unit suffix displayed next to the label and announced in aria-valuetext. |
 | zones | `GaugeZone[]` | – | { from, to, tone } threshold colour arcs (`primary | success | warning | danger | info`). |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: solid Cozy housing or Liquid Glass crystal bezel with glossy cover lens over the 3D needle. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: solid Goozz housing or Liquid Glass crystal bezel with glossy cover lens over the 3D needle. |
 | position / rotation | `[number, number, number]` | `[0, 0, 0]` | 3D position and Euler rotation of the dial housing. |
 | radius | `number` | `0.24` | Outer dial radius in scene units (meters). |
 | id | `string` | `auto` | Stable id registered with SpatialA11yMirror as a `role="meter"` element. |
@@ -64,7 +64,7 @@ import * as React from "react";
 import type { GaugeZone } from "@/components/ui/gauge";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { SpatialGauge, useCozySpatialColors } from "@/spatial";
+import { SpatialGauge, useGoozzSpatialColors } from "@/spatial";
 import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ZONES: GaugeZone[] = [
@@ -74,7 +74,7 @@ const ZONES: GaugeZone[] = [
 ];
 
 function GaugeScene({ value }: { value: number }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />
@@ -139,7 +139,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import type { GaugeZone } from "@/components/ui/gauge";
 import { useOptionalSpatialContext } from "../input";
-import { colorWithAlpha, spatialAccent, type CozySpatialMaterial, type SpatialAccent } from "../material";
+import { colorWithAlpha, spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { createPointerShape, extrudeShape } from "../shapes";
 import { fitDialMarks, fitDialRows, type LayoutBox } from "../layout";
 import {
@@ -152,7 +152,7 @@ import {
 } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SPATIAL_MATERIAL, SpatialGlassMaterial, SpatialLitMaterial } from "../materials";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 
 export type SpatialGaugeProps = {
@@ -164,7 +164,7 @@ export type SpatialGaugeProps = {
   unit?: string;
   zones?: GaugeZone[];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   radius?: number;
@@ -217,7 +217,7 @@ type GaugeTextProps = {
  */
 function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps) {
   const frame = useSpatialFrame();
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const { tokens } = theme;
   const measure = useSpatialMeasure();
   if (!frame) return null;
@@ -285,7 +285,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
 }
 
 /**
- * 3D Cozy circular gauge, the 2D .cz-gauge as a shallow drum: the dial painted from the same geometry,
+ * 3D circular gauge, the 2D .gz-gauge as a shallow drum: the dial painted from the same geometry,
  * a real needle turning on a hub with the kit's slow bounce, and a watch crystal over it in Liquid Glass.
  */
 function SpatialGauge({
@@ -303,7 +303,7 @@ function SpatialGauge({
 }: SpatialGaugeProps) {
   const autoId = React.useId();
   const gaugeId = id ?? `spatial-gauge-${autoId}`;
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px } = theme;
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -452,4 +452,4 @@ function SpatialGauge({
 export { SpatialGauge };
 ```
 
-npm: `import { SpatialGauge } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialGauge } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

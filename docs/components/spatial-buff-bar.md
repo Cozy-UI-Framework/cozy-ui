@@ -1,16 +1,16 @@
 # Spatial Buff Bar
 
-3D Cozy buff bar, the .cz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.
+3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-buff-bar/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-buff-bar/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-buff-bar`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-buff-bar`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -53,7 +53,7 @@ Not a `SpatialList` in a `SpatialScroller`: the bar is a row of the player's eff
 ```tsx
 import * as React from "react";
 import { SpatialBuffBar, SpatialButton, type SpatialBuff } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { Grain, Sun } from "../art";
 import { Lantern, Teapot } from "../art/game";
@@ -91,7 +91,7 @@ export default function SpatialBuffBarDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialBuffBar
         id="demo-buffs"
         buffs={buffs}
@@ -114,7 +114,7 @@ export default function SpatialBuffBarDemo() {
 ### Source (spatial/components/spatial-buff-bar.tsx)
 
 ```tsx
-// The kit's buff bar with real depth (.cz-buffs in components.css, glass.css, drawn in 2D by src/components/ui/buff-bar.tsx):
+// The kit's buff bar with real depth (.gz-buffs in components.css, glass.css, drawn in 2D by src/components/ui/buff-bar.tsx):
 // a row of round chips for the effects that are on the player, each with its icon, a ring that runs down as the effect
 // runs out, the time left on a pill under it, a count at its top right and a minus at its top left for a debuff; one
 // with under ten seconds left blinks, a permanent one has a dashed ring; resting the pointer on a chip (or the keyboard
@@ -144,11 +144,11 @@ import {
 } from "../buff-bar-state";
 import { BuffFace } from "../buff-bar-parts";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialPoseGroup } from "../pose-group";
 import { useSpatialPlacement, type SpatialBox, type SpatialSurfaceHandlers } from "../surface";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialLoop } from "../use-motion";
 import { useSpatialNow } from "../use-now";
 import { SpatialTooltip } from "./spatial-tooltip";
@@ -175,7 +175,7 @@ export type SpatialBuffBarProps<T = unknown> = {
   /** Shown when `buffs` is empty. Default: nothing. */
   emptyText?: string;
   labels?: Partial<BuffBarLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -206,12 +206,12 @@ type ItemProps = {
   at: [number, number, number];
   /** The buff's plain name: what a pointer proof finds the chip by (its spoken label changes with the time left). */
   label?: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** What a chip does once it is on the stage: blinks when urgent, and carries the tag. */
 function Chip({ rows, urgent, at, children, open }: { rows: ReturnType<typeof buffTip>; urgent: boolean; at: [number, number, number]; children: React.ReactElement; open: boolean }) {
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const blink = useSpatialLoop(useKitAnimation(BUFF_ANIMATION.blink), undefined, urgent);
   return (
     <group position={at}>
@@ -258,7 +258,7 @@ function PictureItem(props: ItemProps & { face: React.ComponentProps<typeof Buff
 /** One effect: a list item holding a button or a picture, with its tag. */
 function BuffItem(props: ItemProps) {
   const { barId, buff, now, total, side, labels, onSelect, material } = props;
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const item = useSpatialGroup(`${barId}-${buff.id}-item`, "", "listitem");
   const view = buffNow(buff, now, total);
   const spoken = buffSpoken(buff, view.left, labels);
@@ -278,8 +278,8 @@ function BuffItem(props: ItemProps) {
 }
 
 /** The "+3" chip and the tag that lists what it holds. */
-function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barId: string; hidden: SpatialBuff[]; now: number; side: number; labels: BuffBarLabels; at: [number, number, number]; material?: CozySpatialMaterial }) {
-  const { tokens } = useCozySpatialTheme(material);
+function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barId: string; hidden: SpatialBuff[]; now: number; side: number; labels: BuffBarLabels; at: [number, number, number]; material?: GoozzSpatialMaterial }) {
+  const { tokens } = useGoozzSpatialTheme(material);
   const item = useSpatialGroup(`${barId}-more-item`, "", "listitem");
   const { state, pointerHandlers } = useSpatialControl({ id: `${barId}-more`, label: fillBuff(labels.more, { count: hidden.length }) });
   const open = useTipOpen(state.phase === "hovered", state.focused);
@@ -294,7 +294,7 @@ function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barI
 }
 
 /**
- * 3D Cozy buff bar, the .cz-buffs of the kit with real depth: the effects on the player as round chips with a countdown
+ * 3D buff bar, the .gz-buffs of the kit with real depth: the effects on the player as round chips with a countdown
  * ring, a time, a count and a tag; debuffs first, the soonest to end next; chips past `max` fold into a "+3" chip.
  */
 function SpatialBuffBar<T = unknown>({
@@ -317,7 +317,7 @@ function SpatialBuffBar<T = unknown>({
 }: SpatialBuffBarProps<T>) {
   const barId = id ?? `spatial-buff-bar-${React.useId()}`;
   const labels = React.useMemo(() => ({ ...BUFF_LABELS, ...labelsProp }), [labelsProp]);
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const each = px(1);
   const placed = useSpatialPlacement(box, lift, position, each);
   const list = useSpatialGroup(barId, labels.bar, "list");
@@ -373,6 +373,6 @@ function SpatialBuffBar<T = unknown>({
 export { SpatialBuffBar };
 ```
 
-npm: `import { SpatialBuffBar } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialBuffBar } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialBuff } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialBuff } from "@0xtrou/goozz-ui/spatial"`

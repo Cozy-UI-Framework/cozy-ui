@@ -2,9 +2,9 @@
 
 The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/item-info/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/item-info/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/item-info`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/item-info`
 
 ### Usage
 
@@ -93,7 +93,7 @@ function delta(stat: ItemStat, compareTo?: GameItem | null) {
   const d = stat.amount - other;
   if (d === 0) return null;
   const good = stat.better === "lower" ? d < 0 : d > 0;
-  return <span className="cz-iteminfo__delta" data-good={good || undefined}>{d > 0 ? `+${d}` : d}</span>;
+  return <span className="gz-iteminfo__delta" data-good={good || undefined}>{d > 0 ? `+${d}` : d}</span>;
 }
 
 /** The details of one item: name, rarity, type, description, stats with
@@ -101,35 +101,35 @@ function delta(stat: ItemStat, compareTo?: GameItem | null) {
 function ItemInfo({ item, compareTo, actions, variant = "card", rarities, formatValue, renderStats, children, className, style, ...props }: ItemInfoProps) {
   const value = item.value != null ? (formatValue ? formatValue(item.value, item) : `${item.value} coins`) : null;
   return (
-    <div data-slot="item-info" data-variant={variant} data-rarity={item.rarity} className={cn("cz-iteminfo", className)} style={{ ...rarityStyle(item.rarity, rarities), ...style }} {...props}>
-      <div className="cz-iteminfo__head">
-        {item.icon != null && <span className="cz-iteminfo__icon"><GameIcon icon={item.icon} alt="" /></span>}
-        <div className="cz-iteminfo__titles">
-          <div className="cz-iteminfo__name">{item.name}{item.quantity != null && item.quantity > 1 && <span className="cz-iteminfo__qty"> ×{item.quantity}</span>}</div>
-          <div className="cz-iteminfo__meta">
+    <div data-slot="item-info" data-variant={variant} data-rarity={item.rarity} className={cn("gz-iteminfo", className)} style={{ ...rarityStyle(item.rarity, rarities), ...style }} {...props}>
+      <div className="gz-iteminfo__head">
+        {item.icon != null && <span className="gz-iteminfo__icon"><GameIcon icon={item.icon} alt="" /></span>}
+        <div className="gz-iteminfo__titles">
+          <div className="gz-iteminfo__name">{item.name}{item.quantity != null && item.quantity > 1 && <span className="gz-iteminfo__qty"> ×{item.quantity}</span>}</div>
+          <div className="gz-iteminfo__meta">
             <RarityBadge rarity={item.rarity} rarities={rarities} />
             {item.type != null && <span>{item.type}</span>}
             {item.level != null && <span>Lv {item.level}</span>}
           </div>
         </div>
       </div>
-      {item.description != null && <div className="cz-iteminfo__desc">{item.description}</div>}
+      {item.description != null && <div className="gz-iteminfo__desc">{item.description}</div>}
       {renderStats ? renderStats(item, compareTo) : item.stats?.length ? (
-        <dl className="cz-iteminfo__stats">
+        <dl className="gz-iteminfo__stats">
           {item.stats.map((s, i) => (
-            <div key={i} className="cz-iteminfo__stat"><dt>{s.label}</dt><dd>{s.value}{delta(s, compareTo)}</dd></div>
+            <div key={i} className="gz-iteminfo__stat"><dt>{s.label}</dt><dd>{s.value}{delta(s, compareTo)}</dd></div>
           ))}
         </dl>
       ) : null}
       {children}
       {(value != null || actions?.length) && (
-        <div className="cz-iteminfo__foot">
-          {value != null && <span className="cz-iteminfo__value">{value}</span>}
+        <div className="gz-iteminfo__foot">
+          {value != null && <span className="gz-iteminfo__value">{value}</span>}
           {actions?.length ? (
-            <div className="cz-iteminfo__actions">
+            <div className="gz-iteminfo__actions">
               {actions.map((a) => (
                 <Button key={a.id} size="sm" variant={a.variant ?? "secondary"} disabled={a.disabled || item.disabled} onClick={() => a.onSelect?.(item)} aria-keyshortcuts={a.shortcut}>
-                  {a.label}{a.shortcut && <kbd className="cz-iteminfo__kbd">{a.shortcut}</kbd>}
+                  {a.label}{a.shortcut && <kbd className="gz-iteminfo__kbd">{a.shortcut}</kbd>}
                 </Button>
               ))}
             </div>
@@ -154,7 +154,7 @@ function ItemTooltip({ children, side = "right", enabled = true, ...info }: Item
   return (
     <Tooltip>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side={side} className="cz-iteminfo-tip">
+      <TooltipContent side={side} className="gz-iteminfo-tip">
         <ItemInfo variant="compact" {...info} />
       </TooltipContent>
     </Tooltip>
@@ -165,6 +165,6 @@ export { ItemInfo, ItemTooltip };
 export type { ItemInfoProps, ItemTooltipProps };
 ```
 
-npm: `import { ItemInfo, ItemTooltip } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { ItemInfo, ItemTooltip } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { ItemAction } from "@0xtrou/cozy-ui"`
+Types: `import type { ItemAction } from "@0xtrou/goozz-ui"`

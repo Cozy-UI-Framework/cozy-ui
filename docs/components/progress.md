@@ -2,9 +2,9 @@
 
 A rounded tube that fills with a springy ease and rolling stripes. It glints when full.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/progress/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/progress/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/progress`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/progress`
 
 ### Usage
 
@@ -72,12 +72,12 @@ function Progress({ className, value, max = 100, tone = "reward", size = "defaul
       aria-invalid={error || undefined}
       value={pending ? null : value == null ? value : Math.min(max, Math.max(0, value))}
       max={max}
-      className={cn("cz-progress", resolvedTone !== "reward" && `cz-progress--${resolvedTone}`, size === "sm" && "cz-progress--sm", className)}
+      className={cn("gz-progress", resolvedTone !== "reward" && `gz-progress--${resolvedTone}`, size === "sm" && "gz-progress--sm", className)}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className="cz-progress__fill"
+        className="gz-progress__fill"
         style={pending ? undefined : { transform: `translateX(-${100 - pct}%)` }}
       />
     </ProgressPrimitive.Root>
@@ -87,4 +87,4 @@ function Progress({ className, value, max = 100, tone = "reward", size = "defaul
 export { Progress };
 ```
 
-npm: `import { Progress } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Progress } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -1,16 +1,16 @@
 # Spatial Skill Charge
 
-3D Cozy skill charge, the .cz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
+3D skill charge, the .gz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-skill-charge/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-skill-charge/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-skill-charge`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-charge`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialSkillCharge } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialSkillCharge } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -37,7 +37,7 @@ import { SpatialClock, SpatialProvider, SpatialSkillCharge } from "@0xtrou/cozy-
 | material | `"plastic" \| "glass"` | `inherits data-material` | Override surface material. The charge is the same under both: the rule has no glass version. |
 | id | `string` | – | The name of the piece in the scene. |
 
-Carried from `.cz-charge*`: the radial wash (`radial-gradient(circle at 50% 48%, …)` of reward and primary, read through the theme and painted inside the iris), the speed lines, the stage's gaps, the portrait's 24u, the name's 7.5u display lines and their 0.3u gap, the power row of 70u with its 2.4u labels, the bar's 22px height and the percent's 3.4em minimum.
+Carried from `.gz-charge*`: the radial wash (`radial-gradient(circle at 50% 48%, …)` of reward and primary, read through the theme and painted inside the iris), the speed lines, the stage's gaps, the portrait's 24u, the name's 7.5u display lines and their 0.3u gap, the power row of 70u with its 2.4u labels, the bar's 22px height and the percent's 3.4em minimum.
 
 The iris is the 2D clip-path circle, painted: its radius is open * 120% of the panel's diagonal over root two, and it clips the wash. The speed lines and the stage are not clipped by it, and the close fades the wash only (the stage holds full opacity until the panel is gone): a 3D panel has no opacity of its own to fade the stage with.
 
@@ -52,7 +52,7 @@ The panel's group role is not on the mirror: the bar is (as a progressbar) and t
 ```tsx
 import * as React from "react";
 import { SpatialClock, SpatialSkillCharge, SpatialSlider } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The slider counts hundredths of a second: 0 to 3 s. */
 const HUNDREDTHS = 300;
@@ -66,7 +66,7 @@ export default function SpatialSkillChargeDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-skill-charge-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialClock time={time}>
         <SpatialSkillCharge name={["Petal Storm", "Ultimate"]} to={2} until={2.6} />
@@ -79,19 +79,19 @@ export default function SpatialSkillChargeDemo() {
 ### Source (spatial/components/spatial-skill-charge.tsx)
 
 ```tsx
-// The skill charge of a game moment (.cz-charge in components.css, drawn in 2D by src/components/ui/skill-charge.tsx):
+// The skill charge of a game moment (.gz-charge in components.css, drawn in 2D by src/components/ui/skill-charge.tsx):
 // a full-panel special move. An iris opens over a radial wash, with speed lines; a portrait, the move's name and a
 // power bar fill to 100% while the panel shakes harder as it nears full. The motion is chargeState and shakeOffset
 // (moment-state.ts). One wash plane, the speed lines and the stage on a moment layer; used alone it stands its own.
 import * as React from "react";
 import * as THREE from "three";
 import { chargeState, shakeOffset } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { SpatialPaint } from "../paint-plane";
 import { SPATIAL_PLANE_GAP } from "../surface";
 import { useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { CHARGE_BAR_PX, CHARGE_LAYOUT, CHARGE_LINE_TONE, CHARGE_WASH, chargeIrisRadius, chargeShakePx } from "../charge-state";
 import { paintChargeWash } from "../charge-paint";
 import { SpatialBadge } from "./spatial-badge";
@@ -119,7 +119,7 @@ export type SpatialSkillChargeProps = {
   /** Multiplies the size unit u. Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
@@ -128,7 +128,7 @@ type Motion = ReturnType<typeof chargeState>;
 
 function ChargePiece({ s, t, at, name, portrait, label = "POWER", scale = 1, reduced, material, id }: Omit<SpatialSkillChargeProps, "from" | "to" | "until" | "nameAt" | "at"> & { s: Motion; t: number; at: number; reduced: boolean }) {
   const frame = useSpatialMomentFrame();
-  const { read, px, tokens } = useCozySpatialTheme(material);
+  const { read, px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const u = frame.u * scale;
   const unit = frame.unit;
@@ -230,4 +230,4 @@ function SpatialSkillCharge({ name, portrait, at = 0, from = at + 0.25, to, unti
 export { SpatialSkillCharge };
 ```
 
-npm: `import { SpatialSkillCharge } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSkillCharge } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

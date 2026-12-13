@@ -4,14 +4,14 @@ The structure is built to port to Unity UI Toolkit (USS): the same tokens, the s
 
 | Web | Unity (USS) |
 |---|---|
-| `CSS variables (--cz-*)` | USS variables, same names. Generate a tokens.uss from tokens.json. |
-| `.cz-button, .cz-button--primary` | Same USS class names on VisualElements. |
+| `CSS variables (--gz-*)` | USS variables, same names. Generate a tokens.uss from tokens.json. |
+| `.gz-button, .gz-button--primary` | Same USS class names on VisualElements. |
 | `:hover :active :focus :disabled` | USS pseudo-classes of the same name; :checked for Toggle. |
 | `[data-state] from Radix` | Add or remove a class from C# (e.g. .is-checked). |
 | `box-shadow, gradients` | Not in USS. Use 9-slice sprites (-unity-slice-*) of each block, or draw with Painter2D. |
 | `::before glint` | A child VisualElement. |
 | `color-mix(), filter` | Pre-compute the colours as extra tokens. |
-| `transition` | Supported. Use ease-out-back for --cz-motion-ease-bounce. |
+| `transition` | Supported. Use ease-out-back for --gz-motion-ease-bounce. |
 | `@keyframes` | Not in USS. Drive with experimental.animation or a small tween in C#. |
 | `@font-face` | Create a Font Asset from the same TTF files. |
 
@@ -21,15 +21,15 @@ Button.uss:
 
 ```css
 :root {
-  --cz-primary: #B04A2C;
-  --cz-outline: #5A3A28;
-  --cz-radius-md: 12px;
+  --gz-primary: #B04A2C;
+  --gz-outline: #5A3A28;
+  --gz-radius-md: 12px;
 }
 
-.cz-button {
+.gz-button {
   border-width: 3px;
-  border-color: var(--cz-outline);
-  border-radius: var(--cz-radius-md);
+  border-color: var(--gz-outline);
+  border-radius: var(--gz-radius-md);
   min-height: 48px;
   /* face, rim, wall and contact shadow come from a 9-slice sprite */
   background-image: url("project://database/Assets/UI/button-primary.png");
@@ -38,10 +38,10 @@ Button.uss:
   transition: translate 140ms ease-out-back;
 }
 
-.cz-button:hover { translate: 0 -2px; }
-.cz-button:active { translate: 0 6px; }
+.gz-button:hover { translate: 0 -2px; }
+.gz-button:active { translate: 0 6px; }
 ```
 
 Tip: the 9-slice sprites can be captured from this site with a headless browser, one per variant and state, so the game and the web stay identical.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/unity/
+Docs: https://framework.solo.engineer/goozz-ui/docs/unity/

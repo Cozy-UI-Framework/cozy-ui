@@ -1,16 +1,16 @@
 # Spatial Switch
 
-3D Cozy switch, the .cz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.
+3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-switch/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-switch/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-switch`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-switch`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSwitch, SpatialText } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSwitch, SpatialText } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -29,22 +29,22 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSwitch, SpatialText } from "
 | checked | `boolean` | `uncontrolled` | Makes the switch controlled; without it the switch keeps its own state from `defaultChecked`. |
 | defaultChecked | `boolean` | `false` | Where an uncontrolled switch starts. |
 | onCheckedChange | `(checked: boolean) => void` | – | Called with the state the switch turns to, on release inside its hit area (mouse, touch, controller ray or the keyboard). |
-| disabled | `boolean` | `false` | Dashes the border, dims the whole switch to 0.55 (.cz-switch:disabled) and blocks every kind of activation. |
-| pending | `boolean` | `false` | Blocks the switch while something is in flight (.cz-switch[data-pending]): the track desaturates to 0.85 and the thumb breathes cz-pulse-soft. Sets aria-busy on the DOM mirror. |
-| error | `boolean` | `false` | Marks the switch invalid (.cz-switch[data-error]): a --cz-danger border with a flush 3px ring at 26%, and one cz-shake as it turns invalid. |
+| disabled | `boolean` | `false` | Dashes the border, dims the whole switch to 0.55 (.gz-switch:disabled) and blocks every kind of activation. |
+| pending | `boolean` | `false` | Blocks the switch while something is in flight (.gz-switch[data-pending]): the track desaturates to 0.85 and the thumb breathes gz-pulse-soft. Sets aria-busy on the DOM mirror. |
+| error | `boolean` | `false` | Marks the switch invalid (.gz-switch[data-error]): a --gz-danger border with a flush 3px ring at 26%, and one gz-shake as it turns invalid. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a strip of tinted glass and a clear drop for a thumb. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
-| size | `[number, number]` | `[0.24, 0.135]` | Physical [width, height] in scene units. Default: the 64 x 36 of .cz-switch. |
-| sound | `boolean` | `true` | Plays the CozySound press and release cues when wrapped in CozySoundProvider. |
+| size | `[number, number]` | `[0.24, 0.135]` | Physical [width, height] in scene units. Default: the 64 x 36 of .gz-switch. |
+| sound | `boolean` | `true` | Plays the GoozzSound press and release cues when wrapped in GoozzSoundProvider. |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
 
-Built from the same numbers as the 2D `.cz-switch`: a 64 x 36 track inside a 3px outline with the well shadows, and a 24px jewel thumb with a 3px lower lip, lifted 2px on 3px of outline. Checked, the track takes the rule's own shade, `--cz-success-bright` darkened 70% toward black over its top 45%.
+Built from the same numbers as the 2D `.gz-switch`: a 64 x 36 track inside a 3px outline with the well shadows, and a 24px jewel thumb with a 3px lower lip, lifted 2px on 3px of outline. Checked, the track takes the rule's own shade, `--gz-success-bright` darkened 70% toward black over its top 45%.
 
-The thumb travels 28px on `--cz-motion-base` with ease-bounce, and squashes as it lands (`cz-squish`). Under `prefers-reduced-motion` it simply is where it belongs.
+The thumb travels 28px on `--gz-motion-base` with ease-bounce, and squashes as it lands (`gz-squish`). Under `prefers-reduced-motion` it simply is where it belongs.
 
 In Liquid Glass the track is a strip of tinted glass (success at 80% when checked) and the thumb a clear drop with its catchlight. A disabled switch keeps the dashed plastic look, as the 2D rule does.
 
-Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so it is a real `role="switch"` for the keyboard and screen readers, with a keyboard-only focus ring in `--cz-ring`.
+Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so it is a real `role="switch"` for the keyboard and screen readers, with a keyboard-only focus ring in `--gz-ring`.
 
 The control works controlled (`checked`) or uncontrolled (`defaultChecked`), the way the 2D Radix switch does.
 
@@ -53,7 +53,7 @@ The control works controlled (`checked`) or uncontrolled (`defaultChecked`), the
 ```tsx
 import * as React from "react";
 import { SpatialSwitch, SpatialText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function SwitchRow({ value, settling, disabled, onChange }: { value: { power: boolean; eco: boolean }; /** Eco mode is being applied: its switch breathes. */ settling: boolean; disabled: boolean; onChange: (name: "power" | "eco", on: boolean) => void }) {
   // One row across the console: a switch, and its name under it. Eco mode is invalid while the power is off.
@@ -105,7 +105,7 @@ export default function SpatialSwitchDemo() {
       target={[0, 0.5, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SwitchRow value={value} settling={settling} disabled={disabled} onChange={(name, on) => setValue((before) => ({ ...before, [name]: on }))} />
     </SpatialDemoFrame>
   );
@@ -118,9 +118,9 @@ export default function SpatialSwitchDemo() {
 import * as React from "react";
 import type * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { resolveSpatialFeedback, resolveSpatialKeyframes, resolveSpatialShade, type CozySpatialMaterial, type SpatialFeedback } from "../material";
+import { resolveSpatialFeedback, resolveSpatialKeyframes, resolveSpatialShade, type GoozzSpatialMaterial, type SpatialFeedback } from "../material";
 import { useSpatialToggle } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { GLASS_INSET } from "../paint";
 import { SpatialSurface } from "../surface";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
@@ -135,26 +135,26 @@ export type SpatialSwitchProps = {
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
-  /** Blocks the switch while something is pending (.cz-switch[data-pending]). */
+  /** Blocks the switch while something is pending (.gz-switch[data-pending]). */
   pending?: boolean;
-  /** Marks the switch invalid: a --cz-danger border and a flush ring (.cz-switch[data-error]). */
+  /** Marks the switch invalid: a --gz-danger border and a flush ring (.gz-switch[data-error]). */
   error?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  /** Physical size [width, height] in scene units (meters). Default: the 64 x 36 of .cz-switch. */
+  /** Physical size [width, height] in scene units (meters). Default: the 64 x 36 of .gz-switch. */
   size?: [number, number];
   sound?: boolean;
 };
 
-/** .cz-switch: 64 x 36 inside a 3px border, 3px padding. .cz-switch__thumb: 24px, lifted 2px, 28px to the right when checked, on a 3px drop, with a 3px lip. */
+/** .gz-switch: 64 x 36 inside a 3px border, 3px padding. .gz-switch__thumb: 24px, lifted 2px, 28px to the right when checked, on a 3px drop, with a 3px lip. */
 const SWITCH = { width: 64, height: 36, pad: 3, thumb: 24, thumbLift: 2, thumbWall: 3, thumbLip: 3, travel: 28, pendingSaturate: 0.85 } as const;
 
 /**
- * 3D Cozy switch, the .cz-switch of the kit with real depth: a well the jewel thumb slides across, turning the
- * well to --cz-success-bright. In Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.
+ * 3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning the
+ * well to --gz-success-bright. In Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.
  * Toggle it with the pointer, a touch, a controller ray, or Enter and Space on its SpatialA11yMirror switch.
  */
 function SpatialSwitch({
@@ -174,7 +174,7 @@ function SpatialSwitch({
   sound = true,
 }: SpatialSwitchProps) {
   const controlId = id ?? `spatial-switch-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
   const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "switch", disabled, pending, sound, onChange: setOn });
 
@@ -182,15 +182,15 @@ function SpatialSwitch({
   const thumb = px(SWITCH.thumb);
   const glass = colors.isGlass && !disabled;
 
-  // The thumb travels from the padding to the far side (translate 28px, timed by --cz-motion-base on ease-bounce).
+  // The thumb travels from the padding to the far side (translate 28px, timed by --gz-motion-base on ease-bounce).
   const thumbLeft = px(tokens.border.thick + SWITCH.pad + (on ? SWITCH.travel : 0));
   const thumbTop = height / 2 - px((SWITCH.height - SWITCH.thumb) / 2 - SWITCH.thumbLift + SWITCH.thumb / 2);
   const thumbX = (left: number) => -width / 2 + left + thumb / 2;
   const slide = useSpatialTween(thumbLeft, tokens.motion.base, tokens.motion.easeBounce);
-  // cz-squish carries the thumb each time it lands; cz-shake the track when it turns invalid.
+  // gz-squish carries the thumb each time it lands; gz-shake the track when it turns invalid.
   const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on);
   const shake = useSpatialPose(resolveSpatialKeyframes("shake", tokens), error, error);
-  // .cz-switch[data-pending="true"]: filter: saturate(0.85).
+  // .gz-switch[data-pending="true"]: filter: saturate(0.85).
   const waiting: SpatialFeedback = { ...resolveSpatialFeedback(glass ? "glass" : "plastic", "rest", tokens), saturate: SWITCH.pendingSaturate };
   const thumbRef = React.useRef<THREE.Group>(null);
   useFrame(() => {
@@ -206,10 +206,10 @@ function SpatialSwitch({
       material={material}
       relief={glass ? "flat" : "sunken"}
       finish="plain"
-      // glass.css, .cz-switch: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
+      // glass.css, .gz-switch: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
       glassShade={GLASS_INSET.track}
       radius={tokens.radius.full}
-      // .cz-switch[data-state="checked"]: --cz-success-bright, its top 45% toward black.
+      // .gz-switch[data-state="checked"]: --gz-success-bright, its top 45% toward black.
       shade={on && !glass ? resolveSpatialShade(colors, "switch-on") : undefined}
       focus={state.focused}
       invalid={error}
@@ -226,7 +226,7 @@ function SpatialSwitch({
           size={[thumb, thumb]}
           shape="circle"
           tone="surface"
-          // The thumb itself is not tinted by a pending switch: it breathes cz-pulse-soft instead.
+          // The thumb itself is not tinted by a pending switch: it breathes gz-pulse-soft instead.
           state="rest"
           material={material}
           relief="raised"
@@ -249,4 +249,4 @@ function SpatialSwitch({
 export { SpatialSwitch };
 ```
 
-npm: `import { SpatialSwitch } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSwitch } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

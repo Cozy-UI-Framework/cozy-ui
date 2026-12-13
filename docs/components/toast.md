@@ -2,9 +2,9 @@
 
 Sonner, unstyled, wearing the kit's skin. Pops in; warnings use a rain cloud, never red.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/toast/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/toast/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/sonner`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/sonner`
 
 ### Usage
 
@@ -43,7 +43,7 @@ export default function ToastDemo() {
 import { Toaster as Sonner, toast, type ToasterProps } from "sonner";
 import { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph, SpinnerGlyph } from "./glyphs";
 
-/** shadcn Toaster: unstyled sonner wearing the cz-toast skin. Warnings use the rain glyph, never red. */
+/** shadcn Toaster: unstyled sonner wearing the gz-toast skin. Warnings use the rain glyph, never red. */
 function Toaster(props: ToasterProps) {
   return (
     <Sonner
@@ -52,19 +52,19 @@ function Toaster(props: ToasterProps) {
       toastOptions={{
         unstyled: true,
         classNames: {
-          toast: "cz-toast",
-          success: "cz-toast--success",
-          info: "cz-toast--info",
-          warning: "cz-toast--warning",
-          error: "cz-toast--error",
+          toast: "gz-toast",
+          success: "gz-toast--success",
+          info: "gz-toast--info",
+          warning: "gz-toast--warning",
+          error: "gz-toast--error",
         },
       }}
       icons={{
-        success: <RiceGlyph style={{ color: "var(--cz-success)" }} />,
-        info: <InfoGlyph style={{ color: "var(--cz-outline)" }} />,
-        warning: <RainGlyph style={{ color: "var(--cz-info)" }} />,
-        error: <CloseGlyph style={{ color: "var(--cz-danger)" }} />,
-        loading: <SpinnerGlyph style={{ color: "var(--cz-outline)" }} />,
+        success: <RiceGlyph style={{ color: "var(--gz-success)" }} />,
+        info: <InfoGlyph style={{ color: "var(--gz-outline)" }} />,
+        warning: <RainGlyph style={{ color: "var(--gz-info)" }} />,
+        error: <CloseGlyph style={{ color: "var(--gz-danger)" }} />,
+        loading: <SpinnerGlyph style={{ color: "var(--gz-outline)" }} />,
       }}
       {...props}
     />
@@ -74,4 +74,4 @@ function Toaster(props: ToasterProps) {
 export { Toaster, toast };
 ```
 
-npm: `import { Toaster, toast } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Toaster, toast } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

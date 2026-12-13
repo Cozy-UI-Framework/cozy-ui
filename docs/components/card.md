@@ -2,9 +2,9 @@
 
 A thick paper board with a wall and a soft contact shadow.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/card/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/card/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/card`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/card`
 
 ### Usage
 
@@ -47,7 +47,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card" className={cn("cz-card", className)} {...props} />;
+  return <div data-slot="card" className={cn("gz-card", className)} {...props} />;
 }
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -59,10 +59,10 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-title" className={cn("cz-card__title", className)} {...props} />;
+  return <div data-slot="card-title" className={cn("gz-card__title", className)} {...props} />;
 }
 function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="card-description" className={cn("cz-card__description", className)} {...props} />;
+  return <p data-slot="card-description" className={cn("gz-card__description", className)} {...props} />;
 }
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -79,4 +79,4 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent };
 ```
 
-npm: `import { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -1,16 +1,16 @@
 # Spatial Knob
 
-3D Cozy knob, the `.cz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.
+3D knob, the `.gz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-knob/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-knob/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-knob`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-knob`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.4, 1.6], fov: 38 }}>
@@ -31,21 +31,21 @@ import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@0xtrou/cozy-ui
 | onValueChange / onValueCommit | `(value: number) => void` | – | Live callback while the dial turns, and the value a drag, a wheel step or a key step lands on. |
 | ticks | `number` | `11` | The tick marks round the collar, from 46 out to 49 in the dial's 100-unit box (0 hides them). |
 | unit / formatValue | `string / (value: number) => string` | – | The unit appended to the readout ("45 %"), or a formatter of your own. |
-| size | `"sm" \| "md" \| "lg"` | `"md"` | --knob-size: 68px, 86px or 108px (.cz-knob--sm, --lg). |
+| size | `"sm" \| "md" \| "lg"` | `"md"` | --knob-size: 68px, 86px or 108px (.gz-knob--sm, --lg). |
 | tone | `"reward" \| "primary" \| "success" \| "info"` | `"reward"` | --tone: the colour of the arc and the pointer. |
-| pending / error / disabled | `boolean / boolean \| string / boolean` | `false` | A spinner over the dial and nothing to turn; the danger ring and arc with one shake of the dial (cz-shake); or the whole knob dimmed to 55% and blocked. |
-| selected | `boolean` | `false` | The flush ring of .cz-knob[data-selected="true"] round the dial. |
+| pending / error / disabled | `boolean / boolean \| string / boolean` | `false` | A spinner over the dial and nothing to turn; the danger ring and arc with one shake of the dial (gz-shake); or the whole knob dimmed to 55% and blocked. |
+| selected | `boolean` | `false` | The flush ring of .gz-knob[data-selected="true"] round the dial. |
 | sound | `boolean` | `true` | The kit's tick while the value moves. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. glass.css says nothing of the knob: its dial and cap follow the material as the kit's other controls do. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box / lift | `SpatialBox / number` | – | Where the knob stands in the frame around it (useSpatialFrame), in design px, as long and as tall as the box, centred in it; and how far it stands off the face it is on. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror. |
 
-Built from the same numbers as the 2D `.cz-knob` (knob-state.ts, the foundation's own table): a dial of 68, 86 or 108px whose ring is read in the 100-unit viewBox the 2D one draws — a track and an arc 7 wide at 42, ticks 2 wide from 46 out to 49, the arc left out under 0.2% of the range. The cap is 64% of the dial on a 5px wall inside a 3px outline band, with the bevel's flat 4px lip under it.
+Built from the same numbers as the 2D `.gz-knob` (knob-state.ts, the foundation's own table): a dial of 68, 86 or 108px whose ring is read in the 100-unit viewBox the 2D one draws — a track and an arc 7 wide at 42, ticks 2 wide from 46 out to 49, the arc left out under 0.2% of the range. The cap is 64% of the dial on a 5px wall inside a 3px outline band, with the bevel's flat 4px lip under it.
 
 A drag turns the dial by how far the pointer rose — 160px to the whole range, 360 with Shift — not by where the pointer is, so it can be dragged past its own size, as the 2D one does. The value is snapped onto a step of its range at every turn (knobSnapped), a wheel step raises or lowers it one step, and the keys of a slider step it by one, by ten, or to its ends.
 
-The cap's rotate snaps with the value, as the 2D `rotate` does — only its scale tweens, on `--cz-motion-fast` with ease-bounce (1.04 hovered, 0.96 dragged). Each animation is the rule's own shorthand read by `kitAnimation`: `cz-shake` shakes an invalid dial once, `cz-spin` turns a pending spinner. Under `prefers-reduced-motion` nothing shakes or spins.
+The cap's rotate snaps with the value, as the 2D `rotate` does — only its scale tweens, on `--gz-motion-fast` with ease-bounce (1.04 hovered, 0.96 dragged). Each animation is the rule's own shorthand read by `kitAnimation`: `gz-shake` shakes an invalid dial once, `gz-spin` turns a pending spinner. Under `prefers-reduced-motion` nothing shakes or spins.
 
 The ring is painted on the dial's face with the kit's own strokes (paintArc, paintSegment); the catchlight of the cap is the top layer of its background, read by the kit's reader from the rule's own words. Under Liquid Glass the sunken track keeps the board's tint, as the gauge's track does.
 
@@ -57,8 +57,8 @@ Not carried from the 2D component, with its SelectionProvider sync: `entityId` h
 
 ```tsx
 import * as React from "react";
-import { SpatialKnob, useCozySpatialTheme } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialKnob, useGoozzSpatialTheme } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { MeasuredRow } from "@/docs/spatial/stage-measure";
 
@@ -69,7 +69,7 @@ const ROW: [number, number, number] = [0, (STAGE.floor + STAGE.top) / 2, 0.02];
 
 /** The 2D demo's row (`items-end justify-center gap-6`): its dial, and the tones of the kit in the three sizes of the rule. */
 function KnobRow({ speed, setSpeed, pending, error, disabled }: { speed: number; setSpeed: (value: number) => void; pending: boolean; error: boolean; disabled: boolean }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   return (
     <MeasuredRow centre={ROW} gap={tokens.space["6"]}>
       {/* The dial of the 2D demo: drag it up and down, hold Shift for a fine one, wheel it, or step it by key. */}
@@ -99,7 +99,7 @@ export default function SpatialKnobDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <KnobRow speed={speed} setSpeed={setSpeed} pending={pending} error={error} disabled={disabled} />
     </SpatialDemoFrame>
   );
@@ -109,12 +109,12 @@ export default function SpatialKnobDemo() {
 ### Source (spatial/components/spatial-knob.tsx)
 
 ```tsx
-// The kit's rotary knob with real depth (.cz-knob in components.css, drawn in 2D by
+// The kit's rotary knob with real depth (.gz-knob in components.css, drawn in 2D by
 // src/components/ui/knob.tsx): a dial whose ring, arc and ticks are painted where the 2D one draws them in
 // its 100-unit viewBox, a jewel cap that turns with the value, a pointer in the tone's colour, and the value
 // over the label beneath. It is useSpatialSlider + the knob's own arithmetic (knob-state.ts): drag it up and
 // down — Shift for a fine one — wheel it, or step it on the SpatialA11yMirror slider. An invalid knob shakes
-// once (cz-shake) and turns its arc to danger; a pending one spins (cz-spin) over the dial; a disabled one
+// once (gz-shake) and turns its arc to danger; a pending one spins (gz-spin) over the dial; a disabled one
 // dims to the rule's 55%. glass.css says nothing of the knob: under Liquid Glass its dial and cap follow the
 // material as the kit's other controls do, the way the gauge wears its watch crystal.
 import * as React from "react";
@@ -122,7 +122,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { paintGradient } from "../gradient";
 import { useOptionalSpatialContext, useSpatialPointerVoice, useSpatialSlider } from "../input";
-import { colorWithAlpha, scaledSpatialFeedback, spatialAccent, type CozySpatialMaterial, type SpatialAccent } from "../material";
+import { colorWithAlpha, scaledSpatialFeedback, spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { SpatialDimContext } from "../materials";
 import { drawRoundedRect, paintArc, paintGlyph, paintSegment } from "../paint";
 import { SpatialPaint } from "../paint-plane";
@@ -130,7 +130,7 @@ import { SpatialLoop } from "../pose-group";
 import { DISABLED, useSpatialValue } from "../state";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext, SpatialSurface, useSpatialPlacement, type SpatialBox, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialPose } from "../use-motion";
 import { KNOB, KNOB_ANIMATION, KNOB_PAINT, knobAngle, knobArc, knobDragValue, knobSnapped, knobTickAngles, knobTickLit, knobWheelValue } from "../knob-state";
 
@@ -149,28 +149,28 @@ export type SpatialKnobProps = {
   min?: number;
   max?: number;
   step?: number;
-  /** The tick marks round the collar (.cz-knob__tick); 0 hides them. */
+  /** The tick marks round the collar (.gz-knob__tick); 0 hides them. */
   ticks?: number;
   /** Unit appended to the numeric readout, e.g. "%", "bar", "RPM". */
   unit?: string;
   /** Custom value formatter for the readout. */
   formatValue?: (value: number) => string;
-  /** --knob-size: 86px; 68px small (.cz-knob--sm) and 108px large (.cz-knob--lg). */
+  /** --knob-size: 86px; 68px small (.gz-knob--sm) and 108px large (.gz-knob--lg). */
   size?: "sm" | "md" | "lg";
-  /** --tone: the colour of the arc and the pointer (.cz-knob--reward, --primary, --success, --info). */
+  /** --tone: the colour of the arc and the pointer (.gz-knob--reward, --primary, --success, --info). */
   tone?: "reward" | "primary" | "success" | "info";
-  /** The flush ring of .cz-knob[data-selected="true"] round the dial. */
+  /** The flush ring of .gz-knob[data-selected="true"] round the dial. */
   selected?: boolean;
-  /** Blocks the dial and spins over it (.cz-knob[data-pending="true"]). Sets aria-busy on the DOM mirror. */
+  /** Blocks the dial and spins over it (.gz-knob[data-pending="true"]). Sets aria-busy on the DOM mirror. */
   pending?: boolean;
-  /** Marks the knob invalid: the danger ring and arc, and one shake of the dial (.cz-knob[data-error="true"]). */
+  /** Marks the knob invalid: the danger ring and arc, and one shake of the dial (.gz-knob[data-error="true"]). */
   error?: boolean | string;
-  /** Dims the knob to the rule's 55% and blocks it (.cz-knob[data-disabled="true"]). */
+  /** Dims the knob to the rule's 55% and blocks it (.gz-knob[data-disabled="true"]). */
   disabled?: boolean;
   /** The kit's tick while the value moves. */
   sound?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -183,11 +183,11 @@ export type SpatialKnobProps = {
   lift?: number;
 };
 
-/** The accents of --tone, as the classes set it (.cz-knob--reward, --primary, --success, --info). */
+/** The accents of --tone, as the classes set it (.gz-knob--reward, --primary, --success, --info). */
 const TONE_ACCENT: Record<SpatialKnobProps["tone"] & string, SpatialAccent> = { reward: "reward", primary: "primary", success: "success", info: "info" };
 
 /**
- * 3D Cozy knob, the .cz-knob of the kit with real depth: a jewel cap that turns from 135 degrees round to the
+ * 3D knob, the .gz-knob of the kit with real depth: a jewel cap that turns from 135 degrees round to the
  * left of the top, clockwise, through the top, to 135 round to its right, over a track it fills with its arc,
  * between ticks that light as the value passes them.
  */
@@ -220,7 +220,7 @@ function SpatialKnob({
   lift = 0,
 }: SpatialKnobProps) {
   const controlId = id ?? `spatial-knob-${React.useId()}`;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   // A window the dial is dragged in lets the dial keep the drag: it hears that the pointer holds a thing dragged along y.
   const holdPress = spatial?.holdPress;
@@ -278,11 +278,11 @@ function SpatialKnob({
   // On a board the knob is as big and as far along as its box says, in design px of the board.
   const placed = useSpatialPlacement(box, lift, position, each);
   const glass = colors.isGlass;
-  // The whole knob: the dial, --cz-space-2 below it, then the readout and, when there is one, the label.
+  // The whole knob: the dial, --gz-space-2 below it, then the readout and, when there is one, the label.
   // Everything is centred on the dial's axis, so only the height decides where its pieces stand.
   const height = dial + tokens.space["2"] + valueBlock.height + (labelBlock ? KNOB.metaGap + labelBlock.height : 0);
 
-  // The dial shakes once while the knob is in error (cz-shake carries the translate).
+  // The dial shakes once while the knob is in error (gz-shake carries the translate).
   const shake = useSpatialPose(useKitAnimation(KNOB_ANIMATION.shake), hasError, hasError);
   // The spinner of a pending knob turns round and round.
   const spinAnimation = useKitAnimation(KNOB_ANIMATION.spin);
@@ -360,7 +360,7 @@ function SpatialKnob({
     [blocked, current, localY, min, max, step, slider, holdPress, releasePress, voice, onValueCommit],
   );
 
-  // --tone: the arc's and the pointer's colour, --cz-danger while the knob is invalid.
+  // --tone: the arc's and the pointer's colour, --gz-danger while the knob is invalid.
   const accent = spatialAccent(colors, TONE_ACCENT[tone]);
   const arcColour = hasError ? colors.danger : accent;
   // The ring is read in the dial's 100-unit box, the way the 2D one is, and painted on the dial's face.
@@ -369,11 +369,11 @@ function SpatialKnob({
       const c = (dial / 2) * k;
       const u = (dial / KNOB.box) * k;
       const at = (deg: number, radius: number) => [c + Math.cos(((deg - 90) * Math.PI) / 180) * radius, c + Math.sin(((deg - 90) * Math.PI) / 180) * radius] as const;
-      // .cz-knob__track: --cz-surface-sunken, 7 wide; under glass the sunken track at the board's keep, as the gauge's is.
+      // .gz-knob__track: --gz-surface-sunken, 7 wide; under glass the sunken track at the board's keep, as the gauge's is.
       paintArc(ctx, c, c, KNOB.ring * u, KNOB.startDeg, KNOB.startDeg + KNOB.sweepDeg, KNOB.stroke * u, glass ? colorWithAlpha(colors.surfaceSunken, tokens.glass.board) : colors.surfaceSunken);
-      // .cz-knob__arc: the run to where the value stands, left out under 0.2% of the range.
+      // .gz-knob__arc: the run to where the value stands, left out under 0.2% of the range.
       if (arc) paintArc(ctx, c, c, KNOB.ring * u, arc.from, arc.to, KNOB.stroke * u, arcColour);
-      // .cz-knob__tick: 2 wide, from 46 out to 49, lit once the value has passed them.
+      // .gz-knob__tick: 2 wide, from 46 out to 49, lit once the value has passed them.
       for (const deg of tickDegrees) {
         const [x0, y0] = at(deg, KNOB.tickFrom * u);
         const [x1, y1] = at(deg, KNOB.tickTo * u);
@@ -388,7 +388,7 @@ function SpatialKnob({
       const cap = dial * KNOB.capShare;
       // radial-gradient(circle at 34% 26%, …), the top layer of the cap's background.
       paintGradient(ctx, KNOB_PAINT.catchlight, read, { x: 0, y: 0, w: cap * k, h: cap * k });
-      // .cz-knob__pointer: 6 by 15px, 6px down from the top, in --tone inside 1.5px of --cz-outline.
+      // .gz-knob__pointer: 6 by 15px, 6px down from the top, in --tone inside 1.5px of --gz-outline.
       const w = KNOB.pointer.width * k;
       const h = KNOB.pointer.height * k;
       drawRoundedRect(ctx, (cap * k - w) / 2, KNOB.pointer.top * k, w, h, w / 2);
@@ -400,7 +400,7 @@ function SpatialKnob({
     },
     [dial, read, accent, colors.outline],
   );
-  // The spinner of a pending knob, a .cz-spinner 20px in --cz-text, over the centre of the dial.
+  // The spinner of a pending knob, a .gz-spinner 20px in --gz-text, over the centre of the dial.
   const paintSpin = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       paintGlyph(ctx, k, "spinner", KNOB.spin / 2, KNOB.spin / 2, KNOB.spin, colors.text);
@@ -408,7 +408,7 @@ function SpatialKnob({
     [colors.text],
   );
 
-  // .cz-knob__cap: hover scales it to 1.04, a drag to 0.96, on --cz-motion-fast with ease-bounce; it never sinks.
+  // .gz-knob__cap: hover scales it to 1.04, a drag to 0.96, on --gz-motion-fast with ease-bounce; it never sinks.
   const dragging = slider.drag.dragging;
   const capFeedback = React.useMemo(() => scaledSpatialFeedback(dragging || held.current ? 0.96 : over ? 1.04 : 1), [dragging, over]);
   const cap = knob * KNOB.capShare;
@@ -441,8 +441,8 @@ function SpatialKnob({
             band={0}
             radius={tokens.radius.full}
             animate={false}
-            // .cz-knob[data-selected="true"] .cz-knob__dial: 0 0 0 4px; [data-error]: 3px of danger at 42%;
-            // :focus-visible: the kit's outline in --cz-ring, 3px out.
+            // .gz-knob[data-selected="true"] .gz-knob__dial: 0 0 0 4px; [data-error]: 3px of danger at 42%;
+            // :focus-visible: the kit's outline in --gz-ring, 3px out.
             selected={selected}
             invalid={hasError}
             invalidAlpha={KNOB.errorAlpha}
@@ -494,4 +494,4 @@ function SpatialKnob({
 export { SpatialKnob };
 ```
 
-npm: `import { SpatialKnob } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialKnob } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

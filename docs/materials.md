@@ -2,7 +2,7 @@
 
 Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
 
-[**Plastic**Toys you can press.](https://framework.solo.engineer/cozy-ui/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://framework.solo.engineer/cozy-ui/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://framework.solo.engineer/cozy-ui/docs/materials/#paper)
+[**Plastic**Toys you can press.](https://framework.solo.engineer/goozz-ui/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://framework.solo.engineer/goozz-ui/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://framework.solo.engineer/goozz-ui/docs/materials/#paper)
 
 ## Turn it on
 
@@ -26,11 +26,11 @@ Default
 
 ### Design language
 
-1. **An object, not a picture.** Every control is a face standing on a solid wall. The wall's height (`--cz-depth-lift`, 7px) says how far the piece can travel when you press it.
-2. **The press is physical.** Hover lifts the face (`--cz-depth-lift-hover`). A press pushes it down into its wall until only `--cz-depth-press` is left, with a slight squash, like soft plastic under a thumb.
-3. **Soft light from above.** A satin dome on the face, a rim light and a bevel lip (`--cz-shadow-plastic`, `--cz-shadow-specular`, `--cz-shadow-rim`, `--cz-shadow-bevel`). Light always comes from the top.
-4. **Chunky and rounded.** Thick outlines in the palette's own ink (`--cz-outline`, never black), generous radii and big hit areas. Nothing is thin or sharp.
-5. **Springy motion.** Things arrive with a little overshoot (`--cz-motion-ease-bounce`): popovers pop, dialogs bounce in, toasts land.
+1. **An object, not a picture.** Every control is a face standing on a solid wall. The wall's height (`--gz-depth-lift`, 7px) says how far the piece can travel when you press it.
+2. **The press is physical.** Hover lifts the face (`--gz-depth-lift-hover`). A press pushes it down into its wall until only `--gz-depth-press` is left, with a slight squash, like soft plastic under a thumb.
+3. **Soft light from above.** A satin dome on the face, a rim light and a bevel lip (`--gz-shadow-plastic`, `--gz-shadow-specular`, `--gz-shadow-rim`, `--gz-shadow-bevel`). Light always comes from the top.
+4. **Chunky and rounded.** Thick outlines in the palette's own ink (`--gz-outline`, never black), generous radii and big hit areas. Nothing is thin or sharp.
+5. **Springy motion.** Things arrive with a little overshoot (`--gz-motion-ease-bounce`): popovers pop, dialogs bounce in, toasts land.
 
 ### Anatomy
 
@@ -51,7 +51,7 @@ Default
 
 #### Think twice
 
-- Very dense screens where every row would get a wall: use the flat variants (ghost, outline) or lower --cz-depth-lift
+- Very dense screens where every row would get a wall: use the flat variants (ghost, outline) or lower --gz-depth-lift
 
 ### Tune it
 
@@ -59,9 +59,9 @@ CSS:
 
 ```css
 :root {
-  --cz-depth-lift: 7px;        /* wall height of a raised piece */
-  --cz-depth-lift-hover: 9px;  /* how far it rises on hover */
-  --cz-depth-press: 1px;       /* what is left of the wall when pressed */
+  --gz-depth-lift: 7px;        /* wall height of a raised piece */
+  --gz-depth-lift-hover: 9px;  /* how far it rises on hover */
+  --gz-depth-press: 1px;       /* what is left of the wall when pressed */
 }
 ```
 
@@ -74,10 +74,10 @@ data-material="glass"
 ### Design language
 
 1. **Content first.** Glass floats above the content and lets it show through. Controls are clear capsules; nothing covers more than it has to.
-2. **Two kinds of glass.** Controls are clear glass with a light blur (`--cz-glass-control-filter`). Panels, dialogs, menus and toasts are regular glass: a stronger blur and more of the surface colour (`--cz-glass-board`, 72%), so text on them reads.
-3. **Colour from behind.** Only prominent actions are tinted (`--cz-glass-tint`, 82% of their colour). Everything else takes its colour from the page under it, so glass needs colour or a picture behind it: `cz-glass-backdrop` paints soft pools of the palette's light.
-4. **Edges of light, not ink.** No outlines: a thin bright rim (`--cz-glass-rim`), a sheen at the top and a soft floating shadow (`--cz-glass-float`).
-5. **The press is a drop.** Pressed glass swells (`--cz-glass-press-scale`, 1.06) and brightens, like a drop of water, instead of sinking.
+2. **Two kinds of glass.** Controls are clear glass with a light blur (`--gz-glass-control-filter`). Panels, dialogs, menus and toasts are regular glass: a stronger blur and more of the surface colour (`--gz-glass-board`, 72%), so text on them reads.
+3. **Colour from behind.** Only prominent actions are tinted (`--gz-glass-tint`, 82% of their colour). Everything else takes its colour from the page under it, so glass needs colour or a picture behind it: `gz-glass-backdrop` paints soft pools of the palette's light.
+4. **Edges of light, not ink.** No outlines: a thin bright rim (`--gz-glass-rim`), a sheen at the top and a soft floating shadow (`--gz-glass-float`).
+5. **The press is a drop.** Pressed glass swells (`--gz-glass-press-scale`, 1.06) and brightens, like a drop of water, instead of sinking.
 
 ### Anatomy
 
@@ -97,7 +97,7 @@ data-material="glass"
 
 #### Think twice
 
-- Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add cz-glass-backdrop or an image
+- Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add gz-glass-backdrop or an image
 
 ### Turn it on
 
@@ -105,12 +105,12 @@ data-material="glass"
 <html data-material="glass" data-palette="lotus">
 
 <!-- or one section, with a warm backdrop so the glass has something to show -->
-<section data-material="glass" class="cz-glass-backdrop">…</section>
+<section data-material="glass" class="gz-glass-backdrop">…</section>
 ```
 
 Inside a glass page, `data-material="plastic"` turns one area back to plastic.
 
-Glass reads best over colour or a picture. `cz-glass-backdrop` paints soft palette-coloured light; any image or scene behind works too.
+Glass reads best over colour or a picture. `gz-glass-backdrop` paints soft palette-coloured light; any image or scene behind works too.
 
 ### Tune it
 
@@ -118,19 +118,19 @@ CSS:
 
 ```css
 [data-material="glass"] {
-  --cz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));
-  --cz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */
-  --cz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */
-  --cz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);
-  --cz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);
+  --gz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));
+  --gz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */
+  --gz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */
+  --gz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);
+  --gz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);
 }
 ```
 
 Lower values make the glass clearer but can drop text contrast; run your colours through a contrast check if you change them.
 
-### 3D, VR & AR (Cozy Spatial)
+### 3D, VR & AR (Goozz Spatial)
 
-[Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/) playground.
+[Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground.
 
 ## Paper
 
@@ -145,7 +145,7 @@ data-material="paper"
 3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
 4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
 5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
-6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://framework.solo.engineer/cozy-ui/docs/materials/#paper-motion)).
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://framework.solo.engineer/goozz-ui/docs/materials/#paper-motion)).
 
 ### Anatomy
 
@@ -159,7 +159,7 @@ data-material="paper"
 
 #### Use it for
 
-- Cozy and story games
+- Goozz and story games
 - Education and children's apps
 - Journals, onboarding and marketing pages
 - Anywhere warmth matters more than precision
@@ -170,7 +170,7 @@ data-material="paper"
 
 ### Turn it on
 
-On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@0xtrou/cozy-ui/paper`) and each component is drawn for real, at once by default.
+On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@0xtrou/goozz-ui/paper`) and each component is drawn for real, at once by default.
 
 CSS only:
 
@@ -183,8 +183,8 @@ With the painter, opt in once, in the browser. Nothing paints on the server, and
 React:
 
 ```tsx
-import "@0xtrou/cozy-ui/paper.css"; // with styles.css (cozy.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";
+import "@0xtrou/goozz-ui/paper.css"; // with styles.css (goozz.css already includes Paper)
+import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";
 
 // in a component under the app root: everything is drawn at once
 usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
@@ -196,7 +196,7 @@ usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil
 Without React:
 
 ```tsx
-import { initPaperPencil } from "@0xtrou/cozy-ui/paper";
+import { initPaperPencil } from "@0xtrou/goozz-ui/paper";
 
 const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
@@ -227,17 +227,17 @@ initPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by
 <section data-material="paper" data-pp-motion="cartoon">…</section>
 ```
 
-The motion is always off under `prefers-reduced-motion: reduce`, and when the kit's own motion is switched off with `--cz-motion-base: 0ms`. The kit's motion speed also scales the drawing.
+The motion is always off under `prefers-reduced-motion: reduce`, and when the kit's own motion is switched off with `--gz-motion-base: 0ms`. The kit's motion speed also scales the drawing.
 
 ### 3D, VR & AR (Spatial Paper)
 
-`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@0xtrou/cozy-ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
+`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@0xtrou/goozz-ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
 
 React Three Fiber:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { SpatialPaper } from "@0xtrou/cozy-ui/spatial";
+import { SpatialPaper } from "@0xtrou/goozz-ui/spatial";
 
 <Canvas>
   <SpatialPaper motion="cartoon">
@@ -269,4 +269,4 @@ The same part, in each material:
 
 - ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/materials/
+Docs: https://framework.solo.engineer/goozz-ui/docs/materials/

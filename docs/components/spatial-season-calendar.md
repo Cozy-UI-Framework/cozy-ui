@@ -1,16 +1,16 @@
 # Spatial Season Calendar
 
-3D Cozy season calendar, the kit's month grid for a season: four weeks of days by default, with today highlighted and the earlier days dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and title above, and the events of the selected day in a list under the grid. Press a day to select it; the list follows.
+3D season calendar, the kit's month grid for a season: four weeks of days by default, with today highlighted and the earlier days dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and title above, and the events of the selected day in a list under the grid. Press a day to select it; the list follows.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-season-calendar/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-season-calendar/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-season-calendar`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-season-calendar`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -40,7 +40,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@0xtr
 | id / material | `string / "plastic" \| "glass"` | `auto / inherits` | Stable id for SpatialA11yMirror; plastic or Liquid Glass. |
 | position / rotation / scale / box / lift | `` | – | Placement, as every Spatial piece: in metres, or centred on a box of a board in design px. |
 
-The board is 440 px wide, the rule's max-width; its padding is 12 and its gaps 10 and 4, as .cz-cal writes them. A day is a square-ish cell of its column (the 1 to 1.05 aspect, at least 48 px).
+The board is 440 px wide, the rule's max-width; its padding is 12 and its gaps 10 and 4, as .gz-cal writes them. A day is a square-ish cell of its column (the 1 to 1.05 aspect, at least 48 px).
 
 Not carried: the arrow keys between days (the mirror's Tab and Enter move through them), the dashed look of a past day (it is dimmed, not dashed), and the selection ring (a selected day is drawn in the info tone, a flat face).
 
@@ -51,7 +51,7 @@ On the SpatialA11yMirror the grid is a `grid` named "Season calendar" of day but
 ```tsx
 import * as React from "react";
 import { SpatialSeasonCalendar, type SpatialCalendarEvent } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Lantern, Teapot } from "../art/game";
@@ -71,7 +71,7 @@ export default function SpatialSeasonCalendarDemo() {
   const [status, setStatus] = React.useState("Press a day to see what is on it");
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <MeasuredBoard distance={1.5}>
       <SpatialSeasonCalendar
         id="demo-season-calendar"
@@ -90,7 +90,7 @@ export default function SpatialSeasonCalendarDemo() {
 ### Source (spatial/components/spatial-season-calendar.tsx)
 
 ```tsx
-// The kit's season calendar with real depth (.cz-cal in components.css, glass.css, drawn in 2D by SeasonCalendar in
+// The kit's season calendar with real depth (.gz-cal in components.css, glass.css, drawn in 2D by SeasonCalendar in
 // src/components/ui/day-clock.tsx): a board of a month grid, four weeks of days by default, with today and the days
 // past dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and its title above, and
 // the events of the selected day in a list under the grid. A day is a control: press it to select it, and the list
@@ -107,12 +107,12 @@ import { REM } from "../day-clock-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
-import type { CozySpatialMaterial, SpatialTone } from "../material";
+import type { GoozzSpatialMaterial, SpatialTone } from "../material";
 import { SpatialList } from "../list";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One event of a day: a label, an icon (a node, or an image URL), a kind that picks its colour, and your own data. */
 export type SpatialCalendarEvent<T = unknown> = {
@@ -157,7 +157,7 @@ export type SpatialSeasonCalendarProps<T = unknown> = {
   /** Season and year words for the default title. */
   clockLabels?: { spring?: string; summer?: string; autumn?: string; winter?: string; year?: string };
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -293,7 +293,7 @@ function DayCell<T>({
 }
 
 /**
- * 3D Cozy season calendar: a month grid of the season with today and the past days, the marks of the festivals,
+ * 3D season calendar: a month grid of the season with today and the past days, the marks of the festivals,
  * birthdays and markets, and the events of the selected day in a list.
  */
 function SpatialSeasonCalendar<T = unknown>({
@@ -319,7 +319,7 @@ function SpatialSeasonCalendar<T = unknown>({
   box,
   lift = 0,
 }: SpatialSeasonCalendarProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: SeasonCalendarSpatialLabels = { ...SEASON_CALENDAR_LABELS, ...labelsProp };
   const CL = { ...SEASON_WORDS, ...clockLabels };
@@ -428,6 +428,6 @@ function SpatialSeasonCalendar<T = unknown>({
 export { SpatialSeasonCalendar };
 ```
 
-npm: `import { SpatialSeasonCalendar } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSeasonCalendar } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialCalendarEvent } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialCalendarEvent } from "@0xtrou/goozz-ui/spatial"`

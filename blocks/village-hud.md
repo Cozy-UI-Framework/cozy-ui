@@ -1,6 +1,6 @@
 # Village HUD
 
-A game HUD over a little village scene built only from Cozy UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
+A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
 
 ## Source
 
@@ -36,17 +36,17 @@ export default function VillageHud() {
 
   return (
     <div className="@container w-full">
-    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-3 border-outline @md:aspect-[4/3] @3xl:aspect-[16/10]">
+    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-3 border-outline @md:aspect-[4/3] @3xl:aspect-[16/10]">
       <Scene className="absolute inset-0 h-full w-full" />
 
       {/* resource chips: thin HUD frame */}
       <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-        <div className="cz-badge cz-badge--outline gap-2 px-3 py-1 text-base" style={{ boxShadow: "0 3px 0 var(--cz-outline)" }}>
+        <div className="gz-badge gz-badge--outline gap-2 px-3 py-1 text-base" style={{ boxShadow: "0 3px 0 var(--gz-outline)" }}>
           <Coin className="!h-7 !w-7" />
           <span className="tabular-nums">{coins.toLocaleString("en")}</span>
           <span className="sr-only">coins</span>
         </div>
-        <div className="cz-badge cz-badge--outline gap-2 px-3 py-1" style={{ boxShadow: "0 3px 0 var(--cz-outline)" }}>
+        <div className="gz-badge gz-badge--outline gap-2 px-3 py-1" style={{ boxShadow: "0 3px 0 var(--gz-outline)" }}>
           <Grain className="!h-7 !w-7" />
           <Badge variant="secondary" className="!shadow-none">Lv 7</Badge>
           <Progress value={xp} size="sm" className="w-20 sm:w-28" aria-label="Experience" />
@@ -68,32 +68,32 @@ export default function VillageHud() {
 
       {/* floating harvest button above the house */}
       {ready && (
-        <div className={cn("cz-motion-float absolute left-[42%] top-[22%]", showPick && "hidden @md:block")}>
+        <div className={cn("gz-motion-float absolute left-[42%] top-[22%]", showPick && "hidden @md:block")}>
           <Button
             variant="reward"
-            className="cz-motion-pop rounded-full"
+            className="gz-motion-pop rounded-full"
             onClick={() => { setReady(false); setCoins((c) => c + 120); setXp((v) => Math.min(100, v + 8)); setTimeout(() => setReady(true), 2600); }}
           >
             <Grain className="!h-6 !w-6" /> Harvest
           </Button>
         </div>
       )}
-      {!ready && <span className="cz-badge cz-badge--outline cz-motion-pop absolute left-[40%] top-[20%] px-3 py-1 text-sm" style={{ boxShadow: "0 3px 0 var(--cz-outline)" }}>+120 coins · +8 XP</span>}
+      {!ready && <span className="gz-badge gz-badge--outline gz-motion-pop absolute left-[40%] top-[20%] px-3 py-1 text-sm" style={{ boxShadow: "0 3px 0 var(--gz-outline)" }}>+120 coins · +8 XP</span>}
 
       {/* level-up: pick one of three tear-off calendar sheets */}
       {showPick ? (
-        <div className="absolute inset-x-0 bottom-0 grid gap-3 p-3 pt-10" style={{ background: "linear-gradient(transparent, var(--cz-overlay) 40%)" }}>
-          <p className="m-0 text-center text-lg text-[var(--cz-text-inverse)] [text-shadow:0_2px_0_rgb(0_0_0/0.4)]">Level 8! Pick one</p>
+        <div className="absolute inset-x-0 bottom-0 grid gap-3 p-3 pt-10" style={{ background: "linear-gradient(transparent, var(--gz-overlay) 40%)" }}>
+          <p className="m-0 text-center text-lg text-[var(--gz-text-inverse)] [text-shadow:0_2px_0_rgb(0_0_0/0.4)]">Level 8! Pick one</p>
           <div className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-4">
             {perks.map((p, i) => (
               <button
                 key={p.title}
                 type="button"
                 onClick={() => setPicked(p.title)}
-                className={cn("cz-card cz-card--interactive cz-motion-bounce-in min-w-0 gap-1 overflow-hidden p-0 text-left", picked === p.title && "outline-3 outline-offset-2 outline-[var(--cz-reward)]")}
+                className={cn("gz-card gz-card--interactive gz-motion-bounce-in min-w-0 gap-1 overflow-hidden p-0 text-left", picked === p.title && "outline-3 outline-offset-2 outline-[var(--gz-reward)]")}
                 style={{ animationDelay: `${i * 90}ms`, font: "inherit" }}
               >
-                <span className="relative block h-5 border-b-3 border-outline sm:h-7" style={{ background: "var(--cz-primary)" }}>
+                <span className="relative block h-5 border-b-3 border-outline sm:h-7" style={{ background: "var(--gz-primary)" }}>
                   <span className="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-outline bg-page" />
                 </span>
                 <span className="grid justify-items-center gap-1 px-2 pb-3 pt-1 sm:px-3">
@@ -121,4 +121,4 @@ export default function VillageHud() {
 }
 ```
 
-Docs: https://framework.solo.engineer/cozy-ui/blocks/village-hud/
+Docs: https://framework.solo.engineer/goozz-ui/blocks/village-hud/

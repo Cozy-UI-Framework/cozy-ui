@@ -2,9 +2,9 @@
 
 A small board that pops out of its trigger.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/popover/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/popover/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/popover`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/popover`
 
 ### Usage
 
@@ -60,9 +60,9 @@ function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Ancho
 function PopoverContent({ className, align = "center", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
     <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("cz-popover", className)} {...props}>
+      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
         {children}
-        <PopoverPrimitive.Arrow className="cz-popover__arrow" width={16} height={8} />
+        <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   );
@@ -71,4 +71,4 @@ function PopoverContent({ className, align = "center", sideOffset = 8, children,
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
 ```
 
-npm: `import { Popover, PopoverTrigger, PopoverContent, PopoverAnchor } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Popover, PopoverTrigger, PopoverContent, PopoverAnchor } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

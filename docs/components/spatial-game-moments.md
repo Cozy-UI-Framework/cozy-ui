@@ -1,16 +1,16 @@
 # Spatial Game Moments
 
-3D Cozy game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.
+3D game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-game-moments/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-game-moments/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-game-moments`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-moments`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialCutIn, SpatialGameMoments, SpatialProvider, SpatialScreenFlash } from "@0xtrou/cozy-ui/spatial"
+import { SpatialCutIn, SpatialGameMoments, SpatialProvider, SpatialScreenFlash } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -43,7 +43,7 @@ Not carried: the 2D page's sky and ground gradient, which is the page's backdrop
 ```tsx
 import * as React from "react";
 import { SpatialBadge, SpatialComboCounter, SpatialCutIn, SpatialGameMoments, SpatialButton, SpatialScoreboard, SpatialScreenFlash, SpatialSkillCharge, SpatialSlider, SpatialVictoryBanner } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The combo of the 2D overview: 7.5 s, with two cut-ins, a counter that climbs, a charge, a flash and a banner. */
 const DURATION = 7.5;
@@ -77,7 +77,7 @@ export default function SpatialGameMomentsDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-moments-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialButton id="demo-moments-play" label={playing ? "Pause" : "Play"} variant="primary" onPress={() => setPlaying((on) => !on)} position={[0.72, 0.62, 0.02]} />
       <SpatialGameMoments time={time}>
@@ -104,7 +104,7 @@ export default function SpatialGameMomentsDemo() {
 // the scoreboard) draws at that time, so the same time always draws the same combo, scrubbed or played.
 import type { ReactNode } from "react";
 import { SpatialClock } from "../clock";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialMomentLayer } from "../moment";
 
 export type SpatialGameMomentsProps = {
@@ -117,7 +117,7 @@ export type SpatialGameMomentsProps = {
   /** Multiplies the layer's size. Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 function SpatialGameMoments({ time, children, distance, scale, material }: SpatialGameMomentsProps) {
@@ -133,4 +133,4 @@ function SpatialGameMoments({ time, children, distance, scale, material }: Spati
 export { SpatialGameMoments };
 ```
 
-npm: `import { SpatialGameMoments } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialGameMoments } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

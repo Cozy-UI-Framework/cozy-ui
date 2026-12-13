@@ -1,16 +1,16 @@
 # Spatial Skeleton
 
-3D Cozy skeleton, the .cz-skeleton of the kit with real depth: a sunken well in --cz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by cz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.
+3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well in --gz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-skeleton/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-skeleton/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-skeleton`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skeleton`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialSkeleton, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialSkeleton, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -25,21 +25,21 @@ import { SpatialSkeleton, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | width / height | `number` | – | How wide and how tall the placeholder is, in scene units (meters). Size it like the content it stands for, as the 2D docs say. |
-| radius | `number` | `--cz-radius-md (12)` | The corners, in design px. The 2D demos round a whole placeholder with a class: give --cz-radius-full (999) for a disc. |
+| radius | `number` | `--gz-radius-md (12)` | The corners, in design px. The 2D demos round a whole placeholder with a class: give --gz-radius-full (999) for a disc. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the clear fill with the rim, the white sheen sliding over it. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box | `SpatialBox` | – | Where the placeholder stands in the frame around it (useSpatialFrame), in design px: as big as the box. `width`, `height` and `position` are then not read. |
 | lift | `number` | `0` | How far the placeholder stands off the face it is on, in design px, when `box` places it. |
 
-Built from the same numbers as the 2D `.cz-skeleton`: --cz-radius-md corners, the well's shadows (`var(--cz-shadow-well)`) cut into a sunken face of --cz-surface-sunken, and the sheen layer read from the rule — `linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--cz-surface-top) 70%, transparent) 50%, transparent 70%)` on one image 300% of the placeholder's width and its whole height (`background-size: 300% 100%`).
+Built from the same numbers as the 2D `.gz-skeleton`: --gz-radius-md corners, the well's shadows (`var(--gz-shadow-well)`) cut into a sunken face of --gz-surface-sunken, and the sheen layer read from the rule — `linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--gz-surface-top) 70%, transparent) 50%, transparent 70%)` on one image 300% of the placeholder's width and its whole height (`background-size: 300% 100%`).
 
-The sheen slides on cz-sheen, the rule's own shorthand (`cz-sheen 1.6s ease-in-out infinite`) read by `kitAnimation` and carried by a SpatialFlow, as `background-position` slides the layer of a 2D background: from 100% (the image's right edge on the box's right edge) to -50%. Under `prefers-reduced-motion` the sheen stands still.
+The sheen slides on gz-sheen, the rule's own shorthand (`gz-sheen 1.6s ease-in-out infinite`) read by `kitAnimation` and carried by a SpatialFlow, as `background-position` slides the layer of a 2D background: from 100% (the image's right edge on the box's right edge) to -50%. Under `prefers-reduced-motion` the sheen stands still.
 
-Under Liquid Glass the face is the clear fill (`var(--cz-glass-fill)`, the veil of the glass surface) with the rim, and the rule's white sheen (`rgb(255 255 255 / 0.45)` at 50%) slides over it. The surface lays none of its own sheen: the glass rule names none.
+Under Liquid Glass the face is the clear fill (`var(--gz-glass-fill)`, the veil of the glass surface) with the rim, and the rule's white sheen (`rgb(255 255 255 / 0.45)` at 50%) slides over it. The surface lays none of its own sheen: the glass rule names none.
 
 It takes no place on the SpatialA11yMirror, as the 2D one is aria-hidden: a skeleton holds the place of content that is not there yet.
 
-A placeholder of any shape the 2D classes make of one is not carried yet: this one is a rounded rectangle, or a whole disc with --cz-radius-full.
+A placeholder of any shape the 2D classes make of one is not carried yet: this one is a rounded rectangle, or a whole disc with --gz-radius-full.
 
 The 2D one is sized by classes (`h-5 w-3/4`, `size-14 rounded-full`); this one takes `width` and `height` in scene units, or a `box` on a board, so what it stands for decides its size, as the 2D docs tell.
 
@@ -47,7 +47,7 @@ The 2D one is sized by classes (`h-5 w-3/4`, `size-14 rounded-full`); this one t
 
 ```tsx
 import { SpatialSkeleton, SpatialText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The block of the 2D demo (max-w-sm) and the disc of its left column, in metres. */
 const BLOCK = 1.44;
@@ -63,7 +63,7 @@ export default function SpatialSkeletonDemo() {
       target={[0, 0.26, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The shape the 2D demo lays out: a round placeholder and two lines, sized like the content they hold. */}
       <SpatialSkeleton width={DISC} height={DISC} radius={FULL} position={[-BLOCK / 2 + DISC / 2, 0.34, 0.02]} />
       <SpatialSkeleton width={0.72} height={0.075} position={[-BLOCK / 2 + DISC + 0.04 + 0.36, 0.375, 0.02]} />
@@ -80,9 +80,9 @@ export default function SpatialSkeletonDemo() {
 ### Source (spatial/components/spatial-skeleton.tsx)
 
 ```tsx
-// The kit's skeleton with real depth (.cz-skeleton in components.css, drawn in 2D by
-// src/components/ui/skeleton.tsx): a sunken placeholder in --cz-radius-md with the well's shadows, and over it
-// the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by cz-sheen,
+// The kit's skeleton with real depth (.gz-skeleton in components.css, drawn in 2D by
+// src/components/ui/skeleton.tsx): a sunken placeholder in --gz-radius-md with the well's shadows, and over it
+// the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen,
 // the rule's own shorthand (SpatialFlow). Under Liquid Glass it is the clear fill with the rim, the white
 // sheen sliding over it. It is aria-hidden in 2D and a placeholder here: no mirror, no control.
 import * as React from "react";
@@ -90,19 +90,19 @@ import { paintGradient } from "../gradient";
 import { SKELETON_ANIMATION, SKELETON_GLASS, SKELETON_PLASTIC, SKELETON_SHEEN_SHARE } from "../skeleton-state";
 import { SpatialFlow } from "../flow";
 import { SpatialOrderContext, SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialLoop } from "../use-motion";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialSkeletonProps = {
   /** How wide the placeholder is, in scene units (meters). Size it like the content it stands for, as the 2D docs say, so nothing jumps. `box` is read instead when it is given. */
   width: number;
   /** How tall the placeholder is, in scene units (meters). */
   height: number;
-  /** The corners, in design px. Default: --cz-radius-md, the rule's own; the 2D demos round a whole one with a class. */
+  /** The corners, in design px. Default: --gz-radius-md, the rule's own; the 2D demos round a whole one with a class. */
   radius?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -113,7 +113,7 @@ export type SpatialSkeletonProps = {
 };
 
 /**
- * 3D Cozy skeleton, the .cz-skeleton of the kit with real depth: a sunken well whose sheen slides across it
+ * 3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well whose sheen slides across it
  * round after round. Under `prefers-reduced-motion` the sheen stands still.
  */
 function SpatialSkeleton({
@@ -127,7 +127,7 @@ function SpatialSkeleton({
   box,
   lift = 0,
 }: SpatialSkeletonProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const each = px(1);
   const order = React.useContext(SpatialOrderContext);
@@ -137,9 +137,9 @@ function SpatialSkeleton({
   const sizeM: [number, number] = placed.size ?? [width, height];
   const wide = sizeM[0] / each;
   const tall = sizeM[1] / each;
-  // .cz-skeleton: border-radius var(--cz-radius-md).
+  // .gz-skeleton: border-radius var(--gz-radius-md).
   const radiusPx = radius ?? tokens.radius.md;
-  // The sheen is one image 300% of the placeholder's width, its whole height; cz-sheen slides it.
+  // The sheen is one image 300% of the placeholder's width, its whole height; gz-sheen slides it.
   const image = { width: wide * SKELETON_SHEEN_SHARE, height: tall };
   const sheen = useSpatialLoop(useKitAnimation(SKELETON_ANIMATION.sheen), { width: wide, height: tall, image });
   const paint = React.useCallback(
@@ -174,4 +174,4 @@ function SpatialSkeleton({
 export { SpatialSkeleton };
 ```
 
-npm: `import { SpatialSkeleton } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSkeleton } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

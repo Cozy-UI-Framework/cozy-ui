@@ -1,16 +1,16 @@
 # Spatial Textarea
 
-3D Cozy textarea, textarea.cz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.
+3D textarea, textarea.gz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-textarea/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-textarea/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-textarea`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-textarea`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialTextarea } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialTextarea } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0, 2.2], fov: 38 }}>
@@ -28,14 +28,14 @@ import { SpatialProvider, SpatialA11yMirror, SpatialTextarea } from "@0xtrou/coz
 | value / defaultValue | `string` | `""` | The text of the field, line breaks included: controlled with `value`, kept by the field from `defaultValue`. |
 | onValueChange | `(value: string) => void` | – | Called with the text each time it changes. |
 | placeholder | `string` | – | Shown on the first line while the field is empty. |
-| invalid / disabled / readOnly / required / maxLength | `boolean / boolean / boolean / boolean / number` | `false / false / false / false / -` | As SpatialInput takes them: the same .cz-input rule. |
+| invalid / disabled / readOnly / required / maxLength | `boolean / boolean / boolean / boolean / number` | `false / false / false / false / -` | As SpatialInput takes them: the same .gz-input rule. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
-| width / height | `number` | `1.44 / 0.36` | Size in metres when `box` does not place it: 384px wide, and the 96px textarea.cz-input is at the least. |
+| width / height | `number` | `1.44 / 0.36` | Size in metres when `box` does not place it: 384px wide, and the 96px textarea.gz-input is at the least. |
 | box / lift | `SpatialBox / number` | `- / 0` | Where the field stands in the frame around it (useSpatialFrame), in design px. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror focus sync. |
 
-The field of SpatialInput, on several lines: the same .cz-input rule, 96px tall at the least (textarea.cz-input), its text set from the top left.
+The field of SpatialInput, on several lines: the same .gz-input rule, 96px tall at the least (textarea.gz-input), its text set from the top left.
 
 The text wraps as a textarea does with `white-space: pre-wrap`: a line breaks at the last space or tab that fits, a space that does not fit stays at the end of its line, a word longer than a line of its own is cut where the line is full, and a tab is as wide as 8 spaces.
 
@@ -50,7 +50,7 @@ Not built: the resize handle of the 2D textarea (`resize: vertical`), and typing
 ```tsx
 import * as React from "react";
 import { SpatialTextarea, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Size of the field, in metres: 384px wide (max-w-sm), and 192px tall: four lines of the kit's 96px least. */
 const SIZE = { width: 1.44, height: 0.72 };
@@ -88,7 +88,7 @@ export default function SpatialTextareaDemo() {
       target={[0, 0.19, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <FieldRows notes={notes} invalid={invalid} disabled={disabled} onNotes={setNotes} />
     </SpatialDemoFrame>
   );
@@ -98,13 +98,13 @@ export default function SpatialTextareaDemo() {
 ### Source (spatial/components/spatial-textarea.tsx)
 
 ```tsx
-// SpatialTextarea: textarea.cz-input in 3D, a SpatialField that wraps its lines and is 96px tall at the least.
+// SpatialTextarea: textarea.gz-input in 3D, a SpatialField that wraps its lines and is 96px tall at the least.
 import { SpatialField, type SpatialFieldProps } from "../field";
 
 export type SpatialTextareaProps = Omit<SpatialFieldProps, "multiline" | "masked">;
 
 /**
- * 3D Cozy textarea, a field of several lines: press in it and type, drag to select, double click for a word. The
+ * 3D textarea, a field of several lines: press in it and type, drag to select, double click for a word. The
  * text wraps inside the field, Up and Down move the caret by its lines, and a wheel scrolls it when it is full.
  */
 function SpatialTextarea(props: SpatialTextareaProps) {
@@ -114,4 +114,4 @@ function SpatialTextarea(props: SpatialTextareaProps) {
 export { SpatialTextarea };
 ```
 
-npm: `import { SpatialTextarea } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialTextarea } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -2,15 +2,15 @@
 
 The 2D conversation box on the kit's board: one line typed out at a time, a speaker's name on a plate over the top edge, a portrait on the side, and the numbered choices (or a Next control) under the line. A press on the board finishes a line still typing and advances a finished one; a choice is chosen by a press, by Enter, or by its number. Under reduced motion the whole line shows at once. Every choice, Next and Skip is a control on the DOM mirror.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-dialogue-box/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-dialogue-box/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-dialogue-box`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialogue-box`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.8], fov: 38 }}>
@@ -59,7 +59,7 @@ Not carried yet: the surface's gradient (the rule's background is drawn as the k
 import * as React from "react";
 import { SpatialDialogueBox, type SpatialDialogueLine } from "@/spatial";
 import { RiceGlyph } from "@/components/ui/glyphs";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
 /** The board: the 2D box's own width (its max-width, 960px) at the height its line and choices take. */
@@ -102,7 +102,7 @@ export default function SpatialDialogueBoxDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDialogueBox
         id="demo-dialogue"
         line={line}
@@ -123,7 +123,7 @@ export default function SpatialDialogueBoxDemo() {
 ### Source (spatial/components/spatial-dialogue-box.tsx)
 
 ```tsx
-// The kit's conversation box with real depth (.cz-dialogue in components.css, its Liquid Glass half in glass.css,
+// The kit's conversation box with real depth (.gz-dialogue in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/dialogue-box.tsx): a framed board with a speaker's portrait on one side and the
 // line on the other, the speaker's name on a plate over its top edge, one line typed out at a time, and the numbered
 // choices (or a Next control) under it. The typing is the state module's arithmetic (visibleChars) on the kit's clock
@@ -132,13 +132,13 @@ export default function SpatialDialogueBoxDemo() {
 import * as React from "react";
 import { SpatialImage } from "../image";
 import { SpatialIcon } from "../icon";
-import { prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { useSpatialControl } from "../input";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { innerFrame } from "../frame";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { useSpatialNow } from "../use-now";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialButton } from "./spatial-button";
 import {
   DIALOGUE,
@@ -206,7 +206,7 @@ export type SpatialDialogueBoxProps<T = unknown> = {
   /** "focus": the keys work while the box has focus. "window": 1 to 9, Enter and Space work anywhere. Default "focus". */
   keys?: "focus" | "window";
   labels?: Partial<DialogueBoxLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Where the box stands in 3D (the 2D `position` is its docking): the place of its centre, in metres. */
   at?: [number, number, number];
   rotation?: [number, number, number];
@@ -227,7 +227,7 @@ function plateTone(tone: string | undefined): "reward" | "success" | "info" | "p
 
 /** One numbered choice of the line: a control on the mirror, a key disc and its label. */
 function ChoiceRow<T>({ choice, index, label, width, height, y, onPress }: { choice: SpatialDialogueChoice<T>; index: number; label: string; width: number; height: number; y: number; onPress: () => void }) {
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const id = `dialogue-choice-${choice.id}`;
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled: !!choice.disabled, onPress });
@@ -285,8 +285,8 @@ function Placed({ box, lift = 0, children }: { box: SpatialBox; lift?: number; c
 }
 
 /** The board's face: a control on the mirror (its 2D label), a press on it finishes the line or advances it, as a click does. */
-function DialogueBoard({ label, size, material, onPress, children }: { label: string; size: [number, number]; material?: CozySpatialMaterial; onPress: () => void; children?: React.ReactNode }) {
-  const { tokens, px } = useCozySpatialTheme(material);
+function DialogueBoard({ label, size, material, onPress, children }: { label: string; size: [number, number]; material?: GoozzSpatialMaterial; onPress: () => void; children?: React.ReactNode }) {
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({ id: `dialogue-board-${label}`, label, onPress });
   return (
     <SpatialSurface
@@ -310,7 +310,7 @@ function DialogueBoard({ label, size, material, onPress, children }: { label: st
 }
 
 /**
- * 3D Cozy conversation box: one line typed out at a time, a speaker's plate and portrait, and the numbered choices
+ * 3D conversation box: one line typed out at a time, a speaker's plate and portrait, and the numbered choices
  * or a Next control under the line. A press on the board finishes a line still typing, and advances a finished one.
  */
 function SpatialDialogueBox<T = unknown>({
@@ -333,7 +333,7 @@ function SpatialDialogueBox<T = unknown>({
 }: SpatialDialogueBoxProps<T>) {
   const groupId = id ?? `spatial-dialogue-box-${React.useId()}`;
   const L: Labels = { ...DIALOGUE_BOX_LABELS, ...labelsProp };
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const text = line?.text ?? "";
   const lineKey = line?.id ?? "";
@@ -414,7 +414,7 @@ function SpatialDialogueBox<T = unknown>({
   const plate = speaker ? measure(speaker.name, { size: 0.9 * fontSize, weight: tokens.font.weightStrong, lineHeight: DIALOGUE.nameLine }, boxWidth) : null;
 
   // The board's own tone: the rule's surface gradient, and the frame of the box.
-  // .cz-dialogue__name: top -(frame) - 16px, from the board's top edge; 28px in from the speaker's side.
+  // .gz-dialogue__name: top -(frame) - 16px, from the board's top edge; 28px in from the speaker's side.
   const plateBox: SpatialBox | null = plate
     ? { x: side === "left" ? DIALOGUE.nameLeft : boxWidth - DIALOGUE.nameLeft - (plate.width + 2 * DIALOGUE.namePadX), y: -(frameWidth + DIALOGUE.nameTop), width: plate.width + 2 * DIALOGUE.namePadX, height: plate.height + 6 }
     : null;
@@ -498,6 +498,6 @@ function SpatialDialogueBox<T = unknown>({
 export { SpatialDialogueBox };
 ```
 
-npm: `import { SpatialDialogueBox } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialDialogueBox } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialDialogueChoice, SpatialDialogueSpeaker, SpatialDialogueLine } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialDialogueChoice, SpatialDialogueSpeaker, SpatialDialogueLine } from "@0xtrou/goozz-ui/spatial"`

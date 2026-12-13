@@ -2,9 +2,9 @@
 
 A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/growth-timer/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/growth-timer/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/growth-timer`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/growth-timer`
 
 ### Usage
 
@@ -74,10 +74,10 @@ export default function Demo() {
       <div><GrowthTimer variant="chip" label="Rice" {...t} speedUp={speedUp} wallet={{ gem: gems }} onSpeedUp={finish} /></div>
       <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" onClick={() => { setT(span()); setLog(""); }}>Plant again (20 s)</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]">Gems: {gems}</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">Gems: {gems}</span>
         <Button size="sm" variant="secondary" onClick={() => setGems((g) => g + 5)}>Find 5 gems</Button>
       </div>
-      <p className="m-0 text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "One end time drives all three. Speed up costs 2 gems."}</p>
+      <p className="m-0 text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "One end time drives all three. Speed up costs 2 gems."}</p>
     </div>
   );
 }
@@ -154,9 +154,9 @@ type GrowthTimerProps = Omit<React.ComponentProps<"div">, "children"> & {
 function Ring({ progress, done, children }: { progress: number; done: boolean; children?: React.ReactNode }) {
   const p = done ? 1 : Math.max(0, Math.min(1, progress));
   return (
-    <svg className="cz-timer__ring" viewBox="0 0 44 44" aria-hidden>
-      <circle className="cz-timer__track" cx="22" cy="22" r="18" pathLength="100" />
-      <circle className="cz-timer__arc" cx="22" cy="22" r="18" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - 100 * p} />
+    <svg className="gz-timer__ring" viewBox="0 0 44 44" aria-hidden>
+      <circle className="gz-timer__track" cx="22" cy="22" r="18" pathLength="100" />
+      <circle className="gz-timer__arc" cx="22" cy="22" r="18" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - 100 * p} />
       {children}
     </svg>
   );
@@ -200,7 +200,7 @@ function GrowthTimer({
       type="button"
       size="sm"
       variant="reward"
-      className="cz-timer__speed"
+      className="gz-timer__speed"
       data-short={short || undefined}
       aria-disabled={short || undefined}
       aria-label={`${typeof speedUp.label === "string" ? speedUp.label : L.speedUp}, ${costLabel}${short ? ", not enough" : ""}`}
@@ -208,47 +208,47 @@ function GrowthTimer({
     >
       <ChevronsGlyph width={16} height={16} aria-hidden />
       {variant !== "chip" && <span>{speedUp.label ?? L.speedUp}</span>}
-      <PriceTag price={speedUp.cost} currencies={currencies} wallet={wallet} size="sm" className="cz-timer__cost" />
+      <PriceTag price={speedUp.cost} currencies={currencies} wallet={wallet} size="sm" className="gz-timer__cost" />
     </Button>
   );
 
   const body = variant === "ring" ? (
     <>
-      <span className="cz-timer__dial">
+      <span className="gz-timer__dial">
         <Ring progress={progress} done={done} />
-        <span className="cz-timer__center" aria-hidden>
-          {done ? <span className="cz-timer__ready">{L.ready}</span> : (
+        <span className="gz-timer__center" aria-hidden>
+          {done ? <span className="gz-timer__ready">{L.ready}</span> : (
             <>
-              {icon != null && size !== "sm" && <span className="cz-timer__icon"><GameIcon icon={icon} alt="" /></span>}
-              <span className="cz-timer__time">{timeText}</span>
+              {icon != null && size !== "sm" && <span className="gz-timer__icon"><GameIcon icon={icon} alt="" /></span>}
+              <span className="gz-timer__time">{timeText}</span>
             </>
           )}
         </span>
       </span>
-      {label != null && <span className="cz-timer__label">{label}</span>}
+      {label != null && <span className="gz-timer__label">{label}</span>}
       {speed}
     </>
   ) : variant === "bar" ? (
     <>
-      <span className="cz-timer__head">
-        {icon != null && <span className="cz-timer__icon" aria-hidden><GameIcon icon={icon} alt="" /></span>}
-        {label != null && <span className="cz-timer__label">{label}</span>}
-        <span className="cz-timer__time" aria-hidden>
-          {done && <CheckGlyph width={14} height={14} className="cz-timer__check" />}{timeText}
+      <span className="gz-timer__head">
+        {icon != null && <span className="gz-timer__icon" aria-hidden><GameIcon icon={icon} alt="" /></span>}
+        {label != null && <span className="gz-timer__label">{label}</span>}
+        <span className="gz-timer__time" aria-hidden>
+          {done && <CheckGlyph width={14} height={14} className="gz-timer__check" />}{timeText}
         </span>
       </span>
-      <span className="cz-timer__bar" role="progressbar" aria-label={plain} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((done ? 1 : progress) * 100)} aria-valuetext={spoken}>
-        <span className="cz-timer__fill" style={{ width: `${(done ? 1 : progress) * 100}%` }} />
+      <span className="gz-timer__bar" role="progressbar" aria-label={plain} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((done ? 1 : progress) * 100)} aria-valuetext={spoken}>
+        <span className="gz-timer__fill" style={{ width: `${(done ? 1 : progress) * 100}%` }} />
       </span>
       {speed}
     </>
   ) : (
     <>
-      <span className="cz-timer__mini" aria-hidden>
+      <span className="gz-timer__mini" aria-hidden>
         {icon != null ? <GameIcon icon={icon} alt="" /> : done ? <CheckGlyph width={14} height={14} /> : <Ring progress={progress} done={done} />}
       </span>
-      {label != null && <span className="cz-timer__label">{label}</span>}
-      <span className="cz-timer__time" aria-hidden>{timeText}</span>
+      {label != null && <span className="gz-timer__label">{label}</span>}
+      <span className="gz-timer__time" aria-hidden>{timeText}</span>
       {speed}
     </>
   );
@@ -263,11 +263,11 @@ function GrowthTimer({
       data-done={done || undefined}
       data-paused={paused || undefined}
       data-pop={justDone || undefined}
-      className={cn("cz-timer", className)}
+      className={cn("gz-timer", className)}
       {...props}
     >
       {body}
-      <span className="cz-sr-only" role="status">{justDone ? fill(L.announce, { label: plain ?? "" }).trim() : ""}</span>
+      <span className="gz-sr-only" role="status">{justDone ? fill(L.announce, { label: plain ?? "" }).trim() : ""}</span>
     </div>
   );
 }
@@ -276,4 +276,4 @@ export { GrowthTimer };
 export type { GrowthTimerProps };
 ```
 
-npm: `import { GrowthTimer } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { GrowthTimer } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

@@ -1,16 +1,16 @@
 # Spatial Calendar
 
-3D Cozy calendar, the `.cz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--cz-reward`, today wears a ring and a marked day a dot of `--cz-success`. A range lays its band of `--cz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.
+3D calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-calendar/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-calendar/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-calendar`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-calendar`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.12, 1.45, 2.75], fov: 38 }}>
@@ -28,12 +28,12 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/coz
 | selected | `Date \| { from?: Date; to?: Date }` | `controlled` | The selection. Leave it out and the calendar reports through onSelect while the app owns none — as the 2D component is, the selection is always the app's. |
 | onSelect | `(selection) => void` | – | Called with the day (single) or the range (range) a tap chooses. |
 | month, defaultMonth, onMonthChange | `Date, Date, (month: Date) => void` | `uncontrolled` | The month shown. The nav buttons and a day chosen outside the month move it; it always stands on the 1st. |
-| marked | `Date[]` | – | Dates with a 6px dot of --cz-success under the number, on a ring of the face it sits on (--cz-reward where the day is chosen). |
+| marked | `Date[]` | – | Dates with a 6px dot of --gz-success under the number, on a ring of the face it sits on (--gz-reward where the day is chosen). |
 | disabled | `(day: Date) => boolean` | – | Return true to disable a day: its number is the muted ink dimmed to the rule's 55% share, and it can be neither pressed nor chosen. |
 | weekStartsOn | `0 \| 1` | `1` | 0 = Sunday, 1 = Monday, as the 2D component is. |
 | locale | `string` | `the browser's` | BCP 47 locale for the month and weekday names. |
 | aria-label | `string` | `the month title` | The accessible name of the grid. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --cz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css). |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --gz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css). |
 | position, rotation, scale | `[x, y, z], [x, y, z], number` | `[0, 0, 0]` | Where the board stands, turned and sized. It is as big as the rule lays it out: 312 × 399 design px. |
 
 The weeks are a SpatialList of week rows in a SpatialScroller on the board, from the first row, whatever the length. The grid never scrolls — a month is always six weeks and every one of them is shown — so the window is told not to move, as a window that only cuts what it shows is.
@@ -53,12 +53,12 @@ Under Liquid Glass the board is a clear slab of the surface and casts no outer s
 ```tsx
 import * as React from "react";
 import { SpatialCalendar } from "@/spatial";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 /** The console's desk top, and the board the calendar stands on: the rule lays the board out at 399px tall
-   (--cz-space-4 of padding, the 39px head, --cz-space-3, the 28px header row, 4px and six 44px weeks with 4px
+   (--gz-space-4 of padding, the 39px head, --gz-space-3, the 28px header row, 4px and six 44px weeks with 4px
    between), at 0.00375 m to the design px. */
 /** The month's board in design px: 312 wide and 399 tall, its nav row, its week and its six weeks of days. */
 const BOARD = { width: 312, height: 399 };
@@ -112,7 +112,7 @@ export default function SpatialCalendarDemo() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The board of the month, standing on the console: today, a chosen day, marked days, and Sundays out of
          reach. In range mode the first tap sets the start, the second the end, and the band previews as the
          pointer moves over the days. */}
@@ -129,10 +129,10 @@ export default function SpatialCalendarDemo() {
 ### Source (spatial/components/spatial-calendar.tsx)
 
 ```tsx
-// The kit's calendar with real depth (.cz-calendar in components.css, drawn in 2D by
+// The kit's calendar with real depth (.gz-calendar in components.css, drawn in 2D by
 // src/components/ui/calendar.tsx): a board of date tiles — two nav buttons and the month over a grid of six
 // weeks, every day a control that lifts on its outline while the pointer is on it, sinks and squashes while it
-// is held, and stands on its own wall in --cz-reward while it is chosen, carried by the rule's own jelly. A
+// is held, and stands on its own wall in --gz-reward while it is chosen, carried by the rule's own jelly. A
 // range lays its band under the days between its two ends, rounding the cells where an end stands, and previews
 // its second end under the pointer. The weeks are a list (PLAYBOOK section 4): a SpatialList of week rows in a
 // SpatialScroller on the board. Every number, colour and animation is the rule's own, kept as words in
@@ -140,7 +140,7 @@ export default function SpatialCalendarDemo() {
 // calendar-paint.ts. To assistive technology it is a grid on its SpatialA11yMirror: the days are its buttons,
 // Enter or Space chooses, and the arrows step the weeks as a list's rows.
 import * as React from "react";
-import { colorWithAlpha, type CozySpatialMaterial, type SpatialFeedback } from "../material";
+import { colorWithAlpha, type GoozzSpatialMaterial, type SpatialFeedback } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx } from "../css";
 import { paintBackground } from "../gradient";
@@ -172,7 +172,7 @@ import { DISABLED, useSpatialValue } from "../state";
 import { SpatialGlyph } from "../glyph";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialPose } from "../use-motion";
 import { SpatialList } from "../list";
 import { SpatialScroller } from "../scroller";
@@ -198,7 +198,7 @@ type Common = {
   /** The accessible name of the grid. Default: the month and year the board shows. */
   "aria-label"?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -219,15 +219,15 @@ function capitalized(text: string): string {
 const NO_FILTER: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
 
 /**
- * One nav button of the head (.cz-calendar__nav): a --cz-size-control-sm square with a 16px chevron, standing
+ * One nav button of the head (.gz-calendar__nav): a --gz-size-control-sm square with a 16px chevron, standing
  * 3px on its outline in plastic — 4px and a rise of one while hovered, flush in its well while held. Under
  * Liquid Glass a clear pill of the hover fill on the rule's own soft shadow; neither state writes a filter,
  * so the button neither brightens nor swells.
  */
-function CalendarNav({ id, label, back, box, material, onPress }: { id: string; label: string; back?: boolean; box: SpatialBox; material: CozySpatialMaterial | undefined; onPress: () => void }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+function CalendarNav({ id, label, back, box, material, onPress }: { id: string; label: string; back?: boolean; box: SpatialBox; material: GoozzSpatialMaterial | undefined; onPress: () => void }) {
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const size = cssPx(CALENDAR.navSize, read);
-  if (size === null) throw new Error(`Cozy Spatial: "${CALENDAR.navSize}" cannot be read as the size of a calendar nav button`);
+  if (size === null) throw new Error(`Goozz Spatial: "${CALENDAR.navSize}" cannot be read as the size of a calendar nav button`);
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], px(1));
   const { state, pointerHandlers } = useSpatialControl({ id, label, onPress });
   const pressed = state.phase === "pressed";
@@ -237,12 +237,12 @@ function CalendarNav({ id, label, back, box, material, onPress }: { id: string; 
   // The drops of the rule, read whole: the button stands 3px on its outline, 4px and a rise of one while hovered.
   const restDrop = cssOuterShadows(CALENDAR.navDrop, read)?.[0];
   const hoverDrop = cssOuterShadows(CALENDAR.navHoverDrop, read)?.[0];
-  if (!restDrop || !hoverDrop) throw new Error(`Cozy Spatial: "${CALENDAR.navDrop}" cannot be read as the drop of a calendar nav button`);
+  if (!restDrop || !hoverDrop) throw new Error(`Goozz Spatial: "${CALENDAR.navDrop}" cannot be read as the drop of a calendar nav button`);
 
   return (
     <>
     {glass && (
-      // glass.css, .cz-calendar__nav: box-shadow var(--cz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25) — the rim
+      // glass.css, .gz-calendar__nav: box-shadow var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25) — the rim
       // is the surface's own; the soft drop falls behind the clear capsule, as the chosen day's does.
       <SpatialCast size={[px(size), px(size)]} radius={tokens.radius.full} shadow={CALENDAR.navGlassShadow} position={[placed.at[0], placed.at[1], placed.at[2] - SPATIAL_PLANE_GAP / 2]} />
     )}
@@ -251,8 +251,8 @@ function CalendarNav({ id, label, back, box, material, onPress }: { id: string; 
       tone="surface"
       state={pressed ? "pressed" : hovered ? "hover" : "rest"}
       material={material}
-      // .cz-calendar__nav: background var(--cz-shadow-plastic), var(--cz-surface) — the satin dome over the
-      // face. Held, the dome wears the well shadows and stands flush (.cz-calendar__nav:active, translate 0 3px).
+      // .gz-calendar__nav: background var(--gz-shadow-plastic), var(--gz-surface) — the satin dome over the
+      // face. Held, the dome wears the well shadows and stands flush (.gz-calendar__nav:active, translate 0 3px).
       finish={glass ? "plain" : pressed ? "well" : "plastic"}
       relief={glass ? "raised" : pressed ? "flat" : "raised"}
       depth={glass || pressed ? undefined : hovered ? hoverDrop.y + CALENDAR.navHoverRise : restDrop.y}
@@ -260,7 +260,7 @@ function CalendarNav({ id, label, back, box, material, onPress }: { id: string; 
       band={0}
       border={glass ? 0 : tokens.border.thin}
       radius={glass ? tokens.radius.full : tokens.radius.sm}
-      // Under Liquid Glass the button always wears the clear hover fill (glass.css, .cz-calendar__nav).
+      // Under Liquid Glass the button always wears the clear hover fill (glass.css, .gz-calendar__nav).
       veil={glass ? "hover" : undefined}
       feedback={pressed || hovered ? NO_FILTER : undefined}
       focus={state.focused}
@@ -275,11 +275,11 @@ function CalendarNav({ id, label, back, box, material, onPress }: { id: string; 
 }
 
 /**
- * One day tile (.cz-calendar__day): a 36px square on the rule's 10px radius, its number set at size-sm in
- * tabular figures. At rest it is the board it sits on; hovered it is the satin dome over --cz-surface-top on a
+ * One day tile (.gz-calendar__day): a 36px square on the rule's 10px radius, its number set at size-sm in
+ * tabular figures. At rest it is the board it sits on; hovered it is the satin dome over --gz-surface-top on a
  * 3px drop, risen 2px; held it wears the well and squashes 1.04 by 0.94; chosen it is the dome over
- * --cz-reward on its own wall, lifted 2px, carried by the rule's jelly. Today draws a ring of --cz-surface-top
- * just inside its outline; a marked day a 6px dot of --cz-success under the number. Under Liquid Glass a day is
+ * --gz-reward on its own wall, lifted 2px, carried by the rule's jelly. Today draws a ring of --gz-surface-top
+ * just inside its outline; a marked day a 6px dot of --gz-success under the number. Under Liquid Glass a day is
  * nothing at rest, a clear pill while hovered, and a clear drop of reward while chosen.
  */
 function CalendarDay({
@@ -311,11 +311,11 @@ function CalendarDay({
   marked: boolean;
   disabled: boolean;
   box: SpatialBox;
-  material: CozySpatialMaterial | undefined;
+  material: GoozzSpatialMaterial | undefined;
   onPress: () => void;
   onHover: (day: Date | undefined) => void;
 }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], px(1));
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled, onPress });
   const flags = calendarDayFlags(day, month, selection, preview);
@@ -324,22 +324,22 @@ function CalendarDay({
   const hovered = state.phase === "hovered" && !pressed && !flags.selected;
   const glass = colors.isGlass && !disabled;
 
-  // The chosen day is carried by the rule's own jelly (.cz-calendar__day[data-selected]).
+  // The chosen day is carried by the rule's own jelly (.gz-calendar__day[data-selected]).
   const jelly = useSpatialPose(useKitAnimation(CALENDAR_ANIMATION.select), flags.selected, flags.selected);
 
   // The tile, its drop and its states, read once through the theme.
   const size = cssPx(CALENDAR.daySize, read);
   const radius = cssPx(CALENDAR.dayRadius, read);
   const border = tokens.border.thin;
-  if (size === null || radius === null) throw new Error(`Cozy Spatial: "${CALENDAR.daySize}" cannot be read as the size of a calendar day`);
-  // .cz-calendar__day:hover:not(:disabled): the drop the block stands on, and how far it rises over it.
+  if (size === null || radius === null) throw new Error(`Goozz Spatial: "${CALENDAR.daySize}" cannot be read as the size of a calendar day`);
+  // .gz-calendar__day:hover:not(:disabled): the drop the block stands on, and how far it rises over it.
   const drop = cssOuterShadows(CALENDAR.dayDrop, read)?.[0];
-  if (!drop) throw new Error(`Cozy Spatial: "${CALENDAR.dayDrop}" cannot be read as the drop of a calendar day`);
+  if (!drop) throw new Error(`Goozz Spatial: "${CALENDAR.dayDrop}" cannot be read as the drop of a calendar day`);
   const lifted = drop.y + CALENDAR.dayHoverRise;
-  // .cz-calendar__day:active:not(:disabled): the tile sinks a press and squashes, and no filter.
+  // .gz-calendar__day:active:not(:disabled): the tile sinks a press and squashes, and no filter.
   const pressFeedback: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: CALENDAR.dayPressScale.x, scaleY: CALENDAR.dayPressScale.y, lift: tokens.depth.press };
 
-  // The face of the tile where a finish paints none of it: the dome over --cz-surface-top (hovered, and kept
+  // The face of the tile where a finish paints none of it: the dome over --gz-surface-top (hovered, and kept
   // while held), the rim or the well inside it, and the outline of its border.
   const paintHoverFace = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
@@ -347,7 +347,7 @@ function CalendarDay({
       paintInRoundedBox(ctx, box, (radius - border) * k, () => {
         paintBackground(ctx, CALENDAR.dayHoverBackground, read, box);
         const rim = cssInsetShadows(CALENDAR.dayRim, read);
-        if (!rim) throw new Error(`Cozy Spatial: "${CALENDAR.dayRim}" cannot be read as the rim of a calendar day`);
+        if (!rim) throw new Error(`Goozz Spatial: "${CALENDAR.dayRim}" cannot be read as the rim of a calendar day`);
         paintInsetShadows(ctx, rim, box, k, (radius - border) * k);
       });
       paintDayOutline(ctx, k, size, radius, border, colors.outline);
@@ -361,7 +361,7 @@ function CalendarDay({
         // :active keeps the hovered background and takes the well for its shadows.
         paintBackground(ctx, CALENDAR.dayHoverBackground, read, box);
         const well = cssInsetShadows(CALENDAR.dayWell, read);
-        if (!well) throw new Error(`Cozy Spatial: "${CALENDAR.dayWell}" cannot be read as the well of a calendar day`);
+        if (!well) throw new Error(`Goozz Spatial: "${CALENDAR.dayWell}" cannot be read as the well of a calendar day`);
         paintInsetShadows(ctx, well, box, k, (radius - border) * k);
       });
       paintDayOutline(ctx, k, size, radius, border, colors.outline);
@@ -370,25 +370,25 @@ function CalendarDay({
   );
   const paintTodayFace = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
-      // .cz-calendar__day[data-today]: its transparent border takes --cz-outline, and a ring of
-      // --cz-surface-top runs just inside it (inset 0 0 0 2px).
+      // .gz-calendar__day[data-today]: its transparent border takes --gz-outline, and a ring of
+      // --gz-surface-top runs just inside it (inset 0 0 0 2px).
       paintDayOutline(ctx, k, size, radius, border, colors.outline);
       const ring = cssInsetShadows(CALENDAR.dayTodayRing, read)?.[0];
-      if (!ring) throw new Error(`Cozy Spatial: "${CALENDAR.dayTodayRing}" cannot be read as the ring of today`);
+      if (!ring) throw new Error(`Goozz Spatial: "${CALENDAR.dayTodayRing}" cannot be read as the ring of today`);
       paintInsetFrame(ctx, { x: border * k, y: border * k, w: size * k - 2 * border * k, h: size * k - 2 * border * k }, (radius - border) * k, { x: ring.x, y: ring.y, spread: ring.spread, color: ring.color, alpha: ring.alpha }, k);
     },
     [radius, border, size, read, colors.outline],
   );
   const paintGlassTodayFace = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
-      // glass.css, .cz-calendar__day[data-today]: a border half washed out, and no ring.
+      // glass.css, .gz-calendar__day[data-today]: a border half washed out, and no ring.
       const colour = cssColorText(CALENDAR.dayGlassTodayBorder, read);
-      if (!colour) throw new Error(`Cozy Spatial: "${CALENDAR.dayGlassTodayBorder}" cannot be read as the border of today`);
+      if (!colour) throw new Error(`Goozz Spatial: "${CALENDAR.dayGlassTodayBorder}" cannot be read as the border of today`);
       paintDayOutline(ctx, k, size, tokens.radius.full, border, colour);
     },
     [size, read],
   );
-  // The dot of a marked day, on the ring of the face it sits on — --cz-reward where the day is chosen.
+  // The dot of a marked day, on the ring of the face it sits on — --gz-reward where the day is chosen.
   const paintMark = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       const dot = cssPx(CALENDAR.markDot, read);
@@ -396,7 +396,7 @@ function CalendarDay({
       const ring = cssPx(CALENDAR.markRing, read);
       const colour = cssColorText(CALENDAR.markColour, read);
       const ringColour = cssColorText(flags.selected ? CALENDAR.markSelectedRingColour : CALENDAR.markRingColour, read);
-      if (dot === null || bottom === null || ring === null || !colour || !ringColour) throw new Error(`Cozy Spatial: "${CALENDAR.markDot}" cannot be read as the dot of a marked day`);
+      if (dot === null || bottom === null || ring === null || !colour || !ringColour) throw new Error(`Goozz Spatial: "${CALENDAR.markDot}" cannot be read as the dot of a marked day`);
       paintMarkedDot(ctx, k, size, dot, bottom, ring, colour, ringColour);
     },
     [flags.selected, size, read],
@@ -483,7 +483,7 @@ function CalendarDay({
 
 /** The band of one week: the cells a range covers, each rounded where the rule rounds it. */
 function WeekBand({ week, month, selection, preview, top, column, cellHeight, radius, glass }: { week: Date[]; month: Date; selection: CalendarSelection; preview: Date | undefined; top: number; column: number; cellHeight: number; radius: number; glass: boolean }) {
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const cells = React.useMemo(
     () =>
       week.flatMap((d, c) => {
@@ -509,7 +509,7 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
 }
 
 /**
- * 3D Cozy calendar, the .cz-calendar of the kit with real depth: a board in the kit's surface gradient with a
+ * 3D calendar, the .gz-calendar of the kit with real depth: a board in the kit's surface gradient with a
  * head of two nav buttons and the month, over a grid of six weeks whose days are controls — chosen in single
  * or range mode, marked, disabled, today, outside the month. Pick a day with the pointer, a touch, a
  * controller ray, or Enter and Space on its SpatialA11yMirror button; the arrows step the weeks.
@@ -518,7 +518,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 } = props;
   const groupId = id ?? `spatial-calendar-${React.useId()}`;
   const mode = props.mode ?? "single";
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const today = React.useMemo(() => calendarDay0(new Date()), []);
 
@@ -548,7 +548,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   /** A length of the rule, in design px. What cannot be read is an error that names it, never a guess. */
   const length = (text: string) => {
     const value = cssPx(text, read);
-    if (value === null) throw new Error(`Cozy Spatial: "${text}" cannot be read as a length of the calendar`);
+    if (value === null) throw new Error(`Goozz Spatial: "${text}" cannot be read as a length of the calendar`);
     return value;
   };
   const padding = length(CALENDAR_PADDING);
@@ -559,7 +559,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const weekdayHeight = length(CALENDAR.weekdayHeight);
   const cellHeight = length(CALENDAR.cellHeight);
   const navSize = length(CALENDAR.navSize);
-  // .cz-calendar__nav keeps 3px below it for the drop it stands on; glass.css stands it flush.
+  // .gz-calendar__nav keeps 3px below it for the drop it stands on; glass.css stands it flush.
   const navMargin = glass ? 0 : length(CALENDAR.navMargin);
   const daySize = length(CALENDAR.daySize);
   const cellRadius = length(CALENDAR.cellRadius);
@@ -594,7 +594,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
       paintInRoundedBox(ctx, box, (tokens.radius.lg - tokens.border.thick) * k, () => {
         paintBackground(ctx, CALENDAR_BOARD.background, read, box);
         const light = cssInsetShadows(CALENDAR_BOARD.topLight, read);
-        if (!light) throw new Error(`Cozy Spatial: "${CALENDAR_BOARD.topLight}" cannot be read as the top light of the calendar`);
+        if (!light) throw new Error(`Goozz Spatial: "${CALENDAR_BOARD.topLight}" cannot be read as the top light of the calendar`);
         paintInsetShadows(ctx, light, box, k, (tokens.radius.lg - tokens.border.thick) * k);
       });
     },
@@ -675,6 +675,6 @@ function SpatialCalendar(props: SpatialCalendarProps) {
 export { SpatialCalendar };
 ```
 
-npm: `import { SpatialCalendar } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialCalendar } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialCalendarMode } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialCalendarMode } from "@0xtrou/goozz-ui/spatial"`

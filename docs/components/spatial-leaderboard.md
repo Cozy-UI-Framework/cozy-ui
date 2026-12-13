@@ -1,16 +1,16 @@
 # Spatial Leaderboard
 
-3D Cozy leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.
+3D leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-leaderboard/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-leaderboard/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-leaderboard`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-leaderboard`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -57,7 +57,7 @@ On the SpatialA11yMirror the rows are a `list` named "Leaderboard" of listitems,
 ```tsx
 import * as React from "react";
 import { SpatialLeaderboard, type SpatialLeaderboardEntry } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 
@@ -83,7 +83,7 @@ export default function SpatialLeaderboardDemo() {
   const entries = more ? [...PLAYERS, ...MORE] : PLAYERS;
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <MeasuredBoard distance={1.5}>
       <SpatialLeaderboard
         id="demo-board"
@@ -106,7 +106,7 @@ export default function SpatialLeaderboardDemo() {
 ### Source (spatial/components/spatial-leaderboard.tsx)
 
 ```tsx
-// The kit's leaderboard with real depth (.cz-ranks in components.css, glass.css, drawn in 2D by
+// The kit's leaderboard with real depth (.gz-ranks in components.css, glass.css, drawn in 2D by
 // src/components/ui/leaderboard.tsx): a podium for the first three (second, first, third from left to right), the rows
 // for the rest, each with its rank, its avatar or initial, its name and subtitle, its rank change and its score, period
 // tabs over it, skeleton rows while it loads, and a load-more button. A row, and a podium step, is a button when the app
@@ -118,14 +118,14 @@ import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialTabs, SpatialTabsTrigger } from "./spatial-tabs";
 import { SpatialButton } from "./spatial-button";
 import { LEADERBOARD_LABELS, LEADERBOARD_ROW, deltaMark, deltaText, initialOf, podiumOrder, rowText, splitRanks, type LeaderboardSpatialLabels } from "../leaderboard-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One place on the board, as the 2D LeaderboardEntry is. */
 export type SpatialLeaderboardEntry<T = unknown> = {
@@ -173,7 +173,7 @@ export type SpatialLeaderboardProps<T = unknown> = {
   title?: string;
   /** Override built-in text for translation. */
   labels?: Partial<LeaderboardSpatialLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -225,7 +225,7 @@ function SpatialLeaderboard<T = unknown>({
   box,
   lift = 0,
 }: SpatialLeaderboardProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: LeaderboardSpatialLabels = { ...LEADERBOARD_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -301,7 +301,7 @@ function SpatialLeaderboard<T = unknown>({
 }
 
 /** The period tabs in the board's frame at their box. */
-function TabsRow({ id, periods, active, onChoose, label, box, material }: { id: string; periods: { id: string; label: string }[]; active: string; onChoose: (id: string) => void; label: string; box: SpatialBox; material?: CozySpatialMaterial }) {
+function TabsRow({ id, periods, active, onChoose, label, box, material }: { id: string; periods: { id: string; label: string }[]; active: string; onChoose: (id: string) => void; label: string; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
@@ -319,7 +319,7 @@ function StepAt<T>({ id, label: _label, box, e, mine, you, format, onSelect }: {
   const item = useSpatialGroup(`${id}-item`, rowText({ rank: e.rank, name: e.name }, format(e.score), LEADERBOARD_LABELS), "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: e.name, onPress: onSelect ?? (() => undefined) });
   if (!frame) return null;
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   return (
     <SpatialGroupContext.Provider value={item}>
       <group position={frame.place(box)}>
@@ -352,7 +352,7 @@ function RowAt<T>({ id, e, mine, you, format, box, onSelect, labels }: { id: str
 
 /** The row's own frame: its surface and what stands on it. */
 function RowFaceFrame<T>({ id, label: _label, e, mine, you, format, width, height, labels, handlers, focus }: { id: string; label: string; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; width: number; height: number; labels: LeaderboardSpatialLabels; handlers?: unknown; focus: boolean }) {
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const scoreText = format(e.score);
   const scoreW = measure(scoreText, "label").width;
@@ -380,7 +380,7 @@ function RowFaceFrame<T>({ id, label: _label, e, mine, you, format, width, heigh
 /** A skeleton row: a sunken block where the row will be. */
 function SkeletonAt({ box }: { box: SpatialBox }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
@@ -392,6 +392,6 @@ function SkeletonAt({ box }: { box: SpatialBox }) {
 export { SpatialLeaderboard };
 ```
 
-npm: `import { SpatialLeaderboard } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialLeaderboard } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialLeaderboardEntry } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialLeaderboardEntry } from "@0xtrou/goozz-ui/spatial"`

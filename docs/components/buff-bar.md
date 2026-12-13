@@ -2,9 +2,9 @@
 
 Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/buff-bar/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/buff-bar/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/buff-bar`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/buff-bar`
 
 ### Usage
 
@@ -79,7 +79,7 @@ export default function Demo() {
         <Button size="sm" onClick={add}>Add Tea break (30 s)</Button>
         <Button size="sm" variant="secondary" onClick={() => setBuffs(start())}>Refresh all</Button>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Hover or focus an icon for details."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Hover or focus an icon for details."}</p>
     </div>
   );
 }
@@ -207,16 +207,16 @@ function Tip({ content, children }: { content: React.ReactNode; children: React.
       >
         {children}
       </TooltipTrigger>
-      <TooltipContent className="cz-buffs__tip" collisionPadding={8} onEscapeKeyDown={() => { pinned.current = false; setOpen(false); }}>{content}</TooltipContent>
+      <TooltipContent className="gz-buffs__tip" collisionPadding={8} onEscapeKeyDown={() => { pinned.current = false; setOpen(false); }}>{content}</TooltipContent>
     </Tooltip>
   );
 }
 
 function Ring({ fraction }: { fraction: number }) {
   return (
-    <svg className="cz-buffs__ring" viewBox="0 0 40 40" aria-hidden>
-      <circle className="cz-buffs__track" cx="20" cy="20" r="17" pathLength="100" />
-      <circle className="cz-buffs__arc" cx="20" cy="20" r="17" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - 100 * Math.max(0, Math.min(1, fraction))} />
+    <svg className="gz-buffs__ring" viewBox="0 0 40 40" aria-hidden>
+      <circle className="gz-buffs__track" cx="20" cy="20" r="17" pathLength="100" />
+      <circle className="gz-buffs__arc" cx="20" cy="20" r="17" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - 100 * Math.max(0, Math.min(1, fraction))} />
     </svg>
   );
 }
@@ -263,7 +263,7 @@ function BuffBar<T = unknown>({
   }).map((o) => o.b);
 
   if (sorted.length === 0) {
-    return emptyText != null ? <div data-slot="buff-bar" data-empty className={cn("cz-buffs cz-buffs__empty", className)} {...props}>{emptyText}</div> : null;
+    return emptyText != null ? <div data-slot="buff-bar" data-empty className={cn("gz-buffs gz-buffs__empty", className)} {...props}>{emptyText}</div> : null;
   }
 
   const shown = max != null && max >= 0 && sorted.length > max ? sorted.slice(0, max) : sorted;
@@ -272,15 +272,15 @@ function BuffBar<T = unknown>({
   const tipBody = (b: Buff<T>) => {
     const left = b.endsAt != null ? b.endsAt - now : null;
     return (
-      <div className="cz-buffs__tipbody">
-        <div className="cz-buffs__tiphead">
+      <div className="gz-buffs__tipbody">
+        <div className="gz-buffs__tiphead">
           <strong>{b.name}</strong>
           {b.stacks != null && b.stacks > 1 && <span>×{b.stacks}</span>}
           {b.kind === "debuff" && <em>{L.debuff}</em>}
         </div>
         {b.description != null && <div>{b.description}</div>}
-        {b.source != null && <div className="cz-buffs__tipmeta">{L.source} {b.source}</div>}
-        <div className="cz-buffs__tipmeta">{left != null ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : L.permanent}</div>
+        {b.source != null && <div className="gz-buffs__tipmeta">{L.source} {b.source}</div>}
+        <div className="gz-buffs__tipmeta">{left != null ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : L.permanent}</div>
       </div>
     );
   };
@@ -293,7 +293,7 @@ function BuffBar<T = unknown>({
         data-orientation={orientation}
         role="list"
         aria-label={L.bar}
-        className={cn("cz-buffs", className)}
+        className={cn("gz-buffs", className)}
         {...props}
       >
         {shown.map((b) => {
@@ -305,7 +305,7 @@ function BuffBar<T = unknown>({
           const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : L.permanent}`;
           const Tag = onSelect ? "button" : "span";
           return (
-            <div role="listitem" key={b.id} className="cz-buffs__slot">
+            <div role="listitem" key={b.id} className="gz-buffs__slot">
               <Tip content={tipBody(b)}>
                 <Tag
                   {...(onSelect ? { type: "button" as const, onClick: () => onSelect(b) } : { role: "img" })}
@@ -315,36 +315,36 @@ function BuffBar<T = unknown>({
                   data-kind={b.kind === "debuff" ? "debuff" : "buff"}
                   data-urgent={urgent || undefined}
                   data-permanent={left == null || undefined}
-                  className="cz-buffs__buff"
+                  className="gz-buffs__buff"
                 >
                   <Ring fraction={fraction} />
-                  <span className="cz-buffs__icon" aria-hidden>
-                    {b.icon != null ? <GameIcon icon={b.icon} alt="" /> : <span className="cz-buffs__letter">{name.charAt(0).toUpperCase()}</span>}
+                  <span className="gz-buffs__icon" aria-hidden>
+                    {b.icon != null ? <GameIcon icon={b.icon} alt="" /> : <span className="gz-buffs__letter">{name.charAt(0).toUpperCase()}</span>}
                   </span>
-                  {b.kind === "debuff" && <span className="cz-buffs__mark" aria-hidden>−</span>}
-                  {b.stacks != null && b.stacks > 1 && <span className="cz-buffs__stacks" aria-hidden>×{b.stacks}</span>}
-                  {left != null && <span className="cz-buffs__time" aria-hidden>{compactTime(left)}</span>}
+                  {b.kind === "debuff" && <span className="gz-buffs__mark" aria-hidden>−</span>}
+                  {b.stacks != null && b.stacks > 1 && <span className="gz-buffs__stacks" aria-hidden>×{b.stacks}</span>}
+                  {left != null && <span className="gz-buffs__time" aria-hidden>{compactTime(left)}</span>}
                 </Tag>
               </Tip>
             </div>
           );
         })}
         {hidden.length > 0 && (
-          <div role="listitem" className="cz-buffs__slot">
+          <div role="listitem" className="gz-buffs__slot">
             <Tip
               content={
-                <div className="cz-buffs__more">
+                <div className="gz-buffs__more">
                   {hidden.map((b) => (
-                    <div key={b.id} className="cz-buffs__row" data-kind={b.kind === "debuff" ? "debuff" : "buff"}>
-                      <span className="cz-buffs__rowicon" aria-hidden>{b.icon != null ? <GameIcon icon={b.icon} alt="" /> : plainName(b).charAt(0).toUpperCase()}</span>
-                      <span className="cz-buffs__rowname">{b.name}{b.stacks != null && b.stacks > 1 ? ` ×${b.stacks}` : ""}</span>
-                      <span className="cz-buffs__rowtime">{b.endsAt != null ? formatDuration(b.endsAt - now, "short") : "∞"}</span>
+                    <div key={b.id} className="gz-buffs__row" data-kind={b.kind === "debuff" ? "debuff" : "buff"}>
+                      <span className="gz-buffs__rowicon" aria-hidden>{b.icon != null ? <GameIcon icon={b.icon} alt="" /> : plainName(b).charAt(0).toUpperCase()}</span>
+                      <span className="gz-buffs__rowname">{b.name}{b.stacks != null && b.stacks > 1 ? ` ×${b.stacks}` : ""}</span>
+                      <span className="gz-buffs__rowtime">{b.endsAt != null ? formatDuration(b.endsAt - now, "short") : "∞"}</span>
                     </div>
                   ))}
                 </div>
               }
             >
-              <button type="button" tabIndex={0} data-slot="buff-overflow" className="cz-buffs__buff cz-buffs__chip" aria-label={fill(L.more, { count: hidden.length })}>
+              <button type="button" tabIndex={0} data-slot="buff-overflow" className="gz-buffs__buff gz-buffs__chip" aria-label={fill(L.more, { count: hidden.length })}>
                 +{hidden.length}
               </button>
             </Tip>
@@ -359,6 +359,6 @@ export { BuffBar };
 export type { BuffBarProps };
 ```
 
-npm: `import { BuffBar } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { BuffBar } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { Buff } from "@0xtrou/cozy-ui"`
+Types: `import type { Buff } from "@0xtrou/goozz-ui"`

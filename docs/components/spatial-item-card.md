@@ -1,16 +1,16 @@
 # Spatial Item Card
 
-3D Cozy collectible card, the `.cz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid — head, art window, type pill, abilities, flavour and foot — every length read against the card's own width, so one `size` (sm 160, md 240, lg 320 or a width) scales the whole card; the back is the primary slab, standing turned round. It flips on the rule's 520ms bounce and leans toward the pointer, its foil and glare following. An unowned card is the rule's sunken silhouette.
+3D collectible card, the `.gz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid — head, art window, type pill, abilities, flavour and foot — every length read against the card's own width, so one `size` (sm 160, md 240, lg 320 or a width) scales the whole card; the back is the primary slab, standing turned round. It flips on the rule's 520ms bounce and leans toward the pointer, its foil and glare following. An unowned card is the rule's sunken silhouette.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-item-card/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-item-card/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-item-card`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-card`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.5, 4.4], fov: 38 }}>
@@ -46,20 +46,20 @@ Every length of the front is a cqw of the card's own width, read with withContai
 
 The flip is a mesh turning: the 2D inner div's rotateY(0 → 180deg) on its 520ms ease-bounce is the card group's turn, and the face the card is not looking at hides at half the turn, where the 2D rule's visibility transition (0s linear 260ms) hides it. Under reduced motion the tween stands still, as every tween of the kit does; the 2D card also stops its tilt there.
 
-The foil and the glare are painted into the face's one canvas, the rule's mix-blend-mode carried by the canvas's own composite operations (holo color-dodge, shimmer soft-light, glare overlay) — that is what section 14 asks of a mix-blend-mode. What the canvas cannot carry is the cz-foil drift of the foil's background-position (0% 0% → 100% 100% over its 6s or 5s alternate): the face paints once per state, not per frame, so the foil stands where the rule's --mx/--my put it — the pointer's place while it rests on the card, the rule's own fallback (30% 30% holo, 0% shimmer) when it does not. The glare's fade of opacity (0 → 1 on var(--cz-motion-base) ease-out) is a DOM transition and is not carried: the glare shows at its own strength while the pointer is on the card.
+The foil and the glare are painted into the face's one canvas, the rule's mix-blend-mode carried by the canvas's own composite operations (holo color-dodge, shimmer soft-light, glare overlay) — that is what section 14 asks of a mix-blend-mode. What the canvas cannot carry is the gz-foil drift of the foil's background-position (0% 0% → 100% 100% over its 6s or 5s alternate): the face paints once per state, not per frame, so the foil stands where the rule's --mx/--my put it — the pointer's place while it rests on the card, the rule's own fallback (30% 30% holo, 0% shimmer) when it does not. The glare's fade of opacity (0 → 1 on var(--gz-motion-base) ease-out) is a DOM transition and is not carried: the glare shows at its own strength while the pointer is on the card.
 
 Not carried yet, said plainly: the 2D renderers and the custom back — renderArt, renderAbility, renderFooter and `back` are React nodes, which a canvas face has no half of; the art carries the app's one <svg> or an image URL. The dashed border-style of an unowned card's front (a DOM border, which a canvas stroke has no rule-given pattern of — the sunken face and the muted ink carry the state, as the inventory's locked tiles do); the disabled card's grayscale(0.6) (a filter over the whole card, not over an image); the flavour's font-style: italic (the canvas takes no slant in the kit's face); font-variant-numeric: tabular-nums on the stat and the value; the cost's small icons — `cost` is the 2D cost read as a string, so an icon cost has no place yet; the art icon's brightness(0) on an unowned card is carried only for an image (SpatialImage's filter — the rule's brightness(0) and its opacity 0.3 in the one filter the canvas takes), an <svg> icon has no filter of its own and shows undimmed; and the 2D card's `data-*` attributes (a scene has no DOM to mark).
 
 To assistive technology the card is what the 2D role makes of it: with onSelect or flipOnClick it is a toggle on the mirror under the 2D aria-label's own words ("Moon Gem, Legendary, back" — the rarity's own name, ", back" while the back shows), pressed while chosen; without them it is the picture the 2D role="img" is, under the same name. The 2D keyboard (Enter or Space presses the button) is the mirror's activation; the flip's own "turns to its back" is said where the 2D aria-label says it.
 
-In detail: 3D Cozy collectible card, the `.cz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid of five rows — the head (the name at its 6.8cqw on its 1.15 line, the stat's small label before its 7cqw value), the art window at its 4/3 (the app's icon at 70% by 82% of it, an image cropped to it on its 2.4cqw of radius, the reward badge in its corner), the type pill with the element chip at its right, the body of abilities (the cost chip, the 5cqw name, the 6.2cqw value, the wrapped text) and the flavour under its rule, and the foot with the card number, the rarity's gem on its corner and the set — every length of it one the rule writes in cqw, read against the card's own width, so one `size` — sm 160, md 240, lg 320 or a width — scales the whole card. The back is the primary slab with its dotted art inset 3cqw and its round mark, standing turned round as the 2D back face is. The 2D flip is CSS 3D (perspective, transform-style, rotateY): here the card's own group turns by it, on the rule's 520ms bounce, the face it is not looking at hiding halfway through, as the rule's visibility does; `flipOnClick` presses the card into a flip, and `onFlippedChange` is told. The tilt leans the mesh toward the pointer — (0.5 − y)·14° about x, (x − 0.5)·18° about y, on the rule's 90ms while it follows and home on the 520ms — and with it the foil and the glare follow the pointer's --mx/--my. The foil is painted into the face's one canvas: the rule's own gradient, at the rule's own opacity (0.8 while the pointer is on the card), in the canvas's own composite operation standing for the rule's mix-blend-mode — holo color-dodge, shimmer soft-light; the glare rides the canvas's overlay. The face's rarity ring (inset 0 0 0 1.2cqw), the chosen card's reward ring (0 0 0 1.6cqw) and the solid drops of the panels are the rule's own box-shadows read whole; under Liquid Glass the drops are cast behind the glass slab and the panels frost over, as glass.css says. An unowned card is the rule's sunken silhouette — "???" on the head, "Not collected yet" on the type line, the art in brightness(0), the foil none. To assistive technology the card is the 2D one: a pressed-able button under its own name ("Moon Gem, Legendary, back") where the 2D role is a button — pressed for chosen, flipOnClick making the press a flip — and the picture (role="img") where the 2D one is.
+In detail: 3D collectible card, the `.gz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid of five rows — the head (the name at its 6.8cqw on its 1.15 line, the stat's small label before its 7cqw value), the art window at its 4/3 (the app's icon at 70% by 82% of it, an image cropped to it on its 2.4cqw of radius, the reward badge in its corner), the type pill with the element chip at its right, the body of abilities (the cost chip, the 5cqw name, the 6.2cqw value, the wrapped text) and the flavour under its rule, and the foot with the card number, the rarity's gem on its corner and the set — every length of it one the rule writes in cqw, read against the card's own width, so one `size` — sm 160, md 240, lg 320 or a width — scales the whole card. The back is the primary slab with its dotted art inset 3cqw and its round mark, standing turned round as the 2D back face is. The 2D flip is CSS 3D (perspective, transform-style, rotateY): here the card's own group turns by it, on the rule's 520ms bounce, the face it is not looking at hiding halfway through, as the rule's visibility does; `flipOnClick` presses the card into a flip, and `onFlippedChange` is told. The tilt leans the mesh toward the pointer — (0.5 − y)·14° about x, (x − 0.5)·18° about y, on the rule's 90ms while it follows and home on the 520ms — and with it the foil and the glare follow the pointer's --mx/--my. The foil is painted into the face's one canvas: the rule's own gradient, at the rule's own opacity (0.8 while the pointer is on the card), in the canvas's own composite operation standing for the rule's mix-blend-mode — holo color-dodge, shimmer soft-light; the glare rides the canvas's overlay. The face's rarity ring (inset 0 0 0 1.2cqw), the chosen card's reward ring (0 0 0 1.6cqw) and the solid drops of the panels are the rule's own box-shadows read whole; under Liquid Glass the drops are cast behind the glass slab and the panels frost over, as glass.css says. An unowned card is the rule's sunken silhouette — "???" on the head, "Not collected yet" on the type line, the art in brightness(0), the foil none. To assistive technology the card is the 2D one: a pressed-able button under its own name ("Moon Gem, Legendary, back") where the 2D role is a button — pressed for chosen, flipOnClick making the press a flip — and the picture (role="img") where the 2D one is.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { SpatialItemCard, type SpatialCardData } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Fish, Pumpkin, Sprout } from "@/docs/art";
 import { Gem, Lantern } from "@/docs/art/game";
@@ -72,7 +72,7 @@ const cardHeight = (width: number) => (width * 7) / 5;
 
 /** The cards of the row, each at its width in design px: the 2D demo's four, and the unowned silhouette at its end. */
 const ROW = [240, 240, 240, 320, 160];
-/** The gap the 2D demo keeps between its cards (.flex gap-6: --cz-space-6), in design px. */
+/** The gap the 2D demo keeps between its cards (.flex gap-6: --gz-space-6), in design px. */
 const GAP = 24;
 /** The row as one board, in design px: as wide as its cards and their gaps, as tall as its tallest card. */
 const ROW_WIDTH = ROW.reduce((sum, one) => sum + one, 0) + (ROW.length - 1) * GAP;
@@ -173,7 +173,7 @@ export default function SpatialItemCardDemo() {
       target={STAGE.target}
       orbit={STAGE.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The village set, its states side by side: the epic lantern chosen (its reward ring and its 8px rise, its
          holo foil over the face), the legendary moon gem turned to its back, the rare pumpkin at lg — every part of
          it scaled by its width — and, at the end, the corn sprout's silhouette for a card that is not collected
@@ -196,7 +196,7 @@ export default function SpatialItemCardDemo() {
 ### Source (spatial/components/spatial-item-card.tsx)
 
 ```tsx
-// The kit's collectible card with real depth (.cz-tcard in components.css, its Liquid Glass half in glass.css,
+// The kit's collectible card with real depth (.gz-tcard in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/item-card.tsx on the shared pieces of game-core.tsx): a real mesh of two
 // faces — the front's five rows (the head with the name and the stat, the art window with its badge, the type
 // pill with the element chip, the body of abilities and flavour, the foot with its rarity gem) and the back's
@@ -267,12 +267,12 @@ import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { useOptionalSpatialContext, useSpatialControl, type UseSpatialControlOptions } from "../input";
 import { rarityColour, rarityLabel } from "../item-info-state";
-import { colorWithAlpha, prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { colorWithAlpha, prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { SPATIAL_EASINGS } from "../motion";
 import { drawRoundedRect, measureTextBlock, paintTextBlock, type TextBlock } from "../paint";
 import { paintInsetShadows } from "../shadows";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialFrame, type SpatialBox, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 
 /** What of the 2D CardData one ability carries, read as strings (the React nodes are DOM). */
@@ -340,7 +340,7 @@ export type SpatialItemCardProps = {
   /** What each rarity is called and what colour it is; the five defaults of game-core when not given. */
   rarities?: Record<string, RarityConfig>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -351,14 +351,14 @@ export type SpatialItemCardProps = {
 /** The rule's own outer shadows, resolved through `reads` (color-mix and all), as SpatialCast takes one. */
 function castOf(words: string, reads: CssRead): string {
   const shadows = cssOuterShadows(words, reads);
-  if (!shadows) throw new Error(`Cozy Spatial: "${words}" cannot be read as a shadow of the item card`);
+  if (!shadows) throw new Error(`Goozz Spatial: "${words}" cannot be read as a shadow of the item card`);
   return shadows.map(({ x, y, blur, spread, color, alpha }) => `${x}px ${y}px ${blur}px ${spread}px ${colorWithAlpha(color, alpha)}`).join(", ");
 }
 
 /** The ink a rule's word names, read whole; what cannot be read is named, never guessed. */
 function inkOf(words: string, reads: CssRead, what: string): string {
   const ink = cssColorText(words, reads);
-  if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as ${what}`);
+  if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as ${what}`);
   return ink;
 }
 
@@ -370,7 +370,7 @@ function borderInk(word: string): string {
 /** One solid drop of a box-shadow (0 1cqw 0 …): filled in at its offset, behind the piece it is under. */
 function paintSolidDrop(ctx: CanvasRenderingContext2D, words: string, reads: CssRead, box: SpatialBox, radius: number, k: number) {
   const drops = cssOuterShadows(words, reads);
-  if (!drops) throw new Error(`Cozy Spatial: "${words}" cannot be read as the drop of a piece of the item card`);
+  if (!drops) throw new Error(`Goozz Spatial: "${words}" cannot be read as the drop of a piece of the item card`);
   const drop = drops.find((one) => one.blur === 0);
   if (!drop) return;
   drawRoundedRect(ctx, (box.x + drop.x) * k, (box.y + drop.y) * k, box.width * k, box.height * k, radius * k);
@@ -381,7 +381,7 @@ function paintSolidDrop(ctx: CanvasRenderingContext2D, words: string, reads: Css
 /** One inner ring of a box-shadow (inset 0 0 0 1.2cqw …): stroked round the inside, at its spread. */
 function paintInnerRing(ctx: CanvasRenderingContext2D, words: string, reads: CssRead, box: { x: number; y: number; w: number; h: number }, radius: number, k: number) {
   const insets = cssInsetShadows(words, reads);
-  if (!insets) throw new Error(`Cozy Spatial: "${words}" cannot be read as the inner shadow of a face of the item card`);
+  if (!insets) throw new Error(`Goozz Spatial: "${words}" cannot be read as the inner shadow of a face of the item card`);
   const ring = insets.find((one) => one.x === 0 && one.y === 0 && one.blur === 0 && one.spread > 0);
   if (!ring) return;
   const half = (ring.spread / 2) * k;
@@ -508,12 +508,12 @@ function CardMesh({
   element: ElementConfig | undefined;
   rarities?: Record<string, RarityConfig>;
   control: CardControl;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position: [number, number, number];
   rotation: [number, number, number];
   scale: number;
 }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const unit = px(1);
   const family = tokens.font.family;
@@ -638,7 +638,7 @@ function CardMesh({
   const faceAlpha = React.useMemo(() => {
     if (!glass || unownedGlassFace) return undefined;
     const layers = cssBackground(TCARD_FRONT_GLASS.background, reads);
-    if (!layers) throw new Error(`Cozy Spatial: the glass front of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the glass front of the item card cannot be read as a background`);
     const slab = layers[layers.length - 1];
     if (!slab || slab.gradient != null || !slab.color) return undefined;
     const mixed = cssColor(slab.color, reads);
@@ -651,13 +651,13 @@ function CardMesh({
   const foilLayers = React.useMemo(() => {
     if (!foilWords) return null;
     const layers = cssBackground(`${foilWords.background} ${foilWords.position} / ${foilWords.size}`, readsPointer);
-    if (!layers) throw new Error(`Cozy Spatial: the ${foil} foil of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the ${foil} foil of the item card cannot be read as a background`);
     return layers;
   }, [foilWords, readsPointer]);
   const glareLayers = React.useMemo(() => {
     if (!active) return null;
     const layers = cssBackground(TCARD_GLARE.background, readsPointer);
-    if (!layers) throw new Error(`Cozy Spatial: the glare of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the glare of the item card cannot be read as a background`);
     return layers;
   }, [active, readsPointer]);
 
@@ -667,7 +667,7 @@ function CardMesh({
     (ctx: CanvasRenderingContext2D, k: number) => {
       const tall = layout.height;
       const muted = inkOf(TCARD_MUTED.color, readsPointer, "the muted ink of the item card");
-      const headInk = isUnowned ? muted : inkOf("var(--cz-text)", readsPointer, "the ink of the item card");
+      const headInk = isUnowned ? muted : inkOf("var(--gz-text)", readsPointer, "the ink of the item card");
       // The face, clipped once: everything of the front paints inside its radius.
       ctx.save();
       drawRoundedRect(ctx, 0, 0, width * k, tall * k, metrics.radius * k);
@@ -712,7 +712,7 @@ function CardMesh({
       paintBackground(ctx, artLook.background, readsPointer, { x: artBox.x * k, y: artBox.y * k, w: artBox.width * k, h: artBox.height * k }, k);
       ctx.restore();
       const artInner = cssInsetShadows(artLook.boxShadow, readsPointer);
-      if (!artInner) throw new Error(`Cozy Spatial: the art's inner light of the item card cannot be read`);
+      if (!artInner) throw new Error(`Goozz Spatial: the art's inner light of the item card cannot be read`);
       paintInsetShadows(ctx, artInner, { x: artBox.x * k, y: artBox.y * k, w: artBox.width * k, h: artBox.height * k }, k, (metrics.artRadius - artBorder) * k);
       ctx.lineWidth = artBorder * k;
       ctx.strokeStyle = inkOf(borderInk(artLook.border), readsPointer, "the border of the art of the item card");
@@ -792,7 +792,7 @@ function CardMesh({
       }
 
       // The foil over the face, in the canvas's own composite operation standing for the rule's mix-blend-mode,
-      // at the rule's own opacity (0.8 while the pointer is on the card, as data-active says). The cz-foil
+      // at the rule's own opacity (0.8 while the pointer is on the card, as data-active says). The gz-foil
       // drift of its background-position is what a static face canvas cannot carry; the shorthand is the rule's own.
       if (foilWords && foilLayers) {
         ctx.save();
@@ -854,7 +854,7 @@ function CardMesh({
       const centreX = (artBox.x + artBox.width / 2) * k;
       const centreY = (artBox.y + artBox.height / 2) * k;
       const markDrops = cssOuterShadows(TCARD_BACK_MARK.boxShadow, readsPointer);
-      if (!markDrops) throw new Error(`Cozy Spatial: the back mark's drop cannot be read`);
+      if (!markDrops) throw new Error(`Goozz Spatial: the back mark's drop cannot be read`);
       const drop = markDrops.find((one) => one.blur === 0);
       if (drop) {
         ctx.beginPath();
@@ -983,7 +983,7 @@ function ElementIcon({ box, side, icon }: { box: SpatialBox; side: number; icon:
 /* ------------------------------------------------------------------ the mirror */
 
 /**
- * One collectible card, the .cz-tcard of the kit with real depth. Press it to select it — or, with flipOnClick,
+ * One collectible card, the .gz-tcard of the kit with real depth. Press it to select it — or, with flipOnClick,
  * to turn it over; press it on the mirror and Enter does the same. A card that takes no press and no key is
  * the picture the 2D role="img" makes of it.
  */
@@ -1075,6 +1075,6 @@ function PressableCard({
 export { SpatialItemCard };
 ```
 
-npm: `import { SpatialItemCard } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialItemCard } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialCardAbility, SpatialCardData } from "@0xtrou/cozy-ui/spatial"`
+Types: `import type { SpatialCardAbility, SpatialCardData } from "@0xtrou/goozz-ui/spatial"`

@@ -1,6 +1,6 @@
 # Village Shop
 
-An in-game store from Cozy UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
+An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
 
 ## Source
 
@@ -17,7 +17,7 @@ type Item = ShopItem<StoreData>;
 const times = (price: Price | Price[], q: number): Price[] =>
   (Array.isArray(price) ? price : [price]).map((p) => (isCurrencyPrice(p) ? { ...p, amount: p.amount * q } : p));
 
-/** A village store from Cozy UI parts: the wallet (CurrencyBar), the shelves (Shop) and the
+/** A village store from Goozz UI parts: the wallet (CurrencyBar), the shelves (Shop) and the
  *  confirm step (PurchaseDialog). Too expensive? "Get more" jumps to the gem packs and shakes
  *  the wallet. Gem packs are real-money prices: here they resolve after a short wait, in a game
  *  you call your store SDK from onConfirm. */
@@ -89,4 +89,4 @@ export default function VillageShop() {
 }
 ```
 
-Docs: https://framework.solo.engineer/cozy-ui/blocks/village-shop/
+Docs: https://framework.solo.engineer/goozz-ui/blocks/village-shop/

@@ -1,16 +1,16 @@
 # Spatial Victory Banner
 
-3D Cozy victory banner, the .cz-banner of the kit: each letter of the text is display text, popping in one after another from `at` (0.06 s apart by default), rising, tilting and bobbing as the letter motion says, alternating the surface and reward faces. Behind them a burst of 90 outlined paper bits (the kit's confetti) launches from the bottom corners, flies up and falls off the view. Its children sit in a slot under the letters, popping in 0.45 s after `at`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
+3D victory banner, the .gz-banner of the kit: each letter of the text is display text, popping in one after another from `at` (0.06 s apart by default), rising, tilting and bobbing as the letter motion says, alternating the surface and reward faces. Behind them a burst of 90 outlined paper bits (the kit's confetti) launches from the bottom corners, flies up and falls off the view. Its children sit in a slot under the letters, popping in 0.45 s after `at`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-victory-banner/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-victory-banner/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-victory-banner`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-victory-banner`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialVictoryBanner } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialVictoryBanner } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -34,20 +34,20 @@ import { SpatialClock, SpatialProvider, SpatialVictoryBanner } from "@0xtrou/coz
 | material | `"plastic" \| "glass"` | `inherits data-material` | Override surface material. The banner is the same under both. |
 | id | `string` | – | The name of the piece in the scene. |
 
-Carried from `.cz-banner*`: the letters at 19u of font with 0.5u between them, a space 6u wide, the letters' rise (0.9 em), bob (0.04 em), scale and rotation of letterState, alternating the surface and reward faces, and the slot's pop at 0.45 s.
+Carried from `.gz-banner*`: the letters at 19u of font with 0.5u between them, a space 6u wide, the letters' rise (0.9 em), bob (0.04 em), scale and rotation of letterState, alternating the surface and reward faces, and the slot's pop at 0.45 s.
 
 The confetti is the 2D burst: 90 bits from the bottom corners (or the count you give), each the 2D bit's size, outline (1px or 0.15u) and corner radius, in the six palette colours, falling by the 2D launch values. The confetti is one canvas, repainted 30 times a second with the time rounded to that step (a full-view texture is made again on each change). Its unit is 1cqw at least, as the 2D's max(scale, 1).
 
 The slot is centred 3u under the letters: its size is its own, so a child taller than its own height can touch the letters. Give such a child its own position, and the letters are not moved up to make room for it.
 
-A live banner is a status on the mirror, with its text as the note, as the 2D one is a status region while it is not drawn in a CozyFrame. Under reduced motion the letters show settled and the confetti at rest.
+A live banner is a status on the mirror, with its text as the note, as the 2D one is a status region while it is not drawn in a GoozzFrame. Under reduced motion the letters show settled and the confetti at rest.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { SpatialBadge, SpatialClock, SpatialSlider, SpatialVictoryBanner } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The slider counts hundredths of a second: 0 to 4 s. */
 const HUNDREDTHS = 400;
@@ -61,7 +61,7 @@ export default function SpatialVictoryBannerDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-victory-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialClock time={time}>
         <SpatialVictoryBanner text="LEVEL UP!" scale={0.55}>
@@ -76,7 +76,7 @@ export default function SpatialVictoryBannerDemo() {
 ### Source (spatial/components/spatial-victory-banner.tsx)
 
 ```tsx
-// The victory banner of a game moment (.cz-banner and .cz-confetti in components.css, drawn in 2D by
+// The victory banner of a game moment (.gz-banner and .gz-confetti in components.css, drawn in 2D by
 // src/components/ui/victory-banner.tsx): big letters that rise, pop and bob in one after another, alternating surface
 // and reward faces, a burst of outlined confetti behind them, and a slot under the letters for a card. The letters are
 // SpatialDisplayText, the motion is letterState (moment-state.ts), the confetti is one canvas repainted 30 times a second
@@ -88,13 +88,13 @@ import { CONFETTI_COLOURS, CONFETTI_COUNT, CONFETTI_FPS, confettiBits, type Conf
 import { paintConfetti } from "../confetti-paint";
 import { letterState } from "../moment-state";
 import { pop } from "../timing";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { useSpatialNote } from "../input";
 import { SPATIAL_PLANE_GAP } from "../surface";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialDisplayText } from "./spatial-display-text";
 
 export type SpatialVictoryBannerProps = {
@@ -111,18 +111,18 @@ export type SpatialVictoryBannerProps = {
   /** Multiplies the size unit u. Use about 0.55 for a longer phrase such as "LEVEL UP!". Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
 
 /** The 2D confetti's launch: both top corners. */
 const CONFETTI_ORIGIN = "corners" as const;
-/** .cz-banner__letter and __text: 19u of font. */
+/** .gz-banner__letter and __text: 19u of font. */
 const LETTER_U = 19;
-/** .cz-banner__space: 6u wide. */
+/** .gz-banner__space: 6u wide. */
 const SPACE_U = 6;
-/** .cz-banner__letters gap 0.5u; .cz-banner__inner gap 3u (the slot's distance below the letters). */
+/** .gz-banner__letters gap 0.5u; .gz-banner__inner gap 3u (the slot's distance below the letters). */
 const LETTER_GAP_U = 0.5;
 const SLOT_GAP_U = 3;
 /** The 2D default rest of the banner (1.5 s) and of its confetti (1.2 s). */
@@ -131,7 +131,7 @@ const CONFETTI_REST = 1.2;
 
 function VictoryPiece({ text = "WIN!", at = 0, stagger = 0.06, confetti = true, children, scale = 1, t, reduced, material, id }: Omit<SpatialVictoryBannerProps, "at" | "stagger"> & { at?: number; stagger?: number; t: number; reduced: boolean }) {
   const frame = useSpatialMomentFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   useSpatialNote(id ?? "victory-banner", "status", text);
   const u = frame.u * scale;
@@ -158,7 +158,7 @@ function VictoryPiece({ text = "WIN!", at = 0, stagger = 0.06, confetti = true, 
   const step = Math.floor(since * CONFETTI_FPS) / CONFETTI_FPS;
   const confettiU = frame.u * Math.max(scale, 1);
   const colours = CONFETTI_COLOURS.map((c) => cssColorText(c, read) ?? c);
-  const outline = cssColorText("var(--cz-outline)", read) ?? "var(--cz-outline)";
+  const outline = cssColorText("var(--gz-outline)", read) ?? "var(--gz-outline)";
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => paintConfetti(ctx, k, W, H, confettiU, bits, step, CONFETTI_ORIGIN, colours, outline),
     // The colours are read once per theme; the paint runs when the burst's step or the box changes.
@@ -209,4 +209,4 @@ function SpatialVictoryBanner({ text = "WIN!", at = 0, stagger = 0.06, confetti 
 export { SpatialVictoryBanner };
 ```
 
-npm: `import { SpatialVictoryBanner } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialVictoryBanner } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

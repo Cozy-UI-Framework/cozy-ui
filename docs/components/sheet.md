@@ -2,9 +2,9 @@
 
 A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/sheet/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/sheet/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/sheet`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/sheet`
 
 ### Usage
 
@@ -82,7 +82,7 @@ function SheetContent({
 }: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
   return (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="cz-overlay" />
+      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
       <SheetPrimitive.Content
         onOpenAutoFocus={(e) => {
           // keep keyboard focus inside, but don't jump into (and select) the first field
@@ -91,11 +91,11 @@ function SheetContent({
           onOpenAutoFocus?.(e);
         }}
         tabIndex={-1}
-        data-slot="sheet-content" className={cn("cz-sheet", `cz-sheet--${side}`, className)} {...props}>
+        data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
         {children}
         {showCloseButton && (
           <SheetPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="cz-sheet__close" aria-label="Close">
+            <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
               <CloseGlyph />
             </Button>
           </SheetPrimitive.Close>
@@ -111,13 +111,13 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)} {...props} />;
 }
 function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
-  return <SheetPrimitive.Title data-slot="sheet-title" className={cn("cz-dialog__title", className)} {...props} />;
+  return <SheetPrimitive.Title data-slot="sheet-title" className={cn("gz-dialog__title", className)} {...props} />;
 }
 function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
-  return <SheetPrimitive.Description data-slot="sheet-description" className={cn("cz-dialog__description", className)} {...props} />;
+  return <SheetPrimitive.Description data-slot="sheet-description" className={cn("gz-dialog__description", className)} {...props} />;
 }
 
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription };
 ```
 
-npm: `import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

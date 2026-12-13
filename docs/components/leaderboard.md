@@ -2,9 +2,9 @@
 
 A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/leaderboard/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/leaderboard/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/leaderboard`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/leaderboard`
 
 ### Usage
 
@@ -92,7 +92,7 @@ export default function Demo() {
         maxHeight={520}
         formatScore={(n) => `${new Intl.NumberFormat("en").format(n)} pts`}
       />
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{picked || "Scroll the list: your row stays pinned until it comes into view."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{picked || "Scroll the list: your row stays pinned until it comes into view."}</p>
     </div>
   );
 }
@@ -201,14 +201,14 @@ function Delta({ delta, L }: { delta?: number; L: LeaderboardLabels }) {
   const dir = delta > 0 ? "up" : delta < 0 ? "down" : "same";
   const text = dir === "up" ? fill(L.up, { count: delta }) : dir === "down" ? fill(L.down, { count: -delta }) : L.same;
   return (
-    <span className="cz-ranks__delta" data-dir={dir} role="img" aria-label={text}>
+    <span className="gz-ranks__delta" data-dir={dir} role="img" aria-label={text}>
       <span aria-hidden>{dir === "up" ? "▲" : dir === "down" ? "▼" : "–"}{dir !== "same" ? Math.abs(delta) : ""}</span>
     </span>
   );
 }
 
 function Face({ entry }: { entry: LeaderboardEntry<any> }) {
-  return <span className="cz-ranks__avatar" aria-hidden>{entry.avatar != null ? <GameIcon icon={entry.avatar} alt="" /> : entry.name.charAt(0).toUpperCase()}</span>;
+  return <span className="gz-ranks__avatar" aria-hidden>{entry.avatar != null ? <GameIcon icon={entry.avatar} alt="" /> : entry.name.charAt(0).toUpperCase()}</span>;
 }
 
 /** A ranking with a podium, rows, a pinned current player, period tabs and load more. */
@@ -265,17 +265,17 @@ function Leaderboard<T = unknown>({
         data-pinned={opts?.pin || undefined}
         data-interactive={onSelect ? "" : undefined}
         aria-label={onSelect ? text(e) : undefined}
-        className="cz-ranks__row"
+        className="gz-ranks__row"
         {...pressProps(e)}
       >
-        <span className="cz-ranks__rank" aria-hidden={!!onSelect}>{e.rank}</span>
+        <span className="gz-ranks__rank" aria-hidden={!!onSelect}>{e.rank}</span>
         <Face entry={e} />
-        <span className="cz-ranks__who">
-          <span className="cz-ranks__name">{e.name}{mine && <span className="cz-ranks__you">{L.you}</span>}</span>
-          {e.subtitle != null && <span className="cz-ranks__sub">{e.subtitle}</span>}
+        <span className="gz-ranks__who">
+          <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
+          {e.subtitle != null && <span className="gz-ranks__sub">{e.subtitle}</span>}
         </span>
         <Delta delta={e.delta} L={L} />
-        <span className="cz-ranks__score">{formatScore(e.score)}</span>
+        <span className="gz-ranks__score">{formatScore(e.score)}</span>
       </Tag>
     );
   };
@@ -285,14 +285,14 @@ function Leaderboard<T = unknown>({
   const empty = !loading && sorted.length === 0 && !me;
 
   return (
-    <div data-slot="leaderboard" className={cn("cz-ranks", className)} style={style} {...props}>
+    <div data-slot="leaderboard" className={cn("gz-ranks", className)} style={style} {...props}>
       {(title != null || (periods && periods.length > 0)) && (
-        <div className="cz-ranks__head">
-          {title != null && <div className="cz-ranks__title">{title}</div>}
+        <div className="gz-ranks__head">
+          {title != null && <div className="gz-ranks__title">{title}</div>}
           {periods && periods.length > 0 && (
-            <div className="cz-ranks__tabs" role="tablist" aria-label={L.periods} onKeyDown={tabKeys}>
+            <div className="gz-ranks__tabs" role="tablist" aria-label={L.periods} onKeyDown={tabKeys}>
               {periods.map((p) => (
-                <button key={p.id} type="button" role="tab" aria-selected={activePeriod === p.id} tabIndex={activePeriod === p.id ? 0 : -1} className="cz-ranks__tab" onClick={() => choose(p.id)}>
+                <button key={p.id} type="button" role="tab" aria-selected={activePeriod === p.id} tabIndex={activePeriod === p.id ? 0 : -1} className="gz-ranks__tab" onClick={() => choose(p.id)}>
                   {p.label}
                 </button>
               ))}
@@ -301,19 +301,19 @@ function Leaderboard<T = unknown>({
         </div>
       )}
 
-      <div ref={scrollRef} className="cz-ranks__scroll" data-scroll={maxHeight != null || undefined} style={maxHeight != null ? { maxHeight } : undefined} aria-busy={loading || undefined}>
+      <div ref={scrollRef} className="gz-ranks__scroll" data-scroll={maxHeight != null || undefined} style={maxHeight != null ? { maxHeight } : undefined} aria-busy={loading || undefined}>
         {top.length > 0 && (
-          <ol className="cz-ranks__podium" aria-label={L.board}>
+          <ol className="gz-ranks__podium" aria-label={L.board}>
             {order.map((e) => {
               const mine = e.id === meId;
               return (
-                <li key={e.id} className="cz-ranks__spot" data-place={e.rank <= 3 ? e.rank : undefined} data-mine={mine || undefined} value={e.rank}>
-                  <Tag className="cz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-label={onSelect ? text(e) : undefined} {...pressProps(e)}>
-                    <span className="cz-ranks__crown" aria-hidden>{e.rank}</span>
+                <li key={e.id} className="gz-ranks__spot" data-place={e.rank <= 3 ? e.rank : undefined} data-mine={mine || undefined} value={e.rank}>
+                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-label={onSelect ? text(e) : undefined} {...pressProps(e)}>
+                    <span className="gz-ranks__crown" aria-hidden>{e.rank}</span>
                     <Face entry={e} />
-                    <span className="cz-ranks__name">{e.name}{mine && <span className="cz-ranks__you">{L.you}</span>}</span>
-                    {e.subtitle != null && <span className="cz-ranks__sub">{e.subtitle}</span>}
-                    <span className="cz-ranks__score">{formatScore(e.score)}</span>
+                    <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
+                    {e.subtitle != null && <span className="gz-ranks__sub">{e.subtitle}</span>}
+                    <span className="gz-ranks__score">{formatScore(e.score)}</span>
                     <Delta delta={e.delta} L={L} />
                   </Tag>
                 </li>
@@ -323,23 +323,23 @@ function Leaderboard<T = unknown>({
         )}
 
         {(rest.length > 0 || loading) && (
-          <ol className="cz-ranks__rows" aria-label={top.length ? undefined : L.board} start={rest[0]?.rank}>
+          <ol className="gz-ranks__rows" aria-label={top.length ? undefined : L.board} start={rest[0]?.rank}>
             {rest.map((e) => <li key={e.id}>{row(e)}</li>)}
             {loading && Array.from({ length: skeletonRows }, (_, i) => (
-              <li key={`sk-${i}`} className="cz-ranks__skeleton" aria-hidden>
-                <Skeleton className="cz-ranks__sk-rank" /><Skeleton className="cz-ranks__sk-avatar" /><Skeleton className="cz-ranks__sk-name" /><Skeleton className="cz-ranks__sk-score" />
+              <li key={`sk-${i}`} className="gz-ranks__skeleton" aria-hidden>
+                <Skeleton className="gz-ranks__sk-rank" /><Skeleton className="gz-ranks__sk-avatar" /><Skeleton className="gz-ranks__sk-name" /><Skeleton className="gz-ranks__sk-score" />
               </li>
             ))}
           </ol>
         )}
-        {loading && <span className="cz-sr-only" role="status">{L.loading}</span>}
-        {empty && <div className="cz-ranks__empty" role="status">{L.empty}</div>}
+        {loading && <span className="gz-sr-only" role="status">{L.loading}</span>}
+        {empty && <div className="gz-ranks__empty" role="status">{L.empty}</div>}
 
         {hasMore && !loading && (
-          <Button variant="secondary" size="sm" className="cz-ranks__more" onClick={onLoadMore}>{L.loadMore}</Button>
+          <Button variant="secondary" size="sm" className="gz-ranks__more" onClick={onLoadMore}>{L.loadMore}</Button>
         )}
 
-        {pinned && me && <div className="cz-ranks__pin" role="group" aria-label={L.you}>{row(me, { pin: true })}</div>}
+        {pinned && me && <div className="gz-ranks__pin" role="group" aria-label={L.you}>{row(me, { pin: true })}</div>}
       </div>
     </div>
   );
@@ -349,6 +349,6 @@ export { Leaderboard, DEFAULT_LABELS as DEFAULT_LEADERBOARD_LABELS };
 export type { LeaderboardProps };
 ```
 
-npm: `import { Leaderboard, DEFAULT_LEADERBOARD_LABELS } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Leaderboard, DEFAULT_LEADERBOARD_LABELS } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { LeaderboardEntry } from "@0xtrou/cozy-ui"`
+Types: `import type { LeaderboardEntry } from "@0xtrou/goozz-ui"`

@@ -1,16 +1,16 @@
 # Spatial Slider
 
-3D Cozy slider, the .cz-slider of the kit with real depth: a sunken track with the reward-coloured run up to its jewel thumb. Drag the thumb or the track with the pointer, a touch or a controller ray; the keyboard steps it. With pending, error and disabled states. Tactile plastic or Liquid Glass.
+3D slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to its jewel thumb. Drag the thumb or the track with the pointer, a touch or a controller ray; the keyboard steps it. With pending, error and disabled states. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-slider/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-slider/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-slider`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-slider`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -28,20 +28,20 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@0xtrou/cozy-
 | value / defaultValue | `number` | `min` | The value of the thumb: controlled with `value`, kept by the slider from `defaultValue`. |
 | onValueChange | `(value: number) => void` | – | Called each time the thumb lands on a new value, by a drag, a click on the track or a key. |
 | min / max / step | `number` | `0 / 100 / 1` | Its range and the step the thumb snaps to, as the Radix slider takes them. |
-| disabled | `boolean` | `false` | Dims the whole slider to 0.55 (.cz-slider[data-disabled]) and blocks dragging and the keyboard. |
-| pending | `boolean` | `false` | Blocks the slider while something is in flight (.cz-slider[data-pending]): its thumb breathes cz-pulse-soft. Sets aria-busy on the DOM mirror. |
-| error | `boolean` | `false` | Marks the slider invalid (.cz-slider[data-error]): a --cz-danger track border with a flush 3px ring at 25%, and the run in --cz-danger. |
+| disabled | `boolean` | `false` | Dims the whole slider to 0.55 (.gz-slider[data-disabled]) and blocks dragging and the keyboard. |
+| pending | `boolean` | `false` | Blocks the slider while something is in flight (.gz-slider[data-pending]): its thumb breathes gz-pulse-soft. Sets aria-busy on the DOM mirror. |
+| error | `boolean` | `false` | Marks the slider invalid (.gz-slider[data-error]): a --gz-danger track border with a flush 3px ring at 25%, and the run in --gz-danger. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a strip of tinted glass and a clear drop for a thumb. |
 | width | `number` | `1.44` | Physical width in scene units. Default: the 384px (max-w-sm) the kit's own slider demo is given. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
-| sound | `boolean` | `true` | Plays the CozySound tick while the value changes, at most every 45ms as the 2D slider does. |
+| sound | `boolean` | `true` | Plays the GoozzSound tick while the value changes, at most every 45ms as the 2D slider does. |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
 
-Built from the same numbers as the 2D `.cz-slider`: a 44px row holding a 16px track inside a `--cz-border-thick` outline with the well shadows, the run up to the thumb in `--cz-reward` under the rule's own shade, and a 32px jewel thumb with a 4px lower lip standing on 4px of outline.
+Built from the same numbers as the 2D `.gz-slider`: a 44px row holding a 16px track inside a `--gz-border-thick` outline with the well shadows, the run up to the thumb in `--gz-reward` under the rule's own shade, and a 32px jewel thumb with a 4px lower lip standing on 4px of outline.
 
-Hovered, the thumb scales to 1.1; dragged, it squashes to 1.12 by 0.92 and sinks 2px, and it eases back on `--cz-motion-fast` with ease-bounce. Under `prefers-reduced-motion` it only is where it belongs.
+Hovered, the thumb scales to 1.1; dragged, it squashes to 1.12 by 0.92 and sinks 2px, and it eases back on `--gz-motion-fast` with ease-bounce. Under `prefers-reduced-motion` it only is where it belongs.
 
-Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` and the thumb is a real `role="slider"` with its value, minimum and maximum: Left, Right, Up and Down step, ten steps with Shift and for Page Up and Page Down, Home and End go to the ends. The focus ring in `--cz-ring` shows for the keyboard only.
+Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` and the thumb is a real `role="slider"` with its value, minimum and maximum: Left, Right, Up and Down step, ten steps with Shift and for Page Up and Page Down, Home and End go to the ends. The focus ring in `--gz-ring` shows for the keyboard only.
 
 The thumb snaps to its step and its value is written exactly: a step of 0.1 lands on 0.3, never on 0.30000000000000004.
 
@@ -52,7 +52,7 @@ One slider carries one thumb. A range of two thumbs, which the 2D slider also of
 ```tsx
 import * as React from "react";
 import { SpatialSlider, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Length of a track, in metres. */
 const TRACK = 1.12;
@@ -105,7 +105,7 @@ export default function SpatialSliderDemo() {
       target={[0, 0.36, 0]}
       orbit={{ minDistance: 0.8, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SliderRows volume={volume} brightness={brightness} disabled={disabled} pending={pending} error={error} onVolume={setVolume} onBrightness={setBrightness} />
     </SpatialDemoFrame>
   );
@@ -118,12 +118,12 @@ export default function SpatialSliderDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { resolveSpatialShade, resolveSpatialThumbFeedback, SPATIAL_THUMB_DRAG_DROP, type CozySpatialMaterial, type SpatialSurfaceState } from "../material";
+import { resolveSpatialShade, resolveSpatialThumbFeedback, SPATIAL_THUMB_DRAG_DROP, type GoozzSpatialMaterial, type SpatialSurfaceState } from "../material";
 import { useOptionalSpatialContext, useSpatialPointerVoice, useSpatialSlider } from "../input";
 import { SpatialDimContext } from "../materials";
 import { GLASS_INSET, GLASS_RUN_LIGHT, paintSliderRange } from "../paint";
 import { sliderFractionOf, sliderValueAt } from "../control-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox, type SpatialSurfacePointerEvent } from "../surface";
 import { DISABLED, useSpatialValue } from "../state";
 import { useSpatialTween } from "../use-motion";
@@ -140,12 +140,12 @@ export type SpatialSliderProps = {
   max?: number;
   step?: number;
   disabled?: boolean;
-  /** Blocks the slider while something is pending (.cz-slider[data-pending]): its thumb breathes. */
+  /** Blocks the slider while something is pending (.gz-slider[data-pending]): its thumb breathes. */
   pending?: boolean;
-  /** Marks the slider invalid: a --cz-danger track border and range (.cz-slider[data-error]). */
+  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). */
   error?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -162,11 +162,11 @@ export type SpatialSliderProps = {
   sound?: boolean;
 };
 
-/** .cz-slider: 44px tall; .cz-slider__track: 16px inside a thick border; .cz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
+/** .gz-slider: 44px tall; .gz-slider__track: 16px inside a thick border; .gz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
 const SLIDER = { width: 384, height: 44, track: 16, thumb: 32, wall: 4, lip: 4, invalidAlpha: 0.25 } as const;
 
 /**
- * 3D Cozy slider, the .cz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
+ * 3D slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
  * its thumb, a round jewel standing on its outline wall. Drag the thumb or the track with the pointer, a touch
  * or a controller ray; the keyboard drives it on its SpatialA11yMirror slider (arrows, Page Up and Down, Home
  * and End). Under Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.
@@ -193,7 +193,7 @@ function SpatialSlider({
   sound = true,
 }: SpatialSliderProps) {
   const controlId = id ?? `spatial-slider-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   // A window the thumb is dragged in lets the thumb keep the drag: it hears that the pointer holds a thing dragged along x.
   const holdPress = spatial?.holdPress;
@@ -214,7 +214,7 @@ function SpatialSlider({
   // The thumb centres on its value, measured inside the border, as the Radix thumb does.
   const fraction = sliderFractionOf(current, min, max);
   const thumbX = -trackWidth / 2 + px(thick) + fraction * innerWidth;
-  // .cz-slider__thumb:active sinks 2px; the transition is --cz-motion-fast on ease-bounce.
+  // .gz-slider__thumb:active sinks 2px; the transition is --gz-motion-fast on ease-bounce.
   const drop = useSpatialTween(slider.drag.dragging ? -px(SPATIAL_THUMB_DRAG_DROP) : 0, tokens.motion.fast, tokens.motion.easeBounce);
   const dropRef = React.useRef<THREE.Group>(null);
   useFrame(() => {
@@ -234,7 +234,7 @@ function SpatialSlider({
     },
     [hit, trackWidth, px, thick, innerWidth],
   );
-  // Whether the ray is over the thumb itself (.cz-slider__thumb:hover), and not only over the track.
+  // Whether the ray is over the thumb itself (.gz-slider__thumb:hover), and not only over the track.
   const onThumb = React.useCallback(
     (event: SpatialSurfacePointerEvent) => {
       const root = rootRef.current;
@@ -305,7 +305,7 @@ function SpatialSlider({
     [disabled, pending, slider, fractionAt, onThumb, min, max, step, holdPress, releasePress, voice],
   );
 
-  // .cz-slider__range: --cz-reward under the kit's shade, or --cz-danger alone while the slider is invalid.
+  // .gz-slider__range: --gz-reward under the kit's shade, or --gz-danger alone while the slider is invalid.
   // Under Liquid Glass the run wears an inner light along its top edge (glass.css).
   const shade = React.useMemo(() => (error ? null : resolveSpatialShade(colors, "range")), [error, colors]);
   const runLight = glass ? GLASS_RUN_LIGHT : null;
@@ -328,7 +328,7 @@ function SpatialSlider({
           material={material}
           relief={glass ? "flat" : "sunken"}
           finish="plain"
-          // glass.css, .cz-slider__track: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
+          // glass.css, .gz-slider__track: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
           glassShade={GLASS_INSET.track}
           radius={tokens.radius.full}
           band={0}
@@ -370,4 +370,4 @@ function SpatialSlider({
 export { SpatialSlider };
 ```
 
-npm: `import { SpatialSlider } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSlider } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

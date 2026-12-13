@@ -1,16 +1,16 @@
 # Spatial Speed Lines
 
-3D Cozy speed lines, the .cz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.
+3D speed lines, the .gz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-speed-lines/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-speed-lines/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-speed-lines`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-speed-lines`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialSpeedLines } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialSpeedLines } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -31,7 +31,7 @@ import { SpatialProvider, SpatialSpeedLines } from "@0xtrou/cozy-ui/spatial"
 | material | `"plastic" \| "glass"` | `inherits data-material` | Override surface material. Speed lines are the same under both: the rule has no glass version. |
 | id | `string` | – | The name of the piece in the scene. |
 
-Carried from `.cz-speed-lines`: the colour `color-mix(in srgb, var(--cz-surface-top) 55%, transparent)`, the fill of the lines, and the 2D geometry: 64 radial rays (thin triangles from the rim to a point 28% to 40% of the way in) or 26 streaks (rounded bars with the 2D lengths and thicknesses), drawn from the same hash of each line's index, so the same time gives the same lines.
+Carried from `.gz-speed-lines`: the colour `color-mix(in srgb, var(--gz-surface-top) 55%, transparent)`, the fill of the lines, and the 2D geometry: 64 radial rays (thin triangles from the rim to a point 28% to 40% of the way in) or 26 streaks (rounded bars with the 2D lengths and thicknesses), drawn from the same hash of each line's index, so the same time gives the same lines.
 
 The 2D lines are stretched over their parent box (a 100 by 100 viewBox, preserveAspectRatio none). In 3D the plane is the view at the moment layer's distance, so the rays are as wide as the view and as tall as it: the same stretch as the page.
 
@@ -46,7 +46,7 @@ No mirror role: the 2D lines are `aria-hidden`, so the mirror has no node for th
 ```tsx
 import * as React from "react";
 import { SpatialSpeedLines } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 export default function SpatialSpeedLinesDemo() {
   const [streak, setStreak] = React.useState(false);
@@ -58,7 +58,7 @@ export default function SpatialSpeedLinesDemo() {
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
       toggles={[{ id: "streak", label: "Streaks", checked: streak, onChange: setStreak }]}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSpeedLines kind={streak ? "streak" : "radial"} />
     </SpatialDemoFrame>
   );
@@ -68,18 +68,18 @@ export default function SpatialSpeedLinesDemo() {
 ### Source (spatial/components/spatial-speed-lines.tsx)
 
 ```tsx
-// The speed lines of a game moment (.cz-speed-lines, drawn in 2D by src/components/ui/speed-lines.tsx): lines fanning
+// The speed lines of a game moment (.gz-speed-lines, drawn in 2D by src/components/ui/speed-lines.tsx): lines fanning
 // out from the centre of the view (radial) or streaks running across it, in the surface top colour at 55%. One painted
 // plane on the moment layer, its time from the moment clock (`at` starts it), repainted at the lines' step rate. Used
 // alone it stands its own layer in front of the camera; inside a SpatialMomentLayer it draws into that one.
 import * as React from "react";
 import { cssColorText } from "../css";
 import { SpatialPaint } from "../paint-plane";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { paintRadialLines, paintStreakLines } from "../speed-lines-paint";
 import { SPEED_LINES_COLOR, SPEED_LINES_DEFAULT, speedLinesRadial, speedLinesStreak, speedLinesTime } from "../speed-lines-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialSpeedLinesProps = {
   /** Lines fanning out from the centre, or horizontal streaks moving across. Default radial. */
@@ -93,16 +93,16 @@ export type SpatialSpeedLinesProps = {
   /** Clock time in seconds at which the lines start. Default 0. */
   at?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
 
 function SpeedLinesPiece({ kind, count, speed, color, time, material, id }: Omit<SpatialSpeedLinesProps, "at"> & { time: number }) {
   const frame = useSpatialMomentFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const colour = cssColorText(color ?? SPEED_LINES_COLOR, read);
-  if (!colour) throw new Error(`Cozy Spatial: "${color ?? SPEED_LINES_COLOR}" cannot be read as the colour of speed lines`);
+  if (!colour) throw new Error(`Goozz Spatial: "${color ?? SPEED_LINES_COLOR}" cannot be read as the colour of speed lines`);
   const radial = kind !== "streak";
   const rays = React.useMemo(() => (radial ? speedLinesRadial(count ?? SPEED_LINES_DEFAULT.radial, time, speed) : null), [radial, count, time, speed]);
   const streaks = React.useMemo(() => (radial ? null : speedLinesStreak(count ?? SPEED_LINES_DEFAULT.streak, time, speed)), [radial, count, time, speed]);
@@ -130,4 +130,4 @@ function SpatialSpeedLines({ at = 0, material, ...props }: SpatialSpeedLinesProp
 export { SpatialSpeedLines };
 ```
 
-npm: `import { SpatialSpeedLines } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSpeedLines } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

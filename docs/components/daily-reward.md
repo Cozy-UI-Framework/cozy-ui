@@ -2,9 +2,9 @@
 
 A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/daily-reward/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/daily-reward/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/daily-reward`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/daily-reward`
 
 ### Usage
 
@@ -186,7 +186,7 @@ type DailyRewardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children
 function Flame(props: React.ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.3 2-4.3.2 1.5.8 2.3 1.6 2.6C10 8 10.5 5 12 2.5Z" fill="#F2A33A" stroke="var(--cz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.3 2-4.3.2 1.5.8 2.3 1.6 2.6C10 8 10.5 5 12 2.5Z" fill="#F2A33A" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
       <path d="M12 12.5c1.6 1.3 2.4 2.4 2.4 3.6a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-3.6Z" fill="#FFE08A" />
     </svg>
   );
@@ -219,9 +219,9 @@ function DailyReward<T = unknown>({
   const rewardNode = (d: DailyRewardDay<T>) => {
     if (isRewardValue(d.reward)) {
       const list = Array.isArray(d.reward) ? d.reward : [d.reward];
-      return <span className="cz-daily__rewards">{list.map((r, i) => <RewardChip key={i} reward={r} currencies={currencies} layout="stack" />)}</span>;
+      return <span className="gz-daily__rewards">{list.map((r, i) => <RewardChip key={i} reward={r} currencies={currencies} layout="stack" />)}</span>;
     }
-    return <span className="cz-daily__icon">{d.reward}</span>;
+    return <span className="gz-daily__icon">{d.reward}</span>;
   };
   const rewardText = (d: DailyRewardDay<T>) => (isRewardValue(d.reward) ? (Array.isArray(d.reward) ? d.reward : [d.reward]).map((r) => rewardLabel(r, currencies)).join(", ") : "");
 
@@ -230,19 +230,19 @@ function DailyReward<T = unknown>({
       data-slot="daily-reward"
       data-bare={bare || undefined}
       data-columns={columns != null || undefined}
-      className={cn("cz-daily", className)}
+      className={cn("gz-daily", className)}
       style={{ "--dr-slots": slots, ...(columns != null ? { "--dr-cols": columns } : null), ...style } as React.CSSProperties}
       {...props}
     >
       {(!bare || streak != null) && (
-        <div className="cz-daily__head">
-          {!bare && <h3 className="cz-daily__title">{L.title}</h3>}
+        <div className="gz-daily__head">
+          {!bare && <h3 className="gz-daily__title">{L.title}</h3>}
           {streak != null && streak > 0 && (
-            <span className="cz-daily__streak"><Flame />{fill(L.streak, { count: streak })}</span>
+            <span className="gz-daily__streak"><Flame />{fill(L.streak, { count: streak })}</span>
           )}
         </div>
       )}
-      <ol className="cz-daily__grid" aria-label={L.calendar}>
+      <ol className="gz-daily__grid" aria-label={L.calendar}>
         {days.map((d, i) => {
           const isClaimed = claimed.has(d.day);
           const isToday = d.day === currentDay && !isClaimed;
@@ -254,22 +254,22 @@ function DailyReward<T = unknown>({
           const stateLabel = isClaimed ? L.claimed : isToday ? L.today : missed ? L.missed : L.upcoming;
           const inner = (
             <>
-              <span className="cz-daily__day">{d.label ?? fill(L.day, { day: d.day })}</span>
+              <span className="gz-daily__day">{d.label ?? fill(L.day, { day: d.day })}</span>
               {rewardNode(d)}
-              <span className="cz-daily__foot" aria-hidden>
-                {isClaimed ? <span className="cz-daily__done"><CheckGlyph /></span> : claimable ? <span className="cz-daily__pill">{L.claim}</span> : missed ? <span className="cz-daily__miss">{L.missed}</span> : null}
+              <span className="gz-daily__foot" aria-hidden>
+                {isClaimed ? <span className="gz-daily__done"><CheckGlyph /></span> : claimable ? <span className="gz-daily__pill">{L.claim}</span> : missed ? <span className="gz-daily__miss">{L.missed}</span> : null}
               </span>
             </>
           );
           const label = [name, rewardText(d), stateLabel].filter(Boolean).join(", ");
           return (
-            <li key={d.day} className="cz-daily__cell" data-big={big || undefined}>
+            <li key={d.day} className="gz-daily__cell" data-big={big || undefined}>
               {claimable ? (
-                <button type="button" className="cz-daily__tile" data-state={state} data-big={big || undefined} aria-label={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
+                <button type="button" className="gz-daily__tile" data-state={state} data-big={big || undefined} aria-label={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
                   {inner}
                 </button>
               ) : (
-                <div className="cz-daily__tile" data-state={state} data-big={big || undefined} role="group" aria-label={label}>
+                <div className="gz-daily__tile" data-state={state} data-big={big || undefined} role="group" aria-label={label}>
                   {inner}
                 </div>
               )}
@@ -277,16 +277,16 @@ function DailyReward<T = unknown>({
           );
         })}
       </ol>
-      <div className="cz-daily__bar">
+      <div className="gz-daily__bar">
         {canClaim && today ? (
           <>
-            <span className="cz-daily__status" aria-live="polite">{L.ready}</span>
+            <span className="gz-daily__status" aria-live="polite">{L.ready}</span>
             <Button variant="reward" onClick={() => onClaim?.(today)}>{fill(L.claimDay, { day: today.day })}</Button>
           </>
         ) : counting ? (
-          <span className="cz-daily__status" role="timer" aria-live="off">{fill(L.next, { time: formatDuration(left, "clock") })}</span>
+          <span className="gz-daily__status" role="timer" aria-live="off">{fill(L.next, { time: formatDuration(left, "clock") })}</span>
         ) : !todayOpen ? (
-          <span className="cz-daily__status" aria-live="polite">{L.allClaimed}</span>
+          <span className="gz-daily__status" aria-live="polite">{L.allClaimed}</span>
         ) : null}
       </div>
     </div>
@@ -297,6 +297,6 @@ export { DailyReward };
 export type { DailyRewardProps };
 ```
 
-npm: `import { DailyReward } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { DailyReward } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { DailyRewardDay } from "@0xtrou/cozy-ui"`
+Types: `import type { DailyRewardDay } from "@0xtrou/goozz-ui"`

@@ -1,10 +1,10 @@
 # Gauge
 
-Native SVG Cozy meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.
+Native SVG Goozz meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/gauge/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/gauge/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/gauge`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/gauge`
 
 ### Usage
 
@@ -133,7 +133,7 @@ function activeTone(value: number, zones?: GaugeZone[]): GaugeTone | undefined {
   return zones.find((z) => value >= z.from && value <= z.to)?.tone;
 }
 
-/** Cozy 3D gauge meter with scale ticks, threshold zones, spring needle and high-contrast numeric readout. */
+/** Chunky 3D gauge meter with scale ticks, threshold zones, spring needle and high-contrast numeric readout. */
 function Gauge({
   value,
   min = 0,
@@ -184,34 +184,34 @@ function Gauge({
         aria-busy={pending || undefined}
         aria-invalid={hasError || undefined}
         title={typeof error === "string" ? error : props.title}
-        className={cn("cz-gauge cz-gauge--linear", className)}
+        className={cn("gz-gauge gz-gauge--linear", className)}
         onClick={handleClick}
         {...props}
       >
-        <div className="cz-gauge__head">
-          {label != null && <span className="cz-gauge__label">{label}</span>}
-          <span className="cz-gauge__readout">
+        <div className="gz-gauge__head">
+          {label != null && <span className="gz-gauge__label">{label}</span>}
+          <span className="gz-gauge__readout">
             <strong>{displayValue}</strong>
-            {unit && <span className="cz-gauge__unit">{unit}</span>}
+            {unit && <span className="gz-gauge__unit">{unit}</span>}
           </span>
         </div>
-        <div className="cz-gauge__bar">
+        <div className="gz-gauge__bar">
           {zones?.map((z, i) => {
             const left = ((Math.max(min, z.from) - min) / (max - min || 1)) * 100;
             const width = ((Math.min(max, z.to) - Math.max(min, z.from)) / (max - min || 1)) * 100;
             return (
               <span
                 key={i}
-                className={cn("cz-gauge__zone-bar", `cz-gauge__tone--${z.tone}`)}
+                className={cn("gz-gauge__zone-bar", `gz-gauge__tone--${z.tone}`)}
                 style={{ left: `${left}%`, width: `${Math.max(0, width)}%` }}
                 aria-hidden
               />
             );
           })}
-          <span className="cz-gauge__bar-fill" style={{ width: `${ratio * 100}%` }} aria-hidden />
-          <span className="cz-gauge__bar-marker" style={{ left: `${ratio * 100}%` }} aria-hidden />
+          <span className="gz-gauge__bar-fill" style={{ width: `${ratio * 100}%` }} aria-hidden />
+          <span className="gz-gauge__bar-marker" style={{ left: `${ratio * 100}%` }} aria-hidden />
         </div>
-        <div className="cz-gauge__bounds" aria-hidden>
+        <div className="gz-gauge__bounds" aria-hidden>
           <span>{min}</span>
           <span>{max}{unit ? ` ${unit}` : ""}</span>
         </div>
@@ -251,12 +251,12 @@ function Gauge({
       aria-busy={pending || undefined}
       aria-invalid={hasError || undefined}
       title={typeof error === "string" ? error : props.title}
-      className={cn("cz-gauge", `cz-gauge--${variant}`, className)}
+      className={cn("gz-gauge", `gz-gauge--${variant}`, className)}
       onClick={handleClick}
       {...props}
     >
-      <svg className="cz-gauge__svg" viewBox={vb} aria-hidden>
-        <path d={arcPath(cx, cy, r, startDeg, startDeg + sweepDeg)} className="cz-gauge__track" />
+      <svg className="gz-gauge__svg" viewBox={vb} aria-hidden>
+        <path d={arcPath(cx, cy, r, startDeg, startDeg + sweepDeg)} className="gz-gauge__track" />
         {zones?.map((z, i) => {
           const zStart = startDeg + ((Math.max(min, z.from) - min) / (max - min || 1)) * sweepDeg;
           const zEnd = startDeg + ((Math.min(max, z.to) - min) / (max - min || 1)) * sweepDeg;
@@ -265,12 +265,12 @@ function Gauge({
             <path
               key={i}
               d={arcPath(cx, cy, r, zStart, zEnd)}
-              className={cn("cz-gauge__zone", `cz-gauge__tone--${z.tone}`)}
+              className={cn("gz-gauge__zone", `gz-gauge__tone--${z.tone}`)}
             />
           );
         })}
         {ratio > 0.002 && (
-          <path d={arcPath(cx, cy, r, startDeg, needleDeg)} className="cz-gauge__value-arc" />
+          <path d={arcPath(cx, cy, r, startDeg, needleDeg)} className="gz-gauge__value-arc" />
         )}
         {tickItems.map(({ deg, val }, i) => {
           const p1 = polar(cx, cy, r - 11, deg);
@@ -278,32 +278,32 @@ function Gauge({
           const pt = polar(cx, cy, r - 22, deg);
           return (
             <g key={i}>
-              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className="cz-gauge__tick" />
-              <text x={pt.x} y={pt.y} className="cz-gauge__tick-text" textAnchor="middle" dominantBaseline="central">
+              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className="gz-gauge__tick" />
+              <text x={pt.x} y={pt.y} className="gz-gauge__tick-text" textAnchor="middle" dominantBaseline="central">
                 {val}
               </text>
             </g>
           );
         })}
         <g
-          className="cz-gauge__needle"
+          className="gz-gauge__needle"
           style={{
             transformOrigin: `${cx}px ${cy}px`,
             rotate: `${needleDeg}deg`,
           }}
         >
-          <polygon points={`${cx - 4},${cy + 8} ${cx + 4},${cy + 8} ${cx},${cy - r + 10}`} className="cz-gauge__needle-blade" />
-          <circle cx={cx} cy={cy} r="9" className="cz-gauge__hub" />
-          <circle cx={cx} cy={cy} r="3.5" className="cz-gauge__hub-dot" />
+          <polygon points={`${cx - 4},${cy + 8} ${cx + 4},${cy + 8} ${cx},${cy - r + 10}`} className="gz-gauge__needle-blade" />
+          <circle cx={cx} cy={cy} r="9" className="gz-gauge__hub" />
+          <circle cx={cx} cy={cy} r="3.5" className="gz-gauge__hub-dot" />
         </g>
       </svg>
-      <div className="cz-gauge__foot">
-        <div className="cz-gauge__readout">
-          {pending && <span className="cz-spinner cz-gauge__spinner" aria-hidden />}
+      <div className="gz-gauge__foot">
+        <div className="gz-gauge__readout">
+          {pending && <span className="gz-spinner gz-gauge__spinner" aria-hidden />}
           <strong>{displayValue}</strong>
-          {unit && <span className="cz-gauge__unit">{unit}</span>}
+          {unit && <span className="gz-gauge__unit">{unit}</span>}
         </div>
-        {label != null && <div className="cz-gauge__label">{label}</div>}
+        {label != null && <div className="gz-gauge__label">{label}</div>}
       </div>
     </div>
   );
@@ -312,6 +312,6 @@ function Gauge({
 export { Gauge };
 ```
 
-npm: `import { Gauge } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Gauge } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { GaugeTone, GaugeZone, GaugeVariant } from "@0xtrou/cozy-ui"`
+Types: `import type { GaugeTone, GaugeZone, GaugeVariant } from "@0xtrou/goozz-ui"`

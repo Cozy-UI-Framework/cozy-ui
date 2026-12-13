@@ -2,9 +2,9 @@
 
 Page links as small blocks; the current page is the raised primary one.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/pagination/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/pagination/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/pagination`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/pagination`
 
 ### Usage
 
@@ -53,10 +53,10 @@ import { buttonVariants } from "./button";
 import { ChevronGlyph, DotsGlyph } from "./glyphs";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
-  return <nav role="navigation" aria-label="Pagination" data-slot="pagination" className={cn("cz-pagination", className)} {...props} />;
+  return <nav role="navigation" aria-label="Pagination" data-slot="pagination" className={cn("gz-pagination", className)} {...props} />;
 }
 function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="pagination-content" className={cn("cz-pagination__list", className)} {...props} />;
+  return <ul data-slot="pagination-content" className={cn("gz-pagination__list", className)} {...props} />;
 }
 function PaginationItem(props: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
@@ -93,7 +93,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<typeof Pag
 }
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <span aria-hidden data-slot="pagination-ellipsis" className={cn("cz-pagination__ellipsis", className)} {...props}>
+    <span aria-hidden data-slot="pagination-ellipsis" className={cn("gz-pagination__ellipsis", className)} {...props}>
       <DotsGlyph />
     </span>
   );
@@ -102,4 +102,4 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
 export { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis };
 ```
 
-npm: `import { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

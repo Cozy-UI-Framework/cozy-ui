@@ -2,9 +2,9 @@
 
 A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/cut-in/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/cut-in/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cut-in`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/cut-in`
 
 ### Usage
 
@@ -44,11 +44,11 @@ import { Badge } from "@/components/ui/badge"
 
 `at` is the clock time in seconds the cut-in starts; it slides in over `slideIn`, holds, and leaves at `at + hold`.
 
-Inside a CozyFrame it is drawn from the frame time. Live, it runs from mount and removes itself after leaving.
+Inside a GoozzFrame it is drawn from the frame time. Live, it runs from mount and removes itself after leaving.
 
-Under `prefers-reduced-motion` a live cut-in stays on screen, held. A CozyFrame ignores the setting so renders stay identical.
+Under `prefers-reduced-motion` a live cut-in stays on screen, held. A GoozzFrame ignores the setting so renders stay identical.
 
-It fills the nearest positioned parent and sizes itself in container units, so the parent must be `position: relative` (a CozyFrame is).
+It fills the nearest positioned parent and sizes itself in container units, so the parent must be `position: relative` (a GoozzFrame is).
 
 Titles do not wrap: keep them short.
 
@@ -134,7 +134,7 @@ export type CutInProps = Omit<React.ComponentProps<"div">, "title"> &
 /**
  * A diagonal manga-style banner: a tilted band with a wall under it, a portrait in a ring at one end, badges and a
  * big title. It slides in from one side, holds, and slides out. It fills the nearest positioned parent, which must be
- * `position: relative` (a CozyFrame is). Inside a CozyFrame it is a pure function of the frame time.
+ * `position: relative` (a GoozzFrame is). Inside a GoozzFrame it is a pure function of the frame time.
  */
 export function CutIn({
   title,
@@ -162,25 +162,25 @@ export function CutIn({
       data-side={side}
       role={frame ? undefined : "status"}
       aria-hidden={frame ? true : undefined}
-      className={cn("cz-cutin", className)}
+      className={cn("gz-cutin", className)}
       style={momentStyle(scale, style)}
       {...props}
     >
-      <div className="cz-cutin__band" style={{ top: `${y}%`, translate: `${(s.offset * 100).toFixed(3)}cqw 0` }}>
-        <div className="cz-cutin__bg">
+      <div className="gz-cutin__band" style={{ top: `${y}%`, translate: `${(s.offset * 100).toFixed(3)}cqw 0` }}>
+        <div className="gz-cutin__bg">
           <SpeedLines kind="streak" at={at} />
         </div>
-        <div className="cz-cutin__content">
+        <div className="gz-cutin__content">
           {portrait && (
-            <div className="cz-cutin__portrait" style={{ rotate: `${s.portraitTilt}deg` }}>
+            <div className="gz-cutin__portrait" style={{ rotate: `${s.portraitTilt}deg` }}>
               {portrait}
             </div>
           )}
-          <div className="cz-cutin__text">
-            {badges && <div className="cz-cutin__badges">{badges}</div>}
+          <div className="gz-cutin__text">
+            {badges && <div className="gz-cutin__badges">{badges}</div>}
             <DisplayText
-              className="cz-cutin__title"
-              style={{ translate: `calc(${s.titleShift} * ${side === "left" ? 8 : -8} * var(--cz-moment-u)) 0` }}
+              className="gz-cutin__title"
+              style={{ translate: `calc(${s.titleShift} * ${side === "left" ? 8 : -8} * var(--gz-moment-u)) 0` }}
             >
               {title}
             </DisplayText>
@@ -192,6 +192,6 @@ export function CutIn({
 }
 ```
 
-npm: `import { CutIn } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { CutIn } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { CutInTone } from "@0xtrou/cozy-ui"`
+Types: `import type { CutInTone } from "@0xtrou/goozz-ui"`

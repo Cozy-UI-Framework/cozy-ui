@@ -1,16 +1,16 @@
 # Spatial Status Indicator
 
-3D Cozy status indicator, the `.cz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`cz-status-ring`); a pending one spins. It reads to screen readers as `role="status"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.
+3D status indicator, the `.gz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`gz-status-ring`); a pending one spins. It reads to screen readers as `role="status"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-status-indicator/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-status-indicator/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-status-indicator`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-status-indicator`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.4, 1.4], fov: 38 }}>
@@ -25,24 +25,24 @@ import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@0xt
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| status | `"online" \| "idle" \| "pending" \| "warning" \| "error" \| "offline"` | `required` | The kind: it draws the lamp's shape — circle, diamond, square, spinner — and its --lamp colour (--cz-success-bright, --cz-info, --cz-reward, --cz-danger), and reads its own name when no label is given. |
+| status | `"online" \| "idle" \| "pending" \| "warning" \| "error" \| "offline"` | `required` | The kind: it draws the lamp's shape — circle, diamond, square, spinner — and its --lamp colour (--gz-success-bright, --gz-info, --gz-reward, --gz-danger), and reads its own name when no label is given. |
 | label | `string` | `the status's name` | The words beside the lamp. Left out, "Online", "Idle", "Pending", "Warning", "Error" or "Offline", as the 2D component reads them. |
-| variant | `"pill" \| "inline" \| "dot"` | `"pill"` | The framed pill of the kit, a bare row, or the lamp alone (.cz-status--pill, --inline, --dot). A dot carries no text; its name goes to aria-label on the mirror. |
-| pulse | `boolean` | `auto` | The ambient ring pulse round the lamp (cz-status-ring). Left out, the active statuses pulse: online, pending, warning and error. |
-| selected | `boolean` | `false` | The flush ring of .cz-status[data-selected="true"], 3px of --cz-ring round the indicator. |
+| variant | `"pill" \| "inline" \| "dot"` | `"pill"` | The framed pill of the kit, a bare row, or the lamp alone (.gz-status--pill, --inline, --dot). A dot carries no text; its name goes to aria-label on the mirror. |
+| pulse | `boolean` | `auto` | The ambient ring pulse round the lamp (gz-status-ring). Left out, the active statuses pulse: online, pending, warning and error. |
+| selected | `boolean` | `false` | The flush ring of .gz-status[data-selected="true"], 3px of --gz-ring round the indicator. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the pill a strip of tinted glass with no border, its rim and sheen on the face. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box | `SpatialBox` | – | Where the indicator stands in the frame around it (useSpatialFrame: a board, a window that scrolls), in design px, centred on the box: an indicator is as wide as its own label makes it, so the box places it and does not stretch it. |
 | lift | `number` | `0` | How far the indicator stands off the face it is on, in design px, when `box` places it. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror. |
 
-Built from the same numbers as the 2D `.cz-status`: a 12px lamp in a 2px outline ring, its jewel `radial-gradient(circle at 35% 30%, #fff 0 18%, var(--lamp) 55%)` read from the rule and its glow the rule's own `0 0 8px` of the lamp at 65%; the pill `4px var(--cz-space-3)` tall in its padding, `--cz-space-2` between lamp and label, on a 3px wall inside a 1.5px outline band.
+Built from the same numbers as the 2D `.gz-status`: a 12px lamp in a 2px outline ring, its jewel `radial-gradient(circle at 35% 30%, #fff 0 18%, var(--lamp) 55%)` read from the rule and its glow the rule's own `0 0 8px` of the lamp at 65%; the pill `4px var(--gz-space-3)` tall in its padding, `--gz-space-2` between lamp and label, on a 3px wall inside a 1.5px outline band.
 
-Every animation is the rule's own shorthand read by `kitAnimation`: `cz-status-ring` runs the pulse ring out of the lamp and away (a `SpatialLoop` carries it: scale 0.85 to 1.9, opacity 0.75 to 0), and `cz-spin` turns a pending lamp's spinner. Under `prefers-reduced-motion` nothing pulses or spins.
+Every animation is the rule's own shorthand read by `kitAnimation`: `gz-status-ring` runs the pulse ring out of the lamp and away (a `SpatialLoop` carries it: scale 0.85 to 1.9, opacity 0.75 to 0), and `gz-spin` turns a pending lamp's spinner. Under `prefers-reduced-motion` nothing pulses or spins.
 
 The lamp is a painted plane of its own, one glow wider each way, so the glow and the pulse ring reach past the row as the 2D box-shadow and `::after` do — the pill's face alone would clip them.
 
-In Liquid Glass the pill keeps the treatment glass.css gives it: no border, `--cz-surface` at `--cz-glass-board`, the sheen and the rim on the face. Its outer float shadow is not carried: a painted face throws no blurred drop.
+In Liquid Glass the pill keeps the treatment glass.css gives it: no border, `--gz-surface` at `--gz-glass-board`, the sheen and the rim on the face. Its outer float shadow is not carried: a painted face throws no blurred drop.
 
 Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so it is a real `role="status"` for screen readers — the lamp alone (the dot variant) carries its name as an aria-label. Nothing can focus it or change it by key.
 
@@ -53,7 +53,7 @@ Not carried from the 2D component: a `label` of any ReactNode (a string here), a
 ```tsx
 import * as React from "react";
 import { SpatialStatusIndicator } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import type { StatusKind } from "@/components/ui/status-indicator";
 
@@ -83,7 +83,7 @@ export default function SpatialStatusIndicatorDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The six kinds, each in its own pill: a circle, a circle, a spinner over a circle, a diamond, a square, a flat disc. */}
       {KINDS.slice(0, 3).map((kind, i) => (
         <SpatialStatusIndicator key={`pill-${kind}`} id={`demo-status-${kind}`} status={kind} pulse={steady ? false : undefined} selected={selected} position={at(COLUMNS[i], 0)} />
@@ -109,24 +109,24 @@ export default function SpatialStatusIndicatorDemo() {
 ### Source (spatial/components/spatial-status-indicator.tsx)
 
 ```tsx
-// The kit's status indicator with real depth (.cz-status in components.css, drawn in 2D by
+// The kit's status indicator with real depth (.gz-status in components.css, drawn in 2D by
 // src/components/ui/status-indicator.tsx): a jewel lamp — circle, diamond, square or spinner — beside its
 // label, in the framed pill of the kit or bare. The lamp is painted from its rule (the glow, the jewel
 // gradient, the ring), the pill is the kit's raised block (rim, 3px wall, 1.5px outline band), and each
-// animation is the rule's own shorthand: the pulse ring runs out of the lamp and fades (cz-status-ring), a
-// pending status spins (cz-spin). To assistive technology it is a status on its SpatialA11yMirror: read, not
+// animation is the rule's own shorthand: the pulse ring runs out of the lamp and fades (gz-status-ring), a
+// pending status spins (gz-spin). To assistive technology it is a status on its SpatialA11yMirror: read, not
 // worked. Under Liquid Glass the pill is a strip of tinted glass.
 import * as React from "react";
 import { cssGradient, cssOuterShadows, withVars } from "../css";
 import { useOptionalSpatialContext } from "../input";
-import { spatialAccent, type CozySpatialMaterial } from "../material";
+import { spatialAccent, type GoozzSpatialMaterial } from "../material";
 import { SpatialPaint } from "../paint-plane";
 import { SpatialLoop, type SpatialLoopProps } from "../pose-group";
 import { paintStatusLamp, paintStatusRing, paintStatusSpin } from "../status-paint";
 import { STATUS, STATUS_ANIMATION, STATUS_LAMP, STATUS_LABELS, STATUS_PAINT, STATUS_RING_SIDE, statusPulse, type StatusKind } from "../status-state";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation } from "../use-motion";
 
 export type SpatialStatusIndicatorProps = {
@@ -136,14 +136,14 @@ export type SpatialStatusIndicatorProps = {
   status: StatusKind;
   /** The words beside the lamp. Left out, the status's own name ("Online", "Idle", …). */
   label?: string;
-  /** The framed pill of the kit, a bare row, or the lamp alone (.cz-status--pill, --inline, --dot). */
+  /** The framed pill of the kit, a bare row, or the lamp alone (.gz-status--pill, --inline, --dot). */
   variant?: "pill" | "inline" | "dot";
   /** The ambient ring pulse. Left out, the active statuses pulse (online, pending, warning, error). */
   pulse?: boolean;
-  /** Marks the indicator selected: the flush ring of .cz-status[data-selected="true"]. */
+  /** Marks the indicator selected: the flush ring of .gz-status[data-selected="true"]. */
   selected?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -171,9 +171,9 @@ type LampPlanesProps = {
   paintLamp: (ctx: CanvasRenderingContext2D, k: number) => void;
   paintRing: (ctx: CanvasRenderingContext2D, k: number) => void;
   paintSpin: (ctx: CanvasRenderingContext2D, k: number) => void;
-  /** The pulse ring's round (cz-status-ring), played while the status pulses. */
+  /** The pulse ring's round (gz-status-ring), played while the status pulses. */
   ringAnimation: SpatialLoopProps["animation"];
-  /** The spinner's turn (cz-spin), played while the status is pending. */
+  /** The spinner's turn (gz-spin), played while the status is pending. */
   spinAnimation: SpatialLoopProps["animation"];
   pulsing: boolean;
   pending: boolean;
@@ -210,7 +210,7 @@ function LampPlanes({ lampBox, ringBox, spinBox, plane, ring, spin, paintLamp, p
 }
 
 /**
- * 3D Cozy status indicator, the .cz-status of the kit with real depth. Every kind keeps the shape and the
+ * 3D status indicator, the .gz-status of the kit with real depth. Every kind keeps the shape and the
  * colour of its 2D lamp — the circle of an online or idle one, the diamond of a warning, the square of an
  * error, the spinner of a pending one and the flat disc of an offline one — so states never rely on hue
  * alone. Active statuses pulse their ring round the lamp; a pending one spins.
@@ -230,7 +230,7 @@ function SpatialStatusIndicator({
   lift = 0,
 }: SpatialStatusIndicatorProps) {
   const controlId = id ?? `spatial-status-${React.useId()}`;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
@@ -244,7 +244,7 @@ function SpatialStatusIndicator({
   const glass = colors.isGlass;
 
   // The lamp's colours, read through the theme: --lamp is the kind's accent, or the theme's outlineSoft for
-  // an offline one, whose rule gives its disc --cz-surface-sunken in place of the jewel.
+  // an offline one, whose rule gives its disc --gz-surface-sunken in place of the jewel.
   const lampColour = lamp.accent === "offline" ? colors.outlineSoft : spatialAccent(colors, lamp.accent);
   const withLamp = React.useMemo(() => withVars(read, { "--lamp": lampColour }), [read, lampColour]);
   // The jewel gradient and the glow, as the lamp's rule writes them, read by the kit's own reader.
@@ -265,7 +265,7 @@ function SpatialStatusIndicator({
     return () => unregisterMirror(controlId);
   }, [controlId, text, variant, registerMirror, unregisterMirror]);
 
-  // The row, laid out as the 2D pill lays it out: --cz-space-3 in at the sides, the lamp, --cz-space-2, then
+  // The row, laid out as the 2D pill lays it out: --gz-space-3 in at the sides, the lamp, --gz-space-2, then
   // the label; 4px above and below the row in the pill. The measured label decides how wide the row is.
   const padX = tokens.space["3"];
   const gap = tokens.space["2"];
@@ -355,4 +355,4 @@ function SpatialStatusIndicator({
 export { SpatialStatusIndicator };
 ```
 
-npm: `import { SpatialStatusIndicator } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialStatusIndicator } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

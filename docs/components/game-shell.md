@@ -2,9 +2,9 @@
 
 Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/game-shell/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/game-shell/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/game-shell`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-shell`
 
 ### Usage
 
@@ -111,11 +111,11 @@ export default function Demo() {
             className="flex h-full min-h-[520px] flex-col items-center justify-center gap-3 p-6 text-center"
             style={{
               background:
-                "radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--cz-reward) 24%, var(--cz-page-sky)), var(--cz-page))",
+                "radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--gz-reward) 24%, var(--gz-page-sky)), var(--gz-page))",
             }}
           >
             <div className="text-xl font-bold">Playable Stage</div>
-            <p className="max-w-sm text-sm text-[var(--cz-text-muted)]">
+            <p className="max-w-sm text-sm text-[var(--gz-text-muted)]">
               Click or tap anywhere here to verify scene input passes through empty HUD space. Taps received:{" "}
               <strong>{stageClicks}</strong>
             </p>
@@ -204,8 +204,8 @@ export default function Demo() {
         </GameShellOverlay>
       </GameShell>
 
-      <div className="rounded-xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-3 text-xs text-[var(--cz-text-muted)]" aria-live="polite">
-        <div className="mb-1 font-semibold text-[var(--cz-text)]">Callback &amp; focus log</div>
+      <div className="rounded-xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-3 text-xs text-[var(--gz-text-muted)]" aria-live="polite">
+        <div className="mb-1 font-semibold text-[var(--gz-text)]">Callback &amp; focus log</div>
         {events.map((line, i) => (
           <div key={i}>{line}</div>
         ))}
@@ -222,7 +222,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { CloseGlyph } from "./glyphs";
 import { Button } from "./button";
-import { useOptionalCozySound } from "./sound";
+import { useOptionalGoozzSound } from "./sound";
 import {
   layerDepth,
   popEscapeLayer,
@@ -310,7 +310,7 @@ function GameShell({
   ...props
 }: GameShellProps) {
   const labels = React.useMemo(() => ({ ...DEFAULT_GAME_SHELL_LABELS, ...labelsProp }), [labelsProp]);
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const sfxRef = React.useRef(sfx);
   sfxRef.current = sfx;
   const isMobile = useViewportMobile(mobileBreakpoint);
@@ -488,7 +488,7 @@ function GameShell({
         data-layout={layout}
         data-mobile={isMobile || undefined}
         data-layer-count={layers.length}
-        className={cn("cz-gameshell", layout === "viewport" && "cz-gameshell--viewport", className)}
+        className={cn("gz-gameshell", layout === "viewport" && "gz-gameshell--viewport", className)}
         {...props}
       >
         {children}
@@ -513,7 +513,7 @@ function GameShellStage({ className, label, children, ...props }: GameShellStage
       role="region"
       aria-label={label ?? labels.stageLabel}
       tabIndex={-1}
-      className={cn("cz-gameshell__stage", className)}
+      className={cn("gz-gameshell__stage", className)}
       {...props}
     >
       {children}
@@ -532,7 +532,7 @@ function GameShellHud({ className, position = "top", children, ...props }: GameS
     <div
       data-slot="game-shell-hud"
       data-position={position}
-      className={cn("cz-gameshell__hud", `cz-gameshell__hud--${position}`, className)}
+      className={cn("gz-gameshell__hud", `gz-gameshell__hud--${position}`, className)}
       {...props}
     >
       {children}
@@ -644,7 +644,7 @@ function GameShellPanel({
       {showBackdrop && (
         <div
           data-slot="game-shell-backdrop"
-          className="cz-gameshell__backdrop"
+          className="gz-gameshell__backdrop"
           style={{ zIndex: zIndex - 1 }}
           aria-hidden
           onClick={() => {
@@ -664,20 +664,20 @@ function GameShellPanel({
         tabIndex={-1}
         style={{ ...style, zIndex }}
         className={cn(
-          "cz-gameshell__panel",
-          isMobile ? "cz-gameshell__panel--bottom" : `cz-gameshell__panel--${side}`,
+          "gz-gameshell__panel",
+          isMobile ? "gz-gameshell__panel--bottom" : `gz-gameshell__panel--${side}`,
           className,
         )}
         {...props}
       >
-        {isMobile && <div className="cz-gameshell__grab" aria-hidden />}
+        {isMobile && <div className="gz-gameshell__grab" aria-hidden />}
         {(title || description || headerExtra) && (
-          <div className="cz-gameshell__panel-head">
-            <div className="cz-gameshell__panel-titles">
-              {title && <h2 id={titleId} className="cz-gameshell__panel-title">{title}</h2>}
-              {description && <p id={descId} className="cz-gameshell__panel-desc">{description}</p>}
+          <div className="gz-gameshell__panel-head">
+            <div className="gz-gameshell__panel-titles">
+              {title && <h2 id={titleId} className="gz-gameshell__panel-title">{title}</h2>}
+              {description && <p id={descId} className="gz-gameshell__panel-desc">{description}</p>}
             </div>
-            <div className="cz-gameshell__panel-actions">
+            <div className="gz-gameshell__panel-actions">
               {headerExtra}
               <Button
                 type="button"
@@ -691,7 +691,7 @@ function GameShellPanel({
             </div>
           </div>
         )}
-        <div className="cz-gameshell__panel-body">{children}</div>
+        <div className="gz-gameshell__panel-body">{children}</div>
       </div>
     </>
   );
@@ -745,12 +745,12 @@ function GameShellOverlay({
   return (
     <div
       data-slot="game-shell-overlay-wrap"
-      className="cz-gameshell__overlay-wrap"
+      className="gz-gameshell__overlay-wrap"
       style={{ zIndex }}
     >
       <div
         data-slot="game-shell-backdrop"
-        className="cz-gameshell__backdrop cz-gameshell__backdrop--overlay"
+        className="gz-gameshell__backdrop gz-gameshell__backdrop--overlay"
         aria-hidden
         onClick={() => {
           if (closeOnBackdrop && isTop) onOpenChange(false);
@@ -767,14 +767,14 @@ function GameShellOverlay({
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         style={style}
-        className={cn("cz-gameshell__overlay", `cz-gameshell__overlay--${size}`, className)}
+        className={cn("gz-gameshell__overlay", `gz-gameshell__overlay--${size}`, className)}
         {...props}
       >
         {(title || description) && (
-          <div className="cz-gameshell__overlay-head">
-            <div className="cz-gameshell__panel-titles">
-              {title && <h3 id={titleId} className="cz-gameshell__overlay-title">{title}</h3>}
-              {description && <p id={descId} className="cz-gameshell__panel-desc">{description}</p>}
+          <div className="gz-gameshell__overlay-head">
+            <div className="gz-gameshell__panel-titles">
+              {title && <h3 id={titleId} className="gz-gameshell__overlay-title">{title}</h3>}
+              {description && <p id={descId} className="gz-gameshell__panel-desc">{description}</p>}
             </div>
             <Button
               type="button"
@@ -787,7 +787,7 @@ function GameShellOverlay({
             </Button>
           </div>
         )}
-        <div className="cz-gameshell__overlay-body">{children}</div>
+        <div className="gz-gameshell__overlay-body">{children}</div>
       </div>
     </div>
   );
@@ -803,6 +803,6 @@ export {
 export type { ShellLayer, ShellLayerKind };
 ```
 
-npm: `import { GameShell, GameShellStage, GameShellHud, GameShellPanel, GameShellOverlay, DEFAULT_GAME_SHELL_LABELS, useGameShell } from "@0xtrou/cozy-ui"` (after `npm install @0xtrou/cozy-ui`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { GameShell, GameShellStage, GameShellHud, GameShellPanel, GameShellOverlay, DEFAULT_GAME_SHELL_LABELS, useGameShell } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { GameShellContextValue, GameShellHudPosition } from "@0xtrou/cozy-ui"`
+Types: `import type { GameShellContextValue, GameShellHudPosition } from "@0xtrou/goozz-ui"`

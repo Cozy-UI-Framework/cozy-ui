@@ -1,16 +1,16 @@
 # Spatial Select
 
-3D Cozy select, the `.cz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
+3D select, the `.gz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/components/spatial-select/
+Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-select/
 
-Install: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-select`
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-select`
 
 ### Usage
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption, SpatialMenuLabel, SpatialMenuSeparator } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption, SpatialMenuLabel, SpatialMenuSeparator } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
@@ -32,15 +32,15 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption,
 | children | `ReactNode` | `required` | The options — SpatialSelectOption — and the groups of the 2D content: a SpatialMenuLabel naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator stand in the 2D one. |
 | value / defaultValue / onValueChange | `string \| readonly string[]` | `uncontrolled` | The chosen value, or the marked set of a multiple one; leave them out and the select keeps its own. |
 | multiple | `boolean` | `false` | Mark more than one option: the board stays open while rows are marked and unmarked, and the trigger says the labels joined with ", ", in the order they were marked. The 2D kit's select is single only — this is the 3D one's own extension, on the menu's checkbox rows. |
-| placeholder | `string` | `""` | What the trigger says while nothing is chosen (.cz-select[data-placeholder], in --cz-text-muted, its chevron with it). |
+| placeholder | `string` | `""` | What the trigger says while nothing is chosen (.gz-select[data-placeholder], in --gz-text-muted, its chevron with it). |
 | open / defaultOpen / onOpenChange | `boolean, (open: boolean) => void` | `uncontrolled` | Opens and closes the board yourself; leave it out and the trigger, the options and the keyboard do. Escape and a press outside close it either way. |
-| disabled | `boolean` | `false` | .cz-select:disabled: the resting block at 0.55 of its strength, its border dashed, nothing to press. |
+| disabled | `boolean` | `false` | .gz-select:disabled: the resting block at 0.55 of its strength, its border dashed, nothing to press. |
 | box / lift | `SpatialBox, number` | – | Where the trigger stands on a board (useSpatialFrame), in design px, and how far off the face it is. `width`, `height` and `position` are then not read. |
-| width / height / position | `number, [number, number, number]` | `0.42, 0.18, [0, 0, 0]` | The trigger's size, in metres — the height of --cz-size-control-md by default — and where it stands. The board is as wide as it and never narrower than 180px. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the block on its wall, pressed in on the well while open. Liquid Glass: a clear capsule of the surface at --cz-glass-board on the sheen, --cz-radius-full and no border (glass.css); open, it sinks to its 1px wall and the rule's well is painted. |
+| width / height / position | `number, [number, number, number]` | `0.42, 0.18, [0, 0, 0]` | The trigger's size, in metres — the height of --gz-size-control-md by default — and where it stands. The board is as wide as it and never narrower than 180px. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the block on its wall, pressed in on the well while open. Liquid Glass: a clear capsule of the surface at --gz-glass-board on the sheen, --gz-radius-full and no border (glass.css); open, it sinks to its 1px wall and the rule's well is painted. |
 | SpatialSelectOption props | `value, label, disabled, material` | – | What the option stands for, what it says, whether it can be chosen. Drawn by the menu package's own row: the check stamps into the chosen one, the highlight lifts it, and a disabled one keeps half its strength. |
 
-The board is the kit's floating layer (`SpatialLayer`, kind `menu`, for `.cz-menu--select` is `.cz-menu`): its look, its place under the trigger, its pop in and its fade out are decided there from the rule, once, with the side offset the 2D content asks (SelectContent's `sideOffset` 6). It is as wide as this trigger and never narrower than the 180px of the rule — the 2D board takes `--radix-select-trigger-width` with the same floor. It scrolls when the rows go past it, with the scrollbar at the window's inner edge, outside the rule's padding.
+The board is the kit's floating layer (`SpatialLayer`, kind `menu`, for `.gz-menu--select` is `.gz-menu`): its look, its place under the trigger, its pop in and its fade out are decided there from the rule, once, with the side offset the 2D content asks (SelectContent's `sideOffset` 6). It is as wide as this trigger and never narrower than the 180px of the rule — the 2D board takes `--radix-select-trigger-width` with the same floor. It scrolls when the rows go past it, with the scrollbar at the window's inner edge, outside the rule's padding.
 
 The options are the menu package's rows, and the component writes no row of its own: a `SpatialSelectOption` is a `SpatialMenuCheckboxItem` marked while its value is chosen, laid out by the menu's own board (`MenuBoard`) as a `SpatialList` in the board's window. The groups of the 2D content are the menu's label and separator rows; the board reads as one list, and the arrows pass over what cannot be chosen.
 
@@ -48,28 +48,28 @@ The mirror reads the trigger, the board and its options as the 2D select reads t
 
 The typeahead is the menu's, on the mirror: a printable key moves the highlight to the next row whose name starts with what has been typed, forgotten a second after the last key. The 2D select's typeahead chooses the matched option at once; here it only moves the highlight, and Enter on the row chooses it.
 
-A value too wide for the trigger shrinks in both directions alike, keeping its letterforms, where the 2D value span clips itself with an ellipsis (`.cz-select > span`). The 2D `SelectValue` can hold any node the app renders; this trigger says the option's label, and the labels joined with ", " of a multiple set.
+A value too wide for the trigger shrinks in both directions alike, keeping its letterforms, where the 2D value span clips itself with an ellipsis (`.gz-select > span`). The 2D `SelectValue` can hold any node the app renders; this trigger says the option's label, and the labels joined with ", " of a multiple set.
 
-Under Liquid Glass the open trigger keeps the rule's own `[data-state="open"]` box-shadow, as the cascade leaves it (glass.css rewrites only the resting capsule): the slab sinks to its 1px wall and the well is painted on the face. The 3px outline ring of the open shadow is carried in plastic by the outline band at the foot; under glass the band is the surface's frosted collar, so the ring is not outline there. The glass slab also glides on `--cz-motion-base`, where the rule writes `--cz-motion-fast` for the trigger's translate — the surface's own glass timing.
+Under Liquid Glass the open trigger keeps the rule's own `[data-state="open"]` box-shadow, as the cascade leaves it (glass.css rewrites only the resting capsule): the slab sinks to its 1px wall and the well is painted on the face. The 3px outline ring of the open shadow is carried in plastic by the outline band at the foot; under glass the band is the surface's frosted collar, so the ring is not outline there. The glass slab also glides on `--gz-motion-base`, where the rule writes `--gz-motion-fast` for the trigger's translate — the surface's own glass timing.
 
 The board opens from the trigger by pointer and by the mirror's activation (Enter, Space, ArrowDown, or ArrowUp on the trigger, as Radix's select opens it). Each label of the board opens a group on the mirror: a `role="group"` named by the label, holding the options after it, as the 2D SelectGroup does. The options count in the set of the whole board (aria-posinset, aria-setsize), not the labels and separators. Not carried from the 2D component: Radix's value rendering (`SelectValue` with app-rendered content).
 
-In detail: 3D Cozy select, the `.cz-select` of the kit with real depth: a raised block on a 4px wall of `--cz-surface-wall` and the 3px outline band, with the kit's 18px chevron at the right turned down at rest and up while open (the rule's own `rotate` transition on `--cz-motion-base`). It lifts 1px on hover, and while its board is open it stands pressed in — the well in place of the rim, on a 1px wall — exactly what `[data-state="open"]` writes. The board is the menu's (`.cz-menu--select` is `.cz-menu`): it pops in under the trigger with the 2D content's own side offset, as wide as the trigger and never narrower than the rule's 180px, and its rows are the menu package's, laid out by the menu's own board — a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen (the 2D `SelectItem` is `.cz-menu__item` with the check in its `.cz-menu__indicator`), so the check stamps in (`cz-stamp`) as an option is chosen and the highlight lifts the row. The groups of the 2D content are its `SpatialMenuLabel` and `SpatialMenuSeparator` between the options. A single select closes when an option is chosen, as the 2D one does; a multiple one stays open while options are marked and unmarked.
+In detail: 3D select, the `.gz-select` of the kit with real depth: a raised block on a 4px wall of `--gz-surface-wall` and the 3px outline band, with the kit's 18px chevron at the right turned down at rest and up while open (the rule's own `rotate` transition on `--gz-motion-base`). It lifts 1px on hover, and while its board is open it stands pressed in — the well in place of the rim, on a 1px wall — exactly what `[data-state="open"]` writes. The board is the menu's (`.gz-menu--select` is `.gz-menu`): it pops in under the trigger with the 2D content's own side offset, as wide as the trigger and never narrower than the rule's 180px, and its rows are the menu package's, laid out by the menu's own board — a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen (the 2D `SelectItem` is `.gz-menu__item` with the check in its `.gz-menu__indicator`), so the check stamps in (`gz-stamp`) as an option is chosen and the highlight lifts the row. The groups of the 2D content are its `SpatialMenuLabel` and `SpatialMenuSeparator` between the options. A single select closes when an option is chosen, as the 2D one does; a multiple one stays open while options are marked and unmarked.
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectOption } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStageUnderTrigger } from "@/docs/spatial/stage-fit";
 import { SPATIAL_METERS_PER_PX } from "@/spatial/units";
 
-/** A trigger of the demo, 0.46 m wide: 123 design px. The two stand side by side, a --cz-space-6 apart. */
+/** A trigger of the demo, 0.46 m wide: 123 design px. The two stand side by side, a --gz-space-6 apart. */
 const TRIGGER = 123;
 const GAP = 32;
 /**
- * How tall the crop board is with its rows, each by its rule: two labels (29px), six rows (.cz-menu__item, 40px), a
+ * How tall the crop board is with its rows, each by its rule: two labels (29px), six rows (.gz-menu__item, 40px), a
  * separator (10px), the rule's padding and its 3px outline. It is never narrower than the rule's 180px.
  */
 const BOARD = 2 * 29 + 6 * 40 + 10 + 4 + 6;
@@ -103,7 +103,7 @@ export default function SpatialSelectDemo() {
       target={STAGE.target}
       orbit={STAGE.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The crop select is open from the start, so the page shows the board before anyone presses the trigger:
           the groups of the 2D demo as the menu's label and separator rows, and the check stamped into the chosen one.
           The triggers stand at the head of the column at the stage's scale: a board takes the scale of its trigger. */}
@@ -135,17 +135,17 @@ export default function SpatialSelectDemo() {
 ### Source (spatial/components/spatial-select.tsx)
 
 ```tsx
-// The kit's select (.cz-select in components.css, drawn in 2D by src/components/ui/select.tsx on Radix): a
-// raised trigger that presses in while its board is open, and the menu board standing under it (.cz-menu--select
-// is .cz-menu, so the board — its look, its place, its pop in and its fade out, its scrollbar and its rows — is
+// The kit's select (.gz-select in components.css, drawn in 2D by src/components/ui/select.tsx on Radix): a
+// raised trigger that presses in while its board is open, and the menu board standing under it (.gz-menu--select
+// is .gz-menu, so the board — its look, its place, its pop in and its fade out, its scrollbar and its rows — is
 // SpatialLayer's and the menu package's, once, from the rule). The trigger is this component's own: a block on a
-// 4px wall of --cz-surface-wall and the 3px outline band, the kit's chevron at the right turned down at rest and
-// up while open (transition rotate on --cz-motion-base), pressed in on the well while the board is open. Its
-// face is painted by select-paint.ts, from the rule's own tokens: the run of dome, rim and well .cz-select
+// 4px wall of --gz-surface-wall and the 3px outline band, the kit's chevron at the right turned down at rest and
+// up while open (transition rotate on --gz-motion-base), pressed in on the well while the board is open. Its
+// face is painted by select-paint.ts, from the rule's own tokens: the run of dome, rim and well .gz-select
 // writes is no finish the surface's recipes carry.
 //
 // The options are the menu package's rows: a SpatialSelectOption is a SpatialMenuCheckboxItem marked while its
-// value is chosen — the 2D SelectItem is .cz-menu__item with the check in its .cz-menu__indicator — and the
+// value is chosen — the 2D SelectItem is .gz-menu__item with the check in its .gz-menu__indicator — and the
 // groups of the 2D one are its SpatialMenuLabel and SpatialMenuSeparator between the options. The board lays the
 // rows out with the menu's own board (MenuBoard), a SpatialList in the layer's own window. A single select closes
 // when an option is chosen, as the 2D one does; a multiple one stays open, so more options can be marked.
@@ -158,13 +158,13 @@ import { SpatialLayer } from "../layer";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { mirrorLayerDom } from "../mirror-state";
 import { MenuBoard, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
-import { SPATIAL_REST, type CozySpatialMaterial, type SpatialFeedback, type SpatialPose, type SpatialSurfaceState } from "../material";
+import { SPATIAL_REST, type GoozzSpatialMaterial, type SpatialFeedback, type SpatialPose, type SpatialSurfaceState } from "../material";
 import { paintSelectTriggerFace } from "../select-paint";
 import { SELECT, SELECT_CLOSED, reduceSelectOpen, selectToggledValue, selectValueLabel, type SelectOptionRow, type SelectState } from "../select-state";
 import { useSpatialValue } from "../state";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 import { useOpenState } from "../use-open";
 
@@ -181,15 +181,15 @@ export type SpatialSelectOptionProps = {
   label: string;
   disabled?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Where the row stands. The board sets it. */
   box?: { x: number; y: number; width: number; height: number };
 };
 
 /**
  * One option of a SpatialSelect, drawn by the menu package's own row: a SpatialMenuCheckboxItem marked while
- * this value is chosen — the 2D SelectItem is .cz-menu__item with the check in its .cz-menu__indicator — so the
- * check stamps in (cz-stamp) as the option is chosen, the highlight lifts the row, and the keyboard and a screen
+ * this value is chosen — the 2D SelectItem is .gz-menu__item with the check in its .gz-menu__indicator — so the
+ * check stamps in (gz-stamp) as the option is chosen, the highlight lifts the row, and the keyboard and a screen
  * reader read it as an option of the board's listbox that is chosen or not (role="option", aria-selected), as
  * the 2D one is. It writes no row of its own.
  */
@@ -220,18 +220,18 @@ type SelectControl = {
 const SelectControlContext = React.createContext<SelectControl | null>(null);
 
 /**
- * The trigger's face, as .cz-select lays it out: the value at the left (padding 0 var(--cz-space-3) 0
- * var(--cz-space-4)), the 18px chevron at the right with the gap of var(--cz-space-2) between, both on the
+ * The trigger's face, as .gz-select lays it out: the value at the left (padding 0 var(--gz-space-3) 0
+ * var(--gz-space-4)), the 18px chevron at the right with the gap of var(--gz-space-2) between, both on the
  * middle of the line. A value too wide for what is left shrinks in both directions alike, keeping its
- * letterforms, where the 2D span clips itself with an ellipsis (.cz-select > span). The chevron is turned down
- * at rest and up while the board is open, on the rule's own transition (rotate var(--cz-motion-base)
- * var(--cz-motion-ease-bounce)) — a pose carries the turn the tween glides to.
+ * letterforms, where the 2D span clips itself with an ellipsis (.gz-select > span). The chevron is turned down
+ * at rest and up while the board is open, on the rule's own transition (rotate var(--gz-motion-base)
+ * var(--gz-motion-ease-bounce)) — a pose carries the turn the tween glides to.
  */
-function TriggerFace({ display, placeholder, open, material }: { display: string; placeholder: boolean; open: boolean; material?: CozySpatialMaterial }) {
+function TriggerFace({ display, placeholder, open, material }: { display: string; placeholder: boolean; open: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
-  // .cz-select svg: rotate 90deg at rest, -90deg while open; transition rotate var(--cz-motion-base) var(--cz-motion-ease-bounce).
+  // .gz-select svg: rotate 90deg at rest, -90deg while open; transition rotate var(--gz-motion-base) var(--gz-motion-ease-bounce).
   const turn = useSpatialTween(open ? SELECT.chevronOpenDeg : SELECT.chevronRestDeg, tokens.motion.base, tokens.motion.easeBounce);
   const pose = React.useRef<SpatialPose>({ ...SPATIAL_REST });
   useFrame(() => {
@@ -245,7 +245,7 @@ function TriggerFace({ display, placeholder, open, material }: { display: string
   const scale = fitText(text, { width: room, height: frame.height - 2 * tokens.border.thick });
   return (
     <>
-      {/* .cz-select > span, in the ink the rule gives the trigger: --cz-text, or --cz-text-muted while it shows the placeholder. */}
+      {/* .gz-select > span, in the ink the rule gives the trigger: --gz-text, or --gz-text-muted while it shows the placeholder. */}
       <SpatialText variant="label" tone={placeholder ? "muted" : "auto"} scale={scale} box={{ x: padLeft, y: frame.height / 2 }}>
         {display}
       </SpatialText>
@@ -265,7 +265,7 @@ export type SpatialSelectProps = {
   onValueChange?: (value: string | readonly string[]) => void;
   /** Mark more than one option; the board stays open while they are marked. One option at a time by default. */
   multiple?: boolean;
-  /** What the trigger says while nothing is chosen (.cz-select[data-placeholder]). */
+  /** What the trigger says while nothing is chosen (.gz-select[data-placeholder]). */
   placeholder?: string;
   open?: boolean;
   defaultOpen?: boolean;
@@ -281,11 +281,11 @@ export type SpatialSelectProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  /** Width and height of the trigger, in metres. Default height: --cz-size-control-md (48 design px). */
+  /** Width and height of the trigger, in metres. Default height: --gz-size-control-md (48 design px). */
   width?: number;
   height?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * What the board holds: the SpatialSelectOption options, and the groups of the 2D one — a SpatialMenuLabel
    * naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator
@@ -295,9 +295,9 @@ export type SpatialSelectProps = {
 };
 
 /**
- * 3D Cozy select, the .cz-select of the kit with real depth: a raised trigger that presses in on the well while
+ * 3D select, the .gz-select of the kit with real depth: a raised trigger that presses in on the well while
  * its board is open (the same recipe a pressed button wears), and the menu board popping in under it
- * (.cz-menu--select is .cz-menu), as wide as this trigger and never narrower than the rule's 180px. Choose an
+ * (.gz-menu--select is .gz-menu), as wide as this trigger and never narrower than the rule's 180px. Choose an
  * option with the pointer or with Enter on its mirror row, step through them with the arrows, Home and End and
  * the typeahead, and leave with Escape or a press outside, as the 2D one does. A single select closes on its
  * choice; a multiple one stays open while options are marked and unchecked.
@@ -325,7 +325,7 @@ function SpatialSelect({
   children,
 }: SpatialSelectProps) {
   const controlId = id ?? `spatial-select-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
 
   // ---- the value, and what the trigger says
@@ -388,7 +388,7 @@ function SpatialSelect({
     onPress: () => setWanted((now) => reduceSelectOpen(now, { type: "trigger" })),
   });
 
-  // .cz-select[data-placeholder]: the muted ink stands while nothing is chosen — no value yet, or one that is
+  // .gz-select[data-placeholder]: the muted ink stands while nothing is chosen — no value yet, or one that is
   // none of the options' — and a multiple set that is empty.
   const placeholderShown = typeof current === "string" ? !rows.options.some((row) => row.value === current) : current.length === 0;
 
@@ -401,7 +401,7 @@ function SpatialSelect({
   const faceWidth = size[0] / px(1);
   const faceHeight = size[1] / px(1);
 
-  // .cz-select: raised on a 4px wall; :hover lifts 1px more; [data-state="open"] presses in on a 1px wall — and
+  // .gz-select: raised on a 4px wall; :hover lifts 1px more; [data-state="open"] presses in on a 1px wall — and
   // a disabled one keeps the resting block (the rule dims it and dashes its border, nothing else).
   const pressed = !disabled && open;
   const hovered = !disabled && !open && state.phase === "hovered";
@@ -416,7 +416,7 @@ function SpatialSelect({
         height: faceHeight,
         radius: glass ? tokens.radius.full : tokens.radius.md,
         border: tokens.border.thick,
-        // glass.css .cz-select: border-width 0 and its own clear face: the plastic face and the outline are not painted over it.
+        // glass.css .gz-select: border-width 0 and its own clear face: the plastic face and the outline are not painted over it.
         face: glass ? null : colors.surface,
         dome: glass ? null : tokens.shadow.plastic,
         light: glass ? null : tokens.shadow.rim,
@@ -438,7 +438,7 @@ function SpatialSelect({
         state={surfaceState}
         material={material}
         // Under Liquid Glass the trigger is the surface's clear capsule (glass.css: the surface at
-        // --cz-glass-board on the sheen, --cz-radius-full, border-width 0); in plastic the face is the rule's
+        // --gz-glass-board on the sheen, --gz-radius-full, border-width 0); in plastic the face is the rule's
         // own run of dome, light and well, painted once by select-paint.ts.
         finish={glass ? "plastic" : "none"}
         relief="raised"
@@ -460,9 +460,9 @@ function SpatialSelect({
       >
         <TriggerFace display={display} placeholder={placeholderShown} open={open} material={material} />
       </SpatialSurface>
-      {/* The board: the menu's, kind menu (.cz-menu--select is .cz-menu), standing under the trigger with the
+      {/* The board: the menu's, kind menu (.gz-menu--select is .gz-menu), standing under the trigger with the
           side offset the 2D content asks (SelectContent sideOffset 6). It is as wide as the trigger and never
-          narrower than the 180px of .cz-menu--select, and as tall as its rows, no taller than the view. To a
+          narrower than the 180px of .gz-menu--select, and as tall as its rows, no taller than the view. To a
           screen reader it is what the 2D content is, a listbox (role="listbox"), not a menu. */}
       <SpatialLayer
         kind="menu"
@@ -494,4 +494,4 @@ function SelectGroupNode({ id, label }: { id: string; label: string }) {
 export { SpatialSelect, SpatialSelectOption };
 ```
 
-npm: `import { SpatialSelect, SpatialSelectOption } from "@0xtrou/cozy-ui/spatial"` (after `npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/cozy-ui/fonts.css"` and `import "@0xtrou/cozy-ui/styles.css"`, or `"@0xtrou/cozy-ui/cozy.css"` on Tailwind CSS v4).
+npm: `import { SpatialSelect, SpatialSelectOption } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).

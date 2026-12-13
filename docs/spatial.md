@@ -1,26 +1,26 @@
-# Cozy Spatial (3D / VR / AR)
+# Goozz Spatial (3D / VR / AR)
 
-@0xtrou/cozy-ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
+@0xtrou/goozz-ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
-3D Cozy UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@0xtrou/cozy-ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/cozy-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@0xtrou/goozz-ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
-**Works with three.js.** Cozy Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
+**Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
 Interactive Pump Station Playground
 
 Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2D time-series chart update together, orbit behind the pump for real occlusion, and switch between Desktop 3D, VR and AR placement.
 
-[Open Pump Station →](https://framework.solo.engineer/cozy-ui/demos/pump-station/)
+[Open Pump Station →](https://framework.solo.engineer/goozz-ui/demos/pump-station/)
 
 ## Spatial components
 
 ### Components
 
-- **SpatialButton**3D / XR: 3D Cozy plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional CozySound click.: `label``variant``position``rotation``travel``pending``disabled``onPress`
+- **SpatialButton**3D / XR: 3D plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional GoozzSound click.: `label``variant``position``rotation``travel``pending``disabled``onPress`
 
 - **SpatialLabel**3D / XR: High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.: `text``subtitle``position``facing``occlusion``selected``tone`
 
-- **SpatialPanel**3D / XR: Sculpted 3D Cozy board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.: `title``subtitle``metrics``size``anchor``facing``open``onClose``interactive``onPress`
+- **SpatialPanel**3D / XR: Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.: `title``subtitle``metrics``size``anchor``facing``open``onClose``interactive``onPress`
 
 - **SpatialGauge**3D / XR: 3D beveled circular dial with high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout and a spring-driven 3D needle.: `label``value``min``max``unit``zones``position``radius`
 
@@ -56,13 +56,13 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 - **SpatialAccordion**3D / XR: The kit's accordion with real depth: rows that open alone (or each on its own), the open one's content unfolding while the rows below follow the fold, and the chevron turning down to up.: `items``type``collapsible``value`
 
-- **SpatialSeparator**3D / XR: The kit's groove with real depth: 2px of --cz-outline-soft and the light line its rule throws beside it.: `orientation``length`
+- **SpatialSeparator**3D / XR: The kit's groove with real depth: 2px of --gz-outline-soft and the light line its rule throws beside it.: `orientation``length`
 
 ### Overlays
 
 - **SpatialDialog**3D / XR: The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.: `trigger``title``description``open`
 
-- **SpatialSheet**3D / XR: The kit's sheet in depth: a board along an edge of the view, sliding in on cz-slide-r, -l, -t or -b.: `trigger``side``title``description``open`
+- **SpatialSheet**3D / XR: The kit's sheet in depth: a board along an edge of the view, sliding in on gz-slide-r, -l, -t or -b.: `trigger``side``title``description``open`
 
 - **SpatialPopover**3D / XR: The kit's popover in depth: a framed board that pops in under its control, with an arrow to it.: `trigger``label``side``align``open``width`
 
@@ -102,7 +102,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 - **SpatialDisplayText**3D / XR: Big outlined lettering for titles, callouts and game moments, with the kit's face, outline and wall drawn in depth.: `children``size``tone`
 
-- **SpatialCozyFrame**3D / XR: A clock for a scene: the pieces below it draw at the time you give, one frame at a time, as a CozyFrame does in 2D.: `time``children`
+- **SpatialGoozzFrame**3D / XR: A clock for a scene: the pieces below it draw at the time you give, one frame at a time, as a GoozzFrame does in 2D.: `time``children`
 
 ### Game kit
 
@@ -110,7 +110,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 - **SpatialItemInfo**3D / XR: The kit's item card in depth: three variants, five rarities, the +/- of a compare item, and the actions of the foot.: `item``compareTo``variant``rarities``width`
 
-- **SpatialCharacterInfo**3D / XR: The kit's character sheet in depth: full and compact, the bars of the kit's own progress, the chips of the kit's own badges, and the slots of .cz-slot.: `character``variant``rarities``slotSize``selectedEquipment``onEquipmentSelect``actions`
+- **SpatialCharacterInfo**3D / XR: The kit's character sheet in depth: full and compact, the bars of the kit's own progress, the chips of the kit's own badges, and the slots of .gz-slot.: `character``variant``rarities``slotSize``selectedEquipment``onEquipmentSelect``actions`
 
 - **SpatialPerkPicker**3D / XR: The level-up choice in depth: perk cards with rarity edges, one chosen and confirmed.: `perks``value``onValueChange``onConfirm``rerolls``onReroll``onSkip``variant``labels`
 
@@ -118,7 +118,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 - **SpatialBuffBar**3D / XR: The kit's buff bar in depth: round chips on a 3px drop with a ring that runs down, a time pill, a count and a tag.: `buffs``onExpire``onSelect``max``size``orientation``sort``emptyText``labels`
 
-- **SpatialInventory**3D / XR: The kit's bag in depth: the head and the tools over the grid of .cz-slot tiles, items that drag and merge, and each item's own card beside its tile.: `items``onItemsChange``movable``stacking``canMove``title``categories``search``sorts``tooltip``selected``onSelect`
+- **SpatialInventory**3D / XR: The kit's bag in depth: the head and the tools over the grid of .gz-slot tiles, items that drag and merge, and each item's own card beside its tile.: `items``onItemsChange``movable``stacking``canMove``title``categories``search``sorts``tooltip``selected``onSelect`
 
 - **SpatialItemCard**3D / XR: The kit's collectible card in depth: two faces on one mesh, the flip and the tilt of the rule, the foil painted into the face, one width scaling the whole.: `card``size``flipped``flipOnClick``tilt``owned``selected``onSelect``elements``rarities`
 
@@ -178,7 +178,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 ### Props & camera
 
-- **SpatialTree**3D / XR: A round, cozy tree for the background of a scene, in three palette greens, with an optional breeze.: `tone``sway``scale``position``t`
+- **SpatialTree**3D / XR: A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.: `tone``sway``scale``position``t`
 
 - **SpatialCameraPath**3D / XR: A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.: `keys``t``shakes``portrait``loop``enabled`
 
@@ -192,13 +192,13 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 ## Usage
 
-For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://framework.solo.engineer/cozy-ui/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
+For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
 
 PumpControls.tsx:
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { CozySoundProvider } from "@0xtrou/cozy-ui"
+import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
@@ -207,11 +207,11 @@ import {
   SpatialLabel,
   SpatialPanel,
   SpatialOrbitControls,
-} from "@0xtrou/cozy-ui/spatial"
+} from "@0xtrou/goozz-ui/spatial"
 
 export function PumpControls({ pressure, testing, onTest }: Props) {
   return (
-    <CozySoundProvider>
+    <GoozzSoundProvider>
       <SpatialProvider>
         <Canvas shadows camera={{ position: [0, 1.3, 3], fov: 42 }}>
           <SpatialGauge label="PRESSURE" value={pressure} min={0} max={10} unit="bar" position={[-0.22, 0.75, 0.48]} />
@@ -221,9 +221,9 @@ export function PumpControls({ pressure, testing, onTest }: Props) {
         </Canvas>
         <SpatialA11yMirror />
       </SpatialProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   )
 }
 ```
 
-Docs: https://framework.solo.engineer/cozy-ui/docs/spatial/
+Docs: https://framework.solo.engineer/goozz-ui/docs/spatial/
