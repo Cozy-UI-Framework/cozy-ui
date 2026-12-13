@@ -8,7 +8,9 @@
 export const DEFAULT_HOST = "https://us.posthog.com";
 export const DEFAULT_PROJECT_ID = "233876";
 /** The only site counted: the public Goozz UI docs. */
-export const SITE_HOST = "framework.solo.engineer";
+export const SITE_HOST = "goozz.io";
+/** The docs' host and base before they moved to goozz.io on 2026-12-13. Kept only so the counts include that traffic. */
+export const OLD_HOST = "framework.solo.engineer";
 export const SITE_PATH = "/goozz-ui/";
 /** The docs' name and base before the 2026-12-13 rename. Kept only so the counts include the traffic recorded under it. */
 export const OLD_APP = "cozy-ui";
@@ -18,13 +20,13 @@ export const PUBLIC_FIELDS = ["visitors", "sessions", "pageviews", "countries", 
 
 /**
  * The scope every public query must use: pageviews of the Goozz UI docs only, tagged app = "goozz-ui" (or the pre-rename "cozy-ui")
- * (src/docs/analytics.ts), on the public host, under /goozz-ui/. Bots that run JavaScript are dropped with PostHog's
+ * (src/docs/analytics.ts), on goozz.io (or earlier on the old host under /goozz-ui/ or /cozy-ui/). Bots that run JavaScript are dropped with PostHog's
  * traffic classifier. tests/site-stats-worker.test.mjs checks that every query carries it.
  */
 export const DOCS_PAGEVIEWS = `event = '$pageview'
   AND properties.app IN ('goozz-ui', '${OLD_APP}')
-  AND properties.$host = '${SITE_HOST}'
-  AND (startsWith(properties.$pathname, '${SITE_PATH}') OR startsWith(properties.$pathname, '${OLD_PATH}'))
+  AND (properties.$host = '${SITE_HOST}'
+    OR (properties.$host = '${OLD_HOST}' AND (startsWith(properties.$pathname, '${SITE_PATH}') OR startsWith(properties.$pathname, '${OLD_PATH}'))))
   AND NOT isLikelyBot(properties.$raw_user_agent)`;
 
 export const QUERY = `

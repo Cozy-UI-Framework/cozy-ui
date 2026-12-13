@@ -75,7 +75,7 @@ test("the prompt is short and always carries the rules, the docs URL and the sco
     assert.ok(!text.includes("```"));
     assert.equal(text, buildAgentPrompt({ ...sel }), "pure");
     for (const s of [
-      "https://framework.solo.engineer/goozz-ui/llms.txt",
+      "https://goozz.io/llms.txt",
       "Do not change existing global styles",
       "data-material on the section that uses it",
       "Do not overwrite a file that was customized locally. On a conflict, stop and ask me.",

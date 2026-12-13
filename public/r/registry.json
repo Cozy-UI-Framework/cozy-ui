@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "goozz-ui",
-  "homepage": "https://framework.solo.engineer/goozz-ui",
+  "homepage": "https://goozz.io",
   "items": [
     {
       "name": "goozz-theme",

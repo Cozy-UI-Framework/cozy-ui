@@ -333,7 +333,7 @@ function End() {
         <div style={{ marginTop: 22, opacity: b, translate: `0 ${(1 - b) * 12}px`, padding: "10px 18px", borderRadius: 12, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 22, boxShadow: "0 4px 0 #1a1424" }}>
           <span style={{ color: "#E2A93A" }}>npm</span> i @goozz-ui/ui
         </div>
-        <div style={{ marginTop: 16, opacity: c, fontSize: 21 }}>framework.solo.engineer/goozz-ui</div>
+        <div style={{ marginTop: 16, opacity: c, fontSize: 21 }}>goozz.io</div>
         <div style={{ marginTop: 6, opacity: c, fontSize: 15, color: "var(--gz-text-muted)" }}>Free &amp; MIT · Plastic · Liquid Glass · Paper · 3D, VR &amp; AR</div>
         <div style={{ marginTop: 6, opacity: c, fontSize: 14, color: "var(--gz-text-muted)" }}>music and sound made in code</div>
       </AbsoluteFill>

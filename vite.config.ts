@@ -3,10 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// GitHub Pages serves dist/ at https://goozz-ui.github.io/goozz-ui/; a Vercel rewrite in the solo-framework
-// project proxies it at https://framework.solo.engineer/goozz-ui/. Both paths start with /goozz-ui/, the base.
+// GitHub Pages serves dist/ at the root of its custom domain, https://goozz.io/ (public/CNAME), so the base is "/".
 export default defineConfig(({ mode }) => ({
-  base: mode === "single" ? "./" : "/goozz-ui/",
+  base: mode === "single" ? "./" : "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

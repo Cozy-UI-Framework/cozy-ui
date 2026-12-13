@@ -23,7 +23,7 @@ let chromium;
 try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
 
 const PORT = Number(process.env.XR_PORT ?? 4181);
-const PAGE = "/goozz-ui/docs/components/spatial-button/";
+const PAGE = "/docs/components/spatial-button/";
 const STAGE = '[data-slot="spatial-stage"]';
 const CHROMIUM_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 const MATERIAL = process.env.XR_MATERIAL ?? "plastic";
@@ -82,13 +82,13 @@ function stagePages() {
         if (!slug) continue;
         const ids = [...src.matchAll(/^\s*id:\s*"([^"]+)"/gm)].map((m) => m[1]);
         const stage = ids.some((id) => existsSync(join(root, `src/docs/examples/${id}.tsx`)) && readFileSync(join(root, `src/docs/examples/${id}.tsx`), "utf8").includes("SpatialDemoFrame"));
-        if (stage) pages.push({ name: slug, path: `/goozz-ui/docs/components/${slug}/`, stage: STAGE });
+        if (stage) pages.push({ name: slug, path: `/docs/components/${slug}/`, stage: STAGE });
       }
     }
   };
   walk("src/docs/entries");
   pages.sort((a, b) => a.name.localeCompare(b.name));
-  pages.push({ name: "pump-station", path: "/goozz-ui/demos/pump-station/", stage: '[data-slot="game-shell-stage"]' });
+  pages.push({ name: "pump-station", path: "/demos/pump-station/", stage: '[data-slot="game-shell-stage"]' });
   const only = process.env.XR_ONLY?.split(",").filter(Boolean);
   return only ? pages.filter((p) => only.includes(p.name)) : pages;
 }

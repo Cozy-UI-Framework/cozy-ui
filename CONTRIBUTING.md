@@ -12,7 +12,7 @@ Use the templates when you [open an issue](https://github.com/goozz-ui/goozz-ui/
 ## Pull requests
 
 1. Fork, then branch from `main`.
-2. `pnpm install`, then `pnpm dev` for the docs at http://localhost:5173/goozz-ui/.
+2. `pnpm install`, then `pnpm dev` for the docs at http://localhost:5173/.
 3. Follow the [component rules](#adding-a-component) below.
 4. Before pushing: `pnpm build && pnpm contrast && pnpm test`.
 5. Open the PR and fill in the template. A check reads it:
@@ -56,7 +56,7 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 
 ```bash
 pnpm install
-pnpm dev        # docs at http://localhost:5173/goozz-ui/
+pnpm dev        # docs at http://localhost:5173/
 pnpm build      # tokens, registry, type check, static site with prerendered pages in dist/
 pnpm contrast   # WCAG AA check for every palette
 pnpm test       # unit tests (dependency-free: no node_modules needed) and the PR template checks
@@ -67,7 +67,7 @@ pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs
 
 Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-mcp` if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 
-The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://framework.solo.engineer/goozz-ui/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
+The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://goozz.io/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
 
 ## Adding a component
 
