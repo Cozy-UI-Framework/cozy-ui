@@ -16,8 +16,8 @@ Registry: https://framework.solo.engineer/cozy-ui/r/{name}.json (namespace Cozy-
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. `npx shadcn@latest init` if there is no components.json.
-2. `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme` and `npm install @fontsource/nunito`.
-3. In the global CSS file (for example app/globals.css) after the shadcn variables: `@import "@fontsource/nunito/400.css"; @import "@fontsource/nunito/200.css"; @import "./styles/cozy.css";` (cozy-theme writes styles/cozy.css; use the relative path to it).
+2. `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme` and `npm install @0xtrou/cozy-ui` (for the font files).
+3. In the global CSS file (for example app/globals.css) after the shadcn variables: `@import "@0xtrou/cozy-ui/fonts.css"; @import "./styles/cozy.css";` (cozy-theme writes styles/cozy.css; use the relative path to it).
 4. Add components directly:
    - Core UI: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/button Cozy-UI-Framework/cozy-ui/card`
    - Game Kit & GameShell: `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/game-shell Cozy-UI-Framework/cozy-ui/inventory Cozy-UI-Framework/cozy-ui/game-map`
@@ -67,14 +67,13 @@ Cozy UI is the UI layer only: app state, game logic and art direction stay outsi
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Cozy Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @fontsource/nunito. More components: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - A. npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @0xtrou/cozy-ui (it ships the Cozy Paper font files). More components: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @0xtrou/cozy-ui. For 3D / VR / AR also install the optional peers of @0xtrou/cozy-ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
-       @import "@fontsource/nunito/400.css";
-       @import "@fontsource/nunito/200.css";
+       @import "@0xtrou/cozy-ui/fonts.css";
        @import "<relative path to the cozy.css the CLI wrote, usually styles/cozy.css>";
      New project: after the shadcn theme variables. Existing project: with the file's other @import lines at the top (CSS needs @import first), so the app's own :root variables come later and keep their values; cozy.css also defines shadcn-style variables such as --background and --primary, so check the existing screens afterwards.
    - B. In the root entry file (Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Vite: src/main.tsx; Remix / React Router: app/root.tsx):
@@ -855,7 +854,7 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
-| `--cz-font-family` | `"Nunito", ui-rounded, system-ui, sans-serif` | Nunito (SIL OFL 1.1): rounded sans with full Latin Extended coverage |
+| `--cz-font-family` | `"Cozy Paper", ui-rounded, system-ui, sans-serif` | Cozy Paper (SIL OFL 1.1): rounded sans, Latin, Latin Extended-A and full Vietnamese |
 | `--cz-font-weight-regular` | `400` |  |
 | `--cz-font-weight-thin` | `200` | display only, 24px and up |
 | `--cz-font-weight-strong` | `700` | numeric readouts and small labels that must stay legible when small |

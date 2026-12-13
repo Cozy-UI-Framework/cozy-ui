@@ -80,7 +80,7 @@ Core UI:
 
 ```bash
 npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button Cozy-UI-Framework/cozy-ui/card
-npm install @fontsource/nunito
+npm install @0xtrou/cozy-ui
 ```
 
 Game Kit, Simulation Controls, UI Sound & 3D / VR / AR Spatial:
@@ -108,8 +108,7 @@ In your global CSS file, after the shadcn variables, so the cozy palette wins. `
 app/globals.css:
 
 ```css
-@import "@fontsource/nunito/400.css";
-@import "@fontsource/nunito/200.css";
+@import "@0xtrou/cozy-ui/fonts.css";
 @import "./styles/cozy.css";
 
 body {
