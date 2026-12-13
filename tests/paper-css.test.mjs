@@ -300,3 +300,12 @@ test("a drawn piece resizing in an animation (an accordion item opening) is draw
   assert.ok(painter.includes("pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); continue; }"));
   assert.match(painter, /if \(el\.isConnected && animating\(el\)\) \{ settling\.set\(el, setTimeout\(settle, RESIZE_SETTLE_MS\)\); return; \}/);
 });
+
+test("a toast's entrance never scales its height (sonner measures it as it mounts), and the village HUD's reward pill is a badge", () => {
+  const css = read("../src/styles/components.css");
+  const rule = /\[data-sonner-toast\]\[data-mounted="true"\]\.cz-toast \{ animation: (cz-[a-z-]+) /.exec(css);
+  assert.ok(rule, "the toast entrance rule");
+  const frames = new RegExp(`@keyframes ${rule[1]} \\{([^\\n]*)\\}`).exec(css)[1];
+  for (const m of frames.matchAll(/scale: ([0-9.]+)(?: ([0-9.]+))?;/g)) assert.ok(m[2] === "1" || m[1] === "1", `${rule[1]} scales the height (${m[0]})`);
+  assert.match(read("../src/docs/examples/block-village-hud.tsx"), /className="cz-badge cz-badge--outline cz-motion-pop absolute left-\[40%\]/, "the +120 coins pill is drawn like the other badges");
+});

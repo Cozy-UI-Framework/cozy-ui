@@ -41,6 +41,7 @@ export const KIT_KEYFRAMES: Record<string, string | { plastic: string; glass: st
   "cz-plot-pop": "@keyframes cz-plot-pop { 0% { opacity: 1; scale: 1; translate: 0 0; } 35% { opacity: 1; scale: 1.5; translate: 0 -30%; } 100% { opacity: 0; scale: 1.1; translate: 0 -120%; } }",
   "cz-plot-twinkle": "@keyframes cz-plot-twinkle { 0%, 100% { scale: 1; rotate: 0deg; } 50% { scale: 1.2; rotate: 20deg; } }",
   "cz-pop": "@keyframes cz-pop { 0% { opacity: 0; scale: 0.6; } 60% { opacity: 1; scale: 1.08; } 100% { scale: 1; } }",
+  "cz-toast-in": "@keyframes cz-toast-in { 0% { opacity: 0; scale: 0.6 1; } 60% { opacity: 1; scale: 1.08 1; } 100% { scale: 1; } }",
   "cz-pulse-soft": "@keyframes cz-pulse-soft { 0%, 100% { scale: 1; } 50% { scale: 0.92; } }",
   "cz-purchase-pop": "@keyframes cz-purchase-pop { 0% { scale: 0.3; rotate: -10deg; opacity: 0; } 60% { scale: 1.15; rotate: 4deg; opacity: 1; } 100% { scale: 1; rotate: 0deg; } }",
   "cz-quests-glint": "@keyframes cz-quests-glint { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }",

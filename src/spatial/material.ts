@@ -484,7 +484,8 @@ const SHEET_TRAVEL = 1.1;
  * - tooltip: cz-swing on --cz-motion-slow, and cz-fade-out on --cz-motion-fast when closed;
  * - dialog: cz-bounce-in on --cz-motion-slow, and cz-drop-out on --cz-motion-base on ease-in when closed;
  * - overlay: cz-fade-in on --cz-motion-base, and cz-fade-out on --cz-motion-base on ease-in when closed;
- * - toast: cz-pop on --cz-motion-slow (sonner closes a toast its own way; the kit styles its entrance);
+ * - toast: cz-pop on --cz-motion-slow, where 2D plays cz-toast-in (it squashes the width only, for sonner measures a
+ *   toast as it mounts; a 3D board has no such measure). sonner closes a toast its own way;
  * - a sheet: cz-slide-r, -l, -t or -b on --cz-motion-slow on ease-bounce, and its -out on --cz-motion-base on
  *   ease-in, over `size` design px: the slide is 110% of the sheet's own size.
  * Every closing rule plays its animation `forwards`, so what a layer leaves at the end of its exit it keeps
