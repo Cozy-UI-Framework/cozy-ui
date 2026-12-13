@@ -126,11 +126,10 @@ test("the painter's contract: the art hook, the wait state, the motion property 
   assert.match(bare, /@media \(prefers-reduced-motion: reduce\) \{ \[data-material="paper"\] \[data-pp-wait\] \{ visibility: visible; \} \}/, "the reduced-motion rule for [data-pp-wait] must exist");
 });
 
-test("the crayon tiles: four relative references, each file shipped in src/styles/paper-tex", () => {
-  for (const kind of ["light", "dark", "fine", "hatch"]) {
-    assert.ok(bare.includes(`url("./paper-tex/crayon-${kind}.png")`), `paper.css must point --cz-crayon-${kind} at ./paper-tex/crayon-${kind}.png`);
-    assert.ok(existsSync(new URL(`../src/styles/paper-tex/crayon-${kind}.png`, import.meta.url)), `crayon-${kind}.png is missing`);
-  }
+test("the crayon tiles are gone: no --cz-crayon-* token, no paper-tex folder", () => {
+  assert.doesNotMatch(bare, /--cz-crayon-|paper-tex/);
+  assert.ok(!existsSync(new URL("../src/styles/paper-tex", import.meta.url)), "src/styles/paper-tex must be gone");
+  assert.ok(!existsSync(new URL("../public/r/paper-tex", import.meta.url)), "public/r/paper-tex must be gone");
 });
 
 test("the stylesheet is wired: index.css imports it after glass, the package ships it as its own paper.css", () => {
@@ -141,13 +140,13 @@ test("the stylesheet is wired: index.css imports it after glass, the package shi
     assert.ok(text.includes(paperLine), `${file} must import paper.css`);
     assert.ok(text.indexOf(paperLine) > text.indexOf(glassLine), `${file} must import paper.css after glass.css`);
   }
-  // lib.css feeds the npm styles.css, where Vite library mode would inline the tiles as base64: Paper ships apart
+  // lib.css feeds the npm styles.css: Paper ships apart, opt-in
   assert.ok(!read("../src/lib.css").includes("paper.css"), "lib.css must not import paper.css (dist/paper.css is opt-in)");
   assert.match(read("../scripts/pack-assets.mjs"), /paper\.css/, "pack-assets.mjs must ship dist/paper.css");
   assert.equal(JSON.parse(read("../packages/cozy-ui/package.json")).exports["./paper.css"], "./dist/paper.css");
   const build = read("../scripts/build-tokens.mjs");
   assert.match(build, /paper\.css/, "build-tokens.mjs must concatenate paper.css into cozy.css");
-  assert.match(build, /paper-tex/, "build-tokens.mjs must copy the crayon tiles next to cozy.css");
+  assert.doesNotMatch(build, /paper-tex/, "build-tokens.mjs must not copy crayon tiles any more");
 });
 
 test("dark palettes: paper does not touch --cz-text-muted (the dark sheet makes a lift unnecessary, and it would leak into nested plastic and glass)", () => {
@@ -177,14 +176,10 @@ test("nested plastic and glass get the kit's own tokens back (paper's inherit ot
   }
 });
 
-test("the registry's cozy.css points at the site's crayon tiles; the package's points beside itself", () => {
-  // shadcn copies public/r/cozy.css into the user's project (cozy-theme) and cannot carry PNGs: a relative ./paper-tex/
-  // would silently drop every crayon fill there.
+test("the registry's and the package's cozy.css carry no crayon tile url", () => {
   const reg = readFileSync(new URL("../public/r/cozy.css", import.meta.url), "utf8");
-  assert.doesNotMatch(reg, /url\("\.\/paper-tex\//);
-  for (const kind of ["light", "dark", "fine", "hatch"]) assert.ok(reg.includes(`url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-${kind}.png")`), kind);
-  const pack = readFileSync(new URL("../scripts/pack-assets.mjs", import.meta.url), "utf8");
-  assert.match(pack, /replaceAll\('url\("https:\/\/framework\.solo\.engineer\/cozy-ui\/r\/paper-tex\/', 'url\("\.\/paper-tex\/'\)/);
+  assert.doesNotMatch(reg, /paper-tex|--cz-crayon-/);
+  assert.doesNotMatch(readFileSync(new URL("../scripts/pack-assets.mjs", import.meta.url), "utf8"), /copyFileSync\([^)]*paper-tex/);
 });
 
 test("paper draws the ghost button's hover and press, not plastic's flat pill and well", () => {

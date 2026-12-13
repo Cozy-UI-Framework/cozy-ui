@@ -62,10 +62,9 @@ test("tsconfig.lib.json includes src/paper", () => {
   assert.ok(cfg.include.includes("src/paper"), `include is ${JSON.stringify(cfg.include)}`);
 });
 
-test("pack-assets ships the paper entry, the crayon tiles and checks the 2D paper modules", () => {
+test("pack-assets ships the paper entry and checks the 2D paper modules", () => {
   const pack = read("scripts/pack-assets.mjs");
   assert.match(pack, /"paper\/index\.js"/);
   assert.match(pack, /"types\/paper\/index\.d\.ts"/);
-  assert.match(pack, /paper-tex/);
   assert.match(pack, /spatial-paper\.js/);
 });
