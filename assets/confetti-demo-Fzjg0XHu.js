@@ -1,1 +1,0 @@
-import{t as e}from"./victory-banner-CYlW1w0k.js";import{ReplayStage as t}from"./moment-stage-Hnl81XCk.js";import{Et as n}from"./index-CT67C05G.js";var r=n();function i(){return(0,r.jsxs)(t,{children:[(0,r.jsx)(e,{at:.1}),(0,r.jsx)(e,{at:.6,origin:`bottom`,count:60})]})}export{i as default};

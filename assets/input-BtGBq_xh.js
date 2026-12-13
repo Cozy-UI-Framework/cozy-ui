@@ -1,1 +1,0 @@
-import{Et as e,Pt as t,Tt as n}from"./index-CT67C05G.js";t();var r=e();function i({className:e,type:t,...i}){return(0,r.jsx)(`input`,{type:t,"data-slot":`input`,className:n(`gz-input`,e),...i})}export{i as t};

@@ -1,1 +1,0 @@
-import{Et as e,Pt as t,Tt as n}from"./index-CT67C05G.js";t();var r=e();function i({className:e,...t}){return(0,r.jsx)(`textarea`,{"data-slot":`textarea`,className:n(`gz-input`,e),...t})}export{i as t};
