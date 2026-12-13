@@ -58,9 +58,33 @@ export function DemoField({ label, children }: { label: string; children: React.
  * controller ray to point with, or a tabletop to place the controls on. */
 function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emulation: XrEmulation; onLog: (message: string) => void }) {
   const { mode, setMode, arPlacement, dispatchAr } = useSpatialContext();
+  const enter = (kind: "immersive-vr" | "immersive-ar") => {
+    const emulated = emulation.on(kind);
+    const vr = kind === "immersive-vr";
+    emulation
+      .prepare(kind)
+      .then(() => (vr ? xr?.enterVR() : xr?.enterAR()) ?? false)
+      .catch(() => false)
+      .then((ok) =>
+        onLog(
+          ok
+            ? `In a WebXR ${vr ? "VR" : "AR"} session${emulated ? " on an emulated Meta Quest 3" : ""}.`
+            : vr
+              ? "No WebXR headset found: the stage keeps the controller ray preview. Turn on Emulated Quest 3 to try VR here."
+              : "No WebXR AR device found: the stage keeps the tabletop placement preview. Turn on Emulated Quest 3 to try AR here.",
+        ),
+      );
+  };
   const choose = (id: string) => {
     setMode(id as typeof mode);
     onLog(MODES.find((m) => m.id === id)!.hint);
+    // With the emulated Quest 3 on, VR and AR start their session at once, so its controllers show in place on the
+    // stage; leaving for another mode leaves the session.
+    const kind = id === "vr" ? "immersive-vr" : id === "ar" ? "immersive-ar" : null;
+    const leave = xr && xr.sessionMode !== "none" && xr.sessionMode !== kind ? xr.exitXR() : Promise.resolve();
+    void leave.then(() => {
+      if (kind && emulation.on(kind)) enter(kind);
+    });
   };
 
   return (
@@ -81,20 +105,7 @@ function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emu
               void xr.exitXR().then(() => onLog("Left the VR session."));
               return;
             }
-            const emulated = emulation.on("immersive-vr");
-            emulation
-              .prepare("immersive-vr")
-              .then(() => xr?.enterVR() ?? false)
-              .catch(() => false)
-              .then((ok) =>
-                onLog(
-                  ok
-                    ? emulated
-                      ? "In a WebXR VR session on an emulated Meta Quest 3."
-                      : "In a WebXR VR session."
-                    : "No WebXR headset found: the stage keeps the controller ray preview. Turn on Emulated Quest 3 to try VR here.",
-                ),
-              );
+            enter("immersive-vr");
           }}
         >
           {xr?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}
@@ -135,20 +146,7 @@ function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emu
                 void xr.exitXR().then(() => onLog("Left the AR session."));
                 return;
               }
-              const emulated = emulation.on("immersive-ar");
-              emulation
-                .prepare("immersive-ar")
-                .then(() => xr?.enterAR() ?? false)
-                .catch(() => false)
-                .then((ok) =>
-                  onLog(
-                    ok
-                      ? emulated
-                        ? "In a WebXR AR session on an emulated Meta Quest 3."
-                        : "In a WebXR AR session."
-                      : "No WebXR AR device found: the stage keeps the tabletop placement preview. Turn on Emulated Quest 3 to try AR here.",
-                  ),
-                );
+              enter("immersive-ar");
             }}
           >
             {xr?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}
@@ -323,6 +321,13 @@ export function CozyConsole() {
   );
 }
 
+/** The materials a demo can be shown in; the page's own material is chosen first. */
+const MATERIALS: { id: CozySpatialMaterial; label: string }[] = [
+  { id: "plastic", label: "Plastic" },
+  { id: "glass", label: "Liquid Glass" },
+  { id: "paper", label: "Paper" },
+];
+
 /** An on/off option of a demo, drawn as one key of the options bar. */
 export type SpatialDemoToggle = {
   id: string;
@@ -332,7 +337,7 @@ export type SpatialDemoToggle = {
 };
 
 export type SpatialDemoFrameProps = {
-  /** The demo's on/off options. Liquid Glass is always the first key of the bar. */
+  /** The demo's on/off options, in their own group after the material. */
   toggles?: SpatialDemoToggle[];
   /** What the demo chooses between or triggers beyond on and off: segmented controls, presets, an action. */
   controls?: React.ReactNode;
@@ -364,12 +369,7 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
 
   React.useEffect(() => setMounted(true), []);
 
-  const options: SpatialDemoToggle[] = [
-    { id: "glass", label: "Liquid Glass", checked: theme.material === "glass", onChange: (on) => setMaterial(on ? "glass" : "plastic") },
-    { id: "paper", label: "Paper", checked: theme.material === "paper", onChange: (on) => setMaterial(on ? "paper" : undefined) },
-    ...toggles,
-  ];
-  const pressed = options.filter((option) => option.checked).map((option) => option.id);
+  const pressed = toggles.filter((option) => option.checked).map((option) => option.id);
 
   return (
     <CozySoundProvider>
@@ -383,20 +383,36 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <DemoField label="Options">
+              <DemoField label="Material">
                 <ToggleGroup
-                  type="multiple"
-                  value={pressed}
-                  onValueChange={(next) => options.forEach((option) => option.onChange(next.includes(option.id)))}
-                  aria-label="What the demo shows"
+                  type="single"
+                  value={theme.material}
+                  onValueChange={(next) => next && setMaterial(next as CozySpatialMaterial)}
+                  aria-label="Material of the 3D pieces"
                 >
-                  {options.map((option) => (
-                    <ToggleGroupItem key={option.id} value={option.id}>
-                      {option.label}
+                  {MATERIALS.map((m) => (
+                    <ToggleGroupItem key={m.id} value={m.id}>
+                      {m.label}
                     </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
               </DemoField>
+              {toggles.length > 0 && (
+                <DemoField label="Options">
+                  <ToggleGroup
+                    type="multiple"
+                    value={pressed}
+                    onValueChange={(next) => toggles.forEach((option) => option.onChange(next.includes(option.id)))}
+                    aria-label="What the demo shows"
+                  >
+                    {toggles.map((option) => (
+                      <ToggleGroupItem key={option.id} value={option.id}>
+                        {option.label}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                </DemoField>
+              )}
               {controls}
             </div>
             <EmulatedQuestSwitch emulation={emulation} sessionMode={xr?.sessionMode ?? "none"} onExit={() => xr?.exitXR()} />

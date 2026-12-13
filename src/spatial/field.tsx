@@ -12,6 +12,7 @@ import { facePointOf, SPATIAL_FIELD_FOCUS_KEEP, SpatialSurface, spatialBorderPx,
 import { SpatialCast } from "./cast";
 import { caretAnchor, caretEdge, caretTo, fieldWheel, lineCaretStep, moveCaret, offsetAtPoint, SPATIAL_CARET_PX, wordAround, type SpatialCaret, type SpatialCaretStep } from "./text-state";
 import { SpatialTextEntry, type SpatialFieldView } from "./text-entry";
+import { lineHeightPx } from "./text-style";
 import { useCozySpatialTheme } from "./theme";
 import { useSpatialPose } from "./use-motion";
 import { useSpatialWheel } from "./wheel";
@@ -373,12 +374,16 @@ function SpatialField({
   // The content box of the field, where its text is written: inside its border and its padding (.cz-input).
   const border = spatialBorderPx("field", glass, tokens);
   const across = border + tokens.space[FIELD.padding.x];
-  const down = border + tokens.space[FIELD.padding.y];
+  const tall = size[1] / px(1);
+  // A field of one line keeps its line whole, as an input does: when the box is shorter than padding + line, the
+  // padding gives way and the line stays centred inside the border, never cut.
+  const line = lineHeightPx({ size: tokens.font.sizeMd, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight });
+  const down = multiline ? border + tokens.space[FIELD.padding.y] : Math.max(border, Math.min(border + tokens.space[FIELD.padding.y], (tall - line) / 2));
   const content: SpatialBox = {
     x: across + (inset?.left ?? 0),
     y: down,
     width: Math.max(0, size[0] / px(1) - 2 * across - (inset?.left ?? 0) - (inset?.right ?? 0)),
-    height: Math.max(0, size[1] / px(1) - 2 * down),
+    height: Math.max(0, tall - 2 * down),
   };
 
   // .cz-input:hover:not(:disabled): the well runs out at --cz-surface-top.

@@ -162,6 +162,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@iwer/devui>three': 0.187.0
+
 importers:
 
   .:
@@ -191,6 +194,9 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
     devDependencies:
+      '@iwer/devui':
+        specifier: 1.1.2
+        version: 1.1.2(@types/react@19.3.3)(iwer@2.9.2)
       '@react-three/fiber':
         specifier: 9.8.2
         version: 9.8.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -3077,7 +3083,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      three: 0.165.0
+      three: 0.187.0
     transitivePeerDependencies:
       - '@types/react'
       - immer

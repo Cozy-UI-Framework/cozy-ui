@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { XREmulatorHandle } from "@0xtrou/cozy-ui-xr-emulator";
 
 export type XrMode = "immersive-vr" | "immersive-ar";
@@ -23,15 +24,33 @@ type State = {
   installed: boolean;
   loading: boolean;
   error: string | null;
+  /** How the emulated controllers are driven, one at a time: "scene", the controllers in the scene alone; or
+   * "devui", IWER's DevUI over them (mode button, keyboard and mouse, every controller button). */
+  controls: "scene" | "devui";
 };
 
-const initial: State = { native: null, choice: null, installed: false, loading: false, error: null };
+const initial: State = { native: null, choice: null, installed: false, loading: false, error: null, controls: "scene" };
 let state: State = initial;
 const listeners = new Set<() => void>();
 const set = (patch: Partial<State>) => {
   state = { ...state, ...patch };
+  applyControls();
   listeners.forEach((l) => l());
 };
+
+/** Shows IWER's DevUI only in the "devui" controls, so the two ways of driving the controllers never show at once. */
+function applyControls(): void {
+  const devui = handle?.device.devui;
+  if (!devui) return;
+  const display = state.controls === "devui" ? "" : "none";
+  devui.devUIContainer.style.display = display;
+  devui.devUICanvas.style.display = display;
+}
+
+/** Chooses how the emulated controllers are driven. */
+export function setXrControls(controls: State["controls"]): void {
+  set({ controls });
+}
 
 let handle: XREmulatorHandle | undefined;
 let pending: Promise<void> | undefined;
@@ -71,6 +90,7 @@ export function installEmulator(): Promise<void> {
       await detectNative();
       const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
       handle = installXREmulator();
+      await installDevUI(handle);
       set({ installed: true });
     } catch (e) {
       set({ error: e instanceof Error ? e.message : "The emulator could not be loaded." });
@@ -94,7 +114,19 @@ export function uninstallEmulator(): void {
 export async function installDocsEmulatorFromFlag(): Promise<void> {
   await detectNative();
   const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
-  adoptInstalled(installXREmulator());
+  const h = installXREmulator();
+  await installDevUI(h);
+  adoptInstalled(h);
+}
+
+/** IWER's DevUI over an emulated session: the controller / hand mode button, the keyboard and mouse to move the
+ * headset and the controllers, and the controller buttons to press. Its own chunk, loaded with the emulator. */
+async function installDevUI(h: XREmulatorHandle): Promise<void> {
+  // The screenshot harness (shots.html) turns it off with <html data-xr-devui="off">, for clean gallery shots.
+  if (h.device.devui || document.documentElement.dataset.xrDevui === "off") return;
+  const { DevUI } = await import("@iwer/devui");
+  h.device.installDevUI(DevUI);
+  applyControls();
 }
 
 const subscribe = (l: () => void) => {
@@ -169,7 +201,7 @@ export function EmulatedQuestSwitch({ emulation, sessionMode, onExit }: { emulat
         />
         Emulated Quest 3
       </label>
-      {sessionMode !== "none" && s.installed && <EmulatedSessionBar mode={sessionMode} onExit={onExit} />}
+      {sessionMode !== "none" && s.installed && <EmulatedSessionBar mode={sessionMode} onExit={onExit} controls={s.controls} />}
       <span id={hintId} className={`text-xs ${s.error ? "font-semibold text-[var(--cz-text)]" : "text-[var(--cz-text-muted)]"}`} role={s.error ? "alert" : undefined}>
         {hint}
       </span>
@@ -179,10 +211,10 @@ export function EmulatedQuestSwitch({ emulation, sessionMode, onExit }: { emulat
 
 /**
  * IWER presents an emulated session in a fixed layer over the whole page (z-index 999), so the stage's own buttons
- * cannot be reached while it runs. This bar sits above that layer: it says the session is emulated and ends it.
+ * cannot be reached while it runs. This bar sits above that layer, at the bottom between the DevUI controller panels and clear of its mode buttons at the top: it says the session is emulated and ends it.
  * Escape ends it too.
  */
-function EmulatedSessionBar({ mode, onExit }: { mode: XrMode; onExit: () => Promise<void> | void }) {
+function EmulatedSessionBar({ mode, onExit, controls }: { mode: XrMode; onExit: () => Promise<void> | void; controls: State["controls"] }) {
   const exit = React.useRef(onExit);
   exit.current = onExit;
   const label = mode === "immersive-ar" ? "AR" : "VR";
@@ -198,9 +230,20 @@ function EmulatedSessionBar({ mode, onExit }: { mode: XrMode; onExit: () => Prom
     <div
       data-slot="xr-emulated-bar"
       role="status"
-      className="fixed left-1/2 top-3 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 text-[var(--cz-text)] shadow-md"
+      className="fixed bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 text-[var(--cz-text)] shadow-md"
     >
       <Badge variant="info" data-slot="xr-emulated-badge">Emulated Quest 3 {label} session</Badge>
+      {handle?.device.devui && (
+        <ToggleGroup
+          type="single"
+          value={controls}
+          onValueChange={(next) => next && setXrControls(next as State["controls"])}
+          aria-label="How the controllers are driven"
+        >
+          <ToggleGroupItem value="scene">Controllers</ToggleGroupItem>
+          <ToggleGroupItem value="devui">DevUI + keyboard</ToggleGroupItem>
+        </ToggleGroup>
+      )}
       <Button size="sm" variant="destructive" autoFocus onClick={() => void exit.current()}>
         Exit {label} session
       </Button>
