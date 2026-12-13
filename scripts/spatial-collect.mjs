@@ -17,7 +17,7 @@ const at = (path) => join(ROOT, path);
 const read = (path) => readFileSync(at(path), "utf8");
 const list = (path) => readdirSync(at(path)).sort();
 const REGISTRY = "goozz-ui/goozz-ui";
-const DOCS = "https://goozz.io/docs";
+const DOCS = "https://www.goozz.io/docs";
 const problems = [];
 const complain = (message) => problems.push(message);
 

@@ -1,6 +1,6 @@
 # Installing Goozz UI
 
-Every command below is from the docs (https://goozz.io/docs/installation/). Use the project's
+Every command below is from the docs (https://www.goozz.io/docs/installation/). Use the project's
 package manager (from the lock file) for every install.
 
 ## Before and after

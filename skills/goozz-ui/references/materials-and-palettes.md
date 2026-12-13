@@ -1,6 +1,6 @@
 # Materials and palettes
 
-Source: https://goozz.io/docs/materials/ and /docs/palettes/, and `src/styles` in the repo.
+Source: https://www.goozz.io/docs/materials/ and /docs/palettes/, and `src/styles` in the repo.
 
 ## Materials
 

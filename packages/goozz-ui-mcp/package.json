@@ -5,7 +5,7 @@
   "description": "MCP server for Goozz UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
   "license": "MIT",
   "author": "0xtrou",
-  "homepage": "https://goozz.io/docs/mcp/",
+  "homepage": "https://www.goozz.io/docs/mcp/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/goozz-ui/goozz-ui.git",

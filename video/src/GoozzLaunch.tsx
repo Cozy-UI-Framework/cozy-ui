@@ -321,7 +321,7 @@ function End() {
         <div style={{ opacity: b, translate: `0 ${(1 - b) * 24}px`, padding: "20px 34px", borderRadius: 22, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 44, border: "4px solid var(--gz-outline)", boxShadow: "0 8px 0 var(--gz-outline)" }}>
           <span style={{ color: "#E2A93A" }}>npm</span> i @goozz-ui/ui
         </div>
-        <div style={{ opacity: c, fontSize: 40, color: "var(--gz-text)" }}>goozz.io</div>
+        <div style={{ opacity: c, fontSize: 40, color: "var(--gz-text)" }}>www.goozz.io</div>
         <div style={{ opacity: c, fontSize: 30, color: "var(--gz-text-muted)" }}>MIT · 30 components · shadcn/ui · Liquid Glass</div>
         <div className="gz-button gz-button--reward gz-button--lg" data-force={local >= 70 && local < 77 ? "active" : undefined} style={{ opacity: spring({ frame: local - 44, fps, config: { damping: 12 } }), scale: 0.8 + 0.2 * spring({ frame: local - 44, fps, config: { damping: 10 } }), zoom: 1.5, marginTop: 6, fontFamily: "inherit" }}>
           Customize it for your brand · DM @_solo_engineer on X

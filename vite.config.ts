@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// GitHub Pages serves dist/ at the root of its custom domain, https://goozz.io/ (public/CNAME), so the base is "/".
+// GitHub Pages serves dist/ at the root of its custom domain, https://www.goozz.io/ (public/CNAME), so the base is "/".
 export default defineConfig(({ mode }) => ({
   base: mode === "single" ? "./" : "/",
   plugins: [react(), tailwindcss()],
