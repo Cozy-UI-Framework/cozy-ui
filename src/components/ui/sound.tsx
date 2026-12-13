@@ -1,11 +1,18 @@
 import * as React from "react";
 import {
+  COZY_SOUND_MATERIALS,
   COZY_SOUND_PRESET,
   COZY_THEME_PACK,
+  GLASS_SOUND_PRESET,
+  PAPER_SOUND_PRESET,
+  PLASTIC_SOUND_PRESET,
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
+  renderCozySound,
+  soundMaterialFor,
   type CozySoundCue,
+  type CozySoundMaterial,
   type CozyThemePack,
   type SoundCueSource,
   type SoundPreset,
@@ -19,7 +26,8 @@ export type CozySoundContextValue = {
   setVolume: (volume: number) => void;
   preset: string;
   setPreset: (preset: string) => void;
-  play: (cue: CozySoundCue) => boolean;
+  /** Play a cue. Pass the element that made it so the default pack can match its material. */
+  play: (cue: CozySoundCue, target?: Element | null) => boolean;
 };
 
 const CozySoundContext = React.createContext<CozySoundContextValue | null>(null);
@@ -31,7 +39,7 @@ export type CozySoundProviderProps = {
   volume?: number;
   defaultVolume?: number;
   onVolumeChange?: (volume: number) => void;
-  /** Sound pack preset name ("cozy" by default; extensible via registerSoundPreset). */
+  /** Sound pack: "cozy" (default: each cue follows the material of the piece that made it), "plastic", "glass", "paper", or one added with registerSoundPreset. */
   preset?: string;
   /** Override individual cues with custom Web Audio synth functions or audio file URLs. */
   overrides?: Partial<Record<CozySoundCue, SoundCueSource>>;
@@ -97,7 +105,7 @@ function CozySoundProvider({
     [controlledVolume, onVolumeChange],
   );
 
-  const play = React.useCallback((cue: CozySoundCue) => engineRef.current?.play(cue) ?? false, []);
+  const play = React.useCallback((cue: CozySoundCue, target?: Element | null) => engineRef.current?.play(cue, target) ?? false, []);
 
   const value = React.useMemo<CozySoundContextValue>(
     () => ({
@@ -128,10 +136,16 @@ export function useOptionalCozySound(): CozySoundContextValue | null {
 
 export {
   CozySoundProvider,
+  COZY_SOUND_MATERIALS,
   COZY_SOUND_PRESET,
   COZY_THEME_PACK,
+  GLASS_SOUND_PRESET,
+  PAPER_SOUND_PRESET,
+  PLASTIC_SOUND_PRESET,
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
+  renderCozySound,
+  soundMaterialFor,
 };
-export type { CozySoundCue, CozyThemePack, SoundCueSource, SoundPreset };
+export type { CozySoundCue, CozySoundMaterial, CozyThemePack, SoundCueSource, SoundPreset };
