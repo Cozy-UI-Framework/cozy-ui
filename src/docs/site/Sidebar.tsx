@@ -6,12 +6,15 @@ function visibleGroups(path: string, nav: NavGroup[]): NavGroup[] {
   const isSpatial = path === "/docs/spatial" || compSlug.startsWith("spatial-");
   const isGameKit = path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && GAME_COMPONENTS.includes(compSlug));
   const isCoreComp = compSlug !== "" && !GAME_COMPONENTS.includes(compSlug) && !compSlug.startsWith("spatial-");
+  const isFonts = path === "/docs/fonts" || path.startsWith("/docs/fonts/");
   const isPlayground = path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks");
 
   // Always keep "Getting started" on every docs screen, and scope the remaining groups to the active top-nav area.
   const keep = new Set<string>(["Getting started"]);
   if (path === "/") {
     return nav;
+  } else if (isFonts) {
+    keep.add("Fonts");
   } else if (isSpatial) {
     keep.add("Spatial (3D / VR / AR)");
   } else if (isGameKit) {

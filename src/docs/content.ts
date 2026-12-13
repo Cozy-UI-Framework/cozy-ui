@@ -37,6 +37,8 @@ import { doc as status_indicatorDoc } from "./entries/status-indicator";
 import { doc as time_series_chartDoc } from "./entries/time-series-chart";
 import { SPATIAL_COMPONENTS, SPATIAL_DOCS, SPATIAL_SECTIONS } from "./entries/spatial";
 
+import { FONT_FAMILIES } from "./fonts";
+
 const exampleLoaders = import.meta.glob<{ default: ComponentType }>("./examples/*.tsx");
 const exampleSources = import.meta.glob<string>("./examples/*.tsx", { query: "?raw", import: "default" });
 const uiSources = import.meta.glob<string>("../components/ui/*.tsx", { query: "?raw", import: "default" });
@@ -581,7 +583,7 @@ export const SITE = {
     `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
-export type Group = "Getting started" | "Components" | "Playground" | "Demos" | "Blocks";
+export type Group = "Getting started" | "Fonts" | "Components" | "Playground" | "Demos" | "Blocks";
 export type Page = { slug: string; path: string; title: string; group: Group; description: string };
 
 const gs = (slug: string, title: string, description: string): Page => ({
@@ -600,6 +602,8 @@ export const pages: Page[] = [
   gs("game-ui", "Game Kit", "Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard."),
   gs("mcp", "MCP server", "Give AI assistants the Goozz UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens."),
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
+  { slug: "fonts", path: "/docs/fonts", title: "Fonts", group: "Fonts", description: `The Goozz font kit: ${FONT_FAMILIES.map((f) => f.name).join(", ")}. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.` },
+  ...FONT_FAMILIES.map((f) => ({ slug: f.slug, path: `/docs/fonts/${f.slug}`, title: f.name, group: "Fonts" as const, description: f.description })),
   { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
@@ -640,6 +644,7 @@ export type NavGroup = { title: string; sections: { title?: string; paths: strin
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
   { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/mcp"] }] },
+  { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {
     title: "Game kit",

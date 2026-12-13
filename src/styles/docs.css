@@ -322,3 +322,42 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .doc-material__ways { display: grid; gap: 16px; margin: 16px 0 20px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .doc-material__way { min-height: 150px; }
 @media (max-width: 640px) { .doc-material { padding: 4px 14px 18px; } }
+
+/* Fonts: the index of families and the family page (type tester, waterfall, samples, character set). */
+.fonts-index { display: grid; gap: 20px; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.fonts-card { display: grid; align-content: start; gap: 12px; padding: 20px; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); box-shadow: 0 4px 0 var(--gz-outline); }
+.fonts-card__specimen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding: 14px 16px; border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); font-size: 52px; line-height: 1.1; }
+.doc-article .fonts-card__name { margin: 4px 0 0; font-size: 28px; font-weight: 700; line-height: 1.15; }
+.fonts-card__line { margin: 0; font-size: 20px; line-height: 1.35; }
+.fonts-card__summary { margin: 0; color: var(--gz-text-muted); font-size: 15px; line-height: 1.5; }
+.fonts-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.fonts-card .fonts-facts { margin: 0; }
+.fonts-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.fonts-card .fonts-actions { margin-top: 4px; }
+.fonts-note { margin: 8px 0 0; color: var(--gz-text-muted); font-size: 13px; line-height: 1.5; }
+.fonts-count { margin-left: 6px; color: var(--gz-text-muted); font-size: 14px; font-weight: 400; }
+
+.fonts-tester { display: grid; gap: 16px; padding: 20px; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); }
+.fonts-tester__controls { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.fonts-tester__field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.fonts-tester .fonts-tester__weights { display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; max-width: 100%; }
+.fonts-tester__out { min-height: 160px; padding: 20px; border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); line-height: 1.2; overflow-wrap: anywhere; white-space: pre-wrap; overflow: hidden; }
+@media (min-width: 900px) { .fonts-tester__controls { grid-template-columns: 1.4fr 1fr; } .fonts-tester__field:first-child { grid-row: span 2; } }
+
+.fonts-waterfall { display: grid; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); overflow: hidden; }
+.fonts-waterfall__row { display: grid; gap: 2px 20px; align-items: baseline; padding: 12px 20px; border-bottom: 2px solid var(--gz-surface-sunken); grid-template-columns: minmax(0, 1fr); }
+.fonts-waterfall__row:last-child { border-bottom: 0; }
+.fonts-waterfall__label { color: var(--gz-text-muted); font-size: 13px; }
+.fonts-waterfall__text { font-size: 28px; line-height: 1.25; overflow-wrap: anywhere; }
+@media (min-width: 700px) { .fonts-waterfall__row { grid-template-columns: 150px minmax(0, 1fr); } }
+
+.fonts-samples { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.fonts-sample { padding: 20px; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); }
+.fonts-sample p { margin: 8px 0 0; line-height: 1.25; overflow-wrap: anywhere; }
+.fonts-sample__tag { color: var(--gz-text-muted); font-size: 13px; }
+
+.fonts-glyphs { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+.fonts-glyphs li { display: grid; place-items: center; height: 46px; border: 2px solid color-mix(in srgb, var(--gz-outline) 22%, transparent); border-radius: var(--gz-radius-sm); background: var(--gz-surface); font-size: 22px; line-height: 1; cursor: default; white-space: pre; }
+.fonts-glyphs li:hover { border-color: var(--gz-primary); background: var(--gz-surface-sunken); }
+@media (max-width: 640px) { .fonts-tester, .fonts-card { padding: 14px; } .fonts-waterfall__row { padding: 10px 14px; } .fonts-waterfall__text { font-size: 22px; } .fonts-tester__out { padding: 14px; } }
+.fonts-h3 { margin: 28px 0 8px; }

@@ -20,7 +20,7 @@ export default function CommandMenu({ open, setOpen }: { open: boolean; setOpen:
   React.useEffect(() => setActive(0), [q]);
 
   const go = (p: Page) => { setOpen(false); setQ(""); navigate(p.path); };
-  const groups = ["Getting started", "Components", "Demos", "Blocks"].map((g) => ({ g, items: results.filter((r) => r.group === g) })).filter((x) => x.items.length);
+  const groups = ["Getting started", "Fonts", "Components", "Demos", "Blocks"].map((g) => ({ g, items: results.filter((r) => r.group === g) })).filter((x) => x.items.length);
   const flat = groups.flatMap((x) => x.items);
 
   return (

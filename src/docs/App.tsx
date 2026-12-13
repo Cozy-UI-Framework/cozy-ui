@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { FONT_FAMILIES } from "./fonts";
 import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, SITE, SPATIAL_COMPONENTS } from "./content";
 import { StageLoading } from "./site/StageLoading";
 import { PaperRuntime } from "./site/PaperRuntime";
@@ -19,6 +20,8 @@ const Playground = lazy(() => import("./pages/Playground").then((m) => ({ defaul
 const ExamplePage = lazy(() => import("./pages/ExamplePage").then((m) => ({ default: m.ExamplePage })));
 const Mcp = lazy(() => import("./pages/Mcp").then((m) => ({ default: m.Mcp })));
 const Unity = lazy(() => import("./pages/Unity").then((m) => ({ default: m.Unity })));
+const Fonts = lazy(() => import("./pages/Fonts").then((m) => ({ default: m.Fonts })));
+const FontFamilyPage = lazy(() => import("./pages/FontFamily").then((m) => ({ default: m.FontFamilyPage })));
 const GameUi = lazy(() => import("./pages/GameUi").then((m) => ({ default: m.GameUi })));
 // Not needed for the first paint: loaded on demand.
 const CommandMenu = lazy(() => import("./site/CommandMenu"));
@@ -41,6 +44,8 @@ function DocContent({ path }: { path: string }) {
   const comp = components.find((c) => `/docs/components/${c.slug}` === path);
   if (comp) return <ComponentPage key={comp.slug} doc={comp} />;
   if (demos.some((d) => `/demos/${d.slug}` === path) || blocks.some((b) => `/blocks/${b.slug}` === path)) return <ExamplePage path={path} />;
+  const font = FONT_FAMILIES.find((f) => `/docs/fonts/${f.slug}` === path);
+  if (font) return <FontFamilyPage key={font.slug} slug={font.slug} />;
   switch (path) {
     case "/docs": return <Introduction />;
     case "/docs/installation": return <Installation />;
@@ -54,6 +59,7 @@ function DocContent({ path }: { path: string }) {
     case "/docs/unity": return <Unity />;
     case "/docs/game-ui": return <GameUi />;
     case "/docs/mcp": return <Mcp />;
+    case "/docs/fonts": return <Fonts />;
     default:
       return (
         <>
@@ -125,6 +131,7 @@ function Shell() {
                   {page?.group === "Components" && GAME_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/game-ui">Game kit</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/spatial">Spatial (3D / VR / AR)</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && !GAME_COMPONENTS.includes(page.slug) && !SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/components/button">Components</Link></BreadcrumbLink></BreadcrumbItem></>)}
+                  {page?.group === "Fonts" && path !== "/docs/fonts" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/fonts">Fonts</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page && path !== "/docs" && path !== "/playground" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>{page.title}</BreadcrumbPage></BreadcrumbItem></>)}
                 </BreadcrumbList>
               </Breadcrumb>
