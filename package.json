@@ -56,7 +56,8 @@
     "ship": "node scripts/ship.mjs",
     "build:package": "node scripts/build-tokens.mjs && pnpm spatial:check && vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/pack-assets.mjs",
     "deploy:check": "node scripts/deploy-docs.mjs check",
-    "paper:pixels": "node scripts/check-paper-pixels.mjs"
+    "paper:pixels": "node scripts/check-paper-pixels.mjs",
+    "paper:coverage": "node scripts/check-paper-coverage.mjs"
   },
   "dependencies": {
     "@tanstack/react-table": "8.21.3",

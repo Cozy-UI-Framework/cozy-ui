@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { paper, glass } from "./kit-css.mjs";
+import { ALL as PAINTED, TARGETS } from "../src/paper/painter.ts";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const tokens = JSON.parse(read("../src/tokens/tokens.json"));
@@ -29,10 +30,6 @@ const glassClasses = [...new Set([...glassBare.matchAll(/\.cz-[a-z0-9_-]+/g)].ma
  */
 const PLASTIC_WITH_PAPER_TOKENS = {
   ".cz-breadcrumb__link": "text link, no surface of its own",
-  ".cz-craft__time": "time readout text on a drawn bench",
-  ".cz-cal__day": "day number inside a drawn calendar cell",
-  ".cz-dialogue__key": "key hint text on a drawn choice",
-  ".cz-gallery": "grid container; its cards are drawn",
   ".cz-gamemenu__overlay": "dimming scrim over the page",
   ".cz-gamemenu__value": "value text inside a drawn row",
   ".cz-gameshell__overlay": "dimming scrim over the page",
@@ -41,33 +38,31 @@ const PLASTIC_WITH_PAPER_TOKENS = {
   ".cz-reward__overlay": "scrim over a drawn reward tile",
   ".cz-reward__amount": "amount text on a drawn reward tile",
   ".cz-ach__pts": "score text inside a drawn achievement",
-  ".cz-quests__giver": "giver name text inside a drawn quest row",
-  ".cz-shop__state": "state text on a drawn shop item",
-  ".cz-inventory__cap": "capacity readout text",
-  ".cz-iteminfo__stats": "stat text inside a drawn item sheet",
-  ".cz-map": "map container; its panels, chips and clusters are drawn",
   ".cz-map__chip-icon": "icon only",
   ".cz-map__panel-icon": "icon only",
   ".cz-map__results-icon": "icon only",
   ".cz-minimap__arrow-icon": "icon only",
   ".cz-map__region-name": "label text on the map",
   ".cz-minimap__region": "map region outline, no surface of its own",
-  ".cz-minimap__view": "viewport frame line on the minimap",
   ".cz-plot__grid": "grid lines on the plot",
   ".cz-plot__ring": "ring line on the plot",
   ".cz-popover__arrow": "arrow of a drawn popover",
   ".cz-tooltip__arrow": "arrow of a drawn tooltip",
   ".cz-separator": "hairline rule, no surface",
+  ".cz-cal__list": "list on a drawn calendar sheet",
+  ".cz-calendar__cell": "cell on a drawn calendar sheet; a selected or today day is drawn",
+  ".cz-menu__search-wrap": "sticky strip that holds the drawn search field, flat on the menu's sheet",
+  ".cz-tcard": "wrapper of a collectible card; its two faces are drawn",
 };
 
-/** Glass classes paper.css mentions as a selector, a whole class name (`.cz-badge` is not `.cz-badge--info`). */
-const drawn = (cls) => new RegExp(`${cls.replace(/-/g, "\\-")}(?![\\w-])`).test(bare);
+/** Glass classes paper.css mentions as a selector, or the painter draws (TARGETS), a whole class name (`.cz-badge` is not `.cz-badge--info`). */
+const drawn = (cls) => new RegExp(`${cls.replace(/-/g, "\\-")}(?![\\w-])`).test(bare + "\n" + PAINTED);
 
 test("every component rule is inside the paper scope, and the scope is written once", () => {
   assert.equal(bare.split(SCOPE).length - 1, 1, "the paper scope must be written exactly once");
   const start = bare.indexOf(SCOPE);
-  const end = bare.indexOf("[data-material=\"paper\"] .cz-crayon");
-  assert.ok(start > 0 && end > start, "the scoped block comes before the opt-in crayon rule");
+  const end = bare.indexOf("@media (prefers-reduced-motion: reduce) { [data-material=\"paper\"] .cz-button");
+  assert.ok(start > 0 && end > start, "the scoped block comes before the painter's own rules");
   // A component rule starts with its .cz- class (or :is(.cz-…)) and no [data-material] prefix: outside the scope it would leak to plastic and glass.
   const outside = bare.slice(end);
   const leaks = outside.match(/(^|[{};])\s*(\.cz-|:is\(\.cz-|:where\(\.cz-)[^{]*\{/g) ?? [];
@@ -199,7 +194,8 @@ test("paper draws the ghost button's hover and press, not plastic's flat pill an
   for (const state of ["hover", "active"]) {
     const m = css.match(new RegExp(`\\.cz-button--ghost:${state}:not\\(:disabled\\), \\.cz-button--ghost\\[data-force="${state}"\\] \\{([^}]*)\\}`));
     assert.ok(m, `paper.css has no ghost ${state} rule`);
-    assert.match(m[1], /background-image:\s*var\(--cz-crayon-/, `ghost ${state}: pencil texture`);
+    assert.match(m[1], /background-color:\s*color-mix\(/, `ghost ${state}: a flat pencil patch`);
+    assert.match(m[1], /background-image:\s*none/, `ghost ${state}: plastic's gradient is cleared, and no tile is laid`);
     assert.match(m[1], /box-shadow:/, `ghost ${state}: must set box-shadow, or plastic's leaks`);
   }
 });
@@ -210,30 +206,65 @@ function ruleFor(sel) {
   return null;
 }
 
-test("paper draws the states plastic restyles: menu highlight, accordion open, switch on, and the thumb", () => {
-  // components.css gives these states a glossy background and a hard wall (box-shadow); a paper rule that leaves them out
+/** Which TARGETS entry the painter reads for a selector, by position (the first entry that lists it wins). */
+const targetIndex = (selector) => TARGETS.findIndex(([list]) => list.split(/,\s*(?![^(]*\))/).map((x) => x.trim()).includes(selector));
+
+test("no crayon tile is laid over a component: the Pale sheets list and every tile background are gone", () => {
+  // The tiles repeat (sparse grey streaks, rain-like hatch bands): the painter draws the grain once per component instead.
+  assert.doesNotMatch(bare, /background-image:[^;}]*--cz-crayon-/, "paper.css lays a crayon tile");
+  assert.doesNotMatch(bare, /background-blend-mode/, "paper.css blends a tile");
+  assert.doesNotMatch(bare, /--cz-paper-sheen\)/, "the sheen overlay is a tile layer too");
+  assert.doesNotMatch(bare, /\.cz-card,\s*\.cz-dialog,[^{}]*\.cz-gallery__card,[^{}]*\{[^}]*background/, "the Pale sheets list is back");
+  assert.doesNotMatch(bare, /\.cz-crayon\b/, "the .cz-crayon tile utility is gone");
+  assert.doesNotMatch(read("../src/styles/docs.css").replace(/\/\*[^]*?\*\//g, " "), /--cz-crayon-|paper-tex/, "docs.css lays a crayon tile");
+});
+
+test("the painter draws the states plastic restyles, and each state is listed before the component it belongs to", () => {
+  // components.css gives these states a glossy background and a hard wall (box-shadow); a state the painter does not draw
   // lets plastic through (a flat gold pill with a wall, a beige block, a green gradient track, a knob).
-  const states = [".cz-menu__item[data-highlighted]", ".cz-accordion__trigger[data-state=\"open\"]", ".cz-switch[data-state=\"checked\"]", ".cz-switch__thumb", ".cz-menu__item--danger[data-highlighted]"];
-  for (const sel of states) {
-    const body = ruleFor(sel);
-    assert.ok(body, `paper.css has no rule for ${sel}`);
-    if (!sel.includes("danger")) assert.match(body, /background-image:\s*(?:var\(--cz-crayon-|none)/, `${sel}: its own background, not plastic's`);
-    if (sel.includes("highlighted") && !sel.includes("danger") || sel.includes("thumb")) assert.match(body, /(?:box-shadow|translate):/, `${sel}: must set box-shadow or translate, or plastic's leaks`);
+  const pairs = [
+    ['.cz-toggle[data-state="on"]', ".cz-toggle"], ['.cz-checkbox[data-state="checked"]', ".cz-checkbox"], ['.cz-switch[data-state="checked"]', ".cz-switch"],
+    [".cz-calendar__day[data-selected]", ".cz-calendar"], ['.cz-inventory__tab[aria-selected="true"]', ".cz-inventory__tabs"],
+    [".cz-menu__item[data-highlighted]", ".cz-menu"], ['.cz-accordion__trigger[data-state="open"]', ".cz-accordion__item"],
+  ];
+  for (const [state, base] of pairs) {
+    const i = targetIndex(state), j = targetIndex(base);
+    assert.ok(i >= 0, `TARGETS has no entry for ${state}`);
+    assert.ok(j >= 0, `TARGETS has no entry for ${base}`);
+    assert.ok(i <= j, `${state} must be listed before ${base}: the first entry that matches wins`);
   }
+  // a highlighted row is a flat pencil patch for the painter to read: no boxed tile, no wall
   const hl = ruleFor(".cz-menu__item[data-highlighted]");
-  assert.match(hl, /box-shadow:\s*none/, "a highlighted menu row is a patch, not a boxed tile with a wall");
+  assert.match(hl, /box-shadow:\s*none/);
   assert.match(hl, /translate:\s*none/);
-  // rows carry no streak overlay: the hatch tile is for sheets and fills
-  for (const sel of [".cz-menu__item", ".cz-accordion__trigger", ".cz-accordion__item", ".cz-switch", ".cz-switch__thumb"]) {
-    const body = ruleFor(sel) ?? "";
-    assert.doesNotMatch(body, /--cz-crayon-hatch/, `${sel}: no hatch streaks`);
-  }
-  const pale = [...bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((m) => m[2].includes("--cz-crayon-hatch") && m[1].includes(".cz-card,"));
-  for (const sel of [".cz-menu__item", ".cz-accordion__trigger", ".cz-switch"]) assert.ok(!pale[1].split(",").map((x) => x.trim()).includes(sel), `${sel} left the hatched sheet list`);
-  assert.ok(pale[1].split(",").map((x) => x.trim()).includes(".cz-gauge"), "the gauge card gets the paper sheet");
+  assert.match(hl, /background-color:\s*color-mix\(/);
+});
+
+test("the painter covers every component on the component and game-kit pages", () => {
+  const listed = (cls) => TARGETS.some(([list]) => list.split(/,\s*(?![^(]*\))/).map((x) => x.trim()).some((x) => x === cls || x.startsWith(cls + "[") || x.startsWith(cls + ":")));
+  const must = [
+    ".cz-button:not(.cz-button--ghost)", ".cz-card", ".cz-dialog", ".cz-popover", ".cz-sheet", ".cz-toast", ".cz-alert", ".cz-menu", ".cz-gauge", ".cz-badge",
+    ".cz-toggle", ".cz-toggle-group", ".cz-tabs__list", ".cz-tabs__indicator", ".cz-input", ".cz-textarea", ".cz-select", ".cz-menu__search", ".cz-accordion__item",
+    ".cz-switch", ".cz-switch__thumb", ".cz-checkbox", ".cz-radio", ".cz-radio__dot", ".cz-slider__track", ".cz-slider__range", ".cz-slider__thumb", ".cz-progress", ".cz-progress__fill",
+    ".cz-table-wrap", ".cz-calendar", ".cz-calendar__day", ".cz-calendar__nav", ".cz-tooltip", ".cz-avatar", ".cz-menu__item",
+    ".cz-tcard__front", ".cz-tcard__back", ".cz-tcard__head", ".cz-tcard__body", ".cz-tcard__art", ".cz-tcard__type", ".cz-tcard__badge", ".cz-tcard__cost", ".cz-tcard__element",
+    ".cz-gallery", ".cz-gallery__card", ".cz-gallery__badge", ".cz-inventory", ".cz-slot", ".cz-iteminfo", ".cz-iteminfo__icon", ".cz-rarity", ".cz-character", ".cz-shop__item",
+    ".cz-perks__card", ".cz-skill__node", ".cz-quests__row", ".cz-ach__badge", ".cz-daily", ".cz-dialogue", ".cz-gamemenu__panel", ".cz-map__panel", ".cz-timer", ".cz-portrait--framed",
+  ];
+  assert.deepEqual(must.filter((c) => !listed(c)), [], "classes with no painter target");
+  // an input and a textarea hold no ::before: their drawing is their own background
+  for (const sel of [".cz-input", ".cz-textarea"]) assert.equal(TARGETS[targetIndex(sel)][1].bg, true, `${sel} is drawn as its own background`);
+  for (const [, o] of TARGETS) assert.ok(o.lift === undefined || o.lift >= 0);
 });
 
 test("the gauge card is a painted paper sheet", () => {
   const painter = read("../src/paper/painter.ts");
   assert.match(painter, /\.cz-gauge"/, "painter TARGETS lists .cz-gauge");
+});
+
+test("the painter takes data-paper-raw off in the same statement that puts it on (a stuck flag leaves the plastic look showing)", () => {
+  const line = read("../src/paper/painter.ts").split("\n").find((l) => l.includes('setAttribute("data-paper-raw"'));
+  assert.ok(line, "the painter reads the computed style of an undrawn element under data-paper-raw");
+  assert.ok(line.includes('removeAttribute("data-paper-raw")'), "removeAttribute must be on the same line: a trailing // comment would swallow it");
+  assert.doesNotMatch(line.replace(/"[^"]*"/g, ""), /\/\//, "no line comment on that line");
 });

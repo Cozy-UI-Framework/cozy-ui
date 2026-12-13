@@ -15,6 +15,7 @@
   --cz-crayon-dark:  url("./paper-tex/crayon-dark.png");
   --cz-crayon-fine:  url("./paper-tex/crayon-fine.png");
   --cz-crayon-hatch: url("./paper-tex/crayon-hatch.png");
+  --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));   /* the pencil of plain parts */
   --cz-paper-sheen: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 38%, rgb(255 255 255 / 0) 60%);
   /* three hand-wobble variants: neighbours cycle through them so repeated tiles never share one outline */
   --cz-paper-wobble-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
@@ -63,40 +64,38 @@
 @layer components {
   @scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"]) {
 
-    /* ---- wobble: every drawn component, three variants cycled by position ---- */
+    /* Every component is drawn by the painter (src/paper/painter.ts: dense pencil fill, a hand-drawn outline, a clay wall) and
+       its drawing replaces the face, the border and the wall (see [data-paper-art] below). What is written here is what the
+       drawing does not cover: the shape the painter traces (radius), the wobble of an undrawn component, plain paper for the
+       small parts that are not components, and the states (hover, press) that move a drawn piece. No crayon tile is laid over a
+       component: a tiled PNG repeats and reads as rain. */
+
+    /* ---- wobble: components the painter has not drawn (yet, or without the script) ---- */
     :is(.cz-button:not(.cz-button--ghost), .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-badge,
         .cz-input, .cz-textarea, .cz-select, .cz-iteminfo, .cz-orders__note, .cz-slot, .cz-reward__item, .cz-currency, .cz-daily, .cz-daily__tile,
         .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-dialogue__choice, .cz-plot__tile, .cz-cal, .cz-qtrack, .cz-gameshell__panel, .cz-gauge) { filter: var(--cz-paper-wobble-a); }
     :is(.cz-button, .cz-card, .cz-slot, .cz-daily__tile, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-reward__item, .cz-badge, .cz-plot__tile):nth-child(3n+2) { filter: var(--cz-paper-wobble-b); }
     :is(.cz-button, .cz-card, .cz-slot, .cz-daily__tile, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-reward__item, .cz-badge, .cz-plot__tile):nth-child(3n) { filter: var(--cz-paper-wobble-c); }
 
-    /* ---- Button: pastel sheet, same-hue crayon, bottom hatching, clay wall ---- */
+    /* ---- Button: the painter draws it; undrawn, a pastel sheet with a pencil line and a clay wall ---- */
     .cz-button:where(:not(.cz-button--ghost)) {
       --paper-face: color-mix(in srgb, var(--face) 93%, rgb(255 255 255));
       --paper-line: color-mix(in srgb, var(--face) 56%, var(--cz-outline));
       --paper-wall: color-mix(in srgb, var(--wall) 62%, var(--face));
       border: 2.5px solid var(--paper-line);
       border-radius: 15px;
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light), var(--cz-crayon-dark), var(--cz-paper-sheen);
-      background-size: 192px 56px, 192px 192px, 192px 192px, auto;
-      background-repeat: repeat-x, repeat, repeat, no-repeat;
-      background-position: 0 100%, 0 0, 0 0, 0 0;
-      background-blend-mode: multiply, normal, multiply, normal;
       background-color: var(--paper-face);
       text-shadow: none;
       box-shadow:
-        inset 0 2px 0 rgb(255 255 255 / .5),
         0 0 0 1.5px color-mix(in srgb, var(--paper-line) 30%, transparent),   /* second pencil line */
         0 var(--lift) 0 var(--paper-wall),
-        0 calc(var(--lift) + 1px) 0 2px color-mix(in srgb, var(--paper-line) 55%, var(--paper-wall)),
         0 calc(var(--lift) + 10px) 18px -7px var(--cz-contact);
     }
     .cz-button::before { display: none; }
     .cz-button:hover:not(:disabled), .cz-button[data-force="hover"] { translate: 0 -2px; rotate: -.5deg; }
     .cz-button:active:not(:disabled), .cz-button[data-force="active"] {
       rotate: 0deg;
-      box-shadow: inset 0 3px 6px -2px rgb(120 40 60 / .3), 0 0 0 1.5px color-mix(in srgb, var(--paper-line) 30%, transparent),
-        0 1px 0 var(--paper-wall), 0 2px 0 2px color-mix(in srgb, var(--paper-line) 55%, var(--paper-wall));
+      box-shadow: inset 0 3px 6px -2px rgb(120 40 60 / .3), 0 1px 0 var(--paper-wall);
     }
 
     /* ---- Ghost button: no sheet at rest; hover and press colour a pencil patch under the label, not plastic's flat
@@ -104,200 +103,65 @@
     .cz-button--ghost:hover:not(:disabled), .cz-button--ghost[data-force="hover"] {
       border-radius: 15px;
       background-color: color-mix(in srgb, var(--cz-secondary) 32%, transparent);
-      background-image: var(--cz-crayon-light);
-      background-size: 192px 192px;
-      background-blend-mode: multiply;
+      background-image: none;
       box-shadow: none;
       rotate: -.5deg;
     }
     .cz-button--ghost:active:not(:disabled), .cz-button--ghost[data-force="active"] {
       border-radius: 15px;
       background-color: color-mix(in srgb, var(--cz-secondary) 58%, transparent);
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light);
-      background-size: 192px 56px, 192px 192px;
-      background-repeat: repeat-x, repeat;
-      background-position: 0 100%, 0 0;
-      background-blend-mode: multiply, multiply;
+      background-image: none;
       box-shadow: inset 0 2px 5px -2px rgb(120 40 60 / .28);
       translate: 0 1px;
       rotate: 0deg;
     }
 
-    /* ---- Pale sheets (card, dialog, popover, menu, rows, tiles, containers): paper tooth + pencil shading, no streak overlay ---- */
-    :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily, .cz-cal,
-        .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-gauge, .cz-calendar__nav, .cz-inventory__sort,
-        .cz-ranks__step, .cz-toggle, .cz-craft__bench, .cz-currency, .cz-qtrack, .cz-input, .cz-textarea,
-        .cz-avatar, .cz-buffs__buff, .cz-calendar, .cz-calendar__cell, .cz-cal__item, .cz-cal__list, .cz-character,
-        .cz-character__attr, .cz-character__portrait, .cz-chart__tooltip, .cz-clock, .cz-clock__tag, .cz-craft__job, .cz-craft__tabs,
-        .cz-dialogue, .cz-dialogue__next, .cz-dialogue__portrait, .cz-dt__board, .cz-dt__facet, .cz-dt__select-bar, .cz-gallery__card,
-        .cz-gamemenu__panel, .cz-gamemenu__row, .cz-gamemenu__tabs, .cz-inventory, .cz-inventory__tabs, .cz-map__chip, .cz-map__fab,
-        .cz-map__panel, .cz-map__panel-close, .cz-map__results, .cz-map__search, .cz-map__zoom, .cz-menu__search,
-        .cz-menu__search-wrap, .cz-minimap__zoom, .cz-orders__portrait, .cz-orders__refresh, .cz-perks__card, .cz-purchase__item,
-        .cz-purchase__need, .cz-purchase__total, .cz-quests__back, .cz-quests__detail, .cz-radio, .cz-radio-card, .cz-ranks__avatar,
-        .cz-ranks__row, .cz-ranks__spot, .cz-ranks__tabs, .cz-ranks__skeleton, .cz-rwd, .cz-shop__item, .cz-shop__tabs, .cz-skeleton,
-        .cz-skill__panel, .cz-skill__sheet, .cz-skill__stage, .cz-statbar__track, .cz-slider__track, .cz-table-wrap,
-        .cz-table__footer, .cz-table__head, .cz-table__header, .cz-tabs__list, .cz-tcard, .cz-tcard__back, .cz-tcard__body,
-        .cz-tcard__front, .cz-tcard__head, .cz-timer, .cz-timer__bar, .cz-timer__dial, .cz-toggle-group, .cz-tooltip, .cz-ach__detail,
-        .cz-ach__meter, .cz-progress) {
-      --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));
-      border-color: var(--paper-line);
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine), var(--cz-paper-sheen);
-      background-size: 192px 56px, 192px 192px, auto;
-      background-repeat: repeat-x, repeat, no-repeat;
-      background-position: 0 100%, 0 0, 0 0;
-      background-blend-mode: multiply, normal, normal;
-    }
-    :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily, .cz-gauge) { border-width: 2.5px; border-radius: 19px; }
-    .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-gauge {
-      box-shadow: inset 0 2px 0 rgb(255 255 255 / .6), 0 0 0 1.5px color-mix(in srgb, var(--paper-line) 28%, transparent),
-        0 7px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)),
-        0 8px 0 2px color-mix(in srgb, var(--paper-line) 50%, var(--cz-surface-wall)), 0 22px 30px -16px var(--cz-contact);
-    }
-    :is(.cz-input, .cz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; box-shadow: inset 0 2px 4px -2px rgb(120 60 60 / .18); }
-    .cz-input:focus-visible { outline: 2.5px dashed var(--cz-ring); outline-offset: 3px; }
+    /* ---- The shapes the painter traces: its outline follows the element's own radius ---- */
+    :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily, .cz-gauge, .cz-accordion__item) { border-width: 2.5px; border-radius: 19px; }
+    :is(.cz-input, .cz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; }
+    /* the drawing has no state: focus, invalid and disabled are told by the outline around it */
+    .cz-input:focus-visible, .cz-input[data-force="focus"], .cz-textarea:focus-visible { outline: 2.5px dashed var(--cz-ring); outline-offset: 3px; }
+    .cz-input[aria-invalid="true"], .cz-textarea[aria-invalid="true"] { outline: 2.5px solid var(--cz-danger); outline-offset: 1px; }
+    .cz-orders__note { border-radius: 7px; }
+    :is(.cz-slot, .cz-reward__item, .cz-skill__node, .cz-skill__face, .cz-tcard__art) { border-radius: 14px; }
+    .cz-badge { border-width: 2px; border-radius: 10px; }
+    /* a collectible card's frame is its element's colour (plastic paints it as a gradient into the outline colour: the painter would average that to grey) */
+    .cz-tcard__front { background: var(--frame); }
+    .cz-tcard__back { background: var(--cz-primary); }
+    .cz-tcard__foil, .cz-tcard__glare { display: none; }   /* foil and glare are plastic gloss and specular */
+    .cz-avatar__fallback { background-image: none; }
 
-    /* ---- Strips, rows, cells and tracks are short: a hatch band at the bottom would cover the whole thing and read as rain, so
-       they keep the paper tooth only ---- */
-    :is(.cz-tooltip, .cz-avatar, .cz-input, .cz-textarea, .cz-inventory__sort, .cz-calendar__cell, .cz-character__attr, .cz-table__head, .cz-table__header, .cz-table__footer, .cz-craft__tabs, .cz-menu__search,
-        .cz-menu__search-wrap, .cz-slider__track, .cz-statbar__track, .cz-progress, .cz-timer__bar, .cz-ach__meter, .cz-tabs__list,
-        .cz-toggle-group, .cz-ranks__tabs, .cz-shop__tabs, .cz-inventory__tabs, .cz-gamemenu__tabs, .cz-gamemenu__row, .cz-ranks__row,
-        .cz-cal__item, .cz-purchase__item, .cz-purchase__need, .cz-purchase__total, .cz-calendar__nav, .cz-skeleton, .cz-ranks__skeleton,
-        .cz-map__chip, .cz-map__search, .cz-map__zoom, .cz-minimap__zoom, .cz-clock__tag, .cz-dt__select-bar, .cz-dt__facet) {
-      background-image: var(--cz-crayon-fine), var(--cz-paper-sheen);
-      background-size: 192px 192px, auto;
-      background-repeat: repeat, no-repeat;
-      background-position: 0 0, 0 0;
-      background-blend-mode: multiply, normal;
-    }
-
-    /* ---- Avatar: a round paper token on a pencil wall, no plastic drop ---- */
-    .cz-avatar {
-      border-color: var(--paper-line);
-      box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), 0 3px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-accent)), 0 4px 0 1px color-mix(in srgb, var(--paper-line) 55%, transparent);
-    }
-
-    /* ---- Hover / selected / on states that components.css draws with a flat colour and a hard outline wall: here a pencil patch ---- */
-    .cz-calendar__day:hover:not(:disabled) {
-      border-color: transparent; translate: 0 -1px; box-shadow: none;
-      background-color: color-mix(in srgb, var(--cz-secondary) 34%, transparent);
-      background-image: none;
-    }
-    .cz-calendar__day[data-today] { border-color: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline)); box-shadow: none; }
-    .cz-calendar__day[data-selected] {
-      border: 2px solid color-mix(in srgb, var(--cz-reward) 55%, var(--cz-outline)); translate: none; color: var(--cz-reward-text);
-      background-color: color-mix(in srgb, var(--cz-reward) 92%, rgb(255 255 255));
-      background-image: var(--cz-crayon-light), var(--cz-crayon-dark); background-size: 192px 192px, 192px 192px; background-repeat: repeat, repeat; background-blend-mode: normal, multiply;
-      box-shadow: 0 3px 0 color-mix(in srgb, var(--cz-reward-wall) 70%, var(--cz-reward));
-    }
-    .cz-toggle { box-shadow: 0 3px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)), 0 4px 0 1px color-mix(in srgb, var(--paper-line) 50%, transparent); }
-    .cz-toggle:hover:not(:disabled) { box-shadow: 0 4px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)), 0 5px 0 1px color-mix(in srgb, var(--paper-line) 50%, transparent); }
-    .cz-toggle[data-state="on"] {
-      color: var(--cz-reward-text);
-      background-color: color-mix(in srgb, var(--cz-reward) 92%, rgb(255 255 255));
-      background-image: var(--cz-crayon-light), var(--cz-crayon-dark); background-size: 192px 192px, 192px 192px; background-repeat: repeat, repeat; background-blend-mode: normal, multiply;
-      box-shadow: inset 0 2px 5px -2px rgb(120 40 60 / .3), 0 1px 0 color-mix(in srgb, var(--cz-reward-wall) 70%, var(--cz-reward));
-    }
+    /* ---- Plain paper: the small parts of a drawn component are not components. They sit flat on its sheet: no wall, no gloss,
+       no well, no tile; only a state (hover, selected, open) is a flat pencil patch. ---- */
+    :is(.cz-table__header, .cz-table__head, .cz-table__footer, .cz-table__row, .cz-table--data .cz-table__cell) { background: transparent; box-shadow: none; }
+    .cz-table__head, .cz-table__header { border-bottom-color: var(--paper-line); }
+    .cz-table__footer { box-shadow: none; border-top: 2px solid var(--paper-line); }
+    .cz-table--data :is(.is-pinned-edge-start, .is-pinned-edge-end) { box-shadow: none; }
+    .cz-table__body .cz-table__row:hover, .cz-table--data .cz-table__body .cz-table__row:hover .cz-table__cell { background: color-mix(in srgb, var(--cz-secondary) 30%, transparent); }
+    .cz-table__row[data-state="selected"], .cz-table--data .cz-table__row[data-state="selected"] .cz-table__cell { background: color-mix(in srgb, var(--cz-reward) 28%, transparent); }
+    .cz-calendar__day:hover:not(:disabled) { border-color: transparent; translate: 0 -1px; box-shadow: none; background-color: color-mix(in srgb, var(--cz-secondary) 34%, transparent); }
+    .cz-calendar__day[data-today], .cz-calendar__day[data-selected] { border-color: transparent; box-shadow: none; translate: none; }
     .cz-select:hover:not(:disabled) { translate: 0 -1px; }
-    .cz-select[data-state="open"] { box-shadow: inset 0 2px 5px -2px rgb(120 40 60 / .25), 0 1px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)), 0 2px 0 1px color-mix(in srgb, var(--paper-line) 50%, transparent); }
-    .cz-calendar__nav:hover, .cz-calendar__nav:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)); }
-
-    /* ---- Rows and list items: plain on their sheet (no boxed tile, no streaks); the state is a light pencil patch.
-       components.css restyles hover / highlight / open / on / checked with background + box-shadow, so each is drawn here. ---- */
     .cz-menu__item { background: none; box-shadow: none; }
     .cz-menu__item[data-highlighted], .cz-menu__item:hover:not([data-disabled]) {
       border-color: transparent; border-radius: 10px; translate: none; box-shadow: none; color: var(--cz-text);
       background-color: color-mix(in srgb, var(--cz-secondary) 40%, transparent);
-      background-image: none;   /* a flat pencil patch: texture under a row's label would cost contrast on dark palettes */
     }
     .cz-menu__item--danger { color: var(--cz-danger-ink); }
     .cz-menu__item--danger[data-highlighted], .cz-menu__item--danger:hover:not([data-disabled]) {
       color: var(--cz-danger-ink); background-color: color-mix(in srgb, var(--cz-danger) 22%, transparent);
     }
-
-    /* ---- Accordion: the item is a pale sheet with tooth only; the trigger is a plain row, patched in pencil when hovered or open ---- */
-    .cz-accordion__item {
-      --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));
-      border-color: var(--paper-line); border-width: 2.5px; border-radius: 19px;
-      background-image: var(--cz-crayon-fine), var(--cz-paper-sheen); background-size: 192px 192px, auto; background-repeat: repeat, no-repeat; background-blend-mode: multiply, normal;
-      box-shadow: inset 0 2px 0 rgb(255 255 255 / .6), 0 5px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)), 0 6px 0 2px color-mix(in srgb, var(--paper-line) 50%, var(--cz-surface-wall));
-    }
     .cz-accordion__trigger { background: transparent; box-shadow: none; }
-    .cz-accordion__trigger:hover, .cz-accordion__trigger[data-state="open"] {
-      background-color: color-mix(in srgb, var(--cz-secondary) 30%, transparent);
-      background-image: none;
-    }
+    .cz-accordion__trigger:hover, .cz-accordion__trigger[data-state="open"] { background-image: none; background-color: color-mix(in srgb, var(--cz-secondary) 30%, transparent); }
     .cz-accordion__trigger[data-state="open"] { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--cz-outline) 35%, transparent); }
-
-    /* ---- Switch: a pencil-ruled track (a crayon wash when on) and a paper thumb, no gloss, well or knob ---- */
-    .cz-switch, .cz-switch[data-state="unchecked"] {
-      --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));
-      border-color: var(--paper-line);
-      background-color: color-mix(in srgb, var(--cz-surface-sunken) 85%, var(--cz-surface));
-      background-image: var(--cz-crayon-fine), var(--cz-paper-sheen); background-size: 192px 192px, auto; background-repeat: repeat, no-repeat; background-blend-mode: multiply, normal;
-      box-shadow: inset 0 2px 4px -2px rgb(120 60 60 / .28);
-    }
-    .cz-switch[data-state="checked"] {
-      border-color: color-mix(in srgb, var(--cz-success-bright) 50%, var(--cz-outline));
-      background-color: color-mix(in srgb, var(--cz-success-bright) 80%, rgb(255 255 255));
-      background-image: var(--cz-crayon-light), var(--cz-crayon-dark), var(--cz-paper-sheen); background-size: 192px 192px, 192px 192px, auto; background-repeat: repeat, repeat, no-repeat; background-blend-mode: normal, multiply, normal;
-    }
-    .cz-switch[data-error="true"] { box-shadow: inset 0 2px 4px -2px rgb(120 60 60 / .28), 0 0 0 3px color-mix(in srgb, var(--cz-danger) 26%, transparent); }
-    .cz-switch__thumb {
-      border-color: var(--paper-line, var(--cz-outline));
-      background-color: var(--cz-surface-top);
-      background-image: var(--cz-crayon-fine), var(--cz-paper-sheen); background-size: 192px 192px, auto; background-repeat: repeat, no-repeat; background-blend-mode: multiply, normal;
-      box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .6), 0 2px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)), 0 3px 0 1px color-mix(in srgb, var(--paper-line, var(--cz-outline)) 55%, transparent);
-    }
     .cz-gauge[data-selected="true"] { outline: 3px solid var(--cz-ring); outline-offset: 3px; }
-
-    /* ---- Coloured fills (badge, bars, pills, selected tabs, plots, dialogue name): crayon in their own hue ---- */
-    :is(.cz-badge, .cz-timer__fill, .cz-gauge__bar-fill, .cz-knob__cap, .cz-status--pill, .cz-character__level, .cz-dialogue__name,
-        .cz-plot__tile, .cz-tabs__indicator, .cz-checkbox[data-state="checked"], .cz-inventory__tab[aria-selected="true"],
-        .cz-shop__tab[aria-selected="true"], .cz-craft__tab[aria-selected="true"], .cz-ranks__tab[aria-selected="true"],
-        .cz-ach-toast__medal, .cz-ach__medal, .cz-ach__prog, .cz-clock__sky, .cz-craft__job-bar, .cz-craft__ready, .cz-daily__done,
-        .cz-daily__pill, .cz-daily__streak, .cz-orders__pin, .cz-orders__stamp, .cz-progress__fill, .cz-qtrack__ready, .cz-quests__bar,
-        .cz-quests__check, .cz-quests__tag, .cz-radio__dot, .cz-ranks__crown, .cz-ranks__pin, .cz-ranks__you, .cz-shop__badge,
-        .cz-shop__ribbon, .cz-slider__range, .cz-slider__thumb, .cz-tcard__badge, .cz-tcard__cost, .cz-tcard__element,
-        .cz-tcard__type, .cz-map__cluster) {
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light), var(--cz-crayon-dark), var(--cz-paper-sheen);
-      background-size: 192px 56px, 192px 192px, 192px 192px, auto;
-      background-repeat: repeat-x, repeat, repeat, no-repeat;
-      background-position: 0 100%, 0 0, 0 0, 0 0;
-      background-blend-mode: multiply, normal, multiply, normal;
-    }
-    .cz-badge { border-width: 2px; border-radius: 10px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), 0 3px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, transparent); }
-
-    /* ---- Orders note: a pinned slip, paper tooth + hatching, no streak overlay ---- */
-    .cz-orders__note {
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine), var(--cz-paper-sheen),
-        linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface-top)), var(--cz-surface));
-      background-size: 192px 56px, 192px 192px, auto, auto;
-      background-repeat: repeat-x, repeat, no-repeat, no-repeat;
-      background-position: 0 100%, 0 0, 0 0, 0 0;
-      background-blend-mode: multiply, normal, normal, normal;
-      border-radius: 7px;
-    }
-
-    /* ---- Slots + reward tiles keep their rarity glow, gain tooth + pencil shading ---- */
-    :is(.cz-slot, .cz-reward__item, .cz-skill__node, .cz-skill__face, .cz-tcard__art) {
-      border-radius: 14px;
-      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine),
-        radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--rarity, transparent) 30%, transparent), transparent 72%);
-      background-size: 192px 56px, 192px 192px, auto;
-      background-repeat: repeat-x, repeat, no-repeat;
-      background-position: 0 100%, 0 0, 0 0;
-      background-blend-mode: multiply, normal, normal;
-    }
-    .cz-slot { box-shadow: inset 0 3px 6px -3px rgb(120 60 60 / .25), inset 0 -2px 0 rgb(255 255 255 / .5); }
-    .cz-reward__item { box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), 0 4px 0 color-mix(in srgb, var(--rarity) 35%, var(--cz-surface-wall)); }
-
-    /* ---- Game shell panels are absolutely placed: tooth only, no wobble filter side effects on layout ---- */
-    .cz-gameshell__panel { background-image: var(--cz-crayon-fine), var(--cz-paper-sheen), linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface)); background-size: 192px 192px, auto, auto; }
+    /* the stages a game or a map draws in are plain frames: a pencil line, no wall */
+    :is(.cz-map, .cz-gameshell) { border-color: var(--paper-line); box-shadow: none; }
+    .cz-plot__crop--withered { filter: grayscale(.85); }
+    .cz-gameshell__panel { background-image: linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface)); }
   }
 }
 
-/* opt-in: colour any element in crayon (same recipe as the filled components) */
-[data-material="paper"] .cz-crayon { background-image: var(--cz-crayon-light), var(--cz-crayon-dark); background-size: 192px 192px; background-blend-mode: normal, multiply; }
 @media (prefers-reduced-motion: reduce) { [data-material="paper"] .cz-button { transition: none; } }
 
 /* ==========================================================================
@@ -308,6 +172,13 @@
 [data-material="paper"] [data-paper-art]:not([data-paper-raw]) {
   background: none !important; box-shadow: none !important; border-color: transparent !important; filter: none !important; text-shadow: none !important; isolation: isolate;
 }
+/* An input or a textarea cannot hold a ::before: its drawing is its own background (no pad, no lift: the outline sits inside the box) */
+[data-material="paper"] [data-paper-art][data-pp-bg]:not([data-paper-raw]) { background: var(--pp-art) 0 0 / 100% 100% no-repeat !important; }
+[data-material="paper"] [data-paper-art][data-pp-bg]::before { display: none !important; }
+/* A drawn piece's pencil line and wall lie outside its box: nothing may clip them */
+[data-material="paper"] [data-paper-art]:is(.cz-tcard__face, .cz-gallery__card, .cz-accordion__item, .cz-calendar, .cz-inventory, .cz-character) { overflow: visible; }
+/* A track keeps its overflow (its fill slides inside it, out of sight): the drawing then stops at its padding box, so the track's border gives way to the drawn outline */
+[data-material="paper"] [data-paper-art]:is(.cz-progress, .cz-statbar__track, .cz-timer__bar) { border-width: 0; }
 [data-material="paper"] [data-paper-art]::before {
   content: "" !important; display: block !important; position: absolute; z-index: -1; pointer-events: none; width: auto; height: auto; transform: none; border-radius: 0;
   left: calc(var(--pp-pad) * -1); top: calc(var(--pp-pad) * -1); right: calc(var(--pp-pad) * -1); bottom: calc((var(--pp-pad) + var(--pp-lift)) * -1);
