@@ -12,11 +12,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/cozy-ui/"; // Vite base: GitHub Pages project path, and the path on framework.solo.engineer
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
 const agentPrompt = AGENT_PROMPT.trim();
+// The long procedure the prompt points to: it lives in llms.txt and llms-full.txt, not in the prompt.
+const agentProcedure = AGENT_PROCEDURE.trim();
 // The READMEs' count of components is written by scripts/spatial-collect.mjs: what the docs list is what it must say.
 for (const file of ["README.md", "packages/cozy-ui/README.md"]) {
   const counted = readFileSync(join(root, file), "utf8").match(/<!-- spatial:count:start -->(\d+)<!-- spatial:count:end -->/);
@@ -238,6 +240,12 @@ New project: let the kit own the page with \`body { background: var(--cz-page); 
 ~~~~text
 ${agentPrompt}
 ~~~~
+
+### Agent install procedure
+
+~~~~text
+${agentProcedure}
+~~~~
 `);
 full.push(`## FAQ\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}\n`);
 const mcpComponents = [];
@@ -337,6 +345,14 @@ Paste this into an AI coding agent to install Cozy UI in a project:
 
 ~~~~text
 ${agentPrompt}
+~~~~
+
+## Agent install procedure
+
+The steps an agent follows after reading the prompt (new or existing project, any stack, baseline build and tests, no overwrites, three materials):
+
+~~~~text
+${agentProcedure}
 ~~~~
 
 ## Docs

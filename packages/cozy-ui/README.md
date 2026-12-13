@@ -13,66 +13,21 @@ Paste this prompt into Claude Code, Cursor or GitHub Copilot. The agent detects 
 
 <!-- agent-prompt:start -->
 ```text
-Install Cozy UI in this project. Cozy UI is an MIT React UI kit for 2D apps, web games, simulations, and 3D / VR / AR scenes (Cozy Spatial), with shadcn/ui component APIs, built on Radix UI. Docs: https://framework.solo.engineer/cozy-ui/ (plain text: https://framework.solo.engineer/cozy-ui/llms.txt). Do the steps in order. Use the project's package manager (from the lock file: pnpm, yarn, bun or npm) for every install. Do not change unrelated code.
-Cozy UI is the UI layer only: app state, game logic and art direction stay outside the kit (data in, events out). Do not invent component props; use documented components, tokens and APIs, and look them up in the docs or the MCP server (step 8).
-Target: a web app. Use the core components (Button, Card, Dialog, Input, …).
-This is an EXISTING project: keep the app's own design system, and do not change its body, global styles or fonts.
+Install Cozy UI in this project, then start working with it. Read https://framework.solo.engineer/cozy-ui/llms.txt first: it has the install procedure, the components, the materials and the palettes.
 
-1. Detect the stack and take a baseline, before you change anything.
-   - Read package.json, the lock file and the config files, then tell me: the React version ("react" in package.json) or "no React"; the framework or bundler (Next.js App Router or Pages Router, Vite, Remix / React Router, Astro, other); Tailwind CSS v4 (yes if "tailwindcss" is version 4 or later, or a CSS file has @import "tailwindcss"); shadcn/ui (yes if components.json exists).
-   - Monorepo (pnpm-workspace.yaml, "workspaces" in package.json, turbo.json or nx.json): find the workspace package that owns the app. Run every command and install there, with the workspace's package manager, not at the root.
-   - Baseline: run the "build" and "test" scripts, and the "typecheck" script, but only those that exist in package.json. If there is no typecheck script but tsconfig.json exists, run npx tsc --noEmit; with no tsconfig.json skip the type check (do not add TypeScript). Never invent a script. Run each once, non-interactively (no watch mode). Write down what passes and what already fails.
+What I chose:
+- Surfaces: no restriction. Decide from the docs and the project.
+- Materials: no restriction. Decide from the docs and the project.
+- Palettes: no restriction. Decide from the docs and the project.
+- Extras: no restriction. Decide from the docs and the project.
 
-2. Pick exactly one path and tell me which and why:
-   - A. shadcn registry: components.json exists AND Tailwind CSS v4 is used. The source is copied into the repo.
-   - B. npm package: React 18 or 19, every other React case (no Tailwind, Tailwind v3, or no components.json).
-   - C. CSS only: no React (Vue, Svelte, plain HTML, server templates).
-   If React is older than 18, stop and tell me.
+You detect the stack, the package manager, the install path (npm package, shadcn registry or CSS only), whether this is a new or an existing project, and whether it is a monorepo.
 
-3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask me.
-   - A. Run: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button
-     (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed.)
-     Then install @fontsource/nunito.
-     Only if the project has 3D / VR / AR scenes: also add Cozy-UI-Framework/cozy-ui/spatial-button (and spatial-gauge, spatial-label, spatial-panel as needed).
-   - B. Install @0xtrou/cozy-ui.
-     Only if the project has 3D / VR / AR scenes: also install the optional peers of @0xtrou/cozy-ui/spatial: three, @react-three/fiber and @react-three/xr.
-   - C. Nothing to install.
-
-4. Add the styles once, next to the app's other global imports. Do NOT change body, html, global styles or fonts, and do not remove the app's own CSS.
-   - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css), put these @import lines with the file's other @imports, at the top (CSS needs @import first, so the app's own :root variables come later and keep their values; cozy.css also defines shadcn-style variables such as --background and --primary):
-       @import "@fontsource/nunito/400.css";
-       @import "@fontsource/nunito/200.css";
-       @import "<relative path to the cozy.css the CLI wrote, usually styles/cozy.css>";
-   - B. In the root entry file (Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Vite: src/main.tsx; Remix / React Router: app/root.tsx):
-       import "@0xtrou/cozy-ui/fonts.css";
-       import "@0xtrou/cozy-ui/styles.css";
-     If Tailwind CSS v4 is used, import "@0xtrou/cozy-ui/cozy.css" instead of "@0xtrou/cozy-ui/styles.css", so utilities are not shipped twice.
-     styles.css also sets a zero-specificity baseline on body (margin, background, colour, font); the app's own body rules win, but check that the page does not shift. cozy.css sets nothing on body.
-   - C. In the <head> of the main HTML template:
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />
-   Do not set a global body background, colour or font-family. Scope the kit instead: render Cozy UI inside one wrapper element (the section, panel or screen that uses it), and put the look of step 5 on that wrapper.
-
-5. Material and palette (only if I asked for one). Set the attributes on the wrapper from step 4 (or on <html> only if I want the whole page to change).
-   - Material, with data-material: plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look.
-   - Palette, with data-palette: village, meadow, lotus, river or lantern (dark). With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
-   Glass is clear, so put it over a colourful background: add class cz-glass-backdrop to the section if there is none.
-   Paper is a CSS skin, included in cozy.css (paths A and C). On path B with styles.css, also import "@0xtrou/cozy-ui/paper.css". The drawn-on painter (usePaperPencil from "@0xtrou/cozy-ui/paper", npm package only) is optional: skip it unless I ask.
-   On a wrapper these attributes change only what is inside it. On <html> they apply page-wide: ask me before doing that.
-
-6. Verify with one sample. Add one button to an existing page, inside the wrapper:
-   - A. import { Button } from "@/components/ui/button" (use the "ui" alias from components.json), then <Button variant="reward">Harvest</Button>
-   - B. import { Button } from "@0xtrou/cozy-ui", then <Button variant="reward">Harvest</Button>
-   - C. <button class="cz-button cz-button--reward">Harvest</button>
-   If the app uses toast: mount <Toaster /> once at the root (B: import { Toaster, toast } from "@0xtrou/cozy-ui"; A: run npx shadcn@latest add Cozy-UI-Framework/cozy-ui/sonner, then import { Toaster } from "@/components/ui/sonner" and toast from "sonner").
-   If the app uses Tooltip: wrap the root in <TooltipProvider> (B: from "@0xtrou/cozy-ui"; A: from "@/components/ui/tooltip").
-   Server components (Next.js App Router only; skip this on every other framework): check before you add any "use client". B: open node_modules/@0xtrou/cozy-ui/dist/components/ui/button.js; if it starts with "use client", importing from the package in a server file works. A: check the top of the copied components/ui/button.tsx; if it has no "use client", import the copied components, the providers (Toaster, TooltipProvider, CozySoundProvider) and anything with state or handlers only from a file that starts with "use client". Name the files you marked.
-
-7. Run the same "build", "test" and type check scripts as in the baseline (step 1), only those that exist. Compare with the baseline: report a failure as caused by this install only if it is new; list failures that were already there as pre-existing, and do not fix them. Fix any new error you caused.
-
-8. Report the path you chose, every file you changed, the baseline versus after results of each script, and anything you skipped. Then suggest the Cozy UI MCP server, so you can look up components and props from the real docs:
-   Claude Code: claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp
-   Cursor, VS Code, Claude Desktop (mcpServers config): "cozy-ui": { "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }
+Rules:
+1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Cozy UI with data-material on the section that uses it.
+2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
+3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
+Cozy UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 <!-- agent-prompt:end -->
 
