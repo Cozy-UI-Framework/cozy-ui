@@ -34,7 +34,7 @@ Glass reads best over colour or a picture. `cz-glass-backdrop` paints soft palet
 
 ## Paper (coloured pencil)
 
-Paper draws each component as a sheet of coloured pencil: a clay wall, a crayon fill in slightly different shades, a pencil outline and paper grain. On its own it is a CSS skin: `data-material="paper"` on `<html>` gives the look with gradient stand-ins. Add the painter (`@0xtrou/cozy-ui/paper`) and each component is painted, and drawn on when it appears.
+Paper draws each component as a sheet of coloured pencil: a clay wall, a crayon fill in slightly different shades, a pencil outline and paper grain. On its own it is a CSS skin: `data-material="paper"` on `<html>` gives the look with gradient stand-ins. Add the painter (`@0xtrou/cozy-ui/paper`) and each component is painted at once. The draw-on animation is opt-in (see Motion below).
 
 CSS only:
 
@@ -50,11 +50,11 @@ React:
 import "@0xtrou/cozy-ui/paper.css"; // with styles.css (cozy.css already includes Paper)
 import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";
 
-// <head>: an inline script, so the drawing can wait before first paint
-<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />
+// in a component under the app root: everything is drawn at once
+usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
 
-// in a component under the app root
-usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false })
+// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint
+<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />
 ```
 
 Without React:
@@ -62,32 +62,33 @@ Without React:
 ```tsx
 import { initPaperPencil } from "@0xtrou/cozy-ui/paper";
 
-const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });
+const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
 
 The painter only paints components whose nearest `data-material` is `paper`, so it can stay mounted while the page switches material.
 
 ### Motion
 
-By default the drawing plays: on twos, a pencil traces the outline and colours the fill, then the piece lands with a small squash. It takes about 1.3 seconds at most, and never blocks the page. Turn it off or change it where you need it. The most specific setting wins:
+Motion is off by default: every component is drawn at once. Opt in and the drawing plays: on twos, a pencil traces the outline and colours the fill, then the piece lands with a small squash. It takes about 1.3 seconds at most, and never blocks the page. Turn it on or change it where you need it. The most specific setting wins:
 
 | Setting | Values | Scope |
 |---|---|---|
-| `data-pp-motion` | `cartoon` (default), `draw`, `none` | On an element or an ancestor. Most specific |
+| `data-pp-motion` | `cartoon`, `draw`, `none` (the default when nothing is set) | On an element or an ancestor. Most specific |
 | `--pp-motion` | the same values | CSS, inherited |
-| `initPaperPencil(root, { motion })` | `"cartoon"`, `"draw"`, `"none"`, or `true` / `false` | The page default |
-| `data-pp-pencil`, `--pp-pencil` | `show` (default), `none` | Hides the pencil only; the drawing plays the same |
+| `initPaperPencil(root, { motion })` | `"none"` (default), `"draw"`, `"cartoon"`, or `true` (cartoon) / `false` | The page default |
+| `data-pp-pencil`, `--pp-pencil` | `show` (default), `none` | Only when a motion plays: hides the pencil; the drawing plays the same |
 | `{ pencil }` | `true` (default), `false` | The page default for the pencil |
 | `--pp-speed` | a number; `2` is twice as slow | CSS, for reviewing the motion |
 | `--pp-ink`, `--pp-random` | ink 0.1 to 1; random 0 (no colour or angle variation) to 1 (default) | CSS, the pencil's strength and variation |
 
-Opt out:
+Opt in:
 
-```html
-<html data-material="paper" style="--pp-motion: none">
+```text
+initPaperPencil(document, { motion: "draw" });                   // drawn on, no pencil sprite
+initPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil
 
-<!-- or one area -->
-<section data-material="paper" data-pp-motion="none">…</section>
+<!-- or one area, whatever the page default is -->
+<section data-material="paper" data-pp-motion="cartoon">…</section>
 ```
 
 The motion is always off under `prefers-reduced-motion: reduce`, and when the kit's own motion is switched off with `--cz-motion-base: 0ms`. The kit's motion speed also scales the drawing.
