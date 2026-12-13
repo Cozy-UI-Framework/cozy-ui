@@ -67,7 +67,9 @@ const easeInOut = (t: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0,
 function png(W: number, H: number, fill: (D: Uint8ClampedArray) => void): string {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d")!; const im = g.createImageData(W, H); fill(im.data); g.putImageData(im, 0, 0);
-  return c.toDataURL("image/png");
+  const url = c.toDataURL("image/png");
+  c.width = c.height = 0;   // hand its memory back now (iOS Safari caps what all canvases may hold), see scratch2d in grain.ts
+  return url;
 }
 
 function pencilSVG(color: RGB, line: RGB, k: number): string {   // a coloured pencil, tip at 0,0, lying up and to the right; k = device px per CSS px

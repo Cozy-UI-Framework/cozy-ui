@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F3E7C9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1B1828" media="(prefers-color-scheme: dark)" />
-    <script>try{var p=localStorage.getItem("cz-palette");if(p&&p!=="auto")document.documentElement.setAttribute("data-palette",p);var m=localStorage.getItem("cz-material");if(m==="glass"||m==="paper")document.documentElement.setAttribute("data-material",m)}catch(e){}</script>
+    <script>try{var q=new URLSearchParams(location.search),P=["village","meadow","lotus","river","lantern"],M=["glass","paper"],p=(q.get("palette")||"").toLowerCase(),m=(q.get("material")||"").toLowerCase();if(P.indexOf(p)<0&&p!=="auto")p=localStorage.getItem("cz-palette");if(M.indexOf(m)<0&&m!=="plastic")m=localStorage.getItem("cz-material");if(p&&p!=="auto"&&P.indexOf(p)>=0)document.documentElement.setAttribute("data-palette",p);if(m&&M.indexOf(m)>=0)document.documentElement.setAttribute("data-material",m)}catch(e){}</script>
     <!--app-head-->
   </head>
   <body>

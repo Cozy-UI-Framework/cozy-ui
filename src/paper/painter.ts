@@ -147,6 +147,7 @@ function paint(el: PaperEl, ctx: InitState): void {
   const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
   const { canvas, pad, lift, motion } = paintPencil(w, h, { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode });
   const art = `url(${canvas.toDataURL("image/png")})`;
+  canvas.width = canvas.height = 0;   // hand its memory back now (iOS Safari caps what all canvases may hold), see scratch2d in grain.ts
   if (motionCtl) motionCtl.cancel(el);
   el.style.setProperty("--pp-pad", pad + "px"); el.style.setProperty("--pp-lift", lift + "px");
   if (!o.bg && getComputedStyle(el).position === "static") el.style.position = "relative";   // (an input stays as it is: positioned, it would paint over its icon)
@@ -212,6 +213,8 @@ function normalizeMotion(m: PaperOptions["motion"]): PaperMotion {
  * Paints every component under `root` (default: the document) that sits in a data-material="paper" scope, and keeps
  * painting as they change. Returns dispose(). No-op on the server.
  */
+/** How long a drawn piece must keep its size before it is drawn again (ms). */
+export const RESIZE_SETTLE_MS = 140;
 export function initPaperPencil(root?: Document | Element, options: PaperOptions = {}): () => void {
   if (typeof document === "undefined") return () => {};
   const r: Document | Element = root ?? document;
@@ -240,7 +243,15 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
     if (queue.size) raf = requestAnimationFrame(flush);
   };
   const schedule = (el: Element) => { queue.add(el); if (!raf) raf = requestAnimationFrame(flush); };
-  const ro = new ResizeObserver((es) => es.forEach((e) => schedule(e.target)));
+  // A drawn piece that is resizing (an accordion opening, a panel sliding) keeps its drawing, stretched, and is drawn again
+  // once its size has settled: drawing it on every frame of the animation made the page lag.
+  const settling = new Map<Element, ReturnType<typeof setTimeout>>();
+  const ro = new ResizeObserver((es) => es.forEach((e) => {
+    const el = e.target;
+    if (!el.hasAttribute("data-paper-art")) { schedule(el); return; }
+    clearTimeout(settling.get(el));
+    settling.set(el, setTimeout(() => { settling.delete(el); schedule(el); }, RESIZE_SETTLE_MS));
+  }));
   const watch = (node: Element) => {
     const el = node as PaperEl;
     if (!watched.has(el)) { watched.add(el); el.__ppInit = state; ro.observe(el); el.__ppSchedule = schedule; if (inPaper(el)) motionCtl.hold(el); }
@@ -274,6 +285,7 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
   return () => {
     if (disposed) return; disposed = true;
     mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); queue.clear();
+    settling.forEach((t) => clearTimeout(t)); settling.clear();
     motionCtl.disconnect();   // painted pieces keep their art; pieces still waiting for their turn are shown
     for (const el of watched) { delete el.__pp; if (el.__ppSchedule === schedule) delete el.__ppSchedule; if (el.__ppInit === state) delete el.__ppInit; el.removeAttribute("data-pp-wait"); }
     watched.clear();

@@ -3,6 +3,33 @@
 import { useSyncExternalStore } from "react";
 import { isPaperMotionChoice, type PaperMotionChoice } from "./paper-motion";
 import { canSetMaterial, DEFAULT_MATERIAL, materialAttrFor, resolveMaterial } from "../pages/home/materials-data";
+import tokens from "../../tokens/tokens.json";
+import { readThemeQuery, themeSearch, type ThemeState } from "./theme-url";
+
+// The look can come from the link (?palette=, ?material=, ?motion=; theme-url.ts). A value in the link wins over the saved
+// one and is saved, and every change is written back into the address (replaceState), so the address is always shareable.
+const PALETTES = Object.keys((tokens as { palettes: Record<string, unknown> }).palettes);
+let fromUrl: Partial<ThemeState> | null = null;
+function urlTheme(): Partial<ThemeState> {
+  if (fromUrl === null) {
+    try {
+      fromUrl = readThemeQuery(window.location.search, {
+        palette: (v) => v === "auto" || PALETTES.includes(v),
+        material: (v) => canSetMaterial(v),
+        motion: (v) => isPaperMotionChoice(v),
+      });
+    } catch { fromUrl = {}; }
+  }
+  return fromUrl;
+}
+function save(key: string, v: string) { try { localStorage.setItem(key, v); } catch { /* private mode */ } }
+/** Writes the current look into the address bar, keeping the path, the other parameters and the hash. No history entry. */
+export function syncThemeUrl() {
+  if (typeof window === "undefined") return;
+  const search = themeSearch(window.location.search, { palette: read(), material: readMaterial(), motion: readPaperMotion() });
+  if (search === window.location.search) return;
+  window.history.replaceState(window.history.state, "", window.location.pathname + search + window.location.hash);
+}
 
 const KEY = "cz-palette";
 const listeners = new Set<() => void>();
@@ -10,7 +37,9 @@ let current: string | null = null;
 
 function read() {
   if (current === null) {
-    try { current = localStorage.getItem(KEY) || "auto"; } catch { current = "auto"; }
+    const u = urlTheme().palette;
+    if (u) { current = u; save(KEY, u); }
+    else try { const v = localStorage.getItem(KEY); current = v && (v === "auto" || PALETTES.includes(v)) ? v : "auto"; } catch { current = "auto"; }
   }
   return current;
 }
@@ -22,7 +51,8 @@ function apply(p: string) {
 export function setPalette(p: string) {
   current = p;
   apply(p);
-  try { localStorage.setItem(KEY, p); } catch { /* private mode */ }
+  save(KEY, p);
+  syncThemeUrl();
   listeners.forEach((l) => l());
 }
 export function usePalette() {
@@ -32,8 +62,6 @@ export function usePalette() {
     () => "auto",
   );
 }
-/** Inline in <head>: applies the saved palette before the first paint. */
-export const PALETTE_BOOT = `try{var p=localStorage.getItem("${KEY}");if(p&&p!=="auto")document.documentElement.setAttribute("data-palette",p)}catch(e){}`;
 
 // Material: any ready material from materials-data.ts ("plastic" = no attribute), same tiny-store pattern.
 const MKEY = "cz-material";
@@ -41,7 +69,9 @@ const mListeners = new Set<() => void>();
 let material: string | null = null;
 function readMaterial() {
   if (material === null) {
-    try { material = resolveMaterial(localStorage.getItem(MKEY)).id; } catch { material = DEFAULT_MATERIAL; }
+    const u = urlTheme().material;
+    if (u) { material = u; save(MKEY, u); }
+    else try { material = resolveMaterial(localStorage.getItem(MKEY)).id; } catch { material = DEFAULT_MATERIAL; }
   }
   return material;
 }
@@ -51,7 +81,8 @@ function commitMaterial(id: string) {
   const root = document.documentElement;
   if (attr) root.setAttribute("data-material", attr);
   else root.removeAttribute("data-material");
-  try { localStorage.setItem(MKEY, id); } catch { /* private mode */ }
+  save(MKEY, id);
+  syncThemeUrl();
   mListeners.forEach((l) => l());
 }
 /** Switch material, instantly. Unknown or not-ready ids are ignored. */
@@ -75,14 +106,17 @@ const pListeners = new Set<() => void>();
 let paperMotion: PaperMotionChoice | null = null;
 function readPaperMotion(): PaperMotionChoice {
   if (paperMotion === null) {
-    try { const v = localStorage.getItem(PKEY); paperMotion = isPaperMotionChoice(v) ? v : "off"; } catch { paperMotion = "off"; }
+    const u = urlTheme().motion;
+    if (u && isPaperMotionChoice(u)) { paperMotion = u; save(PKEY, u); }
+    else try { const v = localStorage.getItem(PKEY); paperMotion = isPaperMotionChoice(v) ? v : "off"; } catch { paperMotion = "off"; }
   }
   return paperMotion;
 }
 export function setPaperMotion(v: string) {
   if (!isPaperMotionChoice(v) || v === readPaperMotion()) return;
   paperMotion = v;
-  try { localStorage.setItem(PKEY, v); } catch { /* private mode */ }
+  save(PKEY, v);
+  syncThemeUrl();
   pListeners.forEach((l) => l());
 }
 export function usePaperMotion(): PaperMotionChoice {
