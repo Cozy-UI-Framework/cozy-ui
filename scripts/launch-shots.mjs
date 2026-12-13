@@ -26,9 +26,10 @@ const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf
 const PAPER = { palette: "village", material: "paper" };
 // With Emulated Quest 3 on (the default), choosing VR or AR enters the emulated session at once. Then the headset
 // steps closer and the controllers come in, so the panel and the Quest controllers fill the shot (metres, world space).
-const POSE = { head: [0, 0.82, -0.25], left: [-0.2, 0.66, -0.52], right: [0.2, 0.66, -0.52] };
+const POSE = { head: [0, 1.42, -0.3], left: [-0.2, 1.3, -0.58], right: [0.2, 1.3, -0.58] };
 const VR = [{ click: "VR" }, { wait: 8000 }, { xr: POSE }, { wait: 1500 }];
-const AR = [{ click: "AR" }, { wait: 8000 }, { xr: POSE }, { wait: 1500 }];
+// The AR board stands further off: step in closer still.
+const AR = [{ click: "AR" }, { wait: 8000 }, { xr: { head: [0, 1.08, -1.05], left: [-0.2, 0.96, -1.32], right: [0.2, 0.96, -1.32] } }, { wait: 1500 }];
 const SPATIAL = { w: 1000, h: 800 };
 // In a WebXR session IWER draws the headset view on its own canvas: capture that canvas.
 const XR_CROP = "xr";
@@ -96,8 +97,9 @@ async function shoot(scene, q, out, { w, h } = {}, actions = [], crop = null) {
       const stage = getComputedStyle(el).backgroundColor;
       document.querySelector("#shot").style.visibility = "hidden";
       document.documentElement.style.background = document.body.style.background = stage;
-      const w = innerWidth * 0.92, h = w / 1.6;
-      return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, width: w, height: h };
+      // From the pose above, the panel stands below the middle of the view: centre the shot on it.
+      const w = innerWidth * 0.92, h = w / 1.6, cy = innerHeight * 0.6;
+      return { x: (innerWidth - w) / 2, y: Math.min(innerHeight - h, cy - h / 2), width: w, height: h };
     }
     return { x: r.x + b, y: r.y + b, width: r.width - 2 * b, height: r.height - 2 * b };
   }, crop);

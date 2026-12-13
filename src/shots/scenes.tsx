@@ -105,8 +105,12 @@ export const SCENES: Record<string, SceneDef> = {
     kind: "stage",
     render: () => (
       <div className="grid h-full w-full place-items-center">
-        <Button variant="default" aria-label="Cozy UI" className="!h-[150px] !w-[168px] !rounded-[44px] !p-0 !text-[118px] !font-black !leading-none">
-          C
+        <Button variant="default" aria-label="Cozy UI" className="!h-[150px] !w-[168px] !rounded-[44px] !p-0">
+          {/* The C of the logo (public/logo.svg): a cream stroke over a dark one. */}
+          <svg viewBox="14 9 36 40" width="104" height="116" style={{ width: 104, height: 116 }} aria-hidden="true">
+            <path d="M40.2 21.5a11.2 11.2 0 1 0 0 15" fill="none" stroke="var(--cz-outline)" strokeWidth="11" strokeLinecap="round" />
+            <path d="M40.2 21.5a11.2 11.2 0 1 0 0 15" fill="none" stroke="#FFF3DC" strokeWidth="6" strokeLinecap="round" />
+          </svg>
         </Button>
       </div>
     ),
