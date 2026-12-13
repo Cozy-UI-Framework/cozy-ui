@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-tabs",
   section: "Navigation",
   order: 30,
-  short: "3D Goozz tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on gz-rise; the row scrolls and hides its scrollbar.",
+  short: "3D tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on gz-rise; the row scrolls and hides its scrollbar.",
   card: {
     what: "A sunken tray of triggers, the rule's one indicator sliding beneath the active one, the panel rising in as a tab takes its turn.",
     props: "label, value, onValueChange",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz tabs, the `.gz-tabs` of the kit with real depth: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one while the label rises onto it, and the panel coming in on the rule's `gz-rise`. The list is a window that scrolls along its row and hides its scrollbar, as the 2D one does. Press a trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.",
+    "3D tabs, the `.gz-tabs` of the kit with real depth: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one while the label rises onto it, and the panel coming in on the rule's `gz-rise`. The list is a window that scrolls along its row and hides its scrollbar, as the 2D one does. Press a trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-tabs-demo",

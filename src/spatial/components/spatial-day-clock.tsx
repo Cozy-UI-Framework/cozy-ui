@@ -80,7 +80,7 @@ function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; 
 }
 
 /**
- * 3D Goozz day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
+ * 3D day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
  * the time, the day and the season and weather tags; or the chip, one row.
  */
 function SpatialDayClock({

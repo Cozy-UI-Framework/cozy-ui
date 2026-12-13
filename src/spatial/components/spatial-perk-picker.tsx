@@ -201,7 +201,7 @@ function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow,
 }
 
 /**
- * 3D Goozz perk picker: the 2D perk picker, drawn in depth. A radiogroup of perk cards with their rarity edges and the
+ * 3D perk picker: the 2D perk picker, drawn in depth. A radiogroup of perk cards with their rarity edges and the
  * chosen one raised under a reward ring, and the Skip, Reroll and Take it buttons under them.
  */
 function SpatialPerkPicker<T = unknown>({

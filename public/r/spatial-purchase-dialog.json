@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-purchase-dialog",
   "title": "Spatial Purchase Dialog",
-  "description": "3D Goozz purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
+  "description": "3D purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
   "dependencies": [
     "three",
     "@react-three/fiber"

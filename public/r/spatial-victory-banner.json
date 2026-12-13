@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-victory-banner",
   "title": "Spatial Victory Banner",
-  "description": "3D Goozz victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
+  "description": "3D victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
   "dependencies": [
     "three",
     "@react-three/fiber"

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-goozz-frame",
   section: "Motion & video",
   order: 20,
-  short: "3D Goozz frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
+  short: "3D frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
   card: {
     what: "A clock for a scene: the pieces below it draw at the time you give, one frame at a time, as a GoozzFrame does in 2D.",
     props: "time, children",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz frame, the GoozzFrame of the kit in depth: it sets the clock time of every moment and time-driven piece beneath it, so a scene is drawn at one time, the same at every render. Give it a time from a slider, from a video frame, or from your own timeline. Its children are the moment pieces (the cut-in, the skill charge, the victory banner, the scoreboard's bump, the combo's pop), and any piece with its own `t` keeps it.",
+    "3D frame, the GoozzFrame of the kit in depth: it sets the clock time of every moment and time-driven piece beneath it, so a scene is drawn at one time, the same at every render. Give it a time from a slider, from a video frame, or from your own timeline. Its children are the moment pieces (the cut-in, the skill charge, the victory banner, the scoreboard's bump, the combo's pop), and any piece with its own `t` keeps it.",
   examples: [
     {
       id: "spatial-goozz-frame-demo",

@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-game-menu",
   section: "Game kit",
   order: 73,
-  short: "3D Goozz pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
+  short: "3D pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
   card: {
     what: "The pause menu in depth: a board of big buttons over the dimmed game, and a settings view built from data.",
     props: "open, items, settings, values, onAction, onValueChange, settingsLayout, escapeToOpen",

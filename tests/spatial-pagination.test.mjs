@@ -98,7 +98,7 @@ test("the 3D pager is the kit's button and the glyphs, laid out on the rule's ga
   // A step is a control of the mirror under the 2D aria-label; the ellipsis is aria-hidden and takes none.
   assert.ok(spatial.includes("PAGINATION.previousLabel"), "the step back is named as the 2D one names itself");
   // The ellipsis is a glyph, not a control: aria-hidden in the 2D one, nothing registers it on the mirror.
-  const ellipsis = spatial.slice(spatial.indexOf("function PagerEllipsis"), spatial.indexOf("/**\n * 3D Goozz pagination"));
+  const ellipsis = spatial.slice(spatial.indexOf("function PagerEllipsis"), spatial.indexOf("/**\n * 3D pagination"));
   assert.ok(!ellipsis.includes("useSpatialControl"), "the ellipsis takes no place on the mirror");
   // The pager reads as one group under the 2D nav's name, and the page the user is on says so on the mirror,
   // as the 2D link does (tests/spatial-mirror.test.mjs holds the attribute).

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-switch",
   section: "Forms",
   order: 20,
-  short: "3D Goozz switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
+  short: "3D switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
   card: {
     what: "The kit's switch with real depth: a jewel thumb sliding across its well, with pending, error and disabled states.",
     props: "label, checked, onCheckedChange, pending, error, disabled, size",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.",
+    "3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning it to success. With pending, error and disabled states. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror switch. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-switch-demo",

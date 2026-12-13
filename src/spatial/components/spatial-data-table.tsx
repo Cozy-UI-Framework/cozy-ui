@@ -785,7 +785,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
 }
 
 /**
- * 3D Goozz data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
+ * 3D data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
  * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
  * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
  * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,

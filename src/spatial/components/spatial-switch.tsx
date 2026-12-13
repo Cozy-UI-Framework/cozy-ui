@@ -36,7 +36,7 @@ export type SpatialSwitchProps = {
 const SWITCH = { width: 64, height: 36, pad: 3, thumb: 24, thumbLift: 2, thumbWall: 3, thumbLip: 3, travel: 28, pendingSaturate: 0.85 } as const;
 
 /**
- * 3D Goozz switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning the
+ * 3D switch, the .gz-switch of the kit with real depth: a well the jewel thumb slides across, turning the
  * well to --gz-success-bright. In Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.
  * Toggle it with the pointer, a touch, a controller ray, or Enter and Space on its SpatialA11yMirror switch.
  */

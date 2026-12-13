@@ -25,7 +25,7 @@ export function Spatial() {
         <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
       </div>
       <p className="doc-lead">
-        3D Goozz UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
+        3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
         <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> with shared system versioning, automatic{" "}
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a

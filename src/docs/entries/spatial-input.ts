@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-input",
   section: "Forms",
   order: 60,
-  short: "3D Goozz input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
+  short: "3D input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
   card: {
     what: "A field of one line to type in: press in it, drag to select, double click for a word.",
     props: "label, value, defaultValue, onValueChange, placeholder, masked, invalid, disabled, width",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz input, the .gz-input of the kit cut into a 3D face: a well with its text, its caret and its selection painted on it, and a real text field behind it in the DOM. Press in it and type, drag to select, double click for a word. With invalid, disabled and read-only states. Tactile plastic or Liquid Glass.",
+    "3D input, the .gz-input of the kit cut into a 3D face: a well with its text, its caret and its selection painted on it, and a real text field behind it in the DOM. Press in it and type, drag to select, double click for a word. With invalid, disabled and read-only states. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-input-demo",

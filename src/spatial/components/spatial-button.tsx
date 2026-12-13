@@ -148,7 +148,7 @@ function ButtonFace({ label, pending, shadow, size }: { label: string; pending: 
 }
 
 /**
- * 3D Goozz button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
+ * 3D button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
  * Liquid Glass capsule that swells like a drop. Same anatomy as the 2D .gz-button, read from the tokens.
  */
 function SpatialButton({

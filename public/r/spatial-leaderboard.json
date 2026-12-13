@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-leaderboard",
   "title": "Spatial Leaderboard",
-  "description": "3D Goozz leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
+  "description": "3D leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
   "dependencies": [
     "three",
     "@react-three/fiber"

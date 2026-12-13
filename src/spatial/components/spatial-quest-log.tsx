@@ -231,7 +231,7 @@ function AbandonButtons({ id, labels, onConfirm, onCancel }: { id: string; label
 }
 
 /**
- * 3D Goozz quest log: the journal of the player's quests, Active and Completed, with the details of the one picked.
+ * 3D quest log: the journal of the player's quests, Active and Completed, with the details of the one picked.
  */
 function SpatialQuestLog<T = unknown>({
   id,

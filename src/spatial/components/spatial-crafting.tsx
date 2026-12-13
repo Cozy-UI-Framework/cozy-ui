@@ -471,7 +471,7 @@ function JobRow({
 }
 
 /**
- * 3D Goozz crafting workbench: the recipe book (a search, the category tabs, the recipes in a list) beside the bench, and
+ * 3D crafting workbench: the recipe book (a search, the category tabs, the recipes in a list) beside the bench, and
  * under them the queue. Pick a recipe; the stepper sets how many; Craft starts it when the player has everything; a job
  * that is done is collected. The board is 560 design px wide: the book and the bench side by side, as the 2D one is from
  * its 520px container breakpoint.

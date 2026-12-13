@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-display-text",
   section: "Motion & video",
   order: 10,
-  short: "3D Goozz display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
+  short: "3D display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
   card: {
     what: "Big outlined lettering for titles, callouts and game moments, with the kit's face, outline and wall drawn in depth.",
     props: "children, size, tone",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz display text, the .gz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for \"LEVEL UP!\" and \"PERFECT!\". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.",
+    "3D display text, the .gz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for \"LEVEL UP!\" and \"PERFECT!\". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.",
   examples: [
     {
       id: "spatial-display-text-demo",

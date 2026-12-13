@@ -5,7 +5,7 @@ import { SpatialField, type SpatialFieldProps } from "../field";
 export type SpatialInputProps = Omit<SpatialFieldProps, "multiline">;
 
 /**
- * 3D Goozz input, a field of one line: press in it and type, drag to select, double click for a word. Tab reaches
+ * 3D input, a field of one line: press in it and type, drag to select, double click for a word. Tab reaches
  * it and a screen reader reads it as a text field. Tactile plastic or Liquid Glass.
  */
 function SpatialInput(props: SpatialInputProps) {

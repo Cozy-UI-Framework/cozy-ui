@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-time-series-chart",
   section: "Simulation & controls",
   order: 11,
-  short: "3D Goozz telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
+  short: "3D telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
   card: {
     what: "A card telemetry board with the 2D chart's plot painted in it: grid, thresholds, series lines and areas, scrubber and tooltip.",
     props: "series, thresholds, title, unit, min, max, height, selectedId, onSelectSeries, pending, error, emptyText",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz time-series chart, the `.gz-chart` of the kit with real depth: a card board with the title and legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — grid, dashed thresholds, series lines, areas and end dots, the scrubber and the axis labels — with the scrub tooltip at the plot's top right. Press a pill to select its series; scrub by hovering or pressing the plot or by the arrow keys of its mirror node. Pending, error and empty states stand in for the plot.",
+    "3D time-series chart, the `.gz-chart` of the kit with real depth: a card board with the title and legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — grid, dashed thresholds, series lines, areas and end dots, the scrubber and the axis labels — with the scrub tooltip at the plot's top right. Press a pill to select its series; scrub by hovering or pressing the plot or by the arrow keys of its mirror node. Pending, error and empty states stand in for the plot.",
   examples: [
     {
       id: "spatial-time-series-chart-demo",

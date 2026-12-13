@@ -94,7 +94,7 @@
     "routes": [
       "framework.solo.engineer/goozz-ui*"
     ],
-    "legacy_host": "goozz-ui.solo.engineer (dropped on 2026-12-07 by owner decision: no DNS record, no redirect; do not recreate)",
+    "legacy_host": "cozy-ui.solo.engineer (dropped on 2026-12-07 by owner decision: no DNS record, no redirect; do not recreate)",
     "files": [
       "worker/index.js",
       "wrangler.jsonc",

@@ -178,7 +178,7 @@ function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barI
 }
 
 /**
- * 3D Goozz buff bar, the .gz-buffs of the kit with real depth: the effects on the player as round chips with a countdown
+ * 3D buff bar, the .gz-buffs of the kit with real depth: the effects on the player as round chips with a countdown
  * ring, a time, a count and a tag; debuffs first, the soonest to end next; chips past `max` fold into a "+3" chip.
  */
 function SpatialBuffBar<T = unknown>({

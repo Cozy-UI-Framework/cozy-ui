@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-tree",
   section: "Props & camera",
   order: 20,
-  short: "3D Goozz tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
+  short: "3D tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
   card: {
     what: "A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.",
     props: "tone, sway, scale, position, t",

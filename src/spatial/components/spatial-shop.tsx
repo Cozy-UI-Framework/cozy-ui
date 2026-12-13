@@ -221,7 +221,7 @@ function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopIt
 }
 
 /**
- * 3D Goozz shop: the category tabs over a grid of cards for sale, each with its picture, name, price and buy button.
+ * 3D shop: the category tabs over a grid of cards for sale, each with its picture, name, price and buy button.
  */
 function SpatialShop<T = unknown>({
   id,

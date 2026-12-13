@@ -283,7 +283,7 @@ function Row<T>({
 }
 
 /**
- * 3D Goozz pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
+ * 3D pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
  * (a slider, a switch, a select or a segmented control, in sections, under tabs when the settings are wide enough).
  */
 function SpatialGameMenu<T = unknown>({

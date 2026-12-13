@@ -1,3 +1,5 @@
+> **Superseded (2026-12-13):** the owner chose no legacy aliases and no redirects ("không cần redirect, chưa ai xài cả, cứ refactor triệt để nhé"). Streams A and B, the /cozy-ui redirects and the Cozy-UI-Framework origin exception were not implemented; see conviction.md "Update".
+
 # Plan: Cozy UI -> Goozz UI (slug goozz-rename)
 
 Binding: conviction.md (owner decisions A, B, C, 2026-12-13). Read from the code, nothing built. Numbers below are measured with grep on origin/main.

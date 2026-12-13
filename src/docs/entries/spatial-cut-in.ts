@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-cut-in",
   section: "Game kit",
   order: 81,
-  short: "3D Goozz cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
+  short: "3D cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
   card: {
     what: "A diagonal banner for a game moment: a tilted band with streaks, an outline and a wall, a big title and badges, sliding in and out from its clock.",
     props: "title, badges, portrait, tone, side, y, at, hold, slideIn, slideOut",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz cut-in, the .gz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.",
+    "3D cut-in, the .gz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.",
   examples: [
     {
       id: "spatial-cut-in-demo",

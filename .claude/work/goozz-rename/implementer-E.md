@@ -1,3 +1,5 @@
+> **Superseded (2026-12-13):** the owner chose no legacy aliases and no redirects ("không cần redirect, chưa ai xài cả, cứ refactor triệt để nhé"). Streams A and B, the /cozy-ui redirects and the Cozy-UI-Framework origin exception were not implemented; see conviction.md "Update".
+
 # Brief E: solo.engineer repo (Vercel rewrite and redirects, deploy manifest, stats)
 
 Repo: /home/user/solo.engineer (bun workspace; read its AGENTS.md: deploys are by hand, `bun run deploy check` must show zero drift, rewrites/redirects/headers live in each package's vercel.json, `deploy/production.json` is the inventory). Branch from origin/main in a worktree: `cd /home/user/solo.engineer && git fetch origin main && git worktree add ../solo.engineer-wt-E -b cto/2026-12-13-goozz-ui-proxy origin/main && cd ../solo.engineer-wt-E && ln -s /home/user/solo.engineer/node_modules node_modules` (if it exists; else `bun install`). Do NOT commit, push, deploy or call Vercel/Cloudflare: the main session commits as the founder (author trou <109982124+0xtrou@users.noreply.github.com>, Co-Authored-By trailer). Touch only the files below. Report with real command output. No secrets.

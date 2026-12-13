@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-speed-lines",
   "title": "Spatial Speed Lines",
-  "description": "3D Goozz speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
+  "description": "3D speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
   "dependencies": [
     "three",
     "@react-three/fiber"

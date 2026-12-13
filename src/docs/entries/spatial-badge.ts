@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-badge",
   section: "Data display",
   order: 10,
-  short: "3D Goozz badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
+  short: "3D badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
   card: {
     what: "The kit's chip with real depth: nine variants on their faces (reward and default share one), a drop of outline under each, and a bob that draws the eye.",
     props: "label, variant, bounce",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz badge, the .gz-badge of the kit with real depth: a chip sized by its label in --gz-border-thin and --gz-radius-sm, its face the rule's own --face under the satin dome with the two inset lines of its box-shadow, and 3px of outline thrown under it. Under Liquid Glass it lies flat, cut --gz-radius-full: the tint of --face (deepened for the prominent set, --gz-glass-tint-info for info), the kit's sheen and rim, and the rule's soft drop behind it. A bouncing chip plays gz-bob, the rule's own shorthand.",
+    "3D badge, the .gz-badge of the kit with real depth: a chip sized by its label in --gz-border-thin and --gz-radius-sm, its face the rule's own --face under the satin dome with the two inset lines of its box-shadow, and 3px of outline thrown under it. Under Liquid Glass it lies flat, cut --gz-radius-full: the tint of --face (deepened for the prominent set, --gz-glass-tint-info for info), the kit's sheen and rim, and the rule's soft drop behind it. A bouncing chip plays gz-bob, the rule's own shorthand.",
   examples: [
     {
       id: "spatial-badge-demo",

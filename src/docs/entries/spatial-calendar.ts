@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-calendar",
   section: "Forms",
   order: 70,
-  short: "3D Goozz calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
+  short: "3D calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
   card: {
     what: "The kit's calendar in depth: a board whose days lift, sink and stand chosen on their own walls.",
     props: "mode, selected, month, marked, disabled, weekStartsOn",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.",
+    "3D calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.",
   examples: [
     {
       id: "spatial-calendar-demo",

@@ -55,7 +55,7 @@ export type SpatialAlertProps = {
 };
 
 /**
- * 3D Goozz alert, the .gz-alert of the kit with real depth: the four variants on their own tints, the glyph in
+ * 3D alert, the .gz-alert of the kit with real depth: the four variants on their own tints, the glyph in
  * --icon at the words' left, the 4px drop of outline under the board in plastic and a flat glass board under
  * Liquid Glass.
  */

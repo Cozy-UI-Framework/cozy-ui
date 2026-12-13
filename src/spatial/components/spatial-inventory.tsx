@@ -486,7 +486,7 @@ function InventoryTile({
 }
 
 /**
- * 3D Goozz inventory, the .gz-inventory of the kit with real depth: the shared game board over the grid of
+ * 3D inventory, the .gz-inventory of the kit with real depth: the shared game board over the grid of
  * .gz-slot tiles, laid out as the 2D grid lays its columns — fixed, or as many --slot tiles as fill the width —
  * as rows of a list in a window on the board, from the first row, whatever the length. A tile is chosen in the
  * ring of --gz-reward, rises and swells under the pointer, carries its item's icon, rarity tint, stack count,

@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-perk-picker",
   section: "Game kit",
   order: 31,
-  short: "3D Goozz perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
+  short: "3D perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
   card: {
     what: "The level-up choice in depth: perk cards with rarity edges, one chosen and confirmed.",
     props: "perks, value, onValueChange, onConfirm, rerolls, onReroll, onSkip, variant, labels",

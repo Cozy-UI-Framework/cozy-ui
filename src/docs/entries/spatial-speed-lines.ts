@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-speed-lines",
   section: "Game kit",
   order: 87,
-  short: "3D Goozz speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
+  short: "3D speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
   card: {
     what: "Action lines for a game moment: rays from the centre of the view or streaks across it, in the surface colour at 55%.",
     props: "kind, count, speed, color, at",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz speed lines, the .gz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.",
+    "3D speed lines, the .gz-speed-lines of the kit: lines fanning out from the centre of the view (radial, 64 by default) or streaks running across it (streak, 26 by default), in the surface top colour at 55%. They are one painted plane on a moment layer in front of the camera, sized to the view, drawn from a clock so a moment replays and scrubs the same way every time. Under reduced motion they hold still.",
   examples: [
     {
       id: "spatial-speed-lines-demo",

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-dropdown-menu",
   section: "Overlays",
   order: 41,
-  short: "3D Goozz dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
+  short: "3D dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
   card: {
     what: "The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a highlight that lifts.",
     props: "label, children, open, width",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a highlight that lifts the row 2px on a 3px drop. The row parts are exported for the select.",
+    "3D dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a highlight that lifts the row 2px on a 3px drop. The row parts are exported for the select.",
   examples: [
     {
       id: "spatial-dropdown-menu-demo",

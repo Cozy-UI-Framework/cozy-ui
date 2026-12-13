@@ -134,7 +134,7 @@ function PagerEllipsis({ box, material }: { box: SpatialBox; material?: GoozzSpa
 }
 
 /**
- * 3D Goozz pagination, the .gz-pagination of the kit with real depth: the pages around the one the user is
+ * 3D pagination, the .gz-pagination of the kit with real depth: the pages around the one the user is
  * on, a step to the page before and after, the kit's chevron and dots between them.
  */
 function SpatialPagination({

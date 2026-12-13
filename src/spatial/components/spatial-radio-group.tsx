@@ -49,7 +49,7 @@ type Group = { id: string; selected: string | undefined; select: (value: string)
 const RadioGroupContext = React.createContext<Group | null>(null);
 
 /**
- * 3D Goozz radio group, the .gz-radio-group of the kit: round wells laid out in a row or a column, one of which
+ * 3D radio group, the .gz-radio-group of the kit: round wells laid out in a row or a column, one of which
  * holds the success jewel. Items are SpatialRadioGroupItem children; the group places them.
  */
 function SpatialRadioGroup({

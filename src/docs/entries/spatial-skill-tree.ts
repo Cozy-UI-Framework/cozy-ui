@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-skill-tree",
   section: "Game kit",
   order: 32,
-  short: "3D Goozz skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
+  short: "3D skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
   card: {
     what: "A talent tree in depth: learn ranks of nodes that need others, pan and zoom the stage, and read what each node does.",
     props: "nodes, branches, ranks, onRanksChange, points, level, allowRefund, onSelect",

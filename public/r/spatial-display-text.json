@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-display-text",
   "title": "Spatial Display Text",
-  "description": "3D Goozz display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
+  "description": "3D display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
   "dependencies": [
     "three",
     "@react-three/fiber"

@@ -158,7 +158,7 @@ export type SpatialSelectProps = {
 };
 
 /**
- * 3D Goozz select, the .gz-select of the kit with real depth: a raised trigger that presses in on the well while
+ * 3D select, the .gz-select of the kit with real depth: a raised trigger that presses in on the well while
  * its board is open (the same recipe a pressed button wears), and the menu board popping in under it
  * (.gz-menu--select is .gz-menu), as wide as this trigger and never narrower than the rule's 180px. Choose an
  * option with the pointer or with Enter on its mirror row, step through them with the arrows, Home and End and

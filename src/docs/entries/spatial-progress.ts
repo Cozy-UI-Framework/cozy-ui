@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-progress",
   section: "Feedback",
   order: 30,
-  short: "3D Goozz progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
+  short: "3D progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
   card: {
     what: "The kit's progress with real depth: a fill that springs along a sunken tube, stripes rolling across it.",
     props: "label, value, max, tone, size, pending, error",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz progress, the .gz-progress of the kit with real depth: a sunken tube in a thick outline, and in it a fill that springs to its value on --gz-motion-slow with ease-bounce while stripes roll across it. A full bar glints; a pending one narrows and sweeps the tube; an invalid one turns to danger behind a flush ring. It reads to screen readers as a progressbar on its SpatialA11yMirror. Under Liquid Glass the tube is a strip of tinted glass and the fill wears an inner light along its top edge.",
+    "3D progress, the .gz-progress of the kit with real depth: a sunken tube in a thick outline, and in it a fill that springs to its value on --gz-motion-slow with ease-bounce while stripes roll across it. A full bar glints; a pending one narrows and sweeps the tube; an invalid one turns to danger behind a flush ring. It reads to screen readers as a progressbar on its SpatialA11yMirror. Under Liquid Glass the tube is a strip of tinted glass and the fill wears an inner light along its top edge.",
   examples: [
     {
       id: "spatial-progress-demo",

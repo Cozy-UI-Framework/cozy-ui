@@ -596,7 +596,7 @@ export const pages: Page[] = [
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
   gs("sound", "UI Sound & Theme Packs", "Optional procedural Web Audio tactile cues (press, panel, drag/drop, tick, success, error) with mute, volume, per-cue overrides and theme pack hooks."),
-  gs("spatial", "Goozz Spatial (3D / VR / AR)", "3D Goozz UI components on React Three Fiber + WebXR (@0xtrou/goozz-ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
+  gs("spatial", "Goozz Spatial (3D / VR / AR)", "3D UI components on React Three Fiber + WebXR (@0xtrou/goozz-ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
   gs("game-ui", "Game Kit", "Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard."),
   gs("mcp", "MCP server", "Give AI assistants the Goozz UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens."),
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),

@@ -117,7 +117,7 @@ function BadgeAt<T>({
 }
 
 /**
- * 3D Goozz achievements: the badges of the game, how many are unlocked and how many points they make, a filter, and the
+ * 3D achievements: the badges of the game, how many are unlocked and how many points they make, a filter, and the
  * details of the selected badge.
  */
 function SpatialAchievements<T = unknown>({

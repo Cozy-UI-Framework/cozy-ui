@@ -76,7 +76,7 @@ export type SpatialKnobProps = {
 const TONE_ACCENT: Record<SpatialKnobProps["tone"] & string, SpatialAccent> = { reward: "reward", primary: "primary", success: "success", info: "info" };
 
 /**
- * 3D Goozz knob, the .gz-knob of the kit with real depth: a jewel cap that turns from 135 degrees round to the
+ * 3D knob, the .gz-knob of the kit with real depth: a jewel cap that turns from 135 degrees round to the
  * left of the top, clockwise, through the top, to 135 round to its right, over a track it fills with its arc,
  * between ticks that light as the value passes them.
  */

@@ -180,7 +180,7 @@ function SpatialTableSortButton({
 }
 
 /**
- * 3D Goozz table, the .gz-table of the kit with real depth: the board of the rule, the grey sentence-case heads
+ * 3D table, the .gz-table of the kit with real depth: the board of the rule, the grey sentence-case heads
  * on their 2px outline rule, and the rows a window scrolls with the header standing at its top — where the 2D
  * sticky header stands. Rows show one line of the table's small text each; the hover and chosen tints of the
  * rule lie over the board behind them.

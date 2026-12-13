@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-panel",
   section: "Components",
   order: 30,
-  short: "3D Goozz rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
+  short: "3D rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
   card: {
-    what: "Sculpted 3D Goozz board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.",
+    what: "Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.",
     props: "title, subtitle, metrics, size, anchor, facing, open, onClose, interactive, onPress",
   },
   dependencies: ["three", "@react-three/fiber", "@react-three/xr"],
   description:
-    "Sculpted 3D Goozz board for machine-mounted or beside-object telemetry and controls in WebGL, VR and AR scenes. Displays title, subtitle, tone-coded metrics, an optional close SpatialButton, child 3D controls mounted flush on its face, real depth occlusion and DOM accessibility mirroring.",
+    "Sculpted 3D board for machine-mounted or beside-object telemetry and controls in WebGL, VR and AR scenes. Displays title, subtitle, tone-coded metrics, an optional close SpatialButton, child 3D controls mounted flush on its face, real depth occlusion and DOM accessibility mirroring.",
   examples: [
     {
       id: "spatial-panel-demo",

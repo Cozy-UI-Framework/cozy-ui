@@ -60,7 +60,7 @@ export type SpatialPopoverProps = {
 };
 
 /**
- * 3D Goozz popover, the .gz-popover of the kit with real depth: a framed board of whatever the app puts on it,
+ * 3D popover, the .gz-popover of the kit with real depth: a framed board of whatever the app puts on it,
  * 300px wide, that pops in under the control that opens it (gz-pop), with an arrow to it, and fades out
  * (gz-fade-out) when it closes. Press the trigger again, strike Escape, or press anywhere outside it: it
  * closes, as the 2D one does.

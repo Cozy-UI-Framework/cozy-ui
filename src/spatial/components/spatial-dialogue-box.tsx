@@ -185,7 +185,7 @@ function DialogueBoard({ label, size, material, onPress, children }: { label: st
 }
 
 /**
- * 3D Goozz conversation box: one line typed out at a time, a speaker's plate and portrait, and the numbered choices
+ * 3D conversation box: one line typed out at a time, a speaker's plate and portrait, and the numbered choices
  * or a Next control under the line. A press on the board finishes a line still typing, and advances a finished one.
  */
 function SpatialDialogueBox<T = unknown>({

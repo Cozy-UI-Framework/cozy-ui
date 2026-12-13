@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-purchase-dialog",
   section: "Game kit",
   order: 92,
-  short: "3D Goozz purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
+  short: "3D purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
   card: {
     what: "The kit's purchase dialog in depth: the item, a stepper that a held press repeats, the total as price tags, the balances, and Buy.",
     props: "item, wallet, maxQuantity, onConfirm, onGetMore, status",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.",
+    "3D purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.",
   examples: [
     {
       id: "spatial-purchase-dialog-demo",

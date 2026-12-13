@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-game-shell",
   section: "Game kit",
   order: 70,
-  short: "3D Goozz game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
+  short: "3D game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
   card: {
     what: "The game's frame in depth: a stage with a HUD over it, side panels that slide in from an edge, and an overlay that bounces in.",
     props: "panels, overlay, hud, onLayersChange, onStageFocus, mobileBreakpoint",

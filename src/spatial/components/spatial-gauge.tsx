@@ -149,7 +149,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
 }
 
 /**
- * 3D Goozz circular gauge, the 2D .gz-gauge as a shallow drum: the dial painted from the same geometry,
+ * 3D circular gauge, the 2D .gz-gauge as a shallow drum: the dial painted from the same geometry,
  * a real needle turning on a hub with the kit's slow bounce, and a watch crystal over it in Liquid Glass.
  */
 function SpatialGauge({

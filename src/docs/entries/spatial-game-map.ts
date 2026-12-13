@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-game-map",
   section: "Game kit",
   order: 10,
-  short: "3D Goozz game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
+  short: "3D game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
   card: {
     what: "The kit's map in depth: regions, routes, clouds, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.",
     props: "mapWidth, mapHeight, regions, paths, markers, kinds, player, waypoint, selectedId",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz game map, the `.gz-map` of the kit as a block you orbit: water inside its 3px outline on its outline band, with the regions in their dashed colour, the clouds of what is not discovered yet and the names; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, and the flag of a waypoint. Press a pin with the pointer, a touch or a controller ray. Drag the water to pan the map and wheel over it to zoom, as the 2D map does; the search, the filter chips, the zoom controls and the place sheet are on the board.",
+    "3D game map, the `.gz-map` of the kit as a block you orbit: water inside its 3px outline on its outline band, with the regions in their dashed colour, the clouds of what is not discovered yet and the names; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, and the flag of a waypoint. Press a pin with the pointer, a touch or a controller ray. Drag the water to pan the map and wheel over it to zoom, as the 2D map does; the search, the filter chips, the zoom controls and the place sheet are on the board.",
   examples: [
     {
       id: "spatial-game-map-demo",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-tree",
   "title": "Spatial Tree",
-  "description": "3D Goozz tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
+  "description": "3D tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
   "dependencies": [
     "three",
     "@react-three/fiber"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-tooltip",
   "title": "Spatial Tooltip",
-  "description": "3D Goozz tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
+  "description": "3D tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
   "dependencies": [
     "three",
     "@react-three/fiber"

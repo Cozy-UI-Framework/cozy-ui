@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-breadcrumb",
   section: "Navigation",
   order: 10,
-  short: "3D Goozz breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
+  short: "3D breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
   card: {
     what: "The trail of links behind the current page, the kit's chevron between neighbours, wrapped as the 2D trail wraps.",
     props: "crumbs, page, label",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.",
+    "3D breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.",
   examples: [
     {
       id: "spatial-breadcrumb-demo",

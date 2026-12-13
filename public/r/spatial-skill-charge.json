@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-skill-charge",
   "title": "Spatial Skill Charge",
-  "description": "3D Goozz skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
+  "description": "3D skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
   "dependencies": [
     "three",
     "@react-three/fiber"

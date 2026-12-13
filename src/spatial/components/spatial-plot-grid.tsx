@@ -191,7 +191,7 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
 }
 
 /**
- * 3D Goozz plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
+ * 3D plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
  * item dropped on a plot is handed to onDropItem.
  */
 function SpatialPlotGrid<T = unknown>({

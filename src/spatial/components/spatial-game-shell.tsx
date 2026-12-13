@@ -97,7 +97,7 @@ export type SpatialGameShellProps = {
 };
 
 /**
- * 3D Goozz game shell: the playable stage with a HUD over it, side panels that slide in and an overlay that bounces in
+ * 3D game shell: the playable stage with a HUD over it, side panels that slide in and an overlay that bounces in
  * over a dimmed stage. Press a panel's close control, Escape (the top layer closes, and a layer that keeps Escape holds
  * it), or a press outside a dismissible layer: each one closes what it stands on.
  */

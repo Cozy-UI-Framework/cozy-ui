@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-toggle-group",
   section: "Forms",
   order: 40,
-  short: "3D Goozz toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
+  short: "3D toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
   card: {
     what: "A sunken tray of keys that stay pressed in while chosen: one choice or several, laid out from their labels.",
     props: "label, type, value, onValueChange, gap, disabled",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.",
+    "3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-toggle-group-demo",

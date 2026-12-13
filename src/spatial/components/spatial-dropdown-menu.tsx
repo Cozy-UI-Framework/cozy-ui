@@ -696,7 +696,7 @@ export type SpatialDropdownMenuProps = {
 };
 
 /**
- * 3D Goozz dropdown menu, the .gz-menu of the kit with real depth: a board of rows that pops in under the
+ * 3D dropdown menu, the .gz-menu of the kit with real depth: a board of rows that pops in under the
  * control that names it (gz-pop), with the rows a list in the board's own window. Choose a row with the pointer
  * or with Enter on its mirror item, step through them with the arrows, Home and End and the typeahead, and
  * leave with Escape or a press outside, as the 2D one does.

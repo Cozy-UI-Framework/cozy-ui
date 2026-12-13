@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-popover",
   section: "Overlays",
   order: 35,
-  short: "3D Goozz popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
+  short: "3D popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
   card: {
     what: "The kit's popover in depth: a framed board that pops in under its control, with an arrow to it.",
     props: "trigger, label, side, align, open, width",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    '3D Goozz popover, the `.gz-popover` of the kit with real depth: a framed board 300px wide on a 3px outline — under Liquid Glass a clear pane with the glass rim and no arrow — that pops in (`gz-pop`, on `--gz-motion-base`) under the control that opens it, side bottom, align centre, 8px away, with an arrow of `--gz-outline` pointing at it, and fades out (`gz-fade-out`, on `--gz-motion-fast`) when it closes. Give it the one control and what the board holds, in design px of the room its rule keeps (useSpatialFrame): the board, its place beside the trigger, its arrow, how it is read and how it moves are the floating layer\'s, from the rule. It shows all of what it holds: `.gz-popover` scrolls nothing, so the board grows as tall as its content.',
+    '3D popover, the `.gz-popover` of the kit with real depth: a framed board 300px wide on a 3px outline — under Liquid Glass a clear pane with the glass rim and no arrow — that pops in (`gz-pop`, on `--gz-motion-base`) under the control that opens it, side bottom, align centre, 8px away, with an arrow of `--gz-outline` pointing at it, and fades out (`gz-fade-out`, on `--gz-motion-fast`) when it closes. Give it the one control and what the board holds, in design px of the room its rule keeps (useSpatialFrame): the board, its place beside the trigger, its arrow, how it is read and how it moves are the floating layer\'s, from the rule. It shows all of what it holds: `.gz-popover` scrolls nothing, so the board grows as tall as its content.',
   examples: [
     {
       id: "spatial-popover-demo",

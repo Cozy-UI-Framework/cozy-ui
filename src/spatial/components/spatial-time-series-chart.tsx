@@ -333,7 +333,7 @@ function BoardFace({
 }
 
 /**
- * 3D Goozz time-series chart, the .gz-chart of the kit with real depth: a card board with the title and the
+ * 3D time-series chart, the .gz-chart of the kit with real depth: a card board with the title and the
  * legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — the grid,
  * the dashed thresholds, the lines, areas and end dots of the series, the scrubber and the 10px labels — with
  * the scrub tooltip at the plot's top right. Select a series by pressing its pill; scrub by hovering or

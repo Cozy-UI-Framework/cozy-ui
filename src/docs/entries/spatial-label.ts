@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-label",
   section: "Components",
   order: 20,
-  short: "3D Goozz anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
+  short: "3D anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
   card: {
     what: "High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.",
     props: "text, subtitle, position, facing, occlusion, selected, tone",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "High-DPI 3D Goozz anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.",
+    "High-DPI 3D anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.",
   examples: [
     {
       id: "spatial-label-demo",
@@ -46,7 +46,7 @@ import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
   props: [
     { name: "text", type: "string", default: "", description: "Primary label text rendered on the Goozz pill." },
     { name: "subtitle", type: "string", default: "", description: "Optional second line for status, value or unit telemetry." },
-    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Surface material: raised Goozz plastic pill or translucent frosted Liquid Glass capsule." },
+    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Surface material: raised Goozz UI plastic pill or translucent frosted Liquid Glass capsule." },
     { name: "position / rotation", type: "[number, number, number]", default: "[0, 0, 0]", description: "3D anchor position and fixed-mode Euler rotation." },
     { name: "facing", type: '"camera" | "fixed"', default: '"camera"', description: "Billboard toward the active camera or stay locked to rotation." },
     { name: "occlusion", type: '"depth" | "hide" | "fade"', default: '"hide"', description: "Depth-buffer occlusion, raycast hide behind spatialOccluder meshes, or fade to 22% opacity." },

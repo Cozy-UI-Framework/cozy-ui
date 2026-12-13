@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-dialog",
   section: "Overlays",
   order: 20,
-  short: "3D Goozz dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
+  short: "3D dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
   card: {
     what: "The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.",
     props: "trigger, title, description, open",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz dialog, the `.gz-dialog` of the kit with real depth: a framed board 440px wide, centred in the view, as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in (`gz-bounce-in`, on `--gz-motion-slow`) over a dimmed scene and drops away (`gz-drop-out`) when it closes. A press on the trigger opens it; the close control in its corner, Escape, or a press outside closes it. The board, its scrim, where it stands and how it is read are the floating layer's, from the rule.",
+    "3D dialog, the `.gz-dialog` of the kit with real depth: a framed board 440px wide, centred in the view, as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in (`gz-bounce-in`, on `--gz-motion-slow`) over a dimmed scene and drops away (`gz-drop-out`) when it closes. A press on the trigger opens it; the close control in its corner, Escape, or a press outside closes it. The board, its scrim, where it stands and how it is read are the floating layer's, from the rule.",
   examples: [
     {
       id: "spatial-dialog-demo",

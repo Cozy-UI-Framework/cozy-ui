@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-day-clock",
   section: "Game kit",
   order: 62,
-  short: "3D Goozz day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
+  short: "3D day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
   card: {
     what: "The kit's in-game time HUD in depth: a sky dial drawn from the 2D component's own svg, the time in big figures, and the season and weather tags.",
     props: "minutes, day, weekday, season, weather, year, variant, use24h, size, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.",
+    "3D day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.",
   examples: [{ id: "spatial-day-clock-demo", description: "The clock at dawn, with buttons that move the time forward, change the weather and the season, and a chip beside the dial." }],
   usage: `import { Canvas } from "@react-three/fiber"
 import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/goozz-ui/spatial"

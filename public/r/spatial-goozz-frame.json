@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-goozz-frame",
   "title": "Spatial Goozz Frame",
-  "description": "3D Goozz frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
+  "description": "3D frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
   "dependencies": [
     "three",
     "@react-three/fiber"

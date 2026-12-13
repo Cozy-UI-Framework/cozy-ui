@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-avatar",
   section: "Data display",
   order: 20,
-  short: "3D Goozz avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
+  short: "3D avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
   card: {
     what: "The kit's disc with real depth: a picture fitted to the circle, a fallback painted as the rule paints it, and the tilt of :hover.",
     props: "src, fallback, size",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in --gz-border-thick, standing on 4px of outline, with the picture fitted to the circle as the 2D img is (object-fit: cover). Until the picture is there, the fallback shows: the radial gem of --gz-secondary the rule paints, with the initials in --gz-secondary-text. Hovering leans the disc 6deg back and stands it 2px taller, on the rule's own transition. Under Liquid Glass the disc keeps its colour and floats on the glass token's shadow.",
+    "3D avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in --gz-border-thick, standing on 4px of outline, with the picture fitted to the circle as the 2D img is (object-fit: cover). Until the picture is there, the fallback shows: the radial gem of --gz-secondary the rule paints, with the initials in --gz-secondary-text. Hovering leans the disc 6deg back and stands it 2px taller, on the rule's own transition. Under Liquid Glass the disc keeps its colour and floats on the glass token's shadow.",
   examples: [
     {
       id: "spatial-avatar-demo",

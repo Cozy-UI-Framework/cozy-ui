@@ -104,7 +104,7 @@ function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box
 }
 
 /**
- * 3D Goozz growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
+ * 3D growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
  */
 function SpatialGrowthTimer({
   id,

@@ -176,7 +176,7 @@ export function subscribeSpatialTheme(subscriber: () => void): () => void {
   };
 }
 
-/** Reactive hook that keeps 3D Goozz Spatial meshes synchronized with the active --gz-* palette and Liquid Glass material. */
+/** Reactive hook that keeps 3D Spatial meshes synchronized with the active --gz-* palette and Liquid Glass material. */
 export function useGoozzSpatialColors(overrideMaterial?: GoozzSpatialMaterial): GoozzSpatialColors {
   const contextMaterial = React.useContext(SpatialMaterialContext);
   const palette = React.useSyncExternalStore(subscribeSpatialTheme, () => getTheme().palette, () => SERVER_PALETTE);

@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-crafting",
   section: "Game kit",
   order: 93,
-  short: "3D Goozz crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
+  short: "3D crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
   card: {
     what: "The workbench in depth: pick a recipe, see what it takes and what the player has, craft, and collect the job when its timer runs out.",
     props: "recipes, have, queue, onCraft, onCollect, onSelectedChange, categories",

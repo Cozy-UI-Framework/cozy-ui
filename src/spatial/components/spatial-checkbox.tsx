@@ -31,7 +31,7 @@ export type SpatialCheckboxProps = {
 const CHECKBOX = { side: 28, glyph: 18, wall: 3, band: 2, lip: 3, lipAlpha: 0.2, press: 0.9 } as const;
 
 /**
- * 3D Goozz checkbox, the .gz-checkbox of the kit with real depth: a well that becomes a raised success block with
+ * 3D checkbox, the .gz-checkbox of the kit with real depth: a well that becomes a raised success block with
  * the check glyph. In Liquid Glass it is a clear chip, tinted success when checked. Press it with the pointer,
  * a touch, a controller ray, or Enter and Space on its SpatialA11yMirror button.
  */

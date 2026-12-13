@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-table",
   section: "Data display",
   order: 5,
-  short: "3D Goozz table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
+  short: "3D table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
   card: {
     what: "The kit's table with real depth: the board of the rule, grey sentence-case heads, and the rows scrolling under the header while the window mounts only what it shows.",
     props: "label, columns, rows, width",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz table, the `.gz-table` of the kit with real depth: the board of `.gz-table-wrap` with a head strip 44px tall on the 2px outline rule, and the rows a window scrolls (`SpatialScroller`) while a `SpatialList` mounts only the ones it shows. A column that sorts carries the 2D sort button, cycling ascending → descending → off with its arrow swinging, shown on the active column only. The hovered and chosen tints of the rule lie over the board; a footer strip and a caption close it; a row that opens is a control of the mirror.",
+    "3D table, the `.gz-table` of the kit with real depth: the board of `.gz-table-wrap` with a head strip 44px tall on the 2px outline rule, and the rows a window scrolls (`SpatialScroller`) while a `SpatialList` mounts only the ones it shows. A column that sorts carries the 2D sort button, cycling ascending → descending → off with its arrow swinging, shown on the active column only. The hovered and chosen tints of the rule lie over the board; a footer strip and a caption close it; a row that opens is a control of the mirror.",
   examples: [
     {
       id: "spatial-table-demo",

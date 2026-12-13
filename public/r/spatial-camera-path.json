@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-camera-path",
   "title": "Spatial Camera Path",
-  "description": "3D Goozz camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
+  "description": "3D camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
   "dependencies": [
     "three",
     "@react-three/fiber"

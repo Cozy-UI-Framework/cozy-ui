@@ -31,7 +31,7 @@ export type SpatialSkeletonProps = {
 };
 
 /**
- * 3D Goozz skeleton, the .gz-skeleton of the kit with real depth: a sunken well whose sheen slides across it
+ * 3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well whose sheen slides across it
  * round after round. Under `prefers-reduced-motion` the sheen stands still.
  */
 function SpatialSkeleton({

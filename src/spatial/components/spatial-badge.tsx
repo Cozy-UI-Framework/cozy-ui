@@ -41,7 +41,7 @@ export type SpatialBadgeProps = {
 };
 
 /**
- * 3D Goozz badge, the .gz-badge of the kit with real depth: the nine variants on their faces (reward and default
+ * 3D badge, the .gz-badge of the kit with real depth: the nine variants on their faces (reward and default
  * share one), the drop of outline under the chip in plastic, and a flat tinted capsule under Liquid Glass.
  * `bounce` plays gz-bob.
  */

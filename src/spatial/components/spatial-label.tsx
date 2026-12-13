@@ -42,7 +42,7 @@ function anchor(x: number, y: number, width: number, height: number): SpatialTex
 }
 
 /**
- * 3D Goozz anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
+ * 3D anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
  * optional second line. It faces the camera or a fixed angle, and hides or fades behind scene geometry.
  */
 function SpatialLabel({

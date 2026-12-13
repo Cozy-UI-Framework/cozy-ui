@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-sheet",
   section: "Overlays",
   order: 30,
-  short: "3D Goozz sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
+  short: "3D sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
   card: {
     what: "The kit's sheet in depth: a board along an edge of the view, sliding in on gz-slide-r, -l, -t or -b.",
     props: "trigger, side, title, description, open",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz sheet, the `.gz-sheet` of the kit with real depth: a framed board along an edge of the view — 400px across from a side, running the edge's whole length, the whole width from the top or the bottom edge — that slides in (`gz-slide-r`, `-l`, `-t` or `-b`, on `--gz-motion-slow` on `--gz-motion-ease-bounce`) and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber. A press on the trigger opens it; the close control, Escape, or a press outside closes it.",
+    "3D sheet, the `.gz-sheet` of the kit with real depth: a framed board along an edge of the view — 400px across from a side, running the edge's whole length, the whole width from the top or the bottom edge — that slides in (`gz-slide-r`, `-l`, `-t` or `-b`, on `--gz-motion-slow` on `--gz-motion-ease-bounce`) and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber. A press on the trigger opens it; the close control, Escape, or a press outside closes it.",
   examples: [
     {
       id: "spatial-sheet-demo",

@@ -61,7 +61,7 @@ export type SpatialProgressProps = {
 };
 
 /**
- * 3D Goozz progress, the .gz-progress of the kit with real depth. Its fill slides to its value on
+ * 3D progress, the .gz-progress of the kit with real depth. Its fill slides to its value on
  * --gz-motion-slow with ease-bounce, the stripes roll across it, it brightens and dims (gz-glint) while it is
  * full, and while something is pending it narrows to 45% and sweeps the tube (gz-indeterminate). Under Liquid
  * Glass the tube is a strip of tinted glass and the fill wears an inner light along its top edge.

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-pagination",
   section: "Navigation",
   order: 20,
-  short: "3D Goozz pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
+  short: "3D pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
   card: {
     what: "The pages around the current one as the kit's own square buttons, a step back and forth, the dots where pages hide.",
     props: "page, pageCount, onPageChange",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz pagination, the .gz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .gz-button--icon .gz-button--sm, outline until it is the page the user is on and then the primary face — on the --gz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.",
+    "3D pagination, the .gz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .gz-button--icon .gz-button--sm, outline until it is the page the user is on and then the primary face — on the --gz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.",
   examples: [
     {
       id: "spatial-pagination-demo",

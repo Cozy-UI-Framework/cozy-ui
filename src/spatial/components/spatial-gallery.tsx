@@ -230,7 +230,7 @@ function LinePaint({
 }
 
 /**
- * 3D Goozz gallery, the .gz-gallery of the kit with real depth: the shared game board with its head and the
+ * 3D gallery, the .gz-gallery of the kit with real depth: the shared game board with its head and the
  * bag's tools over the grid of cards, a list in a window on the board from the first row, whatever the length.
  * A filter of the tabs or the search re-lays the grid; opening an entry shows the viewer in the dialog's own
  * board, stepping prev and next over what opens.

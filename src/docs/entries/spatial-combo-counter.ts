@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-combo-counter",
   section: "Game kit",
   order: 84,
-  short: "3D Goozz combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
+  short: "3D combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
   card: {
     what: "A combo badge that swells from 40% to full size on each rise of the count, in the font the rule gives it.",
     props: "count, changedAt, label, tone, showZero",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz combo counter, the .gz-combo of the kit: a raised badge that reads the label and the count (COMBO ×3), at 1.1em of the root size, in primary from three hits up and secondary below. Each time the count rises it pops from 40% to full size over a third of a second, as counterScale says from its clock. It draws nothing at zero unless you ask for it. It is a world piece: place it with position, or in a box of a surface.",
+    "3D combo counter, the .gz-combo of the kit: a raised badge that reads the label and the count (COMBO ×3), at 1.1em of the root size, in primary from three hits up and secondary below. Each time the count rises it pops from 40% to full size over a third of a second, as counterScale says from its clock. It draws nothing at zero unless you ask for it. It is a world piece: place it with position, or in a box of a surface.",
   examples: [
     {
       id: "spatial-combo-counter-demo",

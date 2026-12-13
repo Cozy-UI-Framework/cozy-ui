@@ -201,7 +201,7 @@ function DayCell<T>({
 }
 
 /**
- * 3D Goozz season calendar: a month grid of the season with today and the past days, the marks of the festivals,
+ * 3D season calendar: a month grid of the season with today and the past days, the marks of the festivals,
  * birthdays and markets, and the events of the selected day in a list.
  */
 function SpatialSeasonCalendar<T = unknown>({

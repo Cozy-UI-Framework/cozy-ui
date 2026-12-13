@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-textarea",
   section: "Forms",
   order: 61,
-  short: "3D Goozz textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
+  short: "3D textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
   card: {
     what: "A field of several lines: the text wraps, Up and Down move by lines, a wheel scrolls it when it is full.",
     props: "label, value, defaultValue, onValueChange, placeholder, invalid, disabled, width, height",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz textarea, textarea.gz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.",
+    "3D textarea, textarea.gz-input in 3D: the well of the input with several lines in it. The text wraps inside the field as a textarea wraps it, the caret moves by the lines it shows with Up and Down, Home and End, and a wheel scrolls it when it is longer than the field. Press in it and type, drag to select. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-textarea-demo",

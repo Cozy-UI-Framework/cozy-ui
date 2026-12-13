@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-button",
   section: "Components",
   order: 10,
-  short: "3D Goozz plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and GoozzSound feedback.",
+  short: "3D plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and GoozzSound feedback.",
   card: {
-    what: "3D Goozz plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional GoozzSound click.",
+    what: "3D plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional GoozzSound click.",
     props: "label, variant, position, rotation, travel, pending, disabled, onPress",
   },
   dependencies: ["three", "@react-three/fiber", "@react-three/xr"],
   description:
-    "3D Goozz plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural GoozzSound click and keyboard/screen-reader DOM mirror.",
+    "3D plastic button mesh mounted directly inside React Three Fiber and WebXR scenes. Depresses physically along its local -Z axis on press, with a generous invisible hit box, hover/focus collar, 3D pending spinner, disabled state, procedural GoozzSound click and keyboard/screen-reader DOM mirror.",
   examples: [
     {
       id: "spatial-button-demo",

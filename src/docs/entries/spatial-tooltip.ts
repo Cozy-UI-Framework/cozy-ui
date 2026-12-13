@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-tooltip",
   section: "Overlays",
   order: 40,
-  short: "3D Goozz tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
+  short: "3D tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
   card: {
     what: "The kit's tooltip in depth: a wooden tag with a real pointer, standing off what it explains.",
     props: "content, side, open, delay",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.",
+    "3D tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.",
   examples: [
     {
       id: "spatial-tooltip-demo",

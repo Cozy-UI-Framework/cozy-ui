@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-order-board",
   section: "Game kit",
   order: 94,
-  short: "3D Goozz order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
+  short: "3D order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
   card: {
     what: "The kit's order board in depth: tilted paper notes on pins, each with a countdown, the items it needs as have over need, its reward, and a Deliver button.",
     props: "orders, have, onDeliver, onDiscard, refreshAt, onRefresh, urgentBelow, title, cardSize, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz order board, the .gz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.",
+    "3D order board, the .gz-orders of the kit with real depth: each order is a note pinned to the board, tilted by its place, with the customer's portrait and the time left, the items it needs with what the player has of each (short ones in danger), its reward as price tags and item icons, and a Deliver button. A note is ready when the stock covers it, and closes with a stamp once it is delivered or runs out. The notes are rows of a list in a scroller, as many to a row as the board is wide.",
   examples: [
     {
       id: "spatial-order-board-demo",

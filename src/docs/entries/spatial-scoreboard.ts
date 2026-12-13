@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-scoreboard",
   section: "Game kit",
   order: 85,
-  short: "3D Goozz scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
+  short: "3D scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
   card: {
     what: "A score card for a game: two names in capitals and two scores between a separator, each score bumping when it changes.",
     props: "home, away, separator, live",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.",
+    "3D scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.",
   examples: [
     {
       id: "spatial-scoreboard-demo",

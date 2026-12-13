@@ -58,7 +58,7 @@ const toList = (value: string | string[] | undefined): string[] | undefined =>
   value === undefined ? undefined : Array.isArray(value) ? value : value === "" ? [] : [value];
 
 /**
- * 3D Goozz toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of segments, each a
+ * 3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of segments, each a
  * small block that sits pressed in the tray (--gz-reward) while it is the one chosen. Under Liquid Glass the
  * tray is a strip of tinted glass and a chosen segment a clear drop. Items are SpatialToggleGroupItem
  * children; the group measures their labels and lays them out.

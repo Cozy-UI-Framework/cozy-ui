@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-checkbox",
   section: "Forms",
   order: 10,
-  short: "3D Goozz checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
+  short: "3D checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
   card: {
     what: "The kit's checkbox with real depth: a well that turns into a raised success block carrying the check mark, with the kit's jelly and stamp animations.",
     props: "label, checked, defaultChecked, onCheckedChange, disabled, size",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz checkbox, the .gz-checkbox of the kit with real depth: a well in the surface that turns into a raised success block carrying the check mark. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror checkbox. Tactile plastic or Liquid Glass, coloured by the active Goozz palette.",
+    "3D checkbox, the .gz-checkbox of the kit with real depth: a well in the surface that turns into a raised success block carrying the check mark. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror checkbox. Tactile plastic or Liquid Glass, coloured by the active Goozz palette.",
   examples: [
     {
       id: "spatial-checkbox-demo",

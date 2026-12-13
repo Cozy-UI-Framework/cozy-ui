@@ -99,7 +99,7 @@ function LampPlanes({ lampBox, ringBox, spinBox, plane, ring, spin, paintLamp, p
 }
 
 /**
- * 3D Goozz status indicator, the .gz-status of the kit with real depth. Every kind keeps the shape and the
+ * 3D status indicator, the .gz-status of the kit with real depth. Every kind keeps the shape and the
  * colour of its 2D lamp — the circle of an online or idle one, the diamond of a warning, the square of an
  * error, the spinner of a pending one and the flat disc of an offline one — so states never rely on hue
  * alone. Active statuses pulse their ring round the lamp; a pending one spins.

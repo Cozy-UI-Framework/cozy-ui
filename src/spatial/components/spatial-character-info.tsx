@@ -653,7 +653,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
 }
 
 /**
- * 3D Goozz character sheet, the .gz-character of the kit with real depth: the shared game board (the surface
+ * 3D character sheet, the .gz-character of the kit with real depth: the shared game board (the surface
  * fading top to bottom, the light along its top edge, the wall and outline ring under the block), the portrait
  * on its rarity-tinted radial stage with the level chip standing out of its corner, the name, the title line
  * with the rarity chip, the xp and the bars of the sheet, the status chips, the description, the attribute

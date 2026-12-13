@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-skeleton",
   section: "Feedback",
   order: 40,
-  short: "3D Goozz skeleton: a sunken placeholder in --gz-radius-md whose sheen slides across it, round after round, on the rule's own gz-sheen.",
+  short: "3D skeleton: a sunken placeholder in --gz-radius-md whose sheen slides across it, round after round, on the rule's own gz-sheen.",
   card: {
     what: "The kit's placeholder with real depth: a sunken well and the sheen of its rule sliding across it.",
     props: "width, height, radius",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz skeleton, the .gz-skeleton of the kit with real depth: a sunken well in --gz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.",
+    "3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well in --gz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.",
   examples: [
     {
       id: "spatial-skeleton-demo",

@@ -38,7 +38,7 @@ export type SpatialAvatarProps = {
 };
 
 /**
- * 3D Goozz avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in an outline, a picture or
+ * 3D avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in an outline, a picture or
  * a pair of initials in it, and the tilt of :hover. Under Liquid Glass it keeps its colour and floats.
  */
 function SpatialAvatar({

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-gauge",
   section: "Components",
   order: 40,
-  short: "3D Goozz beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
+  short: "3D beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
   card: {
     what: "3D beveled circular dial with high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout and a spring-driven 3D needle.",
     props: "label, value, min, max, unit, zones, position, radius",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.",
+    "3D beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.",
   examples: [
     {
       id: "spatial-gauge-demo",

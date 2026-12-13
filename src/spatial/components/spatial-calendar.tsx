@@ -378,7 +378,7 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
 }
 
 /**
- * 3D Goozz calendar, the .gz-calendar of the kit with real depth: a board in the kit's surface gradient with a
+ * 3D calendar, the .gz-calendar of the kit with real depth: a board in the kit's surface gradient with a
  * head of two nav buttons and the month, over a grid of six weeks whose days are controls — chosen in single
  * or range mode, marked, disabled, today, outside the month. Pick a day with the pointer, a touch, a
  * controller ray, or Enter and Space on its SpatialA11yMirror button; the arrows step the weeks.

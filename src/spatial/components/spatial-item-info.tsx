@@ -312,7 +312,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
 }
 
 /**
- * 3D Goozz item card, the .gz-iteminfo of the kit with real depth: the rarity wash and the 4px band of it along
+ * 3D item card, the .gz-iteminfo of the kit with real depth: the rarity wash and the 4px band of it along
  * the top edge, the icon in its sunken tile, the name with its ×n, the rarity chip and the meta line, the
  * description, the stats with the +/- a compare item gives them, and the value and the actions of the foot.
  * The card grows with its content, as the 2D one does. Under Liquid Glass it is the glass board the rule makes

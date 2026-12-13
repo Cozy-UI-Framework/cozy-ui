@@ -2391,7 +2391,7 @@
       "name": "spatial-button",
       "type": "registry:ui",
       "title": "Spatial Button",
-      "description": "3D Goozz plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and GoozzSound feedback.",
+      "description": "3D plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and GoozzSound feedback.",
       "dependencies": [
         "three",
         "@react-three/fiber",
@@ -2412,7 +2412,7 @@
       "name": "spatial-label",
       "type": "registry:ui",
       "title": "Spatial Label",
-      "description": "3D Goozz anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
+      "description": "3D anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2432,7 +2432,7 @@
       "name": "spatial-panel",
       "type": "registry:ui",
       "title": "Spatial Panel",
-      "description": "3D Goozz rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
+      "description": "3D rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
       "dependencies": [
         "three",
         "@react-three/fiber",
@@ -2454,7 +2454,7 @@
       "name": "spatial-gauge",
       "type": "registry:ui",
       "title": "Spatial Gauge",
-      "description": "3D Goozz beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
+      "description": "3D beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2475,7 +2475,7 @@
       "name": "spatial-checkbox",
       "type": "registry:ui",
       "title": "Spatial Checkbox",
-      "description": "3D Goozz checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
+      "description": "3D checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2495,7 +2495,7 @@
       "name": "spatial-switch",
       "type": "registry:ui",
       "title": "Spatial Switch",
-      "description": "3D Goozz switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
+      "description": "3D switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2515,7 +2515,7 @@
       "name": "spatial-radio-group",
       "type": "registry:ui",
       "title": "Spatial Radio Group",
-      "description": "3D Goozz radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
+      "description": "3D radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2535,7 +2535,7 @@
       "name": "spatial-toggle-group",
       "type": "registry:ui",
       "title": "Spatial Toggle Group",
-      "description": "3D Goozz toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
+      "description": "3D toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2555,7 +2555,7 @@
       "name": "spatial-slider",
       "type": "registry:ui",
       "title": "Spatial Slider",
-      "description": "3D Goozz slider with real depth: a sunken track, a reward-coloured run and a jewel thumb to drag, click or step with the keyboard; pending, error and disabled states.",
+      "description": "3D slider with real depth: a sunken track, a reward-coloured run and a jewel thumb to drag, click or step with the keyboard; pending, error and disabled states.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2575,7 +2575,7 @@
       "name": "spatial-input",
       "type": "registry:ui",
       "title": "Spatial Input",
-      "description": "3D Goozz input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
+      "description": "3D input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2595,7 +2595,7 @@
       "name": "spatial-textarea",
       "type": "registry:ui",
       "title": "Spatial Textarea",
-      "description": "3D Goozz textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
+      "description": "3D textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2615,7 +2615,7 @@
       "name": "spatial-calendar",
       "type": "registry:ui",
       "title": "Spatial Calendar",
-      "description": "3D Goozz calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
+      "description": "3D calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2635,7 +2635,7 @@
       "name": "spatial-select",
       "type": "registry:ui",
       "title": "Spatial Select",
-      "description": "3D Goozz select: a trigger that presses in while its menu board of options stands under it — single or multiple choice, grouped, chosen by pointer or keyboard.",
+      "description": "3D select: a trigger that presses in while its menu board of options stands under it — single or multiple choice, grouped, chosen by pointer or keyboard.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2656,7 +2656,7 @@
       "name": "spatial-knob",
       "type": "registry:ui",
       "title": "Spatial Knob",
-      "description": "3D Goozz knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
+      "description": "3D knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2676,7 +2676,7 @@
       "name": "spatial-time-series-chart",
       "type": "registry:ui",
       "title": "Spatial Time Series Chart",
-      "description": "3D Goozz telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
+      "description": "3D telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2698,7 +2698,7 @@
       "name": "spatial-status-indicator",
       "type": "registry:ui",
       "title": "Spatial Status Indicator",
-      "description": "3D Goozz status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
+      "description": "3D status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2718,7 +2718,7 @@
       "name": "spatial-accordion",
       "type": "registry:ui",
       "title": "Spatial Accordion",
-      "description": "3D Goozz accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
+      "description": "3D accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2738,7 +2738,7 @@
       "name": "spatial-separator",
       "type": "registry:ui",
       "title": "Spatial Separator",
-      "description": "3D Goozz separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
+      "description": "3D separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2758,7 +2758,7 @@
       "name": "spatial-dialog",
       "type": "registry:ui",
       "title": "Spatial Dialog",
-      "description": "3D Goozz dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
+      "description": "3D dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2778,7 +2778,7 @@
       "name": "spatial-sheet",
       "type": "registry:ui",
       "title": "Spatial Sheet",
-      "description": "3D Goozz sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
+      "description": "3D sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2799,7 +2799,7 @@
       "name": "spatial-popover",
       "type": "registry:ui",
       "title": "Spatial Popover",
-      "description": "3D Goozz popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
+      "description": "3D popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2819,7 +2819,7 @@
       "name": "spatial-tooltip",
       "type": "registry:ui",
       "title": "Spatial Tooltip",
-      "description": "3D Goozz tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
+      "description": "3D tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2839,7 +2839,7 @@
       "name": "spatial-dropdown-menu",
       "type": "registry:ui",
       "title": "Spatial Dropdown Menu",
-      "description": "3D Goozz dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
+      "description": "3D dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2859,7 +2859,7 @@
       "name": "spatial-alert",
       "type": "registry:ui",
       "title": "Spatial Alert",
-      "description": "3D Goozz alert: an inline notice board on its 4px drop of outline, the kit's glyph in the ink its variant sets, the title and the muted line beside it.",
+      "description": "3D alert: an inline notice board on its 4px drop of outline, the kit's glyph in the ink its variant sets, the title and the muted line beside it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2879,7 +2879,7 @@
       "name": "spatial-progress",
       "type": "registry:ui",
       "title": "Spatial Progress",
-      "description": "3D Goozz progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
+      "description": "3D progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2899,7 +2899,7 @@
       "name": "spatial-skeleton",
       "type": "registry:ui",
       "title": "Spatial Skeleton",
-      "description": "3D Goozz skeleton: a sunken placeholder in --gz-radius-md whose sheen slides across it, round after round, on the rule's own gz-sheen.",
+      "description": "3D skeleton: a sunken placeholder in --gz-radius-md whose sheen slides across it, round after round, on the rule's own gz-sheen.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2919,7 +2919,7 @@
       "name": "spatial-toaster",
       "type": "registry:ui",
       "title": "Spatial Toaster",
-      "description": "3D Goozz toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's gz-pop.",
+      "description": "3D toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's gz-pop.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2939,7 +2939,7 @@
       "name": "spatial-table",
       "type": "registry:ui",
       "title": "Spatial Table",
-      "description": "3D Goozz table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
+      "description": "3D table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2959,7 +2959,7 @@
       "name": "spatial-data-table",
       "type": "registry:ui",
       "title": "Spatial Data Table",
-      "description": "3D Goozz data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
+      "description": "3D data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -2987,7 +2987,7 @@
       "name": "spatial-badge",
       "type": "registry:ui",
       "title": "Spatial Badge",
-      "description": "3D Goozz badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
+      "description": "3D badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3007,7 +3007,7 @@
       "name": "spatial-avatar",
       "type": "registry:ui",
       "title": "Spatial Avatar",
-      "description": "3D Goozz avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
+      "description": "3D avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3027,7 +3027,7 @@
       "name": "spatial-breadcrumb",
       "type": "registry:ui",
       "title": "Spatial Breadcrumb",
-      "description": "3D Goozz breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
+      "description": "3D breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3047,7 +3047,7 @@
       "name": "spatial-pagination",
       "type": "registry:ui",
       "title": "Spatial Pagination",
-      "description": "3D Goozz pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
+      "description": "3D pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3068,7 +3068,7 @@
       "name": "spatial-tabs",
       "type": "registry:ui",
       "title": "Spatial Tabs",
-      "description": "3D Goozz tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on gz-rise; the row scrolls and hides its scrollbar.",
+      "description": "3D tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on gz-rise; the row scrolls and hides its scrollbar.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3088,7 +3088,7 @@
       "name": "spatial-display-text",
       "type": "registry:ui",
       "title": "Spatial Display Text",
-      "description": "3D Goozz display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
+      "description": "3D display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3108,7 +3108,7 @@
       "name": "spatial-goozz-frame",
       "type": "registry:ui",
       "title": "Spatial Goozz Frame",
-      "description": "3D Goozz frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
+      "description": "3D frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3128,7 +3128,7 @@
       "name": "spatial-game-map",
       "type": "registry:ui",
       "title": "Spatial Game Map",
-      "description": "3D Goozz game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
+      "description": "3D game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3152,7 +3152,7 @@
       "name": "spatial-item-info",
       "type": "registry:ui",
       "title": "Spatial Item Info",
-      "description": "3D Goozz item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
+      "description": "3D item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3174,7 +3174,7 @@
       "name": "spatial-character-info",
       "type": "registry:ui",
       "title": "Spatial Character Info",
-      "description": "3D Goozz character sheet: the portrait on its rarity stage, the level chip, the bars, the status chips, the attributes and their +/-, the equipment slots.",
+      "description": "3D character sheet: the portrait on its rarity stage, the level chip, the bars, the status chips, the attributes and their +/-, the equipment slots.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3198,7 +3198,7 @@
       "name": "spatial-perk-picker",
       "type": "registry:ui",
       "title": "Spatial Perk Picker",
-      "description": "3D Goozz perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
+      "description": "3D perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3219,7 +3219,7 @@
       "name": "spatial-skill-tree",
       "type": "registry:ui",
       "title": "Spatial Skill Tree",
-      "description": "3D Goozz skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
+      "description": "3D skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3240,7 +3240,7 @@
       "name": "spatial-buff-bar",
       "type": "registry:ui",
       "title": "Spatial Buff Bar",
-      "description": "3D Goozz buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
+      "description": "3D buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3261,7 +3261,7 @@
       "name": "spatial-inventory",
       "type": "registry:ui",
       "title": "Spatial Inventory",
-      "description": "3D Goozz inventory: the shared game board with its head and tools — title and capacity, category tabs, search, sorts — over a grid of .gz-slot tiles with items that drag, swap and merge, and each item's own card beside it.",
+      "description": "3D inventory: the shared game board with its head and tools — title and capacity, category tabs, search, sorts — over a grid of .gz-slot tiles with items that drag, swap and merge, and each item's own card beside it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3331,7 +3331,7 @@
       "name": "spatial-quest-log",
       "type": "registry:ui",
       "title": "Spatial Quest Log",
-      "description": "3D Goozz quest log: the journal of quests, Active and Completed, with each quest's objectives, rewards, time left and its claim, track and abandon.",
+      "description": "3D quest log: the journal of quests, Active and Completed, with each quest's objectives, rewards, time left and its claim, track and abandon.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3355,7 +3355,7 @@
       "name": "spatial-achievements",
       "type": "registry:ui",
       "title": "Spatial Achievements",
-      "description": "3D Goozz achievements: the game's badges, how many are unlocked and their points, a filter, and the details of the badge picked.",
+      "description": "3D achievements: the game's badges, how many are unlocked and their points, a filter, and the details of the badge picked.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3377,7 +3377,7 @@
       "name": "spatial-daily-reward",
       "type": "registry:ui",
       "title": "Spatial Daily Reward",
-      "description": "3D Goozz daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
+      "description": "3D daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3399,7 +3399,7 @@
       "name": "spatial-plot-grid",
       "type": "registry:ui",
       "title": "Spatial Plot Grid",
-      "description": "3D Goozz plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
+      "description": "3D plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3420,7 +3420,7 @@
       "name": "spatial-growth-timer",
       "type": "registry:ui",
       "title": "Spatial Growth Timer",
-      "description": "3D Goozz growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
+      "description": "3D growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3443,7 +3443,7 @@
       "name": "spatial-day-clock",
       "type": "registry:ui",
       "title": "Spatial Day Clock",
-      "description": "3D Goozz day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
+      "description": "3D day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3464,7 +3464,7 @@
       "name": "spatial-season-calendar",
       "type": "registry:ui",
       "title": "Spatial Season Calendar",
-      "description": "3D Goozz season calendar: the month grid of a season, with today, the past days, the festivals and birthdays marked, and the events of the day in a list.",
+      "description": "3D season calendar: the month grid of a season, with today, the past days, the festivals and birthdays marked, and the events of the day in a list.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3485,7 +3485,7 @@
       "name": "spatial-game-shell",
       "type": "registry:ui",
       "title": "Spatial Game Shell",
-      "description": "3D Goozz game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
+      "description": "3D game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3506,7 +3506,7 @@
       "name": "spatial-dialogue-box",
       "type": "registry:ui",
       "title": "Spatial Dialogue Box",
-      "description": "3D Goozz conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
+      "description": "3D conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3527,7 +3527,7 @@
       "name": "spatial-reward-reveal",
       "type": "registry:ui",
       "title": "Spatial Reward Reveal",
-      "description": "3D Goozz reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
+      "description": "3D reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3549,7 +3549,7 @@
       "name": "spatial-game-menu",
       "type": "registry:ui",
       "title": "Spatial Game Menu",
-      "description": "3D Goozz pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
+      "description": "3D pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3576,7 +3576,7 @@
       "name": "spatial-game-moments",
       "type": "registry:ui",
       "title": "Spatial Game Moments",
-      "description": "3D Goozz game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
+      "description": "3D game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3596,7 +3596,7 @@
       "name": "spatial-cut-in",
       "type": "registry:ui",
       "title": "Spatial Cut In",
-      "description": "3D Goozz cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
+      "description": "3D cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3617,7 +3617,7 @@
       "name": "spatial-skill-charge",
       "type": "registry:ui",
       "title": "Spatial Skill Charge",
-      "description": "3D Goozz skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
+      "description": "3D skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3641,7 +3641,7 @@
       "name": "spatial-victory-banner",
       "type": "registry:ui",
       "title": "Spatial Victory Banner",
-      "description": "3D Goozz victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
+      "description": "3D victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3662,7 +3662,7 @@
       "name": "spatial-combo-counter",
       "type": "registry:ui",
       "title": "Spatial Combo Counter",
-      "description": "3D Goozz combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
+      "description": "3D combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3683,7 +3683,7 @@
       "name": "spatial-scoreboard",
       "type": "registry:ui",
       "title": "Spatial Scoreboard",
-      "description": "3D Goozz scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
+      "description": "3D scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3703,7 +3703,7 @@
       "name": "spatial-character-portrait",
       "type": "registry:ui",
       "title": "Spatial Character Portrait",
-      "description": "3D Goozz character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
+      "description": "3D character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3724,7 +3724,7 @@
       "name": "spatial-speed-lines",
       "type": "registry:ui",
       "title": "Spatial Speed Lines",
-      "description": "3D Goozz speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
+      "description": "3D speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3744,7 +3744,7 @@
       "name": "spatial-screen-flash",
       "type": "registry:ui",
       "title": "Spatial Screen Flash",
-      "description": "3D Goozz screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
+      "description": "3D screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3764,7 +3764,7 @@
       "name": "spatial-currency-bar",
       "type": "registry:ui",
       "title": "Spatial Currency Bar",
-      "description": "3D Goozz wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
+      "description": "3D wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3785,7 +3785,7 @@
       "name": "spatial-shop",
       "type": "registry:ui",
       "title": "Spatial Shop",
-      "description": "3D Goozz shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
+      "description": "3D shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3808,7 +3808,7 @@
       "name": "spatial-purchase-dialog",
       "type": "registry:ui",
       "title": "Spatial Purchase Dialog",
-      "description": "3D Goozz purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
+      "description": "3D purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3831,7 +3831,7 @@
       "name": "spatial-crafting",
       "type": "registry:ui",
       "title": "Spatial Crafting",
-      "description": "3D Goozz crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
+      "description": "3D crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3854,7 +3854,7 @@
       "name": "spatial-order-board",
       "type": "registry:ui",
       "title": "Spatial Order Board",
-      "description": "3D Goozz order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
+      "description": "3D order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3876,7 +3876,7 @@
       "name": "spatial-leaderboard",
       "type": "registry:ui",
       "title": "Spatial Leaderboard",
-      "description": "3D Goozz leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
+      "description": "3D leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3898,7 +3898,7 @@
       "name": "spatial-tree",
       "type": "registry:ui",
       "title": "Spatial Tree",
-      "description": "3D Goozz tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
+      "description": "3D tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
       "dependencies": [
         "three",
         "@react-three/fiber"
@@ -3918,7 +3918,7 @@
       "name": "spatial-camera-path",
       "type": "registry:ui",
       "title": "Spatial Camera Path",
-      "description": "3D Goozz camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
+      "description": "3D camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
       "dependencies": [
         "three",
         "@react-three/fiber"

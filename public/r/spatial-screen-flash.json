@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-screen-flash",
   "title": "Spatial Screen Flash",
-  "description": "3D Goozz screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
+  "description": "3D screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
   "dependencies": [
     "three",
     "@react-three/fiber"

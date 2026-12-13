@@ -60,7 +60,7 @@ function PortraitNote({ id, label }: { id: string; label: string }) {
 }
 
 /**
- * 3D Goozz character portrait: the kit's toy face with its moods and toppers, framed or bare.
+ * 3D character portrait: the kit's toy face with its moods and toppers, framed or bare.
  */
 function SpatialCharacterPortrait({
   id,

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-daily-reward",
   "title": "Spatial Daily Reward",
-  "description": "3D Goozz daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
+  "description": "3D daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
   "dependencies": [
     "three",
     "@react-three/fiber"

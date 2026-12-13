@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-status-indicator",
   section: "Simulation & controls",
   order: 20,
-  short: "3D Goozz status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
+  short: "3D status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
   card: {
     what: "The kit's status lamp with real depth: a glowing jewel in the shape its kind draws, on the pill of the kit.",
     props: "status, label, variant, pulse, selected",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz status indicator, the `.gz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`gz-status-ring`); a pending one spins. It reads to screen readers as `role=\"status\"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.",
+    "3D status indicator, the `.gz-status` of the kit with real depth: a jewel lamp — circle, diamond, square, spinner or flat disc by kind — beside its label, in the framed pill or as a bare row or dot. The lamp is painted from its rule and the pill is the kit's raised block. Active statuses pulse their ring out of the lamp (`gz-status-ring`); a pending one spins. It reads to screen readers as `role=\"status\"` on its SpatialA11yMirror. Under Liquid Glass the pill is a strip of tinted glass.",
   examples: [
     {
       id: "spatial-status-indicator-demo",

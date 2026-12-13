@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-combo-counter",
   "title": "Spatial Combo Counter",
-  "description": "3D Goozz combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
+  "description": "3D combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
   "dependencies": [
     "three",
     "@react-three/fiber"

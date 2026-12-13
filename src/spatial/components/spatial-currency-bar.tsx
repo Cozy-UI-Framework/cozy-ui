@@ -142,7 +142,7 @@ function SelectableChip(props: ChipProps & { shown: number; deltas: CurrencyDelt
 }
 
 /**
- * 3D Goozz wallet bar, the .gz-currency-bar of the kit with real depth: a chip for each currency with its icon and a
+ * 3D wallet bar, the .gz-currency-bar of the kit with real depth: a chip for each currency with its icon and a
  * heavy amount that counts to its new value, optional caps with a thin bar, a "+" button, a delta that rises off the
  * chip, and a "not enough" shake. A chip is as wide as its final amount; the count runs inside it.
  */

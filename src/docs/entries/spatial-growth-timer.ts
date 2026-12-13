@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-growth-timer",
   section: "Game kit",
   order: 61,
-  short: "3D Goozz growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
+  short: "3D growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
   card: {
     what: "The kit's countdown in depth: a ring that runs round as the time passes, a bar, or a chip, each with its time and a speed-up at a price.",
     props: "startedAt, endsAt, variant, size, paused, label, icon, format, onComplete, speedUp, onSpeedUp, wallet, currencies",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says \"Ready!\" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.",
+    "3D growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says \"Ready!\" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.",
   examples: [{ id: "spatial-growth-timer-demo", description: "Three timers: a ring, a bar and a chip. Press a speed-up to finish one early, pause the ring, and see that a speed-up the wallet cannot cover is disabled." }],
   usage: `import { Canvas } from "@react-three/fiber"
 import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/goozz-ui/spatial"

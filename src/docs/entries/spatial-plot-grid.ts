@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-plot-grid",
   section: "Game kit",
   order: 60,
-  short: "3D Goozz plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
+  short: "3D plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
   card: {
     what: "The farm plots in depth: tiles in their states, crops at their stages, items dropped on a plot and strokes painted across them.",
     props: "tiles, columns, tool, onTileAction, onTilesAction, onDropItem, onTileReady",

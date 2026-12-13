@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-accordion",
   section: "Layout",
   order: 5,
-  short: "3D Goozz accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
+  short: "3D accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
   card: {
     what: "The kit's accordion with real depth: rows that open alone (or each on its own), the open one's content unfolding while the rows below follow the fold, and the chevron turning down to up.",
     props: "items, type, collapsible, value",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz accordion, the `.gz-accordion` of the kit with real depth: rows stacked `--gz-space-3` apart on their 4px walls, each a board in `--gz-border-thick` and `--gz-radius-lg` with its trigger strip at the top and its content below. The open row's content unfolds on the rule's own `gz-unfold` and `gz-fold`, the rows below standing where the fold has reached, and the chevron turns from down to up on the rule's own transition. Single or multiple, collapsible or not, as Radix's root is.",
+    "3D accordion, the `.gz-accordion` of the kit with real depth: rows stacked `--gz-space-3` apart on their 4px walls, each a board in `--gz-border-thick` and `--gz-radius-lg` with its trigger strip at the top and its content below. The open row's content unfolds on the rule's own `gz-unfold` and `gz-fold`, the rows below standing where the fold has reached, and the chevron turns from down to up on the rule's own transition. Single or multiple, collapsible or not, as Radix's root is.",
   examples: [
     {
       id: "spatial-accordion-demo",

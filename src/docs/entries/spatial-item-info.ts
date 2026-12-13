@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-item-info",
   section: "Game kit",
   order: 20,
-  short: "3D Goozz item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
+  short: "3D item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
   card: {
     what: "The kit's item card in depth: three variants, five rarities, the +/- of a compare item, and the actions of the foot.",
     props: "item, compareTo, variant, rarities, width",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz item card, the `.gz-iteminfo` of the kit: the rarity wash fading into the surface under a 4px band of rarity, the icon in its sunken tile, the name with the ×n of a stack, the rarity chip and meta line, the sunken block of stats with the +/- the compare item gives them, and in the foot the value and the item's actions. `card` grows with its content, `compact` is the 260px card a tooltip shows, `panel` fills its container. Under Liquid Glass every variant is the glass board the rule makes of it.",
+    "3D item card, the `.gz-iteminfo` of the kit: the rarity wash fading into the surface under a 4px band of rarity, the icon in its sunken tile, the name with the ×n of a stack, the rarity chip and meta line, the sunken block of stats with the +/- the compare item gives them, and in the foot the value and the item's actions. `card` grows with its content, `compact` is the 260px card a tooltip shows, `panel` fills its container. Under Liquid Glass every variant is the glass board the rule makes of it.",
   examples: [
     {
       id: "spatial-item-info-demo",

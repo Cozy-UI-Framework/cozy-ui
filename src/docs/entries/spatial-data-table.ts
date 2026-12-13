@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-data-table",
   section: "Data display",
   order: 6,
-  short: "3D Goozz data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
+  short: "3D data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
   card: {
     what: "The full list screen with real depth: sortable heads, search and facets, row selection with bulk actions, paging, and honest loading, empty and error states.",
     props: "label, columns, data, facets, bulkActions",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz data table, the `.gz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `gz-rise`. The pager: the range, Rows per page, the page and the four steps.",
+    "3D data table, the `.gz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `gz-rise`. The pager: the range, Rows per page, the page and the four steps.",
   examples: [
     {
       id: "spatial-data-table-demo",

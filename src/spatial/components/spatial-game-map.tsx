@@ -508,7 +508,7 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
 }
 
 /**
- * 3D Goozz game map, the .gz-map of the kit as a block you orbit: the water in a 3px outline, the regions in
+ * 3D game map, the .gz-map of the kit as a block you orbit: the water in a 3px outline, the regions in
  * their dashed colour, the routes in theirs, the clouds over what is not discovered yet and the names over all
  * of it, each with its halo of --gz-map-halo, an undiscovered one in the locked pill of clouds; and on it the
  * pins of the places with their labels, the bubbles the close pins gather into, the player with its ping ring

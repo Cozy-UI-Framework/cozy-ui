@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-knob",
   section: "Simulation & controls",
   order: 10,
-  short: "3D Goozz knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
+  short: "3D knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
   card: {
     what: "The kit's rotary dial with real depth: a cap that turns from -135° to 135° over the arc it paints.",
     props: "label, value, min, max, step, ticks, size, tone, pending, error, disabled",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz knob, the `.gz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.",
+    "3D knob, the `.gz-knob` of the kit with real depth: a jewel cap on a 5px wall inside a 3px outline band, turning from 135 degrees left of the top, through the top, to 135 degrees right of it. Its ring, arc and ticks are painted where the 2D one draws them. Drag the dial up and down (Shift holds a fine one), wheel it, or step it by key on its SpatialA11yMirror slider. An invalid knob shakes and turns its arc to danger; a pending one spins; a disabled one dims.",
   examples: [
     {
       id: "spatial-knob-demo",

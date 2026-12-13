@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-reward-reveal",
   "title": "Spatial Reward Reveal",
-  "description": "3D Goozz reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
+  "description": "3D reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
   "dependencies": [
     "three",
     "@react-three/fiber"

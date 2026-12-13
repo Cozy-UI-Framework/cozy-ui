@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-dialogue-box",
   section: "Game kit",
   order: 71,
-  short: "3D Goozz conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
+  short: "3D conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
   card: {
     what: "The NPC conversation box in depth: a typed line, a speaker's plate and portrait, and numbered choices.",
     props: "line, speed, onAdvance, onChoose, onSkip, size, keys",

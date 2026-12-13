@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-camera-path",
   section: "Props & camera",
   order: 30,
-  short: "3D Goozz camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
+  short: "3D camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
   card: {
     what: "A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.",
     props: "keys, t, shakes, portrait, loop, enabled",

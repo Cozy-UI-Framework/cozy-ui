@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-separator",
   section: "Layout",
   order: 10,
-  short: "3D Goozz separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
+  short: "3D separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
   card: {
     what: "The kit's groove with real depth: 2px of --gz-outline-soft and the light line its rule throws beside it.",
     props: "orientation, length",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz separator, the .gz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --gz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.",
+    "3D separator, the .gz-separator of the kit with real depth: a flat groove 2px thick, painted with the words of its rule — --gz-outline-soft in plastic, a strip of tinted glass under Liquid Glass — and the light line its box-shadow throws beside it, drawn on a plane just behind the piece. It runs across, or down. Decorative, as the 2D one is by default.",
   examples: [
     {
       id: "spatial-separator-demo",

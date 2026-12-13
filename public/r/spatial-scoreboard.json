@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-scoreboard",
   "title": "Spatial Scoreboard",
-  "description": "3D Goozz scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
+  "description": "3D scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
   "dependencies": [
     "three",
     "@react-three/fiber"

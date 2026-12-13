@@ -178,7 +178,7 @@ export type SpatialDialogProps = {
 };
 
 /**
- * 3D Goozz dialog, the .gz-dialog of the kit with real depth: a framed board centred in the view, 440px wide,
+ * 3D dialog, the .gz-dialog of the kit with real depth: a framed board centred in the view, 440px wide,
  * as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in over a
  * dimmed scene. Press the trigger, the close control in its corner, Escape, or anywhere outside it: it closes.
  */

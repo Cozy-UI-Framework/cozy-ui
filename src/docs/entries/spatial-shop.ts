@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-shop",
   section: "Game kit",
   order: 91,
-  short: "3D Goozz shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
+  short: "3D shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
   card: {
     what: "The kit's shop in depth: tabs for the categories, a grid of cards to buy, and a price that goes red when the wallet cannot cover it.",
     props: "items, wallet, currencies, categories, category, onBuy, onSelect, title, cardSize, columns, lowStock, sort, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.",
+    "3D shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.",
   examples: [{ id: "spatial-shop-demo", description: "Four things for sale in two categories. Switch the tab, buy the lantern, try the teapot the wallet cannot cover, and take the free daily gift." }],
   usage: `import { Canvas } from "@react-three/fiber"
 import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@0xtrou/goozz-ui/spatial"

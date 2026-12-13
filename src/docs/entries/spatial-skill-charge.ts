@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-skill-charge",
   section: "Game kit",
   order: 82,
-  short: "3D Goozz skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
+  short: "3D skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
   card: {
     what: "A special-move panel: an iris over a reward wash with speed lines, the move's name, and a power bar that fills to 100% while the panel shakes.",
     props: "name, portrait, to, from, until, nameAt, label",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz skill charge, the .gz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.",
+    "3D skill charge, the .gz-charge of the kit: a full panel for a special move. An iris opens over the rule's radial wash (reward at the centre, primary at the rim), with radial speed lines; the portrait, the name in display text and a power bar with its labels fill in the stage. The bar fills from `from` to `to`, the panel shakes harder as it nears full, and the name pops in at `nameAt`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.",
   examples: [
     {
       id: "spatial-skill-charge-demo",

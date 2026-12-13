@@ -199,7 +199,7 @@ function PanelRise({ take, children }: { take: string; children: React.ReactNode
 }
 
 /**
- * 3D Goozz tabs, the .gz-tabs of the kit with real depth: a sunken tray of triggers, the one indicator of the
+ * 3D tabs, the .gz-tabs of the kit with real depth: a sunken tray of triggers, the one indicator of the
  * rule sliding beneath the active one, and the panel of each tab rising in as it takes its turn. Press a
  * trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow
  * keys move inside it.

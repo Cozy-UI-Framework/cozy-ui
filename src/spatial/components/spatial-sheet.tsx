@@ -69,7 +69,7 @@ export type SpatialSheetProps = {
 };
 
 /**
- * 3D Goozz sheet, the .gz-sheet of the kit with real depth: a framed board along an edge of the view — 400px
+ * 3D sheet, the .gz-sheet of the kit with real depth: a framed board along an edge of the view — 400px
  * across from a side, the whole width from the top or the bottom edge — that slides in on its springy settle
  * and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber.
  * Press the trigger, the close control in its corner, Escape, or anywhere outside it: it closes.

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-toaster",
   "title": "Spatial Toaster",
-  "description": "3D Goozz toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's gz-pop.",
+  "description": "3D toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's gz-pop.",
   "dependencies": [
     "three",
     "@react-three/fiber"

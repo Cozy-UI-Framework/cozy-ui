@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-game-moments",
   section: "Game kit",
   order: 80,
-  short: "3D Goozz game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
+  short: "3D game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
   card: {
     what: "One clock for a whole game moment: cut-ins, a skill charge, a flash, a combo and a victory banner, drawn at one time.",
     props: "time, children, distance, scale",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.",
+    "3D game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.",
   examples: [
     {
       id: "spatial-game-moments-demo",

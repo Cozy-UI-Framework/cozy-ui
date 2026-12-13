@@ -49,7 +49,7 @@ export type SpatialSliderProps = {
 const SLIDER = { width: 384, height: 44, track: 16, thumb: 32, wall: 4, lip: 4, invalidAlpha: 0.25 } as const;
 
 /**
- * 3D Goozz slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
+ * 3D slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
  * its thumb, a round jewel standing on its outline wall. Drag the thumb or the track with the pointer, a touch
  * or a controller ray; the keyboard drives it on its SpatialA11yMirror slider (arrows, Page Up and Down, Home
  * and End). Under Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.

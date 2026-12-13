@@ -107,7 +107,7 @@ function BreadcrumbPage({ id, label, box }: { id: string; label: string; box?: S
 }
 
 /**
- * 3D Goozz breadcrumb, the .gz-breadcrumb of the kit with real depth: the trail of links behind the page,
+ * 3D breadcrumb, the .gz-breadcrumb of the kit with real depth: the trail of links behind the page,
  * the kit's chevron between neighbours, wrapped whole pieces when its room is narrow.
  */
 function SpatialBreadcrumb({

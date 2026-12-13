@@ -138,7 +138,7 @@ function footerHeight(tokens: SpatialTokens, children: React.ReactNode): number 
 }
 
 /**
- * 3D Goozz panel, the .gz-card of the kit with real depth: a title, an optional description and up to four rows
+ * 3D panel, the .gz-card of the kit with real depth: a title, an optional description and up to four rows
  * of a label with its value, set at kit sizes in tactile plastic or Liquid Glass. Children (3D controls)
  * mount on its face above the bottom padding.
  */
@@ -241,7 +241,7 @@ function PanelBody({
         name={panelId}
         userData={{ spatialAnchor: anchor }}
       >
-        {/* Solid 3D Goozz housing (.gz-card) or frosted Liquid Glass slab, with real depth occlusion. */}
+        {/* Solid 3D housing (.gz-card) or frosted Liquid Glass slab, with real depth occlusion. */}
         <SpatialSurface
           size={[w, h]}
           tone="surface"

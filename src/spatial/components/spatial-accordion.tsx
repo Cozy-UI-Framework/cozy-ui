@@ -254,7 +254,7 @@ export type SpatialAccordionProps = {
 };
 
 /**
- * 3D Goozz accordion, the .gz-accordion of the kit with real depth: the rows stacked on their 4px walls, the open
+ * 3D accordion, the .gz-accordion of the kit with real depth: the rows stacked on their 4px walls, the open
  * row's content unfolding on the rule's own motion while its chevron flips with a bounce. Press a trigger with
  * the pointer or Enter on its mirror item, and step through them with the arrows, Home and End.
  */

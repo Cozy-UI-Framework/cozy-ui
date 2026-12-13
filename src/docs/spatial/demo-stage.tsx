@@ -427,7 +427,7 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
                 {children}
               </SpatialDemoCanvas>
             ) : (
-              <div className="grid h-full place-items-center text-sm text-[var(--gz-text-muted)]">Loading 3D Goozz Spatial scene…</div>
+              <div className="grid h-full place-items-center text-sm text-[var(--gz-text-muted)]">Loading 3D Spatial scene…</div>
             )}
           </div>
           <SpatialA11yMirror />

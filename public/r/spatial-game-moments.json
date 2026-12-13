@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-game-moments",
   "title": "Spatial Game Moments",
-  "description": "3D Goozz game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
+  "description": "3D game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
   "dependencies": [
     "three",
     "@react-three/fiber"

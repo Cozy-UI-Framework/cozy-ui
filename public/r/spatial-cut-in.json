@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-cut-in",
   "title": "Spatial Cut In",
-  "description": "3D Goozz cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
+  "description": "3D cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
   "dependencies": [
     "three",
     "@react-three/fiber"

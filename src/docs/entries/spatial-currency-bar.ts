@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-currency-bar",
   section: "Game kit",
   order: 90,
-  short: "3D Goozz wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
+  short: "3D wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
   card: {
     what: "The kit's wallet in depth: sunken pill chips on a 3px drop, the amount counting up while a delta pill rises off the chip.",
     props: "wallet, currencies, caps, onAdd, onCurrencySelect, highlight, compact, size, orientation, maxWidth",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows \"35 / 60\" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for \"not enough\". It reads to screen readers as a status that says each amount.",
+    "3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows \"35 / 60\" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for \"not enough\". It reads to screen readers as a status that says each amount.",
   examples: [
     {
       id: "spatial-currency-bar-demo",

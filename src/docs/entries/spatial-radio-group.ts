@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-radio-group",
   section: "Forms",
   order: 30,
-  short: "3D Goozz radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
+  short: "3D radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
   card: {
     what: "Round wells in a row or a column, the chosen one holding the success jewel. One keyboard tab stop with arrow keys.",
     props: "label, value, onValueChange, orientation, gap, disabled",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Goozz radio group, the .gz-radio-group of the kit with real depth: round wells in a row or a column, one of which holds the success jewel. Press an option with the pointer, a touch or a controller ray; on the keyboard it is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.",
+    "3D radio group, the .gz-radio-group of the kit with real depth: round wells in a row or a column, one of which holds the success jewel. Press an option with the pointer, a touch or a controller ray; on the keyboard it is one tab stop whose arrow keys move inside it. Tactile plastic or Liquid Glass.",
   examples: [
     {
       id: "spatial-radio-group-demo",

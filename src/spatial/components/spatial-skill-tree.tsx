@@ -764,7 +764,7 @@ export type SpatialSkillTreeProps<T = unknown> = {
 };
 
 /**
- * 3D Goozz skill tree: a bar of points, the branches and Reset all; a stage of nodes and their lines, panned by a drag and
+ * 3D skill tree: a bar of points, the branches and Reset all; a stage of nodes and their lines, panned by a drag and
  * zoomed about the pointer; and the details of the chosen node, beside the stage on a wide tree and under it on a narrow one.
  */
 function SpatialSkillTree<T = unknown>({

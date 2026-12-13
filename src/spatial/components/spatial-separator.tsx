@@ -31,7 +31,7 @@ export type SpatialSeparatorProps = {
 };
 
 /**
- * 3D Goozz separator, the .gz-separator of the kit with real depth: a groove of --gz-outline-soft with the light
+ * 3D separator, the .gz-separator of the kit with real depth: a groove of --gz-outline-soft with the light
  * line of its box-shadow, or a strip of tinted glass under Liquid Glass.
  */
 function SpatialSeparator({
