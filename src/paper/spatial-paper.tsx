@@ -18,6 +18,7 @@ import { PAPER } from "./color";
 import { paintWaxTile } from "./grain";
 import type { PaperMotion, RGB } from "./types";
 import { land, lineColor, resolveStyle } from "./spatial-paper-math";
+import { bakeTextMask, MASK_FAR_MAX } from "./spatial-paper-mask";
 import { prefersReducedMotion } from "../spatial/material";
 import { useCozySpatialColors } from "../spatial/theme";
 import { SPATIAL_TOKEN_DEFAULTS } from "../spatial/tokens";
@@ -33,7 +34,11 @@ export type PaperifyOptions = {
   tint?: RGB | null;
   tintAmount?: number;
   outline?: RGB | null;
+  /** "full" (default) finds text and icons on painted faces and blends the tile on three axes; "fast" skips the text search
+   *  (painted faces are pencilled whole) and takes one planar tile sample */
+  quality?: PaperQuality;
 };
+export type PaperQuality = "full" | "fast";
 
 export type SpatialPaperProps = {
   /** metres per pencil tile on a surface */
@@ -52,6 +57,8 @@ export type SpatialPaperProps = {
   speed?: number;
   /** fixed drawing point 0..1 (docs and screenshots): every piece is drawn to this point, no animation */
   progress?: number;
+  /** "full" (default) or "fast": no text detection on painted faces and one planar tile sample, for weak GPUs */
+  quality?: PaperQuality;
   /** re-skin on or off; default: on when the material is paper (useCozySpatialColors().isPaper) */
   active?: boolean;
   children?: React.ReactNode;
@@ -86,18 +93,60 @@ function seeThrough(img: (CanvasImageSource & { width?: number; height?: number 
     let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 128) clear++; return clear > d.length / 4 * 0.5;   // mostly clear: a label plane (a round face in a square canvas is ~21% clear)
   } catch { return false; }
 }
+/** The baked text mask of a painted canvas: two textures sampled once per fragment (see spatial-paper-mask.ts). One per source texture,
+ *  re-baked when the canvas is repainted (texture.version changes), disposed with the source. */
+type MaskEntry = { version: number; w: number; h: number; mask: THREE.DataTexture; near: THREE.DataTexture };
+const masks = new WeakMap<THREE.Texture, MaskEntry>();
+let scratch: HTMLCanvasElement | null = null;
+let blank: { mask: THREE.DataTexture; near: THREE.DataTexture } | null = null;
+function blankMask() {   // no text anywhere: the painted face is pencilled whole
+  if (!blank) {
+    const mask = new THREE.DataTexture(new Uint8Array(4), 1, 1, THREE.RGBAFormat), near = new THREE.DataTexture(new Uint8Array(1), 1, 1, THREE.RedFormat);
+    near.unpackAlignment = 1; mask.needsUpdate = near.needsUpdate = true; blank = { mask, near };
+  }
+  return blank;
+}
+function makeMaskTextures(src: THREE.Texture, b: { w: number; h: number; rgba: Uint8Array; near: Uint8Array }) {
+  const mask = new THREE.DataTexture(b.rgba, b.w, b.h, THREE.RGBAFormat), near = new THREE.DataTexture(b.near, b.w, b.h, THREE.RedFormat);
+  for (const t of [mask, near]) { t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; }
+  mask.colorSpace = src.colorSpace;
+  return { mask, near };
+}
+/** the mask for this source texture, baked now if the canvas changed since the last time; the shared blank when it cannot be read */
+function maskFor(src: THREE.Texture): { mask: THREE.DataTexture; near: THREE.DataTexture } {
+  const old = masks.get(src);
+  if (old && old.version === src.version) return old;
+  const img = src.image as (CanvasImageSource & { width?: number; height?: number }) | null | undefined;
+  const w = img?.width, h = img?.height;
+  if (!w || !h || typeof document === "undefined") return old || blankMask();
+  try {
+    scratch = scratch || document.createElement("canvas");
+    if (scratch.width !== w || scratch.height !== h) { scratch.width = w; scratch.height = h; }
+    const g = scratch.getContext("2d", { willReadFrequently: true }); if (!g) return old || blankMask();
+    g.clearRect(0, 0, w, h); g.drawImage(img as CanvasImageSource, 0, 0);
+    const b = bakeTextMask(g.getImageData(0, 0, w, h).data, w, h, src.colorSpace === THREE.SRGBColorSpace, src.flipY);
+    if (old && old.w === b.w && old.h === b.h) {   // same size: refill in place
+      (old.mask.image as { data: Uint8Array }).data.set(b.rgba); (old.near.image as { data: Uint8Array }).data.set(b.near);
+      old.mask.needsUpdate = old.near.needsUpdate = true; old.version = src.version; return old;
+    }
+    if (old) { old.mask.dispose(); old.near.dispose(); } else src.addEventListener("dispose", () => { const e = masks.get(src); if (e) { e.mask.dispose(); e.near.dispose(); masks.delete(src); } });
+    const t = makeMaskTextures(src, b), e = { version: src.version, w: b.w, h: b.h, ...t };
+    masks.set(src, e); return e;
+  } catch { return old || blankMask(); }   // a tainted canvas cannot be read: no text search
+}
 const paperLinear: THREE.Color = new THREE.Color().setRGB(PAPER[0] / 255, PAPER[1] / 255, PAPER[2] / 255, THREE.SRGBColorSpace);
 
 /** Re-skin one material in place.
  *  Lit meshes (panel walls, rims, gauge, outline hull): the whole surface becomes one pencil on paper.
  *  Spatial"s painted faces (unlit planes with a canvas texture: panel face, button face, labels): the flat colour areas become
  *  pencil on paper, while text and icons are kept crisp: a texel that stands out from its blurred surroundings is left as is. */
-export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.6, ink = 1, box = null, tint = null, tintAmount = 0.35, outline = null }: PaperifyOptions = {}): boolean {
+export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.6, ink = 1, box = null, tint = null, tintAmount = 0.35, outline = null, quality = "full" }: PaperifyOptions = {}): boolean {
   if (!m || m.userData.cozyPaper || m.isMeshPhysicalMaterial) return false;
   const lit = m.isMeshStandardMaterial && !m.map && !m.transparent, painted = m.isMeshBasicMaterial && m.map && m.opacity > 0.5;
   if (!lit && !painted) return false;
   if (lit) { m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0.3; }
-  const uniforms = { ppMap: { value: wax.map }, ppScale: { value: scale }, ppCov: { value: wax.coverage }, ppInk: { value: ink }, ppPaper: { value: paperLinear }, ppCta: { value: SPATIAL_TOKEN_DEFAULTS.paper.ctaContrast }, ppFloor: { value: SPATIAL_TOKEN_DEFAULTS.paper.labelFloor }, ppOff: { value: new THREE.Vector2(Math.random() * 10, Math.random() * 10) }, ppBoxMin: { value: box ? box.min.clone() : new THREE.Vector3(-1, -1, -1) }, ppBoxMax: { value: box ? box.max.clone() : new THREE.Vector3(1, 1, 1) }, ppReveal: { value: 1 }, ppLitMax: { value: 1 }, ppOutS: { value: vec3Of(unitRgb(outline || [-9, -9, -9])) }, ppLineL: { value: lineLinear(outline) }, ppSee: { value: painted && seeThrough(m.map.image) ? 1 : 0 }, ppTint: { value: vec3Of(unitRgb(tint || PAPER)) }, ppTintAmt: { value: tint ? tintAmount : 0 }, ppTexel: { value: new THREE.Vector2(1 / ((m.map && m.map.image && m.map.image.width) || 512), 1 / ((m.map && m.map.image && m.map.image.height) || 512)) } };
+  const search = painted && quality === "full";   // look for text and icons? (the baked mask)
+  const uniforms: Record<string, { value: any }> = { ppMap: { value: wax.map }, ppScale: { value: scale }, ppCov: { value: wax.coverage }, ppInk: { value: ink }, ppPaper: { value: paperLinear }, ppCta: { value: SPATIAL_TOKEN_DEFAULTS.paper.ctaContrast }, ppFloor: { value: SPATIAL_TOKEN_DEFAULTS.paper.labelFloor }, ppOff: { value: new THREE.Vector2(Math.random() * 10, Math.random() * 10) }, ppBoxMin: { value: box ? box.min.clone() : new THREE.Vector3(-1, -1, -1) }, ppBoxMax: { value: box ? box.max.clone() : new THREE.Vector3(1, 1, 1) }, ppReveal: { value: 1 }, ppLitMax: { value: 1 }, ppOutS: { value: vec3Of(unitRgb(outline || [-9, -9, -9])) }, ppLineL: { value: lineLinear(outline) }, ppSee: { value: painted && seeThrough(m.map.image) ? 1 : 0 }, ppTint: { value: vec3Of(unitRgb(tint || PAPER)) }, ppTintAmt: { value: tint ? tintAmount : 0 }, ppMask: { value: search ? maskFor(m.map).mask : null }, ppNear: { value: search ? maskFor(m.map).near : null }, ppTexel: { value: new THREE.Vector2(1 / ((m.map && m.map.image && m.map.image.width) || 512), 1 / ((m.map && m.map.image && m.map.image.height) || 512)) } };
   m.onBeforeCompile = (sh: any) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = sh.vertexShader
@@ -105,7 +154,7 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
       .replace("#include <project_vertex>", `#include <project_vertex>
         vPPloc = transformed; vPPpos = transformed * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz)); vPPnrm = ${lit ? "objectNormal" : "vec3(0.0, 0.0, 1.0)"};   // object space: the pencil stays on the object when it moves (XR panels are dragged around)`);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vPPpos; varying vec3 vPPnrm; varying vec3 vPPloc; uniform vec3 ppBoxMin, ppBoxMax; uniform sampler2D ppMap; uniform float ppScale, ppCov, ppInk; uniform vec3 ppPaper; uniform vec2 ppOff, ppTexel; uniform vec3 ppTint; uniform float ppTintAmt, ppReveal, ppSee, ppLitMax; uniform vec3 ppOutS, ppLineL; uniform float ppCta, ppFloor;\nvec3 ppS(vec3 c) { return pow(max(c, 0.0), vec3(1.0 / 2.2)); } vec3 ppL(vec3 c) { return pow(max(c, 0.0), vec3(2.2)); }")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vPPpos; varying vec3 vPPnrm; varying vec3 vPPloc; uniform vec3 ppBoxMin, ppBoxMax; uniform sampler2D ppMap; uniform float ppScale, ppCov, ppInk; uniform vec3 ppPaper; uniform vec2 ppOff, ppTexel; uniform sampler2D ppMask, ppNear; uniform vec3 ppTint; uniform float ppTintAmt, ppReveal, ppSee, ppLitMax; uniform vec3 ppOutS, ppLineL; uniform float ppCta, ppFloor;\nvec3 ppS(vec3 c) { return pow(max(c, 0.0), vec3(1.0 / 2.2)); } vec3 ppL(vec3 c) { return pow(max(c, 0.0), vec3(2.2)); }")
       .replace("#include <map_fragment>", `#include <map_fragment>
         {
           vec3 w = pow(abs(normalize(vPPnrm)), vec3(4.0)); w /= (w.x + w.y + w.z);
@@ -113,21 +162,21 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
           // the outline is drawn with its own, darker pencil (as in 2D): Spatial paints every outline (the band a piece stands on,
           // the border on its face) in --cz-outline, which Paper keeps soft for cards; on a piece it would read as a pale ring
           float ppLine = 1.0 - smoothstep(0.04, 0.09, length(ppS(diffuseColor.rgb) - ppOutS)); diffuseColor.rgb = mix(diffuseColor.rgb, ppLineL, ppLine);
-          vec4 tx = texture2D(ppMap, p.zy + ppOff), ty = texture2D(ppMap, p.xz + ppOff), tz = texture2D(ppMap, p.xy + ppOff);
-          float wax = tx.r * w.x + ty.r * w.y + tz.r * w.z, clk = tx.g * w.x + ty.g * w.y + tz.g * w.z;
+          ${painted ? `vec4 tz = texture2D(ppMap, p.xy + ppOff);                   // a painted face is flat (normal +z): one tap, same as the blend
+          float wax = tz.r, clk = tz.g;` : quality === "fast" ? `vec3 wa = abs(normalize(vPPnrm));                        // fast: the tile from the dominant axis only
+          vec2 pu = wa.x > max(wa.y, wa.z) ? p.zy : (wa.y > wa.z ? p.xz : p.xy); vec4 tz = texture2D(ppMap, pu + ppOff);
+          float wax = tz.r, clk = tz.g;` : `vec4 tx = texture2D(ppMap, p.zy + ppOff), ty = texture2D(ppMap, p.xz + ppOff), tz = texture2D(ppMap, p.xy + ppOff);
+          float wax = tx.r * w.x + ty.r * w.y + tz.r * w.z, clk = tx.g * w.x + ty.g * w.y + tz.g * w.z;`}
           // motion: the hand moves across the piece (top-left to bottom-right) laying patches in the tile"s own stroke order;
           // the content is written in last, left to right (same schedule as 2D: colouring by 0.8, content 0.7-1)
           vec2 rel = ${painted ? "vMapUv" : "clamp((vPPloc.xy - ppBoxMin.xy) / max(ppBoxMax.xy - ppBoxMin.xy, vec2(1e-4)), 0.0, 1.0)"};
           float drawT = 0.05 + 0.7 * (0.55 * clamp((rel.x + 1.0 - rel.y) * 0.5, 0.0, 1.0) + 0.45 * clk);
           float shown = clamp((ppReveal - drawT) / 0.06, 0.0, 1.0), written = clamp((ppReveal - 0.7 - 0.28 * rel.x) / 0.04, 0.0, 1.0);
           ${painted ? `
-          vec3 dS = ppS(diffuseColor.rgb);                                           // this texel in sRGB, once
-          vec3 around = vec3(0.0); float far = 0.0;                                  // a ring of samples ~12 texels out
-          for (int k = 0; k < 12; k++) { float a = float(k) * 0.5236; vec4 q4 = texture2D(map, vMapUv + vec2(cos(a), sin(a)) * ppTexel * 12.0); vec3 q = q4.rgb; around += q; far = max(far, max(length(dS - ppS(q)), 1.0 - q4.a)); }
-          around /= 12.0;
-          float near = 0.0;                                                          // is there lettering within ~26 texels?
-          for (int k = 0; k < 12; k++) { float a = float(k) * 0.5236 + 0.26; vec4 q4 = texture2D(map, vMapUv + vec2(cos(a), sin(a)) * ppTexel * 26.0); near = max(near, length(dS - ppS(q4.rgb))); }
-          float ink2 = max(smoothstep(0.07, 0.16, far), step(diffuseColor.a, 0.98));   // (labels on see-through planes stay as drawn too)                                  // text, icons, rules (and a hair around them): keep as drawn
+          ${search ? `vec4 mk = texture2D(ppMask, vMapUv);                           // baked once per canvas: the ring ~12 texels out (mean colour, how far it differs) ...
+          vec3 around = mk.rgb; float far = mk.a * ${MASK_FAR_MAX.toFixed(4)}, near = max(texture2D(ppNear, vMapUv).r * ${MASK_FAR_MAX.toFixed(4)}, far);   // ... and ~26 texels out
+          ` : `vec3 around = diffuseColor.rgb; float far = 0.0, near = 0.0;                // fast: no text search
+          `}          float ink2 = max(smoothstep(0.07, 0.16, far), step(diffuseColor.a, 0.98));   // (labels on see-through planes stay as drawn too)                                  // text, icons, rules (and a hair around them): keep as drawn
           vec3 base = mix(diffuseColor.rgb, around, ink2);                         // the flat colour under it
           ` : "vec3 base = diffuseColor.rgb; float ink2 = 0.0;"}
           // solve in sRGB (how the eye mixes paper and pigment); a dark colour needs more wax, so press harder there
@@ -178,7 +227,10 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
     // so a bevel turned to the light shows no bright rim
     if (lit) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight = min(outgoingLight, diffuseColor.rgb * ppLitMax);\n#include <opaque_fragment>");
   };
-  m.customProgramCacheKey = () => (lit ? "cozyPaperLit" : "cozyPaperPainted");
+  m.customProgramCacheKey = () => (lit ? "cozyPaperLit" : "cozyPaperPainted") + (quality === "fast" ? "Fast" : "");
+  if (search) m.onBeforeRender = () => {   // Spatial repaints its canvases (hover, press, live values): bake the mask again, before the draw
+    const e = maskFor(m.map); if (uniforms.ppMask.value !== e.mask) { uniforms.ppMask.value = e.mask; uniforms.ppNear.value = e.near; }
+  };
   m.userData.cozyPaper = true; m.userData.ppU = uniforms; m.needsUpdate = true; return true;
 }
 
@@ -210,7 +262,7 @@ function lineLinear(outline: RGB | null): THREE.Vector3 {
 
 /** motion: each piece is drawn in front of you when it first appears (not when Spatial swaps its material on hover/press).
  *  Containers first, what sits on them after (by depth under <SpatialPaper>), left to right; duration in seconds. */
-export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "cartoon", duration = 1.2, speed = 1, progress, active: activeProp, children }: SpatialPaperProps) {
+export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "cartoon", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPaperProps) {
   const colors = useCozySpatialColors();
   const active = activeProp ?? Boolean(colors.isPaper);
   const live = React.useRef<LiveDraw[]>([]);
@@ -252,7 +304,7 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
       materialsOf(o).forEach((m) => {
         if (!m || m.userData.cozyPaper) return;
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
-        if (!paperifyMaterial(m, wax, { scale, ink, box: mesh.geometry.boundingBox, tint: tone, tintAmount, outline })) return;
+        if (!paperifyMaterial(m, wax, { scale, ink, box: mesh.geometry.boundingBox, tint: tone, tintAmount, outline, quality })) return;
         const u = m.userData.ppU as Uniforms;
         let piece = pieces.current.get(o);
         if (!piece) {   // first time this piece shows: schedule its drawing
