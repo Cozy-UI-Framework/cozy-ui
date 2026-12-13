@@ -67,7 +67,7 @@ pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs
 
 Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-mcp` if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 
-The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://goozz.io/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
+The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://www.goozz.io/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
 
 ## Adding a component
 

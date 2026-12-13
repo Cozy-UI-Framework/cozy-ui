@@ -13,7 +13,7 @@ Paste this prompt into Claude Code, Cursor or GitHub Copilot. The agent detects 
 
 <!-- agent-prompt:start -->
 ```text
-Install Goozz UI in this project, then start working with it. Read https://goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.
+Install Goozz UI in this project, then start working with it. Read https://www.goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.
 
 What I chose:
 - Surfaces: no restriction. Decide from the docs and the project.
@@ -31,18 +31,18 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 ```
 <!-- agent-prompt:end -->
 
-Docs and live demos: **https://goozz.io/**
+Docs and live demos: **https://www.goozz.io/**
 
 | You are | Start here |
 |---|---|
 | A React team | `npm install @goozz-ui/ui` (below) |
-| Building a 3D, VR or AR scene | [Goozz Spatial](https://goozz.io/docs/installation/#spatial): `@goozz-ui/ui/spatial` + `three`, `@react-three/fiber`, `@react-three/xr` |
-| On shadcn/ui and want to own the code | [shadcn GitHub Registry](https://goozz.io/docs/installation/#shadcn) (zero config) |
-| On Vue, Svelte or plain HTML | [CSS only](https://goozz.io/docs/installation/#css): `goozz.css` from this package |
+| Building a 3D, VR or AR scene | [Goozz Spatial](https://www.goozz.io/docs/installation/#spatial): `@goozz-ui/ui/spatial` + `three`, `@react-three/fiber`, `@react-three/xr` |
+| On shadcn/ui and want to own the code | [shadcn GitHub Registry](https://www.goozz.io/docs/installation/#shadcn) (zero config) |
+| On Vue, Svelte or plain HTML | [CSS only](https://www.goozz.io/docs/installation/#css): `goozz.css` from this package |
 | Using an AI coding assistant | [The agent prompt](#install-with-an-ai-agent) and [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) |
 | A designer | `@goozz-ui/ui/tokens.json` |
 
-**Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://goozz.io/docs/materials/)
+**Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://www.goozz.io/docs/materials/)
 
 **Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
 
@@ -58,39 +58,39 @@ function App() {
 
 ## Goozz Spatial (3D, VR & AR)
 
-Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://goozz.io/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://goozz.io/demos/pump-station/).
+Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://www.goozz.io/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://www.goozz.io/demos/pump-station/).
 
 ## Built-in game kit
 
-Goozz UI ships ready-made game screens and simulation widgets, not just buttons. They take plain data, emit events and keep no game rules, so they fit React state, a store, a server or an ECS. Read the [Game Kit guide](https://goozz.io/docs/game-ui/).
+Goozz UI ships ready-made game screens and simulation widgets, not just buttons. They take plain data, emit events and keep no game rules, so they fit React state, a store, a server or an ECS. Read the [Game Kit guide](https://www.goozz.io/docs/game-ui/).
 
 | Component | What it gives you |
 | --- | --- |
-| [Game Shell](https://goozz.io/docs/components/game-shell/) | Stage + HUD + desktop docked panels / mobile touch bottom sheets + overlays with LIFO Escape focus return |
-| [Inventory](https://goozz.io/docs/components/inventory/) | Bag, chest or hotbar with drag and drop (mouse, touch, keyboard), stacking and merging, locked slots, tabs, search and sort |
-| [Item Info](https://goozz.io/docs/components/item-info/) | Item details and tooltips with rarity, stats, compare against equipped gear and action buttons |
-| [Character Info](https://goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, bars, attributes with bonuses, status and equipment slots |
-| [Gallery](https://goozz.io/docs/components/gallery/) | Collection book with silhouettes until found, progress, filters and a big view |
-| [Item Card](https://goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip, plus `CardHand` and `CardGrid` |
-| [Currency Bar](https://goozz.io/docs/components/currency-bar/) | HUD wallet with animated amounts, floating deltas, caps, a get-more button and a "not enough" shake |
-| [Shop](https://goozz.io/docs/components/shop/) | In-game store with tabs, deals and countdowns, discounts, stock, owned items and real-money currency packs |
-| [Purchase Dialog](https://goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, busy, success and error (your game charges) |
-| [Perk Picker](https://goozz.io/docs/components/perk-picker/) | Pick one perk on level-up, with rarity, reroll, skip and confirm |
-| [Skill Tree](https://goozz.io/docs/components/skill-tree/) | Talent tree with prerequisites, ranks, points, learn and refund, pan and zoom |
-| [Buff Bar](https://goozz.io/docs/components/buff-bar/) | Buffs and debuffs with countdown rings, stacks and tooltips |
-| [Crafting](https://goozz.io/docs/components/crafting/) | Recipe book and workbench with tabs, search, have / need ingredients, a quantity stepper and a craft queue |
-| [Order Board](https://goozz.io/docs/components/order-board/) | Delivery orders pinned like notes, with have / need items, rewards, countdowns and a delivered stamp |
-| [Leaderboard](https://goozz.io/docs/components/leaderboard/) | Ranking with a podium, rank changes, period tabs and the current player pinned |
-| [Dialogue Box](https://goozz.io/docs/components/dialogue-box/) | NPC conversation with typewriter text, speaker plate, portraits and numbered choices |
-| [Reward Reveal](https://goozz.io/docs/components/reward-reveal/) | Celebration modal with a chest or level-up hero and rewards that pop in with a rarity glow |
-| [Game Menu](https://goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data (sliders, switches, selects, segmented) |
-| [Plot Grid](https://goozz.io/docs/components/plot-grid/) | Farm plots with tools, paint by dragging, growth stages, progress rings and drops from the inventory |
-| [Growth Timer](https://goozz.io/docs/components/growth-timer/) | Countdown ring, bar or chip for crops and crafting, with a paid speed-up |
-| [Day Clock](https://goozz.io/docs/components/day-clock/) | Time HUD with a sky dial, sun and moon, season and weather, plus a season calendar |
-| [Quest Log](https://goozz.io/docs/components/quest-log/) | Quest journal with tabs, objectives, rewards, time left, claim, track and abandon, plus a HUD QuestTracker |
-| [Achievements](https://goozz.io/docs/components/achievements/) | Badge grid with locked, hidden and unlocked states, progress, points, filter and an unlock toast |
-| [Daily Reward](https://goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
-| [Game Map and MiniMap](https://goozz.io/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
+| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Stage + HUD + desktop docked panels / mobile touch bottom sheets + overlays with LIFO Escape focus return |
+| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar with drag and drop (mouse, touch, keyboard), stacking and merging, locked slots, tabs, search and sort |
+| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips with rarity, stats, compare against equipped gear and action buttons |
+| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, bars, attributes with bonuses, status and equipment slots |
+| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book with silhouettes until found, progress, filters and a big view |
+| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip, plus `CardHand` and `CardGrid` |
+| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet with animated amounts, floating deltas, caps, a get-more button and a "not enough" shake |
+| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store with tabs, deals and countdowns, discounts, stock, owned items and real-money currency packs |
+| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, busy, success and error (your game charges) |
+| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one perk on level-up, with rarity, reroll, skip and confirm |
+| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree with prerequisites, ranks, points, learn and refund, pan and zoom |
+| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Buffs and debuffs with countdown rings, stacks and tooltips |
+| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench with tabs, search, have / need ingredients, a quantity stepper and a craft queue |
+| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes, with have / need items, rewards, countdowns and a delivered stamp |
+| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rank changes, period tabs and the current player pinned |
+| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation with typewriter text, speaker plate, portraits and numbered choices |
+| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal with a chest or level-up hero and rewards that pop in with a rarity glow |
+| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data (sliders, switches, selects, segmented) |
+| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots with tools, paint by dragging, growth stages, progress rings and drops from the inventory |
+| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown ring, bar or chip for crops and crafting, with a paid speed-up |
+| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD with a sky dial, sun and moon, season and weather, plus a season calendar |
+| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal with tabs, objectives, rewards, time left, claim, track and abandon, plus a HUD QuestTracker |
+| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid with locked, hidden and unlocked states, progress, points, filter and an unlock toast |
+| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
+| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
 
 ```tsx
 import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
@@ -102,7 +102,7 @@ import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
 <GameMap {...world} search onMarkerSelect={(place) => travel(place)} />
 ```
 
-See them together in the [Character Screen](https://goozz.io/blocks/character-screen/), [Village HUD](https://goozz.io/blocks/village-hud/) and [Village Shop](https://goozz.io/blocks/village-shop/) blocks.
+See them together in the [Character Screen](https://www.goozz.io/blocks/character-screen/), [Village HUD](https://www.goozz.io/blocks/village-hud/) and [Village Shop](https://www.goozz.io/blocks/village-shop/) blocks.
 
 ## Install
 
@@ -142,7 +142,7 @@ body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-
 
 **Using Tailwind CSS v4 already?** Import `@goozz-ui/ui/goozz.css` instead of `styles.css` (it leaves out the precompiled utilities) and let Tailwind scan the package: `@source "../node_modules/@goozz-ui/ui/dist";`.
 
-**Prefer to own the code?** Copy the components directly from the zero-config shadcn GitHub Registry (`goozz-ui/goozz-ui/<item>`) instead: see [Installation](https://goozz.io/docs/installation/).
+**Prefer to own the code?** Copy the components directly from the zero-config shadcn GitHub Registry (`goozz-ui/goozz-ui/<item>`) instead: see [Installation](https://www.goozz.io/docs/installation/).
 
 ## Palettes
 

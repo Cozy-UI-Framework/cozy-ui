@@ -589,7 +589,7 @@ export const NPM_URL = "https://www.npmjs.com/package/@goozz-ui/ui";
 
 export const SITE = {
   name: "Goozz UI",
-  url: "https://goozz.io",
+  url: "https://www.goozz.io",
   repo: "https://github.com/goozz-ui/goozz-ui",
   tagline: "Playful 2D, 3D, VR & AR components for React and shadcn/ui",
   description:
