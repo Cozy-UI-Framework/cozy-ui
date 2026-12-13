@@ -24,6 +24,7 @@ function visibleGroups(path: string, nav: NavGroup[]): NavGroup[] {
   } else if (isPlayground) {
     keep.add("Playground");
   } else {
+    keep.add("Fonts");
     keep.add("Theming");
   }
   return nav.filter((g) => keep.has(g.title));
