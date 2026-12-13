@@ -50,7 +50,7 @@ export function Header({ onSearch, menuOpen, onMenu }: {
           <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
           <span>{SITE.name}</span>
         </Link>
-        <a className="site-version" href={NPM_URL} rel="noopener" title={`@0xtrou/goozz-ui ${VERSION} on npm`}>v{VERSION}</a>
+        <a className="site-version" href={NPM_URL} rel="noopener" title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
         <nav className="site-nav" aria-label="Main">
           {nav.map((n) => <Link key={n.label} to={n.to} aria-current={n.active ? "page" : undefined}>{n.label}</Link>)}
         </nav>

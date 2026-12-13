@@ -4,7 +4,7 @@
 // 1. Merges each PR in order. A PR that no longer merges cleanly (generated files from an earlier PR)
 //    gets main merged into its branch, the generated files rebuilt and pushed; then it waits for CI.
 //    --skip-ci merges without waiting for CI; the pre-commit hook and the release step still run the tests.
-// 2. Opens a release PR that bumps @0xtrou/goozz-ui (--bump, default minor) and @0xtrou/goozz-ui-mcp (patch),
+// 2. Opens a release PR that bumps @goozz-ui/ui (--bump, default minor) and @goozz-ui/mcp (patch),
 //    waits for CI and merges it.
 // 3. Deploys the docs (scripts/deploy-docs.mjs) and publishes to npm (scripts/release.mjs).
 // Needs `gh` logged in and a clean checkout. Commit trailers can be passed in COMMIT_TRAILERS.
@@ -114,7 +114,7 @@ async function releasePr() {
   commit(`chore(release): bump goozz-ui to ${uiV} and goozz-ui-mcp to ${mcpV}`);
   run(`git push -q -u origin ${branch}`);
   const body = [
-    "## Summary", "", `Release @0xtrou/goozz-ui ${uiV} and @0xtrou/goozz-ui-mcp ${mcpV}${prs.length ? ` with ${prs.map((n) => `#${n}`).join(", ")}` : ""}.`, "",
+    "## Summary", "", `Release @goozz-ui/ui ${uiV} and @goozz-ui/mcp ${mcpV}${prs.length ? ` with ${prs.map((n) => `#${n}`).join(", ")}` : ""}.`, "",
     "## Type of change", "", "- [x] Tooling, CI or build", "",
     "## Checklist", "",
     "- [x] `pnpm build` passes (tokens, registry, type check, prerender)",

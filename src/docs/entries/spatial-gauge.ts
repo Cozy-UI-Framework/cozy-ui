@@ -22,8 +22,8 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import type { GaugeZone } from "@0xtrou/goozz-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import type { GaugeZone } from "@goozz-ui/ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 const zones: GaugeZone[] = [
   { from: 0, to: 6, tone: "success" },

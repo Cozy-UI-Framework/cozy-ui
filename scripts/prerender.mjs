@@ -211,16 +211,16 @@ full.push(`## Installation
 
 ### npm package (React 18 or 19, no Tailwind needed — core UI, Game Kit, simulation controls, UI sound & optional 3D/VR/AR Spatial)
 
-1. \`npm install @0xtrou/goozz-ui\` (for 3D / VR / AR Spatial controls also install optional peers: \`npm install three @react-three/fiber @react-three/xr\`).
-2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): \`import "@0xtrou/goozz-ui/fonts.css";\` and \`import "@0xtrou/goozz-ui/styles.css";\`. On Tailwind CSS v4, import \`@0xtrou/goozz-ui/goozz.css\` instead of \`styles.css\`.
-3. 2D UI, Game Kit, simulation & sound: \`import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";\` (or per component: \`@0xtrou/goozz-ui/button\`, \`@0xtrou/goozz-ui/game-shell\`).
-4. 3D / VR / AR Spatial: \`import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@0xtrou/goozz-ui/spatial";\` (zero Three.js footprint in 2D apps).
+1. \`npm install @goozz-ui/ui\` (for 3D / VR / AR Spatial controls also install optional peers: \`npm install three @react-three/fiber @react-three/xr\`).
+2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): \`import "@goozz-ui/ui/fonts.css";\` and \`import "@goozz-ui/ui/styles.css";\`. On Tailwind CSS v4, import \`@goozz-ui/ui/goozz.css\` instead of \`styles.css\`.
+3. 2D UI, Game Kit, simulation & sound: \`import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";\` (or per component: \`@goozz-ui/ui/button\`, \`@goozz-ui/ui/game-shell\`).
+4. 3D / VR / AR Spatial: \`import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@goozz-ui/ui/spatial";\` (zero Three.js footprint in 2D apps).
 
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. \`npx shadcn@latest init\` if there is no components.json.
-2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme\` and \`npm install @0xtrou/goozz-ui\` (for the font files).
-3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@0xtrou/goozz-ui/fonts.css"; @import "./styles/goozz.css";\` (goozz-theme writes styles/goozz.css; use the relative path to it).
+2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme\` and \`npm install @goozz-ui/ui\` (for the font files).
+3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";\` (goozz-theme writes styles/goozz.css; use the relative path to it).
 4. Add components directly:
    - Core UI: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/button ${REGISTRY_NAMESPACE}/card\`
    - Game Kit & GameShell: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/game-shell ${REGISTRY_NAMESPACE}/inventory ${REGISTRY_NAMESPACE}/game-map\`
@@ -229,7 +229,7 @@ full.push(`## Installation
 
 ### CSS only (Vue, Svelte, plain HTML)
 
-\`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />\`, then classes such as \`<button class="gz-button gz-button--reward">\`.
+\`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />\`, then classes such as \`<button class="gz-button gz-button--reward">\`.
 
 ### Every path
 
@@ -282,16 +282,16 @@ for (const c of components) {
   ].filter((x, i, a) => a.indexOf(x) === i && !/Props$|Labels$/.test(x));
   const publicExports = exportNames.filter((x) => !/Variants$/.test(x));
   const exportsLine = exportNames.join(", ");
-  const pkgImport = isSpatial ? "@0xtrou/goozz-ui/spatial" : "@0xtrou/goozz-ui";
+  const pkgImport = isSpatial ? "@goozz-ui/ui/spatial" : "@goozz-ui/ui";
   const npmInstallCmd = isSpatial
-    ? "npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr"
-    : "npm install @0xtrou/goozz-ui";
+    ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr"
+    : "npm install @goozz-ui/ui";
   exportsBySlug.set(c.slug, { values: publicExports, types: typeNames });
   mcpComponents.push({
     slug: c.slug, title: c.title, file: c.file, description: c.description, section: sectionBySlug.get(c.slug) ?? "Components",
     ...(isSpatial ? { subpath: "/spatial" } : {}),
     exports: publicExports, types: typeNames,
-    markdown: parts.join("\n\n").replace(/^## /, "# ") + `\n\nnpm: \`import { ${exportsLine} } from "${pkgImport}"\` (after \`${npmInstallCmd}\`, \`import "@0xtrou/goozz-ui/fonts.css"\` and \`import "@0xtrou/goozz-ui/styles.css"\`, or \`"@0xtrou/goozz-ui/goozz.css"\` on Tailwind CSS v4).` + (typeNames.length ? `\n\nTypes: \`import type { ${typeNames.join(", ")} } from "${pkgImport}"\`` : ""),
+    markdown: parts.join("\n\n").replace(/^## /, "# ") + `\n\nnpm: \`import { ${exportsLine} } from "${pkgImport}"\` (after \`${npmInstallCmd}\`, \`import "@goozz-ui/ui/fonts.css"\` and \`import "@goozz-ui/ui/styles.css"\`, or \`"@goozz-ui/ui/goozz.css"\` on Tailwind CSS v4).` + (typeNames.length ? `\n\nTypes: \`import type { ${typeNames.join(", ")} } from "${pkgImport}"\`` : ""),
   });
 }
 
@@ -333,11 +333,11 @@ Every docs page below links to its Markdown version (\`<page>.md\`). The HTML pa
 
 Quick install:
 
-- npm (React 18 or 19, no Tailwind needed): \`npm install @0xtrou/goozz-ui\`, then in the root entry file \`import "@0xtrou/goozz-ui/fonts.css"\` and \`import "@0xtrou/goozz-ui/styles.css"\` (on Tailwind CSS v4 import \`@0xtrou/goozz-ui/goozz.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@0xtrou/goozz-ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@0xtrou/goozz-ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
-- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @0xtrou/goozz-ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@0xtrou/goozz-ui/fonts.css"; @import "./styles/goozz.css";\`.
-- CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />\`, then classes such as \`gz-button gz-button--reward\`.
+- npm (React 18 or 19, no Tailwind needed): \`npm install @goozz-ui/ui\`, then in the root entry file \`import "@goozz-ui/ui/fonts.css"\` and \`import "@goozz-ui/ui/styles.css"\` (on Tailwind CSS v4 import \`@goozz-ui/ui/goozz.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@goozz-ui/ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@goozz-ui/ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
+- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @goozz-ui/ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";\`.
+- CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />\`, then classes such as \`gz-button gz-button--reward\`.
 - Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a section. Three materials, set with \`data-material\` on the page or a section: Plastic (the default, no attribute), Liquid Glass (\`glass\`) and Paper (\`paper\`).
-- MCP server: \`claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp\`, or \`{ "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }\` in other clients.
+- MCP server: \`claude mcp add goozz-ui -- npx -y @goozz-ui/mcp\`, or \`{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }\` in other clients.
 
 ## Agent install prompt
 

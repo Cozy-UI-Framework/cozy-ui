@@ -6,13 +6,13 @@ import { REGISTRY_LEGACY_NAMESPACE, REGISTRY_NAMESPACE, REGISTRY_URL } from "../
 
 const ns = REGISTRY_NAMESPACE;
 const legacyNs = REGISTRY_LEGACY_NAMESPACE;
-const CDN = "https://unpkg.com/@0xtrou/goozz-ui/dist";
+const CDN = "https://unpkg.com/@goozz-ui/ui/dist";
 
 const PATHS = [
   { who: "Anyone with an AI coding agent", id: "agent-prompt", use: "Agent prompt", why: "Paste one prompt; the agent picks the right path and installs it." },
   { who: "React app, web game or simulation", id: "npm", use: "npm package", why: "One install for core UI, Game Kit, simulation controls and UI sound — no Tailwind needed." },
   { who: "Project already on shadcn/ui", id: "shadcn", use: "shadcn GitHub Registry", why: "Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial." },
-  { who: "3D, VR or AR scene (R3F + WebXR)", id: "spatial", use: "Goozz Spatial", why: "3D controls mounted on objects via @0xtrou/goozz-ui/spatial with shared versioning." },
+  { who: "3D, VR or AR scene (R3F + WebXR)", id: "spatial", use: "Goozz Spatial", why: "3D controls mounted on objects via @goozz-ui/ui/spatial with shared versioning." },
   { who: "Game HUDs, telemetry & tactile audio", id: "games-and-sound", use: "GameShell, controls & sound", why: "LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues." },
   { who: "Any other stack (Vue, Svelte, plain HTML)", id: "css", use: "CSS only", why: "Plain CSS classes in one file; no React required." },
   { who: "Team using an AI coding assistant", id: "ai", use: "MCP server", why: "Reads live component docs, props and install commands directly." },
@@ -48,11 +48,11 @@ export function Installation() {
       <p className="doc-p">
         Import the styles once in your root entry file: <code className="doc-inline">src/main.tsx</code> (Vite), <code className="doc-inline">app/layout.tsx</code> (Next.js App Router), <code className="doc-inline">pages/_app.tsx</code> (Pages Router) or <code className="doc-inline">app/root.tsx</code> (Remix, React Router).
       </p>
-      <CodeBlock code="npm install @0xtrou/goozz-ui" />
-      <CodeBlock className="mt-3" title="app.tsx" code={`import "@0xtrou/goozz-ui/fonts.css";\nimport "@0xtrou/goozz-ui/styles.css";\nimport { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";\n\nexport default function App() {\n  return (\n    <GoozzSoundProvider>\n      <TooltipProvider>\n        <Toaster />\n        <Button variant="reward" onClick={() => toast.success("Harvested!")}>Harvest</Button>\n      </TooltipProvider>\n    </GoozzSoundProvider>\n  );\n}`} />
+      <CodeBlock code="npm install @goozz-ui/ui" />
+      <CodeBlock className="mt-3" title="app.tsx" code={`import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/styles.css";\nimport { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";\n\nexport default function App() {\n  return (\n    <GoozzSoundProvider>\n      <TooltipProvider>\n        <Toaster />\n        <Button variant="reward" onClick={() => toast.success("Harvested!")}>Harvest</Button>\n      </TooltipProvider>\n    </GoozzSoundProvider>\n  );\n}`} />
       <ul className="doc-p mt-4 list-disc pl-5">
-        <li>On Tailwind CSS v4: import <code className="doc-inline">@0xtrou/goozz-ui/goozz.css</code> instead of <code className="doc-inline">styles.css</code>.</li>
-        <li>Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: <code className="doc-inline">@0xtrou/goozz-ui/button</code>, <code className="doc-inline">@0xtrou/goozz-ui/game-shell</code>, <code className="doc-inline">@0xtrou/goozz-ui/knob</code>.</li>
+        <li>On Tailwind CSS v4: import <code className="doc-inline">@goozz-ui/ui/goozz.css</code> instead of <code className="doc-inline">styles.css</code>.</li>
+        <li>Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: <code className="doc-inline">@goozz-ui/ui/button</code>, <code className="doc-inline">@goozz-ui/ui/game-shell</code>, <code className="doc-inline">@goozz-ui/ui/knob</code>.</li>
       </ul>
 
       <h2 className="doc-h2" id="shadcn">shadcn/ui project: own the code (GitHub Registry)</h2>
@@ -66,7 +66,7 @@ export function Installation() {
       <CodeBlock
         className="mt-3"
         title="Core UI"
-        code={`npx shadcn@latest add ${ns}/goozz-theme ${ns}/button ${ns}/card\nnpm install @0xtrou/goozz-ui`}
+        code={`npx shadcn@latest add ${ns}/goozz-theme ${ns}/button ${ns}/card\nnpm install @goozz-ui/ui`}
       />
       <CodeBlock
         className="mt-3"
@@ -83,7 +83,7 @@ export function Installation() {
         In your global CSS file, after the shadcn variables, so the Goozz palette wins. <code className="doc-inline">goozz-theme</code> writes{" "}
         <code className="doc-inline">styles/goozz.css</code>; use the relative path to it:
       </p>
-      <CodeBlock title="app/globals.css" code={`@import "@0xtrou/goozz-ui/fonts.css";\n@import "./styles/goozz.css";\n\nbody {\n  background: var(--gz-page);\n  color: var(--gz-text);\n  font-family: var(--gz-font-family);\n}`} />
+      <CodeBlock title="app/globals.css" code={`@import "@goozz-ui/ui/fonts.css";\n@import "./styles/goozz.css";\n\nbody {\n  background: var(--gz-page);\n  color: var(--gz-text);\n  font-family: var(--gz-font-family);\n}`} />
       <details className="mt-4">
         <summary className="cursor-pointer py-2">Using an older shadcn CLI? Configure the URL registry</summary>
         <p className="doc-p">Older CLI versions that do not support GitHub Registries can point <code className="doc-inline">components.json</code> at the static JSON mirror:</p>
@@ -97,17 +97,17 @@ export function Installation() {
 
       <h2 className="doc-h2" id="spatial">3D, VR &amp; AR: Goozz Spatial</h2>
       <p className="doc-p">
-        Goozz Spatial ships inside <code className="doc-inline">@0xtrou/goozz-ui</code> under the{" "}
-        <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and <code className="doc-inline">@react-three/xr</code> v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
+        Goozz Spatial ships inside <code className="doc-inline">@goozz-ui/ui</code> under the{" "}
+        <code className="doc-inline">@goozz-ui/ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and <code className="doc-inline">@react-three/xr</code> v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
       </p>
       <CodeBlock
         title="Terminal"
-        code={`npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr\n# or copy source directly via shadcn GitHub Registry\nnpx shadcn@latest add ${ns}/spatial-button ${ns}/spatial-gauge ${ns}/spatial-label ${ns}/spatial-panel`}
+        code={`npm install @goozz-ui/ui three @react-three/fiber @react-three/xr\n# or copy source directly via shadcn GitHub Registry\nnpx shadcn@latest add ${ns}/spatial-button ${ns}/spatial-gauge ${ns}/spatial-label ${ns}/spatial-panel`}
       />
       <CodeBlock
         className="mt-3"
         title="SpatialScene.tsx"
-        code={`import { Canvas } from "@react-three/fiber";\nimport { GoozzSoundProvider } from "@0xtrou/goozz-ui";\nimport {\n  SpatialProvider,\n  SpatialA11yMirror,\n  SpatialButton,\n  SpatialGauge,\n  SpatialOrbitControls,\n} from "@0xtrou/goozz-ui/spatial";\n\nexport function SpatialScene({ pressure, testing, onTest }: Props) {\n  return (\n    <GoozzSoundProvider>\n      <SpatialProvider>\n        <Canvas shadows camera={{ position: [0, 1.3, 3], fov: 42 }}>\n          <SpatialGauge label="PRESSURE" value={pressure} min={0} max={10} unit="bar" position={[-0.22, 0.75, 0.48]} />\n          <SpatialButton label="Test" variant="reward" pending={testing} position={[0.22, 0.78, 0.47]} onPress={onTest} />\n          <SpatialOrbitControls />\n        </Canvas>\n        <SpatialA11yMirror />\n      </SpatialProvider>\n    </GoozzSoundProvider>\n  );\n}`}
+        code={`import { Canvas } from "@react-three/fiber";\nimport { GoozzSoundProvider } from "@goozz-ui/ui";\nimport {\n  SpatialProvider,\n  SpatialA11yMirror,\n  SpatialButton,\n  SpatialGauge,\n  SpatialOrbitControls,\n} from "@goozz-ui/ui/spatial";\n\nexport function SpatialScene({ pressure, testing, onTest }: Props) {\n  return (\n    <GoozzSoundProvider>\n      <SpatialProvider>\n        <Canvas shadows camera={{ position: [0, 1.3, 3], fov: 42 }}>\n          <SpatialGauge label="PRESSURE" value={pressure} min={0} max={10} unit="bar" position={[-0.22, 0.75, 0.48]} />\n          <SpatialButton label="Test" variant="reward" pending={testing} position={[0.22, 0.78, 0.47]} onPress={onTest} />\n          <SpatialOrbitControls />\n        </Canvas>\n        <SpatialA11yMirror />\n      </SpatialProvider>\n    </GoozzSoundProvider>\n  );\n}`}
       />
       <p className="doc-p mt-4">
         See <Link to="/docs/spatial">Goozz Spatial (3D / VR / AR)</Link> for Desktop 3D, VR controller ray, AR tabletop placement and occlusion rules, or try the live <Link to="/demos/pump-station">Pump Station (3D / VR / AR)</Link> playground.
@@ -115,7 +115,7 @@ export function Installation() {
 
       <h2 className="doc-h2" id="games-and-sound">Games, simulations &amp; UI sound</h2>
       <p className="doc-p">
-        Everything below is included in <code className="doc-inline">@0xtrou/goozz-ui</code> (and individually installable from the GitHub Registry):
+        Everything below is included in <code className="doc-inline">@goozz-ui/ui</code> (and individually installable from the GitHub Registry):
       </p>
       <ul className="doc-p list-disc pl-5">
         <li><strong className="font-normal">Viewport &amp; layer stack:</strong> wrap playable 2D/3D stages in <Link to="/docs/components/game-shell">GameShell</Link> for HUD slots, desktop docked panels that turn into mobile touch bottom sheets, and LIFO <code className="doc-inline">Escape</code> focus return.</li>
@@ -129,19 +129,19 @@ export function Installation() {
 
       <h2 className="doc-h2" id="ai">AI assistant: MCP server</h2>
       <p className="doc-p">Your assistant looks up components, props and install commands from the real docs, so it writes working code the first time.</p>
-      <CodeBlock code="claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp" />
+      <CodeBlock code="claude mcp add goozz-ui -- npx -y @goozz-ui/mcp" />
       <p className="doc-p mt-4">Cursor, VS Code, mcpfs and other clients: see <Link to="/docs/mcp">MCP server</Link>.</p>
 
       <h2 className="doc-h2" id="unity">Game team: Unity UI Toolkit</h2>
       <p className="doc-p">Keep one visual language between your web pages and your game. Tokens become USS variables and class names stay the same: <Link to="/docs/unity">Unity guide</Link>.</p>
 
       <h2 className="doc-h2" id="design">Designer: tokens</h2>
-      <p className="doc-p"><code className="doc-inline">@0xtrou/goozz-ui/tokens.json</code> holds radius, depth, shadows, spacing, type, motion and the five palettes. See <Link to="/docs/tokens">Tokens</Link> and <Link to="/docs/palettes">Palettes</Link>.</p>
+      <p className="doc-p"><code className="doc-inline">@goozz-ui/ui/tokens.json</code> holds radius, depth, shadows, spacing, type, motion and the five palettes. See <Link to="/docs/tokens">Tokens</Link> and <Link to="/docs/palettes">Palettes</Link>.</p>
 
       <h2 className="doc-h2" id="palette">Choose a palette, material &amp; theme</h2>
       <p className="doc-p">
         Every path: set <code className="doc-inline">{'<html data-palette="meadow">'}</code> (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with <code className="doc-inline">data-material</code> on the page or on one section: Plastic is the default (no attribute),{" "}
-        <code className="doc-inline">{'data-material="glass"'}</code> is Liquid Glass and <code className="doc-inline">{'data-material="paper"'}</code> is Paper (see <Link to="/docs/materials">Materials</Link>). <code className="doc-inline">goozz.css</code> already includes Paper; with <code className="doc-inline">styles.css</code> also import <code className="doc-inline">@0xtrou/goozz-ui/paper.css</code>. Use <code className="doc-inline">{'data-theme="goozz"'}</code> for custom theme pack extensions.
+        <code className="doc-inline">{'data-material="glass"'}</code> is Liquid Glass and <code className="doc-inline">{'data-material="paper"'}</code> is Paper (see <Link to="/docs/materials">Materials</Link>). <code className="doc-inline">goozz.css</code> already includes Paper; with <code className="doc-inline">styles.css</code> also import <code className="doc-inline">@goozz-ui/ui/paper.css</code>. Use <code className="doc-inline">{'data-theme="goozz"'}</code> for custom theme pack extensions.
       </p>
     </article>
   );

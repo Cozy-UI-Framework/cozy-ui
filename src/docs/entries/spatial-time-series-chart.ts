@@ -21,9 +21,9 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import type { TimeSeries } from "@0xtrou/goozz-ui"
-import { SelectionProvider } from "@0xtrou/goozz-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import type { TimeSeries } from "@goozz-ui/ui"
+import { SelectionProvider } from "@goozz-ui/ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 const series: TimeSeries[] = [
   { id: "V-101", label: "Valve V-101", unit: "bar", tone: "info", points: [{ t: 0, value: 3.1 }, { t: 5, value: 3.4 }] },

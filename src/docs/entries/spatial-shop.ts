@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "3D shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.",
   examples: [{ id: "spatial-shop-demo", description: "Four things for sale in two categories. Switch the tab, buy the lantern, try the teapot the wallet cannot cover, and take the free daily gift." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

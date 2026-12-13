@@ -50,7 +50,7 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 | `scripts/` | Tokens, contrast check, prerender (SEO), logo and social card, `xr-check.mjs` (`pnpm xr`). |
 | `packages/goozz-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
 
-**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@0xtrou/goozz-ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
+**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@goozz-ui/ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
 
 ## Develop
 

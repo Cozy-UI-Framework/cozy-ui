@@ -1,5 +1,5 @@
 {
-  "name": "@0xtrou/goozz-ui-xr-emulator",
+  "name": "@goozz-ui/xr-emulator",
   "version": "0.1.0",
   "description": "Install an emulated Meta Quest headset (IWER) as navigator.xr, so WebXR VR and AR sessions can be entered and tested in a desktop browser without a headset. Built for Goozz Spatial, works with any WebXR app.",
   "license": "MIT",
@@ -23,5 +23,5 @@
   },
   "files": ["dist", "README.md", "LICENSE"],
   "dependencies": { "iwer": "2.9.2" },
-  "publishConfig": { "access": "public" }
+  "private": true
 }

@@ -26,7 +26,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialDataTable } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.4, 2.6], fov: 38 }}>

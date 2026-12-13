@@ -1,6 +1,6 @@
 ---
 name: goozz-ui
-description: Install and use Goozz UI (@0xtrou/goozz-ui), the MIT React UI kit with shadcn/ui APIs for 2D apps, web games, simulations and 3D / VR / AR scenes (Goozz Spatial). Use when adding Goozz UI to a project, choosing a material (Plastic, Liquid Glass, Paper) or palette, building HUDs, menus or simulation controls with it, or wiring it to game or app state.
+description: Install and use Goozz UI (@goozz-ui/ui), the MIT React UI kit with shadcn/ui APIs for 2D apps, web games, simulations and 3D / VR / AR scenes (Goozz Spatial). Use when adding Goozz UI to a project, choosing a material (Plastic, Liquid Glass, Paper) or palette, building HUDs, menus or simulation controls with it, or wiring it to game or app state.
 ---
 
 # Goozz UI
@@ -20,8 +20,8 @@ See [references/architecture-rules.md](references/architecture-rules.md).
 
 Use only documented components, props, tokens and commands. Look them up before writing code:
 
-- MCP server: `claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp` (other clients:
-  `"goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }`).
+- MCP server: `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients:
+  `"goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`).
   Tools: `list_components`, `get_component`, `get_guide`, `search_docs`, `get_install_command`. Resource: `tokens.json`.
 - Without MCP: `llms.txt` above, or `https://framework.solo.engineer/goozz-ui/docs/components/<slug>.md`.
 
@@ -33,9 +33,9 @@ Never overwrite a file that differs locally (no `--overwrite`); on a conflict, s
 
 | Path | When | Command |
 |---|---|---|
-| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button`, then `npm i @0xtrou/goozz-ui` (Goozz Paper font files) |
-| npm package | any other React 18 or 19 | `@0xtrou/goozz-ui`, then import `@0xtrou/goozz-ui/fonts.css` and `styles.css` (or `goozz.css` on Tailwind v4) |
-| CSS only | no React | `fonts.css` and `goozz.css` from `https://unpkg.com/@0xtrou/goozz-ui/dist/` |
+| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button`, then `npm i @goozz-ui/ui` (Goozz Paper font files) |
+| npm package | any other React 18 or 19 | `@goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `styles.css` (or `goozz.css` on Tailwind v4) |
+| CSS only | no React | `fonts.css` and `goozz.css` from `https://unpkg.com/@goozz-ui/ui/dist/` |
 
 Details, the monorepo and Next.js App Router (`"use client"`) checks: [references/installation.md](references/installation.md).
 
@@ -56,9 +56,9 @@ More in [references/materials-and-palettes.md](references/materials-and-palettes
 
 ## Surfaces
 
-- 2D and Game Kit: `import { Button, Card, GameShell, Inventory } from "@0xtrou/goozz-ui"` (or the shadcn copies).
+- 2D and Game Kit: `import { Button, Card, GameShell, Inventory } from "@goozz-ui/ui"` (or the shadcn copies).
 - Simulation: `Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`.
-- 3D / VR / AR: `@0xtrou/goozz-ui/spatial` (`SpatialProvider`, `SpatialButton`, `SpatialGauge`, `SpatialLabel`,
+- 3D / VR / AR: `@goozz-ui/ui/spatial` (`SpatialProvider`, `SpatialButton`, `SpatialGauge`, `SpatialLabel`,
   `SpatialPanel`, `SpatialA11yMirror`) with the optional peers `three`, `@react-three/fiber` and `@react-three/xr`.
 - Sound: wrap the app in `GoozzSoundProvider`; controls inside it play their cues, outside it they are silent.
 - Toast: mount `<Toaster />` once. Tooltip: wrap the root in `<TooltipProvider>`.

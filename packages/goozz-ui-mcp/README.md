@@ -1,4 +1,4 @@
-# @0xtrou/goozz-ui-mcp
+# @goozz-ui/mcp
 
 [![0xtrou/goozz-ui MCP server](https://glama.ai/mcp/servers/0xtrou/cozy-ui/badges/score.svg)](https://glama.ai/mcp/servers/0xtrou/cozy-ui)
 
@@ -33,7 +33,7 @@ component docs, install commands, design tokens and palettes, offline and matche
 Claude Code:
 
 ```bash
-claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
+claude mcp add goozz-ui -- npx -y @goozz-ui/mcp
 ```
 
 Claude Desktop, Cursor, VS Code and other clients (`mcpServers` / `servers` config):
@@ -41,7 +41,7 @@ Claude Desktop, Cursor, VS Code and other clients (`mcpServers` / `servers` conf
 ```json
 {
   "mcpServers": {
-    "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }
+    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }
   }
 }
 ```
@@ -51,7 +51,7 @@ Claude Desktop, Cursor, VS Code and other clients (`mcpServers` / `servers` conf
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only filesystem. Mount Goozz UI next to your project:
 
 ```bash
-npm install -g @0xtrou/goozz-ui-mcp
+npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 

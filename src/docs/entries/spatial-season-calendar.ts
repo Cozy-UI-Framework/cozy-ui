@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "3D season calendar, the kit's month grid for a season: four weeks of days by default, with today highlighted and the earlier days dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and title above, and the events of the selected day in a list under the grid. Press a day to select it; the list follows.",
   examples: [{ id: "spatial-season-calendar-demo", description: "Spring, day 12 is today. Press a day to see what is on it: the status line names the day and its events." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

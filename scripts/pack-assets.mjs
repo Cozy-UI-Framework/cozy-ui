@@ -30,5 +30,5 @@ if (/\bfrom\s+["'](?:three|@react-three\/)/.test(rootEntry) || rootEntry.include
 for (const f of readdirSync(join(dist, "paper")).filter((f) => f.endsWith(".js") && f !== "spatial-paper.js")) {
   if (/\bfrom\s+["'](?:three|@react-three\/)/.test(readFileSync(join(dist, "paper", f), "utf8"))) throw new Error(`dist/paper/${f} must not import Three.js or @react-three/*`);
 }
-if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @0xtrou/goozz-ui/paper)");
+if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @goozz-ui/ui/paper)");
 console.log("package assets ready in packages/goozz-ui/dist");

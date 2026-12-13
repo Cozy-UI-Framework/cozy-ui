@@ -4667,7 +4667,7 @@
    - fill: crayon strokes in the SAME hue (a neutral-grey layer multiplied onto the component colour), paper tooth on pale ones
    - shading: pencil hatching along the bottom edge, like the illustrations
    - wall: smooth clay under the sheet (no hatching)
-   Works alone (CSS-only look). The painter (@0xtrou/goozz-ui/paper) upgrades it: each component gets its own canvas
+   Works alone (CSS-only look). The painter (@goozz-ui/ui/paper) upgrades it: each component gets its own canvas
    drawing in [data-paper-art].
    ========================================================================== */
 
@@ -4822,7 +4822,7 @@
 @media (prefers-reduced-motion: reduce) { [data-material="paper"] .gz-button { transition: none; } }
 
 /* ==========================================================================
-   JS-painted mode (the painter, @0xtrou/goozz-ui/paper). Without the script everything above still works as a CSS-only look.
+   JS-painted mode (the painter, @goozz-ui/ui/paper). Without the script everything above still works as a CSS-only look.
    With it, each component's own canvas drawing (wash + crayon strokes + pencil outline + clay wall) becomes its ::before.
    ========================================================================== */
 [data-paper-raw] { transition: none !important; }

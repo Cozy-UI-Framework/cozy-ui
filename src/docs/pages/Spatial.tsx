@@ -20,13 +20,13 @@ export function Spatial() {
     <article>
       <h1 className="doc-h1">Goozz Spatial (3D / VR / AR)</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Badge variant="default">@0xtrou/goozz-ui/spatial</Badge>
+        <Badge variant="default">@goozz-ui/ui/spatial</Badge>
         <Badge variant="outline">three.js r159+ · React Three Fiber v9 · WebXR</Badge>
         <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
       </div>
       <p className="doc-lead">
         3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
-        <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> with shared system versioning, automatic{" "}
+        <code className="doc-inline">@goozz-ui/ui/spatial</code> with shared system versioning, automatic{" "}
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a
         synchronized keyboard/screen-reader DOM mirror.
@@ -119,7 +119,7 @@ export function Spatial() {
       <CodeBlock
         title="PumpControls.tsx"
         code={`import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
@@ -128,7 +128,7 @@ import {
   SpatialLabel,
   SpatialPanel,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 export function PumpControls({ pressure, testing, onTest }: Props) {
   return (

@@ -22,7 +22,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import { SpatialLabel, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 <Canvas camera={{ position: [0.6, 0.9, 2.5], fov: 40 }}>
   {/* Mark solid scene meshes with userData.spatialOccluder for hide/fade occlusion */}

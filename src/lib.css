@@ -1,4 +1,4 @@
-/* Stylesheet of the npm package (@0xtrou/goozz-ui/styles.css): tokens, palettes, component skins,
+/* Stylesheet of the npm package (@goozz-ui/ui/styles.css): tokens, palettes, component skins,
    motion, plus the few Tailwind utilities the components use, precompiled so apps without
    Tailwind work too. Apps that use the shadcn registry import public/r/goozz.css instead. */
 @layer theme, base, components, utilities;

@@ -130,9 +130,9 @@ test("the procedure keeps the detail the short prompt dropped", () => {
   for (const s of [
     "components.json",
     "npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button",
-    "@0xtrou/goozz-ui/fonts.css", "@0xtrou/goozz-ui/styles.css", "@0xtrou/goozz-ui/goozz.css",
-    "https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css",
-    "<Toaster />", "claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp",
+    "@goozz-ui/ui/fonts.css", "@goozz-ui/ui/styles.css", "@goozz-ui/ui/goozz.css",
+    "https://unpkg.com/@goozz-ui/ui/dist/goozz.css",
+    "<Toaster />", "claude mcp add goozz-ui -- npx -y @goozz-ui/mcp",
     'data-material="glass"', 'data-material="paper"', "Plastic is the default (no attribute)",
     "New project (the kit owns the page)", "body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }",
     "Existing project: do NOT change body, html, global styles or fonts",
@@ -141,7 +141,7 @@ test("the procedure keeps the detail the short prompt dropped", () => {
     "Monorepo", "workspace package that owns the app",
     "do not pass --overwrite", "On a conflict, stop and ask",
     'check before you add any "use client"',
-    "<GoozzSoundProvider>", 'import { GoozzSoundProvider } from "@0xtrou/goozz-ui"', '"@/components/ui/sound"',
+    "<GoozzSoundProvider>", 'import { GoozzSoundProvider } from "@goozz-ui/ui"', '"@/components/ui/sound"',
     "three, @react-three/fiber and @react-three/xr",
   ]) assert.ok(AGENT_PROCEDURE.includes(s), `missing: ${s}`);
   assert.ok(!AGENT_PROCEDURE.includes("```"));

@@ -1,18 +1,18 @@
 // Docs only. Lets every Spatial demo be tried in VR and AR on a desktop: when the browser has no real WebXR for a
-// mode, "Enter WebXR VR/AR" enters an emulated Meta Quest 3 (@0xtrou/goozz-ui-xr-emulator, built on IWER).
+// mode, "Enter WebXR VR/AR" enters an emulated Meta Quest 3 (@goozz-ui/xr-emulator, built on IWER).
 //
 // Lazy: the package is imported only when a session is entered (or the switch is turned on) with emulation on,
 // never on page load. Install order: @react-three/xr reads navigator.xr when a session is requested, not when its
 // store is created, so installing right before the request is early enough; useGoozzXR needs no change. The package
 // installs with forceInstall, so it replaces a desktop Chromium's own navigator.xr, and uninstall puts that back.
-// ?xr=emulate (xr-flag.ts) installs it before the page mounts and starts the switch on. The kit (@0xtrou/goozz-ui) never imports this file (tests/xr-emulator.test.mjs).
+// ?xr=emulate (xr-flag.ts) installs it before the page mounts and starts the switch on. The kit (@goozz-ui/ui) never imports this file (tests/xr-emulator.test.mjs).
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import type { XREmulatorHandle } from "@0xtrou/goozz-ui-xr-emulator";
+import type { XREmulatorHandle } from "@goozz-ui/xr-emulator";
 
 export type XrMode = "immersive-vr" | "immersive-ar";
 
@@ -88,7 +88,7 @@ export function installEmulator(): Promise<void> {
     set({ loading: true, error: null });
     try {
       await detectNative();
-      const { installXREmulator } = await import("@0xtrou/goozz-ui-xr-emulator");
+      const { installXREmulator } = await import("@goozz-ui/xr-emulator");
       handle = installXREmulator();
       await installDevUI(handle);
       set({ installed: true });
@@ -113,7 +113,7 @@ export function uninstallEmulator(): void {
 /** ?xr=emulate: install before React mounts and keep the handle, so the switch starts on and can turn it off. */
 export async function installDocsEmulatorFromFlag(): Promise<void> {
   await detectNative();
-  const { installXREmulator } = await import("@0xtrou/goozz-ui-xr-emulator");
+  const { installXREmulator } = await import("@goozz-ui/xr-emulator");
   const h = installXREmulator();
   await installDevUI(h);
   adoptInstalled(h);

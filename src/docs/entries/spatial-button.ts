@@ -22,13 +22,13 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <GoozzSoundProvider>
   <SpatialProvider>
@@ -59,7 +59,7 @@ import {
     { name: "id", type: "string", default: "auto", description: "Stable control id for SpatialA11yMirror focus sync." },
   ],
   notes: [
-    "Imports from `@0xtrou/goozz-ui/spatial` share the exact system version with `@0xtrou/goozz-ui` while adding zero Three.js footprint to 2D apps.",
+    "Imports from `@goozz-ui/ui/spatial` share the exact system version with `@goozz-ui/ui` while adding zero Three.js footprint to 2D apps.",
     "Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so every `SpatialButton` is keyboard-focusable (`Tab`/`Enter`/`Space`) with a rounded keyboard-only focus halo — never a square border on hover or pointer click.",
     "Supports Liquid Glass automatically via `data-material=\"glass\"` or `material=\"glass\"` (falling back to solid opaque surfaces under `prefers-reduced-transparency: reduce`).",
     "Press travel, glass press swell and spinner rotation automatically respect `prefers-reduced-motion`.",

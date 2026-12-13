@@ -9,7 +9,7 @@
       "title": "Goozz theme",
       "description": "Tokens, five palettes, component skins and motion (goozz.css). Import it after your shadcn variables.",
       "dependencies": [
-        "@0xtrou/goozz-ui"
+        "@goozz-ui/ui"
       ],
       "files": [
         {

@@ -28,7 +28,7 @@ import {
   SpatialPanel,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.7, 2.2], fov: 38 }}>

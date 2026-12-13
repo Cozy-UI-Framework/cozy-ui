@@ -1,4 +1,4 @@
-// The Paper painter ships as its own package entry (@0xtrou/goozz-ui/paper), and stays out of the 2D root and of
+// The Paper painter ships as its own package entry (@goozz-ui/ui/paper), and stays out of the 2D root and of
 // three.js. Checked on the source text, so this test imports nothing and runs without node_modules.
 // Run: pnpm test
 import { test } from "node:test";

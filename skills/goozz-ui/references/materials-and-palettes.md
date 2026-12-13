@@ -18,10 +18,10 @@ Three, one set of components, all working with every palette. A page can mix the
 <section data-material="paper">...</section>
 ```
 
-Paper's optional painter (`usePaperPencil` or `initPaperPencil` from `@0xtrou/goozz-ui/paper`, npm package only)
+Paper's optional painter (`usePaperPencil` or `initPaperPencil` from `@goozz-ui/ui/paper`, npm package only)
 draws each component; it paints only what sits inside `data-material="paper"`. Motion is off unless you opt in
 (`{ motion: "draw" | "cartoon" }`, or `data-pp-motion` on an area). Paper's CSS is in `goozz.css`; with `styles.css`
-import `@0xtrou/goozz-ui/paper.css`.
+import `@goozz-ui/ui/paper.css`.
 
 Glass honours `prefers-reduced-transparency`; motion respects `prefers-reduced-motion`.
 Goozz Spatial reads `data-material` automatically, or takes a `material` prop on `SpatialProvider` or a single piece.
@@ -37,5 +37,5 @@ defined on `:root` only).
 
 Use `var(--gz-*)` custom properties, never hard-coded colours: `--gz-page`, `--gz-surface`, `--gz-text`,
 `--gz-text-muted`, `--gz-outline`, `--gz-primary`, `--gz-reward`, `--gz-success`, `--gz-danger`, `--gz-font-family`.
-The full list is the MCP resource `tokens.json` (also `@0xtrou/goozz-ui/tokens.json`). Source of truth in the repo:
+The full list is the MCP resource `tokens.json` (also `@goozz-ui/ui/tokens.json`). Source of truth in the repo:
 `src/tokens/tokens.json`; `public/r/goozz.css` is generated.

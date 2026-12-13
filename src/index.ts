@@ -1,5 +1,5 @@
-// Public entry of the @0xtrou/goozz-ui package.
-// Import the styles once in your app: import "@0xtrou/goozz-ui/styles.css";
+// Public entry of the @goozz-ui/ui package.
+// Import the styles once in your app: import "@goozz-ui/ui/styles.css";
 export * from "./components/ui/accordion";
 export * from "./components/ui/alert";
 export * from "./components/ui/avatar";

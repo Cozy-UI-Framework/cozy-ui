@@ -1,6 +1,6 @@
-# @0xtrou/goozz-ui
+# @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->143<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@0xtrou/goozz-ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 65 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->143<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 65 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/cozy-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-cozy-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -35,20 +35,20 @@ Docs and live demos: **https://framework.solo.engineer/goozz-ui/**
 
 | You are | Start here |
 |---|---|
-| A React team | `npm install @0xtrou/goozz-ui` (below) |
-| Building a 3D, VR or AR scene | [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial): `@0xtrou/goozz-ui/spatial` + `three`, `@react-three/fiber`, `@react-three/xr` |
+| A React team | `npm install @goozz-ui/ui` (below) |
+| Building a 3D, VR or AR scene | [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial): `@goozz-ui/ui/spatial` + `three`, `@react-three/fiber`, `@react-three/xr` |
 | On shadcn/ui and want to own the code | [shadcn GitHub Registry](https://framework.solo.engineer/goozz-ui/docs/installation/#shadcn) (zero config) |
 | On Vue, Svelte or plain HTML | [CSS only](https://framework.solo.engineer/goozz-ui/docs/installation/#css): `goozz.css` from this package |
-| Using an AI coding assistant | [The agent prompt](#install-with-an-ai-agent) and [`@0xtrou/goozz-ui-mcp`](https://www.npmjs.com/package/@0xtrou/goozz-ui-mcp) |
-| A designer | `@0xtrou/goozz-ui/tokens.json` |
+| Using an AI coding assistant | [The agent prompt](#install-with-an-ai-agent) and [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) |
+| A designer | `@goozz-ui/ui/tokens.json` |
 
 **Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://framework.solo.engineer/goozz-ui/docs/materials/)
 
-**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@0xtrou/goozz-ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
+**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
 
 ```tsx
-import "@0xtrou/goozz-ui/paper.css";   // with styles.css; goozz.css already includes Paper
-import { usePaperPencil } from "@0xtrou/goozz-ui/paper";
+import "@goozz-ui/ui/paper.css";   // with styles.css; goozz.css already includes Paper
+import { usePaperPencil } from "@goozz-ui/ui/paper";
 
 function App() {
   usePaperPencil();   // paints every component under data-material="paper"
@@ -58,7 +58,7 @@ function App() {
 
 ## Goozz Spatial (3D, VR & AR)
 
-Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@0xtrou/goozz-ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/goozz-ui/demos/pump-station/).
+Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/goozz-ui/demos/pump-station/).
 
 ## Built-in game kit
 
@@ -93,7 +93,7 @@ Goozz UI ships ready-made game screens and simulation widgets, not just buttons.
 | [Game Map and MiniMap](https://framework.solo.engineer/goozz-ui/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
 
 ```tsx
-import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@0xtrou/goozz-ui"
+import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
 
 <Inventory items={bag} onItemsChange={(next) => setBag(next)} slots={24} />
 <Shop items={stock} wallet={wallet} onBuy={(item) => setPicked(item)} />
@@ -107,17 +107,17 @@ See them together in the [Character Screen](https://framework.solo.engineer/gooz
 ## Install
 
 ```bash
-npm install @0xtrou/goozz-ui
-# Optional — only if you use @0xtrou/goozz-ui/spatial (3D / VR / AR):
+npm install @goozz-ui/ui
+# Optional — only if you use @goozz-ui/ui/spatial (3D / VR / AR):
 npm install three @react-three/fiber @react-three/xr
 ```
 
 ```tsx
 // once, in your root entry file (src/main.tsx, app/layout.tsx, pages/_app.tsx or app/root.tsx)
-import "@0xtrou/goozz-ui/fonts.css";  // Goozz Paper (optional)
-import "@0xtrou/goozz-ui/styles.css"; // tokens, palettes, components, motion
+import "@goozz-ui/ui/fonts.css";  // Goozz Paper (optional)
+import "@goozz-ui/ui/styles.css"; // tokens, palettes, components, motion
 
-import { Button, Card, CardTitle, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";
+import { Button, Card, CardTitle, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";
 
 export default function App() {
   return (
@@ -140,7 +140,7 @@ Give the page the kit's background and type:
 body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }
 ```
 
-**Using Tailwind CSS v4 already?** Import `@0xtrou/goozz-ui/goozz.css` instead of `styles.css` (it leaves out the precompiled utilities) and let Tailwind scan the package: `@source "../node_modules/@0xtrou/goozz-ui/dist";`.
+**Using Tailwind CSS v4 already?** Import `@goozz-ui/ui/goozz.css` instead of `styles.css` (it leaves out the precompiled utilities) and let Tailwind scan the package: `@source "../node_modules/@goozz-ui/ui/dist";`.
 
 **Prefer to own the code?** Copy the components directly from the zero-config shadcn GitHub Registry (`goozz-ui/goozz-ui/<item>`) instead: see [Installation](https://framework.solo.engineer/goozz-ui/docs/installation/).
 
@@ -154,9 +154,9 @@ With no attribute the page follows the system: Village in light mode, Lantern in
 
 ## What's inside
 
-Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Data Table, Dialog, Dropdown Menu (with `DropdownMenuSearch`), Gauge, Input, Knob, Label, Pagination, Popover, Progress, Radio Group, Select, SelectionProvider, Separator, Sheet, Skeleton, Slider, StatusIndicator, Switch, Table, Tabs, Textarea, TimeSeriesChart, Toast (sonner), Toggle Group, Tooltip, GoozzSoundProvider, the full Game Kit (starting with `GameShell`), and `@0xtrou/goozz-ui/spatial` for 3D / VR / AR (`SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`), plus `cn`, `toast` and a set of glyphs. Design tokens: `@0xtrou/goozz-ui/tokens.json`.
+Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Data Table, Dialog, Dropdown Menu (with `DropdownMenuSearch`), Gauge, Input, Knob, Label, Pagination, Popover, Progress, Radio Group, Select, SelectionProvider, Separator, Sheet, Skeleton, Slider, StatusIndicator, Switch, Table, Tabs, Textarea, TimeSeriesChart, Toast (sonner), Toggle Group, Tooltip, GoozzSoundProvider, the full Game Kit (starting with `GameShell`), and `@goozz-ui/ui/spatial` for 3D / VR / AR (`SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`), plus `cn`, `toast` and a set of glyphs. Design tokens: `@goozz-ui/ui/tokens.json`.
 
-Tree-shakable: each component is its own module, and 2D root imports pull zero Three.js or WebXR code. You can also import one directly: `import { Button } from "@0xtrou/goozz-ui/button"`.
+Tree-shakable: each component is its own module, and 2D root imports pull zero Three.js or WebXR code. You can also import one directly: `import { Button } from "@goozz-ui/ui/button"`.
 
 Components are client components (`"use client"`), so they work in the Next.js App Router.
 

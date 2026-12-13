@@ -21,15 +21,15 @@ export function Mcp() {
     <article>
       <h1 className="doc-h1">MCP server</h1>
       <p className="doc-lead">
-        Give your AI assistant the Goozz UI docs. <code className="doc-inline">@0xtrou/goozz-ui-mcp</code> is a Model Context Protocol
+        Give your AI assistant the Goozz UI docs. <code className="doc-inline">@goozz-ui/mcp</code> is a Model Context Protocol
         server with every component’s docs, install commands, tokens and palettes. It runs locally over stdio and works offline.
       </p>
 
       <h2 className="doc-h2">Claude Code</h2>
-      <CodeBlock code="claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp" />
+      <CodeBlock code="claude mcp add goozz-ui -- npx -y @goozz-ui/mcp" />
 
       <h2 className="doc-h2">Claude Desktop, Cursor, VS Code</h2>
-      <CodeBlock title="mcp config" code={`{\n  "mcpServers": {\n    "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }\n  }\n}`} />
+      <CodeBlock title="mcp config" code={`{\n  "mcpServers": {\n    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }\n  }\n}`} />
 
       <h2 className="doc-h2">mcpfs</h2>
       <p className="doc-p">
@@ -38,7 +38,7 @@ export function Mcp() {
         <code className="doc-inline">grep</code> on the docs, and run tools as commands. Use <code className="doc-inline">tools/search_docs</code> for full-text search;
         the mount's own <code className="doc-inline">search</code> only matches file names and descriptions.
       </p>
-      <CodeBlock code={`npm install -g @0xtrou/goozz-ui-mcp\nmkdir -p /tmp/goozz\nmcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp\n\nls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …\nls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …\ncat /tmp/goozz/resources/goozz-ui/components/sheet.md\n\n/tmp/goozz/tools/search_docs --query 'farming game plots' --limit 3   # full-text\n/tmp/goozz/tools/get_guide --name materials\n/tmp/goozz/tools/get_install_command --components '["button","sheet"]' --method npm\n/tmp/goozz/search quest   # mcpfs: file names and descriptions only\n\nfusermount3 -u -- /tmp/goozz`} />
+      <CodeBlock code={`npm install -g @goozz-ui/mcp\nmkdir -p /tmp/goozz\nmcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp\n\nls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …\nls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …\ncat /tmp/goozz/resources/goozz-ui/components/sheet.md\n\n/tmp/goozz/tools/search_docs --query 'farming game plots' --limit 3   # full-text\n/tmp/goozz/tools/get_guide --name materials\n/tmp/goozz/tools/get_install_command --components '["button","sheet"]' --method npm\n/tmp/goozz/search quest   # mcpfs: file names and descriptions only\n\nfusermount3 -u -- /tmp/goozz`} />
 
       <h2 className="doc-h2">Resources</h2>
       <div className="doc-table-wrap">

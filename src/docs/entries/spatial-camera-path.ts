@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/goozz-ui/spatial"
+import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@goozz-ui/ui/spatial"
 
 const KEYS: CameraKey[] = [
   { at: 0, position: [-3.4, 1.3, 3.2], target: [0, 0.6, -0.5], fov: 42 },

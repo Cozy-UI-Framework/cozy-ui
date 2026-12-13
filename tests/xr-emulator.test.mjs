@@ -1,4 +1,4 @@
-// Keeps the WebXR emulator out of the kit: @0xtrou/goozz-ui never imports the emulator package or iwer, the emulator
+// Keeps the WebXR emulator out of the kit: @goozz-ui/ui never imports the emulator package or iwer, the emulator
 // package depends on iwer alone and never on three, useGoozzXR never starts an emulator, and the runner
 // (scripts/xr-check.mjs) keeps its key assertions. Only node: modules are imported (the PR workflow runs without node_modules).
 // Run: pnpm test
@@ -30,14 +30,14 @@ test("the kit never imports the emulator package or iwer", () => {
       .flatMap((e) => (e.isDirectory() ? sources(`src/${e.name}`) : [`src/${e.name}`])),
     ...sources("packages/goozz-ui"),
   ];
-  const problems = kit.filter((file) => /@0xtrou\/goozz-ui-xr-emulator|from\s+["']iwer|["']iwer["']|@iwer\//.test(read(file)));
+  const problems = kit.filter((file) => /@goozz-ui\/xr-emulator|from\s+["']iwer|["']iwer["']|@iwer\//.test(read(file)));
   assert.deepEqual(problems, [], "the kit names the emulator:");
 });
 
 test("the emulator package depends on iwer alone and never imports three", () => {
   const pkg = json("packages/goozz-ui-xr-emulator/package.json");
-  assert.equal(pkg.name, "@0xtrou/goozz-ui-xr-emulator");
-  assert.notEqual(pkg.private, true);
+  assert.equal(pkg.name, "@goozz-ui/xr-emulator");
+  assert.equal(pkg.private, true, "owner decision 2026-12-13: the emulator stays private, never published");
   assert.deepEqual(Object.keys(pkg.dependencies), ["iwer"]);
   assert.match(pkg.dependencies.iwer, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.peerDependencies, undefined);
@@ -56,7 +56,7 @@ test("iwer is an exact devDependency of the repo and not a dependency", () => {
   const kit = json("packages/goozz-ui/package.json");
   for (const field of ["dependencies", "peerDependencies", "devDependencies"]) {
     const names = Object.keys(kit[field] ?? {});
-    assert.ok(!names.includes("iwer") && !names.includes("@0xtrou/goozz-ui-xr-emulator"), `packages/goozz-ui ${field} names the emulator`);
+    assert.ok(!names.includes("iwer") && !names.includes("@goozz-ui/xr-emulator"), `packages/goozz-ui ${field} names the emulator`);
   }
 });
 
@@ -77,7 +77,7 @@ test("the docs flag is opt-in and loads the package lazily", () => {
 test("the stage emulation is docs-only, lazy, and wired into the stage and the Pump Station", () => {
   const emu = read("src/docs/xr-emulation.tsx");
   // The package is only ever reached through a dynamic import, never a value import.
-  assert.equal(emu.split('import("@0xtrou/goozz-ui-xr-emulator")').length - 1, 2);
+  assert.equal(emu.split('import("@goozz-ui/xr-emulator")').length - 1, 2);
   assert.doesNotMatch(emu, /^import (?!type).*goozz-ui-xr-emulator/m);
   assert.doesNotMatch(emu, /^import .*iwer/m);
   assert.ok(emu.includes("Emulated Quest 3") && emu.includes("uninstall()"));
