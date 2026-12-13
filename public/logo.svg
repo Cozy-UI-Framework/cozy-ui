@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cozy UI">
-<g transform="translate(0 0) scale(1.0)">
-  <rect x="5" y="13" width="54" height="46" rx="15" fill="#8C3920" stroke="#3B2618" stroke-width="3.5"/>
-  <rect x="5" y="5" width="54" height="46" rx="15" fill="#C65A3A" stroke="#3B2618" stroke-width="3.5"/>
-  <path d="M11.5 19.5c1.5-5.5 6.5-8.8 12-8.8h16" fill="none" stroke="#E07F5C" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M40.2 21.5a11.2 11.2 0 1 0 0 15" fill="none" stroke="#3B2618" stroke-width="11" stroke-linecap="round"/>
-  <path d="M40.2 21.5a11.2 11.2 0 1 0 0 15" fill="none" stroke="#FFF3DC" stroke-width="6" stroke-linecap="round"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Goozz UI">
+<svg x="0" y="0" width="64.0" height="64.0" viewBox="20 13 73 73">
+  <g fill="none" stroke="#3a2e28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 80 C36.5 70 38.5 58 37.5 51 C37 48 35 45 35 40 C35 31 41.5 24.5 48.5 24.5 C52 24.5 55 25.5 57.5 27"/>
+    <path d="M52 80 C51.5 72 50.5 60 52 54 C53 50 54.5 47 57 45"/>
+    <path d="M58 28 L71 21.5 C74.5 19.8 76.8 24 74 26 L61 36 L72 39.8 C75.5 41 74.8 45.3 71 45 L60 44.3 C55.5 43.5 53.8 39.5 54.2 35.5 C54.6 32 56 29.5 58 28 Z" fill="#f08a5d"/>
+    <circle cx="49.2" cy="34" r="2.4" fill="#3a2e28" stroke="none"/>
+  </g>
+</svg>
 </svg>
