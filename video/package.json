@@ -6,7 +6,9 @@
   "scripts": {
     "sounds": "node scripts/make-audio.mjs",
     "studio": "remotion studio src/index.ts",
-    "render": "node scripts/make-audio.mjs && remotion render src/index.ts CozyLaunch out/cozy-ui.mp4 --codec h264 --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "render": "node scripts/make-audio.mjs && remotion render src/index.ts CozyLaunch out/cozy-ui.mp4 --codec h264 --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+    "sounds:paper": "node scripts/make-paper-audio.mjs",
+    "render:paper": "node scripts/make-paper-audio.mjs && remotion render src/index.ts CozyPaper out/cozy-ui-paper.mp4 --codec h264 --scale 2 --crf 20 --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

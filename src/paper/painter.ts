@@ -2,7 +2,7 @@
 // module on the server is safe (prerender): nothing is painted until initPaperPencil runs in the browser.
 import { clamp, jitterColor, mix, rng, shade, toRGB } from "./color";
 import { CTA_CONTRAST, labelSafe, relL, sheetFor } from "./contrast";
-import { paintPencil, type PaperMotionData } from "./grain";
+import { paintPencil, type PaintOptions, type PaperMotionData } from "./grain";
 import { detectFeatures, kitMotionScale, resolveMotionMode, resolvePencilShown } from "./modes";
 import { makeMotion, type MotionController, type PaperEl } from "./motion";
 import type { FeatureEnv, PaperFeatures, PaperMotion, PaperOptions, RGB, RGBA } from "./types";
@@ -110,11 +110,9 @@ function clearArt(el: PaperEl, motionCtl?: MotionController): void {
   delete el.dataset.paperKey; el.__ppDrawn = false;
 }
 
-function paint(el: PaperEl, ctx: InitState): void {
-  const motionCtl = ctx.motionCtl;
-  const o = optionsFor(el);
-  if (!o) { clearArt(el, motionCtl); return; }   // a state that was drawn has ended (unselected, unchecked, no longer highlighted)
-  const r = el.getBoundingClientRect(); const w = el.offsetWidth, h = el.offsetHeight; if (w < 4 || h < 4) return;
+/** What one piece is drawn with: its size, its cache key and the options for paintPencil (not timed). null when it is too small. */
+function measure(el: PaperEl, o: Readonly<TargetOptions>): { w: number; h: number; key: string; size: string; cs: CSSStyleDeclaration; opts: PaintOptions } | null {
+  const r = el.getBoundingClientRect(); const w = el.offsetWidth, h = el.offsetHeight; if (w < 4 || h < 4) return null;
   // (a % radius, 50% for a circle, is a share of the smaller side)
   el.setAttribute("data-paper-raw", ""); const cs = getComputedStyle(el); const bg = faceColor(cs); const rr = cs.borderTopLeftRadius.endsWith("%") ? (parseFloat(cs.borderTopLeftRadius) / 100) * Math.min(w, h) : parseFloat(cs.borderTopLeftRadius) || 12; el.removeAttribute("data-paper-raw");
   const surface = resolveVar(el, "--cz-surface", [250, 240, 232]);
@@ -144,9 +142,6 @@ function paint(el: PaperEl, ctx: InitState): void {
   // piece at the same size and colour draws the same, so it can come from the cache (a page visited again, a list re-rendered)
   const seed = Number(el.dataset.paperSeed || (el.dataset.paperSeed = String(1 + c1 * 13 + c2 * 101 + c3 * 1009 + c4 * 10007 + (num("--pp-seed") | 0) * 7919)));
   const key = `${w}x${h}|${fill.map((x) => x | 0)}|${o.kind}|${o.solid}|${o.pale}|${ink}`, size = `${w}x${h}`;
-  if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return;
-  // motion: the first time a component shows up it is drawn in front of you; a new colour at the same size is drawn over the old one
-  const mode: "enter" | "redraw" | null = !motionCtl || motionOf(el, cs, ctx.motionDefault) === "none" ? null : !el.__ppDrawn ? "enter" : el.__ppSize === size ? "redraw" : null;
   let focus: { x: number; y: number; w: number; h: number } | null = null;
   const labelled = o.kind === "button" || !!o.label;
   if (labelled) {   // what the CTA wraps: its label / icon, measured where they actually sit
@@ -155,7 +150,31 @@ function paint(el: PaperEl, ctx: InitState): void {
   }
   // the label's contrast target: the CSS token, or the 6:1 default
   const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
-  const opts = { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode };
+  const opts = { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: false };
+  return { w, h, key, size, cs, opts };
+}
+
+/**
+ * The size and paintPencil options the painter would draw this element with, or null when it is not a painted target (or too
+ * small). For tools that play a drawing back themselves, frame by frame (the marketing video): pass { ...opts, timed: true }
+ * to paintPencil and step motionFrame through 0..1.
+ */
+export function paperDrawOptions(el: HTMLElement): { w: number; h: number; opts: PaintOptions } | null {
+  const o = optionsFor(el);
+  const m = o ? measure(el as PaperEl, o) : null;
+  return m ? { w: m.w, h: m.h, opts: m.opts } : null;
+}
+
+function paint(el: PaperEl, ctx: InitState): void {
+  const motionCtl = ctx.motionCtl;
+  const o = optionsFor(el);
+  if (!o) { clearArt(el, motionCtl); return; }   // a state that was drawn has ended (unselected, unchecked, no longer highlighted)
+  const m = measure(el, o); if (!m) return;
+  const { w, h, key, size, cs } = m;
+  if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return;
+  // motion: the first time a component shows up it is drawn in front of you; a new colour at the same size is drawn over the old one
+  const mode: "enter" | "redraw" | null = !motionCtl || motionOf(el, cs, ctx.motionDefault) === "none" ? null : !el.__ppDrawn ? "enter" : el.__ppSize === size ? "redraw" : null;
+  const opts = { ...m.opts, timed: !!mode };
   // A drawing that is not played back is the same for the same options: take it from the cache (an accordion closing back to
   // its old size, a page visited again) instead of drawing it once more.
   const cacheKey = mode ? "" : artKey(w, h, opts);

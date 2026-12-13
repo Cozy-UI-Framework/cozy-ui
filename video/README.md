@@ -10,3 +10,13 @@ npm run studio   # preview and edit
 ```
 
 Run `pnpm build` in the repo root first so `public/r/cozy.css` is current.
+
+## Paper video
+
+`CozyPaper`: a 38 s video of the Paper material, drawn at 960×540 and rendered at `--scale 2` (1920×1080), so the pencil is drawn at 2x like on a retina screen. Every piece is the kit's real painter (`src/paper`): `src/paper/draw.tsx` measures each component with `paperDrawOptions`, draws it with `paintPencil` and steps the drawing through `motionFrame` at the video's frame, so the outline is sketched, the colour hatched in and the label written exactly as on the site, and every render is the same. Every sound, the music included, is synthesized sample by sample by `scripts/make-paper-audio.mjs` (no samples, no MIDI).
+
+```bash
+cd video
+npm install
+npm run render:paper   # writes out/cozy-ui-paper.mp4; copy it to public/media/ for the home page
+```
