@@ -1,4 +1,4 @@
-// Docs only. `?xr=emulate` installs an emulated Meta Quest 3 (@0xtrou/goozz-ui-xr-emulator) so the docs stage's
+// Docs only. `?xr=emulate` installs an emulated Meta Quest 3 (@goozz-ui/xr-emulator) so the docs stage's
 // "Enter WebXR VR/AR" buttons work in a desktop browser. Without the flag nothing is loaded or changed. `pnpm xr`
 // (scripts/xr-check.mjs) opens the docs with this flag.
 

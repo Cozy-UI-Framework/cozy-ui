@@ -68,7 +68,7 @@ export function Sound() {
       </p>
       <CodeBlock
         title="App.tsx"
-        code={`import { GoozzSoundProvider, useGoozzSound, Button } from "@0xtrou/goozz-ui"
+        code={`import { GoozzSoundProvider, useGoozzSound, Button } from "@goozz-ui/ui"
 
 function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
   const { play } = useGoozzSound()
@@ -110,7 +110,7 @@ export function App() {
       </p>
       <CodeBlock
         title="Custom cues"
-        code={`import { GoozzSoundProvider, registerSoundPreset } from "@0xtrou/goozz-ui"
+        code={`import { GoozzSoundProvider, registerSoundPreset } from "@goozz-ui/ui"
 
 // Per-cue override (audio URL or Web Audio synth function)
 <GoozzSoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>

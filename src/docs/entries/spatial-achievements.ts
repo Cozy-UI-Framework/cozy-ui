@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "3D achievements: the badges the player can earn. The header counts the unlocked ones and their points, with a meter; a filter shows all, the unlocked, or the locked. Each badge has its medal and name; a locked one with a progress shows a bar of how far along it is, and a hidden one shows \"???\" until it is unlocked. Press a badge to see its details below the grid; press it again to close them. The game decides what is unlocked and how far each one has got.",
   examples: [{ id: "spatial-achievements-demo", description: "Filter the badges, pick one for its details, and see a locked one's progress. The unlock toast is not part of this page." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialAchievements } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialAchievements } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

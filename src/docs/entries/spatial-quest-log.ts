@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "3D quest log: the player's quests. The Active tab holds the quests in progress and the ones complete and waiting to be claimed; the Completed tab holds the claimed and the failed ones. Press a quest to see its details: who gave it, its objectives with their bars, its rewards, its time left. Claim pays a complete quest, Track pins it for the HUD, and Abandon asks first, in a dialog, before it removes the quest. The game owns every quest and its status; the log draws them and reports what the player did.",
   examples: [{ id: "spatial-quest-log-demo", description: "Three quests: one complete to claim, one to track, one to abandon with its confirm. The Completed tab holds the claimed one." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

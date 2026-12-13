@@ -1,19 +1,19 @@
-# @0xtrou/goozz-ui-xr-emulator
+# @goozz-ui/xr-emulator
 
 Installs an emulated Meta Quest headset as `navigator.xr`, so an immersive VR or AR session can be entered and tested in a desktop browser without a headset. It is built on [IWER](https://github.com/meta-quest/immersive-web-emulation-runtime) (Meta's Immersive Web Emulation Runtime, MIT) and is its only dependency. It is not a renderer and not a GPU: it lets a session start, nothing more.
 
-Built for Goozz Spatial, it works with any WebXR app. It is separate from `@0xtrou/goozz-ui` on purpose: the kit never imports it.
+Built for Goozz Spatial, it works with any WebXR app. It is separate from `@goozz-ui/ui` on purpose: the kit never imports it.
 
 ## Install
 
-Once published: `pnpm add -D @0xtrou/goozz-ui-xr-emulator`. Until then it is built in the Goozz UI repo with `pnpm build:xr-emulator`.
+Private: it is not published to npm. It is built in the Goozz UI repo with `pnpm build:xr-emulator` and used by the repo's own XR checks.
 
 ## Use, in development only
 
 ```ts
 // main.tsx, before the app renders
 if (import.meta.env.DEV && new URLSearchParams(location.search).has("xr-emulate")) {
-  const { installXREmulator } = await import("@0xtrou/goozz-ui-xr-emulator");
+  const { installXREmulator } = await import("@goozz-ui/xr-emulator");
   installXREmulator(); // before createRoot, before any XR store is used
 }
 ```

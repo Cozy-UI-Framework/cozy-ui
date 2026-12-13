@@ -224,13 +224,13 @@ export function Materials() {
         <h3 className="doc-h3" id="paper-use">Turn it on</h3>
         <p className="doc-p">
           On its own Paper is a CSS skin: <code className="doc-inline">data-material="paper"</code> gives the look with gradient stand-ins.
-          Add the painter (<code className="doc-inline">@0xtrou/goozz-ui/paper</code>) and each component is drawn for real, at once by default.
+          Add the painter (<code className="doc-inline">@goozz-ui/ui/paper</code>) and each component is drawn for real, at once by default.
         </p>
       <CodeBlock title="CSS only" code={`<html data-material="paper" data-palette="village">`} />
       <p className="doc-p mt-4">With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:</p>
-      <CodeBlock title="React" code={`import "@0xtrou/goozz-ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
-      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@0xtrou/goozz-ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
+      <CodeBlock title="React" code={`import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
+      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@goozz-ui/ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
       <p className="doc-p mt-4">The painter only paints components whose nearest <code className="doc-inline">data-material</code> is <code className="doc-inline">paper</code>, so it can stay mounted while the page switches material.</p>
 
       <h3 className="doc-h3" id="paper-motion">Motion</h3>
@@ -261,10 +261,10 @@ import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";\n\n// in a 
 
       <h3 className="doc-h3" id="spatial-paper">3D, VR &amp; AR (Spatial Paper)</h3>
       <p className="doc-p">
-        <code className="doc-inline">SpatialPaper</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@0xtrou/goozz-ui/spatial</code>. It reads{" "}
+        <code className="doc-inline">SpatialPaper</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. It reads{" "}
         <code className="doc-inline">data-material="paper"</code> on its own, so the same scene switches material without changes. Put it inside <code className="doc-inline">&lt;Canvas&gt;</code>:
       </p>
-      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPaper } from "@0xtrou/goozz-ui/spatial";\n\n<Canvas>\n  <SpatialPaper motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPaper>\n</Canvas>`} />
+      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPaper } from "@goozz-ui/ui/spatial";\n\n<Canvas>\n  <SpatialPaper motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPaper>\n</Canvas>`} />
       <p className="doc-p mt-4">
         <code className="doc-inline">motion</code> takes the same values as above, and a single object can opt out with <code className="doc-inline">userData.ppMotion = "none"</code>.
         Reduced motion turns it off. <code className="doc-inline">active</code> follows the material by default, so toggling back to plastic or glass restores the solid look.

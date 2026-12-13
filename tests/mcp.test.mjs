@@ -29,14 +29,14 @@ test("MCP data.json exports are valid identifiers and not truncated", () => {
     for (const ty of c.types ?? []) {
       assert.match(ty, IDENT, `${c.slug} has invalid type identifier: "${ty}"`);
     }
-    const npmLine = c.markdown.match(/npm: `import \{ ([^}]+) \} from "@0xtrou\/goozz-ui(?:\/spatial)?"`/);
+    const npmLine = c.markdown.match(/npm: `import \{ ([^}]+) \} from "@goozz-ui\/ui(?:\/spatial)?"`/);
     assert.ok(npmLine, `${c.slug} markdown missing npm import line`);
     if (c.slug.startsWith("spatial-")) {
-      assert.ok(c.markdown.includes('from "@0xtrou/goozz-ui/spatial"'), `${c.slug} must import from @0xtrou/goozz-ui/spatial`);
+      assert.ok(c.markdown.includes('from "@goozz-ui/ui/spatial"'), `${c.slug} must import from @goozz-ui/ui/spatial`);
       assert.equal(c.subpath, "/spatial", `${c.slug} missing subpath=/spatial`);
     }
     assert.ok(!npmLine[1].includes(" as "), `${c.slug} markdown contains aliased import: ${npmLine[1]}`);
-    assert.ok(c.markdown.includes("@0xtrou/goozz-ui/fonts.css"), `${c.slug} markdown missing fonts.css`);
+    assert.ok(c.markdown.includes("@goozz-ui/ui/fonts.css"), `${c.slug} markdown missing fonts.css`);
   }
 
   for (const [slug, sym] of [
@@ -194,8 +194,8 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
 
     // Install command: complete exports, valid identifiers, fonts.css, dedupe, error
     const shopNpm = (await rpc("tools/call", { name: "get_install_command", arguments: { components: ["shop", "dialog", "toast"], method: "npm" } })).result.content[0].text;
-    assert.ok(shopNpm.includes('import "@0xtrou/goozz-ui/fonts.css";'));
-    assert.ok(shopNpm.includes('import "@0xtrou/goozz-ui/styles.css";'));
+    assert.ok(shopNpm.includes('import "@goozz-ui/ui/fonts.css";'));
+    assert.ok(shopNpm.includes('import "@goozz-ui/ui/styles.css";'));
     assert.ok(shopNpm.includes("DEFAULT_SHOP_LABELS"));
     assert.ok(!shopNpm.includes("DEFAULT_LABELS as"));
     assert.ok(shopNpm.includes("DialogTrigger"));
@@ -215,8 +215,8 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
 
     const spatialNpm = (await rpc("tools/call", { name: "get_install_command", arguments: { components: ["SpatialButton", "button"], method: "npm" } })).result.content[0].text;
     assert.ok(spatialNpm.includes("three @react-three/fiber @react-three/xr"), "spatial npm install includes 3D/XR peers");
-    assert.ok(spatialNpm.includes('import { Button } from "@0xtrou/goozz-ui";'));
-    assert.ok(spatialNpm.includes('import { SpatialButton } from "@0xtrou/goozz-ui/spatial";'));
+    assert.ok(spatialNpm.includes('import { Button } from "@goozz-ui/ui";'));
+    assert.ok(spatialNpm.includes('import { SpatialButton } from "@goozz-ui/ui/spatial";'));
 
     const badInstall = await rpc("tools/call", { name: "get_install_command", arguments: { components: ["nope"] } });
     assert.equal(badInstall.result.isError, true);

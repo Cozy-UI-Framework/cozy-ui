@@ -7,13 +7,13 @@
 <p align="center"><b>Playful 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
 Chunky, toy-like React components you can press: a plastic face, a solid wall and a soft shadow,<br />
 procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), a built-in Game Kit &amp; simulation controls,<br />
-and <b>Goozz Spatial</b> (<code>@0xtrou/goozz-ui/spatial</code>) for WebGL, VR and AR scenes.<br />
+and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
 Built on Radix UI, Tailwind CSS v4, React Three Fiber and WebXR.</p>
 
 <p align="center">
   <a href="https://framework.solo.engineer/goozz-ui/"><img alt="Docs" src="https://img.shields.io/badge/docs-framework.solo.engineer%2Fgoozz--ui-C65A3A?style=flat-square" /></a>
   <a href="https://github.com/goozz-ui/goozz-ui/actions/workflows/pages.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/goozz-ui/goozz-ui/pages.yml?branch=main&style=flat-square&label=deploy" /></a>
-  <a href="https://www.npmjs.com/package/@0xtrou/goozz-ui"><img alt="npm" src="https://img.shields.io/npm/v/@0xtrou/goozz-ui?style=flat-square&color=C65A3A&label=npm" /></a>
+  <a href="https://www.npmjs.com/package/@goozz-ui/ui"><img alt="npm" src="https://img.shields.io/npm/v/@goozz-ui/ui?style=flat-square&color=C65A3A&label=npm" /></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4F7330?style=flat-square" /></a>
   <a href="https://github.com/goozz-ui/goozz-ui/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/goozz-ui/goozz-ui?style=flat-square&color=E2A93A" /></a>
   <a href="https://ui.shadcn.com/docs/registry/github"><img alt="shadcn GitHub registry" src="https://img.shields.io/badge/shadcn-GitHub_Registry-3B2618?style=flat-square" /></a>
@@ -74,7 +74,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 ```
 <!-- agent-prompt:end -->
 
-Prefer doing it by hand? `npm install @0xtrou/goozz-ui`, then import `@0xtrou/goozz-ui/fonts.css` and `@0xtrou/goozz-ui/styles.css` once. The shadcn registry and CSS-only paths: [Installation](https://framework.solo.engineer/goozz-ui/docs/installation/).
+Prefer doing it by hand? `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once. The shadcn registry and CSS-only paths: [Installation](https://framework.solo.engineer/goozz-ui/docs/installation/).
 
 ## See it in action
 
@@ -147,7 +147,7 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 <details>
 <summary><b>Goozz Spatial: the kit in 3D, VR and AR</b></summary>
 
-`@0xtrou/goozz-ui/spatial` mounts Goozz controls on objects in React Three Fiber scenes and WebXR sessions, with the same tokens as 2D; 2D apps stay free of Three.js. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6 (all optional peer dependencies). One input model: mouse and touch orbit, VR controller rays, AR placement, and a keyboard and screen-reader mirror. [Goozz Spatial docs](https://framework.solo.engineer/goozz-ui/docs/spatial/)
+`@goozz-ui/ui/spatial` mounts Goozz controls on objects in React Three Fiber scenes and WebXR sessions, with the same tokens as 2D; 2D apps stay free of Three.js. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6 (all optional peer dependencies). One input model: mouse and touch orbit, VR controller rays, AR placement, and a keyboard and screen-reader mirror. [Goozz Spatial docs](https://framework.solo.engineer/goozz-ui/docs/spatial/)
 
 <!-- spatial:components:start -->
 

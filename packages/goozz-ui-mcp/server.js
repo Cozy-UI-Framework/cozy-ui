@@ -22,7 +22,7 @@ for (const c of data.components) {
 const text = (t, isError = false) => (isError ? { content: [{ type: "text", text: t }], isError: true } : { content: [{ type: "text", text: t }] });
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const findComponent = (name) => {
-  const cleaned = String(name).trim().replace(/^(?:goozz-ui:\/\/components\/|@goozz\/|(?:0xtrou|goozz-ui)\/goozz-ui\/|@0xtrou\/goozz-ui\/)/i, "").replace(/#.*$/, "").replace(/\.md$/i, "");
+  const cleaned = String(name).trim().replace(/^(?:goozz-ui:\/\/components\/|@goozz\/|(?:0xtrou|goozz-ui)\/goozz-ui\/|@goozz-ui\/ui\/)/i, "").replace(/#.*$/, "").replace(/\.md$/i, "");
   const raw = cleaned.toLowerCase();
   if (!raw) return undefined;
   const slug = toSlug(cleaned);
@@ -209,13 +209,13 @@ server.registerTool("get_install_command", {
     const coreNames = [...new Set(core.flatMap((c) => c.exports))];
     const spatialNames = [...new Set(spatial.flatMap((c) => c.exports))];
     const installLine = spatialNames.length
-      ? "npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr"
-      : "npm install @0xtrou/goozz-ui";
+      ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr"
+      : "npm install @goozz-ui/ui";
     const imports = [
-      coreNames.length ? `import { ${coreNames.join(", ")} } from "@0xtrou/goozz-ui";` : "",
-      spatialNames.length ? `import { ${spatialNames.join(", ")} } from "@0xtrou/goozz-ui/spatial";` : "",
+      coreNames.length ? `import { ${coreNames.join(", ")} } from "@goozz-ui/ui";` : "",
+      spatialNames.length ? `import { ${spatialNames.join(", ")} } from "@goozz-ui/ui/spatial";` : "",
     ].filter(Boolean).join("\n");
-    return text(`${installLine}\n\n// once, at the root\nimport "@0xtrou/goozz-ui/fonts.css";\nimport "@0xtrou/goozz-ui/styles.css"; // or "@0xtrou/goozz-ui/goozz.css" on Tailwind CSS v4\n\n${imports}`);
+    return text(`${installLine}\n\n// once, at the root\nimport "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/styles.css"; // or "@goozz-ui/ui/goozz.css" on Tailwind CSS v4\n\n${imports}`);
   }
   const ns = data.namespace || "goozz-ui/goozz-ui";
   if (ns.includes("/")) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Release from a maintainer machine or container (no CI secret needed).
 //   NPMJS_API_KEY=... pnpm release
-// Checks, builds, publishes @0xtrou/goozz-ui and @0xtrou/goozz-ui-mcp (only versions not on npm yet),
+// Checks, builds, publishes @goozz-ui/ui and @goozz-ui/mcp (only versions not on npm yet),
 // then tags vX.Y.Z and pushes the tag. The token is read from the environment through a temporary
 // npmrc that only references ${NPMJS_API_KEY}; it is never printed or written in clear.
 import { execSync, spawnSync } from "node:child_process";

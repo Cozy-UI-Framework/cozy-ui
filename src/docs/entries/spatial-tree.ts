@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialTree } from "@0xtrou/goozz-ui/spatial"
+import { SpatialTree } from "@goozz-ui/ui/spatial"
 
 <Canvas shadows camera={{ position: [0, 3, 8], fov: 38 }}>
   <ambientLight intensity={0.6} />

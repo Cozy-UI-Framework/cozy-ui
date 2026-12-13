@@ -26,7 +26,7 @@ export function Introduction() {
         </Card>
         <Card>
           <CardTitle>3D, VR &amp; AR (Goozz Spatial)</CardTitle>
-          <CardDescription>Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via <code className="doc-inline">@0xtrou/goozz-ui/spatial</code>, with zero Three.js footprint in 2D apps.</CardDescription>
+          <CardDescription>Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via <code className="doc-inline">@goozz-ui/ui/spatial</code>, with zero Three.js footprint in 2D apps.</CardDescription>
           <div className="flex flex-wrap gap-2">
             <Badge variant="default">Desktop 3D</Badge>
             <Badge variant="outline">WebXR VR</Badge>
@@ -55,7 +55,7 @@ export function Introduction() {
         <li><strong className="font-normal">Tokens</strong> in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.</li>
         <li><strong className="font-normal">Skins</strong> are plain classes (<code className="doc-inline">gz-button</code>, <code className="doc-inline">gz-card</code>) in one stylesheet, <code className="doc-inline">goozz.css</code>. Tailwind is optional.</li>
         <li><strong className="font-normal">Components</strong> follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via <Link to="/docs/sound">GoozzSoundProvider</Link>.</li>
-        <li><strong className="font-normal">Goozz Spatial</strong> lives at <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>
+        <li><strong className="font-normal">Goozz Spatial</strong> lives at <code className="doc-inline">@goozz-ui/ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>
         <li>The class names map one-to-one to <Link to="/docs/unity">Unity UI Toolkit (USS)</Link>, for games that share the look across web and native engines.</li>
       </ul>
       <p className="doc-note mt-6">

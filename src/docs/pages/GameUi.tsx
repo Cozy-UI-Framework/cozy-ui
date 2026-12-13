@@ -112,8 +112,8 @@ export function GameUi() {
         With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full{" "}
         <Link to="/docs/installation">Installation guide</Link> for 3D / VR / AR Spatial setup, styles and palettes):
       </p>
-      <CodeBlock title="Terminal" code={`npm install @0xtrou/goozz-ui`} />
-      <CodeBlock title="main.tsx" code={`import "@0xtrou/goozz-ui/fonts.css"\nimport "@0xtrou/goozz-ui/styles.css"\nimport { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/goozz-ui"`} />
+      <CodeBlock title="Terminal" code={`npm install @goozz-ui/ui`} />
+      <CodeBlock title="main.tsx" code={`import "@goozz-ui/ui/fonts.css"\nimport "@goozz-ui/ui/styles.css"\nimport { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@goozz-ui/ui"`} />
       <p className="doc-p mt-4">Or copy the source directly from the shadcn GitHub Registry and customise anything:</p>
       <CodeBlock title="Terminal" code={`npx shadcn@latest add ${["goozz-theme", "game-shell", "inventory", "item-info", "character-info", "gallery", "item-card", "game-map", "currency-bar", "shop", "purchase-dialog", "perk-picker", "skill-tree", "buff-bar", "crafting", "order-board", "leaderboard", "dialogue-box", "reward-reveal", "game-menu", "plot-grid", "growth-timer", "day-clock", "quest-log", "achievements", "daily-reward"].map((n) => `${REGISTRY_NAMESPACE}/${n}`).join(" ")}`} />
 
@@ -123,7 +123,7 @@ export function GameUi() {
         hand the components a view of it. Each item, card, entry and marker has a <code className="doc-inline">data</code> field
         typed by you, so your own object comes back in every event.
       </p>
-      <CodeBlock title="Backpack.tsx" code={`import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/goozz-ui"
+      <CodeBlock title="Backpack.tsx" code={`import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@goozz-ui/ui"
 
 // Your game state: a store, a server snapshot or ECS components.
 const bag: InventorySlots = useGame((s) => s.bag)
@@ -145,7 +145,7 @@ const [selected, setSelected] = useState<number | null>(null)
 
       <h2 className="doc-h2" id="cards">Cards from your items</h2>
       <p className="doc-p">A card is one object. Art can be a React node (SVG, sprite, canvas) or an image URL; elements and rarities are your own sets.</p>
-      <CodeBlock title="Deck.tsx" code={`import { ItemCard, CardHand, type CardData } from "@0xtrou/goozz-ui"
+      <CodeBlock title="Deck.tsx" code={`import { ItemCard, CardHand, type CardData } from "@goozz-ui/ui"
 
 const toCard = (c: MyCard): CardData<MyCard> => ({
   id: c.id, name: c.name, art: c.imageUrl, rarity: c.rarity, element: c.element,
@@ -162,7 +162,7 @@ const toCard = (c: MyCard): CardData<MyCard> => ({
         Use your game's own coordinates. Both components take the same object, so the minimap and the full map never disagree.
         Mark a region <code className="doc-inline">discovered: false</code> to keep it under clouds until the player gets there.
       </p>
-      <CodeBlock title="WorldMap.tsx" code={`import { GameMap, MiniMap, useRegionChange } from "@0xtrou/goozz-ui"
+      <CodeBlock title="WorldMap.tsx" code={`import { GameMap, MiniMap, useRegionChange } from "@goozz-ui/ui"
 
 const world = {
   mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",
@@ -185,7 +185,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         Google Play in-app purchase API (required for digital goods in mobile apps) or Stripe on the web from <code className="doc-inline">onConfirm</code>, and return its Promise:
         the dialog shows busy, then success or the error with a retry.
       </p>
-      <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/goozz-ui"
+      <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@goozz-ui/ui"
 
 <Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
@@ -205,7 +205,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         The game keeps the rules: which perks are offered, how many points the player has, when a buff ends. The components show them and report choices.
         Skill points are yours to count; <code className="doc-inline">spentPoints(ranks, nodes)</code> and <code className="doc-inline">canLearn(...)</code> help on the server too.
       </p>
-      <CodeBlock title="LevelUp.tsx" code={`import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
+      <CodeBlock title="LevelUp.tsx" code={`import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 
 <PerkPicker perks={offer} rerolls={rerolls} onReroll={reroll} onConfirm={(perk) => game.takePerk(perk.id)} />
 
@@ -235,7 +235,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside{" "}
         <Link to="/docs/components/game-shell">GameShell</Link> over your canvas. For 3D, VR and AR worlds (Three.js,
         React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from{" "}
-        <Link to="/docs/spatial">Goozz Spatial</Link> (<code className="doc-inline">@0xtrou/goozz-ui/spatial</code>) — see them running together in the{" "}
+        <Link to="/docs/spatial">Goozz Spatial</Link> (<code className="doc-inline">@goozz-ui/ui/spatial</code>) — see them running together in the{" "}
         <Link to="/demos/pump-station">Pump Station (3D / VR / AR)</Link> playground.
         For Unity, the same tokens and class names map to UI Toolkit: see the <Link to="/docs/unity">Unity guide</Link>.
       </p>

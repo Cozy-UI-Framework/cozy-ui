@@ -16,7 +16,7 @@ export const doc: ComponentDoc = {
     "3D growth timer: the countdown of anything that takes time, a crop growing, a thing crafted, a building raised. It shows the progress between its start and its end as a ring that runs round, a bar that fills, or a chip; it updates live, says \"Ready!\" when it is done, and can offer a paid speed-up. It takes absolute end times in epoch milliseconds, as the buff bar does. The game owns what happens when it finishes.",
   examples: [{ id: "spatial-growth-timer-demo", description: "Three timers: a ring, a bar and a chip. Press a speed-up to finish one early, pause the ring, and see that a speed-up the wallet cannot cover is disabled." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

@@ -1,5 +1,5 @@
-// Public entry of @0xtrou/goozz-ui/spatial (Goozz Spatial, React Three Fiber + WebXR).
-// Shares versioning with @0xtrou/goozz-ui while staying completely out of the 2D root bundle.
+// Public entry of @goozz-ui/ui/spatial (Goozz Spatial, React Three Fiber + WebXR).
+// Shares versioning with @goozz-ui/ui while staying completely out of the 2D root bundle.
 
 export {
   createSpatialControlState,

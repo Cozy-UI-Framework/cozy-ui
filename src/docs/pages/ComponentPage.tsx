@@ -36,7 +36,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
           <CodeBlock code={`npx shadcn@latest add ${REGISTRY_NAMESPACE}/${doc.file}`} />
           {isSpatial && (
             <p className="doc-p mt-3">
-              Or import from the npm subpath <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> alongside{" "}
+              Or import from the npm subpath <code className="doc-inline">@goozz-ui/ui/spatial</code> alongside{" "}
               <code className="doc-inline">three</code>, <code className="doc-inline">@react-three/fiber</code> and{" "}
               <code className="doc-inline">@react-three/xr</code> — see <Link to="/docs/installation#spatial">Installation</Link>.
             </p>

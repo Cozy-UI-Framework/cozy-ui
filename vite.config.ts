@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      "@0xtrou/goozz-ui-xr-emulator": path.resolve(import.meta.dirname, "./packages/goozz-ui-xr-emulator/src/index.ts"),
+      "@goozz-ui/xr-emulator": path.resolve(import.meta.dirname, "./packages/goozz-ui-xr-emulator/src/index.ts"),
     },
   },
   build:
