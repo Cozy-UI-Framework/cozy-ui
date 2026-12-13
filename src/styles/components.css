@@ -396,6 +396,32 @@
   .gz-cutin__badges .gz-badge { font-size: inherit; }
   .gz-cutin__title { font-size: calc(var(--gz-moment-u) * 9); }
 
+  /* Parallax scene: layers that a camera pans, zooms, rolls and tilts by depth. The camera is set by inline translate, rotate and
+     scale on each layer (not transform), so a layer keeps its own transform free. The stage is perspective for the 2.5D tilt. */
+  .gz-parallax {
+    --gz-parallax-blur: 0.3cqw; /* one step of a layer's blur */
+    position: relative; overflow: hidden; isolation: isolate; container-type: inline-size;
+    width: 100%; aspect-ratio: 16 / 9; background: var(--gz-page-sky);
+    border-radius: var(--gz-radius-lg);
+  }
+  .gz-parallax__stage { position: absolute; inset: 0; perspective: 160cqw; }
+  .gz-parallax__tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .gz-parallax__layer { position: absolute; inset: 0; transform-origin: 50% 50%; pointer-events: none; }
+  .gz-parallax__layer > * { pointer-events: auto; }
+  .gz-parallax__layer[data-blur] { filter: blur(calc(var(--gz-parallax-blur) * var(--gz-parallax-blur-steps, 1))); }
+  .gz-parallax__layer > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* Paper tear: the outgoing scene is clipped along a ragged edge (inline clip-path) that travels across the incoming one.
+     The edge is drawn in a 100 by 100 box stretched over the scene; its strokes keep their pixel width. */
+  .gz-paper-tear { position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 16 / 9; }
+  .gz-paper-tear__scene { position: absolute; inset: 0; }
+  .gz-paper-tear__out { z-index: 1; }
+  .gz-paper-tear__edge { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .gz-paper-tear__edge path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .gz-paper-tear__shadow { stroke: color-mix(in srgb, var(--gz-outline) 28%, transparent); stroke-width: calc(var(--gz-space-2) * 2.25); }
+  .gz-paper-tear__rim { stroke: var(--gz-surface-top); stroke-width: calc(var(--gz-space-2) * 1.75); }
+  .gz-paper-tear__fibre { stroke: color-mix(in srgb, var(--gz-text) 38%, var(--gz-surface-top)); stroke-width: var(--gz-border-thin); stroke-dasharray: 3 5; }
+
   /* Combo counter: a raised badge; the pop scales the inner span, and the badge grows with the parent's font size. */
   .gz-combo { display: inline-flex; }
   .gz-combo__pop { display: inline-block; transform-origin: center; }

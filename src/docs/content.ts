@@ -28,6 +28,9 @@ import { doc as scoreboardDoc } from "./entries/scoreboard";
 import { doc as skill_chargeDoc } from "./entries/skill-charge";
 import { doc as victory_bannerDoc } from "./entries/victory-banner";
 import { doc as game_momentsDoc } from "./entries/game-moments";
+import { doc as parallax_sceneDoc } from "./entries/parallax-scene";
+import { doc as parallax_layerDoc } from "./entries/parallax-layer";
+import { doc as paper_tearDoc } from "./entries/paper-tear";
 import { doc as quest_logDoc } from "./entries/quest-log";
 import { doc as achievementsDoc } from "./entries/achievements";
 import { doc as daily_rewardDoc } from "./entries/daily-reward";
@@ -42,6 +45,7 @@ import { FONT_FAMILIES } from "./fonts";
 const exampleLoaders = import.meta.glob<{ default: ComponentType }>("./examples/*.tsx");
 const exampleSources = import.meta.glob<string>("./examples/*.tsx", { query: "?raw", import: "default" });
 const uiSources = import.meta.glob<string>("../components/ui/*.tsx", { query: "?raw", import: "default" });
+const libSources = import.meta.glob<string>("../lib/*.ts", { query: "?raw", import: "default" });
 const spatialComponentSources = import.meta.glob<string>("../spatial/components/*.tsx", { query: "?raw", import: "default" });
 const spatialCoreSources = import.meta.glob<string>("../spatial/*.{ts,tsx}", { query: "?raw", import: "default" });
 /** Every foundation module, for the Manual tab of each Spatial page: the files the registry's spatial-core item installs. Read from the same list loadUiSource loads them by. */
@@ -91,6 +95,7 @@ export const exampleFile = (id: string) => `src/docs/examples/${id}.tsx`;
 /** Target path shown in Manual install instructions and Markdown twins. */
 export function sourceFilePath(file: string): string {
   if (file.startsWith("spatial/")) return file;
+  if (file.startsWith("lib/")) return `${file}.ts`;
   if (file.startsWith("spatial-")) return `spatial/components/${file}.tsx`;
   return `components/ui/${file}.tsx`;
 }
@@ -98,7 +103,9 @@ export function sourceFilePath(file: string): string {
 export const loadUiSource = async (file: string) => {
   const loader = file.startsWith("spatial/")
     ? spatialCoreSources[`../${file}`]
-    : file.startsWith("spatial-")
+    : file.startsWith("lib/")
+      ? libSources[`../${file}.ts`]
+      : file.startsWith("spatial-")
       ? spatialComponentSources[`../spatial/components/${file}.tsx`]
       : uiSources[`../components/ui/${file}.tsx`];
   return ((await loader?.()) ?? "").trim();
@@ -558,15 +565,21 @@ const columns: ColumnDef<Plot>[] = [
   game_momentsDoc, speed_linesDoc, screen_flashDoc, character_portraitDoc, cut_inDoc, combo_counterDoc, scoreboardDoc, skill_chargeDoc, victory_bannerDoc,
   quest_logDoc, achievementsDoc, daily_rewardDoc,
   knobDoc, gaugeDoc, status_indicatorDoc, time_series_chartDoc,
+  parallax_sceneDoc, parallax_layerDoc, paper_tearDoc,
   ...SPATIAL_DOCS.map((doc) => ({ ...doc, extraFiles: SPATIAL_FOUNDATION_FILES })),
 ];
 
 export const demos = [
+  { slug: "parallax", title: "Parallax (camera, depth and paper tear)", example: "demo-parallax", description: "An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper." },
+  { slug: "spatial-parallax", title: "Spatial Parallax (3D / VR / AR)", example: "demo-spatial-parallax", description: "The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays." },
   { slug: "pump-station", title: "Pump Station (3D / VR / AR)", example: "demo-pump-station", description: "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes." },
   { slug: "tiny-farm", title: "Tiny Farm", example: "demo-farm", description: "A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up." },
   { slug: "memory-match", title: "Memory Match", example: "demo-memory", description: "Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars." },
   { slug: "bop-the-mole", title: "Bop the Mole", example: "demo-mole", description: "Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog." },
 ];
+
+/** The playground demos that are 3D / VR / AR scenes: they take the flush stage and the Spatial group. */
+export const SPATIAL_DEMOS = new Set(["pump-station", "spatial-parallax"]);
 
 export const blocks = [{ slug: "village-shop", title: "Village Shop", example: "block-village-shop", description: "An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and \"get more\" when the player is short." }, { slug: "character-screen", title: "Character Screen", example: "block-character-screen", description: "A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab." }, { slug: "village-hud", title: "Village HUD", example: "block-village-hud", description: "A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card." }];
 
@@ -619,7 +632,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],
-  ["Motion & video", ["display-text", "goozz-frame"]],
+  ["Motion & video", ["display-text", "goozz-frame", "parallax-scene", "parallax-layer", "paper-tear"]],
 ];
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
@@ -660,7 +673,7 @@ export const NAV: NavGroup[] = [
     sections: [
       { paths: ["/docs/spatial"] },
       ...SPATIAL_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })),
-      { title: "Playground", paths: ["/demos/pump-station"] },
+      { title: "Playground", paths: ["/demos/pump-station", "/demos/spatial-parallax"] },
     ],
   },
   { title: "Theming", sections: [{ paths: ["/docs/palettes", "/docs/materials", "/docs/motion", "/docs/tokens", "/docs/sound"] }] },
@@ -668,13 +681,14 @@ export const NAV: NavGroup[] = [
     title: "Playground",
     sections: [
       { paths: ["/playground"] },
-      { title: "3D / VR / AR & Simulation", paths: demos.filter((d) => d.slug === "pump-station").map((d) => `/demos/${d.slug}`) },
-      { title: "Playable games", paths: demos.filter((d) => d.slug !== "pump-station").map((d) => `/demos/${d.slug}`) },
+      { title: "3D / VR / AR & Simulation", paths: demos.filter((d) => SPATIAL_DEMOS.has(d.slug)).map((d) => `/demos/${d.slug}`) },
+      { title: "Camera and parallax", paths: demos.filter((d) => d.slug === "parallax").map((d) => `/demos/${d.slug}`) },
+      { title: "Playable games", paths: demos.filter((d) => !SPATIAL_DEMOS.has(d.slug) && d.slug !== "parallax").map((d) => `/demos/${d.slug}`) },
       { title: "Game screens", paths: blocks.map((b) => `/blocks/${b.slug}`) },
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "parallax-scene", "parallax-layer", "paper-tear"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

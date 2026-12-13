@@ -19,6 +19,8 @@ export * from "./components/ui/combo-counter";
 export * from "./components/ui/scoreboard";
 export * from "./components/ui/skill-charge";
 export * from "./components/ui/victory-banner";
+export * from "./components/ui/parallax-scene";
+export * from "./components/ui/paper-tear";
 export * from "./components/ui/character-info";
 export * from "./components/ui/checkbox";
 export * from "./components/ui/data-table";
@@ -83,3 +85,8 @@ export { ease, progress, pop, pulse, lerp, keyframes, within, type Ease, type Ke
 export { goozzColors, goozzColor, GOOZZ_PALETTES, type GoozzPaletteName, type GoozzColorRole } from "./lib/palette";
 export { cutInState, letterState, shakeAmount, shakeOffset, chargeState, counterScale, bumpScale, flashOpacity, type Side, type CutInTiming, type CutInState, type ChargeTiming, type ChargeState } from "./lib/moments";
 export { hash01, speedLinesRadial, speedLinesStreak, confettiBits, confettiAt, type RadialLine, type StreakLine, type ConfettiBit, type ConfettiOrigin } from "./lib/particles";
+export {
+  STAGE, WIDE, camera, camMix, camAt, camLength, camKick, camShake, camFrame, handheld, layerView, layerStyle, layerSvgTransform, tiltOf,
+  seeded, tearEdge, tearEdgeAt, tearOutgoing, tearClipPath, tearProgress, tearFade,
+  type Cam, type CamState, type CamKey, type CamKick, type CamEase, type LayerView, type HandheldOptions, type CamFrameOptions, type TearDirection, type TearOptions,
+} from "./lib/camera";

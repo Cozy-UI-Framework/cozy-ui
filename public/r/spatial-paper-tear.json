@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spatial-paper-tear",
+  "title": "Spatial Paper Tear",
+  "description": "3D paper tear: a sheet that rips away along a ragged edge to reveal the scene behind it.",
+  "dependencies": [
+    "three",
+    "@react-three/fiber"
+  ],
+  "registryDependencies": [
+    "goozz-ui/goozz-ui/spatial-core"
+  ],
+  "files": [
+    {
+      "path": "src/spatial/components/spatial-paper-tear.tsx",
+      "content": "// The paper tear in depth (the 2D PaperTear in src/components/ui/paper-tear.tsx): a sheet of paper that rips away along a\n// ragged edge, with the torn rim, the shadow and the dashed fibre of the 2D rule, and shows what is behind it. The sheet is\n// one painted plane, repainted as the edge travels; the edge is the 2D one (cam.ts, the copy of src/lib/camera.ts), so the\n// same seed rips the same way. Time is `progress`, else `t`, else the nearest SpatialClock, else the live clock. Under reduced\n// motion without a time the sheet is already gone.\nimport * as React from \"react\";\nimport { cssColorText } from \"../css\";\nimport type { GoozzSpatialMaterial } from \"../material\";\nimport { SpatialPaint } from \"../paint-plane\";\nimport { useSpatialTime } from \"../clock\";\nimport type { TearDirection } from \"../cam\";\nimport { paintTornSheet } from \"../paper-tear-paint\";\nimport { TEAR_DEFAULT, TEAR_EDGE, TEAR_SHEET, tearSheet } from \"../paper-tear-state\";\nimport { useGoozzSpatialTheme } from \"../theme\";\n\nexport type SpatialPaperTearProps = {\n  /** Seconds at which the tear starts. Default 0. */\n  at?: number;\n  /** Seconds the tear takes to cross the sheet. Default 0.6. */\n  duration?: number;\n  /** Drive the tear yourself, 0 (whole) to 1 (gone). It replaces the clock. */\n  progress?: number;\n  /** Seconds. Else the nearest SpatialClock, else the live clock. */\n  t?: number;\n  /** The way the tear travels. Default right. */\n  direction?: TearDirection;\n  /** Another seed is another ragged line. Default 5. */\n  seed?: number;\n  /** The sheet in metres, width then height. Default 1.6 by 0.9. */\n  size?: readonly [number, number];\n  /** Where the sheet's centre stands. Put it in front of what it covers. */\n  position?: [number, number, number];\n  /** Override surface material (\"plastic\" | \"glass\"). Inherits data-material / SpatialProvider by default. */\n  material?: GoozzSpatialMaterial;\n  /** The name of the piece in the scene. */\n  id?: string;\n};\n\nfunction SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, size = TEAR_DEFAULT.size, position, material, id }: SpatialPaperTearProps) {\n  const { read, px } = useGoozzSpatialTheme(material);\n  const time = useSpatialTime(t, { rest: at + duration, active: progress === undefined });\n  const sheet = tearSheet(time, { at, duration, progress, seed, direction });\n  const width = size[0] / px(1);\n  const height = size[1] / px(1);\n  const colour = (text: string) => {\n    const read1 = cssColorText(text, read);\n    if (!read1) throw new Error(`Goozz Spatial: \"${text}\" cannot be read as a colour of the paper tear`);\n    return read1;\n  };\n  const colours = {\n    sheet: colour(TEAR_SHEET),\n    shadow: colour(TEAR_EDGE.shadow.color),\n    rim: colour(TEAR_EDGE.rim.color),\n    fibre: colour(TEAR_EDGE.fibre.color),\n  };\n  const { edge, shadow } = sheet;\n  const paint = React.useCallback(\n    (ctx: CanvasRenderingContext2D, k: number) => paintTornSheet(ctx, k, width, height, edge, shadow, direction, colours),\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [width, height, edge, shadow, direction, colours.sheet, colours.shadow, colours.rim, colours.fibre],\n  );\n  if (sheet.phase === \"gone\") return null;\n  return (\n    <group name={id} position={position}>\n      <SpatialPaint size={{ width, height }} paint={paint} />\n    </group>\n  );\n}\n\nexport { SpatialPaperTear };\n",
+      "type": "registry:file",
+      "target": "spatial/components/spatial-paper-tear.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
