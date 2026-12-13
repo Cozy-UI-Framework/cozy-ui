@@ -1,4 +1,4 @@
-import { AGENT_PROMPT } from "../agentPrompt";
+import { AGENT_PROMPT } from "../agent-prompt";
 import { CodeBlock } from "./CodeBlock";
 
 /** The copyable install prompt for AI coding agents (Claude Code, Cursor, Copilot). */

@@ -592,7 +592,7 @@ export const pages: Page[] = [
   gs("introduction", "Introduction", "What Cozy UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Cozy Spatial."),
   gs("installation", "Installation", "One installation guide for every Cozy UI surface: npm package, shadcn GitHub Registry, Cozy Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
   gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
-  gs("materials", "Materials", "Two materials for every block: soft plastic and glass. Glass keeps the 3D wall and press with a clear, candy-like face, in every palette."),
+  gs("materials", "Materials", "Three materials for every block: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Set data-material on the page or a section; all three work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and cz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
   gs("sound", "UI Sound & Theme Packs", "Optional procedural Web Audio tactile cues (press, panel, drag/drop, tick, success, error) with mute, volume, per-cue overrides and theme pack hooks."),

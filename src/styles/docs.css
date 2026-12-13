@@ -215,6 +215,15 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--cz-outline)
 .home-lead { max-width: 58ch; margin: 0; color: var(--cz-text-muted); font-size: 18px; }
 .home-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .home-install { width: min(100%, 620px); }
+/* The prompt configurator of the landing page (src/docs/site/AgentPromptConfigurator.tsx): groups of checkboxes. */
+.home-install.home-agent { width: min(100%, 760px); }
+.home-agent__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--cz-space-3) var(--cz-space-4); margin-bottom: 4px; }
+.home-agent__group { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; align-content: start; }
+.home-agent__legend { padding: 0; margin-bottom: 6px; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+.home-agent__check { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.home-agent__links { margin: 4px 0 0; font-size: 15px; }
+.home-agent__links a { color: var(--cz-text); text-decoration: underline; text-underline-offset: 3px; }
+.home-agent__links a:hover { text-decoration-thickness: 2px; }
 .home-kit__eyebrow { margin: 0 0 6px; color: var(--cz-text); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
 /* Community quest: the docs' real traffic as a milestone track (src/docs/site/CommunityQuest.tsx). */
 .home-quest { display: grid; gap: 22px; margin: 8px 0 72px; padding: clamp(20px, 3vw, 36px); border: 3px solid var(--cz-outline); border-radius: calc(var(--cz-radius-lg) + 12px); background: linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface)), var(--cz-surface)); box-shadow: 0 6px 0 var(--cz-outline); }

@@ -2,7 +2,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { REGISTRY_NAMESPACE } from "../content";
-import { AgentPrompt } from "../site/AgentPrompt";
+import { AgentPromptConfigurator } from "../site/AgentPromptConfigurator";
 import { BrandCta } from "../site/BrandCta";
 import { CodeBlock } from "../site/CodeBlock";
 import { CommunityQuest } from "../site/CommunityQuest";
@@ -24,7 +24,7 @@ export function Home() {
         <section className="home-install-band" id="install-with-ai" aria-labelledby="install-title">
           <h2 id="install-title" className="home-h2">Install it in one prompt.</h2>
           <p className="home-p">Paste this into Claude Code, Cursor or Copilot. Your agent picks npm, the shadcn registry or plain CSS, wires the imports and checks the build. Prefer doing it yourself? It is one command.</p>
-          <AgentPrompt className="home-install" maxHeight={220} />
+          <AgentPromptConfigurator className="home-install" />
           <CodeBlock className="home-install" code={`npm install @0xtrou/cozy-ui\n# or copy the source with the shadcn CLI\nnpx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/button`} />
         </section>
 

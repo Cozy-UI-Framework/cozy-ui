@@ -1,14 +1,16 @@
-// Copies the AI agent install prompt (src/docs/agent-prompt.md, the one source) into the READMEs,
-// between <!-- agent-prompt:start --> and <!-- agent-prompt:end -->.
-// The docs site imports the same file, and prerender puts it in llms.txt.
-// Run: node scripts/sync-agent-prompt.mjs          (write)
-//      node scripts/sync-agent-prompt.mjs --check  (exit 1 if a README is out of date)
+// Copies the default AI agent install prompt (buildAgentPrompt in src/docs/agent-prompt.ts, the one source) into the
+// READMEs, between <!-- agent-prompt:start --> and <!-- agent-prompt:end -->.
+// The docs site imports the same module, and prerender puts it in llms.txt and the MCP data.
+// Run: pnpm agent-prompt            (write)
+//      pnpm agent-prompt --check    (exit 1 if a README is out of date)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildAgentPrompt, DEFAULT_AGENT_SELECTION } from "../src/docs/agent-prompt.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const PROMPT_FILE = join(root, "src/docs/agent-prompt.md");
+/** The prompt of the default selection (everything ticked). */
+export const defaultPrompt = () => buildAgentPrompt(DEFAULT_AGENT_SELECTION);
 export const READMES = [join(root, "README.md"), join(root, "packages/cozy-ui/README.md")];
 const START = "<!-- agent-prompt:start -->";
 const END = "<!-- agent-prompt:end -->";
@@ -24,7 +26,7 @@ export function synced(readme, prompt) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
-  const prompt = readFileSync(PROMPT_FILE, "utf8");
+  const prompt = defaultPrompt();
   let stale = 0;
   for (const file of READMES) {
     const before = readFileSync(file, "utf8");
