@@ -35,7 +35,7 @@ function HeroVideo() {
         playsInline
         preload="metadata"
         onClick={toggle}
-        aria-label="A 38-second tour of Paper: components drawn in coloured pencil in front of you, switching material and palette, pressing buttons and toasts"
+        aria-label="A 40-second tour of Paper: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts"
       />
       <div className="home-video__bar">
         <Button size="sm" variant="secondary" onClick={toggle}>{playing ? "Pause" : "Play"}</Button>

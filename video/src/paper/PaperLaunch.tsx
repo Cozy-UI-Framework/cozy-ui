@@ -8,8 +8,8 @@ import { DrawScope, type Phase } from "./draw";
 /* Cozy UI · Paper: 960x540 (rendered at 2x: 1920x1080), 30 fps, 38 s. Every piece is the real kit CSS in data-material="paper",
    drawn by the kit's own painter and played back frame by frame (draw.tsx), so the render is the same every time. */
 
-export const P = { intro: 0, draw: 150, material: 390, palettes: 570, press: 780, end: 960 };
-export const PAPER_TOTAL = 1140;
+export const P = { intro: 0, draw: 150, material: 450, palettes: 630, press: 840, end: 1020 };
+export const PAPER_TOTAL = 1200;
 const INK = "#5b3a2c";
 
 function useFonts() {
@@ -177,13 +177,56 @@ function Intro() {
   );
 }
 
-function DrawIn() {
+/** A small farm card, the same in each of the three columns. */
+function MiniCard() {
   return (
-    <SceneFade len={240}>
-      <Caption title="Drawn in front of you." sub={<>Sketched first, then coloured in, stroke by stroke. The kit's own painter, the same on your site.</>} y={110} />
-      <DrawScope phases={[{ at: 26 }]} speed={1.7}>
-        <RiceCard x={520} y={110} />
-      </DrawScope>
+    <div className="cz-card" style={{ position: "relative", width: 270, height: 206, padding: 0, animation: "none" }}>
+      <div style={{ position: "absolute", left: 20, top: 16, display: "flex", alignItems: "center", gap: 8, fontSize: 19, fontWeight: 800 }}><Sprout size={24} />Rice field</div>
+      <div style={{ position: "absolute", left: 20, top: 50, fontSize: 13, color: "var(--cz-text-muted)" }}>Ready in 2 minutes</div>
+      <div className="cz-progress cz-progress--success" style={{ position: "absolute", left: 20, top: 78, width: 230 }}>
+        <div className="cz-progress__fill" style={{ transform: "translateX(-30%)" }} />
+      </div>
+      <div style={{ position: "absolute", left: 20, top: 112, display: "flex", gap: 8 }}>
+        <span className="cz-badge cz-badge--primary">Lv 4</span><span className="cz-badge">+14</span>
+      </div>
+      <button className="cz-button cz-button--reward" style={{ position: "absolute", left: 20, top: 148, width: 130, fontFamily: "inherit" }}>Harvest</button>
+    </div>
+  );
+}
+
+/** The three ways a piece can appear, as the site's Paper menu offers them: at once (the default), drawn in, drawn in with the pencil. */
+const WAYS3 = [
+  { at: 34, title: "Default", sub: "Drawn at once.", code: 'motion: "none"' },
+  { at: 74, title: "Animated", sub: "Sketched, then coloured in.", code: 'motion: "draw"' },
+  { at: 166, title: "Animated + pencil", sub: "On twos, the pencil at work.", code: 'motion: "cartoon"' },
+];
+function ThreeWays() {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const active = WAYS3.reduce((a, w, i) => (f >= w.at ? i : a), -1);
+  return (
+    <SceneFade len={300}>
+      <Caption title="Three ways to appear." sub={<>Pick one for the page, a section or a single piece. The pencil is yours to show or hide.</>} x={45} y={40} w={870} />
+      {WAYS3.map((w, i) => {
+        const x = 45 + i * 300, on = i === active;
+        const lab = spring({ frame: f - 10 - i * 4, fps, config: { damping: 15 } });
+        return (
+          <div key={w.title}>
+            <DrawScope phases={[i === 0 ? { at: w.at, instant: true } : { at: w.at }]} motion={i === 1 ? "draw" : "cartoon"} speed={i === 2 ? 1.5 : 1.25}
+              style={{ inset: undefined, left: x, top: 168, width: 270, height: 220 }}>
+              <MiniCard />
+            </DrawScope>
+            <div style={{ position: "absolute", left: x, top: 404, width: 270, opacity: lab, translate: `0 ${(1 - lab) * 10}px` }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 20, fontWeight: 800, color: on ? "var(--cz-text)" : "var(--cz-text-muted)" }}>
+                <span style={{ display: "inline-grid", placeItems: "center", width: 26, height: 26, borderRadius: 99, border: "2.5px solid currentColor", fontSize: 14 }}>{i + 1}</span>{w.title}
+              </div>
+              <Scribble f={f - w.at} width={150} />
+              <div style={{ marginTop: 6, fontSize: 14, color: "var(--cz-text-muted)" }}>{w.sub}</div>
+              <div style={{ marginTop: 8, display: "inline-block", padding: "4px 10px", borderRadius: 8, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13, boxShadow: "0 3px 0 #1a1424" }}>{w.code}</div>
+            </div>
+          </div>
+        );
+      })}
     </SceneFade>
   );
 }
@@ -304,20 +347,36 @@ function End() {
 }
 
 // ---------- sound ----------
-type Cue = [number, string, number, number?];   // frame, file, volume, frames to play (pencil: the length of the drawing)
+// frame, file, volume, frames to play, where in the file to start (frames), playback rate
+type Cue = { at: number; src: string; vol: number; len?: number; from?: number; rate?: number };
+// a one-shot heard again (a press, a page turn, a coin) comes at its own pitch each time, a hand is never twice the same
+const shots: Record<string, number> = {};
+const cue = (at: number, src: string, vol: number, len?: number): Cue => {
+  const n = (shots[src] = (shots[src] ?? -1) + 1);
+  return { at, src: `paper/${src}.wav`, vol: vol * (1 - (n % 3) * 0.08), len, rate: [1, 0.94, 1.06, 0.97, 1.03][n % 5] };
+};
+// The pencil takes are long (sketch 8 s, hatch 10 s): every drawing starts at its own place in them and at its own pitch,
+// so no two drawings sound like one sound played again.
+let pens = 0;
+const pen = (at: number, kind: "sketch" | "hatch", vol: number, len: number): Cue => {
+  const n = pens++, frames = kind === "sketch" ? 240 : 300;
+  return { at, src: `paper/${kind}.wav`, vol, len, from: (n * 67 + 11) % (frames - len - 4), rate: 0.9 + ((n * 0.071) % 0.2) };
+};
 const CUES: Cue[] = [
-  [P.intro + 4, "paper/page.wav", 0.5], [P.intro + 6, "paper/pop.wav", 0.55],
-  [P.intro + 46, "paper/sketch.wav", 0.55, 40], [P.intro + 60, "paper/hatch.wav", 0.45, 50],
-  [P.draw + 0, "paper/page.wav", 0.45],
-  [P.draw + 26, "paper/sketch.wav", 0.6, 40], [P.draw + 52, "paper/hatch.wav", 0.5, 70], [P.draw + 110, "paper/hatch.wav", 0.4, 70], [P.draw + 176, "paper/pop.wav", 0.35],
-  [P.material + 0, "paper/page.wav", 0.45],
-  [P.material + 44, "paper/tap.wav", 0.8], [P.material + 46, "paper/glass.wav", 0.5],
-  [P.material + 94, "paper/tap.wav", 0.8], [P.material + 96, "paper/sketch.wav", 0.55, 26], [P.material + 112, "paper/hatch.wav", 0.5, 56],
-  [P.palettes + 0, "paper/page.wav", 0.45],
-  ...PAL_CLICKS.flatMap((c) => [[P.palettes + c, "paper/tap.wav", 0.75], [P.palettes + c + 2, "paper/hatch.wav", 0.42, 30]] as Cue[]),
-  [P.press + 0, "paper/page.wav", 0.45],
-  ...TOASTS.flatMap((t, i) => [[P.press + t.at - 2, "paper/tap.wav", 0.85], [P.press + t.at, i === 1 ? "paper/pop.wav" : "paper/coin.wav", 0.55], [P.press + t.at + 1, "paper/sketch.wav", 0.35, 18]] as Cue[]),
-  [P.end + 2, "paper/chime.wav", 0.7], [P.end + 40, "paper/sketch.wav", 0.45, 24], [P.end + 118, "paper/tap.wav", 0.8], [P.end + 120, "paper/coin.wav", 0.5],
+  cue(P.intro + 4, "page", 0.45), cue(P.intro + 6, "pop", 0.5),
+  pen(P.intro + 46, "sketch", 0.5, 34), pen(P.intro + 72, "hatch", 0.4, 44),
+  cue(P.draw + 0, "page", 0.4),
+  cue(P.draw + WAYS3[0].at, "pop", 0.55),
+  cue(P.draw + WAYS3[1].at, "draw", 0.55, 48),
+  pen(P.draw + WAYS3[2].at, "sketch", 0.55, 36), pen(P.draw + WAYS3[2].at + 34, "hatch", 0.45, 56),
+  cue(P.material + 0, "page", 0.4),
+  cue(P.material + 44, "tap", 0.8), cue(P.material + 46, "glass", 0.45),
+  cue(P.material + 94, "tap", 0.8), pen(P.material + 97, "sketch", 0.5, 24), pen(P.material + 118, "hatch", 0.42, 50),
+  cue(P.palettes + 0, "page", 0.4),
+  ...PAL_CLICKS.flatMap((c) => [cue(P.palettes + c, "tap", 0.75), pen(P.palettes + c + 3, "hatch", 0.32, 26)]),
+  cue(P.press + 0, "page", 0.4),
+  ...TOASTS.flatMap((t, i) => [cue(P.press + t.at - 2, "tap", 0.85), cue(P.press + t.at + 1, i === 1 ? "pop" : "coin", 0.5)]),
+  cue(P.end + 2, "chime", 0.65), pen(P.end + 42, "sketch", 0.4, 24), cue(P.end + 118, "tap", 0.8), cue(P.end + 121, "coin", 0.45),
 ];
 
 export function PaperLaunch() {
@@ -327,16 +386,16 @@ export function PaperLaunch() {
     <Sheet>
       <style>{`*{transition:none!important} [data-material] *{animation-duration:0s!important}`}</style>
       <Sequence from={P.intro} durationInFrames={P.draw - P.intro}><Intro /></Sequence>
-      <Sequence from={P.draw} durationInFrames={P.material - P.draw}><DrawIn /></Sequence>
+      <Sequence from={P.draw} durationInFrames={P.material - P.draw}><ThreeWays /></Sequence>
       <Sequence from={P.material} durationInFrames={P.palettes - P.material}><Materials /></Sequence>
       <Sequence from={P.palettes} durationInFrames={P.press - P.palettes}><Palettes /></Sequence>
       <Sequence from={P.press} durationInFrames={P.end - P.press}><Press /></Sequence>
       <Sequence from={P.end} durationInFrames={PAPER_TOTAL - P.end}><End /></Sequence>
       <Cursor />
       <Audio src={staticFile("paper/music.wav")} volume={(f) => interpolate(f, [0, 20, PAPER_TOTAL - 60, PAPER_TOTAL], [0, 0.6, 0.6, 0], { extrapolateRight: "clamp" })} />
-      {CUES.map(([at, src, vol, len], i) => (
-        <Sequence key={i} from={at} durationInFrames={len ?? 60}>
-          <Audio src={staticFile(src)} volume={(fr) => vol * (len ? interpolate(fr, [0, 2, len - 6, len], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)} />
+      {CUES.map(({ at, src, vol, len, from, rate }, i) => (
+        <Sequence key={i} from={at} durationInFrames={len ?? 75}>
+          <Audio src={staticFile(src)} trimBefore={from} playbackRate={rate} volume={(fr) => vol * (len ? interpolate(fr, [0, 3, len - 8, len], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1)} />
         </Sequence>
       ))}
     </Sheet>
