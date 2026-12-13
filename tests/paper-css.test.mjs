@@ -31,7 +31,6 @@ const PLASTIC_WITH_PAPER_TOKENS = {
   ".cz-breadcrumb__link": "text link, no surface of its own",
   ".cz-craft__time": "time readout text on a drawn bench",
   ".cz-cal__day": "day number inside a drawn calendar cell",
-  ".cz-calendar__day": "day number inside a drawn calendar cell",
   ".cz-dialogue__key": "key hint text on a drawn choice",
   ".cz-gallery": "grid container; its cards are drawn",
   ".cz-gamemenu__overlay": "dimming scrim over the page",
@@ -203,4 +202,38 @@ test("paper draws the ghost button's hover and press, not plastic's flat pill an
     assert.match(m[1], /background-image:\s*var\(--cz-crayon-/, `ghost ${state}: pencil texture`);
     assert.match(m[1], /box-shadow:/, `ghost ${state}: must set box-shadow, or plastic's leaks`);
   }
+});
+
+/** The declarations of the first paper rule whose selector (comma list) contains `sel` exactly. */
+function ruleFor(sel) {
+  for (const m of bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (m[1].split(",").map((x) => x.trim()).includes(sel)) return m[2];
+  return null;
+}
+
+test("paper draws the states plastic restyles: menu highlight, accordion open, switch on, and the thumb", () => {
+  // components.css gives these states a glossy background and a hard wall (box-shadow); a paper rule that leaves them out
+  // lets plastic through (a flat gold pill with a wall, a beige block, a green gradient track, a knob).
+  const states = [".cz-menu__item[data-highlighted]", ".cz-accordion__trigger[data-state=\"open\"]", ".cz-switch[data-state=\"checked\"]", ".cz-switch__thumb", ".cz-menu__item--danger[data-highlighted]"];
+  for (const sel of states) {
+    const body = ruleFor(sel);
+    assert.ok(body, `paper.css has no rule for ${sel}`);
+    if (!sel.includes("danger")) assert.match(body, /background-image:\s*(?:var\(--cz-crayon-|none)/, `${sel}: its own background, not plastic's`);
+    if (sel.includes("highlighted") && !sel.includes("danger") || sel.includes("thumb")) assert.match(body, /(?:box-shadow|translate):/, `${sel}: must set box-shadow or translate, or plastic's leaks`);
+  }
+  const hl = ruleFor(".cz-menu__item[data-highlighted]");
+  assert.match(hl, /box-shadow:\s*none/, "a highlighted menu row is a patch, not a boxed tile with a wall");
+  assert.match(hl, /translate:\s*none/);
+  // rows carry no streak overlay: the hatch tile is for sheets and fills
+  for (const sel of [".cz-menu__item", ".cz-accordion__trigger", ".cz-accordion__item", ".cz-switch", ".cz-switch__thumb"]) {
+    const body = ruleFor(sel) ?? "";
+    assert.doesNotMatch(body, /--cz-crayon-hatch/, `${sel}: no hatch streaks`);
+  }
+  const pale = [...bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find((m) => m[2].includes("--cz-crayon-hatch") && m[1].includes(".cz-card,"));
+  for (const sel of [".cz-menu__item", ".cz-accordion__trigger", ".cz-switch"]) assert.ok(!pale[1].split(",").map((x) => x.trim()).includes(sel), `${sel} left the hatched sheet list`);
+  assert.ok(pale[1].split(",").map((x) => x.trim()).includes(".cz-gauge"), "the gauge card gets the paper sheet");
+});
+
+test("the gauge card is a painted paper sheet", () => {
+  const painter = read("../src/paper/painter.ts");
+  assert.match(painter, /\.cz-gauge"/, "painter TARGETS lists .cz-gauge");
 });

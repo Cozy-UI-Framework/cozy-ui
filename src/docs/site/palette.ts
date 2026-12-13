@@ -65,3 +65,30 @@ export function useMaterial() {
     () => DEFAULT_MATERIAL,
   );
 }
+
+// Paper motion (only offered while the material is Paper): "off" (default, drawn at once), "draw" (components are drawn in,
+// no pencil) or "pencil" (drawn in by a pencil). Same tiny-store pattern; PaperRuntime re-inits the painter when it changes.
+export type PaperMotionChoice = "off" | "draw" | "pencil";
+const PKEY = "cz-paper-motion";
+const pListeners = new Set<() => void>();
+let paperMotion: PaperMotionChoice | null = null;
+export const isPaperMotionChoice = (v: unknown): v is PaperMotionChoice => v === "off" || v === "draw" || v === "pencil";
+function readPaperMotion(): PaperMotionChoice {
+  if (paperMotion === null) {
+    try { const v = localStorage.getItem(PKEY); paperMotion = isPaperMotionChoice(v) ? v : "off"; } catch { paperMotion = "off"; }
+  }
+  return paperMotion;
+}
+/** The painter options for a choice. */
+export function paperOptionsFor(choice: PaperMotionChoice): { motion: "none" | "draw" | "cartoon"; pencil: boolean } {
+  return choice === "draw" ? { motion: "draw", pencil: false } : choice === "pencil" ? { motion: "cartoon", pencil: true } : { motion: "none", pencil: false };
+}
+export function setPaperMotion(v: string) {
+  if (!isPaperMotionChoice(v) || v === readPaperMotion()) return;
+  paperMotion = v;
+  try { localStorage.setItem(PKEY, v); } catch { /* private mode */ }
+  pListeners.forEach((l) => l());
+}
+export function usePaperMotion(): PaperMotionChoice {
+  return useSyncExternalStore((l) => (pListeners.add(l), () => pListeners.delete(l)), readPaperMotion, () => "off");
+}

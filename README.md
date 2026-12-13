@@ -222,7 +222,7 @@ No attribute: Village by day, Lantern at night (follows the system). [Palettes](
 
 **Build 2D, 3D, VR & AR game and simulation UI.** Pair 2D HUD screens (`GameShell`, `Inventory`, `ItemCard`, `GameMap`, `Shop`, `SkillTree`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`) and procedural Web Audio sound (`CozySoundProvider`) with in-world 3D controls from [`@0xtrou/cozy-ui/spatial`](https://framework.solo.engineer/cozy-ui/docs/spatial/). Start with the [Game Kit guide](https://framework.solo.engineer/cozy-ui/docs/game-ui/), [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).
 
-**Paper, the coloured-pencil look.** Add `data-material="paper"` to the page or a section for a pencil sketch in CSS alone. For the drawn-on effect, paint it with the opt-in painter from `@0xtrou/cozy-ui/paper`. Motion is on by default: `data-pp-motion="none"` turns it off. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
+**Paper, the coloured-pencil look.** Add `data-material="paper"` to the page or a section for a pencil sketch in CSS alone. For the drawn-on effect, paint it with the opt-in painter from `@0xtrou/cozy-ui/paper`. Motion is off by default (everything is drawn at once); opt in with `initPaperPencil(document, { motion: "draw" | "cartoon" })`, or per area with `data-pp-motion`. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
 
 ```tsx
 import "@0xtrou/cozy-ui/paper.css";   // with styles.css; cozy.css already includes Paper

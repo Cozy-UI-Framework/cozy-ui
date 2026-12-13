@@ -63,7 +63,7 @@ test("resolveMotionMode: attr beats cssVar beats the page default", () => {
   assert.equal(resolveMotionMode({ canDraw: true, reduced: false, kitScale: 1, attr: "draw", cssVar: "none", pageDefault: "none" }), "draw");
   assert.equal(resolveMotionMode({ canDraw: true, reduced: false, kitScale: 1, attr: null, cssVar: "draw", pageDefault: "none" }), "draw");
   assert.equal(resolveMotionMode({ canDraw: true, reduced: false, kitScale: 1, pageDefault: "draw" }), "draw");
-  assert.equal(resolveMotionMode({ canDraw: true, reduced: false, kitScale: 1 }), "cartoon", "no value anywhere: cartoon");
+  assert.equal(resolveMotionMode({ canDraw: true, reduced: false, kitScale: 1 }), "none", "no value anywhere: motion is off by default");
 });
 
 test("resolveMotionMode: none, off and false turn it off; OFF is case-insensitive", () => {
@@ -112,7 +112,7 @@ test("durationFor: a redraw is 0.6 of an enter before rounding", () => {
 
 test("normalizeMotion: booleans, undefined and strings", () => {
   assert.equal(normalizeMotion(true), "cartoon");
-  assert.equal(normalizeMotion(undefined), "cartoon");
+  assert.equal(normalizeMotion(undefined), "none");
   assert.equal(normalizeMotion(false), "none");
   assert.equal(normalizeMotion("draw"), "draw");
   assert.equal(normalizeMotion("NONE"), "none");

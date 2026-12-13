@@ -23,11 +23,11 @@ export function kitMotionScale(raw: string): number {
   return Number.isFinite(ms) ? ms / 220 : 1;
 }
 
-/** Which motion an element gets. Off when the browser cannot draw, under reduced motion, or when the kit's motion is 0.
+/** Which motion an element gets (none unless asked for). Off when the browser cannot draw, under reduced motion, or when the kit's motion is 0.
  *  Most specific wins: attr (data-pp-motion on the element or an ancestor) > CSS --pp-motion > the page default. */
 export function resolveMotionMode(i: { canDraw: boolean; reduced: boolean; kitScale: number; attr?: string | null; cssVar?: string | null; pageDefault?: PaperMotion | boolean }): PaperMotion {
   if (!i.canDraw || i.reduced || i.kitScale === 0) return "none";
-  const page: string = typeof i.pageDefault === "boolean" ? (i.pageDefault ? "cartoon" : "none") : (i.pageDefault ?? "cartoon");
+  const page: string = typeof i.pageDefault === "boolean" ? (i.pageDefault ? "cartoon" : "none") : (i.pageDefault ?? "none");
   const v = (i.attr || i.cssVar?.trim() || page).toLowerCase();
   return v === "none" || v === "off" || v === "false" ? "none" : v === "draw" ? "draw" : "cartoon";
 }
@@ -45,8 +45,8 @@ export function durationFor(area: number, mode: "enter" | "redraw"): number {
 
 /** Any motion option (boolean from the API, a string from an attribute, or nothing) to one of the three modes. */
 export function normalizeMotion(v: PaperMotion | boolean | string | undefined): PaperMotion {
-  if (v === true || v === undefined) return "cartoon";
-  if (v === false) return "none";
+  if (v === undefined || v === false) return "none";   // the library default: drawn at once, no draw-on
+  if (v === true) return "cartoon";
   const s = v.toLowerCase();
   if (s === "draw" || s === "none") return s;
   return "cartoon";

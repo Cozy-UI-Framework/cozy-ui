@@ -81,7 +81,7 @@ Docs and live demos: **https://framework.solo.engineer/cozy-ui/**
 
 **Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
 
-**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@0xtrou/cozy-ui/paper` (motion is on by default; `data-pp-motion="none"` turns it off).
+**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@0xtrou/cozy-ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
 
 ```tsx
 import "@0xtrou/cozy-ui/paper.css";   // with styles.css; cozy.css already includes Paper
