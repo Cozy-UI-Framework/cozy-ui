@@ -1,11 +1,11 @@
 # MCP server
 
-Give your AI assistant the Goozz UI docs. `@0xtrou/goozz-ui-mcp` is a Model Context Protocol server with every component’s docs, install commands, tokens and palettes. It runs locally over stdio and works offline.
+Give your AI assistant the Goozz UI docs. `@goozz-ui/mcp` is a Model Context Protocol server with every component’s docs, install commands, tokens and palettes. It runs locally over stdio and works offline.
 
 ## Claude Code
 
 ```bash
-claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
+claude mcp add goozz-ui -- npx -y @goozz-ui/mcp
 ```
 
 ## Claude Desktop, Cursor, VS Code
@@ -15,7 +15,7 @@ mcp config:
 ```json
 {
   "mcpServers": {
-    "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }
+    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }
   }
 }
 ```
@@ -25,7 +25,7 @@ mcp config:
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only folder, so agents and scripts can use `ls`, `cat` and `grep` on the docs, and run tools as commands. Use `tools/search_docs` for full-text search; the mount's own `search` only matches file names and descriptions.
 
 ```bash
-npm install -g @0xtrou/goozz-ui-mcp
+npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 

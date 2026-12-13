@@ -349,6 +349,6 @@ export { Leaderboard, DEFAULT_LABELS as DEFAULT_LEADERBOARD_LABELS };
 export type { LeaderboardProps };
 ```
 
-npm: `import { Leaderboard, DEFAULT_LEADERBOARD_LABELS } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { Leaderboard, DEFAULT_LEADERBOARD_LABELS } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { LeaderboardEntry } from "@0xtrou/goozz-ui"`
+Types: `import type { LeaderboardEntry } from "@goozz-ui/ui"`

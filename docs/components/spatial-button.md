@@ -10,13 +10,13 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-button`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <GoozzSoundProvider>
   <SpatialProvider>
@@ -51,7 +51,7 @@ import {
 | onPress | `() => void` | – | Called on release inside the hit area (mouse, touch, VR controller ray or keyboard Enter/Space on SpatialA11yMirror). |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
 
-Imports from `@0xtrou/goozz-ui/spatial` share the exact system version with `@0xtrou/goozz-ui` while adding zero Three.js footprint to 2D apps.
+Imports from `@goozz-ui/ui/spatial` share the exact system version with `@goozz-ui/ui` while adding zero Three.js footprint to 2D apps.
 
 Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so every `SpatialButton` is keyboard-focusable (`Tab`/`Enter`/`Space`) with a rounded keyboard-only focus halo — never a square border on hover or pointer click.
 
@@ -418,6 +418,6 @@ function SpatialButton({
 export { SpatialButton };
 ```
 
-npm: `import { SpatialButton } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialButton } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialButtonVariant } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialButtonVariant } from "@goozz-ui/ui/spatial"`

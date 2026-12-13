@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-goozz-frame`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialGoozzFrame, SpatialCutIn, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialGoozzFrame, SpatialCutIn, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -71,4 +71,4 @@ const SpatialGoozzFrame = SpatialClock;
 export { SpatialGoozzFrame };
 ```
 
-npm: `import { SpatialGoozzFrame } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialGoozzFrame } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-quest-log`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -453,6 +453,6 @@ function TrackerLine({ text, y }: { text: string; y: number }) {
 export { SpatialQuestLog };
 ```
 
-npm: `import { SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialQuestLog } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialQuestObjective, SpatialQuest } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialQuestObjective, SpatialQuest } from "@goozz-ui/ui/spatial"`

@@ -34,7 +34,7 @@ Wrap your app (or just a game/simulation screen) in `GoozzSoundProvider`. Contro
 App.tsx:
 
 ```tsx
-import { GoozzSoundProvider, useGoozzSound, Button } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider, useGoozzSound, Button } from "@goozz-ui/ui"
 
 function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
   const { play } = useGoozzSound()
@@ -76,7 +76,7 @@ Override any cue with a custom Web Audio synth function or a URL to your own aud
 Custom cues:
 
 ```tsx
-import { GoozzSoundProvider, registerSoundPreset } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider, registerSoundPreset } from "@goozz-ui/ui"
 
 // Per-cue override (audio URL or Web Audio synth function)
 <GoozzSoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>

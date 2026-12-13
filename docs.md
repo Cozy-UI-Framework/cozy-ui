@@ -6,7 +6,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Blocks you can press**: Every control has depth. Hover lifts it, pressing sinks it into its wall with a little squash — and optional procedural Web Audio sound.
 
-**3D, VR & AR (Goozz Spatial)**: Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via `@0xtrou/goozz-ui/spatial`, with zero Three.js footprint in 2D apps.
+**3D, VR & AR (Goozz Spatial)**: Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via `@goozz-ui/ui/spatial`, with zero Three.js footprint in 2D apps.
 
 **Games & simulations**: A full 2D Game Kit (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
 
@@ -17,7 +17,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
 - **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://framework.solo.engineer/goozz-ui/docs/sound/).
-- **Goozz Spatial** lives at `@0xtrou/goozz-ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
+- **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
 - The class names map one-to-one to [Unity UI Toolkit (USS)](https://framework.solo.engineer/goozz-ui/docs/unity/), for games that share the look across web and native engines.
 
 Goozz UI is open source under the MIT license: use it in any project, commercial or not.

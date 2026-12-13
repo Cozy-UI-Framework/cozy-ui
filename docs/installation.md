@@ -31,7 +31,7 @@ One installation guide for every Goozz UI surface — React apps, 2D web games, 
 | Anyone with an AI coding agent | [Agent prompt](https://framework.solo.engineer/goozz-ui/docs/installation/#agent-prompt) | Paste one prompt; the agent picks the right path and installs it. |
 | React app, web game or simulation | [npm package](https://framework.solo.engineer/goozz-ui/docs/installation/#npm) | One install for core UI, Game Kit, simulation controls and UI sound — no Tailwind needed. |
 | Project already on shadcn/ui | [shadcn GitHub Registry](https://framework.solo.engineer/goozz-ui/docs/installation/#shadcn) | Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial. |
-| 3D, VR or AR scene (R3F + WebXR) | [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial) | 3D controls mounted on objects via @0xtrou/goozz-ui/spatial with shared versioning. |
+| 3D, VR or AR scene (R3F + WebXR) | [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial) | 3D controls mounted on objects via @goozz-ui/ui/spatial with shared versioning. |
 | Game HUDs, telemetry & tactile audio | [GameShell, controls & sound](https://framework.solo.engineer/goozz-ui/docs/installation/#games-and-sound) | LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues. |
 | Any other stack (Vue, Svelte, plain HTML) | [CSS only](https://framework.solo.engineer/goozz-ui/docs/installation/#css) | Plain CSS classes in one file; no React required. |
 | Team using an AI coding assistant | [MCP server](https://framework.solo.engineer/goozz-ui/docs/installation/#ai) | Reads live component docs, props and install commands directly. |
@@ -45,15 +45,15 @@ Fastest to ship. Works with React 18 or 19 in Vite, Next.js or Remix — Tailwin
 Import the styles once in your root entry file: `src/main.tsx` (Vite), `app/layout.tsx` (Next.js App Router), `pages/_app.tsx` (Pages Router) or `app/root.tsx` (Remix, React Router).
 
 ```bash
-npm install @0xtrou/goozz-ui
+npm install @goozz-ui/ui
 ```
 
 app.tsx:
 
 ```tsx
-import "@0xtrou/goozz-ui/fonts.css";
-import "@0xtrou/goozz-ui/styles.css";
-import { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";
+import "@goozz-ui/ui/fonts.css";
+import "@goozz-ui/ui/styles.css";
+import { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";
 
 export default function App() {
   return (
@@ -67,8 +67,8 @@ export default function App() {
 }
 ```
 
-- On Tailwind CSS v4: import `@0xtrou/goozz-ui/goozz.css` instead of `styles.css`.
-- Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: `@0xtrou/goozz-ui/button`, `@0xtrou/goozz-ui/game-shell`, `@0xtrou/goozz-ui/knob`.
+- On Tailwind CSS v4: import `@goozz-ui/ui/goozz.css` instead of `styles.css`.
+- Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: `@goozz-ui/ui/button`, `@goozz-ui/ui/game-shell`, `@goozz-ui/ui/knob`.
 
 ## shadcn/ui project: own the code (GitHub Registry)
 
@@ -80,7 +80,7 @@ Core UI:
 
 ```bash
 npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button goozz-ui/goozz-ui/card
-npm install @0xtrou/goozz-ui
+npm install @goozz-ui/ui
 ```
 
 Game Kit, Simulation Controls, UI Sound & 3D / VR / AR Spatial:
@@ -108,7 +108,7 @@ In your global CSS file, after the shadcn variables, so the Goozz palette wins. 
 app/globals.css:
 
 ```css
-@import "@0xtrou/goozz-ui/fonts.css";
+@import "@goozz-ui/ui/fonts.css";
 @import "./styles/goozz.css";
 
 body {
@@ -138,12 +138,12 @@ Then copy component files from each page's **Manual** tab. They need `radix-ui`,
 
 ## 3D, VR & AR: Goozz Spatial
 
-Goozz Spatial ships inside `@0xtrou/goozz-ui` under the `@0xtrou/goozz-ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
+Goozz Spatial ships inside `@goozz-ui/ui` under the `@goozz-ui/ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
 
 Terminal:
 
 ```bash
-npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr
+npm install @goozz-ui/ui three @react-three/fiber @react-three/xr
 # or copy source directly via shadcn GitHub Registry
 npx shadcn@latest add goozz-ui/goozz-ui/spatial-button goozz-ui/goozz-ui/spatial-gauge goozz-ui/goozz-ui/spatial-label goozz-ui/goozz-ui/spatial-panel
 ```
@@ -152,14 +152,14 @@ SpatialScene.tsx:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui";
+import { GoozzSoundProvider } from "@goozz-ui/ui";
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialGauge,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial";
+} from "@goozz-ui/ui/spatial";
 
 export function SpatialScene({ pressure, testing, onTest }: Props) {
   return (
@@ -181,7 +181,7 @@ See [Goozz Spatial (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/docs
 
 ## Games, simulations & UI sound
 
-Everything below is included in `@0xtrou/goozz-ui` (and individually installable from the GitHub Registry):
+Everything below is included in `@goozz-ui/ui` (and individually installable from the GitHub Registry):
 
 - **Viewport & layer stack:** wrap playable 2D/3D stages in [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) for HUD slots, desktop docked panels that turn into mobile touch bottom sheets, and LIFO `Escape` focus return.
 - **Simulation controls & shared selection:** combine `SelectionProvider` with [Knob](https://framework.solo.engineer/goozz-ui/docs/components/knob/), [Gauge](https://framework.solo.engineer/goozz-ui/docs/components/gauge/), [StatusIndicator](https://framework.solo.engineer/goozz-ui/docs/components/status-indicator/) and [TimeSeriesChart](https://framework.solo.engineer/goozz-ui/docs/components/time-series-chart/) so your 3D scene, 2D schematic, chart and inspector stay synced on one `selectedId` with standard `pending` / `error` / `disabled` states.
@@ -194,8 +194,8 @@ For Vue, Svelte, server-rendered pages or a quick prototype. You get the look an
 index.html:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />
+<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />
+<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />
 
 <button class="gz-button gz-button--reward">Harvest</button>
 <div class="gz-card"><div class="gz-card__title">Rice field</div></div>
@@ -206,7 +206,7 @@ index.html:
 Your assistant looks up components, props and install commands from the real docs, so it writes working code the first time.
 
 ```bash
-claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
+claude mcp add goozz-ui -- npx -y @goozz-ui/mcp
 ```
 
 Cursor, VS Code, mcpfs and other clients: see [MCP server](https://framework.solo.engineer/goozz-ui/docs/mcp/).
@@ -217,10 +217,10 @@ Keep one visual language between your web pages and your game. Tokens become USS
 
 ## Designer: tokens
 
-`@0xtrou/goozz-ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the five palettes. See [Tokens](https://framework.solo.engineer/goozz-ui/docs/tokens/) and [Palettes](https://framework.solo.engineer/goozz-ui/docs/palettes/).
+`@goozz-ui/ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the five palettes. See [Tokens](https://framework.solo.engineer/goozz-ui/docs/tokens/) and [Palettes](https://framework.solo.engineer/goozz-ui/docs/palettes/).
 
 ## Choose a palette, material & theme
 
-Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper (see [Materials](https://framework.solo.engineer/goozz-ui/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@0xtrou/goozz-ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
+Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper (see [Materials](https://framework.solo.engineer/goozz-ui/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@goozz-ui/ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
 
 Docs: https://framework.solo.engineer/goozz-ui/docs/installation/

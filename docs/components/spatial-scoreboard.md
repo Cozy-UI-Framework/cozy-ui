@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-scoreboard`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -189,6 +189,6 @@ function SpatialScoreboard({ home, away, separator = "–", live = false, box, l
 export { SpatialScoreboard };
 ```
 
-npm: `import { SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialScoreboard } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { ScoreboardSide } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { ScoreboardSide } from "@goozz-ui/ui/spatial"`

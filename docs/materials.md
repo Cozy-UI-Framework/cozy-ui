@@ -170,7 +170,7 @@ data-material="paper"
 
 ### Turn it on
 
-On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@0xtrou/goozz-ui/paper`) and each component is drawn for real, at once by default.
+On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/paper`) and each component is drawn for real, at once by default.
 
 CSS only:
 
@@ -183,8 +183,8 @@ With the painter, opt in once, in the browser. Nothing paints on the server, and
 React:
 
 ```tsx
-import "@0xtrou/goozz-ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";
+import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";
 
 // in a component under the app root: everything is drawn at once
 usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
@@ -196,7 +196,7 @@ usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil
 Without React:
 
 ```tsx
-import { initPaperPencil } from "@0xtrou/goozz-ui/paper";
+import { initPaperPencil } from "@goozz-ui/ui/paper";
 
 const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
@@ -231,13 +231,13 @@ The motion is always off under `prefers-reduced-motion: reduce`, and when the ki
 
 ### 3D, VR & AR (Spatial Paper)
 
-`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@0xtrou/goozz-ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
+`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
 
 React Three Fiber:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { SpatialPaper } from "@0xtrou/goozz-ui/spatial";
+import { SpatialPaper } from "@goozz-ui/ui/spatial";
 
 <Canvas>
   <SpatialPaper motion="cartoon">

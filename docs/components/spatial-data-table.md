@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-data-table`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialDataTable } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.4, 2.6], fov: 38 }}>
@@ -1376,6 +1376,6 @@ function SpatialDataTable<T>({
 export { SpatialDataTable };
 ```
 
-npm: `import { SpatialDataTable } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialDataTable } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialDataTableColumn, SpatialDataTableFacet, SpatialDataTableAction, HeadCell } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialDataTableColumn, SpatialDataTableFacet, SpatialDataTableAction, HeadCell } from "@goozz-ui/ui/spatial"`

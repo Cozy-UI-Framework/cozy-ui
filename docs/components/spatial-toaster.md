@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toaster`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialToaster, toast } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialToaster, toast } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -518,6 +518,6 @@ function SpatialToaster({ material, distance }: SpatialToasterProps) {
 export { SpatialToaster, toast };
 ```
 
-npm: `import { SpatialToaster, toast } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialToaster, toast } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialToastOptions } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialToastOptions } from "@goozz-ui/ui/spatial"`

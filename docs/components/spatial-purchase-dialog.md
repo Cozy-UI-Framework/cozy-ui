@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-purchase-dialog`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -653,6 +653,6 @@ function SpatialPurchaseDialog<T = unknown>({
 export { SpatialPurchaseDialog };
 ```
 
-npm: `import { SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialPurchaseDialog } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialPurchaseItem, SpatialPurchaseStatus } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialPurchaseItem, SpatialPurchaseStatus } from "@goozz-ui/ui/spatial"`

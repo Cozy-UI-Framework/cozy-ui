@@ -8,16 +8,16 @@ Registry: https://framework.solo.engineer/goozz-ui/r/{name}.json (namespace gooz
 
 ### npm package (React 18 or 19, no Tailwind needed — core UI, Game Kit, simulation controls, UI sound & optional 3D/VR/AR Spatial)
 
-1. `npm install @0xtrou/goozz-ui` (for 3D / VR / AR Spatial controls also install optional peers: `npm install three @react-three/fiber @react-three/xr`).
-2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): `import "@0xtrou/goozz-ui/fonts.css";` and `import "@0xtrou/goozz-ui/styles.css";`. On Tailwind CSS v4, import `@0xtrou/goozz-ui/goozz.css` instead of `styles.css`.
-3. 2D UI, Game Kit, simulation & sound: `import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";` (or per component: `@0xtrou/goozz-ui/button`, `@0xtrou/goozz-ui/game-shell`).
-4. 3D / VR / AR Spatial: `import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@0xtrou/goozz-ui/spatial";` (zero Three.js footprint in 2D apps).
+1. `npm install @goozz-ui/ui` (for 3D / VR / AR Spatial controls also install optional peers: `npm install three @react-three/fiber @react-three/xr`).
+2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): `import "@goozz-ui/ui/fonts.css";` and `import "@goozz-ui/ui/styles.css";`. On Tailwind CSS v4, import `@goozz-ui/ui/goozz.css` instead of `styles.css`.
+3. 2D UI, Game Kit, simulation & sound: `import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";` (or per component: `@goozz-ui/ui/button`, `@goozz-ui/ui/game-shell`).
+4. 3D / VR / AR Spatial: `import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@goozz-ui/ui/spatial";` (zero Three.js footprint in 2D apps).
 
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. `npx shadcn@latest init` if there is no components.json.
-2. `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme` and `npm install @0xtrou/goozz-ui` (for the font files).
-3. In the global CSS file (for example app/globals.css) after the shadcn variables: `@import "@0xtrou/goozz-ui/fonts.css"; @import "./styles/goozz.css";` (goozz-theme writes styles/goozz.css; use the relative path to it).
+2. `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme` and `npm install @goozz-ui/ui` (for the font files).
+3. In the global CSS file (for example app/globals.css) after the shadcn variables: `@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";` (goozz-theme writes styles/goozz.css; use the relative path to it).
 4. Add components directly:
    - Core UI: `npx shadcn@latest add goozz-ui/goozz-ui/button goozz-ui/goozz-ui/card`
    - Game Kit & GameShell: `npx shadcn@latest add goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/game-map`
@@ -26,7 +26,7 @@ Registry: https://framework.solo.engineer/goozz-ui/r/{name}.json (namespace gooz
 
 ### CSS only (Vue, Svelte, plain HTML)
 
-`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />` and `<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />`, then classes such as `<button class="gz-button gz-button--reward">`.
+`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />` and `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />`, then classes such as `<button class="gz-button gz-button--reward">`.
 
 ### Every path
 
@@ -67,22 +67,22 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Goozz Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @0xtrou/goozz-ui (it ships the Goozz Paper font files). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
-   - B. Install @0xtrou/goozz-ui. For 3D / VR / AR also install the optional peers of @0xtrou/goozz-ui/spatial: three, @react-three/fiber and @react-three/xr.
+   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the Goozz Paper font files). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
-       @import "@0xtrou/goozz-ui/fonts.css";
+       @import "@goozz-ui/ui/fonts.css";
        @import "<relative path to the goozz.css the CLI wrote, usually styles/goozz.css>";
      New project: after the shadcn theme variables. Existing project: with the file's other @import lines at the top (CSS needs @import first), so the app's own :root variables come later and keep their values; goozz.css also defines shadcn-style variables such as --background and --primary, so check the existing screens afterwards.
    - B. In the root entry file (Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Vite: src/main.tsx; Remix / React Router: app/root.tsx):
-       import "@0xtrou/goozz-ui/fonts.css";
-       import "@0xtrou/goozz-ui/styles.css";
-     If Tailwind CSS v4 is used, import "@0xtrou/goozz-ui/goozz.css" instead of "@0xtrou/goozz-ui/styles.css", so utilities are not shipped twice. styles.css also sets a zero-specificity baseline on body (margin, background, colour, font): the app's own body rules win, but check that an existing page does not shift. goozz.css sets nothing on body.
+       import "@goozz-ui/ui/fonts.css";
+       import "@goozz-ui/ui/styles.css";
+     If Tailwind CSS v4 is used, import "@goozz-ui/ui/goozz.css" instead of "@goozz-ui/ui/styles.css", so utilities are not shipped twice. styles.css also sets a zero-specificity baseline on body (margin, background, colour, font): the app's own body rules win, but check that an existing page does not shift. goozz.css sets nothing on body.
    - C. In the <head> of the main HTML template:
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />
+       <link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />
+       <link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />
    New project (the kit owns the page): give the page the kit's background and type in the global CSS:
        body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }
    Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Goozz UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
@@ -91,22 +91,22 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. A page can mix them by section.
    - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
-   - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@0xtrou/goozz-ui/paper.css". The drawn-on painter (usePaperPencil from "@0xtrou/goozz-ui/paper", npm package only) is optional: skip it unless the user asks.
+   - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
 
 6. Verify with one sample. Add one button to a page (in an existing project, inside the wrapper):
    - A. import { Button } from "@/components/ui/button" (use the "ui" alias from components.json), then <Button variant="reward">Harvest</Button>
-   - B. import { Button } from "@0xtrou/goozz-ui", then <Button variant="reward">Harvest</Button>
+   - B. import { Button } from "@goozz-ui/ui", then <Button variant="reward">Harvest</Button>
    - C. <button class="gz-button gz-button--reward">Harvest</button>
-   If the app uses toast: mount <Toaster /> once at the root (B: import { Toaster, toast } from "@0xtrou/goozz-ui"; A: run npx shadcn@latest add goozz-ui/goozz-ui/sonner, then import { Toaster } from "@/components/ui/sonner" and toast from "sonner").
-   If the app uses Tooltip: wrap the root in <TooltipProvider> (B: from "@0xtrou/goozz-ui"; A: from "@/components/ui/tooltip").
-   UI sound (only if the user chose it): wrap the app, or just the screen that uses Goozz UI, in <GoozzSoundProvider> once (B: import { GoozzSoundProvider } from "@0xtrou/goozz-ui"; A: from "@/components/ui/sound", which button already installed). Controls inside it play their cues; outside it they stay silent. Pass muted or defaultMuted to start muted, and sound={false} on a control to silence it.
-   Server components (Next.js App Router only; skip this on every other framework): check before you add any "use client". B: open node_modules/@0xtrou/goozz-ui/dist/components/ui/button.js; if it starts with "use client", importing from the package in a server file works. A: check the top of the copied components/ui/button.tsx; if it has no "use client", import the copied components, the providers (Toaster, TooltipProvider, GoozzSoundProvider) and anything with state or handlers only from a file that starts with "use client". Name the files you marked.
+   If the app uses toast: mount <Toaster /> once at the root (B: import { Toaster, toast } from "@goozz-ui/ui"; A: run npx shadcn@latest add goozz-ui/goozz-ui/sonner, then import { Toaster } from "@/components/ui/sonner" and toast from "sonner").
+   If the app uses Tooltip: wrap the root in <TooltipProvider> (B: from "@goozz-ui/ui"; A: from "@/components/ui/tooltip").
+   UI sound (only if the user chose it): wrap the app, or just the screen that uses Goozz UI, in <GoozzSoundProvider> once (B: import { GoozzSoundProvider } from "@goozz-ui/ui"; A: from "@/components/ui/sound", which button already installed). Controls inside it play their cues; outside it they stay silent. Pass muted or defaultMuted to start muted, and sound={false} on a control to silence it.
+   Server components (Next.js App Router only; skip this on every other framework): check before you add any "use client". B: open node_modules/@goozz-ui/ui/dist/components/ui/button.js; if it starts with "use client", importing from the package in a server file works. A: check the top of the copied components/ui/button.tsx; if it has no "use client", import the copied components, the providers (Toaster, TooltipProvider, GoozzSoundProvider) and anything with state or handlers only from a file that starts with "use client". Name the files you marked.
 
 7. Run the same "build", "test" and type check scripts as in the baseline (step 1), only those that exist. Compare with the baseline: report a failure as caused by this install only if it is new; list failures that were already there as pre-existing, and do not fix them. Fix any new error you caused.
 
 8. Report the path you chose, every file you changed, the baseline versus after results of each script, and anything you skipped. Then, if the user chose the MCP server, set it up so you can look up components and props from the real docs:
-   Claude Code: claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
-   Cursor, VS Code, Claude Desktop (mcpServers config): "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }
+   Claude Code: claude mcp add goozz-ui -- npx -y @goozz-ui/mcp
+   Cursor, VS Code, Claude Desktop (mcpServers config): "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }
 ~~~~
 
 ## Guides
@@ -119,7 +119,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Blocks you can press**: Every control has depth. Hover lifts it, pressing sinks it into its wall with a little squash — and optional procedural Web Audio sound.
 
-**3D, VR & AR (Goozz Spatial)**: Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via `@0xtrou/goozz-ui/spatial`, with zero Three.js footprint in 2D apps.
+**3D, VR & AR (Goozz Spatial)**: Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via `@goozz-ui/ui/spatial`, with zero Three.js footprint in 2D apps.
 
 **Games & simulations**: A full 2D Game Kit (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
 
@@ -130,7 +130,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
 - **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://framework.solo.engineer/goozz-ui/docs/sound/).
-- **Goozz Spatial** lives at `@0xtrou/goozz-ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
+- **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
 - The class names map one-to-one to [Unity UI Toolkit (USS)](https://framework.solo.engineer/goozz-ui/docs/unity/), for games that share the look across web and native engines.
 
 Goozz UI is open source under the MIT license: use it in any project, commercial or not.
@@ -625,7 +625,7 @@ data-material="paper"
 
 #### Turn it on
 
-On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@0xtrou/goozz-ui/paper`) and each component is drawn for real, at once by default.
+On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/paper`) and each component is drawn for real, at once by default.
 
 CSS only:
 
@@ -638,8 +638,8 @@ With the painter, opt in once, in the browser. Nothing paints on the server, and
 React:
 
 ```tsx
-import "@0xtrou/goozz-ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";
+import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";
 
 // in a component under the app root: everything is drawn at once
 usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
@@ -651,7 +651,7 @@ usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil
 Without React:
 
 ```tsx
-import { initPaperPencil } from "@0xtrou/goozz-ui/paper";
+import { initPaperPencil } from "@goozz-ui/ui/paper";
 
 const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
@@ -686,13 +686,13 @@ The motion is always off under `prefers-reduced-motion: reduce`, and when the ki
 
 #### 3D, VR & AR (Spatial Paper)
 
-`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@0xtrou/goozz-ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
+`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
 
 React Three Fiber:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { SpatialPaper } from "@0xtrou/goozz-ui/spatial";
+import { SpatialPaper } from "@goozz-ui/ui/spatial";
 
 <Canvas>
   <SpatialPaper motion="cartoon">
@@ -963,7 +963,7 @@ Wrap your app (or just a game/simulation screen) in `GoozzSoundProvider`. Contro
 App.tsx:
 
 ```tsx
-import { GoozzSoundProvider, useGoozzSound, Button } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider, useGoozzSound, Button } from "@goozz-ui/ui"
 
 function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
   const { play } = useGoozzSound()
@@ -1005,7 +1005,7 @@ Override any cue with a custom Web Audio synth function or a URL to your own aud
 Custom cues:
 
 ```tsx
-import { GoozzSoundProvider, registerSoundPreset } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider, registerSoundPreset } from "@goozz-ui/ui"
 
 // Per-cue override (audio URL or Web Audio synth function)
 <GoozzSoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>
@@ -1029,9 +1029,9 @@ Docs: https://framework.solo.engineer/goozz-ui/docs/sound/
 
 ## Goozz Spatial (3D / VR / AR)
 
-@0xtrou/goozz-ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
+@goozz-ui/ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@0xtrou/goozz-ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -1227,7 +1227,7 @@ PumpControls.tsx:
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
@@ -1236,7 +1236,7 @@ import {
   SpatialLabel,
   SpatialPanel,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 export function PumpControls({ pressure, testing, onTest }: Props) {
   return (
@@ -1396,15 +1396,15 @@ With npm, the entire Game Kit, simulation controls and UI sound ship in one pack
 Terminal:
 
 ```bash
-npm install @0xtrou/goozz-ui
+npm install @goozz-ui/ui
 ```
 
 main.tsx:
 
 ```tsx
-import "@0xtrou/goozz-ui/fonts.css"
-import "@0xtrou/goozz-ui/styles.css"
-import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/goozz-ui"
+import "@goozz-ui/ui/fonts.css"
+import "@goozz-ui/ui/styles.css"
+import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@goozz-ui/ui"
 ```
 
 Or copy the source directly from the shadcn GitHub Registry and customise anything:
@@ -1422,7 +1422,7 @@ Every game component takes plain objects and calls you back. Keep the real state
 Backpack.tsx:
 
 ```tsx
-import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/goozz-ui"
+import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@goozz-ui/ui"
 
 // Your game state: a store, a server snapshot or ECS components.
 const bag: InventorySlots = useGame((s) => s.bag)
@@ -1450,7 +1450,7 @@ A card is one object. Art can be a React node (SVG, sprite, canvas) or an image 
 Deck.tsx:
 
 ```tsx
-import { ItemCard, CardHand, type CardData } from "@0xtrou/goozz-ui"
+import { ItemCard, CardHand, type CardData } from "@goozz-ui/ui"
 
 const toCard = (c: MyCard): CardData<MyCard> => ({
   id: c.id, name: c.name, art: c.imageUrl, rarity: c.rarity, element: c.element,
@@ -1470,7 +1470,7 @@ Use your game's own coordinates. Both components take the same object, so the mi
 WorldMap.tsx:
 
 ```tsx
-import { GameMap, MiniMap, useRegionChange } from "@0xtrou/goozz-ui"
+import { GameMap, MiniMap, useRegionChange } from "@goozz-ui/ui"
 
 const world = {
   mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",
@@ -1494,7 +1494,7 @@ Goozz UI draws the store; it never charges anyone. In-game prices use your curre
 Store.tsx:
 
 ```tsx
-import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/goozz-ui"
+import { CurrencyBar, Shop, PurchaseDialog, spend } from "@goozz-ui/ui"
 
 <Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
@@ -1517,7 +1517,7 @@ The game keeps the rules: which perks are offered, how many points the player ha
 LevelUp.tsx:
 
 ```tsx
-import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
+import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 
 <PerkPicker perks={offer} rerolls={rerolls} onReroll={reroll} onConfirm={(perk) => game.takePerk(perk.id)} />
 
@@ -1543,18 +1543,18 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
 
 ### 2D, 3D, VR, AR & game engines
 
-For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) (`@0xtrou/goozz-ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
+For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) (`@goozz-ui/ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
 
 Docs: https://framework.solo.engineer/goozz-ui/docs/game-ui/
 
 ## MCP server
 
-Give your AI assistant the Goozz UI docs. `@0xtrou/goozz-ui-mcp` is a Model Context Protocol server with every component’s docs, install commands, tokens and palettes. It runs locally over stdio and works offline.
+Give your AI assistant the Goozz UI docs. `@goozz-ui/mcp` is a Model Context Protocol server with every component’s docs, install commands, tokens and palettes. It runs locally over stdio and works offline.
 
 ### Claude Code
 
 ```bash
-claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
+claude mcp add goozz-ui -- npx -y @goozz-ui/mcp
 ```
 
 ### Claude Desktop, Cursor, VS Code
@@ -1564,7 +1564,7 @@ mcp config:
 ```json
 {
   "mcpServers": {
-    "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }
+    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }
   }
 }
 ```
@@ -1574,7 +1574,7 @@ mcp config:
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only folder, so agents and scripts can use `ls`, `cat` and `grep` on the docs, and run tools as commands. Use `tools/search_docs` for full-text search; the mount's own `search` only matches file names and descriptions.
 
 ```bash
-npm install -g @0xtrou/goozz-ui-mcp
+npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 
@@ -1663,6 +1663,666 @@ Tip: the 9-slice sprites can be captured from this site with a headless browser,
 
 Docs: https://framework.solo.engineer/goozz-ui/docs/unity/
 
+## Fonts
+
+The Goozz font kit: typefaces drawn for Goozz UI, free to download and use. Each family has its own page with a type tester, every weight, the character set, copy-paste CSS and the licence.
+
+### Families
+
+#### Goozz Paper
+
+Ăn quả nhớ kẻ trồng cây
+
+An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is set in.
+
+Rounded UI sans9 weights496 charactersOFL 1.1
+
+[Open Goozz Paper](https://framework.solo.engineer/goozz-ui/docs/fonts/goozz-paper/)[Download .zip](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper.zip)
+
+### Licence
+
+Every family in the kit is released under the SIL Open Font License 1.1 unless its page says otherwise. The licence file is in each download and on each family page. Families are listed here as they are added.
+
+Docs: https://framework.solo.engineer/goozz-ui/docs/fonts/
+
+## Goozz Paper
+
+An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is set in. 9 weights from Thin 100 to Black 900, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
+
+Rounded UI sans9 weights496 charactersOFL 1.1
+
+[Download the family (.zip)](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper.zip)[All fonts](https://framework.solo.engineer/goozz-ui/docs/fonts/)
+
+The zip has every weight as TTF and WOFF2, and the licence (19 files).
+
+### Try it
+
+Your text
+
+Size: 56 px
+
+Weight: Regular 400
+
+Ăn quả nhớ kẻ trồng cây
+
+### Weights
+
+Thin · 100Ăn quả nhớ kẻ trồng cây
+
+ExtraLight · 200Ăn quả nhớ kẻ trồng cây
+
+Light · 300Ăn quả nhớ kẻ trồng cây
+
+Regular · 400Ăn quả nhớ kẻ trồng cây
+
+Medium · 500Ăn quả nhớ kẻ trồng cây
+
+SemiBold · 600Ăn quả nhớ kẻ trồng cây
+
+Bold · 700Ăn quả nhớ kẻ trồng cây
+
+ExtraBold · 800Ăn quả nhớ kẻ trồng cây
+
+Black · 900Ăn quả nhớ kẻ trồng cây
+
+### Vietnamese and Latin
+
+Vietnamese
+
+Ăn quả nhớ kẻ trồng cây
+
+Hôm nay trời đẹp, mình đi dạo quanh Hồ Gươm rồi uống cà phê sữa đá.
+
+Latin
+
+Pack my box with five dozen liquor jugs.
+
+Sphinx of black quartz, judge my vow. Crème brûlée, façade, Łódź, Ångström.
+
+### Character set
+
+496 characters: Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, plus the marks, punctuation and symbols below. Hover a character for its code point.
+
+#### Basic Latin 95
+
+- !
+- "
+- #
+- $
+- %
+- &
+- '
+- (
+- )
+- *
+- +
+- ,
+- -
+- .
+- /
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- :
+- ;
+- <
+- =
+- >
+- ?
+- @
+- A
+- B
+- C
+- D
+- E
+- F
+- G
+- H
+- I
+- J
+- K
+- L
+- M
+- N
+- O
+- P
+- Q
+- R
+- S
+- T
+- U
+- V
+- W
+- X
+- Y
+- Z
+- [
+- \
+- ]
+- ^
+- _
+- `
+- a
+- b
+- c
+- d
+- e
+- f
+- g
+- h
+- i
+- j
+- k
+- l
+- m
+- n
+- o
+- p
+- q
+- r
+- s
+- t
+- u
+- v
+- w
+- x
+- y
+- z
+- {
+- |
+- }
+- ~
+
+1 space character is not drawn here.
+
+#### Latin-1 Supplement 96
+
+- ¡
+- ¢
+- £
+- ¤
+- ¥
+- ¦
+- §
+- ¨
+- ©
+- ª
+- «
+- ¬
+- ­
+- ®
+- ¯
+- °
+- ±
+- ²
+- ³
+- ´
+- µ
+- ¶
+- ·
+- ¸
+- ¹
+- º
+- »
+- ¼
+- ½
+- ¾
+- ¿
+- À
+- Á
+- Â
+- Ã
+- Ä
+- Å
+- Æ
+- Ç
+- È
+- É
+- Ê
+- Ë
+- Ì
+- Í
+- Î
+- Ï
+- Ð
+- Ñ
+- Ò
+- Ó
+- Ô
+- Õ
+- Ö
+- ×
+- Ø
+- Ù
+- Ú
+- Û
+- Ü
+- Ý
+- Þ
+- ß
+- à
+- á
+- â
+- ã
+- ä
+- å
+- æ
+- ç
+- è
+- é
+- ê
+- ë
+- ì
+- í
+- î
+- ï
+- ð
+- ñ
+- ò
+- ó
+- ô
+- õ
+- ö
+- ÷
+- ø
+- ù
+- ú
+- û
+- ü
+- ý
+- þ
+- ÿ
+
+1 space character is not drawn here.
+
+#### Latin Extended-A 128
+
+- Ā
+- ā
+- Ă
+- ă
+- Ą
+- ą
+- Ć
+- ć
+- Ĉ
+- ĉ
+- Ċ
+- ċ
+- Č
+- č
+- Ď
+- ď
+- Đ
+- đ
+- Ē
+- ē
+- Ĕ
+- ĕ
+- Ė
+- ė
+- Ę
+- ę
+- Ě
+- ě
+- Ĝ
+- ĝ
+- Ğ
+- ğ
+- Ġ
+- ġ
+- Ģ
+- ģ
+- Ĥ
+- ĥ
+- Ħ
+- ħ
+- Ĩ
+- ĩ
+- Ī
+- ī
+- Ĭ
+- ĭ
+- Į
+- į
+- İ
+- ı
+- Ĳ
+- ĳ
+- Ĵ
+- ĵ
+- Ķ
+- ķ
+- ĸ
+- Ĺ
+- ĺ
+- Ļ
+- ļ
+- Ľ
+- ľ
+- Ŀ
+- ŀ
+- Ł
+- ł
+- Ń
+- ń
+- Ņ
+- ņ
+- Ň
+- ň
+- ŉ
+- Ŋ
+- ŋ
+- Ō
+- ō
+- Ŏ
+- ŏ
+- Ő
+- ő
+- Œ
+- œ
+- Ŕ
+- ŕ
+- Ŗ
+- ŗ
+- Ř
+- ř
+- Ś
+- ś
+- Ŝ
+- ŝ
+- Ş
+- ş
+- Š
+- š
+- Ţ
+- ţ
+- Ť
+- ť
+- Ŧ
+- ŧ
+- Ũ
+- ũ
+- Ū
+- ū
+- Ŭ
+- ŭ
+- Ů
+- ů
+- Ű
+- ű
+- Ų
+- ų
+- Ŵ
+- ŵ
+- Ŷ
+- ŷ
+- Ÿ
+- Ź
+- ź
+- Ż
+- ż
+- Ž
+- ž
+- ſ
+
+#### Vietnamese (Ơ ơ Ư ư and Latin Extended Additional) 94
+
+- Ơ
+- ơ
+- Ư
+- ư
+- Ạ
+- ạ
+- Ả
+- ả
+- Ấ
+- ấ
+- Ầ
+- ầ
+- Ẩ
+- ẩ
+- Ẫ
+- ẫ
+- Ậ
+- ậ
+- Ắ
+- ắ
+- Ằ
+- ằ
+- Ẳ
+- ẳ
+- Ẵ
+- ẵ
+- Ặ
+- ặ
+- Ẹ
+- ẹ
+- Ẻ
+- ẻ
+- Ẽ
+- ẽ
+- Ế
+- ế
+- Ề
+- ề
+- Ể
+- ể
+- Ễ
+- ễ
+- Ệ
+- ệ
+- Ỉ
+- ỉ
+- Ị
+- ị
+- Ọ
+- ọ
+- Ỏ
+- ỏ
+- Ố
+- ố
+- Ồ
+- ồ
+- Ổ
+- ổ
+- Ỗ
+- ỗ
+- Ộ
+- ộ
+- Ớ
+- ớ
+- Ờ
+- ờ
+- Ở
+- ở
+- Ỡ
+- ỡ
+- Ợ
+- ợ
+- Ụ
+- ụ
+- Ủ
+- ủ
+- Ứ
+- ứ
+- Ừ
+- ừ
+- Ử
+- ử
+- Ữ
+- ữ
+- Ự
+- ự
+- Ỳ
+- ỳ
+- Ỵ
+- ỵ
+- Ỷ
+- ỷ
+- Ỹ
+- ỹ
+
+#### Marks, punctuation and symbols 83
+
+- Ș
+- ș
+- Ț
+- ț
+- ȷ
+- ˆ
+- ˇ
+- ˘
+- ˙
+- ˚
+- ˛
+- ˜
+- ˝
+- ̀
+- ́
+- ̂
+- ̃
+- ̄
+- ̆
+- ̇
+- ̈
+- ̉
+- ̊
+- ̋
+- ̌
+- ̒
+- ̣
+- ̦
+- ̧
+- ̨
+- ‐
+- ‑
+- ‒
+- –
+- —
+- ―
+- ‘
+- ’
+- ‚
+- “
+- ”
+- „
+- †
+- ‡
+- •
+- …
+- ‰
+- ′
+- ″
+- ‹
+- ›
+- ⁄
+- ₫
+- €
+- ™
+- ←
+- ↑
+- →
+- ↓
+- −
+- ∞
+- ≈
+- ≠
+- ≤
+- ≥
+- ⌘
+- ▲
+- ▼
+- ★
+- ☆
+- ✓
+
+12 space characters are not drawn here.
+
+### Use it
+
+#### In Goozz UI
+
+Goozz Paper is already included when you install `@goozz-ui/ui`: it is the font the kit is set in. Import the stylesheet once and every weight is available.
+
+main.tsx:
+
+```tsx
+npm install @goozz-ui/ui
+
+/* once, in your root entry file */
+import "@goozz-ui/ui/fonts.css";
+
+/* then */
+font-family: "Goozz Paper", system-ui, sans-serif;
+```
+
+#### From the site, in any project
+
+Load the WOFF2 files from this site. Add a rule for each weight you use; the file names are `GoozzPaper-Thin.woff2` to `GoozzPaper-Black.woff2`.
+
+fonts.css:
+
+```css
+@font-face {
+  font-family: "Goozz Paper";
+  src: url("https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goozz Paper";
+  src: url("https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Goozz Paper", system-ui, sans-serif;
+}
+```
+
+To serve them yourself, download the zip and copy the WOFF2 files next to your CSS; the same rules work with your own path in place of `https://framework.solo.engineer/goozz-ui/fonts/goozz-paper`.
+
+### Downloads
+
+| Weight | Name | TTF | WOFF2 |
+|---|---|---|---|
+| 100 | Thin | [GoozzPaper-Thin.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Thin.ttf) | [GoozzPaper-Thin.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Thin.woff2) |
+| 200 | ExtraLight | [GoozzPaper-ExtraLight.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-ExtraLight.ttf) | [GoozzPaper-ExtraLight.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-ExtraLight.woff2) |
+| 300 | Light | [GoozzPaper-Light.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Light.ttf) | [GoozzPaper-Light.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Light.woff2) |
+| 400 | Regular | [GoozzPaper-Regular.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Regular.ttf) | [GoozzPaper-Regular.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Regular.woff2) |
+| 500 | Medium | [GoozzPaper-Medium.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Medium.ttf) | [GoozzPaper-Medium.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Medium.woff2) |
+| 600 | SemiBold | [GoozzPaper-SemiBold.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-SemiBold.ttf) | [GoozzPaper-SemiBold.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-SemiBold.woff2) |
+| 700 | Bold | [GoozzPaper-Bold.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
+| 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
+| 900 | Black | [GoozzPaper-Black.ttf](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/GoozzPaper-Black.woff2) |
+
+[Download everything (.zip)](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper.zip)
+
+### Licence
+
+Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open Font License, Version 1.1. The Reserved Font Name is “Goozz Paper”.
+
+- You may use it in any project, personal or commercial, in print, on the web and in apps.
+- You may embed it, copy it and pass it on, with the licence file.
+- You may modify it, but a modified version must not use the Reserved Font Name “Goozz Paper”.
+- The font may not be sold on its own.
+
+This is a short summary; the licence text is what applies: [OFL.txt](https://framework.solo.engineer/goozz-ui/fonts/goozz-paper/OFL.txt).
+
+Docs: https://framework.solo.engineer/goozz-ui/docs/fonts/goozz-paper/
+
 ## FAQ
 
 ### What is Goozz UI?
@@ -1671,11 +2331,11 @@ Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulation
 
 ### Does Goozz UI support 3D, VR, and AR?
 
-Yes. Goozz Spatial ships inside @0xtrou/goozz-ui/spatial with the exact same system version and design tokens — zero Three.js code is bundled into 2D apps. It is compatible with three.js r159+ through React Three Fiber v9 and @react-three/xr v6. Mount SpatialButton, SpatialGauge, SpatialLabel and SpatialPanel directly onto 3D objects in React Three Fiber + WebXR scenes with shared Desktop 3D, VR controller ray and AR placement input, real geometric occlusion and synchronized keyboard/screen-reader DOM mirrors.
+Yes. Goozz Spatial ships inside @goozz-ui/ui/spatial with the exact same system version and design tokens — zero Three.js code is bundled into 2D apps. It is compatible with three.js r159+ through React Three Fiber v9 and @react-three/xr v6. Mount SpatialButton, SpatialGauge, SpatialLabel and SpatialPanel directly onto 3D objects in React Three Fiber + WebXR scenes with shared Desktop 3D, VR controller ray and AR placement input, real geometric occlusion and synchronized keyboard/screen-reader DOM mirrors.
 
 ### How do I install Goozz UI?
 
-Either npm install @0xtrou/goozz-ui and import "@0xtrou/goozz-ui/styles.css" (add three, @react-three/fiber and @react-three/xr for 3D / VR / AR), or install directly from the shadcn GitHub Registry with zero components.json setup: npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button. Everything is documented in one unified Installation guide.
+Either npm install @goozz-ui/ui and import "@goozz-ui/ui/styles.css" (add three, @react-three/fiber and @react-three/xr for 3D / VR / AR), or install directly from the shadcn GitHub Registry with zero components.json setup: npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button. Everything is documented in one unified Installation guide.
 
 ### Does it work with Next.js, Vite and Remix?
 
@@ -19360,13 +20020,13 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-button`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <GoozzSoundProvider>
   <SpatialProvider>
@@ -19401,7 +20061,7 @@ import {
 | onPress | `() => void` | – | Called on release inside the hit area (mouse, touch, VR controller ray or keyboard Enter/Space on SpatialA11yMirror). |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
 
-Imports from `@0xtrou/goozz-ui/spatial` share the exact system version with `@0xtrou/goozz-ui` while adding zero Three.js footprint to 2D apps.
+Imports from `@goozz-ui/ui/spatial` share the exact system version with `@goozz-ui/ui` while adding zero Three.js footprint to 2D apps.
 
 Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` so every `SpatialButton` is keyboard-focusable (`Tab`/`Enter`/`Space`) with a rounded keyboard-only focus halo — never a square border on hover or pointer click.
 
@@ -19780,7 +20440,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-label`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialLabel, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import { SpatialLabel, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 <Canvas camera={{ position: [0.6, 0.9, 2.5], fov: 40 }}>
   {/* Mark solid scene meshes with userData.spatialOccluder for hide/fade occlusion */}
@@ -20142,7 +20802,7 @@ import {
   SpatialPanel,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.7, 2.2], fov: 38 }}>
@@ -20637,8 +21297,8 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gauge`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import type { GaugeZone } from "@0xtrou/goozz-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import type { GaugeZone } from "@goozz-ui/ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 const zones: GaugeZone[] = [
   { from: 0, to: 6, tone: "success" },
@@ -21091,7 +21751,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-checkbox`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCheckbox, SpatialText } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCheckbox, SpatialText } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -21294,7 +21954,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-switch`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSwitch, SpatialText } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSwitch, SpatialText } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -21545,7 +22205,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-radio-group`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialRadioGroup, SpatialRadioGroupItem } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialRadioGroup, SpatialRadioGroupItem } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -21831,7 +22491,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toggle-group`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGroupItem } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGroupItem } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -22141,7 +22801,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-slider`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -22513,7 +23173,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-input`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialInput } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialInput } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0, 2.2], fov: 38 }}>
@@ -22641,7 +23301,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-textarea`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialTextarea } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialTextarea } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0, 2.2], fov: 38 }}>
@@ -22757,7 +23417,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-calendar`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.12, 1.45, 2.75], fov: 38 }}>
@@ -23434,7 +24094,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-select`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption, SpatialMenuLabel, SpatialMenuSeparator } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption, SpatialMenuLabel, SpatialMenuSeparator } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
@@ -23930,7 +24590,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-knob`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.4, 1.6], fov: 38 }}>
@@ -24426,9 +25086,9 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-time-series-chart`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import type { TimeSeries } from "@0xtrou/goozz-ui"
-import { SelectionProvider } from "@0xtrou/goozz-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import type { TimeSeries } from "@goozz-ui/ui"
+import { SelectionProvider } from "@goozz-ui/ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 const series: TimeSeries[] = [
   { id: "V-101", label: "Valve V-101", unit: "bar", tone: "info", points: [{ t: 0, value: 3.1 }, { t: 5, value: 3.4 }] },
@@ -25284,7 +25944,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-status-indicator`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.4, 1.4], fov: 38 }}>
@@ -25641,7 +26301,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-accordion`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialAccordion, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialAccordion, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.35, 1.7], fov: 38 }}>
@@ -26116,7 +26776,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-separator`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialSeparator, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialSeparator, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -26335,7 +26995,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialog`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialDialog, SpatialProvider, useSpatialDialogFlow } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialDialog, SpatialProvider, useSpatialDialogFlow } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -26702,7 +27362,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-sheet`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialSheet } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialSheet } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -26994,7 +27654,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-popover`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialPopover, SpatialText } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialPopover, SpatialText } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -27256,7 +27916,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tooltip`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialTooltip } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialTooltip } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -27523,7 +28183,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dropdown-menu`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialMenuItem } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialMenuItem } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
@@ -28519,7 +29179,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-alert`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialAlert, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.35, 1.7], fov: 38 }}>
@@ -28803,7 +29463,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-progress`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialProgress, SpatialText } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialProgress, SpatialText } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -29166,7 +29826,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skeleton`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialSkeleton, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialSkeleton, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -29342,7 +30002,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toaster`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialToaster, toast } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialToaster, toast } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -29862,7 +30522,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-table`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialTable } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialTable } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.3, 2.3], fov: 38 }}>
@@ -30581,7 +31241,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-data-table`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialDataTable } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.4, 2.6], fov: 38 }}>
@@ -31959,7 +32619,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-badge`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialBadge, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialBadge, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -32182,7 +32842,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-avatar`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialAvatar, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialAvatar, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -32414,7 +33074,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-breadcrumb`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialBreadcrumb, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -32708,7 +33368,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-pagination`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialPagination, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialPagination, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -33046,7 +33706,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tabs`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialTabs, SpatialTabsTrigger, SpatialTabsContent } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialTabs, SpatialTabsTrigger, SpatialTabsContent } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -33496,7 +34156,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-display-text`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialDisplayText, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialDisplayText, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -33666,7 +34326,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-goozz-frame`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialGoozzFrame, SpatialCutIn, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialGoozzFrame, SpatialCutIn, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -33739,7 +34399,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-map`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.15, 0.9, 1.7], fov: 38 }}>
@@ -35199,7 +35859,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-info`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialItemInfo } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialItemInfo } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.9, 2.9], fov: 38 }}>
@@ -35810,7 +36470,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-info`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.15, 0.85, 3.4], fov: 38 }}>
@@ -36760,7 +37420,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-perk-picker`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialPerkPicker } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialPerkPicker } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 1.6], fov: 38 }}>
@@ -37276,7 +37936,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-tree`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -38426,7 +39086,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-buff-bar`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -38801,7 +39461,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-inventory`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.15, 0.85, 3.4], fov: 38 }}>
@@ -40533,7 +41193,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-card`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.5, 4.4], fov: 38 }}>
@@ -41610,7 +42270,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gallery`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.12, 1.4, 4.6], fov: 38 }}>
@@ -42861,7 +43521,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-quest-log`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -43316,7 +43976,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-achievements`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialAchievements } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialAchievements } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -43676,7 +44336,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-daily-reward`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -44232,7 +44892,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-plot-grid`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.6], fov: 38 }}>
@@ -44829,7 +45489,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-growth-timer`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -45216,7 +45876,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-day-clock`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -45503,7 +46163,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-season-calendar`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -45933,7 +46593,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-shell`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -46350,7 +47010,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialogue-box`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.8], fov: 38 }}>
@@ -46850,7 +47510,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-reward-reveal`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -47235,7 +47895,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-menu`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -47799,7 +48459,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-moments`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialCutIn, SpatialGameMoments, SpatialProvider, SpatialScreenFlash } from "@0xtrou/goozz-ui/spatial"
+import { SpatialCutIn, SpatialGameMoments, SpatialProvider, SpatialScreenFlash } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -47934,7 +48594,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-cut-in`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialCutIn, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialCutIn, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -48158,7 +48818,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-charge`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialSkillCharge } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialSkillCharge } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -48390,7 +49050,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-victory-banner`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialVictoryBanner } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialVictoryBanner } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -48601,7 +49261,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-combo-counter`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -48733,7 +49393,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-scoreboard`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -48924,7 +49584,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-portrait`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCharacterPortrait } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCharacterPortrait } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -49100,7 +49760,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-speed-lines`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialSpeedLines } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialSpeedLines } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -49232,7 +49892,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-screen-flash`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialScreenFlash } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialScreenFlash } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -49359,7 +50019,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-currency-bar`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -49741,7 +50401,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-shop`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialShop } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -50194,7 +50854,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-purchase-dialog`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -50849,7 +51509,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-crafting`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCrafting } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCrafting } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.9], fov: 38 }}>
@@ -51612,7 +52272,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-order-board`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -52276,7 +52936,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-leaderboard`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -52670,7 +53330,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tree`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialTree } from "@0xtrou/goozz-ui/spatial"
+import { SpatialTree } from "@goozz-ui/ui/spatial"
 
 <Canvas shadows camera={{ position: [0, 3, 8], fov: 38 }}>
   <ambientLight intensity={0.6} />
@@ -52813,7 +53473,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-camera-path`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/goozz-ui/spatial"
+import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@goozz-ui/ui/spatial"
 
 const KEYS: CameraKey[] = [
   { at: 0, position: [-3.4, 1.3, 3.2], target: [0, 0.6, -0.5], fov: 42 },

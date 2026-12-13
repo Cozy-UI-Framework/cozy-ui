@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-table`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialTable } from "@0xtrou/goozz-ui/spatial"
+import { SpatialProvider, SpatialTable } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.3, 2.3], fov: 38 }}>
@@ -717,6 +717,6 @@ function TableFooter({
 export { SpatialTable, SpatialTableSortButton };
 ```
 
-npm: `import { SpatialTable, SpatialTableSortButton } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialTable, SpatialTableSortButton } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialTableAlign, SpatialTableColumn, SpatialTableCell, SpatialTableRow, SpatialTableFooterCell, SpatialTableSort } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialTableAlign, SpatialTableColumn, SpatialTableCell, SpatialTableRow, SpatialTableFooterCell, SpatialTableSort } from "@goozz-ui/ui/spatial"`

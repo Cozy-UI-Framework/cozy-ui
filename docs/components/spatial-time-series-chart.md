@@ -10,9 +10,9 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-time-series-chart`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import type { TimeSeries } from "@0xtrou/goozz-ui"
-import { SelectionProvider } from "@0xtrou/goozz-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
+import type { TimeSeries } from "@goozz-ui/ui"
+import { SelectionProvider } from "@goozz-ui/ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 const series: TimeSeries[] = [
   { id: "V-101", label: "Valve V-101", unit: "bar", tone: "info", points: [{ t: 0, value: 3.1 }, { t: 5, value: 3.4 }] },
@@ -856,4 +856,4 @@ function SpatialTimeSeriesChart({
 export { SpatialTimeSeriesChart };
 ```
 
-npm: `import { SpatialTimeSeriesChart } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialTimeSeriesChart } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

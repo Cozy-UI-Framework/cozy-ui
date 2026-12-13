@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-daily-reward`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
+import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -554,6 +554,6 @@ function BarLine({ id, y, height, width, pad, claimable, claimLabel, onClaim, st
 export { SpatialDailyReward };
 ```
 
-npm: `import { SpatialDailyReward } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialDailyReward } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialDailyRewardDay } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialDailyRewardDay } from "@goozz-ui/ui/spatial"`

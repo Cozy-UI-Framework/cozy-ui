@@ -16,7 +16,7 @@ import {
   SpatialPanel,
   SpatialButton,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.7, 2.2], fov: 38 }}>
@@ -499,6 +499,6 @@ function SpatialPanel(props: SpatialPanelProps) {
 export { SpatialPanel };
 ```
 
-npm: `import { SpatialPanel } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialPanel } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialPanelMetric } from "@0xtrou/goozz-ui/spatial"`
+Types: `import type { SpatialPanelMetric } from "@goozz-ui/ui/spatial"`

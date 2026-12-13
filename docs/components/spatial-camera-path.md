@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-camera-path`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/goozz-ui/spatial"
+import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@goozz-ui/ui/spatial"
 
 const KEYS: CameraKey[] = [
   { at: 0, position: [-3.4, 1.3, 3.2], target: [0, 0.6, -0.5], fov: 42 },
@@ -188,4 +188,4 @@ function SpatialCameraPath({ keys, t, shakes, portrait = "auto", enabled = true,
 export { SpatialCameraPath };
 ```
 
-npm: `import { SpatialCameraPath } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialCameraPath } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

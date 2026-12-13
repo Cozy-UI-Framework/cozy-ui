@@ -383,6 +383,6 @@ export { DialogueBox };
 export type { DialogueBoxProps };
 ```
 
-npm: `import { DialogueBox } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { DialogueBox } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { DialogueChoice, DialogueSpeaker, DialogueLine } from "@0xtrou/goozz-ui"`
+Types: `import type { DialogueChoice, DialogueSpeaker, DialogueLine } from "@goozz-ui/ui"`

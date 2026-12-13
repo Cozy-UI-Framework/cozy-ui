@@ -10,7 +10,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tree`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialTree } from "@0xtrou/goozz-ui/spatial"
+import { SpatialTree } from "@goozz-ui/ui/spatial"
 
 <Canvas shadows camera={{ position: [0, 3, 8], fov: 38 }}>
   <ambientLight intensity={0.6} />
@@ -141,4 +141,4 @@ function SpatialTree({ t, position = [0, 0, 0], scale = 1, tone = 0, sway = 0, s
 export { SpatialTree };
 ```
 
-npm: `import { SpatialTree } from "@0xtrou/goozz-ui/spatial"` (after `npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialTree } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

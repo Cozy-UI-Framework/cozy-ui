@@ -519,6 +519,6 @@ export { QuestLog, QuestTracker };
 export type { QuestLogProps, QuestTrackerProps };
 ```
 
-npm: `import { QuestLog, QuestTracker } from "@0xtrou/goozz-ui"` (after `npm install @0xtrou/goozz-ui`, `import "@0xtrou/goozz-ui/fonts.css"` and `import "@0xtrou/goozz-ui/styles.css"`, or `"@0xtrou/goozz-ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { QuestLog, QuestTracker } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { QuestObjective, QuestStatus, Quest } from "@0xtrou/goozz-ui"`
+Types: `import type { QuestObjective, QuestStatus, Quest } from "@goozz-ui/ui"`

@@ -1,8 +1,8 @@
 # Goozz Spatial (3D / VR / AR)
 
-@0xtrou/goozz-ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
+@goozz-ui/ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@0xtrou/goozz-ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -198,7 +198,7 @@ PumpControls.tsx:
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
+import { GoozzSoundProvider } from "@goozz-ui/ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
@@ -207,7 +207,7 @@ import {
   SpatialLabel,
   SpatialPanel,
   SpatialOrbitControls,
-} from "@0xtrou/goozz-ui/spatial"
+} from "@goozz-ui/ui/spatial"
 
 export function PumpControls({ pressure, testing, onTest }: Props) {
   return (

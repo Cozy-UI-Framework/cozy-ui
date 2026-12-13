@@ -137,15 +137,15 @@ With npm, the entire Game Kit, simulation controls and UI sound ship in one pack
 Terminal:
 
 ```bash
-npm install @0xtrou/goozz-ui
+npm install @goozz-ui/ui
 ```
 
 main.tsx:
 
 ```tsx
-import "@0xtrou/goozz-ui/fonts.css"
-import "@0xtrou/goozz-ui/styles.css"
-import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/goozz-ui"
+import "@goozz-ui/ui/fonts.css"
+import "@goozz-ui/ui/styles.css"
+import { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@goozz-ui/ui"
 ```
 
 Or copy the source directly from the shadcn GitHub Registry and customise anything:
@@ -163,7 +163,7 @@ Every game component takes plain objects and calls you back. Keep the real state
 Backpack.tsx:
 
 ```tsx
-import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/goozz-ui"
+import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@goozz-ui/ui"
 
 // Your game state: a store, a server snapshot or ECS components.
 const bag: InventorySlots = useGame((s) => s.bag)
@@ -191,7 +191,7 @@ A card is one object. Art can be a React node (SVG, sprite, canvas) or an image 
 Deck.tsx:
 
 ```tsx
-import { ItemCard, CardHand, type CardData } from "@0xtrou/goozz-ui"
+import { ItemCard, CardHand, type CardData } from "@goozz-ui/ui"
 
 const toCard = (c: MyCard): CardData<MyCard> => ({
   id: c.id, name: c.name, art: c.imageUrl, rarity: c.rarity, element: c.element,
@@ -211,7 +211,7 @@ Use your game's own coordinates. Both components take the same object, so the mi
 WorldMap.tsx:
 
 ```tsx
-import { GameMap, MiniMap, useRegionChange } from "@0xtrou/goozz-ui"
+import { GameMap, MiniMap, useRegionChange } from "@goozz-ui/ui"
 
 const world = {
   mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",
@@ -235,7 +235,7 @@ Goozz UI draws the store; it never charges anyone. In-game prices use your curre
 Store.tsx:
 
 ```tsx
-import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/goozz-ui"
+import { CurrencyBar, Shop, PurchaseDialog, spend } from "@goozz-ui/ui"
 
 <Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
@@ -258,7 +258,7 @@ The game keeps the rules: which perks are offered, how many points the player ha
 LevelUp.tsx:
 
 ```tsx
-import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
+import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 
 <PerkPicker perks={offer} rerolls={rerolls} onReroll={reroll} onConfirm={(perk) => game.takePerk(perk.id)} />
 
@@ -284,6 +284,6 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
 
 ## 2D, 3D, VR, AR & game engines
 
-For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) (`@0xtrou/goozz-ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
+For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside [GameShell](https://framework.solo.engineer/goozz-ui/docs/components/game-shell/) over your canvas. For 3D, VR and AR worlds (Three.js, React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from [Goozz Spatial](https://framework.solo.engineer/goozz-ui/docs/spatial/) (`@goozz-ui/ui/spatial`) — see them running together in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/goozz-ui/demos/pump-station/) playground. For Unity, the same tokens and class names map to UI Toolkit: see the [Unity guide](https://framework.solo.engineer/goozz-ui/docs/unity/).
 
 Docs: https://framework.solo.engineer/goozz-ui/docs/game-ui/
