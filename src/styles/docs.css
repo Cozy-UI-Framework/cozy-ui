@@ -19,6 +19,8 @@
   backdrop-filter: blur(8px);
 }
 .site-header__inner { display: flex; align-items: center; gap: 8px; max-width: 1400px; height: 60px; margin: 0 auto; padding-left: max(clamp(16px, 5vw, 48px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 5vw, 48px), env(safe-area-inset-right, 0px)); }
+.site-version { margin: 0 12px 0 -4px; padding: 2px 8px; border: 2px solid var(--cz-outline-soft, var(--cz-outline)); border-radius: 999px; color: var(--cz-text-muted); font-size: 12px; line-height: 1.4; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.site-version:hover { color: var(--cz-text); border-color: var(--cz-outline); }
 .site-logo { display: inline-flex; align-items: center; gap: 10px; margin-right: 12px; color: var(--cz-text); text-decoration: none; font-size: 18px; white-space: nowrap; }
 .site-nav { display: flex; gap: 2px; }
 .site-nav a { padding: 6px 10px; border-radius: 8px; color: var(--cz-text-muted); text-decoration: none; font-size: 14px; }

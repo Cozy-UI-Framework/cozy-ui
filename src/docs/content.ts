@@ -568,6 +568,10 @@ export const demos = [
 
 export const blocks = [{ slug: "village-shop", title: "Village Shop", example: "block-village-shop", description: "An in-game store from Cozy UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and \"get more\" when the player is short." }, { slug: "character-screen", title: "Character Screen", example: "block-character-screen", description: "A full game character screen from Cozy UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab." }, { slug: "village-hud", title: "Village HUD", example: "block-village-hud", description: "A game HUD over a little village scene built only from Cozy UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card." }];
 
+/** The published package's version, read from its package.json at build time: the site always names the release it documents. */
+export { version as VERSION } from "../../packages/cozy-ui/package.json";
+export const NPM_URL = "https://www.npmjs.com/package/@0xtrou/cozy-ui";
+
 export const SITE = {
   name: "Cozy UI",
   url: "https://framework.solo.engineer/cozy-ui",

@@ -8,7 +8,7 @@ import { setMaterial, setPalette, useMaterial, usePalette } from "./palette";
 // The palette menu pulls in Radix menu + floating-ui; load it as its own chunk.
 const PaletteMenu = lazy(() => import("./PaletteMenu"));
 const MaterialMenu = lazy(() => import("./MaterialMenu"));
-import { GAME_COMPONENTS, SITE } from "../content";
+import { GAME_COMPONENTS, NPM_URL, SITE, VERSION } from "../content";
 import { Link, useRouter, withBase } from "./router";
 
 export function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -50,6 +50,7 @@ export function Header({ onSearch, menuOpen, onMenu }: {
           <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
           <span>{SITE.name}</span>
         </Link>
+        <a className="site-version" href={NPM_URL} rel="noopener" title={`@0xtrou/cozy-ui ${VERSION} on npm`}>v{VERSION}</a>
         <nav className="site-nav" aria-label="Main">
           {nav.map((n) => <Link key={n.label} to={n.to} aria-current={n.active ? "page" : undefined}>{n.label}</Link>)}
         </nav>

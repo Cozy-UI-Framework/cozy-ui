@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { components } from "../../content";
+import { components, NPM_URL, VERSION } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link, withBase } from "../../site/router";
 import { MATERIALS, readyMaterials } from "./materials-data";
 
-/** The launch video: muted autoplay loop with a sound toggle; a still poster under reduced motion. */
+/** The Paper video (video/, CozyPaper): muted autoplay loop with a sound toggle; a still poster under reduced motion. */
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -26,8 +26,8 @@ function HeroVideo() {
       <video
         ref={ref}
         className="home-video__media"
-        src={withBase("/media/cozy-ui-tour.mp4")}
-        poster={withBase("/media/cozy-ui-tour.jpg")}
+        src={withBase("/media/cozy-ui-paper.mp4")}
+        poster={withBase("/media/cozy-ui-paper.jpg")}
         width={1280}
         height={720}
         muted={muted}
@@ -35,7 +35,7 @@ function HeroVideo() {
         playsInline
         preload="metadata"
         onClick={toggle}
-        aria-label="A 37-second tour of Cozy UI: pressing buttons, switching palettes, Liquid Glass, the calendar and menu search"
+        aria-label="A 38-second tour of Paper: components drawn in coloured pencil in front of you, switching material and palette, pressing buttons and toasts"
       />
       <div className="home-video__bar">
         <Button size="sm" variant="secondary" onClick={toggle}>{playing ? "Pause" : "Play"}</Button>
@@ -62,7 +62,7 @@ export function Hero() {
           <Button asChild size="lg"><Link to="/docs/installation">Get started</Link></Button>
           <Button asChild size="lg" variant="outline"><a href="#install-with-ai">Install with AI</a></Button>
         </div>
-        <p className="home-meta">Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · 3D / VR / AR</p>
+        <p className="home-meta"><a href={NPM_URL} rel="noopener">v{VERSION}</a> · Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · 3D / VR / AR</p>
         <a className="home-ph" href="https://www.producthunt.com/posts/cozy-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-cozy-ui" target="_blank" rel="noopener noreferrer" aria-label="Cozy UI on Product Hunt">
           <img className="home-ph__light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Cozy UI on Product Hunt" width={250} height={54} loading="lazy" />
           <img className="home-ph__dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=dark" alt="" width={250} height={54} loading="lazy" />
