@@ -1,8 +1,31 @@
 # UI Sound & Theme Packs
 
-Optional procedural Web Audio cues that extend Cozy’s press feel: soft plastic clicks, panel whooshes, rotary detent ticks and drag/drop thuds. Zero audio files to bundle, completely opt-in, with mute, volume and per-cue overrides.
+Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass, Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files, no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
 
 ## Try every cue
+
+## Sound design language
+
+A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+
+| Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
+|---|---|---|---|
+| `press` | A round thock, the pitch dropping a little as it squashes | A drop: a rising bubble and a faint glass ting | A fingertip tap on paper over the desk |
+| `release` | A light tock, springing back up | A smaller, higher drop | A paper flick |
+| `hover` | A tiny soft tick | A tiny crystal glint | A pencil grazing the paper |
+| `tick` | A plastic detent click | A crystal tick | A pencil tick |
+| `panelOpen` | Air, then a springy pop as the board lifts | A breath of air and two glass notes | A page turning |
+| `panelClose` | Air, then the board landing on its wall | Air falling and a lower glass note | A sheet laid down |
+| `drag` | A small pop up | A small drop | A short rustle |
+| `drop` | A thud and a little bounce | Glass set down: a muted knock and a ting | A soft paper thump |
+| `success` | Three toy marimba bars, C E G | Three glass bells, G C E | A pencil tick mark, then the pencil set down |
+| `error` | Two dull, falling bonks | Two muted, low glass knocks | An eraser rubbing back and forth |
+
+- **Plastic** is low and round: a thick shell that thocks as its face sinks into the wall, pops when a board springs up and bounces once when something lands. Nothing is sharp.
+- **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
+- **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
+
+The default pack, `cozy`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
 
 ## Add sound to your app
 
@@ -60,10 +83,13 @@ import { CozySoundProvider, registerSoundPreset } from "@0xtrou/cozy-ui"
   {children}
 </CozySoundProvider>
 
-// Reusable pack for a custom theme pack
+// Reusable pack for a custom theme pack (target: the element that made the sound, when known)
 registerSoundPreset("custom", {
-  press: (ctx, vol) => { /* Web Audio nodes */ },
+  press: (ctx, vol, target) => { /* Web Audio nodes */ },
 })
+
+// Or fix one material for the whole app
+<CozySoundProvider preset="paper">{children}</CozySoundProvider>
 ```
 
 ## Theme pack extension hook

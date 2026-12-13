@@ -93,11 +93,11 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
   const busy = loading || pending;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (sound && !disabled && !busy && e.button === 0) sfx?.play("press");
+    if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
   };
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (sound && !disabled && !busy && (e.key === "Enter" || e.key === " ")) sfx?.play("press");
+    if (sound && !disabled && !busy && (e.key === "Enter" || e.key === " ")) sfx?.play("press", e.currentTarget);
     onKeyDown?.(e);
   };
   return (

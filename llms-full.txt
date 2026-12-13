@@ -435,11 +435,106 @@ Docs: https://framework.solo.engineer/cozy-ui/docs/palettes/
 
 ## Materials
 
-Three materials: soft plastic (default), Liquid Glass and Paper, a coloured-pencil look. Every component has a glass version: controls become clear capsules, panels and boards become regular glass, after Apple's Liquid Glass guidance. Glass looks best over colour or a picture. Paper draws every component like a pencil sketch. All three work with every palette.
+Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
+
+[**Plastic**Toys you can press.](https://framework.solo.engineer/cozy-ui/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://framework.solo.engineer/cozy-ui/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://framework.solo.engineer/cozy-ui/docs/materials/#paper)
 
 ### Turn it on
 
-For the whole app, or one section such as a game HUD or a hero:
+Set `data-material` on the page or on one section. Plastic needs nothing: it is what you get without the attribute.
+
+```html
+<html data-material="glass" data-palette="lotus">
+
+<!-- or one section: a game HUD, a hero, a journal -->
+<section data-material="paper">…</section>
+
+<!-- inside a glass or paper page, back to plastic -->
+<div data-material="plastic">…</div>
+```
+
+### Plastic
+
+Toys you can press. Every control is a small, soft object with a face, a wall and a weight.
+
+Default
+
+#### Design language
+
+1. **An object, not a picture.** Every control is a face standing on a solid wall. The wall's height (`--cz-depth-lift`, 7px) says how far the piece can travel when you press it.
+2. **The press is physical.** Hover lifts the face (`--cz-depth-lift-hover`). A press pushes it down into its wall until only `--cz-depth-press` is left, with a slight squash, like soft plastic under a thumb.
+3. **Soft light from above.** A satin dome on the face, a rim light and a bevel lip (`--cz-shadow-plastic`, `--cz-shadow-specular`, `--cz-shadow-rim`, `--cz-shadow-bevel`). Light always comes from the top.
+4. **Chunky and rounded.** Thick outlines in the palette's own ink (`--cz-outline`, never black), generous radii and big hit areas. Nothing is thin or sharp.
+5. **Springy motion.** Things arrive with a little overshoot (`--cz-motion-ease-bounce`): popovers pop, dialogs bounce in, toasts land.
+
+#### Anatomy
+
+| Face | Solid palette colour with a satin dome |
+|---|---|
+| Edge | A thick outline in the palette's ink |
+| Depth | A solid side wall under every raised piece; fields are sunken wells |
+| Light | From the top: specular, rim light and a bevel lip |
+| Press | Sinks into its wall, with a small squash |
+| Motion | Pop, bounce and wiggle, on an overshooting ease |
+
+##### Use it for
+
+- Games and game HUDs
+- Consumer and kids' apps
+- Dashboards that should feel friendly
+- Anywhere a press should feel satisfying
+
+##### Think twice
+
+- Very dense screens where every row would get a wall: use the flat variants (ghost, outline) or lower --cz-depth-lift
+
+#### Tune it
+
+CSS:
+
+```css
+:root {
+  --cz-depth-lift: 7px;        /* wall height of a raised piece */
+  --cz-depth-lift-hover: 9px;  /* how far it rises on hover */
+  --cz-depth-press: 1px;       /* what is left of the wall when pressed */
+}
+```
+
+### Liquid Glass
+
+Clear glass that floats above your content, after Apple's Liquid Glass. The colour comes from what is behind it.
+
+data-material="glass"
+
+#### Design language
+
+1. **Content first.** Glass floats above the content and lets it show through. Controls are clear capsules; nothing covers more than it has to.
+2. **Two kinds of glass.** Controls are clear glass with a light blur (`--cz-glass-control-filter`). Panels, dialogs, menus and toasts are regular glass: a stronger blur and more of the surface colour (`--cz-glass-board`, 72%), so text on them reads.
+3. **Colour from behind.** Only prominent actions are tinted (`--cz-glass-tint`, 82% of their colour). Everything else takes its colour from the page under it, so glass needs colour or a picture behind it: `cz-glass-backdrop` paints soft pools of the palette's light.
+4. **Edges of light, not ink.** No outlines: a thin bright rim (`--cz-glass-rim`), a sheen at the top and a soft floating shadow (`--cz-glass-float`).
+5. **The press is a drop.** Pressed glass swells (`--cz-glass-press-scale`, 1.06) and brightens, like a drop of water, instead of sinking.
+
+#### Anatomy
+
+| Face | Clear or tinted glass, blurred and saturated |
+|---|---|
+| Edge | A thin bright rim, no outline |
+| Depth | Floats on a soft shadow; fields are clear wells with an inner shadow |
+| Light | A sheen at the top, the backdrop's colour through the glass |
+| Press | Swells and brightens |
+| Motion | The kit's motion, on glass |
+
+##### Use it for
+
+- Over photos, video, maps or a 3D scene
+- Heroes and landing pages
+- HUDs over a game world, AR
+
+##### Think twice
+
+- Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add cz-glass-backdrop or an image
+
+#### Turn it on
 
 ```html
 <html data-material="glass" data-palette="lotus">
@@ -452,24 +547,65 @@ Inside a glass page, `data-material="plastic"` turns one area back to plastic.
 
 Glass reads best over colour or a picture. `cz-glass-backdrop` paints soft palette-coloured light; any image or scene behind works too.
 
-### What changes
+#### Tune it
 
-| Part | Plastic | Glass | Paper |
-|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall |
-| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline |
-| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching |
-| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells |
-| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears |
+CSS:
 
-### 3D, VR & AR (Cozy Spatial)
+```css
+[data-material="glass"] {
+  --cz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));
+  --cz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */
+  --cz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */
+  --cz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);
+  --cz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);
+}
+```
+
+Lower values make the glass clearer but can drop text contrast; run your colours through a contrast check if you change them.
+
+#### 3D, VR & AR (Cozy Spatial)
 
 [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) reads `data-material="glass"` automatically (or accepts a `material="glass"` prop on `SpatialProvider` or any individual `SpatialButton`, `SpatialLabel`, `SpatialPanel` or `SpatialGauge`). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion, and gauges gain a glossy watch-crystal lens — tuned for stereo VR/AR frame rates and automatically falling back to solid surfaces under `prefers-reduced-transparency: reduce`. Try it live in the [Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/) playground.
 
-### Paper (coloured pencil)
+### Paper
 
-Paper draws each component as a sheet of coloured pencil: a clay wall, a crayon fill in slightly different shades, a pencil outline and paper grain. On its own it is a CSS skin: `data-material="paper"` on `<html>` gives the look with gradient stand-ins. Add the painter (`@0xtrou/cozy-ui/paper`) and each component is painted at once. The draw-on animation is opt-in (see Motion below).
+Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.
+
+data-material="paper"
+
+#### Design language
+
+1. **Drawn, not rendered.** Each component is a sheet coloured in pencil: a sketched outline, crayon hatching in the component's own colour, a clay wall under it and the tooth of the paper showing through.
+2. **A hand is never twice the same.** Each piece picks its own pencil, a slightly different hue, pressure and stroke angle, from its place in four co-prime cycles, so neighbours never look alike (`--pp-random`; `--pp-seed` reshuffles).
+3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
+4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
+5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://framework.solo.engineer/cozy-ui/docs/materials/#paper-motion)).
+
+#### Anatomy
+
+| Face | Crayon hatching in the component's colour, paper grain showing |
+|---|---|
+| Edge | A doubled, slightly wobbly pencil outline |
+| Depth | A clay wall under the sheet, hatched where it shows |
+| Light | None: matte, no sheen, no highlight |
+| Press | The drawn block presses to its wall |
+| Motion | Optional: sketched outline, then the colouring, then the label, on twos |
+
+##### Use it for
+
+- Cozy and story games
+- Education and children's apps
+- Journals, onboarding and marketing pages
+- Anywhere warmth matters more than precision
+
+##### Think twice
+
+- Pieces that change size many times a second: a drawing is redrawn once its size settles, so a constantly resizing area keeps the painter busy
+
+#### Turn it on
+
+On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@0xtrou/cozy-ui/paper`) and each component is drawn for real, at once by default.
 
 CSS only:
 
@@ -547,27 +683,24 @@ import { SpatialPaper } from "@0xtrou/cozy-ui/spatial";
 
 `motion` takes the same values as above, and a single object can opt out with `userData.ppMotion = "none"`. Reduced motion turns it off. `active` follows the material by default, so toggling back to plastic or glass restores the solid look.
 
+### Side by side
+
+The same part, in each material:
+
+| Part | Plastic | Glass | Paper |
+|---|---|---|---|
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall |
+| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline |
+| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching |
+| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells |
+| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears |
+
 ### Readable by default
 
 - Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all five palettes, over the page and over the backdrop's colour pools (checked by `pnpm contrast`).
 - Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
-
-### Tune it
-
-CSS:
-
-```css
-[data-material="glass"] {
-  --cz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));
-  --cz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */
-  --cz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */
-  --cz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);
-  --cz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);
-}
-```
-
-Lower values make the glass clearer but can drop text contrast; run your colours through a contrast check if you change them.
 
 - ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
@@ -776,9 +909,32 @@ Docs: https://framework.solo.engineer/cozy-ui/docs/tokens/
 
 ## UI Sound & Theme Packs
 
-Optional procedural Web Audio cues that extend Cozy’s press feel: soft plastic clicks, panel whooshes, rotary detent ticks and drag/drop thuds. Zero audio files to bundle, completely opt-in, with mute, volume and per-cue overrides.
+Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass, Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files, no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
 
 ### Try every cue
+
+### Sound design language
+
+A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+
+| Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
+|---|---|---|---|
+| `press` | A round thock, the pitch dropping a little as it squashes | A drop: a rising bubble and a faint glass ting | A fingertip tap on paper over the desk |
+| `release` | A light tock, springing back up | A smaller, higher drop | A paper flick |
+| `hover` | A tiny soft tick | A tiny crystal glint | A pencil grazing the paper |
+| `tick` | A plastic detent click | A crystal tick | A pencil tick |
+| `panelOpen` | Air, then a springy pop as the board lifts | A breath of air and two glass notes | A page turning |
+| `panelClose` | Air, then the board landing on its wall | Air falling and a lower glass note | A sheet laid down |
+| `drag` | A small pop up | A small drop | A short rustle |
+| `drop` | A thud and a little bounce | Glass set down: a muted knock and a ting | A soft paper thump |
+| `success` | Three toy marimba bars, C E G | Three glass bells, G C E | A pencil tick mark, then the pencil set down |
+| `error` | Two dull, falling bonks | Two muted, low glass knocks | An eraser rubbing back and forth |
+
+- **Plastic** is low and round: a thick shell that thocks as its face sinks into the wall, pops when a board springs up and bounces once when something lands. Nothing is sharp.
+- **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
+- **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
+
+The default pack, `cozy`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
 
 ### Add sound to your app
 
@@ -836,10 +992,13 @@ import { CozySoundProvider, registerSoundPreset } from "@0xtrou/cozy-ui"
   {children}
 </CozySoundProvider>
 
-// Reusable pack for a custom theme pack
+// Reusable pack for a custom theme pack (target: the element that made the sound, when known)
 registerSoundPreset("custom", {
-  press: (ctx, vol) => { /* Web Audio nodes */ },
+  press: (ctx, vol, target) => { /* Web Audio nodes */ },
 })
+
+// Or fix one material for the whole app
+<CozySoundProvider preset="paper">{children}</CozySoundProvider>
 ```
 
 ### Theme pack extension hook
@@ -1611,11 +1770,11 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
   const busy = loading || pending;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (sound && !disabled && !busy && e.button === 0) sfx?.play("press");
+    if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
   };
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (sound && !disabled && !busy && (e.key === "Enter" || e.key === " ")) sfx?.play("press");
+    if (sound && !disabled && !busy && (e.key === "Enter" || e.key === " ")) sfx?.play("press", e.currentTarget);
     onKeyDown?.(e);
   };
   return (
