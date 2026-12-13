@@ -15,6 +15,9 @@ export type PaperEl = HTMLElement & {
   __ppSchedule?: (el: Element) => void;
   __pp?: boolean;
   __ppInit?: { motionCtl: { cancel(el: PaperEl): void; hold(el: PaperEl): void } };
+  __ppArt?: string;   // the drawing it shows (a CSS url(...)), see showArt in painter.ts
+  __ppRule?: { id: string; rule: CSSRule; users: Set<PaperEl> };
+  __ppSheet?: { sheet: CSSStyleSheet; rules: Map<string, { id: string; rule: CSSRule; users: Set<PaperEl> }> };
 };
 
 /** What the painter hands over for one piece: its canvas motion data plus where it sits. */
@@ -44,6 +47,8 @@ export type MotionContext = {
   motionOf(el: Element, cs: CSSStyleDeclaration): PaperMotion;
   pencilOf(el: Element, cs: CSSStyleDeclaration): boolean;
   can(): PaperFeatures;
+  /** Shows a finished drawing (a CSS url(...)) on the piece. Default: the inline --pp-art. */
+  show?(el: PaperEl, art: string): void;
 };
 
 const CHILD_AFTER = 0.8, STAGGER = 90;
@@ -147,20 +152,21 @@ export function makeMotion(parentOf: (el: PaperEl) => PaperEl | null, ctx: Motio
   const held = new Set<PaperEl>();   // hidden (data-pp-wait) before they have a drawing: disconnect() must show them again
   const lastStart = new WeakMap<object, number>();
   let raf = 0;
+  const showArt = (el: PaperEl, art: string) => { if (ctx.show) ctx.show(el, art); else el.style.setProperty("--pp-art", art); };
   const motionWanted = (el: Element) => ctx.motionOf(el, getComputedStyle(el)) !== "none";
   const io = typeof IntersectionObserver === "function" ? new IntersectionObserver((es) => { es.forEach((e) => { (e.target as PaperEl).__ppVis = e.isIntersecting; }); kick(); }, { rootMargin: "0px 0px -6% 0px" }) : null;
   const progress = (el: PaperEl): number => { const a = running.get(el); if (a) return (performance.now() - a.t0) / a.dur; return pending.has(el) || el.hasAttribute("data-pp-wait") ? 0 : 1; };
   const finish = (el: PaperEl) => {
     const a = running.get(el); if (!a) return;
     running.delete(el); clearTimeout(a.timer); a.anims.forEach((x) => x.cancel());
-    el.style.setProperty("--pp-art", a.h.art); el.style.setProperty("--pp-pad", a.h.pad + "px"); el.removeAttribute("data-pp-drawing"); el.style.removeProperty("--pp-dur");
+    showArt(el, a.h.art); el.style.setProperty("--pp-pad", a.h.pad + "px"); el.removeAttribute("data-pp-drawing"); el.style.removeProperty("--pp-dur");
     setTimeout(() => URL.revokeObjectURL(a.url), 100);
   };
   const start = (el: PaperEl, h: PaintHandle, now: number) => {
     pending.delete(el); held.delete(el); el.__ppPending = false;
     const cs = getComputedStyle(el), style = ctx.motionOf(el, cs);
     const speed = (parseFloat(cs.getPropertyValue("--pp-speed")) || 1) * kitMotionScale(cs.getPropertyValue("--cz-motion-base"));   // --pp-speed: 2 = twice as slow (for reviewing motion)
-    const old = h.mode === "redraw" ? /url\("?([^")]+)"?\)/.exec(el.style.getPropertyValue("--pp-art")) : null;   // the old drawing stays under the new one
+    const old = h.mode === "redraw" ? /url\("?([^")]+)"?\)/.exec(el.__ppArt ?? el.style.getPropertyValue("--pp-art")) : null;   // the old drawing stays under the new one
     const dur = durationFor(h.area, h.mode) * speed;
     const url = motionSVG(h, dur, old ? old[1] : null, style === "cartoon", style === "cartoon" && ctx.pencilOf(el, cs));
     el.style.setProperty("--pp-dur", dur + "ms"); el.style.setProperty("--pp-art", `url(${url})`);
@@ -214,7 +220,7 @@ export function makeMotion(parentOf: (el: PaperEl) => PaperEl | null, ctx: Motio
       for (const el of [...running.keys()]) finish(el);
       for (const [el, h] of pending) {
         el.__ppPending = false; releaseKit(el);
-        el.style.setProperty("--pp-art", h.art); el.setAttribute("data-paper-art", ""); el.removeAttribute("data-pp-wait");
+        showArt(el, h.art); el.setAttribute("data-paper-art", ""); el.removeAttribute("data-pp-wait");
       }
       pending.clear();
       for (const el of held) { el.removeAttribute("data-pp-wait"); releaseKit(el); }   // held but never painted: show it, as plain paper CSS

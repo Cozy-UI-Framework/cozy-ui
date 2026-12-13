@@ -20,8 +20,19 @@ export const gauss = (R: () => number): number => (R() + R() + R() + R() - 2) * 
 
 /* ---- colour helpers (everything is [r,g,b] 0-255) ---- */
 let probeCtx: CanvasRenderingContext2D | null = null;
+/** Colours already parsed: the answer depends on the string alone, and a page asks for the same few colours again and again
+ *  (every component reads its surface, outline and wall). Each parse resizes and reads back a canvas, so it is worth keeping. */
+const parsed = new Map<string, RGBA>();
 /** Parse any CSS colour string (computed style output included) through a 1px canvas. Needs the DOM. */
 export function toRGB(css: string): RGBA {
+  const hit = parsed.get(css);
+  if (hit) return [hit[0], hit[1], hit[2], hit[3]];
+  const c = parseColor(css);
+  if (parsed.size >= 512) parsed.clear();
+  parsed.set(css, c);
+  return [c[0], c[1], c[2], c[3]];
+}
+function parseColor(css: string): RGBA {
   if (!probeCtx) probeCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
   probeCtx.canvas.width = probeCtx.canvas.height = 1;
   probeCtx.clearRect(0, 0, 1, 1);

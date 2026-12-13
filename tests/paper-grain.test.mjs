@@ -3,7 +3,7 @@
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MOTION, Paper, Pencil, paintPencil, paintWaxTile, motionFrame } from "../src/paper/grain.ts";
+import { MOTION, Paper, Pencil, paintPencil, paintWaxTile, motionFrame, rankOrder } from "../src/paper/grain.ts";
 
 test("MOTION: fps is 12 (drawn on twos)", () => {
   assert.equal(MOTION.fps, 12);
@@ -33,3 +33,15 @@ test("paintCrayonTile is gone (dropped in the port)", async () => {
   assert.equal("paintCrayonTile" in mod, false);
 });
 // canvas needed: covered by Opus screenshots (paintPencil, paintWaxTile, motionFrame output)
+
+test("rankOrder: the same order as a stable comparison sort (ties in index order, -0 equal to 0, negatives first)", () => {
+  // the grain's ranking was idx.sort((p, q) => t[p] - t[q]); the radix sort that replaced it must give the same grain, bit for bit
+  let seed = 7; const R = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+  for (let trial = 0; trial < 60; trial++) {
+    const n = 1 + Math.floor(R() * 3000), t = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const k = R(); t[i] = k < 0.15 ? 0 : k < 0.25 ? -0 : k < 0.5 ? Math.round((R() - 0.5) * 20) : (R() - 0.5) * 1000; }
+    const want = new Uint32Array(n); for (let i = 0; i < n; i++) want[i] = i;
+    want.sort((p, q) => t[p] - t[q]);
+    assert.deepEqual([...rankOrder(t)], [...want], `trial ${trial}`);
+  }
+});

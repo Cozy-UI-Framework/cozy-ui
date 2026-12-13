@@ -63,9 +63,25 @@ function paperGrain(cells: number[] = [1, 2, 8], weights: number[] = [0.45, 0.4,
   };
   const oct = cells.map(octave), t = new Float32Array(N * N);
   for (let i = 0; i < t.length; i++) { let v = 0; for (let k = 0; k < oct.length; k++) v += oct[k][i] * weights[k]; t[i] = v; }
-  const idx = new Uint32Array(N * N); for (let i = 0; i < idx.length; i++) idx[i] = i; idx.sort((p, q) => t[p] - t[q]);
+  const idx = rankOrder(t);
   const eq = new Float32Array(N * N); for (let i = 0; i < idx.length; i++) eq[idx[i]] = i / (idx.length - 1);
   grainCache.set(key, eq); return eq;
+}
+/** The indices of t in ascending order of value, equal values in index order: the same order as a stable
+ *  `idx.sort((p, q) => t[p] - t[q])`, by a radix sort on the float bits (three passes of 11 bits). The comparison sort
+ *  took ~90 ms for the 512x512 grain, the first time a page turned to paper; this takes ~10 ms. */
+export function rankOrder(t: Float32Array): Uint32Array {
+  const n = t.length, bits = new Uint32Array(t.buffer, t.byteOffset, n), keys = new Uint32Array(n);
+  for (let i = 0; i < n; i++) { const b = bits[i]; keys[i] = b === 0x80000000 ? 0x80000000 : b & 0x80000000 ? ~b >>> 0 : (b | 0x80000000) >>> 0; }   // floats -> unsigned in the same order (-0 = +0)
+  let idx = new Uint32Array(n), tmp = new Uint32Array(n); for (let i = 0; i < n; i++) idx[i] = i;
+  const count = new Uint32Array(2048);
+  for (let shift = 0; shift < 32; shift += 11) {   // least significant digit first; each pass is stable
+    count.fill(0); for (let i = 0; i < n; i++) count[(keys[idx[i]] >>> shift) & 2047]++;
+    for (let b = 0, sum = 0; b < 2048; b++) { const c = count[b]; count[b] = sum; sum += c; }
+    for (let i = 0; i < n; i++) { const v = idx[i]; tmp[count[(keys[v] >>> shift) & 2047]++] = v; }
+    const swap = idx; idx = tmp; tmp = swap;
+  }
+  return idx;
 }
 const smooth = (e0: number, e1: number, x: number): number => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -197,8 +213,8 @@ function hatchShape(paper: Paper, pencil: Pencil, poly: Pt[], R: () => number, {
         const [s, e] = k % 2 ? [b, a] : [a, b];
         for (const t of [0, 0.5, 1]) { const uu = s + (e - s) * t, vb = vv + (t === 0.5 ? bow : 0) + (t - 0.5) * sp * 0.8; pts.push([uu * dx + vb * px, uu * dy + vb * py]); }
       }
-      const cx = (u0 + L / 2) * dx + v * px, cy = (u0 + L / 2) * dy + v * py;
-      pencil.draw(paper, pts, { clip, pressureAt: (t, x, y) => hand(cx, cy) * (0.9 + 0.1 * Math.sin(t * 40 + v)) * (t < 0.04 ? 0.7 + t * 7.5 : 1) * (field ? field(x, y) : 1) });
+      const cx = (u0 + L / 2) * dx + v * px, cy = (u0 + L / 2) * dy + v * py, hc = hand(cx, cy);   // (the same for the whole patch: worked out once, not per stamp)
+      pencil.draw(paper, pts, { clip, pressureAt: (t, x, y) => hc * (0.9 + 0.1 * Math.sin(t * 40 + v)) * (t < 0.04 ? 0.7 + t * 7.5 : 1) * (field ? field(x, y) : 1) });
       v += passes * sp * (0.65 + R() * 0.2);   // patches overlap a little, like a person refilling
     }
   }

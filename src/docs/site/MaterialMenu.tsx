@@ -15,8 +15,10 @@ const MOTIONS = [
 export default function MaterialMenu({ material, setMaterial }: { material: string; setMaterial: (id: string) => void }) {
   const motion = usePaperMotion();
   const hasMotionChoice = !!resolveMaterial(material).motionChoice;
+  // Not modal: a modal menu locks the page (pointer-events and a scroll lock on <body>, a <style> added and taken away) and
+  // undoing that on close made the browser restyle the whole page twice more, on top of the restyle the new look needs.
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <MaterialButton material={material} />
       </DropdownMenuTrigger>

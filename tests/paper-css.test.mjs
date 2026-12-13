@@ -257,11 +257,14 @@ test("the gauge card is a painted paper sheet", () => {
   assert.match(painter, /\.cz-gauge"/, "painter TARGETS lists .cz-gauge");
 });
 
-test("the painter takes data-paper-raw off in the same statement that puts it on (a stuck flag leaves the plastic look showing)", () => {
-  const line = read("../src/paper/painter.ts").split("\n").find((l) => l.includes('setAttribute("data-paper-raw"'));
-  assert.ok(line, "the painter reads the computed style of an undrawn element under data-paper-raw");
-  assert.ok(line.includes('removeAttribute("data-paper-raw")'), "removeAttribute must be on the same line: a trailing // comment would swallow it");
-  assert.doesNotMatch(line.replace(/"[^"]*"/g, ""), /\/\//, "no line comment on that line");
+test("the painter always takes data-paper-raw off again (a stuck flag leaves the plastic look showing)", () => {
+  const painter = read("../src/paper/painter.ts");
+  const lines = painter.split("\n"), at = lines.findIndex((l) => l.includes('setAttribute("data-paper-raw"'));
+  assert.ok(at >= 0, "the painter reads the computed style of an undrawn element under data-paper-raw");
+  // every read is done under the flag, and a finally takes it off whatever happens (a throw included)
+  assert.match(lines[at + 1], /^\s*try \{$/, "the reads under the flag sit in a try");
+  assert.match(painter, /\} finally \{ el\.removeAttribute\("data-paper-raw"\); \}/);
+  assert.equal(painter.split('setAttribute("data-paper-raw"').length, 2, "the flag is put on in one place only");
 });
 
 test("the painter hands canvas memory back and does not redraw a resizing piece every frame", () => {
@@ -274,7 +277,7 @@ test("the painter hands canvas memory back and does not redraw a resizing piece 
   // an accordion opening resized its item on every frame, and each resize was a full repaint
   assert.match(painter, /RESIZE_SETTLE_MS = \d+/);
   assert.match(painter, /e\.target\.hasAttribute\("data-paper-art"\) \? settleThen\(e\.target\) : schedule\(e\.target\)/, "a piece not drawn yet is drawn at once");
-  assert.match(painter, /pe\.__ppSize !== `\$\{pe\.offsetWidth\}x\$\{pe\.offsetHeight\}` && animating\(pe\)\) \{ settleThen\(pe\); continue; \}/, "a drawn piece resizing in an animation is drawn once, at the end");
+  assert.match(painter, /pe\.__ppSize !== `\$\{pe\.offsetWidth\}x\$\{pe\.offsetHeight\}` && animating\(pe\)\) \{ settleThen\(pe\); return null; \}/, "a drawn piece resizing in an animation is drawn once, at the end");
   assert.match(painter, /settling\.forEach\(\(t\) => clearTimeout\(t\)\)/, "dispose clears the pending redraws");
 });
 
@@ -290,14 +293,14 @@ test("the pencil is cheaper: stamps every 2.5 device px, a bounds-free path insi
 
 test("a piece is never left see-through: a failed or empty drawing keeps the CSS look and is tried again", () => {
   const painter = read("../src/paper/painter.ts");
-  assert.match(painter, /if \(url\.length < 64\) \{ clearArt\(el, motionCtl\); setTimeout\(\(\) => el\.__ppSchedule\?\.\(el\), 1500\); return; \}/);
+  assert.match(painter, /if \(url\.length < 64\) return \(\) => \{ clearArt\(el, motionCtl\); setTimeout\(\(\) => el\.__ppSchedule\?\.\(el\), 1500\); \};/);
   assert.match(painter, /const res = paintPencil\(w, h, opts\);[^]*?\} catch \{ url = ""; \}/, "a throwing paint (no canvas memory) is caught");
   assert.match(painter, /const BIG_SHEET = 150000;/, "big sheets (the Pump Station inspector) are drawn at 1x");
 });
 
 test("a drawn piece resizing in an animation (an accordion item opening) is drawn once, at the end", () => {
   const painter = read("../src/paper/painter.ts");
-  assert.ok(painter.includes("pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); continue; }"));
+  assert.ok(painter.includes("pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); return null; }"));
   assert.match(painter, /if \(el\.isConnected && animating\(el\)\) \{ settling\.set\(el, setTimeout\(settle, RESIZE_SETTLE_MS\)\); return; \}/);
 });
 
