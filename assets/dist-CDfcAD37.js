@@ -1,0 +1,1 @@
+import{Ot as e,Tt as t}from"./index-BcA7_XJ0.js";var n=e(t(),1),r=globalThis?.document?n.useLayoutEffect:()=>{};export{r as t};
