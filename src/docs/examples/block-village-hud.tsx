@@ -71,7 +71,7 @@ export default function VillageHud() {
           </Button>
         </div>
       )}
-      {!ready && <span className="cz-motion-pop absolute left-[40%] top-[20%] rounded-full bg-surface px-3 py-1 text-sm" style={{ boxShadow: "0 3px 0 var(--cz-outline)" }}>+120 coins · +8 XP</span>}
+      {!ready && <span className="cz-badge cz-badge--outline cz-motion-pop absolute left-[40%] top-[20%] px-3 py-1 text-sm" style={{ boxShadow: "0 3px 0 var(--cz-outline)" }}>+120 coins · +8 XP</span>}
 
       {/* level-up: pick one of three tear-off calendar sheets */}
       {showPick ? (

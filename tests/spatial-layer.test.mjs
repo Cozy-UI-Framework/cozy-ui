@@ -386,7 +386,7 @@ test("each layer is placed, sized and dismissed as its 2D component is", () => {
   declares(css, '.cz-dialog[data-state="closed"]', "animation: cz-drop-out var(--cz-motion-base) ease-in forwards;");
   declares(css, ".cz-overlay", "animation: cz-fade-in var(--cz-motion-base) ease-out;", "background: var(--cz-overlay);");
   declares(css, '.cz-overlay[data-state="closed"]', "animation: cz-fade-out var(--cz-motion-base) ease-in forwards;");
-  declares(css, '[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out);");
+  declares(css, '[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-toast-in var(--cz-motion-slow) var(--cz-motion-ease-out);");
   declares(css, ".cz-sheet--right[data-state=\"closed\"]", "animation: cz-slide-r-out var(--cz-motion-base) ease-in forwards;");
 });
 

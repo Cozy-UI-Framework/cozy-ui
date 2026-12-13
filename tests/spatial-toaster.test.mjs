@@ -99,8 +99,9 @@ test("the boards of the stack stand where sonner stands them, and show themselve
   assert.deepEqual(toastPlaces({ ...stackOf(), toasts: leaving }, (toast) => (toast.leaving ? 0 : height(toast.id)))[2].expandedOffset, 90, "the gap and the heights before it, the leaver's height gone");
 });
 
-test("the boards come in with the rule's own entrance, and the layer plays it: the toaster names no animation but the spinner's", () => {
-  plastic.declares('[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out)");
+test("the boards come in on the rule's timing, and the layer plays it: the toaster names no animation but the spinner's", () => {
+  // 2D squashes only the width (sonner measures a toast as it mounts); the 3D board has no such measure and pops whole.
+  plastic.declares('[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-toast-in var(--cz-motion-slow) var(--cz-motion-ease-out)");
   const in_ = kitPlays("cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out)");
   assert.equal(in_.durationMs, tokens.motion.slow, "the toast's entrance is timed on --cz-motion-slow, where a popover's is on --cz-motion-base");
   assert.equal(resolveSpatialLayerMotion("toast").enter.durationMs, tokens.motion.slow);
