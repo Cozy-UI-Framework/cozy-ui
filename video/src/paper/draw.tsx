@@ -49,7 +49,7 @@ function Pencil({ color }: { color: string }) {
  */
 export function DrawScope({ phases, speed = 1, children, style, className }: { phases: Phase[]; speed?: number; children: ReactNode; style?: CSSProperties; className?: string }) {
   const ref = useRef<HTMLDivElement>(null), pens = useRef<HTMLDivElement>(null);
-  const cache = useRef(new WeakMap<Element, Map<number, Drawn>>());
+  const cache = useRef(new WeakMap<Element, Map<string, Drawn>>());
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const k = phases.reduce((a, p, i) => (p.at <= f ? i : a), 0);
@@ -63,7 +63,9 @@ export function DrawScope({ phases, speed = 1, children, style, className }: { p
     // measure and draw every piece as it looks in phase j (the attributes are set for the measure and put back)
     const drawnFor = (j: number, el: HTMLElement): Drawn | null => {
       let per = cache.current.get(el); if (!per) cache.current.set(el, (per = new Map()));
-      const hit = per.get(j); if (hit) return hit;
+      // a piece is drawn again when its state or size changes (a toggle turned on, a button pressed)
+      const id = `${j}|${el.className}|${el.getAttribute("data-state")}|${el.offsetWidth}x${el.offsetHeight}`;
+      const hit = per.get(id); if (hit) return hit;
       const pal = root.getAttribute("data-palette"), mat = root.getAttribute("data-material");
       root.setAttribute("data-palette", phases[j].palette ?? "village"); root.setAttribute("data-material", "paper");
       const saved = { art: el.getAttribute("data-paper-art"), wait: el.hasAttribute("data-pp-wait") };
@@ -74,7 +76,7 @@ export function DrawScope({ phases, speed = 1, children, style, className }: { p
       if (!m) return null;
       const res = paintPencil(m.w, m.h, { ...m.opts, timed: true });
       const d: Drawn = { url: `url(${res.canvas.toDataURL("image/png")})`, canvas: res.canvas, motion: res.motion!, pad: res.pad, lift: res.lift, area: m.w * m.h };
-      per.set(j, d); return d;
+      per.set(id, d); return d;
     };
     const lastPaper = (j: number) => { for (let i = j - 1; i >= 0; i--) if ((phases[i].material ?? "paper") === "paper") return i; return -1; };
     const clear = (el: HTMLElement) => {
