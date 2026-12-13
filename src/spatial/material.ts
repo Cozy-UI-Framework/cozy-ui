@@ -12,7 +12,7 @@ import {
 import { easeProgress, SPATIAL_EASINGS } from "./motion";
 import type { Bezier } from "./units";
 
-export type CozySpatialMaterial = "plastic" | "glass";
+export type CozySpatialMaterial = "plastic" | "glass" | "paper";
 /** Kept for the public API: the scheme of the active palette. */
 export type CozySpatialScheme = SpatialScheme;
 
@@ -26,6 +26,8 @@ export type CozySpatialColors = SpatialPalette & {
   reducedTransparency: boolean;
   /** True when translucent Liquid Glass rendering should be active (material === "glass" && !reducedTransparency). */
   isGlass: boolean;
+  /** True when the Paper material is requested: Spatial draws plastic and <SpatialPaper> re-skins it. */
+  isPaper?: boolean;
 };
 
 /** The default palette from tokens.json, used before the --cz-* variables are readable (SSR, no DOM). */
@@ -35,6 +37,7 @@ export const SPATIAL_FALLBACK_COLORS: CozySpatialColors = {
   scheme: SPATIAL_DEFAULT_SCHEME,
   reducedTransparency: false,
   isGlass: false,
+  isPaper: false,
 };
 
 export function prefersReducedMotion(): boolean {
@@ -58,14 +61,18 @@ export function resolveSpatialMaterial(opts: {
   requested: CozySpatialMaterial;
   effective: CozySpatialMaterial;
   isGlass: boolean;
+  isPaper: boolean;
 } {
-  const fromDom: CozySpatialMaterial = opts.domMaterial === "glass" ? "glass" : "plastic";
+  const fromDom: CozySpatialMaterial =
+    opts.domMaterial === "glass" ? "glass" : opts.domMaterial === "paper" ? "paper" : "plastic";
   const requested: CozySpatialMaterial = opts.override ?? opts.contextMaterial ?? fromDom;
   const isGlass = requested === "glass" && !opts.reducedTransparency;
+  const isPaper = requested === "paper";
   return {
     requested,
     effective: isGlass ? "glass" : "plastic",
     isGlass,
+    isPaper,
   };
 }
 

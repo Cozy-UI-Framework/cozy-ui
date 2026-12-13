@@ -202,6 +202,10 @@ export type SpatialTokens = {
     readonly pressSaturate: number;
     readonly boardRadiusExtra: number;
   };
+  readonly paper: {
+    readonly ctaContrast: number;
+    readonly labelFloor: number;
+  };
 };
 
 /** Base tokens as tokens.json defines them. */
@@ -304,6 +308,10 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     pressSaturate: 1.2,
     boardRadiusExtra: 6,
   },
+  paper: {
+    ctaContrast: 6,
+    labelFloor: 5,
+  },
 };
 
 export type SpatialTokenKind = "px" | "ms" | "percent" | "number" | "bezier" | "raw";
@@ -388,4 +396,6 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["glass-press-brightness", "number"],
   ["glass-press-saturate", "number"],
   ["glass-board-radius-extra", "px"],
+  ["paper-cta-contrast", "number"],
+  ["paper-label-floor", "number"],
 ] as const;

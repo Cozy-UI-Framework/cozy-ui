@@ -20,6 +20,7 @@ import {
   XR,
   type CozySpatialMaterial,
 } from "@/spatial";
+import { SpatialPaper } from "@/paper/spatial-paper";
 import { StageLens } from "./stage-lens";
 import { EmulatedQuestSwitch, useXrEmulation, type XrEmulation } from "../xr-emulation";
 
@@ -283,10 +284,12 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
         {/* In a real session a floating board is put down in the world when it opens; on a screen it follows the camera. */}
         <SpatialSessionContext.Provider value={xrState.sessionMode !== "none"}>
           <SpatialArPlacementRig>
+          <SpatialPaper>
           <group ref={cluster} scale={table ? AR_SCALE : 1} position={[0, table ? foot : 0, 0]}>
             {children}
           </group>
             <VrRayHint target={aim} inSession={xrState.sessionMode !== "none"} />
+          </SpatialPaper>
           </SpatialArPlacementRig>
         </SpatialSessionContext.Provider>
         <SpatialOrbitControls target={table ? look : target} cameraPosition={table ? tabletop : camera.position} minDistance={orbit?.minDistance} maxDistance={maxDistance} enabled={orbit?.enabled ?? true} />
@@ -358,7 +361,11 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
 
   React.useEffect(() => setMounted(true), []);
 
-  const options: SpatialDemoToggle[] = [{ id: "glass", label: "Liquid Glass", checked: theme.material === "glass", onChange: (on) => setMaterial(on ? "glass" : "plastic") }, ...toggles];
+  const options: SpatialDemoToggle[] = [
+    { id: "glass", label: "Liquid Glass", checked: theme.material === "glass", onChange: (on) => setMaterial(on ? "glass" : "plastic") },
+    { id: "paper", label: "Paper", checked: theme.material === "paper", onChange: (on) => setMaterial(on ? "paper" : undefined) },
+    ...toggles,
+  ];
   const pressed = options.filter((option) => option.checked).map((option) => option.id);
 
   return (

@@ -51,7 +51,7 @@ export function Hero() {
     <section className="home-hero">
       <div className="home-hero__copy">
         <Link to="/docs/materials" className="home-pill">
-          <Badge variant="primary">New</Badge> Liquid Glass is here, Paper is coming →
+          <Badge variant="primary">New</Badge> Paper is here: every component, drawn in coloured pencil →
         </Link>
         <h1 className="home-title">Cozy UI you can press — in 2D,{" "}3D, VR{" "}&amp;{" "}AR.</h1>
         <p className="home-lead">

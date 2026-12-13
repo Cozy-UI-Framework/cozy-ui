@@ -5,8 +5,10 @@
 // is opened WITHOUT the flag in a Chromium whose native WebXR is off; the "Emulated Quest 3" switch is on by default,
 // Enter WebXR VR starts a session with the scene in view, Exit VR ends it, and the same for AR. It does NOT prove
 // frame rate, optics, multiview or a real GPU (Chromium runs on SwiftShader).
+// XR_MATERIAL=plastic (default) | glass | paper: the material the pages start in (data-material on <html>); when set, it
+// is also in the screenshot file names.
 // XR_NATIVE_XR=1 keeps Chromium's own navigator.xr (no runtime behind it) in part 2 instead of removing it.
-// XR_JOBS (default 4) pages in parallel; XR_ONLY=slug,slug limits part 2; XR_ALL_SHOTS=1 saves a screenshot per page and mode.
+// XR_JOBS (default 4, or 1 with XR_MATERIAL=paper) pages in parallel; XR_ONLY=slug,slug limits part 2; XR_ALL_SHOTS=1 saves a screenshot per page and mode.
 // Usage: pnpm build && pnpm xr [outDir]      (never builds: it needs dist/)
 // Exit: 0 passed, 1 an assertion failed, 2 dist/ is missing. Uses the pre-installed Playwright/Chromium.
 import { createRequire } from "node:module";
@@ -24,8 +26,24 @@ const PORT = Number(process.env.XR_PORT ?? 4181);
 const PAGE = "/cozy-ui/docs/components/spatial-button/";
 const STAGE = '[data-slot="spatial-stage"]';
 const CHROMIUM_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
+const MATERIAL = process.env.XR_MATERIAL ?? "plastic";
+if (!["plastic", "glass", "paper"].includes(MATERIAL)) {
+  console.error(`XR_MATERIAL must be plastic, glass or paper, not "${MATERIAL}".`);
+  process.exit(2);
+}
+// Set only when asked: the pages keep their own material otherwise (plastic by default), and the file names stay as they were.
+const MATERIAL_INIT = process.env.XR_MATERIAL ? MATERIAL : null;
+const MATERIAL_TAG = MATERIAL_INIT ? `-${MATERIAL_INIT}` : "";
+const applyMaterial = (m) => {
+  document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = m; });
+};
 const MIN_COLORS = 150; // blank if fewer distinct colours (4 bits per channel)
-const JOBS = Number(process.env.XR_JOBS ?? 4);
+// Paper's pencil shader costs about 3x plastic per pixel under SwiftShader (2.4 fps against 7.4 on spatial-button), so
+// parallel paper pages starve each other into timeouts; run them one at a time unless XR_JOBS says otherwise.
+const JOBS = Number(process.env.XR_JOBS ?? (MATERIAL === "paper" ? 1 : 4));
+// ...and even alone a big paper page (spatial-data-table: 0.4 fps against plastic's 2) needs longer than plastic's waits for a click
+// to land, so part 2 waits SLOW times as long on paper.
+const SLOW = MATERIAL === "paper" ? 4 : 1;
 const MIN_COLORS_PAGE = 60; // part 2: a one-line breadcrumb on a plain console draws few colours, a blank frame draws one or two
 const MAX_TOP_SHARE = 0.97; // blank if more of the pixels are one colour
 const ALLOWED_ERRORS = [/Offer superseded by a new offerSession call/];
@@ -42,6 +60,7 @@ if (!existsSync(join(root, "dist/index.html"))) {
 }
 const outDir = resolve(process.argv[2] ?? join(root, "xr-shots"));
 mkdirSync(outDir, { recursive: true });
+console.log(`material: ${MATERIAL}${MATERIAL_INIT ? " (set by XR_MATERIAL)" : " (the page default)"}`);
 const files = [];
 const watchdog = setTimeout(() => {
   console.error("xr check timed out after 900 s");
@@ -101,7 +120,9 @@ async function blankCheck(page, buffer) {
 async function checkPage(browser, { name, path, stage }) {
   const problems = [];
   const context = await browser.newContext({ viewport: { width: 900, height: 650 } });
+  if (MATERIAL_INIT) await context.addInitScript(applyMaterial, MATERIAL_INIT);
   const page = await context.newPage();
+  page.setDefaultTimeout(30000 * SLOW);
   const errors = [];
   const emulatorRequests = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -116,7 +137,7 @@ async function checkPage(browser, { name, path, stage }) {
   const fail = (m) => problems.push(m);
   try {
     await page.goto(`http://localhost:${PORT}${path}`, { waitUntil: "networkidle", timeout: 60000 });
-    await page.locator(`${stage} canvas`).first().waitFor({ timeout: 45000 });
+    await page.locator(`${stage} canvas`).first().waitFor({ timeout: 45000 * SLOW });
     await page.waitForTimeout(1000);
     const toggle = page.getByRole("switch", { name: "Emulated Quest 3" }).first();
     if ((await toggle.getAttribute("aria-checked")) !== "true") fail("the Emulated Quest 3 switch is not on by default");
@@ -127,16 +148,16 @@ async function checkPage(browser, { name, path, stage }) {
       else await page.getByRole("button", { name: label, exact: true }).first().click();
       await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().click();
       try {
-        await page.getByRole("button", { name: `Exit ${label}` }).first().waitFor({ timeout: 30000 });
+        await page.getByRole("button", { name: `Exit ${label}` }).first().waitFor({ timeout: 30000 * SLOW });
       } catch {
         fail(`${mode} session did not start`);
         break;
       }
       await page.waitForTimeout(1000);
       if (!(await page.locator('[data-slot="xr-emulated-badge"]').count())) fail(`${mode}: no "Emulated Quest 3 session" badge`);
-      const buffer = await page.locator(stage).first().screenshot({ timeout: 20000 });
+      const buffer = await page.locator(stage).first().screenshot({ timeout: 20000 * SLOW });
       if (process.env.XR_ALL_SHOTS) {
-        const file = join(outDir, `${name}-${label.toLowerCase()}.png`);
+        const file = join(outDir, `${name}${MATERIAL_TAG}-${label.toLowerCase()}.png`);
         await page.locator(stage).first().screenshot({ path: file });
         files.push(file);
       }
@@ -144,7 +165,7 @@ async function checkPage(browser, { name, path, stage }) {
       if (colors < MIN_COLORS_PAGE || topShare > MAX_TOP_SHARE) fail(`${mode}: the scene is not in view (colors ${colors}, top share ${topShare.toFixed(3)})`);
       await page.getByRole("button", { name: `Exit ${label} session` }).click(); // the bar above the emulator's page-wide layer
       try {
-        await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().waitFor({ timeout: 15000 });
+        await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().waitFor({ timeout: 15000 * SLOW });
       } catch {
         fail(`${mode} session did not end`);
         break;
@@ -182,6 +203,7 @@ try {
   const threeCopies = [];
   const emulatorChunks = [];
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  if (MATERIAL_INIT) await page.addInitScript(applyMaterial, MATERIAL_INIT);
   page.on("pageerror", (e) => pageErrors.push(e.message));
   page.on("console", (m) => {
     const text = m.text();
@@ -194,7 +216,7 @@ try {
 
   /** Screenshot of the stage, then whether it is blank, decoded in the page (no image library). */
   async function shot(name) {
-    const file = join(outDir, name + ".png");
+    const file = join(outDir, name + MATERIAL_TAG + ".png");
     const buffer = await page.locator(STAGE).screenshot({ path: file });
     files.push(file);
     const { colors, topShare } = await page.evaluate(async (b64) => {

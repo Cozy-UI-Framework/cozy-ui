@@ -9,9 +9,9 @@ test("materials have unique ids and known data-material values", () => {
   for (const m of MATERIALS) assert.ok(["plastic", "glass", "paper"].includes(m.attr), m.id);
 });
 
-test("the default material is ready, and Original and Liquid Glass are live", () => {
+test("the default material is ready, and Original, Liquid Glass and Paper are live", () => {
   assert.ok(readyMaterials().some((m) => m.id === DEFAULT_MATERIAL));
-  for (const id of ["plastic", "glass"]) assert.equal(MATERIALS.find((m) => m.id === id)?.status, "ready");
+  for (const id of ["plastic", "glass", "paper"]) assert.equal(MATERIALS.find((m) => m.id === id)?.status, "ready", id);
 });
 
 test("ready and soon partition the list", () => {
@@ -19,7 +19,7 @@ test("ready and soon partition the list", () => {
 });
 
 test("one entry turns a soon material on", () => {
-  const list = MATERIALS.map((m) => (m.id === "paper" ? { ...m, status: "ready" } : m));
-  assert.equal(soonMaterials(list).length, 0);
-  assert.ok(readyMaterials(list).some((m) => m.id === "paper"));
+  const soon = { ...MATERIALS[0], id: "future", status: "soon" };
+  assert.equal(soonMaterials([soon]).length, 1);
+  assert.equal(readyMaterials([{ ...soon, status: "ready" }]).length, 1);
 });

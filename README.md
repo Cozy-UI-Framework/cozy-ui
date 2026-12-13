@@ -222,6 +222,18 @@ No attribute: Village by day, Lantern at night (follows the system). [Palettes](
 
 **Build 2D, 3D, VR & AR game and simulation UI.** Pair 2D HUD screens (`GameShell`, `Inventory`, `ItemCard`, `GameMap`, `Shop`, `SkillTree`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`) and procedural Web Audio sound (`CozySoundProvider`) with in-world 3D controls from [`@0xtrou/cozy-ui/spatial`](https://framework.solo.engineer/cozy-ui/docs/spatial/). Start with the [Game Kit guide](https://framework.solo.engineer/cozy-ui/docs/game-ui/), [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).
 
+**Paper, the coloured-pencil look.** Add `data-material="paper"` to the page or a section for a pencil sketch in CSS alone. For the drawn-on effect, paint it with the opt-in painter from `@0xtrou/cozy-ui/paper`. Motion is on by default: `data-pp-motion="none"` turns it off. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
+
+```tsx
+import "@0xtrou/cozy-ui/paper.css";   // with styles.css; cozy.css already includes Paper
+import { usePaperPencil } from "@0xtrou/cozy-ui/paper";
+
+function App() {
+  usePaperPencil();   // paints every component under data-material="paper"
+  return <main data-material="paper">…</main>;
+}
+```
+
 **Go Liquid Glass.** Add `data-material="glass"` to the page or a section. Following Apple's guidance, the layer that floats over content (buttons, tabs, toggles, menus, dialogs, sheets) turns into clear glass capsules and boards, while cards and inputs keep the cozy plastic. Text passes WCAG AA in every palette, and glass turns solid under `prefers-reduced-transparency`. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
 
 **Keep bundles small.** Each component is its own ES module, so you ship only what you import. A Button-only app adds about 11 KB gzip. Import one directly if you like: `import { Button } from "@0xtrou/cozy-ui/button"`.

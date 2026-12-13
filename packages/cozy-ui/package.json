@@ -1,7 +1,7 @@
 {
   "name": "@0xtrou/cozy-ui",
   "version": "0.12.0",
-  "description": "Cozy 2D, 3D, VR & AR React components: tactile toy-like controls with a plastic face, solid wall and soft shadow, five palettes, Liquid Glass, procedural Web Audio UI sound, a full data table, simulation controls (knob, gauge, status indicator, time-series chart), a built-in Game Kit (GameShell, inventory, item cards, world map, minimap, shop, perks, skill tree, quests, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders, leaderboard), and Cozy Spatial (@0xtrou/cozy-ui/spatial) for 3D, VR and AR on React Three Fiber + WebXR.",
+  "description": "Cozy 2D, 3D, VR & AR React components: tactile toy-like controls with a plastic face, solid wall and soft shadow, five palettes, Liquid Glass, Paper (coloured pencil, opt-in painter), procedural Web Audio UI sound, a full data table, simulation controls (knob, gauge, status indicator, time-series chart), a built-in Game Kit (GameShell, inventory, item cards, world map, minimap, shop, perks, skill tree, quests, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders, leaderboard), and Cozy Spatial (@0xtrou/cozy-ui/spatial) for 3D, VR and AR on React Three Fiber + WebXR.",
   "license": "MIT",
   "author": "0xtrou",
   "homepage": "https://framework.solo.engineer/cozy-ui/",
@@ -27,6 +27,7 @@
     "ar",
     "webxr",
     "spatial-ui",
+    "paper",
     "react-three-fiber",
     "cozy",
     "game-ui",
@@ -66,6 +67,7 @@
     },
     "./styles.css": "./dist/styles.css",
     "./cozy.css": "./dist/cozy.css",
+    "./paper.css": "./dist/paper.css",
     "./fonts.css": "./dist/fonts.css",
     "./tokens.json": "./dist/tokens.json",
     "./utils": {
@@ -75,6 +77,10 @@
     "./spatial": {
       "types": "./dist/types/spatial/index.d.ts",
       "import": "./dist/spatial/index.js"
+    },
+    "./paper": {
+      "types": "./dist/types/paper/index.d.ts",
+      "import": "./dist/paper/index.js"
     },
     "./*": {
       "types": "./dist/types/components/ui/*.d.ts",

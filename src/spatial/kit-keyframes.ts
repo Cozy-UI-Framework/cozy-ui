@@ -98,7 +98,7 @@ export function kitAnimation(animation: string, options: SpatialAnimationOptions
   const name = animation.split(/\s/)[0];
   const found = Object.hasOwn(KIT_KEYFRAMES, name) ? KIT_KEYFRAMES[name] : undefined;
   if (!found) throw new Error(`Cozy Spatial: "${name}" is not an @keyframes of the kit (${animation})`);
-  const keyframes = typeof found === "string" ? found : found[options.material ?? "plastic"];
+  const keyframes = typeof found === "string" ? found : found[options.material === "glass" ? "glass" : "plastic"] /* paper draws the plastic keyframes; <SpatialPaper> re-skins them */;
   if (options.delayMs === undefined) {
     const by = `${options.material ?? "plastic"}\n${animation}`;
     let read = cache.get(tokens)?.get(by);

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, SITE, SPATIAL_COMPONENTS } from "./content";
 import { StageLoading } from "./site/StageLoading";
+import { PaperRuntime } from "./site/PaperRuntime";
 
 // One chunk per page: a visitor downloads the shell plus the page they open.
 const ComponentPage = lazy(() => import("./pages/ComponentPage").then((m) => ({ default: m.ComponentPage })));
@@ -102,6 +103,7 @@ function Shell() {
   return (
     <>
       <LazyToaster />
+      <PaperRuntime />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="site-shell">
         <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} />

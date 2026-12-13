@@ -81,6 +81,18 @@ Docs and live demos: **https://framework.solo.engineer/cozy-ui/**
 
 **Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
 
+**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@0xtrou/cozy-ui/paper` (motion is on by default; `data-pp-motion="none"` turns it off).
+
+```tsx
+import "@0xtrou/cozy-ui/paper.css";   // with styles.css; cozy.css already includes Paper
+import { usePaperPencil } from "@0xtrou/cozy-ui/paper";
+
+function App() {
+  usePaperPencil();   // paints every component under data-material="paper"
+  return <main data-material="paper">…</main>;
+}
+```
+
 ## Cozy Spatial (3D, VR & AR)
 
 Mount tactile Cozy controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@0xtrou/cozy-ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. See [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).

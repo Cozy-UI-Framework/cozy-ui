@@ -1,8 +1,9 @@
 // Turns src/tokens/tokens.json into CSS and TypeScript:
 //   src/styles/tokens.css   — base tokens, every palette, shadcn variable bridge (imported by the docs)
-//   public/r/cozy.css       — tokens.css + components.css + glass.css in one file (what users copy or install)
+//   public/r/cozy.css       — tokens.css + components.css + glass.css + paper.css in one file (what users copy or install)
+//   public/r/paper-tex/     — the Paper crayon tiles, beside cozy.css so paper.css's relative url("./paper-tex/…") resolve
 //   src/spatial/tokens.ts   — the same tokens as typed defaults for Cozy Spatial (3D/AR/VR)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadTokens, renderSpatialTokens } from "./tokens.mjs";
@@ -63,8 +64,10 @@ out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
-const components = readFileSync(join(root, "src/styles/components.css"), "utf8") + "\n" + readFileSync(join(root, "src/styles/glass.css"), "utf8");
+const components = ["components.css", "glass.css", "paper.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
 writeFileSync(join(root, "public/r/cozy.css"), `${css}\n${components}`);
+// Paper's crayon tiles: cozy.css points at ./paper-tex/*.png, so the folder ships next to it.
+cpSync(join(root, "src/styles/paper-tex"), join(root, "public/r/paper-tex"), { recursive: true });
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));
 console.log(`tokens: ${names.length} palettes -> src/styles/tokens.css, public/r/cozy.css, src/spatial/tokens.ts`);

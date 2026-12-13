@@ -1,0 +1,184 @@
+// The Paper stylesheet (src/styles/paper.css) against the rules the kit lives by: every component rule sits in the
+// paper scope, the look draws only in --cz-* colours and the kit's own motion properties, the per-palette pencil
+// outline is the token mix (Cozy Spatial reads it as hex), every glass component is drawn in Paper or listed as
+// plastic with paper tokens, and the painter's contract hooks exist. Dependency-free: plain readFileSync, and
+// kit-css.mjs for the sheet reader.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { paper, glass } from "./kit-css.mjs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const tokens = JSON.parse(read("../src/tokens/tokens.json"));
+
+/** Comments removed: a word in a comment is no rule and no colour. */
+const bare = paper.text.replace(/\/\*[^]*?\*\//g, " ");
+const glassBare = glass.text.replace(/\/\*[^]*?\*\//g, " ");
+
+const SCOPE = '@scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"])';
+
+/**
+ * Glass component classes: every `.cz-…` name the glass sheet writes, modifiers included. A kit class that is
+ * only a modifier (`.cz-badge--info`) is drawn by its block, so the block counts.
+ */
+const glassClasses = [...new Set([...glassBare.matchAll(/\.cz-[a-z0-9_-]+/g)].map((m) => m[0]))].sort();
+
+/**
+ * Glass classes that Paper does not draw, each with the reason it has no paper surface of its own. A name listed
+ * here must be a glass class, and must not be drawn by paper.css (the test fails when a listed name gains a rule).
+ */
+const PLASTIC_WITH_PAPER_TOKENS = {
+  ".cz-breadcrumb__link": "text link, no surface of its own",
+  ".cz-craft__time": "time readout text on a drawn bench",
+  ".cz-cal__day": "day number inside a drawn calendar cell",
+  ".cz-calendar__day": "day number inside a drawn calendar cell",
+  ".cz-dialogue__key": "key hint text on a drawn choice",
+  ".cz-gallery": "grid container; its cards are drawn",
+  ".cz-gamemenu__overlay": "dimming scrim over the page",
+  ".cz-gamemenu__value": "value text inside a drawn row",
+  ".cz-gameshell__overlay": "dimming scrim over the page",
+  ".cz-glass-backdrop": "backdrop scrim",
+  ".cz-overlay": "dimming scrim",
+  ".cz-reward__overlay": "scrim over a drawn reward tile",
+  ".cz-reward__amount": "amount text on a drawn reward tile",
+  ".cz-ach__pts": "score text inside a drawn achievement",
+  ".cz-quests__giver": "giver name text inside a drawn quest row",
+  ".cz-shop__state": "state text on a drawn shop item",
+  ".cz-inventory__cap": "capacity readout text",
+  ".cz-iteminfo__stats": "stat text inside a drawn item sheet",
+  ".cz-map": "map container; its panels, chips and clusters are drawn",
+  ".cz-map__chip-icon": "icon only",
+  ".cz-map__panel-icon": "icon only",
+  ".cz-map__results-icon": "icon only",
+  ".cz-minimap__arrow-icon": "icon only",
+  ".cz-map__region-name": "label text on the map",
+  ".cz-minimap__region": "map region outline, no surface of its own",
+  ".cz-minimap__view": "viewport frame line on the minimap",
+  ".cz-plot__grid": "grid lines on the plot",
+  ".cz-plot__ring": "ring line on the plot",
+  ".cz-popover__arrow": "arrow of a drawn popover",
+  ".cz-tooltip__arrow": "arrow of a drawn tooltip",
+  ".cz-separator": "hairline rule, no surface",
+};
+
+/** Glass classes paper.css mentions as a selector, a whole class name (`.cz-badge` is not `.cz-badge--info`). */
+const drawn = (cls) => new RegExp(`${cls.replace(/-/g, "\\-")}(?![\\w-])`).test(bare);
+
+test("every component rule is inside the paper scope, and the scope is written once", () => {
+  assert.equal(bare.split(SCOPE).length - 1, 1, "the paper scope must be written exactly once");
+  const start = bare.indexOf(SCOPE);
+  const end = bare.indexOf("[data-material=\"paper\"] .cz-crayon");
+  assert.ok(start > 0 && end > start, "the scoped block comes before the opt-in crayon rule");
+  // A component rule starts with its .cz- class (or :is(.cz-…)) and no [data-material] prefix: outside the scope it would leak to plastic and glass.
+  const outside = bare.slice(end);
+  const leaks = outside.match(/(^|[{};])\s*(\.cz-|:is\(\.cz-|:where\(\.cz-)[^{]*\{/g) ?? [];
+  assert.deepEqual(leaks, [], "a component rule outside the paper scope leaks into plastic and glass");
+  assert.ok(bare.slice(start, end).includes(".cz-button:where(:not(.cz-button--ghost))"), "the button rule is in the scoped block");
+});
+
+test("no animation, and every transition lists only the allowed properties", () => {
+  assert.doesNotMatch(bare, /(^|[;{\s])animation(-name)?\s*:/, "paper.css plays no animation: the kit's own motion stays");
+  const allowed = new Set(["translate", "scale", "rotate", "opacity", "box-shadow", "filter", "background", "color", "border-color", "visibility", "none"]);
+  for (const [, value] of bare.matchAll(/(?:^|[;{\s])transition(?:-property)?:\s*([^;}]+)/g)) {
+    for (const part of value.split(",")) {
+      const first = part.trim().split(/\s+/)[0];
+      assert.ok(allowed.has(first), `transition lists "${first}" (allowed: ${[...allowed].join(", ")})`);
+    }
+  }
+});
+
+test("colour: only the --cz-* tokens, the kit's warm shadow tints and the pencil outline hex", () => {
+  const colourText = bare
+    .replace(/:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
+    .replace(/--cz-outline:\s*#[0-9A-Fa-f]{6};/g, "")      // the five static pencil outlines (checked against tokens below)
+    .replace(/rgb\(255 255 255(?: \/ [\d.]+)?\)/g, "")     // white at any alpha
+    .replace(/rgb\(120 (?:40|60) 60 \/ [\d.]+\)/g, "")      // the warm shadow tint of the prototype
+    .replace(/url\("[^"]*"\)/g, "");                        // the crayon tiles and the wobble filters
+  assert.doesNotMatch(colourText, /#[0-9A-Fa-f]{3,8}\b/, "a hex colour in paper.css outside the allowed literals");
+  assert.doesNotMatch(colourText, /\b(rgb|rgba|hsl|hsla)\(/, "an rgb()/hsl() colour in paper.css outside the allowed literals");
+  assert.doesNotMatch(colourText, /\b(white|black)\b/, "a named colour in paper.css");
+});
+
+test("the static pencil outline per palette is the token mix: outline-soft 80% + surface-wall 20%", () => {
+  const hexOf = (value) => value.replace("#", "").match(/../g).map((h) => parseInt(h, 16));
+  const mix = (a, b) => a.map((v, i) => Math.round(v * 0.8 + b[i] * 0.2).toString(16).padStart(2, "0")).join("").toUpperCase();
+  for (const [name, palette] of Object.entries(tokens.palettes)) {
+    const expected = "#" + mix(hexOf(palette.colors["outline-soft"]), hexOf(palette.colors["surface-wall"]));
+    const line = bare.split("\n").find((l) => l.includes(`[data-palette="${name}"]`) && l.includes("--cz-outline:"));
+    assert.ok(line, `paper.css has no static --cz-outline for palette "${name}"`);
+    const actual = line.match(/--cz-outline:\s*(#[0-9A-Fa-f]{6});/)[1].toUpperCase();
+    assert.equal(actual, expected, `${name}: static outline ${actual} drifted from the token mix ${expected}`);
+  }
+});
+
+test("coverage: every glass component class is drawn in Paper or listed as plastic with paper tokens", () => {
+  for (const [cls, reason] of Object.entries(PLASTIC_WITH_PAPER_TOKENS)) {
+    assert.ok(glassClasses.includes(cls), `${cls} is listed as plastic but glass.css has no such class`);
+    assert.ok(reason.length > 0, `${cls} needs a reason`);
+    assert.ok(!drawn(cls), `${cls} is listed as plastic but paper.css now draws it: remove it from the list`);
+  }
+  const missing = glassClasses.filter((cls) => {
+    if (drawn(cls) || cls in PLASTIC_WITH_PAPER_TOKENS) return false;
+    const [block] = cls.split(/--/);
+    return !(cls.includes("--") && block !== cls && drawn(block));   // a modifier of a drawn block is drawn with it
+  });
+  assert.deepEqual(missing, [], "glass classes with no paper rule and no plastic entry");
+});
+
+test("the painter's contract: the art hook, the wait state, the motion property and its reduced-motion rule", () => {
+  assert.match(bare, /\[data-paper-art\]/, "[data-paper-art] must exist");
+  assert.match(bare, /\[data-pp-wait\]/, "[data-pp-wait] must exist");
+  assert.match(bare, /@property --pp-c\b/, "@property --pp-c must exist");
+  assert.match(bare, /@media \(prefers-reduced-motion: reduce\) \{ \[data-material="paper"\] \[data-pp-wait\] \{ visibility: visible; \} \}/, "the reduced-motion rule for [data-pp-wait] must exist");
+});
+
+test("the crayon tiles: four relative references, each file shipped in src/styles/paper-tex", () => {
+  for (const kind of ["light", "dark", "fine", "hatch"]) {
+    assert.ok(bare.includes(`url("./paper-tex/crayon-${kind}.png")`), `paper.css must point --cz-crayon-${kind} at ./paper-tex/crayon-${kind}.png`);
+    assert.ok(existsSync(new URL(`../src/styles/paper-tex/crayon-${kind}.png`, import.meta.url)), `crayon-${kind}.png is missing`);
+  }
+});
+
+test("the stylesheet is wired: index.css imports it after glass, the package ships it as its own paper.css", () => {
+  for (const [file, glassLine, paperLine] of [
+    ["../src/styles/index.css", '@import "./glass.css";', '@import "./paper.css";'],
+  ]) {
+    const text = read(file);
+    assert.ok(text.includes(paperLine), `${file} must import paper.css`);
+    assert.ok(text.indexOf(paperLine) > text.indexOf(glassLine), `${file} must import paper.css after glass.css`);
+  }
+  // lib.css feeds the npm styles.css, where Vite library mode would inline the tiles as base64: Paper ships apart
+  assert.ok(!read("../src/lib.css").includes("paper.css"), "lib.css must not import paper.css (dist/paper.css is opt-in)");
+  assert.match(read("../scripts/pack-assets.mjs"), /paper\.css/, "pack-assets.mjs must ship dist/paper.css");
+  assert.equal(JSON.parse(read("../packages/cozy-ui/package.json")).exports["./paper.css"], "./dist/paper.css");
+  const build = read("../scripts/build-tokens.mjs");
+  assert.match(build, /paper\.css/, "build-tokens.mjs must concatenate paper.css into cozy.css");
+  assert.match(build, /paper-tex/, "build-tokens.mjs must copy the crayon tiles next to cozy.css");
+});
+
+test("dark palettes: paper does not touch --cz-text-muted (the dark sheet makes a lift unnecessary, and it would leak into nested plastic and glass)", () => {
+  assert.doesNotMatch(bare, /--cz-text-muted\s*:/);
+});
+
+test("nested plastic and glass get the kit's own tokens back (paper's inherit otherwise)", () => {
+  const tokensCss = read("../src/styles/tokens.css").replace(/\/\*[^]*?\*\//g, " ");
+  const rootBlock = tokensCss.slice(tokensCss.indexOf(":root {"), tokensCss.indexOf("}", tokensCss.indexOf(":root {")));
+  const decl = (text, name) => new RegExp(`${name}:\\s*([^;]+);`).exec(text)?.[1].trim();
+  const nested = /:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\]\)\) \{([^}]*)\}/.exec(bare);
+  assert.ok(nested, "paper.css needs the nested plastic/glass restore rule");
+  // every token the paper block sets on the paper element is written again for nested material
+  const paperBlock = /\[data-material="paper"\]:not\(#_\) \{([^}]*)\}/.exec(bare)[1];
+  const set = [...paperBlock.matchAll(/(--cz-(?:depth-lift(?:-hover)?|shadow-\w+|outline)):/g)].map((m) => m[1]);
+  assert.ok(set.includes("--cz-shadow-specular") && set.includes("--cz-depth-lift") && set.includes("--cz-outline"), "the test must see the leaking tokens");
+  for (const name of set) assert.ok(decl(nested[1], name), `${name} leaks from paper into nested plastic/glass and is not restored`);
+  // ... with the values tokens.css gives them
+  for (const name of set.filter((n) => n !== "--cz-outline")) assert.equal(decl(nested[1], name), decl(rootBlock, name), `${name} restore drifted from tokens.css`);
+  // the rule must not outrank an element's own palette/material rule: zero specificity, so it only beats the inherited value
+  assert.ok(bare.includes(":where([data-material=\"paper\"] :is("), "the restore is wrapped in :where");
+  // per-palette outline = tokens.json's own outline
+  for (const [name, palette] of Object.entries(tokens.palettes)) {
+    const line = bare.split("\n").find((l) => l.startsWith(":where(") && l.includes(`[data-palette="${name}"]`));
+    assert.ok(line, `no nested restore for palette "${name}"`);
+    assert.equal(decl(line, "--cz-outline").toUpperCase(), palette.colors.outline.toUpperCase(), `${name}: nested outline drifted from tokens.json`);
+  }
+});

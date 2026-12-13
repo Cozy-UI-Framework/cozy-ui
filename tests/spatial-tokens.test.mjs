@@ -62,9 +62,9 @@ test("the spatial fallback palette is the default palette of tokens.json, not a 
   assert.equal(name, "village");
   assert.deepEqual(SPATIAL_DEFAULT_PALETTE, Object.fromEntries(Object.entries(palette.colors).map(([k, v]) => [camel(k), v])));
   assert.equal(SPATIAL_DEFAULT_SCHEME, palette.scheme);
-  const { material, scheme, reducedTransparency, isGlass, ...roles } = SPATIAL_FALLBACK_COLORS;
+  const { material, scheme, reducedTransparency, isGlass, isPaper, ...roles } = SPATIAL_FALLBACK_COLORS;
   assert.deepEqual(roles, SPATIAL_DEFAULT_PALETTE);
-  assert.deepEqual({ material, scheme, reducedTransparency, isGlass }, { material: "plastic", scheme: "light", reducedTransparency: false, isGlass: false });
+  assert.deepEqual({ material, scheme, reducedTransparency, isGlass, isPaper }, { material: "plastic", scheme: "light", reducedTransparency: false, isGlass: false, isPaper: false });
 });
 
 test("the modules the PR workflow loads without node_modules import nothing but each other", () => {

@@ -230,7 +230,7 @@ full.push(`## Installation
 
 ### Every path
 
-Give the page the kit's look: \`body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }\`. Palettes: \`<html data-palette="village|meadow|lotus|river|lantern">\`. Liquid Glass: \`data-material="glass"\`.
+Give the page the kit's look: \`body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }\`. Palettes: \`<html data-palette="village|meadow|lotus|river|lantern">\`. Liquid Glass: \`data-material="glass"\`. Paper: \`data-material="paper"\`.
 
 ### Agent install prompt
 
@@ -327,7 +327,7 @@ Quick install:
 - npm (React 18 or 19, no Tailwind needed): \`npm install @0xtrou/cozy-ui\`, then in the root entry file \`import "@0xtrou/cozy-ui/fonts.css"\` and \`import "@0xtrou/cozy-ui/styles.css"\` (on Tailwind CSS v4 import \`@0xtrou/cozy-ui/cozy.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, CozySoundProvider } from "@0xtrou/cozy-ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@0xtrou/cozy-ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
 - shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @fontsource/nunito\`, then in the global CSS after the shadcn variables: \`@import "@fontsource/nunito/400.css"; @import "@fontsource/nunito/200.css"; @import "./styles/cozy.css";\`.
 - CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />\`, then classes such as \`cz-button cz-button--reward\`.
-- Palettes: \`<html data-palette="village|meadow|lotus|river|lantern">\`. Liquid Glass: \`data-material="glass"\` on the page or a section.
+- Palettes: \`<html data-palette="village|meadow|lotus|river|lantern">\`. Liquid Glass: \`data-material="glass"\` on the page or a section. Paper: \`data-material="paper"\`.
 - MCP server: \`claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp\`, or \`{ "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }\` in other clients.
 
 ## Agent install prompt

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Canvas } from "@react-three/fiber";
+import { SpatialPaper } from "@/paper/spatial-paper";
 import type { GaugeZone } from "@/components/ui/gauge";
 import {
   SpatialArPlacementRig,
@@ -332,6 +333,8 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
 
       <XR store={store}>
         <SpatialSessionOrigin session={xrState.sessionMode} />
+        {/* Paper re-skins the station when the material is paper; otherwise it renders its children as they are */}
+        <SpatialPaper>
         {/* Cozy workshop floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
           <circleGeometry args={[6, 48]} />
@@ -349,6 +352,7 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
           spatialPanelOpen={props.spatialPanelOpen}
           onSpatialPanelClose={props.onSpatialPanelClose}
         />
+        </SpatialPaper>
 
         <SpatialOrbitControls
           target={[0, 0.72, 0]}

@@ -79,6 +79,8 @@
   --cz-glass-press-brightness: 1.12;
   --cz-glass-press-saturate: 1.2;
   --cz-glass-board-radius-extra: 6px; /* added to --cz-radius-lg on glass cards */
+  --cz-paper-cta-contrast: 6; /* label on a pencilled CTA: WCAG ratio the painter solves for (AA is 4.5, specks lighten the face) */
+  --cz-paper-label-floor: 5; /* 3D: no texel under a label gets worse than this ratio */
   --radius: var(--cz-radius-md);
 }
 

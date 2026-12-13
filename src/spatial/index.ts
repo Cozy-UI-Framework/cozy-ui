@@ -365,3 +365,7 @@ export * from "./components/spatial-camera-path";
 
 export { SpatialText, useSpatialMeasure } from "./text";
 export type { SpatialTextProps, SpatialTextAnchor } from "./text";
+
+// Paper for Cozy Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
+export { SpatialPaper, paperifyMaterial } from "../paper/spatial-paper";
+export type { SpatialPaperProps } from "../paper/spatial-paper";

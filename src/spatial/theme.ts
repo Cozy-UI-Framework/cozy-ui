@@ -52,7 +52,8 @@ function readCssColor(style: CSSStyleDeclaration, name: string, fallback: string
 function readDomMaterial(el?: Element | null): CozySpatialMaterial {
   if (typeof document === "undefined") return "plastic";
   const scoped = el?.closest?.("[data-material]");
-  return (scoped ?? document.documentElement).getAttribute("data-material") === "glass" ? "glass" : "plastic";
+  const attr = (scoped ?? document.documentElement).getAttribute("data-material");
+  return attr === "glass" ? "glass" : attr === "paper" ? "paper" : "plastic";
 }
 
 function readScheme(style: CSSStyleDeclaration): CozySpatialScheme {
@@ -112,7 +113,7 @@ function withMaterial(
     reducedTransparency: palette.reducedTransparency,
   });
   const { domMaterial, ...colors } = palette;
-  return { ...colors, material: resolved.requested, isGlass: resolved.isGlass };
+  return { ...colors, material: resolved.requested, isGlass: resolved.isGlass, isPaper: resolved.isPaper };
 }
 
 /** The palette roles, scheme and material as <html> (or `el`) defines them right now. */

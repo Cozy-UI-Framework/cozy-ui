@@ -18,6 +18,8 @@ import { TimeSeriesChart, type TimeSeries } from "@/components/ui/time-series-ch
 import { SpatialA11yMirror, SpatialProvider, useSpatialContext } from "@/spatial/input";
 import { useCozySpatialColors, type CozySpatialMaterial } from "@/spatial/theme";
 import { EmulatedQuestSwitch, useXrEmulation } from "../xr-emulation";
+
+const MATERIAL_NAME: Record<CozySpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
 import type { PumpValve } from "../spatial/pump-station-scene";
 
 // Client-only dynamic import so Node SSR prerendering never touches WebGL or Three.js.
@@ -305,15 +307,16 @@ function PumpStationInner({
           </Button>
           <Button
             size="sm"
-            variant={theme.material === "glass" ? "default" : "outline"}
-            aria-pressed={theme.material === "glass"}
+            variant={theme.material === "plastic" ? "outline" : "default"}
+            aria-label={`Material: ${MATERIAL_NAME[theme.material ?? "plastic"]}. Press for the next one.`}
             onClick={() => {
-              const next: CozySpatialMaterial = theme.material === "glass" ? "plastic" : "glass";
+              // Plastic -> Liquid Glass -> Paper -> Plastic, on the 2D page and the 3D station together
+              const next: CozySpatialMaterial = theme.material === "glass" ? "paper" : theme.material === "paper" ? "plastic" : "glass";
               onMaterialChange(next);
-              pushLog(`Switched 2D + 3D material to ${next === "glass" ? "Liquid Glass" : "Plastic"}`);
+              pushLog(`Switched 2D + 3D material to ${MATERIAL_NAME[next]}`);
             }}
           >
-            {theme.material === "glass" ? "Liquid Glass" : "Plastic"}
+            {MATERIAL_NAME[theme.material ?? "plastic"]}
           </Button>
           <Button size="sm" variant="outline" onClick={toggleMuted}>
             {muted ? "Sound off" : "Sound on"}

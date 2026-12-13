@@ -50,6 +50,8 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 | `scripts/` | Tokens, contrast check, prerender (SEO), logo and social card, `xr-check.mjs` (`pnpm xr`). |
 | `packages/cozy-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
 
+**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@0xtrou/cozy-ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
+
 ## Develop
 
 ```bash
@@ -81,7 +83,7 @@ A Cozy Spatial component (`SpatialButton`, `SpatialProgress`, `SpatialTooltip`, 
 [`src/spatial/PLAYBOOK.md`](src/spatial/PLAYBOOK.md). What it comes down to:
 
 1. The 2D rule is the source. Every number, colour, shadow and duration comes from `.cz-<name>` in `src/styles/components.css`
-   and `glass.css`, through `src/tokens/tokens.json`: read it in a test with `tests/kit-css.mjs`, and at run time
+   and `glass.css` and `paper.css`, through `src/tokens/tokens.json`: read it in a test with `tests/kit-css.mjs`, and at run time
    through `cssColor`, `cssShadows`, `cssGradient` and `paintGradient` with the `read` of `useCozySpatialTheme`. Nothing
    is designed in 3D and nothing is retyped by hand.
 2. A component assembles `SpatialSurface`, `SpatialText`, the layout functions and the parts of the foundation, and

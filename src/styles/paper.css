@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Cozy UI — Paper material (prototype v3): every component is drawn in coloured pencil on paper
+   <html data-material="paper">  (or any section; nested data-material="plastic" or "glass" switches back)
+   Per component (not an overlay):
+   - outline: coloured pencil in the component's own hue, doubled, and hand-wobbled (SVG displacement, ~1px)
+   - fill: crayon strokes in the SAME hue (a neutral-grey layer multiplied onto the component colour), paper tooth on pale ones
+   - shading: pencil hatching along the bottom edge, like the illustrations
+   - wall: smooth clay under the sheet (no hatching)
+   Works alone (CSS-only look). The painter (@0xtrou/cozy-ui/paper) upgrades it: each component gets its own canvas
+   drawing in [data-paper-art]. Needs cozy.css with the paper-tex/ folder beside it.
+   ========================================================================== */
+
+[data-material="paper"]:not(#_) {
+  --cz-crayon-light: url("./paper-tex/crayon-light.png");
+  --cz-crayon-dark:  url("./paper-tex/crayon-dark.png");
+  --cz-crayon-fine:  url("./paper-tex/crayon-fine.png");
+  --cz-crayon-hatch: url("./paper-tex/crayon-hatch.png");
+  --cz-paper-sheen: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 38%, rgb(255 255 255 / 0) 60%);
+  /* three hand-wobble variants: neighbours cycle through them so repeated tiles never share one outline */
+  --cz-paper-wobble-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
+  --cz-paper-wobble-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='2' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
+  --cz-paper-wobble-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='2' seed='23' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
+  /* pencil outline colour: same family as the palette, never black (hex per palette below, for Cozy Spatial) */
+  --cz-outline: color-mix(in srgb, var(--cz-outline-soft) 80%, var(--cz-surface-wall));
+  --cz-depth-lift: 6px;
+  --cz-depth-lift-hover: 8px;
+  /* paper has no gloss: no satin dome, no glint, no rim light, no bevel lip (2D and Cozy Spatial both read these) */
+  --cz-shadow-plastic: none;
+  --cz-shadow-specular: none;
+  --cz-shadow-rim: inset 0 0 0 transparent;
+  --cz-shadow-bevel: inset 0 0 0 transparent;
+}
+
+/* Static hex pencil colour per palette (= outline-soft 80% + surface-wall 20%). Needed because Cozy Spatial parses token values with THREE.Color, which cannot read color-mix(). */
+:is([data-palette="village"] [data-material="paper"], [data-material="paper"][data-palette="village"]):not(#_) { --cz-outline: #976B48; }
+:is([data-palette="meadow"] [data-material="paper"], [data-material="paper"][data-palette="meadow"]):not(#_) { --cz-outline: #778750; }
+:is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]):not(#_) { --cz-outline: #9D6975; }
+:is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]):not(#_) { --cz-outline: #678292; }
+:is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]):not(#_) { --cz-outline: #3F3858; }
+/* Dark palettes: nothing to lift here. The painter draws dark sheets on a dark paper (sheetFor in src/paper/contrast.ts), so
+   the grain never lights up under the text: --cz-text-muted keeps the palette's own value (checked by scripts/check-paper-pixels.mjs). */
+
+/* A section switched back to plastic or glass inside paper: the paper tokens above are custom properties and inherit, so the
+   kit's own values are written again here. Zero specificity (:where): a palette or material rule on the element itself still
+   wins; only the inherited paper value loses. The values are tokens.css's :root and per-palette blocks (tests/paper-css.test.mjs). */
+:where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) {
+  --cz-depth-lift: 7px;
+  --cz-depth-lift-hover: 9px;
+  --cz-shadow-plastic: linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%);
+  --cz-shadow-rim: inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24);
+  --cz-shadow-bevel: inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14);
+  --cz-shadow-specular: linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%);
+  --cz-outline: #5A3A28;
+}
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme]):not([data-palette]) [data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #0C0A14; } }
+:where(:root[data-theme="dark"]:not([data-palette]) [data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #0C0A14; }
+:where(:is([data-palette="village"] [data-material="paper"], [data-material="paper"][data-palette="village"]) :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #5A3A28; }
+:where(:is([data-palette="meadow"] [data-material="paper"], [data-material="paper"][data-palette="meadow"]) :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #3B4724; }
+:where(:is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]) :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #5B2E3C; }
+:where(:is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]) :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #2B4150; }
+:where(:is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]) :is([data-material="plastic"], [data-material="glass"])) { --cz-outline: #0C0A14; }
+
+@layer components {
+  @scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"]) {
+
+    /* ---- wobble: every drawn component, three variants cycled by position ---- */
+    :is(.cz-button:not(.cz-button--ghost), .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-badge,
+        .cz-input, .cz-textarea, .cz-select, .cz-iteminfo, .cz-orders__note, .cz-slot, .cz-reward__item, .cz-currency, .cz-daily, .cz-daily__tile,
+        .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-dialogue__choice, .cz-plot__tile, .cz-cal, .cz-qtrack, .cz-gameshell__panel) { filter: var(--cz-paper-wobble-a); }
+    :is(.cz-button, .cz-card, .cz-slot, .cz-daily__tile, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-reward__item, .cz-badge, .cz-plot__tile):nth-child(3n+2) { filter: var(--cz-paper-wobble-b); }
+    :is(.cz-button, .cz-card, .cz-slot, .cz-daily__tile, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-reward__item, .cz-badge, .cz-plot__tile):nth-child(3n) { filter: var(--cz-paper-wobble-c); }
+
+    /* ---- Button: pastel sheet, same-hue crayon, bottom hatching, clay wall ---- */
+    .cz-button:where(:not(.cz-button--ghost)) {
+      --paper-face: color-mix(in srgb, var(--face) 93%, rgb(255 255 255));
+      --paper-line: color-mix(in srgb, var(--face) 56%, var(--cz-outline));
+      --paper-wall: color-mix(in srgb, var(--wall) 62%, var(--face));
+      border: 2.5px solid var(--paper-line);
+      border-radius: 15px;
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light), var(--cz-crayon-dark), var(--cz-paper-sheen);
+      background-size: 192px 56px, 192px 192px, 192px 192px, auto;
+      background-repeat: repeat-x, repeat, repeat, no-repeat;
+      background-position: 0 100%, 0 0, 0 0, 0 0;
+      background-blend-mode: multiply, normal, multiply, normal;
+      background-color: var(--paper-face);
+      text-shadow: none;
+      box-shadow:
+        inset 0 2px 0 rgb(255 255 255 / .5),
+        0 0 0 1.5px color-mix(in srgb, var(--paper-line) 30%, transparent),   /* second pencil line */
+        0 var(--lift) 0 var(--paper-wall),
+        0 calc(var(--lift) + 1px) 0 2px color-mix(in srgb, var(--paper-line) 55%, var(--paper-wall)),
+        0 calc(var(--lift) + 10px) 18px -7px var(--cz-contact);
+    }
+    .cz-button::before { display: none; }
+    .cz-button:hover:not(:disabled), .cz-button[data-force="hover"] { translate: 0 -2px; rotate: -.5deg; }
+    .cz-button:active:not(:disabled), .cz-button[data-force="active"] {
+      rotate: 0deg;
+      box-shadow: inset 0 3px 6px -2px rgb(120 40 60 / .3), 0 0 0 1.5px color-mix(in srgb, var(--paper-line) 30%, transparent),
+        0 1px 0 var(--paper-wall), 0 2px 0 2px color-mix(in srgb, var(--paper-line) 55%, var(--paper-wall));
+    }
+
+    /* ---- Pale sheets (card, dialog, popover, menu, rows, tiles, containers): paper tooth + pencil shading, no streak overlay ---- */
+    :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily, .cz-cal,
+        .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-calendar__nav, .cz-inventory__sort,
+        .cz-ranks__step, .cz-toggle, .cz-accordion__trigger, .cz-craft__bench, .cz-currency, .cz-qtrack, .cz-input, .cz-textarea,
+        .cz-accordion__item, .cz-avatar, .cz-buffs__buff, .cz-calendar, .cz-calendar__cell, .cz-cal__item, .cz-cal__list, .cz-character,
+        .cz-character__attr, .cz-character__portrait, .cz-chart__tooltip, .cz-clock, .cz-clock__tag, .cz-craft__job, .cz-craft__tabs,
+        .cz-dialogue, .cz-dialogue__next, .cz-dialogue__portrait, .cz-dt__board, .cz-dt__facet, .cz-dt__select-bar, .cz-gallery__card,
+        .cz-gamemenu__panel, .cz-gamemenu__row, .cz-gamemenu__tabs, .cz-inventory, .cz-inventory__tabs, .cz-map__chip, .cz-map__fab,
+        .cz-map__panel, .cz-map__panel-close, .cz-map__results, .cz-map__search, .cz-map__zoom, .cz-menu__item, .cz-menu__search,
+        .cz-menu__search-wrap, .cz-minimap__zoom, .cz-orders__portrait, .cz-orders__refresh, .cz-perks__card, .cz-purchase__item,
+        .cz-purchase__need, .cz-purchase__total, .cz-quests__back, .cz-quests__detail, .cz-radio, .cz-radio-card, .cz-ranks__avatar,
+        .cz-ranks__row, .cz-ranks__spot, .cz-ranks__tabs, .cz-ranks__skeleton, .cz-rwd, .cz-shop__item, .cz-shop__tabs, .cz-skeleton,
+        .cz-skill__panel, .cz-skill__sheet, .cz-skill__stage, .cz-statbar__track, .cz-slider__track, .cz-switch, .cz-table-wrap,
+        .cz-table__footer, .cz-table__head, .cz-table__header, .cz-tabs__list, .cz-tcard, .cz-tcard__back, .cz-tcard__body,
+        .cz-tcard__front, .cz-tcard__head, .cz-timer, .cz-timer__bar, .cz-timer__dial, .cz-toggle-group, .cz-tooltip, .cz-ach__detail,
+        .cz-ach__meter, .cz-progress) {
+      --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));
+      border-color: var(--paper-line);
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine), var(--cz-paper-sheen);
+      background-size: 192px 56px, 192px 192px, auto;
+      background-repeat: repeat-x, repeat, no-repeat;
+      background-position: 0 100%, 0 0, 0 0;
+      background-blend-mode: multiply, normal, normal;
+    }
+    :is(.cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-menu, .cz-sheet, .cz-alert, .cz-select, .cz-iteminfo, .cz-daily) { border-width: 2.5px; border-radius: 19px; }
+    .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily {
+      box-shadow: inset 0 2px 0 rgb(255 255 255 / .6), 0 0 0 1.5px color-mix(in srgb, var(--paper-line) 28%, transparent),
+        0 7px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, var(--cz-surface)),
+        0 8px 0 2px color-mix(in srgb, var(--paper-line) 50%, var(--cz-surface-wall)), 0 22px 30px -16px var(--cz-contact);
+    }
+    :is(.cz-input, .cz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; box-shadow: inset 0 2px 4px -2px rgb(120 60 60 / .18); }
+    .cz-input:focus-visible { outline: 2.5px dashed var(--cz-ring); outline-offset: 3px; }
+
+    /* ---- Coloured fills (badge, bars, pills, selected tabs, plots, dialogue name): crayon in their own hue ---- */
+    :is(.cz-badge, .cz-timer__fill, .cz-gauge__bar-fill, .cz-knob__cap, .cz-status--pill, .cz-character__level, .cz-dialogue__name,
+        .cz-plot__tile, .cz-tabs__indicator, .cz-checkbox[data-state="checked"], .cz-inventory__tab[aria-selected="true"],
+        .cz-shop__tab[aria-selected="true"], .cz-craft__tab[aria-selected="true"], .cz-ranks__tab[aria-selected="true"],
+        .cz-ach-toast__medal, .cz-ach__medal, .cz-ach__prog, .cz-clock__sky, .cz-craft__job-bar, .cz-craft__ready, .cz-daily__done,
+        .cz-daily__pill, .cz-daily__streak, .cz-orders__pin, .cz-orders__stamp, .cz-progress__fill, .cz-qtrack__ready, .cz-quests__bar,
+        .cz-quests__check, .cz-quests__tag, .cz-radio__dot, .cz-ranks__crown, .cz-ranks__pin, .cz-ranks__you, .cz-shop__badge,
+        .cz-shop__ribbon, .cz-slider__range, .cz-slider__thumb, .cz-switch__thumb, .cz-tcard__badge, .cz-tcard__cost, .cz-tcard__element,
+        .cz-tcard__type, .cz-map__cluster) {
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-light), var(--cz-crayon-dark), var(--cz-paper-sheen);
+      background-size: 192px 56px, 192px 192px, 192px 192px, auto;
+      background-repeat: repeat-x, repeat, repeat, no-repeat;
+      background-position: 0 100%, 0 0, 0 0, 0 0;
+      background-blend-mode: multiply, normal, multiply, normal;
+    }
+    .cz-badge { border-width: 2px; border-radius: 10px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), 0 3px 0 color-mix(in srgb, var(--cz-surface-wall) 70%, transparent); }
+
+    /* ---- Orders note: a pinned slip, paper tooth + hatching, no streak overlay ---- */
+    .cz-orders__note {
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine), var(--cz-paper-sheen),
+        linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface-top)), var(--cz-surface));
+      background-size: 192px 56px, 192px 192px, auto, auto;
+      background-repeat: repeat-x, repeat, no-repeat, no-repeat;
+      background-position: 0 100%, 0 0, 0 0, 0 0;
+      background-blend-mode: multiply, normal, normal, normal;
+      border-radius: 7px;
+    }
+
+    /* ---- Slots + reward tiles keep their rarity glow, gain tooth + pencil shading ---- */
+    :is(.cz-slot, .cz-reward__item, .cz-skill__node, .cz-skill__face, .cz-tcard__art) {
+      border-radius: 14px;
+      background-image: var(--cz-crayon-hatch), var(--cz-crayon-fine),
+        radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--rarity, transparent) 30%, transparent), transparent 72%);
+      background-size: 192px 56px, 192px 192px, auto;
+      background-repeat: repeat-x, repeat, no-repeat;
+      background-position: 0 100%, 0 0, 0 0;
+      background-blend-mode: multiply, normal, normal;
+    }
+    .cz-slot { box-shadow: inset 0 3px 6px -3px rgb(120 60 60 / .25), inset 0 -2px 0 rgb(255 255 255 / .5); }
+    .cz-reward__item { box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), 0 4px 0 color-mix(in srgb, var(--rarity) 35%, var(--cz-surface-wall)); }
+
+    /* ---- Game shell panels are absolutely placed: tooth only, no wobble filter side effects on layout ---- */
+    .cz-gameshell__panel { background-image: var(--cz-crayon-fine), var(--cz-paper-sheen), linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface)); background-size: 192px 192px, auto, auto; }
+  }
+}
+
+/* opt-in: colour any element in crayon (same recipe as the filled components) */
+[data-material="paper"] .cz-crayon { background-image: var(--cz-crayon-light), var(--cz-crayon-dark); background-size: 192px 192px; background-blend-mode: normal, multiply; }
+@media (prefers-reduced-motion: reduce) { [data-material="paper"] .cz-button { transition: none; } }
+
+/* ==========================================================================
+   JS-painted mode (the painter, @0xtrou/cozy-ui/paper). Without the script everything above still works as a CSS-only look.
+   With it, each component's own canvas drawing (wash + crayon strokes + pencil outline + clay wall) becomes its ::before.
+   ========================================================================== */
+[data-paper-raw] { transition: none !important; }
+[data-material="paper"] [data-paper-art]:not([data-paper-raw]) {
+  background: none !important; box-shadow: none !important; border-color: transparent !important; filter: none !important; text-shadow: none !important; isolation: isolate;
+}
+[data-material="paper"] [data-paper-art]::before {
+  content: "" !important; display: block !important; position: absolute; z-index: -1; pointer-events: none; width: auto; height: auto; transform: none; border-radius: 0;
+  left: calc(var(--pp-pad) * -1); top: calc(var(--pp-pad) * -1); right: calc(var(--pp-pad) * -1); bottom: calc((var(--pp-pad) + var(--pp-lift)) * -1);
+  background: var(--pp-art) 0 0 / 100% 100% no-repeat !important;
+}
+
+/* ---- per-component randomness from repetition (no CSS random() needed) -------------------------
+   Each element gets its position in four co-prime cycles. Together they only repeat every 2*3*5*7 = 210
+   siblings, so neighbours never look alike (the "cicada principle"). The painter turns the combination into
+   its own pencil: slightly different hue/chroma, hand pressure and stroke angle.
+   Not inherited, so a child never copies its parent's pick.
+   Knobs: --pp-ink (0.1-1, how hard the pencil presses; lower = lighter, content stands out)
+          --pp-random (0 = identical components, 1 = default, 2 = wilder), --pp-seed (any integer, reshuffle) */
+@property --pp-r2 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --pp-r3 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --pp-r5 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --pp-r7 { syntax: "<number>"; inherits: false; initial-value: 0; }
+[data-material="paper"] :nth-child(2n)   { --pp-r2: 1; }
+[data-material="paper"] :nth-child(3n+1) { --pp-r3: 1; }
+[data-material="paper"] :nth-child(3n+2) { --pp-r3: 2; }
+[data-material="paper"] :nth-child(5n+1) { --pp-r5: 1; }
+[data-material="paper"] :nth-child(5n+2) { --pp-r5: 2; }
+[data-material="paper"] :nth-child(5n+3) { --pp-r5: 3; }
+[data-material="paper"] :nth-child(5n+4) { --pp-r5: 4; }
+[data-material="paper"] :nth-child(7n+1) { --pp-r7: 1; }
+[data-material="paper"] :nth-child(7n+2) { --pp-r7: 2; }
+[data-material="paper"] :nth-child(7n+3) { --pp-r7: 3; }
+[data-material="paper"] :nth-child(7n+4) { --pp-r7: 4; }
+[data-material="paper"] :nth-child(7n+5) { --pp-r7: 5; }
+[data-material="paper"] :nth-child(7n+6) { --pp-r7: 6; }
+
+/* ---- motion: components are drawn in front of you (the painter plays the drawing back, see MOTION in src/paper/grain.ts) -----------
+   Opt in / out (most specific wins):
+     data-pp-motion="cartoon | draw | none"   on the element or any ancestor
+     --pp-motion: cartoon | draw | none        in CSS (inherited)
+     initPaperPencil(root, { motion: 'cartoon' | 'draw' | 'none' })   the page default
+   cartoon = on twos (12 steps a second), a pencil draws, line boil, lands with squash & stretch
+   The pencil (cartoon) can be toggled on its own: data-pp-pencil="show | none", --pp-pencil: show | none,
+     initPaperPencil(root, { pencil: true | false }); without it the drawing plays the same.
+   draw    = same drawing order, smooth, no pencil, no landing
+   Works with the kit's own motion: never sets `animation`, `transition` or `scale` on the component (Web Animations,
+   composited); follows the kit's --cz-motion-base (slower kit = slower drawing, 0ms = off); off with prefers-reduced-motion.
+   --pp-speed: 4 slows it down for review.
+   States: data-pp-wait = painted, waiting for its turn (in view, its container mostly drawn); data-pp-drawing = drawing. */
+@property --pp-c { syntax: "<number>"; inherits: true; initial-value: 1; }
+[data-material="paper"] [data-pp-wait] { visibility: hidden; }
+[data-material="paper"] :is([data-pp-wait], [data-pp-snap]) { transition: none !important; }   /* one frame: the kit's plastic shadow must not fade out in front of the drawing */
+[data-material="paper"] [data-pp-drawing="enter"] { color: color-mix(in srgb, currentColor calc(var(--pp-c, 1) * 100%), transparent); }
+[data-material="paper"] [data-pp-drawing="enter"] > :not([data-paper-art]):not([data-pp-wait]) {
+  clip-path: inset(-30% calc((1 - var(--pp-c, 1)) * 130% - 30%) -30% -30%);
+}
+@media (prefers-reduced-motion: reduce) { [data-material="paper"] [data-pp-wait] { visibility: visible; } }
+
+/* No flash of the plain look before the painter runs: put this in <head> (the second half is the fail-safe: if the painter
+   never starts, everything shows up after 2.5 s anyway):
+     <script>document.documentElement.classList.add('pp-motion');setTimeout(function(){if(!window.__ppReady)document.documentElement.classList.remove('pp-motion')},2500)</script>
+   A section switched back to plastic or glass inside a paper page is never held.
+   Only visibility is touched here: the kit's own entrance animations stay as they are (the painter holds them while a piece
+   waits, and plays them together with its drawing). */
+:is(.pp-motion[data-material="paper"], .pp-motion [data-material="paper"]) :is(.cz-button:not(.cz-button--ghost), .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-orders__note, .cz-reward__item, .cz-slot, .cz-currency, .cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name, .cz-timer__fill, .cz-gauge__bar-fill):not([data-paper-art]):not([data-pp-wait]):not(:is([data-material="plastic"], [data-material="glass"]) *) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { :is(.pp-motion[data-material="paper"], .pp-motion [data-material="paper"]) :is(.cz-button:not(.cz-button--ghost), .cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-orders__note, .cz-reward__item, .cz-slot, .cz-currency, .cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name, .cz-timer__fill, .cz-gauge__bar-fill):not([data-paper-art]) { visibility: visible; } }
