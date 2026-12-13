@@ -169,7 +169,7 @@
   background: none !important; box-shadow: none !important; border-color: transparent !important; filter: none !important; text-shadow: none !important; isolation: isolate;
 }
 /* An input or a textarea cannot hold a ::before: its drawing is its own background (no pad, no lift: the outline sits inside the box) */
-[data-material="paper"] [data-paper-art][data-pp-bg]:not([data-paper-raw]) { background: var(--pp-art) 0 0 / 100% 100% no-repeat !important; }
+[data-material="paper"] [data-paper-art][data-pp-bg]:not([data-paper-raw]) { background: var(--pp-art, none) 0 0 / 100% 100% no-repeat !important; }
 [data-material="paper"] [data-paper-art][data-pp-bg]::before { display: none !important; }
 /* A drawn piece's pencil line and wall lie outside its box: nothing may clip them */
 [data-material="paper"] [data-paper-art]:is(.cz-tcard__face, .cz-gallery__card, .cz-accordion__item, .cz-calendar, .cz-inventory, .cz-character) { overflow: visible; }
@@ -178,7 +178,7 @@
 [data-material="paper"] [data-paper-art]::before {
   content: "" !important; display: block !important; position: absolute; z-index: -1; pointer-events: none; width: auto; height: auto; transform: none; border-radius: 0;
   left: calc(var(--pp-pad) * -1); top: calc(var(--pp-pad) * -1); right: calc(var(--pp-pad) * -1); bottom: calc((var(--pp-pad) + var(--pp-lift)) * -1);
-  background: var(--pp-art) 0 0 / 100% 100% no-repeat !important;
+  background: var(--pp-art, none) 0 0 / 100% 100% no-repeat !important;   /* the drawing itself: a rule the painter adds (data-pp-a), or --pp-art */
 }
 
 /* ---- per-component randomness from repetition (no CSS random() needed) -------------------------

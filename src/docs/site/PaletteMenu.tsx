@@ -4,8 +4,10 @@ import {
 import { PaletteButton, palettes } from "./PaletteButton";
 
 export default function PaletteMenu({ palette, setPalette }: { palette: string; setPalette: (p: string) => void }) {
+  // Not modal: a modal menu locks the page (pointer-events and a scroll lock on <body>, a <style> added and taken away) and
+  // undoing that on close made the browser restyle the whole page twice more, on top of the restyle the new look needs.
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <PaletteButton palette={palette} />
       </DropdownMenuTrigger>

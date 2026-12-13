@@ -95,35 +95,113 @@ function faceColor(cs: CSSStyleDeclaration): RGBA {
   if (stops.length) return [stops.reduce((a, c) => a + c[0], 0) / stops.length, stops.reduce((a, c) => a + c[1], 0) / stops.length, stops.reduce((a, c) => a + c[2], 0) / stops.length, 1];
   return bg;
 }
-/** A CSS colour token read through the browser (so var() and color-mix() resolve); the fallback when it is transparent. */
-function resolveVar(el: HTMLElement, name: string, fallback: RGB): RGB {
-  const p = document.createElement("i"); p.style.cssText = `position:absolute;visibility:hidden;color:var(${name}, transparent)`; const host = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.parentElement ?? el : el;   // an input holds no children: a probe inside it has no style
+/** Tokens already resolved, by what the token holds where it is read (its computed value, var() already substituted) and the
+ *  colour scheme (system colours and light-dark() follow it). null = transparent: the caller's fallback. */
+const tokenCache = new Map<string, RGB | null>();
+/** A CSS colour token read through the browser (so var() and color-mix() resolve); the fallback when it is transparent.
+ *  cs: the computed style of el, when the caller has it. */
+function resolveVar(el: HTMLElement, name: string, fallback: RGB, cs?: CSSStyleDeclaration): RGB {
+  const host = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el.parentElement ?? el : el;   // an input holds no children: a probe inside it has no style
+  // A probe element costs a style recalculation to insert and one more to read, for every token of every piece. The same
+  // token text resolves to the same colour, so the probe only runs for text not seen yet. currentColor depends on the
+  // element's own text colour: never shared.
+  const hs = host === el && cs ? cs : getComputedStyle(host);
+  const raw = hs.getPropertyValue(name).trim();
+  const key = /currentcolor/i.test(raw) ? "" : `${name}|${hs.getPropertyValue("color-scheme")}|${raw}`;
+  if (key) { const hit = tokenCache.get(key); if (hit !== undefined) return hit ? [hit[0], hit[1], hit[2]] : fallback; }
+  const p = document.createElement("i"); p.style.cssText = `position:absolute;visibility:hidden;color:var(${name}, transparent)`;
   host.appendChild(p);
-  const c = getComputedStyle(p).color; p.remove(); const rgb = toRGB(c); return rgb[3] > 0.05 ? rgb3(rgb) : fallback;
+  const c = getComputedStyle(p).color; p.remove(); const rgba = toRGB(c), rgb = rgba[3] > 0.05 ? rgb3(rgba) : null;
+  if (key) { if (tokenCache.size >= 256) tokenCache.clear(); tokenCache.set(key, rgb); }
+  return rgb ? [rgb[0], rgb[1], rgb[2]] : fallback;
+}
+
+// ---------------------------------------------------------------- where a drawing is shown
+// A drawing is a PNG data URL of tens of kB. Held in an inline custom property (--pp-art, read by the piece's ::before through
+// var()), the browser substitutes and parses that text again every time it computes the piece's style: a palette switch
+// re-parsed megabytes of data URLs and spent most of its click in style. So a drawing is a style rule instead, in a
+// constructed stylesheet: parsed once when it is added, and the piece points at it with a short attribute (data-pp-a).
+// A rule is shared by every piece showing the same drawing and dropped when the last one lets go. Without constructed
+// stylesheets (older browsers) the inline --pp-art is used, as before.
+type ArtRule = { id: string; rule: CSSRule; users: Set<PaperEl> };
+type ArtSheet = { sheet: CSSStyleSheet; rules: Map<string, ArtRule> };
+const artSheets = new WeakMap<Node, ArtSheet>();
+let artIds = 0;
+function artSheetFor(el: Element): ArtSheet | null {
+  if (typeof CSSStyleSheet !== "function" || !("replaceSync" in CSSStyleSheet.prototype)) return null;
+  const root = el.getRootNode?.() as (Document | ShadowRoot | undefined);
+  if (!root || !("adoptedStyleSheets" in root)) return null;
+  let s = artSheets.get(root);
+  if (!s) {
+    try { const sheet = new CSSStyleSheet(); root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]; s = { sheet, rules: new Map() }; } catch { return null; }
+    artSheets.set(root, s);
+  }
+  return s;
+}
+/** Shows art (a CSS url(...)) on the piece. */
+function showArt(el: PaperEl, art: string): void {
+  const s = artSheetFor(el);
+  if (!s) { dropArt(el); el.__ppArt = art; el.style.setProperty("--pp-art", art); return; }
+  const cur = el.__ppRule;
+  if (cur && cur.users.has(el) && el.__ppArt === art) return;
+  let r = s.rules.get(art);
+  if (!r) {
+    const id = String(++artIds), sel = `[data-material="paper"] [data-paper-art][data-pp-a="${id}"]`;
+    // the ::before of a piece (not while a motion plays its own drawing), or the background of an input
+    const i = s.sheet.insertRule(`${sel}:not([data-pp-drawing])::before, ${sel}[data-pp-bg]:not([data-paper-raw]) { background-image: ${art} !important; }`, s.sheet.cssRules.length);
+    r = { id, rule: s.sheet.cssRules[i], users: new Set() }; s.rules.set(art, r);
+  }
+  dropArt(el);
+  r.users.add(el); el.__ppRule = r; el.__ppArt = art; el.__ppSheet = s;
+  el.setAttribute("data-pp-a", r.id);
+}
+/** Takes the piece's drawing away (and the rule with it, when no other piece shows it). */
+function dropArt(el: PaperEl): void {
+  const r = el.__ppRule, s = el.__ppSheet;
+  if (r && s) {
+    r.users.delete(el);
+    if (!r.users.size) { const i = Array.prototype.indexOf.call(s.sheet.cssRules, r.rule); if (i >= 0) s.sheet.deleteRule(i); for (const [k, v] of s.rules) if (v === r) { s.rules.delete(k); break; } }
+  }
+  el.__ppRule = undefined; el.__ppSheet = undefined; el.__ppArt = undefined;
+  if (el.hasAttribute("data-pp-a")) el.removeAttribute("data-pp-a");
+  if (el.style.getPropertyValue("--pp-art")) el.style.removeProperty("--pp-art");
+}
+/** Pieces gone from the page without a word (a tab's content unmounted) still hold their rules: let go of them. A piece that
+ *  comes back is drawn again (from the cache). */
+function sweepArt(el: Element): void {
+  const s = artSheets.get(el.getRootNode?.() ?? el); if (!s) return;
+  for (const r of [...s.rules.values()]) for (const u of [...r.users]) if (!u.isConnected) forgetArt(u);
+}
+function forgetArt(el: PaperEl): void {
+  dropArt(el); el.removeAttribute("data-paper-art"); delete el.dataset.paperKey; el.__ppDrawn = false;
 }
 
 /** Takes the drawing off a piece that no longer matches a target. */
 function clearArt(el: PaperEl, motionCtl?: MotionController): void {
   if (!el.hasAttribute("data-paper-art") && !el.__ppDrawn) return;
   motionCtl?.cancel(el);
-  el.removeAttribute("data-paper-art"); el.removeAttribute("data-pp-bg"); el.style.removeProperty("--pp-art");
+  el.removeAttribute("data-paper-art"); el.removeAttribute("data-pp-bg"); dropArt(el);
   delete el.dataset.paperKey; el.__ppDrawn = false;
 }
 
 /** What one piece is drawn with: its size, its cache key and the options for paintPencil (not timed). null when it is too small. */
-function measure(el: PaperEl, o: Readonly<TargetOptions>): { w: number; h: number; key: string; size: string; cs: CSSStyleDeclaration; opts: PaintOptions } | null {
+function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMotion = "none"): { w: number; h: number; key: string; size: string; cs: CSSStyleDeclaration; opts: PaintOptions; motion: PaperMotion; position: string } | null {
   const r = el.getBoundingClientRect(); const w = el.offsetWidth, h = el.offsetHeight; if (w < 4 || h < 4) return null;
   // (a % radius, 50% for a circle, is a share of the smaller side)
-  el.setAttribute("data-paper-raw", ""); const cs = getComputedStyle(el); const bg = faceColor(cs); const rr = cs.borderTopLeftRadius.endsWith("%") ? (parseFloat(cs.borderTopLeftRadius) / 100) * Math.min(w, h) : parseFloat(cs.borderTopLeftRadius) || 12; el.removeAttribute("data-paper-raw");
-  const surface = resolveVar(el, "--cz-surface", [250, 240, 232]);
+  // Every read below happens while data-paper-raw is on (it only takes off the drawn look: no token, position or text colour
+  // changes with it), so the piece's style is computed once here, not again after each step.
+  el.setAttribute("data-paper-raw", "");
+  try {
+  const cs = getComputedStyle(el); const bg = faceColor(cs); const rr = cs.borderTopLeftRadius.endsWith("%") ? (parseFloat(cs.borderTopLeftRadius) / 100) * Math.min(w, h) : parseFloat(cs.borderTopLeftRadius) || 12;
+  const surface = resolveVar(el, "--cz-surface", [250, 240, 232], cs);
   let fill: RGB = bg[3] > 0.2 ? mix(surface, rgb3(bg), Math.min(1, bg[3] * 1.15)) : surface;   // a translucent patch (a highlighted row) is that colour over the sheet
-  if (o.tint) { const tone = resolveVar(el, "--cz-secondary", [244, 195, 207]); fill = mix(fill, tone, o.tint); }
+  if (o.tint) { const tone = resolveVar(el, "--cz-secondary", [244, 195, 207], cs); fill = mix(fill, tone, o.tint); }
   const strong = o.kind === "button" || !!o.solid;
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
   if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
-  const pencil = resolveVar(el, "--cz-outline", [140, 90, 104]);
+  const pencil = resolveVar(el, "--cz-outline", [140, 90, 104], cs);
   const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
-  const wallVar = resolveVar(el, strong ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3));
+  const wallVar = resolveVar(el, strong ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large
   // canvas is what a phone's browser fails to encode (the sheet then came out blank)
@@ -151,7 +229,12 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>): { w: number; h: numbe
   // the label's contrast target: the CSS token, or the 6:1 default
   const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
   const opts = { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: false };
-  return { w, h, key, size, cs, opts };
+  const motion = motionOf(el, cs, motionDefault), position = cs.position;
+  // The piece is drawn again when anything its drawing is made from changes, not only its size and fill: a label that moves
+  // (the web font arrives), a wall or outline token that settles later. Otherwise what it shows would depend on when it was
+  // first drawn, and the painter now draws in a different order (what is on screen first).
+  return { w, h, key: `${key}|${artKey(w, h, opts)}`, size, cs, opts, motion, position };
+  } finally { el.removeAttribute("data-paper-raw"); }
 }
 
 /**
@@ -165,15 +248,19 @@ export function paperDrawOptions(el: HTMLElement): { w: number; h: number; opts:
   return m ? { w: m.w, h: m.h, opts: m.opts } : null;
 }
 
-function paint(el: PaperEl, ctx: InitState): void {
+/**
+ * Draws one piece. Reads and draws now; returns what must be written to the page (the drawing, its pad and lift, the
+ * attributes). null: nothing to write.
+ */
+function paint(el: PaperEl, ctx: InitState): (() => void) | null {
   const motionCtl = ctx.motionCtl;
   const o = optionsFor(el);
-  if (!o) { clearArt(el, motionCtl); return; }   // a state that was drawn has ended (unselected, unchecked, no longer highlighted)
-  const m = measure(el, o); if (!m) return;
-  const { w, h, key, size, cs } = m;
-  if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return;
+  if (!o) return () => clearArt(el, motionCtl);   // a state that was drawn has ended (unselected, unchecked, no longer highlighted)
+  const m = measure(el, o, ctx.motionDefault); if (!m) return null;
+  const { w, h, key, size } = m;
+  if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return null;
   // motion: the first time a component shows up it is drawn in front of you; a new colour at the same size is drawn over the old one
-  const mode: "enter" | "redraw" | null = !motionCtl || motionOf(el, cs, ctx.motionDefault) === "none" ? null : !el.__ppDrawn ? "enter" : el.__ppSize === size ? "redraw" : null;
+  const mode: "enter" | "redraw" | null = m.motion === "none" ? null : !el.__ppDrawn ? "enter" : el.__ppSize === size ? "redraw" : null;
   const opts = { ...m.opts, timed: !!mode };
   // A drawing that is not played back is the same for the same options: take it from the cache (an accordion closing back to
   // its old size, a page visited again) instead of drawing it once more.
@@ -190,17 +277,24 @@ function paint(el: PaperEl, ctx: InitState): void {
     } catch { url = ""; }
     // A browser out of canvas memory hands back no image ("data:,") or throws: keep the piece's own CSS look (a plain sheet,
     // never a see-through one) and try again a little later.
-    if (url.length < 64) { clearArt(el, motionCtl); setTimeout(() => el.__ppSchedule?.(el), 1500); return; }
+    if (url.length < 64) return () => { clearArt(el, motionCtl); setTimeout(() => el.__ppSchedule?.(el), 1500); };
     art = `url(${url})`;
     if (cacheKey) { artCache.set(cacheKey, { pad, lift, art }); if (artCache.size > ART_CACHE_MAX) artCache.delete(artCache.keys().next().value as string); }
   }
-  if (motionCtl) motionCtl.cancel(el);
-  el.style.setProperty("--pp-pad", pad + "px"); el.style.setProperty("--pp-lift", lift + "px");
-  if (!o.bg && getComputedStyle(el).position === "static") el.style.position = "relative";   // (an input stays as it is: positioned, it would paint over its icon)
-  el.dataset.paperKey = key; el.__ppDrawn = true; el.__ppSize = size;
-  if (o.bg) el.setAttribute("data-pp-bg", ""); else el.removeAttribute("data-pp-bg");
-  if (mode && motion) motionCtl?.add(el, { mode, art, motion, pad, cssW: w + pad * 2, cssH: h + pad * 2 + lift, area: w * h });
-  else { el.style.setProperty("--pp-art", art); el.setAttribute("data-paper-art", ""); el.removeAttribute("data-pp-wait"); }
+  const staticPos = m.position === "static";
+  return () => {
+    if (motionCtl) motionCtl.cancel(el);
+    setVar(el, "--pp-pad", pad + "px"); setVar(el, "--pp-lift", lift + "px");
+    if (!o.bg && staticPos) el.style.position = "relative";   // (an input stays as it is: positioned, it would paint over its icon)
+    el.dataset.paperKey = key; el.__ppDrawn = true; el.__ppSize = size;
+    if (o.bg) el.setAttribute("data-pp-bg", ""); else el.removeAttribute("data-pp-bg");
+    if (mode && motion) motionCtl?.add(el, { mode, art, motion, pad, cssW: w + pad * 2, cssH: h + pad * 2 + lift, area: w * h });
+    else { showArt(el, art); el.setAttribute("data-paper-art", ""); el.removeAttribute("data-pp-wait"); }
+  };
+}
+/** Sets a short inline custom property only when it changes: they are inherited, so every write restyles the whole piece. */
+function setVar(el: HTMLElement, name: string, v: string): void {
+  if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v);
 }
 
 // ---------------------------------------------------------------- page state and the browser's features
@@ -267,6 +361,8 @@ function animating(el: Element): boolean {
 }
 /** How long a drawn piece must keep its size before it is drawn again (ms). */
 export const RESIZE_SETTLE_MS = 140;
+/** How long a piece drawn mid-animation is watched for the end of it before it is looked at again anyway (ms). */
+const RECHECK_MAX_MS = 2000;
 export function initPaperPencil(root?: Document | Element, options: PaperOptions = {}): () => void {
   if (typeof document === "undefined") return () => {};
   const r: Document | Element = root ?? document;
@@ -274,31 +370,77 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
   const state = {} as InitState;
   state.pencilDefault = options.pencil !== false;
   state.motionDefault = normalizeMotion(options.motion);   // per element: data-pp-motion / --pp-motion
-  const queue = new Set<Element>(); let raf = 0;
+  const queue = new Set<Element>(); let raf = 0, later: ReturnType<typeof setTimeout> | 0 = 0, disposed = false, swept = 0;
   const watched = new Set<PaperEl>();   // this init's elements (not a flag on the node: a second init must see them again)
   const parentOf = (el: PaperEl): PaperEl | null => { const p = el.parentElement?.closest<PaperEl>(ALL) ?? null; return p && inPaper(p) ? p : null; };
-  state.motionCtl = makeMotion(parentOf, { motionOf: (el, cs) => motionOf(el, cs, state.motionDefault), pencilOf: (el, cs) => pencilOf(el, cs, state.pencilDefault), can });   // always there: a page can default to none and opt elements in
+  state.motionCtl = makeMotion(parentOf, { motionOf: (el, cs) => motionOf(el, cs, state.motionDefault), pencilOf: (el, cs) => pencilOf(el, cs, state.pencilDefault), can, show: showArt });   // always there: a page can default to none and opt elements in
   const motionCtl = state.motionCtl;
   activeInits++;
   // .pp-motion hides unpainted pieces so they can be drawn in: only when motion is on. Off (the default), nothing is ever held hidden,
   // and the head snippet's class (PAPER_BOOT) is taken off again.
   if (state.motionDefault === "none") document.documentElement.classList.remove("pp-motion"); else document.documentElement.classList.add("pp-motion");
   (window as Window & { __ppReady?: boolean }).__ppReady = true;   // see the <head> snippet (PAPER_BOOT)
+  // What one queued piece needs: null when it is far from the viewport (left for later, see `deferred`), else the writes to make.
+  const work = (el: Element, now: boolean): (() => void) | null | "later" => {
+    const pe = el as PaperEl;
+    if (!el.isConnected) { if (watched.delete(pe)) { ro.unobserve(el); io?.unobserve(el); } deferred.delete(el); forgetArt(pe); return null; }   // gone from the page: let go of it
+    if (!inPaper(el)) return () => { el.removeAttribute("data-paper-art"); dropArt(pe); };
+    // drawn, mid-animation and at a new size (an accordion item opening): draw it once, at the end, not at every step
+    if (pe.__ppSize && pe.hasAttribute("data-paper-art") && pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); return null; }
+    if (!now && io && !nearView(pe)) return "later";
+    const w = paint(pe, state);
+    // drawn while it (or its label) is still moving in, an entrance or a press: look again once that is over, so what it
+    // shows never depends on the moment it happened to be drawn (nothing is redrawn if nothing changed, see the key)
+    if (w && animating(pe)) recheck(pe);
+    return w;
+  };
   const flush = () => {   // a few elements per frame, so the page never freezes while the pencils work
-    raf = 0; const t0 = performance.now();
+    later = 0; const t0 = performance.now();
     for (const el of queue) {
       queue.delete(el);
-      if (el.isConnected) {
-        const pe = el as PaperEl;
-        // drawn, mid-animation and at a new size (an accordion item opening): draw it once, at the end, not at every step
-        if (pe.__ppSize && pe.hasAttribute("data-paper-art") && pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); continue; }
-        if (inPaper(el)) paint(pe, state); else { el.removeAttribute("data-paper-art"); (el as HTMLElement).style.removeProperty("--pp-art"); } }
-      else if (watched.delete(el as PaperEl)) ro.unobserve(el);   // gone from the page: let go of it
+      const w = work(el, false);
+      if (w === "later") { deferred.add(el); continue; }
+      // written at once, before the next piece is measured: a piece's size can follow its container's drawing (a drawn track
+      // drops its border, and the fill inside it grows), so it must be measured after the container is drawn, as before
+      if (w) w();
       if (performance.now() - t0 > 24) break;
     }
-    if (queue.size) raf = requestAnimationFrame(flush);
+    if (t0 - swept > 2000) { swept = t0; sweepArt(top); }
+    if (queue.size) kick();
+    if (deferred.size) idleSoon();
   };
-  const schedule = (el: Element) => { queue.add(el); if (!raf) raf = requestAnimationFrame(flush); };
+  // Pieces far from the viewport (the rest of a long page) are drawn when the browser is idle, or as soon as they come near
+  // (IntersectionObserver), whichever is first: a palette or material switch redraws what is on screen first, and the page
+  // answers the next click instead of drawing pieces nobody can see yet.
+  const deferred = new Set<Element>();
+  const NEAR = "50% 25% 50% 25%";   // half a screen above and below, a quarter to the sides
+  const nearView = (el: Element): boolean => {
+    const b = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    return b.bottom >= -vh / 2 && b.top <= vh * 1.5 && b.right >= -vw / 4 && b.left <= vw * 1.25;
+  };
+  const io = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && deferred.delete(e.target)) schedule(e.target); }), { rootMargin: NEAR })
+    : null;
+  let idle = 0;
+  const ric = typeof requestIdleCallback === "function" ? requestIdleCallback : null;   // (not in Safari: a short timeout instead)
+  const idleSoon = () => {
+    if (idle || disposed) return;
+    const run = (d: { timeRemaining(): number }) => {
+      idle = 0; let n = 0;
+      for (const el of deferred) {
+        if (n++ && d.timeRemaining() < 4) break;
+        deferred.delete(el);
+        if (queue.has(el)) continue;   // already on its way (it came into view)
+        const w = work(el, true); if (typeof w === "function") w();
+      }
+      if (deferred.size) idleSoon();
+    };
+    idle = ric ? ric(run) : (setTimeout(() => { const end = performance.now() + 8; run({ timeRemaining: () => end - performance.now() }); }, 60) as unknown as number);
+  };
+  // The pencils work right after a frame is shown, not in the frame itself: what was clicked (a palette, a material, a tab)
+  // shows its new state at once, and its drawings follow one frame later.
+  const kick = () => { if (!raf && !later) raf = requestAnimationFrame(() => { raf = 0; later = setTimeout(flush, 0); }); };
+  const schedule = (el: Element) => { queue.add(el); kick(); };
   // A drawn piece that is resizing (an accordion opening, a panel sliding) keeps its drawing, stretched, and is drawn again
   // once its size has settled: drawing it on every frame of the animation made the page lag.
   const settling = new Map<Element, ReturnType<typeof setTimeout>>();
@@ -310,10 +452,20 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
       settling.delete(el); schedule(el);
     }, RESIZE_SETTLE_MS));
   };
+  const rechecks = new Map<Element, ReturnType<typeof setTimeout>>();
+  const recheck = (el: Element) => {
+    if (rechecks.has(el)) return;
+    const t0 = performance.now();
+    rechecks.set(el, setTimeout(function again() {
+      // an endless animation (a spinner, a loading bar) is not waited for: one more look after RECHECK_MAX_MS
+      if (el.isConnected && animating(el) && performance.now() - t0 < RECHECK_MAX_MS) { rechecks.set(el, setTimeout(again, RESIZE_SETTLE_MS)); return; }
+      rechecks.delete(el); schedule(el);
+    }, RESIZE_SETTLE_MS));
+  };
   const ro = new ResizeObserver((es) => es.forEach((e) => (e.target.hasAttribute("data-paper-art") ? settleThen(e.target) : schedule(e.target))));
   const watch = (node: Element) => {
     const el = node as PaperEl;
-    if (!watched.has(el)) { watched.add(el); el.__ppInit = state; ro.observe(el); el.__ppSchedule = schedule; if (inPaper(el)) motionCtl.hold(el); }
+    if (!watched.has(el)) { watched.add(el); el.__ppInit = state; ro.observe(el); io?.observe(el); el.__ppSchedule = schedule; if (inPaper(el)) motionCtl.hold(el); }
     schedule(el);
   };
   const scan = (n: Node) => {
@@ -340,11 +492,11 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
     attributeFilter: ["class", "data-state", "data-selected", "aria-selected", "aria-pressed", "disabled", "data-rarity", "data-material", "data-palette", "data-today", "data-big", "data-highlighted", "aria-checked", "aria-expanded", "aria-current", "data-locked", "data-unowned", "data-complete", "data-error", "data-disabled", "data-marked", "data-active"],
   });
   document.fonts?.ready.then(() => document.querySelectorAll(ALL).forEach((x) => schedule(x)));
-  let disposed = false;
   return () => {
     if (disposed) return; disposed = true;
-    mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); queue.clear();
-    settling.forEach((t) => clearTimeout(t)); settling.clear();
+    mo.disconnect(); ro.disconnect(); io?.disconnect(); cancelAnimationFrame(raf); clearTimeout(later); queue.clear(); deferred.clear();
+    if (idle) { if (ric) cancelIdleCallback(idle); else clearTimeout(idle); idle = 0; }
+    settling.forEach((t) => clearTimeout(t)); settling.clear(); rechecks.forEach((t) => clearTimeout(t)); rechecks.clear();
     motionCtl.disconnect();   // painted pieces keep their art; pieces still waiting for their turn are shown
     for (const el of watched) { delete el.__pp; if (el.__ppSchedule === schedule) delete el.__ppSchedule; if (el.__ppInit === state) delete el.__ppInit; el.removeAttribute("data-pp-wait"); }
     watched.clear();
@@ -360,7 +512,7 @@ export function replayPaper(root?: Document | Element): void {
   for (const node of els) {
     const el = node as PaperEl, motionCtl = el.__ppInit?.motionCtl;   // the init that watches it
     motionCtl?.cancel(el);
-    el.__ppDrawn = false; delete el.dataset.paperKey; el.removeAttribute("data-paper-art"); el.style.removeProperty("--pp-art");
+    el.__ppDrawn = false; delete el.dataset.paperKey; el.removeAttribute("data-paper-art"); dropArt(el);
     motionCtl?.hold(el); el.__ppSchedule?.(el);
   }
 }
