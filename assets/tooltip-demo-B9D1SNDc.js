@@ -1,0 +1,1 @@
+import{Et as e,l as t}from"./index-DX4wNB3O.js";import{i as n,n as r,t as i}from"./tooltip-DOJGQJ61.js";var a=e();function o(){return(0,a.jsxs)(i,{children:[(0,a.jsx)(n,{asChild:!0,children:(0,a.jsx)(t,{variant:`outline`,children:`Hover or focus me`})}),(0,a.jsx)(r,{children:`Village well: draw water for the fields`})]})}export{o as default};

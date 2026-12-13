@@ -1,6 +1,6 @@
 # Introduction
 
-Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 143 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 148 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ## What you get
 

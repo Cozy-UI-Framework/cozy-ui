@@ -401,6 +401,21 @@
       ]
     },
     {
+      "name": "camera",
+      "type": "registry:lib",
+      "title": "Camera",
+      "description": "Pure parallax camera arithmetic: keyframed path with cuts, log zoom, deterministic hand-held drift, kicks, layer transforms by depth and the ragged edge of a paper tear.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/lib/camera.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "moment-core",
       "type": "registry:ui",
       "title": "Moment Core",
@@ -547,6 +562,44 @@
       "files": [
         {
           "path": "src/components/ui/victory-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "parallax-scene",
+      "type": "registry:ui",
+      "title": "Parallax Scene",
+      "description": "A camera over layered art: pan, zoom, roll and 2.5D tilt by depth, with keyframed camera paths, cuts, hand-held drift and impact shakes.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/camera"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/parallax-scene.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "paper-tear",
+      "type": "registry:ui",
+      "title": "Paper Tear",
+      "description": "A scene change that rips the paper along a ragged edge, with a fade under reduced motion.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/goozz-frame",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/camera",
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/paper-tear.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2384,6 +2437,26 @@
           "path": "src/spatial/session-origin.ts",
           "type": "registry:file",
           "target": "spatial/session-origin.ts"
+        },
+        {
+          "path": "src/spatial/cam.ts",
+          "type": "registry:file",
+          "target": "spatial/cam.ts"
+        },
+        {
+          "path": "src/spatial/paper-tear-paint.ts",
+          "type": "registry:file",
+          "target": "spatial/paper-tear-paint.ts"
+        },
+        {
+          "path": "src/spatial/paper-tear-state.ts",
+          "type": "registry:file",
+          "target": "spatial/paper-tear-state.ts"
+        },
+        {
+          "path": "src/spatial/parallax-state.ts",
+          "type": "registry:file",
+          "target": "spatial/parallax-state.ts"
         }
       ]
     },
@@ -3931,6 +4004,46 @@
           "path": "src/spatial/components/spatial-camera-path.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-camera-path.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-parallax",
+      "type": "registry:ui",
+      "title": "Spatial Parallax",
+      "description": "3D parallax diorama: layers at real depths moved by the same camera path as the 2D ParallaxScene.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-parallax.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-parallax.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-paper-tear",
+      "type": "registry:ui",
+      "title": "Spatial Paper Tear",
+      "description": "3D paper tear: a sheet that rips away along a ragged edge to reveal the scene behind it.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-paper-tear.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-paper-tear.tsx"
         }
       ]
     }

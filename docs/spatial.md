@@ -182,6 +182,10 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 - **SpatialCameraPath**3D / XR: A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.: `keys``t``shakes``portrait``loop``enabled`
 
+- **SpatialParallax**3D / XR: Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.: `camera``path``t``handheld``shakes``tilt``size``distance``position`
+
+- **SpatialPaperTear**3D / XR: A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.: `at``duration``progress``t``direction``seed``size``position`
+
 ## Three modes, one callback
 
 | Mode | Input & Spatial behavior | Accessibility |

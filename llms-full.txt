@@ -1,6 +1,6 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 143 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). License: MIT.
 
@@ -113,7 +113,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 143 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 148 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -1210,6 +1210,10 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 - **SpatialTree**3D / XR: A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.: `tone``sway``scale``position``t`
 
 - **SpatialCameraPath**3D / XR: A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.: `keys``t``shakes``portrait``loop``enabled`
+
+- **SpatialParallax**3D / XR: Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.: `camera``path``t``handheld``shakes``tilt``size``distance``position`
+
+- **SpatialPaperTear**3D / XR: A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.: `at``duration``progress``t``direction``seed``size``position`
 
 ### Three modes, one callback
 
@@ -2327,7 +2331,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 143 components (core UI, Game Kit, simulation controls), procedural Web Audio sound, Goozz Spatial controls on React Three Fiber + WebXR, five palettes, Liquid Glass and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 148 components (core UI, Game Kit, simulation controls), procedural Web Audio sound, Goozz Spatial controls on React Three Fiber + WebXR, five palettes, Liquid Glass and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -16138,8 +16142,8 @@ import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
 
 export type MomentProps = { at?: number; scale?: number };
 
-/** Reads `(prefers-reduced-motion: reduce)`, live. Private: the moment hook is the only user. */
-function useReducedMotion(): boolean {
+/** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
+export function useReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   React.useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -20006,6 +20010,573 @@ function TimeSeriesChart({
 }
 
 export { TimeSeriesChart };
+```
+
+## Parallax Scene
+
+A camera over layered art. Drop ParallaxLayer children in it and the camera pans, zooms, rolls and tilts them by depth, so near layers move more than far ones. Drive it with a camera you control, or a keyframed path with cuts, hand-held drift and impact shakes. The path reads the kit clock, so a GoozzFrame draws the same picture every time.
+
+Docs: https://www.goozz.io/docs/components/parallax-scene/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/parallax-scene`
+
+### Usage
+
+```tsx
+import { ParallaxLayer, ParallaxScene } from "@/components/ui/parallax-scene"
+
+// A camera you move yourself (the stage is 1000 by 1000 units; z is the zoom)
+<ParallaxScene camera={{ x: 620, y: 480, z: 1.6, ry: -4 }}>
+  <ParallaxLayer depth={0.3}><Mountains /></ParallaxLayer>
+  <ParallaxLayer depth={1}><Hill /></ParallaxLayer>
+  <ParallaxLayer depth={1.8} blur={1}><Grass /></ParallaxLayer>
+</ParallaxScene>
+
+// Or a path: eased keys, a cut (instant switch), drift and a shake
+<ParallaxScene
+  path={[
+    { at: 0, cam: { x: 500, y: 500, z: 1 } },
+    { at: 2, cam: { x: 650, y: 560, z: 2.6 } },
+    { at: 3, cam: { x: 200, y: 780, z: 1.8 }, cut: true },
+  ]}
+  handheld
+  shakes={[{ at: 3, amount: 14 }]}
+>
+  …
+</ParallaxScene>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| camera | `{ x, y, z, rx?, ry?, roll? }` | – | A camera you control, for a drag, a slider or a game. x and y are where it looks on the 1000 by 1000 stage (500, 500 is the centre), z the zoom (1 shows all, 2 half of each side), rx and ry tilt the scene in degrees, roll turns it. It wins over path. |
+| path | `CamKey[]` | – | Keyframes in seconds: { at, cam, cut?, ease? }. The camera eases from the key before to this one with ease (inOut, out, in or linear), zoom in log space; a cut key holds the key before until its time and then jumps. Sorted by at. |
+| at | `number` | `0` | Clock time in seconds at which the path starts. Outside a GoozzFrame the clock starts when the scene mounts. |
+| handheld | `boolean \| number \| { amount, seed }` | `off` | Hand-held drift: a slow wander of position and roll. true is 1; a number is more or less; seed picks another drift. Deterministic: the same time draws the same drift. |
+| shakes | `{ at, amount?, duration? }[]` | – | Impact shakes: at the peak amount (default 10 stage units) falling away linearly over duration seconds (default 0.7). |
+| tilt | `number` | `1` | How much rx and ry tilt the whole scene in perspective (2.5D). 0 turns the tilt off. |
+| className / style | `string / CSSProperties` | – | Added to the scene's box, 16:9 and clipped by default. Any other div attribute is passed through. |
+| ParallaxLayer: depth | `number` | `1` | 1 moves and zooms with the camera; below 1 is farther away and moves less, above 1 is nearer and moves more. Zoom grows as z to the power of depth. |
+| ParallaxLayer: blur | `number` | `0` | Softens the layer like a shallow depth of field, in steps of 0.3% of the scene width. 1 to 4 for a near or far plane out of focus. |
+| useParallaxCamera() | `() => CamState` | – | The camera a layer reads, with drift and shake: for art that needs the camera (a label that stays upright, a sound that follows the zoom). |
+
+Draw each layer a little larger than the frame (an SVG whose art spills past its viewBox) so a pan or a zoom never shows an edge. A layer's SVG child fills it and its overflow is visible.
+
+The camera moves layers with the `translate`, `rotate` and `scale` properties, never `transform`, so a layer keeps its own transform free for the art inside it.
+
+Under `prefers-reduced-motion` a live scene holds on the first key of its path, with no drift or shake. A camera you pass in `camera` is yours and always applies. A GoozzFrame ignores the setting so renders stay identical.
+
+All the arithmetic is pure and exported: `camAt`, `camFrame`, `handheld`, `camKick`, `layerStyle`, `layerView`. Use it in a canvas, a video or a test.
+
+Works in Plastic, Liquid Glass and Paper and in every palette: the scene and its layers have no colour of their own, so the art you draw with `--gz-*` variables follows them.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { ParallaxLayer, ParallaxScene } from "@/components/ui/parallax-scene";
+import { Slider } from "@/components/ui/slider";
+import { Clouds, DEPTHS, CastleHill, FarMountains, Grass, NearMountains, Sky } from "@/docs/art/parallax";
+
+/** Drag to pan, scroll (or the slider) to zoom, tilt in perspective: near layers move more than far ones. */
+export default function ParallaxSceneDemo() {
+  const [cam, setCam] = React.useState({ x: 500, y: 500, z: 1, rx: 0, ry: 0 });
+  const drag = React.useRef<{ x: number; y: number } | null>(null);
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-3">
+      <div
+        className="touch-none cursor-grab active:cursor-grabbing"
+        onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerMove={(e) => {
+          if (!drag.current) return;
+          const box = e.currentTarget.getBoundingClientRect();
+          const dx = ((e.clientX - drag.current.x) / box.width) * 1000;
+          const dy = ((e.clientY - drag.current.y) / box.height) * 1000;
+          drag.current = { x: e.clientX, y: e.clientY };
+          setCam((c) => ({ ...c, x: clamp(c.x - dx / c.z, 150, 850), y: clamp(c.y - dy / c.z, 250, 750) }));
+        }}
+        onWheel={(e) => setCam((c) => ({ ...c, z: clamp(c.z * (e.deltaY < 0 ? 1.08 : 0.92), 1, 3) }))}
+      >
+        <ParallaxScene camera={cam} aria-label="A hill with a castle under mountains. Drag to move the camera.">
+          <ParallaxLayer depth={DEPTHS.sky}><Sky /></ParallaxLayer>
+          <ParallaxLayer depth={DEPTHS.far}><FarMountains /></ParallaxLayer>
+          <ParallaxLayer depth={DEPTHS.near}><NearMountains /></ParallaxLayer>
+          <ParallaxLayer depth={DEPTHS.clouds}><Clouds /></ParallaxLayer>
+          <ParallaxLayer depth={DEPTHS.hill}><CastleHill /></ParallaxLayer>
+          <ParallaxLayer depth={DEPTHS.grass} blur={1}><Grass /></ParallaxLayer>
+        </ParallaxScene>
+      </div>
+      <div className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 gap-y-2 text-sm">
+        <span>Zoom</span>
+        <Slider aria-label="Zoom" min={1} max={3} step={0.01} value={[cam.z]} onValueChange={([z]) => setCam((c) => ({ ...c, z }))} />
+        <span>Tilt up</span>
+        <Slider aria-label="Tilt up and down" min={-10} max={10} step={0.1} value={[cam.rx]} onValueChange={([rx]) => setCam((c) => ({ ...c, rx }))} />
+        <span>Tilt side</span>
+        <Slider aria-label="Tilt left and right" min={-10} max={10} step={0.1} value={[cam.ry]} onValueChange={([ry]) => setCam((c) => ({ ...c, ry }))} />
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/parallax-scene.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { camFrame, camera, layerStyle, tiltOf, WIDE, type Cam, type CamKey, type CamKick, type CamState } from "@/lib/camera";
+import { useMoment } from "@/components/ui/moment-core";
+
+const ParallaxContext = React.createContext<CamState>(WIDE);
+
+/** The camera a `ParallaxLayer` below reads: the scene's camera with its drift and shake. The whole-stage camera outside a scene. */
+export function useParallaxCamera(): CamState {
+  return React.useContext(ParallaxContext);
+}
+
+export type ParallaxSceneProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** A camera you move yourself (a drag, a slider). It wins over `path`. The stage is 1000 by 1000 units: x and y are where it looks, z the zoom. */
+  camera?: Cam;
+  /** A camera path: keyframes in seconds, eased, with `cut` keys for instant switches. Driven by the kit clock, so a GoozzFrame draws it exactly. */
+  path?: readonly CamKey[];
+  /** Clock time in seconds at which the path starts. Default 0. */
+  at?: number;
+  /** Hand-held drift: `true` for 1, a number for more or less, `{ amount, seed }` for another drift. Default off. */
+  handheld?: boolean | number | { amount?: number; seed?: number };
+  /** Impact shakes: `{ at, amount, duration }`, `amount` in stage units. */
+  shakes?: readonly CamKick[];
+  /** How much the camera's `rx` and `ry` tilt the whole scene in perspective (2.5D). 0 turns it off. Default 1. */
+  tilt?: number;
+  children?: React.ReactNode;
+};
+
+/**
+ * A camera over layered art. Put `<ParallaxLayer depth>` children in it; the camera pans, zooms, rolls and tilts them
+ * by depth, so near layers move more than far ones. Drive it with a `camera` you control or a keyframed `path`: the path
+ * reads the kit clock, so inside a GoozzFrame the same time draws the same picture. Under reduced motion the camera
+ * holds on the path's first key, with no drift or shake.
+ */
+export function ParallaxScene({ camera: given, path, at = 0, handheld: drift, shakes, tilt = 1, className, children, ...props }: ParallaxSceneProps) {
+  const timed = !!path?.length || !!drift || !!shakes?.length;
+  const sceneProps = { ...props, className, tilt, children };
+  if (!timed) return <Stage {...sceneProps} cam={camera(given ?? WIDE)} />;
+  return <TimedScene {...sceneProps} given={given} path={path} at={at} drift={drift} shakes={shakes} />;
+}
+
+type StageProps = Omit<ParallaxSceneProps, "camera" | "path" | "at" | "handheld" | "shakes"> & { cam: CamState };
+
+function TimedScene({ given, path, at, drift, shakes, ...props }: Omit<StageProps, "cam"> & Pick<ParallaxSceneProps, "path" | "shakes"> & { given?: Cam; at: number; drift: ParallaxSceneProps["handheld"] }) {
+  const m = useMoment({ at, rest: 0 });
+  const t = m.t - m.at;
+  const amount = typeof drift === "object" ? (drift.amount ?? 1) : drift === true ? 1 : drift || 0;
+  const seed = typeof drift === "object" ? (drift.seed ?? 0) : 0;
+  const base = path?.length ? camFrame(t, path) : camera(WIDE);
+  // The camera you hold wins over the path; drift and shake ride on either. Reduced motion shows neither.
+  const held = given ? camera(given) : base;
+  const cam = m.reduced ? held : camFrame(t, [{ at: 0, cam: held }], { handheld: amount, seed, kicks: shakes });
+  return <Stage {...props} cam={cam} />;
+}
+
+function Stage({ cam, tilt = 1, className, style, children, ...props }: StageProps) {
+  const t = tiltOf(cam, tilt);
+  return (
+    <ParallaxContext.Provider value={cam}>
+      <div data-slot="parallax-scene" className={cn("gz-parallax", className)} style={style} {...props}>
+        <div className="gz-parallax__stage">
+          <div className="gz-parallax__tilt" style={{ rotate: `1 0 0 ${t.rx.toFixed(3)}deg`, scale: t.cover.toFixed(4) }}>
+            <div className="gz-parallax__tilt" style={{ rotate: `0 1 0 ${t.ry.toFixed(3)}deg` }}>
+              {children}
+            </div>
+          </div>
+        </div>
+      </div>
+    </ParallaxContext.Provider>
+  );
+}
+
+export type ParallaxLayerProps = React.ComponentProps<"div"> & {
+  /** 1 moves and zooms with the camera; below 1 is farther away (it moves less), above 1 is nearer (it moves more). Default 1. */
+  depth?: number;
+  /** Softens the layer like a shallow depth of field: 0 sharp, 1 to 4 for a near or far plane out of focus. Default 0. */
+  blur?: number;
+};
+
+/**
+ * One plane of a `ParallaxScene`: it fills the scene and follows the camera by its depth. Draw it a little larger than
+ * the frame (an SVG with a viewBox that spills past 0..1000) so a pan never shows its edge.
+ */
+export function ParallaxLayer({ depth = 1, blur = 0, className, style, children, ...props }: ParallaxLayerProps) {
+  const cam = useParallaxCamera();
+  return (
+    <div
+      data-slot="parallax-layer"
+      data-depth={depth}
+      data-blur={blur || undefined}
+      className={cn("gz-parallax__layer", className)}
+      style={{ ...layerStyle(cam, depth), ...(blur ? { ["--gz-parallax-blur-steps" as string]: blur } : null), ...style }}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+## Parallax Layer
+
+One plane of a ParallaxScene. It fills the scene and follows the camera by its depth: depth 1 moves with the camera, a far layer (below 1) moves and zooms less, a near layer (above 1) moves and zooms more. Give a near or far layer a blur for a shallow depth of field.
+
+Docs: https://www.goozz.io/docs/components/parallax-layer/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/parallax-scene`
+
+### Usage
+
+```tsx
+import { ParallaxLayer, ParallaxScene } from "@/components/ui/parallax-scene"
+
+<ParallaxScene camera={{ x: 300, y: 500, z: 1.5 }}>
+  <ParallaxLayer depth={0.3}><svg viewBox="0 0 1600 900">…mountains…</svg></ParallaxLayer>
+  <ParallaxLayer depth={1}><svg viewBox="0 0 1600 900">…the hill…</svg></ParallaxLayer>
+  <ParallaxLayer depth={1.8} blur={1}><svg viewBox="0 0 1600 900">…grass…</svg></ParallaxLayer>
+</ParallaxScene>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| depth | `number` | `1` | 1 moves and zooms with the camera. Below 1 the layer is farther away: it moves and zooms less (0 never moves, like a sky). Above 1 it is nearer: it moves more. Zoom grows as z to the power of depth; a layer rolls with the camera up to depth 1. |
+| blur | `number` | `0` | Softens the layer, in steps of 0.3% of the scene width. 1 to 4 for a plane out of focus. |
+| className / style | `string / CSSProperties` | – | Added to the layer. The camera sets its translate, rotate and scale; set your own style after them only for other properties. |
+
+A layer must be a child of a ParallaxScene; outside one it stays where it is drawn.
+
+Layers are positioned over the whole scene (inset 0). A child SVG fills the layer and its overflow is visible, so art may spill past the frame.
+
+The same depths place layers at real distances in Goozz Spatial: see SpatialParallax.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { ParallaxLayer, ParallaxScene } from "@/components/ui/parallax-scene";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { CastleHill, Clouds, DEPTHS, FarMountains, Grass, NearMountains, Sky } from "@/docs/art/parallax";
+
+/** The same camera over the same layers; the depth strength scales every depth's distance from 1, and the grass can be put out of focus. */
+export default function ParallaxLayerDemo() {
+  const [strength, setStrength] = React.useState(1);
+  const [pan, setPan] = React.useState(280);
+  const [soft, setSoft] = React.useState(true);
+  const depth = (d: number) => 1 + (d - 1) * strength;
+  return (
+    <div className="flex w-full max-w-2xl flex-col gap-3">
+      <ParallaxScene camera={{ x: pan, y: 500, z: 1.5 }} aria-label="Layers at different depths under one camera">
+        <ParallaxLayer depth={depth(DEPTHS.sky)}><Sky /></ParallaxLayer>
+        <ParallaxLayer depth={depth(DEPTHS.far)}><FarMountains /></ParallaxLayer>
+        <ParallaxLayer depth={depth(DEPTHS.near)}><NearMountains /></ParallaxLayer>
+        <ParallaxLayer depth={depth(DEPTHS.clouds)}><Clouds /></ParallaxLayer>
+        <ParallaxLayer depth={depth(DEPTHS.hill)}><CastleHill /></ParallaxLayer>
+        <ParallaxLayer depth={depth(DEPTHS.grass)} blur={soft ? 1 : 0}><Grass /></ParallaxLayer>
+      </ParallaxScene>
+      <div className="grid grid-cols-[6.5rem_1fr] items-center gap-x-3 gap-y-2 text-sm">
+        <span>Camera x</span>
+        <Slider aria-label="Camera x" min={250} max={750} step={1} value={[pan]} onValueChange={([v]) => setPan(v)} />
+        <span>Depth strength</span>
+        <Slider aria-label="Depth strength" min={0} max={2} step={0.01} value={[strength]} onValueChange={([v]) => setStrength(v)} />
+        <Label htmlFor="parallax-soft">Blur the grass</Label>
+        <Switch id="parallax-soft" checked={soft} onCheckedChange={setSoft} />
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/parallax-scene.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { camFrame, camera, layerStyle, tiltOf, WIDE, type Cam, type CamKey, type CamKick, type CamState } from "@/lib/camera";
+import { useMoment } from "@/components/ui/moment-core";
+
+const ParallaxContext = React.createContext<CamState>(WIDE);
+
+/** The camera a `ParallaxLayer` below reads: the scene's camera with its drift and shake. The whole-stage camera outside a scene. */
+export function useParallaxCamera(): CamState {
+  return React.useContext(ParallaxContext);
+}
+
+export type ParallaxSceneProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** A camera you move yourself (a drag, a slider). It wins over `path`. The stage is 1000 by 1000 units: x and y are where it looks, z the zoom. */
+  camera?: Cam;
+  /** A camera path: keyframes in seconds, eased, with `cut` keys for instant switches. Driven by the kit clock, so a GoozzFrame draws it exactly. */
+  path?: readonly CamKey[];
+  /** Clock time in seconds at which the path starts. Default 0. */
+  at?: number;
+  /** Hand-held drift: `true` for 1, a number for more or less, `{ amount, seed }` for another drift. Default off. */
+  handheld?: boolean | number | { amount?: number; seed?: number };
+  /** Impact shakes: `{ at, amount, duration }`, `amount` in stage units. */
+  shakes?: readonly CamKick[];
+  /** How much the camera's `rx` and `ry` tilt the whole scene in perspective (2.5D). 0 turns it off. Default 1. */
+  tilt?: number;
+  children?: React.ReactNode;
+};
+
+/**
+ * A camera over layered art. Put `<ParallaxLayer depth>` children in it; the camera pans, zooms, rolls and tilts them
+ * by depth, so near layers move more than far ones. Drive it with a `camera` you control or a keyframed `path`: the path
+ * reads the kit clock, so inside a GoozzFrame the same time draws the same picture. Under reduced motion the camera
+ * holds on the path's first key, with no drift or shake.
+ */
+export function ParallaxScene({ camera: given, path, at = 0, handheld: drift, shakes, tilt = 1, className, children, ...props }: ParallaxSceneProps) {
+  const timed = !!path?.length || !!drift || !!shakes?.length;
+  const sceneProps = { ...props, className, tilt, children };
+  if (!timed) return <Stage {...sceneProps} cam={camera(given ?? WIDE)} />;
+  return <TimedScene {...sceneProps} given={given} path={path} at={at} drift={drift} shakes={shakes} />;
+}
+
+type StageProps = Omit<ParallaxSceneProps, "camera" | "path" | "at" | "handheld" | "shakes"> & { cam: CamState };
+
+function TimedScene({ given, path, at, drift, shakes, ...props }: Omit<StageProps, "cam"> & Pick<ParallaxSceneProps, "path" | "shakes"> & { given?: Cam; at: number; drift: ParallaxSceneProps["handheld"] }) {
+  const m = useMoment({ at, rest: 0 });
+  const t = m.t - m.at;
+  const amount = typeof drift === "object" ? (drift.amount ?? 1) : drift === true ? 1 : drift || 0;
+  const seed = typeof drift === "object" ? (drift.seed ?? 0) : 0;
+  const base = path?.length ? camFrame(t, path) : camera(WIDE);
+  // The camera you hold wins over the path; drift and shake ride on either. Reduced motion shows neither.
+  const held = given ? camera(given) : base;
+  const cam = m.reduced ? held : camFrame(t, [{ at: 0, cam: held }], { handheld: amount, seed, kicks: shakes });
+  return <Stage {...props} cam={cam} />;
+}
+
+function Stage({ cam, tilt = 1, className, style, children, ...props }: StageProps) {
+  const t = tiltOf(cam, tilt);
+  return (
+    <ParallaxContext.Provider value={cam}>
+      <div data-slot="parallax-scene" className={cn("gz-parallax", className)} style={style} {...props}>
+        <div className="gz-parallax__stage">
+          <div className="gz-parallax__tilt" style={{ rotate: `1 0 0 ${t.rx.toFixed(3)}deg`, scale: t.cover.toFixed(4) }}>
+            <div className="gz-parallax__tilt" style={{ rotate: `0 1 0 ${t.ry.toFixed(3)}deg` }}>
+              {children}
+            </div>
+          </div>
+        </div>
+      </div>
+    </ParallaxContext.Provider>
+  );
+}
+
+export type ParallaxLayerProps = React.ComponentProps<"div"> & {
+  /** 1 moves and zooms with the camera; below 1 is farther away (it moves less), above 1 is nearer (it moves more). Default 1. */
+  depth?: number;
+  /** Softens the layer like a shallow depth of field: 0 sharp, 1 to 4 for a near or far plane out of focus. Default 0. */
+  blur?: number;
+};
+
+/**
+ * One plane of a `ParallaxScene`: it fills the scene and follows the camera by its depth. Draw it a little larger than
+ * the frame (an SVG with a viewBox that spills past 0..1000) so a pan never shows its edge.
+ */
+export function ParallaxLayer({ depth = 1, blur = 0, className, style, children, ...props }: ParallaxLayerProps) {
+  const cam = useParallaxCamera();
+  return (
+    <div
+      data-slot="parallax-layer"
+      data-depth={depth}
+      data-blur={blur || undefined}
+      className={cn("gz-parallax__layer", className)}
+      style={{ ...layerStyle(cam, depth), ...(blur ? { ["--gz-parallax-blur-steps" as string]: blur } : null), ...style }}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+```
+
+## Paper Tear
+
+A scene change that rips the paper. The outgoing scene is clipped along a ragged edge that travels across the screen, with a torn rim and a shadow along it, and the next scene shows through behind. It is a function of the clock (or of a progress you pass), so a GoozzFrame draws it exactly. Under reduced motion it becomes a fade.
+
+Docs: https://www.goozz.io/docs/components/paper-tear/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/paper-tear`
+
+### Usage
+
+```tsx
+import { PaperTear, usePaperTear } from "@/components/ui/paper-tear"
+
+// On a clock (a GoozzFrame, a video): starts at 1 s, takes 0.6 s
+<PaperTear at={1} duration={0.6} from={<SceneA />} to={<SceneB />} />
+
+// Or started by a button
+const tear = usePaperTear(0.8)
+<PaperTear progress={tear.progress} direction="down" seed={3} from={<SceneA />} to={<SceneB />} />
+<Button onClick={tear.play}>Next scene</Button>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| from | `ReactNode` | `required` | The scene that is torn away. |
+| to | `ReactNode` | `required` | The scene underneath, revealed as the paper rips. It stays mounted, so its own state is kept. |
+| at | `number` | `0` | Clock time in seconds at which the tear starts. Outside a GoozzFrame the clock starts when the component mounts. |
+| duration | `number` | `0.6` | Seconds the tear takes to cross the scene. |
+| progress | `number` | – | Drive the tear yourself, 0 (nothing torn) to 1 (all torn). It replaces the clock: at and duration are not used. |
+| direction | `"right" \| "left" \| "down" \| "up"` | `"right"` | The way the tear travels. right rips from the left edge to the right. |
+| seed | `number` | `5` | Another seed is another ragged line. The same seed draws the same edge. |
+| className / style | `string / CSSProperties` | – | Added to the box, 16:9 by default; size it like any block. Any other div attribute is passed through. |
+| usePaperTear(duration) | `() => { progress, playing, play, reset }` | `0.6` | A tear you start yourself: play() runs progress from 0 to 1 on the live clock and leaves it at 1 until reset(). |
+
+The edge is drawn in `--gz-surface-top` with a fibre line and a shadow from `--gz-outline`, so it follows the palette and the material (it reads as a pale torn rim in light palettes and a dim one in Lantern).
+
+Under `prefers-reduced-motion` a live tear becomes a fade of the outgoing scene, over the same time. A GoozzFrame ignores the setting so renders stay identical.
+
+While the paper is whole the incoming scene is hidden from assistive technology; once torn the outgoing scene is removed.
+
+The ragged edge is `tearEdge` and `tearClipPath`: pure, seeded and exported, for a canvas, a video or a test.
+
+### Example
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { PaperTear, usePaperTear } from "@/components/ui/paper-tear";
+import { stageOf, Village } from "@/docs/art/parallax";
+
+const castle = stageOf(1050, 470);
+
+/** Tear from the wide view to the castle. usePaperTear runs the progress on the live clock; Tear again rewinds it. */
+export default function PaperTearDemo() {
+  const tear = usePaperTear(0.8);
+  return (
+    <div className="flex w-full max-w-2xl flex-col items-center gap-3">
+      <PaperTear
+        className="overflow-hidden rounded-[var(--gz-radius-lg)] border-2 border-[var(--gz-outline)]"
+        progress={tear.progress}
+        from={<Village />}
+        to={<Village camera={{ x: castle.x, y: castle.y, z: 2.4 }} />}
+      />
+      <Button size="sm" variant="secondary" onClick={tear.play} disabled={tear.playing}>
+        {tear.progress >= 1 ? "Tear again" : "Tear the page"}
+      </Button>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/paper-tear.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { ease } from "@/lib/timeline";
+import { tearClipPath, tearEdge, tearFade, tearProgress, type TearDirection } from "@/lib/camera";
+import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
+import { useReducedMotion } from "@/components/ui/moment-core";
+
+export type PaperTearProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** The scene that is torn away. */
+  from: React.ReactNode;
+  /** The scene underneath, revealed as the paper rips. */
+  to: React.ReactNode;
+  /** Clock time in seconds at which the tear starts. Outside a GoozzFrame the clock starts at mount. Default 0. */
+  at?: number;
+  /** Seconds the tear takes to cross the scene. Default 0.6. */
+  duration?: number;
+  /** Drive the tear yourself, 0 (nothing torn) to 1 (all torn). It replaces the clock: `at` and `duration` are not used. */
+  progress?: number;
+  /** The way the tear travels. Default `right`: it rips from the left edge to the right. */
+  direction?: TearDirection;
+  /** Another seed is another ragged line. Default 5. */
+  seed?: number;
+};
+
+/**
+ * A scene change that rips the paper: `from` is clipped along a ragged edge that travels across, revealing `to`, with a
+ * torn rim and a shadow along the edge. It is a pure function of the clock (or of `progress`), so a GoozzFrame draws it
+ * exactly. Under reduced motion, live, the tear becomes a fade.
+ */
+export function PaperTear({ progress, ...props }: PaperTearProps) {
+  return progress === undefined ? <ClockedTear {...props} /> : <Tear {...props} p={progress} />;
+}
+
+function ClockedTear({ at = 0, duration = 0.6, ...props }: Omit<PaperTearProps, "progress">) {
+  const t = useGoozzTime();
+  return <Tear {...props} p={tearProgress(t, at, duration)} />;
+}
+
+function Tear({ from, to, p, direction = "right", seed = 5, at: _at, duration: _duration, className, ...props }: Omit<PaperTearProps, "progress"> & { p: number }) {
+  const frame = useIsGoozzFrame();
+  const fade = useReducedMotion() && !frame;
+  const torn = p >= 1;
+  const waiting = p <= 0;
+  const points = React.useMemo(() => (fade || torn || waiting ? [] : tearEdge(p, { seed, direction })), [fade, torn, waiting, p, seed, direction]);
+  const shadow = React.useMemo(() => (points.length ? tearEdge(p, { seed, direction, offset: 0.8 }) : []), [points, p, seed, direction]);
+  const line = (pts: readonly (readonly [number, number])[]) => `M${pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(" L")}`;
+  return (
+    <div data-slot="paper-tear" data-state={waiting ? "waiting" : torn ? "torn" : "tearing"} className={cn("gz-paper-tear", className)} {...props}>
+      <div className="gz-paper-tear__scene" aria-hidden={!torn || undefined}>
+        {to}
+      </div>
+      {!torn && (
+        <div
+          className="gz-paper-tear__scene gz-paper-tear__out"
+          aria-hidden={!waiting || undefined}
+          style={fade ? { opacity: tearFade(p) } : points.length ? { clipPath: tearClipPath(points, direction) } : undefined}
+        >
+          {from}
+        </div>
+      )}
+      {points.length > 0 && (
+        <svg className="gz-paper-tear__edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path className="gz-paper-tear__shadow" d={line(shadow)} />
+          <path className="gz-paper-tear__rim" d={line(points)} />
+          <path className="gz-paper-tear__fibre" d={line(points)} />
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A tear you start yourself: `play()` runs `progress` from 0 to 1 over `duration` seconds on the live clock, and
+ * `progress` stays at 1 until `reset()`. Hand `progress` to `<PaperTear progress>`. Live only; a GoozzFrame uses `at`.
+ */
+export function usePaperTear(duration = 0.6): { progress: number; playing: boolean; play: () => void; reset: () => void } {
+  const [progress, setProgress] = React.useState(0);
+  const [playing, setPlaying] = React.useState(false);
+  const run = React.useRef(0);
+  React.useEffect(() => () => cancelAnimationFrame(run.current), []);
+  const play = React.useCallback(() => {
+    cancelAnimationFrame(run.current);
+    const start = performance.now();
+    setPlaying(true);
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / (duration * 1000));
+      setProgress(ease.linear(k));
+      if (k < 1) run.current = requestAnimationFrame(tick);
+      else setPlaying(false);
+    };
+    setProgress(0);
+    run.current = requestAnimationFrame(tick);
+  }, [duration]);
+  const reset = React.useCallback(() => {
+    cancelAnimationFrame(run.current);
+    setPlaying(false);
+    setProgress(0);
+  }, []);
+  return { progress, playing, play, reset };
+}
 ```
 
 ## Spatial Button
@@ -53649,4 +54220,437 @@ function SpatialCameraPath({ keys, t, shakes, portrait = "auto", enabled = true,
   return null;
 }
 export { SpatialCameraPath };
+```
+
+## Spatial Parallax
+
+The 2D ParallaxScene in depth. Each SpatialParallaxLayer stands at a real distance behind or in front of the focus plane, scaled to keep the size it is drawn, and the same camera keys, cuts, hand-held drift and kicks move the diorama, so near layers slide past far ones by their distance. The scene moves, not the viewer: orbit it, walk round it in VR or place it on a table in AR while it plays, and your own movement adds true parallax on top.
+
+Docs: https://www.goozz.io/docs/components/spatial-parallax/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-parallax`
+
+### Usage
+
+```tsx
+import { Canvas } from "@react-three/fiber"
+import { SpatialClock, SpatialParallax, SpatialParallaxLayer, type CamKey } from "@goozz-ui/ui/spatial"
+
+// The same keys as the 2D <ParallaxScene path>: the stage is 1000 by 1000 units, z is the zoom.
+const PATH: CamKey[] = [
+  { at: 0, cam: { x: 500, y: 500, z: 1 } },
+  { at: 2, cam: { x: 650, y: 560, z: 2.2 } },
+  { at: 3, cam: { x: 200, y: 780, z: 1.6 }, cut: true },
+];
+
+<Canvas>
+  <SpatialClock time={t}>
+    <SpatialParallax path={PATH} handheld shakes={[{ at: 3, amount: 14 }]}>
+      <SpatialParallaxLayer depth={0.3}>{/* mountains, laid out in metres */}</SpatialParallaxLayer>
+      <SpatialParallaxLayer depth={1}>{/* the hill */}</SpatialParallaxLayer>
+      <SpatialParallaxLayer depth={1.8}>{/* grass */}</SpatialParallaxLayer>
+    </SpatialParallax>
+  </SpatialClock>
+</Canvas>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| camera | `Cam` | – | A camera you control: { x, y, z, rx?, ry?, roll? } on the 1000 by 1000 stage, z the zoom. It wins over path. |
+| path | `readonly CamKey[]` | – | Keyframes in seconds: { at, cam, cut?, ease? }, eased with log zoom; a cut key jumps. The same keys as the 2D ParallaxScene. |
+| t | `number` | – | Time in seconds. Left out, it is the nearest SpatialClock, else the live clock. |
+| handheld | `boolean \| number \| { amount, seed }` | `off` | Hand-held drift. Deterministic: the same time draws the same drift. |
+| shakes | `readonly CamKick[]` | – | Impact shakes: { at, amount (stage units), duration (seconds, default 0.7) }. |
+| tilt | `number` | `1` | How much the camera's rx and ry tilt the diorama. 0 turns it off. |
+| size | `[number, number]` | `[1.6, 0.9]` | The frame of the diorama in metres, width then height. |
+| distance | `number` | `1.2` | How far the camera stands from the focus plane at zoom 1, in metres. Layers stand at distance * (1 - 1 / depth). |
+| position | `[number, number, number]` | – | Where the middle of the focus plane stands. |
+| id | `string` | – | The name of the group in the scene. |
+| SpatialParallaxLayer: depth | `number` | `1` | 1 stands on the focus plane. Below 1 it stands behind, above 1 in front (depth 0.5 is 1.2 m behind at the default distance). Its content is laid out in metres as at depth 1 and scaled by 1 / depth to keep its drawn size. Depths below 0.2 are held at 0.2. |
+
+The scene moves, not the viewer, so the orbit controls, a headset or a hand can look at it while the camera path plays. There is nothing to switch off, unlike SpatialCameraPath.
+
+Nothing clips a layer: its edges are real edges in space. Make a layer larger than the frame (the demo's are 1.5 times) and keep the path inside it.
+
+There is no depth-of-field blur in 3D; the viewer's own focus and distance do that work.
+
+The camera arithmetic is the 2D one (cam.ts is a copy of src/lib/camera.ts, held to it by tests/spatial-parallax.test.mjs); the mapping to a diorama is parallaxRig and layerPlacement, pure and exported.
+
+Under prefers-reduced-motion without t the camera holds on the first key, with no drift or shake.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialClock, SpatialParallax, type CamKey, type CamKick } from "@/spatial";
+import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { VillageLayers } from "@/docs/spatial/village-art";
+import { stageOf } from "@/docs/art/parallax";
+import { useGoozzSpatialColors } from "@/spatial";
+import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+
+const castle = stageOf(1050, 470);
+/** The same path as the 2D scene: wide, push in to the castle, cut to the grass, pull back. */
+const PATH: CamKey[] = [
+  { at: 0, cam: { x: 500, y: 500, z: 1 } },
+  { at: 2.4, cam: { x: castle.x, y: castle.y, z: 2.2, ry: -4 }, ease: "out" },
+  { at: 3.6, cam: { x: castle.x, y: castle.y, z: 2.2, ry: -4 } },
+  { at: 3.6, cam: { x: 250, y: 780, z: 1.6, roll: 2 }, cut: true },
+  { at: 6, cam: { x: 500, y: 500, z: 1 } },
+];
+const SHAKES: CamKick[] = [{ at: 3.6, amount: 14, duration: 0.6 }];
+const LENGTH = 6;
+
+function Sky() {
+  const colors = useGoozzSpatialColors();
+  return <color attach="background" args={[colors.pageSky]} />;
+}
+
+/** The village in depth. The layers stand at real distances; the camera path moves the diorama, so orbit it while it plays. */
+export default function SpatialParallaxDemo() {
+  const [time, setTime] = React.useState(0);
+  const [playing, setPlaying] = React.useState(false);
+  const [handheld, setHandheld] = React.useState(false);
+  const [shake, setShake] = React.useState(true);
+  const [tilt, setTilt] = React.useState(true);
+
+  React.useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const delta = (now - last) / 1000;
+      last = now;
+      setTime((t) => {
+        if (t + delta >= LENGTH) {
+          setPlaying(false);
+          return LENGTH;
+        }
+        return t + delta;
+      });
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
+
+  return (
+    <SpatialDemoFrame
+      toggles={[
+        { id: "handheld", label: "Hand-held", checked: handheld, onChange: setHandheld },
+        { id: "shake", label: "Impact shake", checked: shake, onChange: setShake },
+        { id: "tilt", label: "Tilt", checked: tilt, onChange: setTilt },
+      ]}
+      controls={
+        <DemoField label="Camera path">
+          <div className="w-44">
+            <Slider value={[time]} min={0} max={LENGTH} step={0.01} aria-label="Time in seconds" onValueChange={([v]) => { setPlaying(false); setTime(v); }} />
+          </div>
+          <Button size="sm" variant="outline" onClick={() => { if (time >= LENGTH) setTime(0); setPlaying((p) => !p); }}>
+            {playing ? "Pause" : "Play camera path"}
+          </Button>
+        </DemoField>
+      }
+      status={`t = ${time.toFixed(2)} s`}
+      camera={{ position: [0, 0, 1.2], fov: 41 }}
+      target={[0, 0, 0]}
+      orbit={{ minDistance: 0.6, maxDistance: 5 }}
+    >
+      <Sky />
+      <SpatialClock time={time}>
+        <SpatialParallax path={PATH} shakes={shake ? SHAKES : undefined} handheld={handheld} tilt={tilt ? 1 : 0}>
+          <VillageLayers />
+        </SpatialParallax>
+      </SpatialClock>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-parallax.tsx)
+
+```tsx
+// A parallax scene in depth (the 2D ParallaxScene in src/components/ui/parallax-scene.tsx): layers stand at real z
+// depths in a diorama and the same camera path, kicks and hand-held drift (cam.ts, the copy of src/lib/camera.ts) move
+// them, so the layers separate by their distance as they do by their depth in 2D. The scene moves, not the viewer: the
+// orbit, a headset or a hand look at a diorama that is already framed, and the viewer's own movement adds true parallax.
+// Time is `t`, else the nearest SpatialClock, else the live clock. Under reduced motion without `t` the camera holds on
+// the first key with no drift or shake. Nothing here is drawn: layers hold what the app puts in them.
+import * as React from "react";
+import { camFrame, camera, type Cam, type CamKey, type CamKick } from "../cam";
+import { useSpatialTime } from "../clock";
+import { prefersReducedMotion } from "../material";
+import { layerPlacement, PARALLAX, parallaxRig } from "../parallax-state";
+
+export type SpatialParallaxProps = {
+  /** A camera you control (a drag, a slider). It wins over `path`. The stage is 1000 by 1000 units: x and y are where it looks, z the zoom. */
+  camera?: Cam;
+  /** A camera path in seconds: eased keys, `cut` keys jump. The same keys as the 2D ParallaxScene. */
+  path?: readonly CamKey[];
+  /** Seconds. Else the nearest SpatialClock, else the live clock. */
+  t?: number;
+  /** Hand-held drift: true for 1, a number for more or less, `{ amount, seed }` for another drift. Default off. */
+  handheld?: boolean | number | { amount?: number; seed?: number };
+  /** Impact shakes: { at, amount (stage units), duration (seconds) }. */
+  shakes?: readonly CamKick[];
+  /** How much the camera's rx and ry tilt the whole diorama. 0 turns it off. Default 1. */
+  tilt?: number;
+  /** The frame of the diorama in metres, width then height. Default 1.6 by 0.9. */
+  size?: readonly [number, number];
+  /** How far the camera stands from the focus plane at zoom 1, in metres. Default 1.2. */
+  distance?: number;
+  /** Where the middle of the focus plane stands. Default the origin. */
+  position?: [number, number, number];
+  /** The name of the piece in the scene. */
+  id?: string;
+  children?: React.ReactNode;
+};
+
+const Context = React.createContext<number>(PARALLAX.distance);
+
+function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt = 1, size = PARALLAX.size, distance = PARALLAX.distance, position, id, children }: SpatialParallaxProps) {
+  const timed = !!path?.length || !!drift || !!shakes?.length;
+  const time = useSpatialTime(t, { rest: 0, active: timed });
+  const reduced = prefersReducedMotion() && t === undefined;
+  const amount = typeof drift === "object" ? (drift.amount ?? 1) : drift === true ? 1 : drift || 0;
+  const seed = typeof drift === "object" ? (drift.seed ?? 0) : 0;
+  const held = given ? camera(given) : camFrame(time, path ?? []);
+  const cam = reduced ? held : camFrame(time, [{ at: 0, cam: held }], { handheld: amount, seed, kicks: shakes });
+  const rig = parallaxRig(cam, { size, distance, tilt });
+  return (
+    <Context.Provider value={distance}>
+      <group name={id} position={position}>
+        <group rotation={rig.tilt}>
+          <group rotation={rig.roll} position={rig.position}>
+            {children}
+          </group>
+        </group>
+      </group>
+    </Context.Provider>
+  );
+}
+
+export type SpatialParallaxLayerProps = {
+  /** 1 stands on the focus plane and moves with the camera; below 1 is farther back, above 1 nearer. Default 1. */
+  depth?: number;
+  children?: React.ReactNode;
+};
+
+/** One plane of a SpatialParallax at its real distance. Its content is laid out in metres as if at depth 1: the layer scales it to keep its drawn size. */
+function SpatialParallaxLayer({ depth = 1, children }: SpatialParallaxLayerProps) {
+  const distance = React.useContext(Context);
+  const place = layerPlacement(depth, distance);
+  return (
+    <group position={[0, 0, place.z]} scale={place.scale} userData={{ depth }}>
+      {children}
+    </group>
+  );
+}
+
+export { SpatialParallax, SpatialParallaxLayer };
+```
+
+## Spatial Paper Tear
+
+The 2D PaperTear as a scene transition in depth. A sheet of paper stands in front of what it covers and rips away along a ragged edge that travels across it, with the pale torn rim, the dashed fibre line and the shadow of the 2D rule. The edge is the 2D one, so the same seed tears the same way. Put it in front of a scene, give it a time, and the scene behind is revealed.
+
+Docs: https://www.goozz.io/docs/components/spatial-paper-tear/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-paper-tear`
+
+### Usage
+
+```tsx
+import { Canvas } from "@react-three/fiber"
+import { SpatialClock, SpatialPaperTear } from "@goozz-ui/ui/spatial"
+
+<Canvas>
+  <SpatialClock time={t}>
+    <NextScene />
+    <SpatialPaperTear at={1} duration={0.6} direction="down" position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+  </SpatialClock>
+</Canvas>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| at | `number` | `0` | Seconds at which the tear starts. |
+| duration | `number` | `0.6` | Seconds the tear takes to cross the sheet. |
+| progress | `number` | – | Drive the tear yourself, 0 (whole) to 1 (gone). It replaces the clock. |
+| t | `number` | – | Time in seconds. Left out, it is the nearest SpatialClock, else the live clock. |
+| direction | `"right" \| "left" \| "down" \| "up"` | `"right"` | The way the tear travels. |
+| seed | `number` | `5` | Another seed is another ragged line. |
+| size | `[number, number]` | `[1.6, 0.9]` | The sheet in metres, width then height. |
+| position | `[number, number, number]` | – | Where the centre of the sheet stands. Put it in front of what it covers. |
+| material | `"plastic" \| "glass"` | `inherited` | Override the surface material. |
+| id | `string` | – | The name of the group in the scene. |
+
+The sheet is one painted plane, repainted as the edge travels; once the tear is over it renders nothing.
+
+The colours are the 2D rule's: the sheet is --gz-surface, the rim --gz-surface-top, the fibre and the shadow mixes of --gz-text and --gz-outline, so it follows the palette (Lantern tears a dark sheet).
+
+Under prefers-reduced-motion without a time the sheet is already gone: the next scene shows at once.
+
+The ragged edge is tearEdge, pure and seeded; the sheet's state at a time is tearSheet.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialClock, SpatialPaperTear, type TearDirection } from "@/spatial";
+import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { VillageLayers } from "@/docs/spatial/village-art";
+import { useGoozzSpatialColors } from "@/spatial";
+import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { SpatialParallax } from "@/spatial";
+
+const DIRECTIONS: TearDirection[] = ["right", "left", "down", "up"];
+
+function Sky() {
+  const colors = useGoozzSpatialColors();
+  return <color attach="background" args={[colors.pageSky]} />;
+}
+
+/** A sheet of paper in front of the village rips away. Scrub the tear or press Tear; pick the way it travels. */
+export default function SpatialPaperTearDemo() {
+  const [time, setTime] = React.useState(0.9);
+  const [playing, setPlaying] = React.useState(false);
+  const [direction, setDirection] = React.useState<TearDirection>("right");
+
+  React.useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const delta = (now - last) / 1000;
+      last = now;
+      setTime((t) => {
+        if (t + delta >= 1.8) {
+          setPlaying(false);
+          return 1.8;
+        }
+        return t + delta;
+      });
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
+
+  return (
+    <SpatialDemoFrame
+      controls={
+        <>
+          <DemoField label="Time">
+            <div className="w-40">
+              <Slider value={[time]} min={0} max={1.8} step={0.01} aria-label="Time in seconds" onValueChange={([v]) => { setPlaying(false); setTime(v); }} />
+            </div>
+            <Button size="sm" variant="outline" onClick={() => { setTime(0); setPlaying(true); }}>
+              Tear
+            </Button>
+          </DemoField>
+          <DemoField label="Direction">
+            <ToggleGroup type="single" value={direction} onValueChange={(v) => v && setDirection(v as TearDirection)} aria-label="Direction of the tear">
+              {DIRECTIONS.map((d) => <ToggleGroupItem key={d} value={d}>{d}</ToggleGroupItem>)}
+            </ToggleGroup>
+          </DemoField>
+        </>
+      }
+      status={`t = ${time.toFixed(2)} s, the tear runs from 0.6 s to 1.2 s`}
+      camera={{ position: [0, 0, 1.2], fov: 41 }}
+      target={[0, 0, 0]}
+      orbit={{ minDistance: 0.6, maxDistance: 5 }}
+    >
+      <Sky />
+      <SpatialClock time={time}>
+        <SpatialParallax camera={{ x: 500, y: 500, z: 1 }}>
+          <VillageLayers />
+        </SpatialParallax>
+        <SpatialPaperTear at={0.6} duration={0.6} direction={direction} position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+      </SpatialClock>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-paper-tear.tsx)
+
+```tsx
+// The paper tear in depth (the 2D PaperTear in src/components/ui/paper-tear.tsx): a sheet of paper that rips away along a
+// ragged edge, with the torn rim, the shadow and the dashed fibre of the 2D rule, and shows what is behind it. The sheet is
+// one painted plane, repainted as the edge travels; the edge is the 2D one (cam.ts, the copy of src/lib/camera.ts), so the
+// same seed rips the same way. Time is `progress`, else `t`, else the nearest SpatialClock, else the live clock. Under reduced
+// motion without a time the sheet is already gone.
+import * as React from "react";
+import { cssColorText } from "../css";
+import type { GoozzSpatialMaterial } from "../material";
+import { SpatialPaint } from "../paint-plane";
+import { useSpatialTime } from "../clock";
+import type { TearDirection } from "../cam";
+import { paintTornSheet } from "../paper-tear-paint";
+import { TEAR_DEFAULT, TEAR_EDGE, TEAR_SHEET, tearSheet } from "../paper-tear-state";
+import { useGoozzSpatialTheme } from "../theme";
+
+export type SpatialPaperTearProps = {
+  /** Seconds at which the tear starts. Default 0. */
+  at?: number;
+  /** Seconds the tear takes to cross the sheet. Default 0.6. */
+  duration?: number;
+  /** Drive the tear yourself, 0 (whole) to 1 (gone). It replaces the clock. */
+  progress?: number;
+  /** Seconds. Else the nearest SpatialClock, else the live clock. */
+  t?: number;
+  /** The way the tear travels. Default right. */
+  direction?: TearDirection;
+  /** Another seed is another ragged line. Default 5. */
+  seed?: number;
+  /** The sheet in metres, width then height. Default 1.6 by 0.9. */
+  size?: readonly [number, number];
+  /** Where the sheet's centre stands. Put it in front of what it covers. */
+  position?: [number, number, number];
+  /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
+  material?: GoozzSpatialMaterial;
+  /** The name of the piece in the scene. */
+  id?: string;
+};
+
+function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, size = TEAR_DEFAULT.size, position, material, id }: SpatialPaperTearProps) {
+  const { read, px } = useGoozzSpatialTheme(material);
+  const time = useSpatialTime(t, { rest: at + duration, active: progress === undefined });
+  const sheet = tearSheet(time, { at, duration, progress, seed, direction });
+  const width = size[0] / px(1);
+  const height = size[1] / px(1);
+  const colour = (text: string) => {
+    const read1 = cssColorText(text, read);
+    if (!read1) throw new Error(`Goozz Spatial: "${text}" cannot be read as a colour of the paper tear`);
+    return read1;
+  };
+  const colours = {
+    sheet: colour(TEAR_SHEET),
+    shadow: colour(TEAR_EDGE.shadow.color),
+    rim: colour(TEAR_EDGE.rim.color),
+    fibre: colour(TEAR_EDGE.fibre.color),
+  };
+  const { edge, shadow } = sheet;
+  const paint = React.useCallback(
+    (ctx: CanvasRenderingContext2D, k: number) => paintTornSheet(ctx, k, width, height, edge, shadow, direction, colours),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [width, height, edge, shadow, direction, colours.sheet, colours.shadow, colours.rim, colours.fibre],
+  );
+  if (sheet.phase === "gone") return null;
+  return (
+    <group name={id} position={position}>
+      <SpatialPaint size={{ width, height }} paint={paint} />
+    </group>
+  );
+}
+
+export { SpatialPaperTear };
 ```

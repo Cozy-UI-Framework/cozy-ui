@@ -1,1 +1,0 @@
-import{Nt as e,Tt as t,wt as n}from"./index-DOxT4rGp.js";e();var r=t();function i({className:e,...t}){return(0,r.jsx)(`textarea`,{"data-slot":`textarea`,className:n(`gz-input`,e),...t})}export{i as t};

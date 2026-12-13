@@ -1,1 +1,0 @@
-import{It as e,Nt as t}from"./index-DOxT4rGp.js";var n=e(t(),1),r=globalThis?.document?n.useLayoutEffect:()=>{};export{r as t};

@@ -85,6 +85,9 @@
   <url><loc>https://www.goozz.io/docs/components/gauge/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/status-indicator/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/time-series-chart/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/parallax-scene/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/parallax-layer/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/paper-tear/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/spatial-button/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/spatial-label/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/spatial-panel/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
@@ -158,6 +161,10 @@
   <url><loc>https://www.goozz.io/docs/components/spatial-leaderboard/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/spatial-tree/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/spatial-camera-path/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/spatial-parallax/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/spatial-paper-tear/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/demos/parallax/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.goozz.io/demos/spatial-parallax/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.goozz.io/demos/pump-station/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.goozz.io/demos/tiny-farm/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.goozz.io/demos/memory-match/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>

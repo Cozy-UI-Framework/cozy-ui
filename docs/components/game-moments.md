@@ -166,8 +166,8 @@ import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
 
 export type MomentProps = { at?: number; scale?: number };
 
-/** Reads `(prefers-reduced-motion: reduce)`, live. Private: the moment hook is the only user. */
-function useReducedMotion(): boolean {
+/** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
+export function useReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   React.useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -219,4 +219,4 @@ export function momentStyle(scale?: number, style: React.CSSProperties = {}): Re
 }
 ```
 
-npm: `import { useMoment, useChangedAt, momentStyle } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { useReducedMotion, useMoment, useChangedAt, momentStyle } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

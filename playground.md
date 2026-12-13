@@ -1,14 +1,20 @@
 # Playground
 
-7 live previews2D Games · 3D / VR / AR Spatial · Fullscreen ready
+9 live previews2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene and interactive screen block in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
 ## 3D / VR / AR & Simulation
 
+- **Spatial Parallax (3D / VR / AR)**3D / XR: The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays.: Launch playground →
+
 - **Pump Station (3D / VR / AR)**3D / XR: Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.: Launch playground →
 
 - **Goozz Spatial Docs**Guide: Overview of SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge and the Spatial choice controls with Desktop 3D, VR ray and AR placement APIs.: Explore Spatial →
+
+## Camera & Parallax
+
+- **Parallax (camera, depth and paper tear)**Camera: An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper.: Play →
 
 ## Playable Games
 
