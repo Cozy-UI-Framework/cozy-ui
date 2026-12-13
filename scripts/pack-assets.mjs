@@ -8,21 +8,18 @@ const pkg = join(root, "packages/cozy-ui");
 const dist = join(pkg, "dist");
 for (const f of readdirSync(dist)) if (f.startsWith("__styles")) rmSync(join(dist, f));
 mkdirSync(join(dist, "fonts"), { recursive: true });
-// public/r/cozy.css points at the site's crayon tiles (for shadcn installs, scripts/build-tokens.mjs); the package ships them itself
-writeFileSync(join(dist, "cozy.css"), readFileSync(join(root, "public/r/cozy.css"), "utf8").replaceAll('url("https://framework.solo.engineer/cozy-ui/r/paper-tex/', 'url("./paper-tex/'));
+copyFileSync(join(root, "public/r/cozy.css"), join(dist, "cozy.css"));
 copyFileSync(join(root, "src/tokens/tokens.json"), join(dist, "tokens.json"));
-// Paper: its own stylesheet (dist/paper.css, opt-in so styles.css does not carry the tiles; Vite library mode would
-// inline them as base64) and the crayon tiles that it and cozy.css point at (./paper-tex/*.png)
+// Paper: its own stylesheet (dist/paper.css, opt-in so styles.css stays plastic and glass only)
 copyFileSync(join(root, "src/styles/paper.css"), join(dist, "paper.css"));
-mkdirSync(join(dist, "paper-tex"), { recursive: true });
-for (const f of readdirSync(join(root, "src/styles/paper-tex"))) if (f.endsWith(".png")) copyFileSync(join(root, "src/styles/paper-tex", f), join(dist, "paper-tex", f));
+rmSync(join(dist, "paper-tex"), { recursive: true, force: true });
 for (const f of ["Nunito-Regular.woff2", "Nunito-ExtraLight.woff2", "OFL.txt"]) copyFileSync(join(root, "src/fonts", f), join(dist, "fonts", f));
 writeFileSync(join(dist, "fonts.css"), `/* Nunito (SIL OFL 1.1, fonts/OFL.txt), Latin & Latin Extended subset, for Cozy UI. */
 @font-face { font-family: "Nunito"; src: url("./fonts/Nunito-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("./fonts/Nunito-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
-for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts", "paper-tex/crayon-light.png", "paper-tex/crayon-dark.png", "paper-tex/crayon-fine.png", "paper-tex/crayon-hatch.png"]) {
+for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
   if (!existsSync(join(dist, f))) throw new Error(`missing dist/${f}`);
 }
 const rootEntry = readFileSync(join(dist, "index.js"), "utf8");

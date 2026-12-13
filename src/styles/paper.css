@@ -7,14 +7,10 @@
    - shading: pencil hatching along the bottom edge, like the illustrations
    - wall: smooth clay under the sheet (no hatching)
    Works alone (CSS-only look). The painter (@0xtrou/cozy-ui/paper) upgrades it: each component gets its own canvas
-   drawing in [data-paper-art]. Needs cozy.css with the paper-tex/ folder beside it.
+   drawing in [data-paper-art].
    ========================================================================== */
 
 [data-material="paper"]:not(#_) {
-  --cz-crayon-light: url("./paper-tex/crayon-light.png");
-  --cz-crayon-dark:  url("./paper-tex/crayon-dark.png");
-  --cz-crayon-fine:  url("./paper-tex/crayon-fine.png");
-  --cz-crayon-hatch: url("./paper-tex/crayon-hatch.png");
   --paper-line: color-mix(in srgb, var(--cz-surface-wall) 50%, var(--cz-outline));   /* the pencil of plain parts */
   --cz-paper-sheen: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 38%, rgb(255 255 255 / 0) 60%);
   /* three hand-wobble variants: neighbours cycle through them so repeated tiles never share one outline */
