@@ -58,6 +58,7 @@
     "deploy:check": "node scripts/deploy-docs.mjs check",
     "paper:pixels": "node scripts/check-paper-pixels.mjs",
     "paper:coverage": "node scripts/check-paper-coverage.mjs",
+    "fonts:pack": "node scripts/pack-fonts.mjs",
     "ph:gallery": "node scripts/ph-gallery/run.mjs"
   },
   "dependencies": {

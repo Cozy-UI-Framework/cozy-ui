@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/goozz-ui/"; // Vite base: GitHub Pages project path, and the path on framework.solo.engineer
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
@@ -50,10 +50,11 @@ const fontPreload = readdirSync(join(dist, "assets"))
 const pageFile = {
   "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
-  "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx",
+  "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
 };
 function routeFiles(path) {
   if (pageFile[path]) return [pageFile[path], ...(path === "/" ? [exampleFile("block-village-hud")] : [])];
+  if (FONT_FAMILIES.some((f) => `/docs/fonts/${f.slug}` === path)) return ["src/docs/pages/FontFamily.tsx"];
   const comp = components.find((c) => `/docs/components/${c.slug}` === path);
   if (comp) return ["src/docs/pages/ComponentPage.tsx", ...comp.examples.map((e) => exampleFile(e.id))];
   const demo = demos.find((d) => `/demos/${d.slug}` === path);
@@ -155,6 +156,7 @@ for (const p of pages) {
     ...(game ? [{ name: "Game kit", path: "/docs/game-ui" }] : []),
     ...(spatial ? [{ name: "Spatial (3D / VR / AR)", path: "/docs/spatial" }] : []),
   ];
+  if (p.group === "Fonts" && p.path !== "/docs/fonts") crumbs.push({ name: "Fonts", path: "/docs/fonts" });
   if (p.group === "Components" && !spatial) crumbs.push({ name: "Components", path: "/docs/components/button" });
   if (p.path !== "/docs") crumbs.push({ name: p.title, path: p.path });
   const article = {
@@ -203,6 +205,7 @@ writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${S
 
 // ---- llms.txt (https://llmstxt.org) and the full text version
 const gs = pages.filter((p) => p.group === "Getting started");
+const fontPages = pages.filter((p) => p.group === "Fonts");
 const comps = pages.filter((p) => p.group === "Components");
 
 
@@ -320,7 +323,7 @@ for (const p of pages) {
 
 // The guide pages (palettes, materials, motion, tokens, …) go into llms-full.txt too, one heading level down.
 const demote = (md) => { let fenced = false; return md.split("\n").map((l) => { if (/^(```|~~~~)/.test(l)) fenced = !fenced; return !fenced && /^#{1,5} /.test(l) ? `#${l}` : l; }).join("\n"); };
-full.splice(2, 0, `## Guides\n\n${gs.filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
+full.splice(2, 0, `## Guides\n\n${[...gs, ...fontPages].filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
 writeFileSync(join(dist, "llms-full.txt"), full.join("\n"));
 
 const others = pages.filter((p) => p.group === "Playground" || p.group === "Demos" || p.group === "Blocks");
@@ -357,7 +360,7 @@ ${agentProcedure}
 
 ## Docs
 
-${gs.map(item).join("\n")}
+${[...gs, ...fontPages].map(item).join("\n")}
 
 ## Components
 
@@ -380,7 +383,7 @@ writeFileSync(join(root, "packages/goozz-ui-mcp/data.json"), JSON.stringify({
   overview: llms, install: full[1], palettes: palettesMd, tokens: ssr.tokens,
   // Components in sidebar order: game kit sections first, then the base components.
   components: [...mcpComponents].sort((a, b) => sectionOrder.indexOf(a.section) - sectionOrder.indexOf(b.section)),
-  guides: gs.map((p) => ({ slug: p.path === "/docs" ? "introduction" : p.path.split("/").pop(), title: p.title, description: p.description, markdown: guideMd.get(p.path) })),
+  guides: [...gs, ...fontPages].map((p) => ({ slug: p.path === "/docs" ? "introduction" : p.path.split("/").pop(), title: p.title, description: p.description, markdown: guideMd.get(p.path) })),
 }));
 
 console.log(`prerendered ${all.length} pages + 404, ${twins} Markdown twins, sitemap.xml, robots.txt, llms.txt, llms-full.txt`);

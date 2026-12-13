@@ -24,11 +24,11 @@ Built on Radix UI, Tailwind CSS v4, React Three Fiber and WebXR.</p>
 </p>
 
 <p align="center">
-  <a href="https://www.producthunt.com/posts/cozy-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-cozy-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
+  <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
 </p>
 
 <p align="center">
-  <a href="https://framework.solo.engineer/goozz-ui/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Paper: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and level-up cards placed in AR" width="820" /></a>
+  <a href="https://framework.solo.engineer/goozz-ui/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Paper: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and perk cards placed in AR" width="820" /></a>
 </p>
 
 ## Why Goozz UI
