@@ -8,7 +8,8 @@ const pkg = join(root, "packages/cozy-ui");
 const dist = join(pkg, "dist");
 for (const f of readdirSync(dist)) if (f.startsWith("__styles")) rmSync(join(dist, f));
 mkdirSync(join(dist, "fonts"), { recursive: true });
-copyFileSync(join(root, "public/r/cozy.css"), join(dist, "cozy.css"));
+// public/r/cozy.css points at the site's crayon tiles (for shadcn installs, scripts/build-tokens.mjs); the package ships them itself
+writeFileSync(join(dist, "cozy.css"), readFileSync(join(root, "public/r/cozy.css"), "utf8").replaceAll('url("https://framework.solo.engineer/cozy-ui/r/paper-tex/', 'url("./paper-tex/'));
 copyFileSync(join(root, "src/tokens/tokens.json"), join(dist, "tokens.json"));
 // Paper: its own stylesheet (dist/paper.css, opt-in so styles.css does not carry the tiles; Vite library mode would
 // inline them as base64) and the crayon tiles that it and cozy.css point at (./paper-tex/*.png)

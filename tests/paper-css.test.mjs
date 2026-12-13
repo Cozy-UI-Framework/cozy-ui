@@ -182,3 +182,13 @@ test("nested plastic and glass get the kit's own tokens back (paper's inherit ot
     assert.equal(decl(line, "--cz-outline").toUpperCase(), palette.colors.outline.toUpperCase(), `${name}: nested outline drifted from tokens.json`);
   }
 });
+
+test("the registry's cozy.css points at the site's crayon tiles; the package's points beside itself", () => {
+  // shadcn copies public/r/cozy.css into the user's project (cozy-theme) and cannot carry PNGs: a relative ./paper-tex/
+  // would silently drop every crayon fill there.
+  const reg = readFileSync(new URL("../public/r/cozy.css", import.meta.url), "utf8");
+  assert.doesNotMatch(reg, /url\("\.\/paper-tex\//);
+  for (const kind of ["light", "dark", "fine", "hatch"]) assert.ok(reg.includes(`url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-${kind}.png")`), kind);
+  const pack = readFileSync(new URL("../scripts/pack-assets.mjs", import.meta.url), "utf8");
+  assert.match(pack, /replaceAll\('url\("https:\/\/framework\.solo\.engineer\/cozy-ui\/r\/paper-tex\/', 'url\("\.\/paper-tex\/'\)/);
+});

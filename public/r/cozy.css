@@ -4669,10 +4669,10 @@
    ========================================================================== */
 
 [data-material="paper"]:not(#_) {
-  --cz-crayon-light: url("./paper-tex/crayon-light.png");
-  --cz-crayon-dark:  url("./paper-tex/crayon-dark.png");
-  --cz-crayon-fine:  url("./paper-tex/crayon-fine.png");
-  --cz-crayon-hatch: url("./paper-tex/crayon-hatch.png");
+  --cz-crayon-light: url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-light.png");
+  --cz-crayon-dark:  url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-dark.png");
+  --cz-crayon-fine:  url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-fine.png");
+  --cz-crayon-hatch: url("https://framework.solo.engineer/cozy-ui/r/paper-tex/crayon-hatch.png");
   --cz-paper-sheen: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 38%, rgb(255 255 255 / 0) 60%);
   /* three hand-wobble variants: neighbours cycle through them so repeated tiles never share one outline */
   --cz-paper-wobble-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");

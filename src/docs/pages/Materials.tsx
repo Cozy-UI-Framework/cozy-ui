@@ -44,7 +44,8 @@ export function Materials() {
       <h1 className="doc-h1">Materials</h1>
       <p className="doc-lead">Three materials: soft plastic (default), Liquid Glass and Paper, a coloured-pencil look. Every component has a glass version: controls become clear capsules, panels and boards become regular glass, after Apple's Liquid Glass guidance. Glass looks best over colour or a picture. Paper draws every component like a pencil sketch. All three work with every palette.</p>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* two stages a row: three 210px stages were too cramped for the card (titles wrapped); Paper takes the next row */}
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <figure className="m-0 grid gap-2">
           <div className="doc-stage" data-material="plastic">
             <Scene id="plastic" />
@@ -57,7 +58,7 @@ export function Materials() {
           </div>
           <figcaption className="text-sm text-text-muted"><code className="doc-inline">data-material="glass"</code></figcaption>
         </figure>
-        <figure className="m-0 grid gap-2">
+        <figure className="m-0 grid gap-2 sm:col-span-2">
           <div className="doc-stage" data-material="paper">
             <Scene id="paper" />
           </div>

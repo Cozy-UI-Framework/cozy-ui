@@ -66,8 +66,12 @@ const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
 const components = ["components.css", "glass.css", "paper.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
-writeFileSync(join(root, "public/r/cozy.css"), `${css}\n${components}`);
-// Paper's crayon tiles: cozy.css points at ./paper-tex/*.png, so the folder ships next to it.
+// Paper's crayon tiles. The shadcn registry (cozy-theme) copies cozy.css into the user's project and cannot carry PNGs, so a
+// relative ./paper-tex/ would point at nothing there: the registry copy points at the tiles this site serves instead.
+// pack-assets.mjs turns them back into ./paper-tex/ for the npm package, which ships the tiles beside dist/cozy.css.
+const PAPER_TEX_URL = "https://framework.solo.engineer/cozy-ui/r/paper-tex/";
+writeFileSync(join(root, "public/r/cozy.css"), `${css}\n${components}`.replaceAll('url("./paper-tex/', `url("${PAPER_TEX_URL}`));
+// ...and the folder ships next to it, at that address.
 cpSync(join(root, "src/styles/paper-tex"), join(root, "public/r/paper-tex"), { recursive: true });
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));
 console.log(`tokens: ${names.length} palettes -> src/styles/tokens.css, public/r/cozy.css, src/spatial/tokens.ts`);

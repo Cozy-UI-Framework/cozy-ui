@@ -27,7 +27,8 @@ jobs:
   xr:
     name: Emulated VR and AR
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Part 2 enters VR and AR on every Spatial page (65); that took over 15 minutes on the runner, so 15 cancelled every run.
+    timeout-minutes: 40
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
