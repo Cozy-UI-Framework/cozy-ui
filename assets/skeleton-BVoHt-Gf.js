@@ -1,0 +1,1 @@
+import{Tt as e,_t as t,gt as n}from"./index-DyQI7mWF.js";e();var r=t();function i({className:e,...t}){return(0,r.jsx)(`div`,{"data-slot":`skeleton`,"aria-hidden":!0,className:n(`cz-skeleton`,e),...t})}export{i as t};
