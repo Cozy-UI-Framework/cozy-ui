@@ -19,7 +19,7 @@ writeFileSync(join(dist, "fonts.css"), `/* Nunito (SIL OFL 1.1, fonts/OFL.txt), 
 @font-face { font-family: "Nunito"; src: url("./fonts/Nunito-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
-for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts", "paper-tex/crayon-light.png", "paper-tex/crayon-dark.png", "paper-tex/crayon-fine.png", "paper-tex/crayon-hatch.png"]) {
+for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
   if (!existsSync(join(dist, f))) throw new Error(`missing dist/${f}`);
 }
 const rootEntry = readFileSync(join(dist, "index.js"), "utf8");
