@@ -1,1 +1,0 @@
-import{Ct as e,ht as t,mt as n}from"./index-CJmksnIv.js";e();var r=t();function i({className:e,type:t,...i}){return(0,r.jsx)(`input`,{type:t,"data-slot":`input`,className:n(`cz-input`,e),...i})}export{i as t};
