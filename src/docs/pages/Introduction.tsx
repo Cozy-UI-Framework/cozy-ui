@@ -39,8 +39,8 @@ export function Introduction() {
           <Progress value={72} tone="success" aria-label="Demo progress" />
         </Card>
         <Card>
-          <CardTitle>Five palettes &amp; Liquid Glass</CardTitle>
-          <CardDescription>Village, Meadow, Lotus, River and Lantern (dark), plus Liquid Glass and springy motion that respects reduced motion. All text pairs pass WCAG AA.</CardDescription>
+          <CardTitle>Five palettes &amp; three materials</CardTitle>
+          <CardDescription>Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.</CardDescription>
           <div className="flex flex-wrap items-center gap-2">
             {["village", "meadow", "lotus", "river", "lantern"].map((p) => (
               <span key={p} data-palette={p} className="cz-badge cz-badge--primary">{p}</span>
