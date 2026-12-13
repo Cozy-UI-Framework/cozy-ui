@@ -89,7 +89,7 @@ export function resolveTextStyle(tokens: SpatialTokens, variant: SpatialTextSpec
   }
 }
 
-/** The canvas font shorthand for a style: "400 16px \"Nunito\", ui-rounded, system-ui, sans-serif". */
+/** The canvas font shorthand for a style: "400 16px \"Cozy Paper\", ui-rounded, system-ui, sans-serif". */
 export function fontShorthand(style: SpatialTextStyle, family: string): string {
   return `${style.weight} ${style.size}px ${family}`;
 }

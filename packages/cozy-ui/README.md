@@ -114,7 +114,7 @@ npm install three @react-three/fiber @react-three/xr
 
 ```tsx
 // once, in your root entry file (src/main.tsx, app/layout.tsx, pages/_app.tsx or app/root.tsx)
-import "@0xtrou/cozy-ui/fonts.css";  // Nunito (optional)
+import "@0xtrou/cozy-ui/fonts.css";  // Cozy Paper (optional)
 import "@0xtrou/cozy-ui/styles.css"; // tokens, palettes, components, motion
 
 import { Button, Card, CardTitle, CozySoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/cozy-ui";
@@ -162,4 +162,4 @@ Components are client components (`"use client"`), so they work in the Next.js A
 
 ## License
 
-MIT. Nunito is under the SIL Open Font License 1.1.
+MIT. Cozy Paper is under the SIL Open Font License 1.1.

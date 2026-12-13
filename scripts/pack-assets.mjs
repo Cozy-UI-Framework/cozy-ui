@@ -13,10 +13,10 @@ copyFileSync(join(root, "src/tokens/tokens.json"), join(dist, "tokens.json"));
 // Paper: its own stylesheet (dist/paper.css, opt-in so styles.css stays plastic and glass only)
 copyFileSync(join(root, "src/styles/paper.css"), join(dist, "paper.css"));
 rmSync(join(dist, "paper-tex"), { recursive: true, force: true });
-for (const f of ["Nunito-Regular.woff2", "Nunito-ExtraLight.woff2", "OFL.txt"]) copyFileSync(join(root, "src/fonts", f), join(dist, "fonts", f));
-writeFileSync(join(dist, "fonts.css"), `/* Nunito (SIL OFL 1.1, fonts/OFL.txt), Latin & Latin Extended subset, for Cozy UI. */
-@font-face { font-family: "Nunito"; src: url("./fonts/Nunito-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url("./fonts/Nunito-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+const fontWeights = [["Thin", 100], ["ExtraLight", 200], ["Light", 300], ["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700], ["ExtraBold", 800], ["Black", 900]];
+for (const f of [...fontWeights.map(([n]) => `CozyPaper-${n}.woff2`), "OFL.txt"]) copyFileSync(join(root, "src/fonts", f), join(dist, "fonts", f));
+writeFileSync(join(dist, "fonts.css"), `/* Cozy Paper (SIL OFL 1.1, fonts/OFL.txt), WOFF2, weights 100 to 900, for Cozy UI. */
+${fontWeights.map(([n, w]) => `@font-face { font-family: "Cozy Paper"; src: url("./fonts/CozyPaper-${n}.woff2") format("woff2"); font-weight: ${w}; font-display: swap; }`).join("\n")}
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
 for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {

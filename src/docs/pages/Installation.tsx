@@ -66,7 +66,7 @@ export function Installation() {
       <CodeBlock
         className="mt-3"
         title="Core UI"
-        code={`npx shadcn@latest add ${ns}/cozy-theme ${ns}/button ${ns}/card\nnpm install @fontsource/nunito`}
+        code={`npx shadcn@latest add ${ns}/cozy-theme ${ns}/button ${ns}/card\nnpm install @0xtrou/cozy-ui`}
       />
       <CodeBlock
         className="mt-3"
@@ -83,7 +83,7 @@ export function Installation() {
         In your global CSS file, after the shadcn variables, so the cozy palette wins. <code className="doc-inline">cozy-theme</code> writes{" "}
         <code className="doc-inline">styles/cozy.css</code>; use the relative path to it:
       </p>
-      <CodeBlock title="app/globals.css" code={`@import "@fontsource/nunito/400.css";\n@import "@fontsource/nunito/200.css";\n@import "./styles/cozy.css";\n\nbody {\n  background: var(--cz-page);\n  color: var(--cz-text);\n  font-family: var(--cz-font-family);\n}`} />
+      <CodeBlock title="app/globals.css" code={`@import "@0xtrou/cozy-ui/fonts.css";\n@import "./styles/cozy.css";\n\nbody {\n  background: var(--cz-page);\n  color: var(--cz-text);\n  font-family: var(--cz-font-family);\n}`} />
       <details className="mt-4">
         <summary className="cursor-pointer py-2">Using an older shadcn CLI? Configure the URL registry</summary>
         <p className="doc-p">Older CLI versions that do not support GitHub Registries can point <code className="doc-inline">components.json</code> at the static JSON mirror:</p>

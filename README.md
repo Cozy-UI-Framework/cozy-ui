@@ -177,4 +177,4 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 ## License
 
-[MIT](LICENSE). Nunito is under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Cozy Paper is under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).

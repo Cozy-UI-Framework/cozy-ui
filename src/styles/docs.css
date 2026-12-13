@@ -2,7 +2,7 @@
    IDEA a toy shop: quiet paper shelves (header, sidebar, contents) and the toys on display in preview stages
    PICTURE the home page opens on a live mosaic of components led by the village HUD block
    COLOUR the active palette's page and surface; outline ink for lines; primary only inside the kit
-   TYPE Nunito: ExtraLight for display sizes, Regular for everything else
+   TYPE Cozy Paper: ExtraLight for display sizes, Regular for everything else
    LAYOUT shadcn docs: sticky header; sidebar 220px | article up to 760px | "On this page" 200px; phone: one column, sidebar as a sheet */
 
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--cz-surface); color: var(--cz-text); }

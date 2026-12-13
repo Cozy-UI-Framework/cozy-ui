@@ -33,7 +33,7 @@ Never overwrite a file that differs locally (no `--overwrite`); on a conflict, s
 
 | Path | When | Command |
 |---|---|---|
-| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button`, then `@fontsource/nunito` |
+| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button`, then `npm i @0xtrou/cozy-ui` (Cozy Paper font files) |
 | npm package | any other React 18 or 19 | `@0xtrou/cozy-ui`, then import `@0xtrou/cozy-ui/fonts.css` and `styles.css` (or `cozy.css` on Tailwind v4) |
 | CSS only | no React | `fonts.css` and `cozy.css` from `https://unpkg.com/@0xtrou/cozy-ui/dist/` |
 

@@ -92,9 +92,9 @@ test("the letters are stroked under their fill, and their shadows are cast apart
   const shadows = [{ x: 0, y: 1, blur: 0, spread: 0, color: "#5A3A28", alpha: 1 }];
   // At 2 canvas px to a design px: each line box 40 canvas px, its middle 20 past the top of the block.
   const painted = recorder();
-  paintTextBlock(painted.ctx, block, style, "Nunito", "#ffffff", box, "left", 2, { stroke, shadows });
+  paintTextBlock(painted.ctx, block, style, "Cozy Paper", "#ffffff", box, "left", 2, { stroke, shadows });
   assert.deepEqual(painted.calls, [
-    ["=font", "400 32px Nunito"],
+    ["=font", "400 32px Cozy Paper"],
     ["=textBaseline", "middle"],
     ["=textAlign", "left"],
     // The stroke first: round joins, as wide as 4 design px are at this scale.
@@ -118,11 +118,11 @@ test("the letters are stroked under their fill, and their shadows are cast apart
   assert.ok(cast > 0 && laid > cast && filled > laid, "the shadows are cast, laid, and the letters filled over them");
   // With neither, nothing is stroked and nothing is cast.
   const plain = recorder();
-  paintTextBlock(plain.ctx, block, style, "Nunito", "#ffffff", box, "center", 1);
-  assert.deepEqual(plain.calls, [["=font", "400 16px Nunito"], ["=textBaseline", "middle"], ["=textAlign", "center"], ["=fillStyle", "#ffffff"], ["fillText", "12", 12, 13], ["fillText", "34", 12, 33]]);
+  paintTextBlock(plain.ctx, block, style, "Cozy Paper", "#ffffff", box, "center", 1);
+  assert.deepEqual(plain.calls, [["=font", "400 16px Cozy Paper"], ["=textBaseline", "middle"], ["=textAlign", "center"], ["=fillStyle", "#ffffff"], ["fillText", "12", 12, 13], ["fillText", "34", 12, 33]]);
   // A stroke of no width is no stroke.
   const hairline = recorder();
-  paintTextBlock(hairline.ctx, block, style, "Nunito", "#ffffff", box, "left", 1, { stroke: { width: 0, color: "#000000" }, shadows: [] });
+  paintTextBlock(hairline.ctx, block, style, "Cozy Paper", "#ffffff", box, "left", 1, { stroke: { width: 0, color: "#000000" }, shadows: [] });
   assert.ok(!hairline.calls.some(([call]) => call === "strokeText"));
   // How far what is drawn reaches past the line boxes, in design px: half a stroke, and each shadow with its blur.
   assert.deepEqual(
@@ -136,9 +136,9 @@ test("a shadow is cast by filling the letters under it, and the letters are wipe
   const style = { size: 16, weight: 400, lineHeight: 1.25 };
   const shadow = { x: 0, y: 1, blur: 3, spread: 0, color: "#5A3A28", alpha: 0.38 };
   const { ctx, calls } = recorder();
-  castTextShadows(ctx, block, style, "Nunito", "rgba(90, 58, 40, 0.78)", { x: 0, y: 0 }, "left", 2, [shadow, { ...shadow, x: -1, y: 0, blur: 0 }]);
+  castTextShadows(ctx, block, style, "Cozy Paper", "rgba(90, 58, 40, 0.78)", { x: 0, y: 0 }, "left", 2, [shadow, { ...shadow, x: -1, y: 0, blur: 0 }]);
   assert.deepEqual(calls, [
-    ["=font", "400 32px Nunito"],
+    ["=font", "400 32px Cozy Paper"],
     ["=textBaseline", "middle"],
     ["=textAlign", "left"],
     // One shadow at a time: its colour with its alpha, its offset and its blur at the scale of the canvas.
