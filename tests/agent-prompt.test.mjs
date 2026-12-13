@@ -39,6 +39,9 @@ test("prerender builds llms.txt from the module, and the docs pages import it", 
   assert.ok(readFileSync(join(root, "scripts/prerender.mjs"), "utf8").includes("AGENT_PROMPT"));
   assert.ok(readFileSync(join(root, "src/entry-server.tsx"), "utf8").includes('"@/docs/agent-prompt"'));
   assert.ok(readFileSync(join(root, "src/docs/site/AgentPrompt.tsx"), "utf8").includes("agent-prompt"));
+  const configurator = readFileSync(join(root, "src/docs/site/AgentPromptConfigurator.tsx"), "utf8");
+  assert.ok(configurator.includes("buildAgentPrompt(config)"), "the landing configurator generates its text from the template");
+  assert.ok(readFileSync(join(root, "src/docs/pages/Home.tsx"), "utf8").includes("<AgentPromptConfigurator"), "the landing page shows the configurator");
 });
 
 test("no hand-written second copy of the prompt exists in the sources", () => {
