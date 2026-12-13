@@ -1,6 +1,6 @@
 {
   "name": "@0xtrou/cozy-ui-mcp",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "mcpName": "io.github.0xtrou/cozy-ui-mcp",
   "description": "MCP server for Cozy UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
   "license": "MIT",
