@@ -27,12 +27,27 @@ Built on Radix UI, Tailwind CSS v4, React Three Fiber and WebXR.</p>
   <a href="https://www.producthunt.com/posts/cozy-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-cozy-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Cozy UI on Product Hunt" width="250" height="54" /></a>
 </p>
 
-
-<!-- Trendshift: once the repo is listed on https://trendshift.io, replace REPO_ID and uncomment.
 <p align="center">
-  <a href="https://trendshift.io/repositories/REPO_ID" target="_blank"><img src="https://trendshift.io/api/badge/repositories/REPO_ID" alt="0xtrou/cozy-ui | Trendshift" width="250" height="55" /></a>
+  <a href="https://framework.solo.engineer/cozy-ui/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Cozy UI in Paper: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and level-up cards placed in AR" width="820" /></a>
 </p>
--->
+
+## Why Cozy UI
+
+Game and simulation teams spend months on UI that players touch every second. Cozy UI ships it ready: screens that feel good to press, look hand-made, sound right, and run everywhere your product does.
+
+- **One kit for 2D, 3D, VR and AR.** The same components render in a React page, on 3D boards in React Three Fiber, and in WebXR headsets with controller rays and AR placement. Design once, ship on every surface.
+- **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA.
+- **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards and 20+ more take plain data and emit events. You keep your game logic, store and checkout.
+- **It sounds like it looks.** Lofi UI sound synthesised in code for every material: no audio files to license or ship.
+- **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server gives Claude, Cursor and Copilot the real docs.
+
+**Who it is for:** cozy and casual game studios, simulation and digital-twin teams, VR and AR product teams, and web apps that want a warmer, more playful brand.
+
+<p align="center">
+  <a href="https://framework.solo.engineer/cozy-ui/demos/pump-station/"><b>Try the 3D / VR / AR demo</b></a> ·
+  <a href="https://framework.solo.engineer/cozy-ui/playground/"><b>Play the games</b></a> ·
+  <a href="https://framework.solo.engineer/cozy-ui/"><b>Read the docs</b></a>
+</p>
 
 ## Install with an AI agent
 
@@ -58,23 +73,45 @@ Cozy UI is the UI layer only: app state, game logic and art direction stay outsi
 ```
 <!-- agent-prompt:end -->
 
-<p align="center">
-  <a href="https://framework.solo.engineer/cozy-ui/"><img src="public/og.png" alt="Cozy UI buttons, switch, badges, progress bar and a card" width="820" /></a>
-</p>
+Prefer doing it by hand? `npm install @0xtrou/cozy-ui`, then import `@0xtrou/cozy-ui/fonts.css` and `@0xtrou/cozy-ui/styles.css` once. The shadcn registry and CSS-only paths: [Installation](https://framework.solo.engineer/cozy-ui/docs/installation/).
 
-**Contents:** [Cozy Spatial (3D / VR / AR)](#cozy-spatial-3d-vr--ar) · [Game Kit](#built-in-game-kit) · [Install](#install) · [Guide](#guide) · [Playground](#playground-games-simulations--blocks) · [Components](#components) · [Awesome Cozy UI](https://github.com/Cozy-UI-Framework/awesome-cozy-ui) · [Contributing](#contributing) · [License](#license)
+## See it in action
 
-## Cozy Spatial (3D, VR & AR)
+| [Tiny Farm](https://framework.solo.engineer/cozy-ui/demos/tiny-farm/) | [Memory Match](https://framework.solo.engineer/cozy-ui/demos/memory-match/) |
+|---|---|
+| [<img src=".github/readme/tiny-farm.png" alt="Tiny Farm: plots of rice ready to harvest" width="400" />](https://framework.solo.engineer/cozy-ui/demos/tiny-farm/) | [<img src=".github/readme/memory-match.png" alt="Memory Match: a grid of cards to flip" width="400" />](https://framework.solo.engineer/cozy-ui/demos/memory-match/) |
+| Plant, wait, harvest, buy upgrades in a sheet, pick a reward when you level up. | Flip cards to find pairs; a dialog scores you with stars. |
+| [**Bop the Mole**](https://framework.solo.engineer/cozy-ui/demos/bop-the-mole/) | [**Village HUD** (block)](https://framework.solo.engineer/cozy-ui/blocks/village-hud/) |
+| [<img src=".github/readme/bop-the-mole.png" alt="Bop the Mole: holes with a timer bar" width="400" />](https://framework.solo.engineer/cozy-ui/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.png" alt="Village HUD: resource chips over a village scene" width="400" />](https://framework.solo.engineer/cozy-ui/blocks/village-hud/) |
+| 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
-Mount tactile Cozy controls directly onto objects inside your WebGL, VR and AR scenes with **`@0xtrou/cozy-ui/spatial`** (React Three Fiber + WebXR) — sharing the exact same system version and design tokens while keeping 2D apps completely free of Three.js.
+More in the [Playground](https://framework.solo.engineer/cozy-ui/playground/), including the [Pump Station](https://framework.solo.engineer/cozy-ui/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-cozy-ui](https://github.com/Cozy-UI-Framework/awesome-cozy-ui).
 
-- **Components:** `SpatialButton` (physical local `-Z` press), `SpatialGauge` (beveled 3D dial with spring needle & threshold zones), `SpatialLabel` (high-DPI camera/fixed anchor with real depth occlusion), `SpatialPanel` (sculpted 3D board with embedded buttons), and the rest of the kit with real depth: <!-- spatial:components:start -->Forms: `SpatialCheckbox`, `SpatialSwitch`, `SpatialRadioGroup`, `SpatialToggleGroup`, `SpatialSlider`, `SpatialInput`, `SpatialTextarea`, `SpatialCalendar`, `SpatialSelect` · Simulation & controls: `SpatialKnob`, `SpatialTimeSeriesChart`, `SpatialStatusIndicator` · Layout: `SpatialAccordion`, `SpatialSeparator` · Overlays: `SpatialDialog`, `SpatialSheet`, `SpatialPopover`, `SpatialTooltip`, `SpatialDropdownMenu` · Feedback: `SpatialAlert`, `SpatialProgress`, `SpatialSkeleton`, `SpatialToaster` · Data display: `SpatialTable`, `SpatialDataTable`, `SpatialBadge`, `SpatialAvatar` · Navigation: `SpatialBreadcrumb`, `SpatialPagination`, `SpatialTabs` · Motion & video: `SpatialDisplayText`, `SpatialCozyFrame` · Game kit: `SpatialGameMap`, `SpatialItemInfo`, `SpatialCharacterInfo`, `SpatialPerkPicker`, `SpatialSkillTree`, `SpatialBuffBar`, `SpatialInventory`, `SpatialItemCard`, `SpatialGallery`, `SpatialQuestLog`, `SpatialAchievements`, `SpatialDailyReward`, `SpatialPlotGrid`, `SpatialGrowthTimer`, `SpatialDayClock`, `SpatialSeasonCalendar`, `SpatialGameShell`, `SpatialDialogueBox`, `SpatialRewardReveal`, `SpatialGameMenu`, `SpatialGameMoments`, `SpatialCutIn`, `SpatialSkillCharge`, `SpatialVictoryBanner`, `SpatialComboCounter`, `SpatialScoreboard`, `SpatialCharacterPortrait`, `SpatialSpeedLines`, `SpatialScreenFlash`, `SpatialCurrencyBar`, `SpatialShop`, `SpatialPurchaseDialog`, `SpatialCrafting`, `SpatialOrderBoard`, `SpatialLeaderboard` · Props & camera: `SpatialTree`, `SpatialCameraPath`<!-- spatial:components:end -->.
-- **One input model across 3D, VR & AR:** mouse/touch `OrbitControls`, WebXR VR controller rays, AR placement reticle (`SpatialArPlacementRig`), and a synchronized keyboard/screen-reader DOM mirror (`SpatialA11yMirror`).
-- **Live Playground:** [Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/) · [Cozy Spatial docs](https://framework.solo.engineer/cozy-ui/docs/spatial/)
+## What is inside
 
-## Built-in game kit
+<!-- spatial:count:start -->143<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://framework.solo.engineer/cozy-ui/).
 
-Cozy UI ships ready-made game screens and simulation widgets, not just buttons. They take plain data, emit events and keep no game rules, so they fit React state, a store, a server or an ECS. Read the [Game Kit guide](https://framework.solo.engineer/cozy-ui/docs/game-ui/).
+<details>
+<summary><b>Every component, by group</b></summary>
+
+| Group | Components |
+|---|---|
+| Forms | [Button](https://framework.solo.engineer/cozy-ui/docs/components/button/) · [Input](https://framework.solo.engineer/cozy-ui/docs/components/input/) · [Textarea](https://framework.solo.engineer/cozy-ui/docs/components/textarea/) · [Label](https://framework.solo.engineer/cozy-ui/docs/components/label/) · [Checkbox](https://framework.solo.engineer/cozy-ui/docs/components/checkbox/) · [Radio Group](https://framework.solo.engineer/cozy-ui/docs/components/radio-group/) · [Switch](https://framework.solo.engineer/cozy-ui/docs/components/switch/) · [Slider](https://framework.solo.engineer/cozy-ui/docs/components/slider/) · [Select](https://framework.solo.engineer/cozy-ui/docs/components/select/) · [Toggle Group](https://framework.solo.engineer/cozy-ui/docs/components/toggle-group/) · [Calendar](https://framework.solo.engineer/cozy-ui/docs/components/calendar/) |
+| Simulation & controls | [Knob](https://framework.solo.engineer/cozy-ui/docs/components/knob/) · [Gauge](https://framework.solo.engineer/cozy-ui/docs/components/gauge/) · [Status Indicator](https://framework.solo.engineer/cozy-ui/docs/components/status-indicator/) · [Time Series Chart](https://framework.solo.engineer/cozy-ui/docs/components/time-series-chart/) |
+| Layout | [Card](https://framework.solo.engineer/cozy-ui/docs/components/card/) · [Tabs](https://framework.solo.engineer/cozy-ui/docs/components/tabs/) · [Accordion](https://framework.solo.engineer/cozy-ui/docs/components/accordion/) · [Separator](https://framework.solo.engineer/cozy-ui/docs/components/separator/) |
+| Overlays | [Dialog](https://framework.solo.engineer/cozy-ui/docs/components/dialog/) · [Sheet](https://framework.solo.engineer/cozy-ui/docs/components/sheet/) · [Popover](https://framework.solo.engineer/cozy-ui/docs/components/popover/) · [Dropdown Menu](https://framework.solo.engineer/cozy-ui/docs/components/dropdown-menu/) · [Tooltip](https://framework.solo.engineer/cozy-ui/docs/components/tooltip/) |
+| Feedback | [Alert](https://framework.solo.engineer/cozy-ui/docs/components/alert/) · [Toast](https://framework.solo.engineer/cozy-ui/docs/components/toast/) · [Progress](https://framework.solo.engineer/cozy-ui/docs/components/progress/) · [Skeleton](https://framework.solo.engineer/cozy-ui/docs/components/skeleton/) |
+| Data display | [Table](https://framework.solo.engineer/cozy-ui/docs/components/table/) · [Data Table](https://framework.solo.engineer/cozy-ui/docs/components/data-table/) · [Badge](https://framework.solo.engineer/cozy-ui/docs/components/badge/) · [Avatar](https://framework.solo.engineer/cozy-ui/docs/components/avatar/) |
+| Game Kit | [Game Shell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) · [Inventory](https://framework.solo.engineer/cozy-ui/docs/components/inventory/) · [Item Info](https://framework.solo.engineer/cozy-ui/docs/components/item-info/) · [Item Card](https://framework.solo.engineer/cozy-ui/docs/components/item-card/) · [Gallery](https://framework.solo.engineer/cozy-ui/docs/components/gallery/) · [Character Info](https://framework.solo.engineer/cozy-ui/docs/components/character-info/) · [Perk Picker](https://framework.solo.engineer/cozy-ui/docs/components/perk-picker/) · [Skill Tree](https://framework.solo.engineer/cozy-ui/docs/components/skill-tree/) · [Buff Bar](https://framework.solo.engineer/cozy-ui/docs/components/buff-bar/) · [Quest Log](https://framework.solo.engineer/cozy-ui/docs/components/quest-log/) · [Achievements](https://framework.solo.engineer/cozy-ui/docs/components/achievements/) · [Daily Reward](https://framework.solo.engineer/cozy-ui/docs/components/daily-reward/) · [Game Map](https://framework.solo.engineer/cozy-ui/docs/components/game-map/) · [Plot Grid](https://framework.solo.engineer/cozy-ui/docs/components/plot-grid/) · [Growth Timer](https://framework.solo.engineer/cozy-ui/docs/components/growth-timer/) · [Day Clock](https://framework.solo.engineer/cozy-ui/docs/components/day-clock/) · [Dialogue Box](https://framework.solo.engineer/cozy-ui/docs/components/dialogue-box/) · [Reward Reveal](https://framework.solo.engineer/cozy-ui/docs/components/reward-reveal/) · [Game Menu](https://framework.solo.engineer/cozy-ui/docs/components/game-menu/) · [Currency Bar](https://framework.solo.engineer/cozy-ui/docs/components/currency-bar/) · [Shop](https://framework.solo.engineer/cozy-ui/docs/components/shop/) · [Purchase Dialog](https://framework.solo.engineer/cozy-ui/docs/components/purchase-dialog/) · [Crafting](https://framework.solo.engineer/cozy-ui/docs/components/crafting/) · [Order Board](https://framework.solo.engineer/cozy-ui/docs/components/order-board/) · [Leaderboard](https://framework.solo.engineer/cozy-ui/docs/components/leaderboard/) |
+| Spatial (3D / VR / AR) | <!-- spatial:links:start -->[Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) · [Spatial Button](https://framework.solo.engineer/cozy-ui/docs/components/spatial-button/) · [Spatial Label](https://framework.solo.engineer/cozy-ui/docs/components/spatial-label/) · [Spatial Panel](https://framework.solo.engineer/cozy-ui/docs/components/spatial-panel/) · [Spatial Gauge](https://framework.solo.engineer/cozy-ui/docs/components/spatial-gauge/) · [Spatial Checkbox](https://framework.solo.engineer/cozy-ui/docs/components/spatial-checkbox/) · [Spatial Switch](https://framework.solo.engineer/cozy-ui/docs/components/spatial-switch/) · [Spatial Radio Group](https://framework.solo.engineer/cozy-ui/docs/components/spatial-radio-group/) · [Spatial Toggle Group](https://framework.solo.engineer/cozy-ui/docs/components/spatial-toggle-group/) · [65 more](https://framework.solo.engineer/cozy-ui/docs/spatial/)<!-- spatial:links:end --> |
+| Navigation & Audio | [Breadcrumb](https://framework.solo.engineer/cozy-ui/docs/components/breadcrumb/) · [Pagination](https://framework.solo.engineer/cozy-ui/docs/components/pagination/) · [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) (`CozySoundProvider`) |
+
+</details>
+
+<details>
+<summary><b>The Game Kit: ready-made game screens</b></summary>
+
+They take plain data, emit events and keep no game rules, so they fit React state, a store, a server or an ECS. [Game Kit guide](https://framework.solo.engineer/cozy-ui/docs/game-ui/)
 
 | Component | What it gives you |
 | --- | --- |
@@ -104,225 +141,38 @@ Cozy UI ships ready-made game screens and simulation widgets, not just buttons. 
 | [Daily Reward](https://framework.solo.engineer/cozy-ui/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
 | [Game Map and MiniMap](https://framework.solo.engineer/cozy-ui/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
 
-```tsx
-import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@0xtrou/cozy-ui"
+</details>
 
-<Inventory items={bag} onItemsChange={(next) => setBag(next)} slots={24} />
-<Shop items={stock} wallet={wallet} onBuy={(item) => setPicked(item)} />
-<ItemCard card={{ id: "carp", name: "River Carp", art: "/cards/carp.png", rarity: "rare", element: "water" }} />
-<MiniMap {...world} onOpen={() => setMapOpen(true)} />
-<GameMap {...world} search onMarkerSelect={(place) => travel(place)} />
-```
+<details>
+<summary><b>Cozy Spatial: the kit in 3D, VR and AR</b></summary>
 
-See them together in the [Character Screen](https://framework.solo.engineer/cozy-ui/blocks/character-screen/), [Village HUD](https://framework.solo.engineer/cozy-ui/blocks/village-hud/) and [Village Shop](https://framework.solo.engineer/cozy-ui/blocks/village-shop/) blocks.
+`@0xtrou/cozy-ui/spatial` mounts Cozy controls on objects in React Three Fiber scenes and WebXR sessions, with the same tokens as 2D; 2D apps stay free of Three.js. One input model: mouse and touch orbit, VR controller rays, AR placement, and a keyboard and screen-reader mirror. [Cozy Spatial docs](https://framework.solo.engineer/cozy-ui/docs/spatial/)
 
-## Install
-
-One unified install flow for Core UI, the Game Kit, simulation controls, procedural Web Audio UI sound, and Cozy Spatial (3D / VR / AR). Full guide: [Installation](https://framework.solo.engineer/cozy-ui/docs/installation/).
-
-**npm package**: React 18 or 19, no Tailwind needed.
-
-```bash
-npm install @0xtrou/cozy-ui
-# Optional — only if you use @0xtrou/cozy-ui/spatial (3D / VR / AR):
-npm install three @react-three/fiber @react-three/xr
-```
-
-Import the styles once, in your root entry file (Vite: `src/main.tsx`; Next.js App Router: `app/layout.tsx`; Pages Router: `pages/_app.tsx`; Remix / React Router: `app/root.tsx`):
-
-```tsx
-import "@0xtrou/cozy-ui/fonts.css";  // Nunito
-import "@0xtrou/cozy-ui/styles.css"; // tokens, palettes, components, motion
-// Already on Tailwind CSS v4? Import "@0xtrou/cozy-ui/cozy.css" instead of styles.css.
-
-import { Button, CozySoundProvider, GameShell, Knob } from "@0xtrou/cozy-ui";
-import { SpatialButton, SpatialGauge } from "@0xtrou/cozy-ui/spatial"; // optional 3D / VR / AR
-```
-
-Using `toast`? Mount `<Toaster />` once at the root. Using `Tooltip`? Wrap the app in `<TooltipProvider>`. Want tactile UI sound? Wrap with `<CozySoundProvider>`. All come from `@0xtrou/cozy-ui`.
-
-**shadcn GitHub Registry** (zero config — no `components.json` registries entry needed): copies source into your repo so you own and edit every file. Needs shadcn/ui with Tailwind CSS v4.
-
-```bash
-# Core UI + font
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button Cozy-UI-Framework/cozy-ui/card
-npm install @fontsource/nunito
-
-# Game Kit, simulation controls, UI sound & Cozy Spatial (3D / VR / AR)
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/game-shell Cozy-UI-Framework/cozy-ui/knob Cozy-UI-Framework/cozy-ui/gauge Cozy-UI-Framework/cozy-ui/sound
-npx shadcn@latest add Cozy-UI-Framework/cozy-ui/spatial-button Cozy-UI-Framework/cozy-ui/spatial-gauge Cozy-UI-Framework/cozy-ui/spatial-label Cozy-UI-Framework/cozy-ui/spatial-panel
-```
-
-In your global CSS file (for example `app/globals.css`), after the shadcn variables (`cozy-theme` writes `styles/cozy.css`):
-
-```css
-@import "@fontsource/nunito/400.css";
-@import "@fontsource/nunito/200.css";
-@import "./styles/cozy.css";
-```
-
-**CSS only**: Vue, Svelte or plain HTML. You get the look and motion; behaviour is yours.
-
-```html
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />
-<button class="cz-button cz-button--reward">Harvest</button>
-```
-
-Every path: give the page the kit's background and type with `body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }`.
-
-Full steps for each: [Installation](https://framework.solo.engineer/cozy-ui/docs/installation/). Each docs page also has a Markdown version for agents: add `.md` to the path, for example [`docs/components/button.md`](https://framework.solo.engineer/cozy-ui/docs/components/button.md).
-
-## Guide
-
-**Match your brand with a palette.** Five palettes share one set of colour roles; every text pair passes WCAG AA. Set it on the page or any section:
-
-```html
-<html data-palette="meadow">   <!-- village · meadow · lotus · river · lantern (dark) -->
-```
-
-No attribute: Village by day, Lantern at night (follows the system). [Palettes](https://framework.solo.engineer/cozy-ui/docs/palettes/)
-
-**Build 2D, 3D, VR & AR game and simulation UI.** Pair 2D HUD screens (`GameShell`, `Inventory`, `ItemCard`, `GameMap`, `Shop`, `SkillTree`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`) and procedural Web Audio sound (`CozySoundProvider`) with in-world 3D controls from [`@0xtrou/cozy-ui/spatial`](https://framework.solo.engineer/cozy-ui/docs/spatial/). Start with the [Game Kit guide](https://framework.solo.engineer/cozy-ui/docs/game-ui/), [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).
-
-**Paper, the coloured-pencil look.** Add `data-material="paper"` to the page or a section for a pencil sketch in CSS alone. For the drawn-on effect, paint it with the opt-in painter from `@0xtrou/cozy-ui/paper`. Motion is off by default (everything is drawn at once); opt in with `initPaperPencil(document, { motion: "draw" | "cartoon" })`, or per area with `data-pp-motion`. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
-
-```tsx
-import "@0xtrou/cozy-ui/paper.css";   // with styles.css; cozy.css already includes Paper
-import { usePaperPencil } from "@0xtrou/cozy-ui/paper";
-
-function App() {
-  usePaperPencil();   // paints every component under data-material="paper"
-  return <main data-material="paper">…</main>;
-}
-```
-
-**Go Liquid Glass.** Add `data-material="glass"` to the page or a section. Following Apple's guidance, the layer that floats over content (buttons, tabs, toggles, menus, dialogs, sheets) turns into clear glass capsules and boards, while cards and inputs keep the cozy plastic. Text passes WCAG AA in every palette, and glass turns solid under `prefers-reduced-transparency`. [Materials](https://framework.solo.engineer/cozy-ui/docs/materials/)
-
-**Keep bundles small.** Each component is its own ES module, so you ship only what you import. A Button-only app adds about 11 KB gzip. Import one directly if you like: `import { Button } from "@0xtrou/cozy-ui/button"`.
-
-**Already on Tailwind CSS v4?** Import `@0xtrou/cozy-ui/cozy.css` instead of `styles.css` so utilities are not shipped twice.
-
-**Respect motion settings.** Presses squash, sheets slide, rewards bounce (80–360 ms), all off under `prefers-reduced-motion`. Add motion to your own elements with `cz-motion-*` classes. [Motion](https://framework.solo.engineer/cozy-ui/docs/motion/)
-
-**Hand off to design.** `@0xtrou/cozy-ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and palettes; CSS variables are `--cz-*`. [Tokens](https://framework.solo.engineer/cozy-ui/docs/tokens/)
-
-**Let your AI assistant write it right.** The MCP server gives Claude, Cursor or VS Code the real docs, props and install commands:
-
-```bash
-claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp
-```
-
-Other clients (Cursor, VS Code, Claude Desktop): `"cozy-ui": { "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }` under `mcpServers`. Also works with [mcpfs](https://github.com/openai/mcpfs). Plain text: [`llms.txt`](https://framework.solo.engineer/cozy-ui/llms.txt) and [`llms-full.txt`](https://framework.solo.engineer/cozy-ui/llms-full.txt). [MCP server](https://framework.solo.engineer/cozy-ui/docs/mcp/)
-
-[![0xtrou/cozy-ui MCP server](https://glama.ai/mcp/servers/0xtrou/cozy-ui/badges/score.svg)](https://glama.ai/mcp/servers/0xtrou/cozy-ui)
-
-Try it before installing: the [Glama listing](https://glama.ai/mcp/servers/0xtrou/cozy-ui) shows the server's tools and quality score, and you can call them online with the [MCP Inspector](https://glama.ai/mcp/inspector).
-
-**Use the same look in a Unity game.** Tokens become USS variables; class names stay. [Unity UI Toolkit](https://framework.solo.engineer/cozy-ui/docs/unity/)
-
-## Examples
-
-**A reward button with a toast**
-
-```tsx
-import { Button, Toaster, toast } from "@0xtrou/cozy-ui";
-
-export function Harvest() {
-  return (
-    <>
-      <Toaster />
-      <Button variant="reward" onClick={() => toast.success("Harvested!", { description: "+14 coins" })}>Harvest</Button>
-    </>
-  );
-}
-```
-
-**A card with progress**
-
-```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, Progress } from "@0xtrou/cozy-ui";
-
-export function Field() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Rice field</CardTitle>
-        <CardDescription>Ready in 2 minutes</CardDescription>
-      </CardHeader>
-      <CardContent><Progress value={70} tone="success" aria-label="Growth" /></CardContent>
-    </Card>
-  );
-}
-```
-
-**A confirm dialog**
-
-```tsx
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@0xtrou/cozy-ui";
-
-export function RemoveCoop() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild><Button variant="destructive">Remove coop</Button></DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Remove the chicken coop?</DialogTitle>
-          <DialogDescription>The plot becomes empty again.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild><Button variant="secondary">Keep it</Button></DialogClose>
-          <DialogClose asChild><Button variant="destructive">Remove</Button></DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
-
-**A data table** with sort, search, filters, selection and paging: [Data Table](https://framework.solo.engineer/cozy-ui/docs/components/data-table/).
-
-### Playground: games, simulations & blocks
-
-Play them in the browser — including fullscreen mode and live source — in the [Cozy UI Playground](https://framework.solo.engineer/cozy-ui/playground/), or explore community open-source games in [awesome-cozy-ui](https://github.com/Cozy-UI-Framework/awesome-cozy-ui).
-
-- **[Pump Station (3D / VR / AR)](https://framework.solo.engineer/cozy-ui/demos/pump-station/)** — Interactive 3D simulation with `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, synced 2D/3D selection, `TimeSeriesChart`, `CozySoundProvider`, real occlusion, and Desktop 3D / VR / AR modes.
-
-| [Tiny Farm](https://framework.solo.engineer/cozy-ui/demos/tiny-farm/) | [Memory Match](https://framework.solo.engineer/cozy-ui/demos/memory-match/) |
-|---|---|
-| [<img src=".github/readme/tiny-farm.png" alt="Tiny Farm: plots of rice ready to harvest" width="400" />](https://framework.solo.engineer/cozy-ui/demos/tiny-farm/) | [<img src=".github/readme/memory-match.png" alt="Memory Match: a grid of cards to flip" width="400" />](https://framework.solo.engineer/cozy-ui/demos/memory-match/) |
-| Plant, wait, harvest, buy upgrades in a sheet, pick a reward when you level up. | Flip cards to find pairs; a dialog scores you with stars. |
-| [**Bop the Mole**](https://framework.solo.engineer/cozy-ui/demos/bop-the-mole/) | [**Village HUD** (block)](https://framework.solo.engineer/cozy-ui/blocks/village-hud/) |
-| [<img src=".github/readme/bop-the-mole.png" alt="Bop the Mole: holes with a timer bar" width="400" />](https://framework.solo.engineer/cozy-ui/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.png" alt="Village HUD: resource chips over a village scene" width="400" />](https://framework.solo.engineer/cozy-ui/blocks/village-hud/) |
-| 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
-
-## Components
-
-<!-- spatial:count:start -->143<!-- spatial:count:end --> React components across 2D core UI, Game Kit, simulation controls, and Cozy Spatial (3D / VR / AR on React Three Fiber + WebXR), plus procedural Web Audio UI sound. Each page has live previews, code, props and source.
+<!-- spatial:components:start -->
 
 | Group | Components |
-|---|---|
-| Forms | [Button](https://framework.solo.engineer/cozy-ui/docs/components/button/) · [Input](https://framework.solo.engineer/cozy-ui/docs/components/input/) · [Textarea](https://framework.solo.engineer/cozy-ui/docs/components/textarea/) · [Label](https://framework.solo.engineer/cozy-ui/docs/components/label/) · [Checkbox](https://framework.solo.engineer/cozy-ui/docs/components/checkbox/) · [Radio Group](https://framework.solo.engineer/cozy-ui/docs/components/radio-group/) · [Switch](https://framework.solo.engineer/cozy-ui/docs/components/switch/) · [Slider](https://framework.solo.engineer/cozy-ui/docs/components/slider/) · [Select](https://framework.solo.engineer/cozy-ui/docs/components/select/) · [Toggle Group](https://framework.solo.engineer/cozy-ui/docs/components/toggle-group/) · [Calendar](https://framework.solo.engineer/cozy-ui/docs/components/calendar/) |
-| Simulation & controls | [Knob](https://framework.solo.engineer/cozy-ui/docs/components/knob/) · [Gauge](https://framework.solo.engineer/cozy-ui/docs/components/gauge/) · [Status Indicator](https://framework.solo.engineer/cozy-ui/docs/components/status-indicator/) · [Time Series Chart](https://framework.solo.engineer/cozy-ui/docs/components/time-series-chart/) |
-| Layout | [Card](https://framework.solo.engineer/cozy-ui/docs/components/card/) · [Tabs](https://framework.solo.engineer/cozy-ui/docs/components/tabs/) · [Accordion](https://framework.solo.engineer/cozy-ui/docs/components/accordion/) · [Separator](https://framework.solo.engineer/cozy-ui/docs/components/separator/) |
-| Overlays | [Dialog](https://framework.solo.engineer/cozy-ui/docs/components/dialog/) · [Sheet](https://framework.solo.engineer/cozy-ui/docs/components/sheet/) · [Popover](https://framework.solo.engineer/cozy-ui/docs/components/popover/) · [Dropdown Menu](https://framework.solo.engineer/cozy-ui/docs/components/dropdown-menu/) · [Tooltip](https://framework.solo.engineer/cozy-ui/docs/components/tooltip/) |
-| Feedback | [Alert](https://framework.solo.engineer/cozy-ui/docs/components/alert/) · [Toast](https://framework.solo.engineer/cozy-ui/docs/components/toast/) · [Progress](https://framework.solo.engineer/cozy-ui/docs/components/progress/) · [Skeleton](https://framework.solo.engineer/cozy-ui/docs/components/skeleton/) |
-| Data display | [Table](https://framework.solo.engineer/cozy-ui/docs/components/table/) · [Data Table](https://framework.solo.engineer/cozy-ui/docs/components/data-table/) · [Badge](https://framework.solo.engineer/cozy-ui/docs/components/badge/) · [Avatar](https://framework.solo.engineer/cozy-ui/docs/components/avatar/) |
-| Game Kit | [Game Shell](https://framework.solo.engineer/cozy-ui/docs/components/game-shell/) · [Inventory](https://framework.solo.engineer/cozy-ui/docs/components/inventory/) · [Item Info](https://framework.solo.engineer/cozy-ui/docs/components/item-info/) · [Item Card](https://framework.solo.engineer/cozy-ui/docs/components/item-card/) · [Gallery](https://framework.solo.engineer/cozy-ui/docs/components/gallery/) · [Character Info](https://framework.solo.engineer/cozy-ui/docs/components/character-info/) · [Perk Picker](https://framework.solo.engineer/cozy-ui/docs/components/perk-picker/) · [Skill Tree](https://framework.solo.engineer/cozy-ui/docs/components/skill-tree/) · [Buff Bar](https://framework.solo.engineer/cozy-ui/docs/components/buff-bar/) · [Quest Log](https://framework.solo.engineer/cozy-ui/docs/components/quest-log/) · [Achievements](https://framework.solo.engineer/cozy-ui/docs/components/achievements/) · [Daily Reward](https://framework.solo.engineer/cozy-ui/docs/components/daily-reward/) · [Game Map](https://framework.solo.engineer/cozy-ui/docs/components/game-map/) · [Plot Grid](https://framework.solo.engineer/cozy-ui/docs/components/plot-grid/) · [Growth Timer](https://framework.solo.engineer/cozy-ui/docs/components/growth-timer/) · [Day Clock](https://framework.solo.engineer/cozy-ui/docs/components/day-clock/) · [Dialogue Box](https://framework.solo.engineer/cozy-ui/docs/components/dialogue-box/) · [Reward Reveal](https://framework.solo.engineer/cozy-ui/docs/components/reward-reveal/) · [Game Menu](https://framework.solo.engineer/cozy-ui/docs/components/game-menu/) · [Currency Bar](https://framework.solo.engineer/cozy-ui/docs/components/currency-bar/) · [Shop](https://framework.solo.engineer/cozy-ui/docs/components/shop/) · [Purchase Dialog](https://framework.solo.engineer/cozy-ui/docs/components/purchase-dialog/) · [Crafting](https://framework.solo.engineer/cozy-ui/docs/components/crafting/) · [Order Board](https://framework.solo.engineer/cozy-ui/docs/components/order-board/) · [Leaderboard](https://framework.solo.engineer/cozy-ui/docs/components/leaderboard/) |
-| Spatial (3D / VR / AR) | <!-- spatial:links:start -->[Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) · [Spatial Button](https://framework.solo.engineer/cozy-ui/docs/components/spatial-button/) · [Spatial Label](https://framework.solo.engineer/cozy-ui/docs/components/spatial-label/) · [Spatial Panel](https://framework.solo.engineer/cozy-ui/docs/components/spatial-panel/) · [Spatial Gauge](https://framework.solo.engineer/cozy-ui/docs/components/spatial-gauge/) · [Spatial Checkbox](https://framework.solo.engineer/cozy-ui/docs/components/spatial-checkbox/) · [Spatial Switch](https://framework.solo.engineer/cozy-ui/docs/components/spatial-switch/) · [Spatial Radio Group](https://framework.solo.engineer/cozy-ui/docs/components/spatial-radio-group/) · [Spatial Toggle Group](https://framework.solo.engineer/cozy-ui/docs/components/spatial-toggle-group/) · [65 more](https://framework.solo.engineer/cozy-ui/docs/spatial/)<!-- spatial:links:end --> |
-| Navigation & Audio | [Breadcrumb](https://framework.solo.engineer/cozy-ui/docs/components/breadcrumb/) · [Pagination](https://framework.solo.engineer/cozy-ui/docs/components/pagination/) · [UI Sound](https://framework.solo.engineer/cozy-ui/docs/sound/) (`CozySoundProvider`) |
+| --- | --- |
+| Core | `SpatialButton` · `SpatialLabel` · `SpatialPanel` · `SpatialGauge` |
+| Forms | `SpatialCheckbox` · `SpatialSwitch` · `SpatialRadioGroup` · `SpatialToggleGroup` · `SpatialSlider` · `SpatialInput` · `SpatialTextarea` · `SpatialCalendar` · `SpatialSelect` |
+| Simulation & controls | `SpatialKnob` · `SpatialTimeSeriesChart` · `SpatialStatusIndicator` |
+| Layout | `SpatialAccordion` · `SpatialSeparator` |
+| Overlays | `SpatialDialog` · `SpatialSheet` · `SpatialPopover` · `SpatialTooltip` · `SpatialDropdownMenu` |
+| Feedback | `SpatialAlert` · `SpatialProgress` · `SpatialSkeleton` · `SpatialToaster` |
+| Data display | `SpatialTable` · `SpatialDataTable` · `SpatialBadge` · `SpatialAvatar` |
+| Navigation | `SpatialBreadcrumb` · `SpatialPagination` · `SpatialTabs` |
+| Motion & video | `SpatialDisplayText` · `SpatialCozyFrame` |
+| Game kit | `SpatialGameMap` · `SpatialItemInfo` · `SpatialCharacterInfo` · `SpatialPerkPicker` · `SpatialSkillTree` · `SpatialBuffBar` · `SpatialInventory` · `SpatialItemCard` · `SpatialGallery` · `SpatialQuestLog` · `SpatialAchievements` · `SpatialDailyReward` · `SpatialPlotGrid` · `SpatialGrowthTimer` · `SpatialDayClock` · `SpatialSeasonCalendar` · `SpatialGameShell` · `SpatialDialogueBox` · `SpatialRewardReveal` · `SpatialGameMenu` · `SpatialGameMoments` · `SpatialCutIn` · `SpatialSkillCharge` · `SpatialVictoryBanner` · `SpatialComboCounter` · `SpatialScoreboard` · `SpatialCharacterPortrait` · `SpatialSpeedLines` · `SpatialScreenFlash` · `SpatialCurrencyBar` · `SpatialShop` · `SpatialPurchaseDialog` · `SpatialCrafting` · `SpatialOrderBoard` · `SpatialLeaderboard` |
+| Props & camera | `SpatialTree` · `SpatialCameraPath` |
 
-## Customize it for your brand
+<!-- spatial:components:end -->
+
+</details>
+
+## Work with us
 
 Need Cozy UI in your own colours, type and material, or components your product needs? DM [@_solo_engineer on X](https://x.com/_solo_engineer).
 
-## Contributing
-
-Bug reports, component ideas and pull requests are welcome. Setup, project layout, component rules and releases: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-The docs site is built by `.github/workflows/pages.yml` and published to GitHub Pages (`gh-pages` branch, https://cozy-ui-framework.github.io/cozy-ui/). It is served at https://framework.solo.engineer/cozy-ui/ through a Vercel rewrite in the `solo-framework` project (github.com/0xtrou/solo.engineer). Nothing deploys on push: after merging to `main`, deploy by hand with `npm run deploy` (or `gh api -X POST repos/Cozy-UI-Framework/cozy-ui/actions/workflows/pages.yml/dispatches -f ref=main`) and verify with `npm run deploy:check`. Everything is declared in `deploy/production.json`.
-
-The docs have a public stats API at `/cozy-ui/api/` (one business metric per endpoint; the homepage Community Quest reads `/cozy-ui/api/stats`), a Cloudflare Worker (`workers/site-stats`, cached 10 minutes at the edge) that queries PostHog with a read-only key. It deploys separately with `npx wrangler deploy -c workers/site-stats/wrangler.toml`; see [workers/site-stats/README.md](workers/site-stats/README.md). Without it the page shows the snapshot taken at build.
+Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

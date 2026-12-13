@@ -157,11 +157,10 @@ let nextReadme = between(
   read(readmePath),
   readmePath,
   html("components"),
-  // The README describes the first section in a sentence of its own; the list names every section after it.
-  bySection
-    .slice(1)
-    .map(([title, section]) => `${title}: ${section.map((doc) => code(exportName(doc))).join(", ")}`)
-    .join(" · "),
+  // A table, one row per section in the order of the docs; the first section ("Components") is the core of it.
+  `\n\n| Group | Components |\n| --- | --- |\n${bySection
+    .map(([title, section]) => `| ${title === "Components" ? "Core" : title} | ${section.map((doc) => code(exportName(doc))).join(" · ")} |`)
+    .join("\n")}\n\n`,
 );
 nextReadme = between(
   nextReadme,
