@@ -133,7 +133,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
 
 ### Game kit: World
 
-- [Game Map](https://www.goozz.io/docs/components/game-map.md): A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state. Exports: `GameMap`, `MiniMap`, `regionAt`, `useRegionChange`. Types: `MapPoint`, `MapKind`, `MapMarker`, `MapRegion`, `MapPath`, `MapPlayer`, `MapView`.
+- [Game Map](https://www.goozz.io/docs/components/game-map.md): A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state. Exports: `GameMap`, `MiniMap`, `MAP_REGION_RADIUS`, `roundedPolygonPath`, `regionAt`, `useRegionChange`. Types: `MapPoint`, `MapKind`, `MapMarker`, `MapRegion`, `MapPath`, `MapPlayer`, `MapView`.
 
 ### Game kit: Farm and time
 

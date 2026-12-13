@@ -90,13 +90,14 @@ Not carried yet: `renderDetails`, a gap by reason: the sheet's height is measure
 
 ```tsx
 import * as React from "react";
-import { art } from "@/docs/art/plate";
+import { useArt } from "@/docs/art/plate";
 import type { MapMarker, MapPoint } from "@/components/ui/game-map";
 import { Button } from "@/components/ui/button";
 import { SpatialButton, SpatialGameMap, iconMarkup } from "@/spatial";
+import { villageMapImage } from "@/docs/art/map";
+import { useMaterial } from "@/docs/site/palette";
 import type { MapView } from "@/spatial/game-map-state";
 import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
-import { VillageMapArt } from "@/docs/art/map";
 import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
 
 /** Where the player stands, as the 2D demo holds it. */
@@ -105,33 +106,11 @@ const PLAYER = { x: 520, y: 300, heading: 120, label: "Mai (you)" };
 /** The ferry across the river: the one solid route of the board, the kind its dashed ones are dashed against. */
 const FERRY = { id: "ferry", label: "River ferry", points: [[300, 560], [420, 600]] as MapPoint[] };
 
-/** The picture of a place, as an image URL: the only form a WebGL face draws. The 2D demo gives "Your house" the same
- *  painted picture as a React node (<Scene />). */
-const HOME_PICTURE = art("village-scene");
 
-/**
- * The 2D demo's art of the village, in the form a face draws: the same drawing as an image URL. The 2D demo gives a
- * React node (<VillageMapArt />), which a DOM draws and no WebGL face can; the kit's renderer reads it once loaded.
- */
-function useMapArt(): string | undefined {
-  const [url, setUrl] = React.useState<string>();
-  React.useEffect(() => {
-    let live = true;
-    // An image of its own needs the namespace a DOM gives an <svg> for free, and a size to be drawn at.
-    iconMarkup(<VillageMapArt xmlns="http://www.w3.org/2000/svg" width={2400} height={1600} />)
-      .then((svg) => {
-        if (live) setUrl(`data:image/svg+xml,${encodeURIComponent(svg)}`);
-      })
-      .catch((error: unknown) => console.error("The village art could not be drawn", error));
-    return () => {
-      live = false;
-    };
-  }, []);
-  return url;
-}
 
-/** The places of the 2D demo, each where the 2D demo has it: one of them with its picture in the form a face draws. */
-const PLACES = MARKERS.map((marker) => (marker.id === "home" ? { ...marker, image: HOME_PICTURE } : marker));
+/** The places of the 2D demo, each where the 2D demo has it: "Your house" with its picture as an image URL, the only form a
+ *  WebGL face draws (the 2D demo gives the same painted picture as a React node, <Scene />). */
+const placesWith = (homePicture: string) => MARKERS.map((marker) => (marker.id === "home" ? { ...marker, image: homePicture } : marker));
 
 export default function SpatialGameMapDemo() {
   const [regions, setRegions] = React.useState(REGIONS);
@@ -148,10 +127,21 @@ export default function SpatialGameMapDemo() {
   const [hiddenKinds, setHiddenKinds] = React.useState<string[]>([]);
   const hiddenNote = hiddenKinds.length ? ` · hidden ${hiddenKinds.join(", ")}` : "";
   const viewNote = view ? ` · zoom ${view.zoom.toFixed(2)} · centre ${Math.round(view.x)}, ${Math.round(view.y)}` : "";
-  const art = useMapArt();
+  const art = useArt();
+  // The village map and home picture of the 2D demo, as the image URLs a WebGL face draws: the map's terrain and painted
+  // objects are put together on a canvas once, again when the material changes.
+  const material = useMaterial();
+  const [mapArt, setMapArt] = React.useState<string>();
+  React.useEffect(() => {
+    let live = true;
+    villageMapImage(material, iconMarkup).then((url) => live && setMapArt(url), (error: unknown) => console.error("The village map could not be drawn", error));
+    return () => { live = false; };
+  }, [material]);
+  const homePicture = art("village-scene");
+  const places = React.useMemo(() => placesWith(homePicture), [homePicture]);
   const underClouds = regions.filter((region) => region.discovered === false).length;
   const cloudsAtFirst = REGIONS.filter((region) => region.discovered === false).length;
-  const chosen = PLACES.find((marker: MapMarker) => marker.id === selected);
+  const chosen = places.find((marker: MapMarker) => marker.id === selected);
 
   return (
     <SpatialDemoFrame
@@ -194,10 +184,10 @@ export default function SpatialGameMapDemo() {
         label="Village map"
         mapWidth={MAP_W}
         mapHeight={MAP_H}
-        background={art}
+        background={mapArt}
         regions={regions}
         paths={[...ROUTE, FERRY]}
-        markers={PLACES}
+        markers={places}
         kinds={KINDS}
         player={{ x: PLAYER.x, y: PLAYER.y, heading: PLAYER.heading, label: PLAYER.label, icon: PLAYER_ICON }}
         waypoint={waypoint ? [560, 360] : null}
@@ -1066,9 +1056,9 @@ function SpatialGameMap<T = unknown>({
         unit: unit * k,
         origin: { x: (border + origin.x) * k, y: (border + origin.y) * k },
         mapSize: { w: mapWidth * unit * k, h: mapHeight * unit * k },
-        regions: (regions ?? []).filter((region) => region.discovered !== false).map((region) => ({ points: region.points, ...mapRegionLook(read, region.color) })),
+        regions: (regions ?? []).filter((region) => region.discovered !== false).map((region) => ({ points: region.points, radius: region.radius, ...mapRegionLook(read, region.color) })),
         paths: (paths ?? []).map((path) => ({ points: path.points, colour: mapPathLook(read, path.color), width: path.width ?? MAP_BOARD.pathWidth, dashed: !!path.dashed })),
-        fog: (regions ?? []).filter((region) => region.discovered === false).map((region) => ({ points: region.points })),
+        fog: (regions ?? []).filter((region) => region.discovered === false).map((region) => ({ points: region.points, radius: region.radius })),
         fogColour: look.fog,
         pathShadow: look.pathShadow,
         fogStroke: look.fogStroke,
