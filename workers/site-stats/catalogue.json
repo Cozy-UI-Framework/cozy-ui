@@ -62,6 +62,16 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/fonts",
+      "title": "Fonts",
+      "group": "Fonts"
+    },
+    {
+      "path": "/docs/fonts/goozz-paper",
+      "title": "Goozz Paper",
+      "group": "Fonts"
+    },
+    {
       "path": "/playground",
       "title": "Playground",
       "group": "Playground"
