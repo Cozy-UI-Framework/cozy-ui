@@ -1,0 +1,1 @@
+import{Et as e,Tt as t}from"./index-ksRgXbvC.js";var n=e(),r=e=>`/art/${e}.webp`;function i({name:e,alt:i,className:a,style:o,fit:s=`contain`}){return(0,n.jsx)(`img`,{src:r(e),alt:i??``,"aria-hidden":!i||void 0,draggable:!1,decoding:`async`,className:t(`gz-art-plate pointer-events-none select-none`,a),style:{objectFit:s,maxWidth:`none`,...o}})}export{r as n,i as t};
