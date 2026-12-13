@@ -10,7 +10,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Games & simulations**: A full 2D Game Kit (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
 
-**Five palettes & Liquid Glass**: Village, Meadow, Lotus, River and Lantern (dark), plus Liquid Glass and springy motion that respects reduced motion. All text pairs pass WCAG AA.
+**Five palettes & three materials**: Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
 
 ## How it is built
 

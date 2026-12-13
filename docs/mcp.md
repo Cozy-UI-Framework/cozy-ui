@@ -49,7 +49,7 @@ fusermount3 -u -- /tmp/cozy
 | `cozy-ui://install.md` | npm and shadcn CLI install steps |
 | `cozy-ui://palettes.md` | The five palettes and their colour roles |
 | `cozy-ui://tokens.json` | All design tokens |
-| `cozy-ui://guides/<slug>.md` | One per guide: installation, palettes, materials (Liquid Glass), motion, tokens, sound, spatial (3D / VR / AR), game UI, Unity, MCP |
+| `cozy-ui://guides/<slug>.md` | One per guide: installation, palettes, materials (Plastic, Liquid Glass, Paper), motion, tokens, sound, spatial (3D / VR / AR), game UI, Unity, MCP |
 | `cozy-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ## Tools
