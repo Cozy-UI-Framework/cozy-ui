@@ -2,7 +2,7 @@
 
 3D dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a highlight that lifts the row 2px on a 3px drop. The row parts are exported for the select.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-dropdown-menu/
+Docs: https://goozz.io/docs/components/spatial-dropdown-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dropdown-menu`
 

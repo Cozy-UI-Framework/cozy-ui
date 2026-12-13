@@ -2,7 +2,7 @@
 
 3D purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-purchase-dialog/
+Docs: https://goozz.io/docs/components/spatial-purchase-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-purchase-dialog`
 

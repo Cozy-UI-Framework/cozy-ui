@@ -2,7 +2,7 @@
 
 A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/leaderboard/
+Docs: https://goozz.io/docs/components/leaderboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/leaderboard`
 

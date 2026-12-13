@@ -2,7 +2,7 @@
 
 A snug tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-tree/
+Docs: https://goozz.io/docs/components/spatial-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tree`
 

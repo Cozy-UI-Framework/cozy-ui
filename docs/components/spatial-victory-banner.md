@@ -2,7 +2,7 @@
 
 3D victory banner, the .gz-banner of the kit: each letter of the text is display text, popping in one after another from `at` (0.06 s apart by default), rising, tilting and bobbing as the letter motion says, alternating the surface and reward faces. Behind them a burst of 90 outlined paper bits (the kit's confetti) launches from the bottom corners, flies up and falls off the view. Its children sit in a slot under the letters, popping in 0.45 s after `at`. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-victory-banner/
+Docs: https://goozz.io/docs/components/spatial-victory-banner/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-victory-banner`
 

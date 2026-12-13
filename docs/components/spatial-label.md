@@ -2,7 +2,7 @@
 
 High-DPI 3D anchor pill pinned to objects in WebGL, VR and AR scenes. Supports camera billboarding or fixed orientation, deterministic occlusion rules (hide, fade or depth) when geometry blocks the view, status tones and click selection.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-label/
+Docs: https://goozz.io/docs/components/spatial-label/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-label`
 

@@ -1,0 +1,1 @@
+import{Nt as e,Tt as t,wt as n}from"./index-BqUYF3HT.js";e();var r=t();function i({className:e,type:t,...i}){return(0,r.jsx)(`input`,{type:t,"data-slot":`input`,className:n(`gz-input`,e),...i})}export{i as t};

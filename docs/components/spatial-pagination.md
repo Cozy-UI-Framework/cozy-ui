@@ -2,7 +2,7 @@
 
 3D pagination, the .gz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .gz-button--icon .gz-button--sm, outline until it is the page the user is on and then the primary face — on the --gz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-pagination/
+Docs: https://goozz.io/docs/components/spatial-pagination/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-pagination`
 

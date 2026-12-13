@@ -2,7 +2,7 @@
 
 3D item card, the `.gz-iteminfo` of the kit: the rarity wash fading into the surface under a 4px band of rarity, the icon in its sunken tile, the name with the ×n of a stack, the rarity chip and meta line, the sunken block of stats with the +/- the compare item gives them, and in the foot the value and the item's actions. `card` grows with its content, `compact` is the 260px card a tooltip shows, `panel` fills its container. Under Liquid Glass every variant is the glass board the rule makes of it.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-item-info/
+Docs: https://goozz.io/docs/components/spatial-item-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-info`
 

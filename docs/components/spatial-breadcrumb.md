@@ -2,7 +2,7 @@
 
 3D breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-breadcrumb/
+Docs: https://goozz.io/docs/components/spatial-breadcrumb/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-breadcrumb`
 

@@ -96,4 +96,4 @@ registerSoundPreset("custom", {
 
 Goozz is the default theme pack (`data-theme="goozz"`). The token and bridge selectors (`:root, [data-palette], [data-theme]`) keep named theme packs isolated from the system dark fallback so future packs (such as an industrial Forge skin in Phase 2) can swap geometry, surface material, motion curves and sound presets without changing a single component API.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/sound/
+Docs: https://goozz.io/docs/sound/

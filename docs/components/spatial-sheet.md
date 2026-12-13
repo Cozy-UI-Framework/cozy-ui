@@ -2,7 +2,7 @@
 
 3D sheet, the `.gz-sheet` of the kit with real depth: a framed board along an edge of the view — 400px across from a side, running the edge's whole length, the whole width from the top or the bottom edge — that slides in (`gz-slide-r`, `-l`, `-t` or `-b`, on `--gz-motion-slow` on `--gz-motion-ease-bounce`) and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber. A press on the trigger opens it; the close control, Escape, or a press outside closes it.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-sheet/
+Docs: https://goozz.io/docs/components/spatial-sheet/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-sheet`
 

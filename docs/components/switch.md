@@ -2,7 +2,7 @@
 
 A marble that rolls along a sunken groove and squashes as it lands.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/switch/
+Docs: https://goozz.io/docs/components/switch/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/switch`
 

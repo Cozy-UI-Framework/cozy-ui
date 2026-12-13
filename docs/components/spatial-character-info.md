@@ -2,7 +2,7 @@
 
 3D character sheet, the `.gz-character` of the kit with real depth: the shared game board with the portrait on its radial stage, the level chip, the name and title with the rarity chip, the xp bar, the stat bars, the status chips, the description, the grid of attribute tiles with the +/- of the gear, the grid of equipment slots, each the `.gz-slot` tile, and the app's actions under the sheet, each the kit's own small button. `full` is the 460px sheet; `compact` the 300px one of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-character-info/
+Docs: https://goozz.io/docs/components/spatial-character-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-character-info`
 

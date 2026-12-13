@@ -2,7 +2,7 @@
 
 3D quest log: the player's quests. The Active tab holds the quests in progress and the ones complete and waiting to be claimed; the Completed tab holds the claimed and the failed ones. Press a quest to see its details: who gave it, its objectives with their bars, its rewards, its time left. Claim pays a complete quest, Track pins it for the HUD, and Abandon asks first, in a dialog, before it removes the quest. The game owns every quest and its status; the log draws them and reports what the player did.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-quest-log/
+Docs: https://goozz.io/docs/components/spatial-quest-log/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-quest-log`
 

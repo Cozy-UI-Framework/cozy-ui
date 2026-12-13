@@ -2,7 +2,7 @@
 
 A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/select/
+Docs: https://goozz.io/docs/components/select/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/select`
 

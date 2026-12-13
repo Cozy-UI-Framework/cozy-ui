@@ -2,7 +2,7 @@
 
 3D reward reveal, the .gz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-reward-reveal/
+Docs: https://goozz.io/docs/components/spatial-reward-reveal/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-reward-reveal`
 

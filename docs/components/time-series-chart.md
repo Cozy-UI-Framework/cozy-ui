@@ -2,7 +2,7 @@
 
 Zero-dependency native SVG time-series chart in a Goozz telemetry frame: multiple series, threshold lines, live streaming updates, pointer/keyboard scrubber tooltip and shared selectedId highlight.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/time-series-chart/
+Docs: https://goozz.io/docs/components/time-series-chart/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/time-series-chart`
 

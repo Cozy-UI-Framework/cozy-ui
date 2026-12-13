@@ -2,7 +2,7 @@
 
 Marbles dropped into sunken cups. Works as plain rows or as choice cards.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/radio-group/
+Docs: https://goozz.io/docs/components/radio-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/radio-group`
 

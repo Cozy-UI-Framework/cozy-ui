@@ -2,7 +2,7 @@
 
 3D collectible card, the `.gz-tcard` of the kit with real depth: a real mesh of two faces. The front is the rule's own grid — head, art window, type pill, abilities, flavour and foot — every length read against the card's own width, so one `size` (sm 160, md 240, lg 320 or a width) scales the whole card; the back is the primary slab, standing turned round. It flips on the rule's 520ms bounce and leans toward the pointer, its foil and glare following. An unowned card is the rule's sunken silhouette.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-item-card/
+Docs: https://goozz.io/docs/components/spatial-item-card/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-item-card`
 

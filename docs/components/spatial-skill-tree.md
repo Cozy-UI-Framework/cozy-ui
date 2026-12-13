@@ -2,7 +2,7 @@
 
 The 2D skill tree on the kit's surfaces: nodes on a grid (small, notable and keystone), lines between them lit when the prerequisite has a rank, a bar with the points, the branches and Reset all, and a details panel for the chosen node with its rank button, Refund, what it does and what it needs. Drag the stage to pan it and wheel over it to zoom about the pointer, or use the zoom buttons. Enter learns the focused node; the arrows walk the nodes.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-skill-tree/
+Docs: https://goozz.io/docs/components/spatial-skill-tree/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skill-tree`
 

@@ -2,7 +2,7 @@
 
 3D dialog, the `.gz-dialog` of the kit with real depth: a framed board 440px wide, centred in the view, as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in (`gz-bounce-in`, on `--gz-motion-slow`) over a dimmed scene and drops away (`gz-drop-out`) when it closes. A press on the trigger opens it; the close control in its corner, Escape, or a press outside closes it. The board, its scrim, where it stands and how it is read are the floating layer's, from the rule.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-dialog/
+Docs: https://goozz.io/docs/components/spatial-dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialog`
 

@@ -2,7 +2,7 @@
 
 3D shop: the place to spend the wallet. Category tabs, All first, switch the grid of cards; each card shows its picture, name, price and a buy button. A card that the wallet cannot cover shows its price in the danger colour, and its button is disabled. Sold-out and owned cards say so. The shop takes the wallet and the items as data and reports the purchase; the game takes the money.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-shop/
+Docs: https://goozz.io/docs/components/spatial-shop/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-shop`
 

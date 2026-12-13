@@ -56,4 +56,4 @@ Keyframes animate the individual `translate`, `scale` and `rotate` properties, s
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/motion/
+Docs: https://goozz.io/docs/motion/

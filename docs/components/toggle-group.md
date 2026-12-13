@@ -2,7 +2,7 @@
 
 A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/toggle-group/
+Docs: https://goozz.io/docs/components/toggle-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/toggle-group`
 

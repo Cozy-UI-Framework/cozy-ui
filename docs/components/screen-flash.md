@@ -2,7 +2,7 @@
 
 A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/screen-flash/
+Docs: https://goozz.io/docs/components/screen-flash/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/screen-flash`
 

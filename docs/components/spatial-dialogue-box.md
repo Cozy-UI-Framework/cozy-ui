@@ -2,7 +2,7 @@
 
 The 2D conversation box on the kit's board: one line typed out at a time, a speaker's name on a plate over the top edge, a portrait on the side, and the numbered choices (or a Next control) under the line. A press on the board finishes a line still typing and advances a finished one; a choice is chosen by a press, by Enter, or by its number. Under reduced motion the whole line shows at once. Every choice, Next and Skip is a control on the DOM mirror.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-dialogue-box/
+Docs: https://goozz.io/docs/components/spatial-dialogue-box/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dialogue-box`
 

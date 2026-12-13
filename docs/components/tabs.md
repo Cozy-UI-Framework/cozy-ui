@@ -2,7 +2,7 @@
 
 A sunken tray with one raised tile that slides, with a bounce, to the active tab.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/tabs/
+Docs: https://goozz.io/docs/components/tabs/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/tabs`
 

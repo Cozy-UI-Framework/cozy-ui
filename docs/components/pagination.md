@@ -2,7 +2,7 @@
 
 Page links as small blocks; the current page is the raised primary one.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/pagination/
+Docs: https://goozz.io/docs/components/pagination/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/pagination`
 

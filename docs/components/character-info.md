@@ -2,7 +2,7 @@
 
 A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/character-info/
+Docs: https://goozz.io/docs/components/character-info/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/character-info`
 

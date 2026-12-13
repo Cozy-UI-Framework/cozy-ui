@@ -62,6 +62,6 @@ fusermount3 -u -- /tmp/goozz
 | `search_docs` | `query, limit?` | Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt |
 | `get_install_command` | `components[], method? (npm \| shadcn)` | The exact install command and import |
 
-Prefer plain text? The same content is at [llms.txt](https://framework.solo.engineer/goozz-ui/llms.txt) and [llms-full.txt](https://framework.solo.engineer/goozz-ui/llms-full.txt).
+Prefer plain text? The same content is at [llms.txt](https://goozz.io/llms.txt) and [llms-full.txt](https://goozz.io/llms-full.txt).
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/mcp/
+Docs: https://goozz.io/docs/mcp/

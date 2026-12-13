@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://framework.solo.engineer/goozz-ui/sitemap.xml
+Sitemap: https://goozz.io/sitemap.xml

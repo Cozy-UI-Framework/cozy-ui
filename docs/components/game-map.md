@@ -2,7 +2,7 @@
 
 A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/game-map/
+Docs: https://goozz.io/docs/components/game-map/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-map`
 

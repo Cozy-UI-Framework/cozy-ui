@@ -2,7 +2,7 @@
 
 3D checkbox, the .gz-checkbox of the kit with real depth: a well in the surface that turns into a raised success block carrying the check mark. Press it with the pointer, a touch or a controller ray; Enter and Space work on its SpatialA11yMirror checkbox. Tactile plastic or Liquid Glass, coloured by the active Goozz palette.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-checkbox/
+Docs: https://goozz.io/docs/components/spatial-checkbox/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-checkbox`
 

@@ -2,7 +2,7 @@
 
 A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/crafting/
+Docs: https://goozz.io/docs/components/crafting/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/crafting`
 

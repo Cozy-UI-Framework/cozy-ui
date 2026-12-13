@@ -2,7 +2,7 @@
 
 3D slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to its jewel thumb. Drag the thumb or the track with the pointer, a touch or a controller ray; the keyboard steps it. With pending, error and disabled states. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-slider/
+Docs: https://goozz.io/docs/components/spatial-slider/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-slider`
 

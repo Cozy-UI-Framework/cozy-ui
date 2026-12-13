@@ -2,7 +2,7 @@
 
 @goozz-ui/ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/goozz-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -10,7 +10,7 @@ Interactive Pump Station Playground
 
 Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2D time-series chart update together, orbit behind the pump for real occlusion, and switch between Desktop 3D, VR and AR placement.
 
-[Open Pump Station →](https://framework.solo.engineer/goozz-ui/demos/pump-station/)
+[Open Pump Station →](https://goozz.io/demos/pump-station/)
 
 ## Spatial components
 
@@ -192,7 +192,7 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 ## Usage
 
-For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://framework.solo.engineer/goozz-ui/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
+For npm and shadcn GitHub Registry setup steps, see the unified [Installation guide](https://goozz.io/docs/installation/#spatial). Once installed, mount spatial controls directly inside your React Three Fiber `<Canvas>`:
 
 PumpControls.tsx:
 
@@ -226,4 +226,4 @@ export function PumpControls({ pressure, testing, onTest }: Props) {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/spatial/
+Docs: https://goozz.io/docs/spatial/

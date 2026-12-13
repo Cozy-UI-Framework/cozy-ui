@@ -2,7 +2,7 @@
 
 A carved groove between groups, horizontal or vertical.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/separator/
+Docs: https://goozz.io/docs/components/separator/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/separator`
 

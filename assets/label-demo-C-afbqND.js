@@ -1,1 +1,0 @@
-import{t as e}from"./checkbox-DMG1uOW0.js";import{t}from"./label-DZqRHqoO.js";import{Tt as n}from"./index-C4fDVFVf.js";var r=n();function i(){return(0,r.jsxs)(t,{className:`cursor-pointer`,children:[(0,r.jsx)(e,{defaultChecked:!0}),` Remind me when the rice is ripe`]})}export{i as default};

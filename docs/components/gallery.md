@@ -2,7 +2,7 @@
 
 A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/gallery/
+Docs: https://goozz.io/docs/components/gallery/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/gallery`
 

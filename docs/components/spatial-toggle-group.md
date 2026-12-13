@@ -2,7 +2,7 @@
 
 3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-toggle-group/
+Docs: https://goozz.io/docs/components/spatial-toggle-group/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-toggle-group`
 

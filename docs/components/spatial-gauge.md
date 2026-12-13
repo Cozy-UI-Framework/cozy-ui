@@ -2,7 +2,7 @@
 
 3D beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-gauge/
+Docs: https://goozz.io/docs/components/spatial-gauge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gauge`
 

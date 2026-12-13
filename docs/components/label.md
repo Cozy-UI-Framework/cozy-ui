@@ -2,7 +2,7 @@
 
 Accessible label that also lays out an inline control and its text.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/label/
+Docs: https://goozz.io/docs/components/label/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/label`
 

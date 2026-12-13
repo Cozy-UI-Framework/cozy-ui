@@ -2,7 +2,7 @@
 
 3D skeleton, the .gz-skeleton of the kit with real depth: a sunken well in --gz-radius-md with the well's shadows, and over it the sheen layer of its rule — one image 300% of the placeholder's width, slid from 100% to -50% by gz-sheen, round after round. Under Liquid Glass it is the clear fill with the rim, the white sheen sliding over it. Size it like the content it stands for, so nothing jumps.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-skeleton/
+Docs: https://goozz.io/docs/components/spatial-skeleton/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-skeleton`
 

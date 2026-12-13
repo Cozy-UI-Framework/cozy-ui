@@ -2,7 +2,7 @@
 
 An inline notice board with a glyph, a title and a line of detail.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/alert/
+Docs: https://goozz.io/docs/components/alert/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/alert`
 

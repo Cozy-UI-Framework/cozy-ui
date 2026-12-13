@@ -2,7 +2,7 @@
 
 3D game moments, the overview of the moment pieces on one timeline: a moment layer in front of the camera inside one clock. Its children (the cut-in, the skill charge, the screen flash, the victory banner, the combo counter, the scoreboard) draw at the `time` it is given, so a combo is scrubbed, played, or rendered frame by frame from one number.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-game-moments/
+Docs: https://goozz.io/docs/components/spatial-game-moments/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-moments`
 

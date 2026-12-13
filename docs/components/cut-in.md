@@ -2,7 +2,7 @@
 
 A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/cut-in/
+Docs: https://goozz.io/docs/components/cut-in/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/cut-in`
 

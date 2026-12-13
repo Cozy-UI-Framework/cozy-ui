@@ -121,4 +121,4 @@ export default function VillageHud() {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/blocks/village-hud/
+Docs: https://goozz.io/blocks/village-hud/

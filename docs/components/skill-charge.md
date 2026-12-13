@@ -2,7 +2,7 @@
 
 A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/skill-charge/
+Docs: https://goozz.io/docs/components/skill-charge/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skill-charge`
 

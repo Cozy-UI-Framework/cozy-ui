@@ -2,7 +2,7 @@
 
 A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/scoreboard/
+Docs: https://goozz.io/docs/components/scoreboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/scoreboard`
 

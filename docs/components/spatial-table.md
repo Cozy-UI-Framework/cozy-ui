@@ -2,7 +2,7 @@
 
 3D table, the `.gz-table` of the kit with real depth: the board of `.gz-table-wrap` with a head strip 44px tall on the 2px outline rule, and the rows a window scrolls (`SpatialScroller`) while a `SpatialList` mounts only the ones it shows. A column that sorts carries the 2D sort button, cycling ascending → descending → off with its arrow swinging, shown on the active column only. The hovered and chosen tints of the rule lie over the board; a footer strip and a caption close it; a row that opens is a control of the mirror.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-table/
+Docs: https://goozz.io/docs/components/spatial-table/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-table`
 

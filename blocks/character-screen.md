@@ -103,4 +103,4 @@ export default function CharacterScreen() {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/blocks/character-screen/
+Docs: https://goozz.io/blocks/character-screen/

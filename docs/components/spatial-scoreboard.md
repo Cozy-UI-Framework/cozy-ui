@@ -2,7 +2,7 @@
 
 3D scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-scoreboard/
+Docs: https://goozz.io/docs/components/spatial-scoreboard/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-scoreboard`
 

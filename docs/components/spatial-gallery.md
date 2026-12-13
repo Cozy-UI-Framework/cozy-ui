@@ -2,7 +2,7 @@
 
 3D gallery, the `.gz-gallery` of the kit with real depth: the shared game board with the title and the found/total bar in its head, the tools row the bag shows too (the group tabs and the search), and the grid, a list of card rows in a `SpatialScroller`, from the first row whatever the length. A card is the 2D `.gz-gallery__card`: rarity wash and edge, art, name, caption and reward badge; locked ones are the rule's silhouettes. Opening an entry shows the viewer on the dialog package's `SpatialDialog`, stepping prev and next over what opens.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-gallery/
+Docs: https://goozz.io/docs/components/spatial-gallery/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-gallery`
 

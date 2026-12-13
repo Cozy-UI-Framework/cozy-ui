@@ -2,7 +2,7 @@
 
 A framed board that bounces in over a warm dimmed backdrop, and drops away on close.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/dialog/
+Docs: https://goozz.io/docs/components/dialog/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialog`
 

@@ -2,7 +2,7 @@
 
 Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items, and an optional full-text search.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/dropdown-menu/
+Docs: https://goozz.io/docs/components/dropdown-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/dropdown-menu`
 

@@ -2,7 +2,7 @@
 
 The 2D perk picker drawn in depth: a title, a row of perk cards (a column when the board is narrow) with their rarity edges, level lines and bodies, and a foot of Skip, Reroll and Take it. A card is chosen by a press and raised under a reward ring; a press on the chosen card, or Enter on it, confirms it. On the DOM mirror the cards are one radiogroup of radios, and the arrow keys choose the next card.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-perk-picker/
+Docs: https://goozz.io/docs/components/spatial-perk-picker/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-perk-picker`
 

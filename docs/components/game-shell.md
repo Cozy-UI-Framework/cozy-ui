@@ -2,7 +2,7 @@
 
 Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/game-shell/
+Docs: https://goozz.io/docs/components/game-shell/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-shell`
 

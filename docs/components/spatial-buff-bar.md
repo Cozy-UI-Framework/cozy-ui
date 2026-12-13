@@ -2,7 +2,7 @@
 
 3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-buff-bar/
+Docs: https://goozz.io/docs/components/spatial-buff-bar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-buff-bar`
 

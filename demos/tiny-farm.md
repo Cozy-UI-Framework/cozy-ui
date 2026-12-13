@@ -189,4 +189,4 @@ export default function TinyFarm() {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/demos/tiny-farm/
+Docs: https://goozz.io/demos/tiny-farm/

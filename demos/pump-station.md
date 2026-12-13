@@ -508,4 +508,4 @@ export default function Demo() {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/demos/pump-station/
+Docs: https://goozz.io/demos/pump-station/

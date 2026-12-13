@@ -2,7 +2,7 @@
 
 A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/victory-banner/
+Docs: https://goozz.io/docs/components/victory-banner/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/victory-banner`
 

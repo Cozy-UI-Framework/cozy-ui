@@ -2,7 +2,7 @@
 
 3D select, the `.gz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-select/
+Docs: https://goozz.io/docs/components/spatial-select/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-select`
 

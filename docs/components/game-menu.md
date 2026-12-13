@@ -2,7 +2,7 @@
 
 The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/game-menu/
+Docs: https://goozz.io/docs/components/game-menu/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-menu`
 

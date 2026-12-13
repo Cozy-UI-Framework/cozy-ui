@@ -2,7 +2,7 @@
 
 The 2D game shell on the kit's boards: the playable stage with a HUD over it, side panels (a sheet on the view's left or right edge, a bottom sheet on a narrow view) and a centred overlay (a dialog over a dimmed stage). Each panel and the overlay has its own open state. Escape closes the top layer, a layer that keeps Escape holds it, and focus goes back to the stage when the last layer closes. The layers are reported through onLayersChange, last one on top.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-game-shell/
+Docs: https://goozz.io/docs/components/spatial-game-shell/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-shell`
 

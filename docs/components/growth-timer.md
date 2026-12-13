@@ -2,7 +2,7 @@
 
 A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/growth-timer/
+Docs: https://goozz.io/docs/components/growth-timer/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/growth-timer`
 

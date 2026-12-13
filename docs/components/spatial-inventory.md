@@ -2,7 +2,7 @@
 
 3D inventory, the `.gz-inventory` of the kit with real depth: the shared game board — the title and the used/capacity chip, the tools (category tabs in their sunken tray, search, sorts) over a grid of `.gz-slot` tiles: rarity wash, icon, stack count, corner chip and meter strip. A filled tile rises under the pointer; the chosen one stands in its reward ring. An item moves: a ghost follows the pointer and letting go swaps or merges the two slots. The grid is a list in a `SpatialScroller`, from the first row.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-inventory/
+Docs: https://goozz.io/docs/components/spatial-inventory/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-inventory`
 

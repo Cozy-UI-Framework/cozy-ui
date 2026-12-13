@@ -2,7 +2,7 @@
 
 3D cut-in, the .gz-cutin of the kit: a banner band across the view, tilted six degrees, in the tone's colour with its wall under it, outlined top and bottom and streaked inside. It slides in from one side, holds, and slides out, as cutInState says from its clock; its title is the display text of the kit, and its badges and portrait sit at the band's end. It is drawn on a moment layer in front of the camera, and under a SpatialClock it is a pure function of the clock time.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-cut-in/
+Docs: https://goozz.io/docs/components/spatial-cut-in/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-cut-in`
 

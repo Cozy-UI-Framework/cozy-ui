@@ -34,4 +34,4 @@ Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene and intera
 
 - **Simulation Telemetry**Controls: Streaming SVG time-series chart, rotary Knob, Gauge and StatusIndicator synced by shared selectedId.: Try it →
 
-Docs: https://framework.solo.engineer/goozz-ui/playground/
+Docs: https://goozz.io/playground/

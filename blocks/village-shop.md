@@ -89,4 +89,4 @@ export default function VillageShop() {
 }
 ```
 
-Docs: https://framework.solo.engineer/goozz-ui/blocks/village-shop/
+Docs: https://goozz.io/blocks/village-shop/

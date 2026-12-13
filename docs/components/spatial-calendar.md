@@ -2,7 +2,7 @@
 
 3D calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-calendar/
+Docs: https://goozz.io/docs/components/spatial-calendar/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-calendar`
 

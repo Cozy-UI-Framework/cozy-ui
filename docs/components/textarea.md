@@ -2,7 +2,7 @@
 
 Multi-line version of Input with the same sunken well.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/textarea/
+Docs: https://goozz.io/docs/components/textarea/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/textarea`
 

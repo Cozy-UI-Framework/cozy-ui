@@ -2,7 +2,7 @@
 
 Sculpted 3D board for machine-mounted or beside-object telemetry and controls in WebGL, VR and AR scenes. Displays title, subtitle, tone-coded metrics, an optional close SpatialButton, child 3D controls mounted flush on its face, real depth occlusion and DOM accessibility mirroring.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-panel/
+Docs: https://goozz.io/docs/components/spatial-panel/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-panel`
 

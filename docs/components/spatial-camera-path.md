@@ -2,7 +2,7 @@
 
 A keyframed camera as a kit piece. Each key says where the camera stands, what it looks at and how wide it sees at time `at`; between keys all three ease with the kit's in-out curve. A portrait canvas pulls the camera back 1.55 times and adds 14 degrees of field of view, and shake impulses add a short wobble. The camera is a function of time alone, so the same frame always draws the same shot. It renders nothing: it assigns the canvas camera on every render, so the orbit controls must be off while it runs.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-camera-path/
+Docs: https://goozz.io/docs/components/spatial-camera-path/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-camera-path`
 

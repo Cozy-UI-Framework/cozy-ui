@@ -2,7 +2,7 @@
 
 Tactile 3D rotary dial for throttle, pump speed, frequency or mix controls. Supports vertical pointer/touch drag, mouse wheel, keyboard arrows and standardized pending, error and disabled states.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/knob/
+Docs: https://goozz.io/docs/components/knob/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/knob`
 

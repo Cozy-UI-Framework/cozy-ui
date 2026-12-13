@@ -2,7 +2,7 @@
 
 A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2".
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/reward-reveal/
+Docs: https://goozz.io/docs/components/reward-reveal/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/reward-reveal`
 

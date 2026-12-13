@@ -2,7 +2,7 @@
 
 A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/quest-log/
+Docs: https://goozz.io/docs/components/quest-log/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/quest-log`
 

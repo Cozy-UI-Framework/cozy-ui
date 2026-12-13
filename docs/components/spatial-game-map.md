@@ -2,7 +2,7 @@
 
 3D game map, the `.gz-map` of the kit as a block you orbit: water inside its 3px outline on its outline band, with the regions in their dashed colour, the clouds of what is not discovered yet and the names; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, and the flag of a waypoint. Press a pin with the pointer, a touch or a controller ray. Drag the water to pan the map and wheel over it to zoom, as the 2D map does; the search, the filter chips, the zoom controls and the place sheet are on the board.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/spatial-game-map/
+Docs: https://goozz.io/docs/components/spatial-game-map/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-game-map`
 

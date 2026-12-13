@@ -2,7 +2,7 @@
 
 Sunken clay placeholders with a slow sheen. Size them like the real content so nothing jumps.
 
-Docs: https://framework.solo.engineer/goozz-ui/docs/components/skeleton/
+Docs: https://goozz.io/docs/components/skeleton/
 
 Install: `npx shadcn@latest add goozz-ui/goozz-ui/skeleton`
 
