@@ -98,7 +98,7 @@ export function Installation() {
       <h2 className="doc-h2" id="spatial">3D, VR &amp; AR: Cozy Spatial</h2>
       <p className="doc-p">
         Cozy Spatial ships inside <code className="doc-inline">@0xtrou/cozy-ui</code> under the{" "}
-        <code className="doc-inline">@0xtrou/cozy-ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. Install the optional peer dependencies alongside Cozy UI (or copy the source via the GitHub Registry command above):
+        <code className="doc-inline">@0xtrou/cozy-ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and <code className="doc-inline">@react-three/xr</code> v6. Install the optional peer dependencies alongside Cozy UI (or copy the source via the GitHub Registry command above):
       </p>
       <CodeBlock
         title="Terminal"

@@ -58,7 +58,7 @@ function App() {
 
 ## Cozy Spatial (3D, VR & AR)
 
-Mount tactile Cozy controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@0xtrou/cozy-ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. See [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).
+Mount tactile Cozy controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@0xtrou/cozy-ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Cozy Spatial](https://framework.solo.engineer/cozy-ui/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://framework.solo.engineer/cozy-ui/demos/pump-station/).
 
 ## Built-in game kit
 
