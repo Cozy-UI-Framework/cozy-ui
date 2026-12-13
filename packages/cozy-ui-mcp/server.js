@@ -171,7 +171,7 @@ function excerpt(body, terms) {
 
 server.registerTool("search_docs", {
   title: "Search the docs",
-  description: "Full-text search (BM25) over every component page (description, usage, props, notes, example, source), the guides (installation, palettes, materials and Liquid Glass, motion, tokens, game UI, Unity, MCP) and the overview. Returns the best documents with the matching section and an excerpt; open one with get_component or the resource URI.",
+  description: "Full-text search (BM25) over every component page (description, usage, props, notes, example, source), the guides (installation, palettes, materials (Plastic, Liquid Glass, Paper), motion, tokens, game UI, Unity, MCP) and the overview. Returns the best documents with the matching section and an excerpt; open one with get_component or the resource URI.",
   inputSchema: {
     query: z.string().describe("Words or a phrase, e.g. \"farming game plots\", \"pause menu settings\", \"onTileAction\" or \"dark palette\""),
     limit: z.number().int().min(1).max(20).optional().describe("Maximum results (default 5)"),
