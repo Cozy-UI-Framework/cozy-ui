@@ -9,7 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Coin, Grain, Pumpkin, Sprout, Tools, Tree } from "@/docs/art";
-import { Plate, art } from "@/docs/art/plate";
+import { Plate, useArt } from "@/docs/art/plate";
 
 /** Tiny Farm: plant, wait, harvest, upgrade. An idle game made only from Goozz UI parts. */
 
@@ -34,6 +34,7 @@ const PERKS = [
 ];
 
 export default function TinyFarm() {
+  const art = useArt();
   const [coins, setCoins] = useState(40);
   const [xp, setXp] = useState(0);
   const [level, setLevel] = useState(1);

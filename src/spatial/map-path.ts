@@ -91,3 +91,22 @@ export const MAP_SHAPES = {
   /** Flag: viewBox "0 0 32 40"; the pole first (stroke 3.5, its ends round), then the pennant (fill var(--gz-danger), stroke 3). */
   flag: { size: [32, 40], pole: { from: [8, 38], to: [8, 4], width: 3.5 }, pennant: { points: [[9, 5], [26, 5], [22, 11], [26, 17], [9, 17]], width: 3 } } as const,
 } as const;
+
+/** The default corner radius of a region, in map units (MAP_REGION_RADIUS of the 2D component). */
+export const MAP_REGION_RADIUS = 24;
+
+/**
+ * The corners of a closed polygon rounded as the 2D component's roundedPolygonPath rounds them: per corner, where the
+ * curve leaves the side before it (`a`), the corner it bends through (`c`) and where it joins the side after (`b`).
+ * Each corner is cut back by `radius` or half its shorter side; `radius` 0 leaves a, c and b on the corner.
+ */
+export function roundedCorners(points: readonly MapPoint[], radius = MAP_REGION_RADIUS): { a: MapPoint; c: MapPoint; b: MapPoint }[] {
+  const n = points.length;
+  return points.map((c, i) => {
+    if (n < 3 || radius <= 0) return { a: c, c, b: c };
+    const [x0, y0] = points[(i - 1 + n) % n], [x1, y1] = c, [x2, y2] = points[(i + 1) % n];
+    const d1 = Math.hypot(x0 - x1, y0 - y1) || 1, d2 = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const r = Math.min(radius, d1 / 2, d2 / 2);
+    return { a: [x1 + ((x0 - x1) * r) / d1, y1 + ((y0 - y1) * r) / d1], c, b: [x1 + ((x2 - x1) * r) / d2, y1 + ((y2 - y1) * r) / d2] };
+  });
+}

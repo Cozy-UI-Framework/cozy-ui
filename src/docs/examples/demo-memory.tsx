@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { Barn, Coin, Fish, Grain, Pumpkin, Sprout, Sun, Tools, Tree } from "@/docs/art";
+import { Sun } from "@/docs/art";
+import { Plate, useArt } from "@/docs/art/plate";
 
 /** Memory Match: flip two cards, find the pairs. */
 
-const ICONS = [Coin, Grain, Sprout, Tree, Barn, Tools, Sun, Fish, Pumpkin];
+/** The painted picture of each kind (public/art), in the order of NAMES. */
+const PICTURES = ["coin", "rice", "sprout", "tree", "barn", "tools", "sun", "fish", "pumpkin"];
 const NAMES = ["coin", "grain", "sprout", "tree", "barn", "tools", "sun", "fish", "pumpkin"];
 type Card = { id: number; kind: number; open: boolean; done: boolean };
 
@@ -21,6 +23,7 @@ function deal(pairs: number, seed = Date.now()): Card[] {
 }
 
 export default function MemoryMatch() {
+  const art = useArt();
   const [pairs, setPairs] = useState(6);
   const [cards, setCards] = useState<Card[]>(() => deal(6, 7));
   const [picked, setPicked] = useState<number[]>([]);
@@ -84,7 +87,6 @@ export default function MemoryMatch() {
       </div>
       <div className={"mx-auto grid w-full max-w-lg grid-cols-4 gap-3"} style={{ perspective: 800 }}>
         {cards.map((c) => {
-          const Icon = ICONS[c.kind];
           const up = c.open || c.done;
           return (
             <button
@@ -96,11 +98,9 @@ export default function MemoryMatch() {
               className="relative aspect-[3/4] border-0 bg-transparent p-0"
               style={{ transformStyle: "preserve-3d", transition: "transform 380ms var(--gz-motion-ease-bounce)", transform: up ? "rotateY(180deg)" : "none", cursor: up ? "default" : "pointer" }}
             >
-              <span className="gz-card absolute inset-0 items-center justify-center p-0" style={{ backfaceVisibility: "hidden", background: "var(--gz-shadow-plastic), var(--gz-primary)" }}>
-                <Sun className="size-1/2 opacity-40" />
-              </span>
+              <span className="gz-card absolute inset-0 items-center justify-center p-0" style={{ backfaceVisibility: "hidden", background: `center / cover url(${art("card-back")})` }} />
               <span className={cn("gz-card absolute inset-0 items-center justify-center p-0", c.done && "gz-motion-jelly")} style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", background: c.done ? "var(--gz-tint-success)" : undefined }}>
-                <Icon className="size-3/5" />
+                <Plate name={PICTURES[c.kind]} className="h-3/5 w-3/4" />
               </span>
             </button>
           );

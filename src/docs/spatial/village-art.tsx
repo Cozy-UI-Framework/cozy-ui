@@ -1,9 +1,9 @@
 // Docs only. The village of the parallax docs as painted planes for Goozz Spatial: the same pictures as
-// src/docs/art/parallax.tsx (sky, two ranges, clouds, a castle hill, grass), one canvas per layer.
+// src/docs/art/parallax.tsx (sky, two ranges, clouds, a castle hill, grass) in the docs' material, one canvas per layer.
 // Each layer is 2400 by 1350 art units (1.5 times the 1600 by 900 frame) so a camera move never shows its edge.
 import * as React from "react";
 import { SpatialPaint, SpatialParallaxLayer, useGoozzSpatialTheme } from "@/spatial";
-import { art } from "../art/plate";
+import { useArt } from "../art/plate";
 import { CLOUD_W, CLOUDS } from "../art/parallax";
 
 const LAYERS = ["sky", "far", "near", "clouds", "hill", "grass"] as const;
@@ -29,7 +29,7 @@ const loadImage = (src: string) => {
 
 /** The picture for a layer once it has loaded (the clouds layer draws one cloud piece several times). */
 function useLayerImage(layer: VillageLayer) {
-  const src = art(`parallax/${layer}`);
+  const src = useArt()(`parallax/${layer}`);
   const [img, setImg] = React.useState<HTMLImageElement | null>(null);
   React.useEffect(() => {
     let live = true;
