@@ -12,3 +12,4 @@ packages/cozy-ui-xr-emulator/dist/
 menu-shots/
 xrui-shots/
 .launch-shots/
+.claude/worktrees/
