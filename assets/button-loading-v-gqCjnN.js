@@ -1,0 +1,1 @@
+import{g as e,ut as t,vt as n,xt as r}from"./index-Bcd19hTo.js";var i=r(n(),1),a=t();function o(){let[t,n]=(0,i.useState)(!1);return(0,a.jsx)(e,{variant:`success`,loading:t,onClick:()=>{n(!0),setTimeout(()=>n(!1),1600)},children:t?`Threshing…`:`Thresh rice`})}export{o as default};

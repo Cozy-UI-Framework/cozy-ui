@@ -1,0 +1,1 @@
+import{vt as e,xt as t}from"./index-Bcd19hTo.js";var n=t(e(),1),r=globalThis?.document?n.useLayoutEffect:()=>{};export{r as t};

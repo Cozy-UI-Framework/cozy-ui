@@ -20,6 +20,88 @@
       ]
     },
     {
+      "name": "paper",
+      "type": "registry:lib",
+      "title": "Paper painter",
+      "description": "Coloured-pencil painter and draw-on motion for the Paper material (data-material=\"paper\"): initPaperPencil, usePaperPencil.",
+      "registryDependencies": [
+        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+      ],
+      "files": [
+        {
+          "path": "src/paper/types.ts",
+          "type": "registry:file",
+          "target": "paper/types.ts"
+        },
+        {
+          "path": "src/paper/color.ts",
+          "type": "registry:file",
+          "target": "paper/color.ts"
+        },
+        {
+          "path": "src/paper/contrast.ts",
+          "type": "registry:file",
+          "target": "paper/contrast.ts"
+        },
+        {
+          "path": "src/paper/grain.ts",
+          "type": "registry:file",
+          "target": "paper/grain.ts"
+        },
+        {
+          "path": "src/paper/modes.ts",
+          "type": "registry:file",
+          "target": "paper/modes.ts"
+        },
+        {
+          "path": "src/paper/motion.ts",
+          "type": "registry:file",
+          "target": "paper/motion.ts"
+        },
+        {
+          "path": "src/paper/painter.ts",
+          "type": "registry:file",
+          "target": "paper/painter.ts"
+        },
+        {
+          "path": "src/paper/react.tsx",
+          "type": "registry:file",
+          "target": "paper/react.tsx"
+        },
+        {
+          "path": "src/paper/index.ts",
+          "type": "registry:file",
+          "target": "paper/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "paper-spatial",
+      "type": "registry:file",
+      "title": "Paper for Cozy Spatial",
+      "description": "SpatialPaper: pencil-on-paper re-skin for every Cozy Spatial surface, in 3D, VR and AR.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "Cozy-UI-Framework/cozy-ui/spatial-core",
+        "Cozy-UI-Framework/cozy-ui/paper"
+      ],
+      "files": [
+        {
+          "path": "src/paper/spatial-paper.tsx",
+          "type": "registry:file",
+          "target": "paper/spatial-paper.tsx"
+        },
+        {
+          "path": "src/paper/spatial-paper-math.ts",
+          "type": "registry:file",
+          "target": "paper/spatial-paper-math.ts"
+        }
+      ]
+    },
+    {
       "name": "glyphs",
       "type": "registry:ui",
       "title": "Glyphs",

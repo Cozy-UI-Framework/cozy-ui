@@ -1,1 +1,0 @@
-import{lt as e,ut as t,vt as n}from"./index-CMHEvGuw.js";n();var r=t();function i({className:t,...n}){return(0,r.jsx)(`div`,{"data-slot":`skeleton`,"aria-hidden":!0,className:e(`cz-skeleton`,t),...n})}export{i as t};
