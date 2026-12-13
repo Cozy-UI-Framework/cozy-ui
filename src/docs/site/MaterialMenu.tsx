@@ -4,8 +4,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { MATERIALS, resolveMaterial } from "../pages/home/materials-data";
 import { MaterialButton, MaterialGlyph } from "./MaterialButton";
+import { setPaperMotion, usePaperMotion } from "./palette";
+
+const MOTIONS = [
+  { id: "off", name: "Off", tag: "Drawn at once" },
+  { id: "draw", name: "Animation", tag: "Drawn in, no pencil" },
+  { id: "pencil", name: "Animation with pencil", tag: "A pencil draws it in" },
+] as const;
 
 export default function MaterialMenu({ material, setMaterial }: { material: string; setMaterial: (id: string) => void }) {
+  const motion = usePaperMotion();
+  const hasMotionChoice = !!resolveMaterial(material).motionChoice;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -35,6 +44,22 @@ export default function MaterialMenu({ material, setMaterial }: { material: stri
             );
           })}
         </DropdownMenuRadioGroup>
+        {hasMotionChoice && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>Paper motion</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={motion} onValueChange={setPaperMotion}>
+              {MOTIONS.map((m) => (
+                <DropdownMenuRadioItem key={m.id} value={m.id} className="site-mat-item" data-paper-motion={m.id}>
+                  <span className="site-mat-item__text">
+                    <span className="site-mat-item__name">{m.name}</span>
+                    <span className="site-mat-item__tag">{m.tag}</span>
+                  </span>
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

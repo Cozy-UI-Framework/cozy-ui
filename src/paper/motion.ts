@@ -47,6 +47,20 @@ export type MotionContext = {
 };
 
 const CHILD_AFTER = 0.8, STAGGER = 90;
+/** Portalled / fixed pieces (sheet, dialog, popover, menu, toast, tooltip, select content): they slide in from off-screen, and the
+ *  kit's entrance is held while they wait, so the IntersectionObserver would never see them: they are drawn at once, never made to wait. */
+const OVERLAY = "[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[role=tooltip],[data-radix-popper-content-wrapper],[data-radix-portal],[data-sonner-toast],[data-side]";
+const overlayMemo = new WeakMap<Element, boolean>();   // decided once per element: the ancestor walk reads computed styles
+export function isOverlay(el: Element): boolean {
+  if (el.closest?.(OVERLAY)) return true;
+  let v = overlayMemo.get(el);
+  if (v === undefined) {
+    v = false;
+    if (typeof getComputedStyle === "function") for (let n: Element | null = el; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n)?.position === "fixed") { v = true; break; }
+    overlayMemo.set(el, v);
+  }
+  return v;
+}
 const MARGIN = 48;   // room around the sheet for the pencil while it draws (CSS px)
 const easeInOut = (t: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
 
@@ -168,7 +182,7 @@ export function makeMotion(parentOf: (el: PaperEl) => PaperEl | null, ctx: Motio
     for (const [el, h] of pending) {
       if (!el.isConnected) { pending.delete(el); continue; }
       if (h.mode === "enter") holdKit(el);
-      if (io && !el.__ppVis) continue;
+      if (io && !el.__ppVis && !isOverlay(el)) continue;   // below the fold: drawn when it scrolls into view
       waiting = true;
       const parent = parentOf(el); if (parent && progress(parent) < CHILD_AFTER) continue;
       const key: object = parent || document;

@@ -44,7 +44,8 @@ export function Materials() {
       <h1 className="doc-h1">Materials</h1>
       <p className="doc-lead">Three materials: soft plastic (default), Liquid Glass and Paper, a coloured-pencil look. Every component has a glass version: controls become clear capsules, panels and boards become regular glass, after Apple's Liquid Glass guidance. Glass looks best over colour or a picture. Paper draws every component like a pencil sketch. All three work with every palette.</p>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* two stages a row: three 210px stages were too cramped for the card (titles wrapped); Paper takes the next row */}
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <figure className="m-0 grid gap-2">
           <div className="doc-stage" data-material="plastic">
             <Scene id="plastic" />
@@ -57,7 +58,7 @@ export function Materials() {
           </div>
           <figcaption className="text-sm text-text-muted"><code className="doc-inline">data-material="glass"</code></figcaption>
         </figure>
-        <figure className="m-0 grid gap-2">
+        <figure className="m-0 grid gap-2 sm:col-span-2">
           <div className="doc-stage" data-material="paper">
             <Scene id="paper" />
           </div>
@@ -93,35 +94,35 @@ export function Materials() {
       <p className="doc-p">
         Paper draws each component as a sheet of coloured pencil: a clay wall, a crayon fill in slightly different shades, a pencil outline and paper grain.
         On its own it is a CSS skin: <code className="doc-inline">data-material="paper"</code> on <code className="doc-inline">&lt;html&gt;</code> gives the look with gradient stand-ins.
-        Add the painter (<code className="doc-inline">@0xtrou/cozy-ui/paper</code>) and each component is painted, and drawn on when it appears.
+        Add the painter (<code className="doc-inline">@0xtrou/cozy-ui/paper</code>) and each component is painted at once. The draw-on animation is opt-in (see Motion below).
       </p>
       <CodeBlock title="CSS only" code={`<html data-material="paper" data-palette="village">`} />
       <p className="doc-p mt-4">With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:</p>
       <CodeBlock title="React" code={`import "@0xtrou/cozy-ui/paper.css"; // with styles.css (cozy.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";\n\n// <head>: an inline script, so the drawing can wait before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />\n\n// in a component under the app root\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false })`} />
-      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@0xtrou/cozy-ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });`} />
+import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
+      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@0xtrou/cozy-ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
       <p className="doc-p mt-4">The painter only paints components whose nearest <code className="doc-inline">data-material</code> is <code className="doc-inline">paper</code>, so it can stay mounted while the page switches material.</p>
 
       <h3 className="doc-h3" id="paper-motion">Motion</h3>
       <p className="doc-p">
-        By default the drawing plays: on twos, a pencil traces the outline and colours the fill, then the piece lands with a small squash. It takes about 1.3 seconds at most, and never blocks the page.
-        Turn it off or change it where you need it. The most specific setting wins:
+        Motion is off by default: every component is drawn at once. Opt in and the drawing plays: on twos, a pencil traces the outline and colours the fill, then the piece lands with a small squash. It takes about 1.3 seconds at most, and never blocks the page.
+        Turn it on or change it where you need it. The most specific setting wins:
       </p>
       <div className="doc-table-wrap">
         <table className="doc-table">
           <thead><tr><th>Setting</th><th>Values</th><th>Scope</th></tr></thead>
           <tbody>
-            <tr><td><code className="doc-inline">data-pp-motion</code></td><td><code className="doc-inline">cartoon</code> (default), <code className="doc-inline">draw</code>, <code className="doc-inline">none</code></td><td>On an element or an ancestor. Most specific</td></tr>
+            <tr><td><code className="doc-inline">data-pp-motion</code></td><td><code className="doc-inline">cartoon</code>, <code className="doc-inline">draw</code>, <code className="doc-inline">none</code> (the default when nothing is set)</td><td>On an element or an ancestor. Most specific</td></tr>
             <tr><td><code className="doc-inline">--pp-motion</code></td><td>the same values</td><td>CSS, inherited</td></tr>
-            <tr><td><code className="doc-inline">initPaperPencil(root, &#123; motion &#125;)</code></td><td><code className="doc-inline">"cartoon"</code>, <code className="doc-inline">"draw"</code>, <code className="doc-inline">"none"</code>, or <code className="doc-inline">true</code> / <code className="doc-inline">false</code></td><td>The page default</td></tr>
-            <tr><td><code className="doc-inline">data-pp-pencil</code>, <code className="doc-inline">--pp-pencil</code></td><td><code className="doc-inline">show</code> (default), <code className="doc-inline">none</code></td><td>Hides the pencil only; the drawing plays the same</td></tr>
+            <tr><td><code className="doc-inline">initPaperPencil(root, &#123; motion &#125;)</code></td><td><code className="doc-inline">"none"</code> (default), <code className="doc-inline">"draw"</code>, <code className="doc-inline">"cartoon"</code>, or <code className="doc-inline">true</code> (cartoon) / <code className="doc-inline">false</code></td><td>The page default</td></tr>
+            <tr><td><code className="doc-inline">data-pp-pencil</code>, <code className="doc-inline">--pp-pencil</code></td><td><code className="doc-inline">show</code> (default), <code className="doc-inline">none</code></td><td>Only when a motion plays: hides the pencil; the drawing plays the same</td></tr>
             <tr><td><code className="doc-inline">{"{ pencil }"}</code></td><td><code className="doc-inline">true</code> (default), <code className="doc-inline">false</code></td><td>The page default for the pencil</td></tr>
             <tr><td><code className="doc-inline">--pp-speed</code></td><td>a number; <code className="doc-inline">2</code> is twice as slow</td><td>CSS, for reviewing the motion</td></tr>
             <tr><td><code className="doc-inline">--pp-ink</code>, <code className="doc-inline">--pp-random</code></td><td>ink 0.1 to 1; random 0 (no colour or angle variation) to 1 (default)</td><td>CSS, the pencil's strength and variation</td></tr>
           </tbody>
         </table>
       </div>
-      <CodeBlock title="Opt out" code={`<html data-material="paper" style="--pp-motion: none">\n\n<!-- or one area -->\n<section data-material="paper" data-pp-motion="none">…</section>`} />
+      <CodeBlock title="Opt in" code={`initPaperPencil(document, { motion: "draw" });                   // drawn on, no pencil sprite\ninitPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil\n\n<!-- or one area, whatever the page default is -->\n<section data-material="paper" data-pp-motion="cartoon">…</section>`} />
       <p className="doc-p mt-4">
         The motion is always off under <code className="doc-inline">prefers-reduced-motion: reduce</code>, and when the kit's own motion is switched off with <code className="doc-inline">--cz-motion-base: 0ms</code>.
         The kit's motion speed also scales the drawing.

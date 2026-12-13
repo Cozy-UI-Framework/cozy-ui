@@ -8,12 +8,12 @@
     "subfolder": "packages/cozy-ui-mcp"
   },
   "websiteUrl": "https://framework.solo.engineer/cozy-ui/docs/mcp/",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@0xtrou/cozy-ui-mcp",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "transport": {
         "type": "stdio"
       }

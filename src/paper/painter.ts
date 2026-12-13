@@ -22,7 +22,7 @@ type TargetOptions = {
 // [selector, options]: which components are painted, and how
 export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> = [
   [".cz-button:not(.cz-button--ghost)", { lift: 6, kind: "button", ink: 0.9, pressure: 1.9, under: 0.55 }],
-  [".cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert", { lift: 6, pale: true, tint: 0.42, ink: 0.55 }],
+  [".cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-gauge", { lift: 6, pale: true, tint: 0.42, ink: 0.55 }],
   [".cz-craft__recipe, .cz-quests__row, .cz-ach__badge, .cz-daily__tile, .cz-dialogue__choice, .cz-orders__note, .cz-reward__item", { lift: 4, pale: true, tint: 0.2, ink: 0.6 }],
   [".cz-slot, .cz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
   [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name", { lift: 2, ink: 0.7, label: true, under: 0.55 }],
@@ -138,10 +138,10 @@ function pencilOf(el: Element, cs: CSSStyleDeclaration, pageDefault: boolean): b
     pageDefault,
   });
 }
-/** motion true = "cartoon", false = "none", undefined = the default ("cartoon") */
+/** motion true = "cartoon", false = "none", undefined = the default ("none") */
 function normalizeMotion(m: PaperOptions["motion"]): PaperMotion {
-  if (m === undefined || m === true) return "cartoon";
-  if (m === false) return "none";
+  if (m === undefined || m === false) return "none";   // off by default: opt in with { motion: "draw" | "cartoon" }
+  if (m === true) return "cartoon";
   return m;
 }
 
@@ -162,7 +162,9 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
   state.motionCtl = makeMotion(parentOf, { motionOf: (el, cs) => motionOf(el, cs, state.motionDefault), pencilOf: (el, cs) => pencilOf(el, cs, state.pencilDefault), can });   // always there: a page can default to none and opt elements in
   const motionCtl = state.motionCtl;
   activeInits++;
-  document.documentElement.classList.add("pp-motion");
+  // .pp-motion hides unpainted pieces so they can be drawn in: only when motion is on. Off (the default), nothing is ever held hidden,
+  // and the head snippet's class (PAPER_BOOT) is taken off again.
+  if (state.motionDefault === "none") document.documentElement.classList.remove("pp-motion"); else document.documentElement.classList.add("pp-motion");
   (window as Window & { __ppReady?: boolean }).__ppReady = true;   // see the <head> snippet (PAPER_BOOT)
   const flush = () => {   // a few elements per frame, so the page never freezes while the pencils work
     raf = 0; const t0 = performance.now();

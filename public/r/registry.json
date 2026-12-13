@@ -98,6 +98,11 @@
           "path": "src/paper/spatial-paper-math.ts",
           "type": "registry:file",
           "target": "paper/spatial-paper-math.ts"
+        },
+        {
+          "path": "src/paper/spatial-paper-mask.ts",
+          "type": "registry:file",
+          "target": "paper/spatial-paper-mask.ts"
         }
       ]
     },

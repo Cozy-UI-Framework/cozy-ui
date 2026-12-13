@@ -1,6 +1,7 @@
 // Palette choice as a tiny external store: only components that read it re-render,
 // so changing it never touches the page content (important while it hydrates).
 import { useSyncExternalStore } from "react";
+import { isPaperMotionChoice, type PaperMotionChoice } from "./paper-motion";
 import { canSetMaterial, DEFAULT_MATERIAL, materialAttrFor, resolveMaterial } from "../pages/home/materials-data";
 
 const KEY = "cz-palette";
@@ -64,4 +65,26 @@ export function useMaterial() {
     readMaterial,
     () => DEFAULT_MATERIAL,
   );
+}
+
+// Paper motion (only offered while the material is Paper): "off" (default, drawn at once), "draw" (components are drawn in,
+// no pencil) or "pencil" (drawn in by a pencil). Same tiny-store pattern; PaperRuntime re-inits the painter when it changes.
+export { isPaperMotionChoice, paperOptionsFor, type PaperMotionChoice } from "./paper-motion";
+const PKEY = "cz-paper-motion";
+const pListeners = new Set<() => void>();
+let paperMotion: PaperMotionChoice | null = null;
+function readPaperMotion(): PaperMotionChoice {
+  if (paperMotion === null) {
+    try { const v = localStorage.getItem(PKEY); paperMotion = isPaperMotionChoice(v) ? v : "off"; } catch { paperMotion = "off"; }
+  }
+  return paperMotion;
+}
+export function setPaperMotion(v: string) {
+  if (!isPaperMotionChoice(v) || v === readPaperMotion()) return;
+  paperMotion = v;
+  try { localStorage.setItem(PKEY, v); } catch { /* private mode */ }
+  pListeners.forEach((l) => l());
+}
+export function usePaperMotion(): PaperMotionChoice {
+  return useSyncExternalStore((l) => (pListeners.add(l), () => pListeners.delete(l)), readPaperMotion, () => "off");
 }

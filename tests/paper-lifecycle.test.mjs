@@ -99,8 +99,8 @@ test("initPaperPencil: dispose clears __pp, data-pp-wait and the element's links
 
 test("initPaperPencil: two inits do not share a controller; .pp-motion stays until the last one is disposed", () => {
   withGlobals(({ classes, watchedEls }) => {
-    const off1 = initPaperPencil(), c1 = watchedEls[0].__ppInit;
-    const off2 = initPaperPencil(), c2 = watchedEls[0].__ppInit;
+    const off1 = initPaperPencil(undefined, { motion: "draw" }), c1 = watchedEls[0].__ppInit;
+    const off2 = initPaperPencil(undefined, { motion: "draw" }), c2 = watchedEls[0].__ppInit;
     assert.ok(c1 && c2 && c1 !== c2 && c1.motionCtl !== c2.motionCtl, "own controller per init");
     assert.ok(classes.has("pp-motion"));
     off1();
@@ -117,4 +117,63 @@ test("sheetFor: light palettes keep the cream paper, dark palettes get a dark sh
   assert.ok(relL(sheet) < relL(lanternFill), "darker than the face");
   assert.ok(contrast(sheet, text) >= contrast(lanternFill, text), "bare grain reads at least as well as the face");
   assert.ok(contrast(PAPER, text) < 4.5, "the old cream specks failed under Lantern text (this is what the dark sheet fixes)");
+});
+
+test("makeMotion: a portalled overlay is drawn although the IntersectionObserver never sees it (sheet sliding in from off-screen)", () => {
+  // The deadlock: the piece is held (data-pp-wait, hidden; its slide-in paused), tick() waited for __ppVis, the sheet sat at
+  // x = 1312 in a 1280 px viewport and never intersected. Overlays must not wait for the observer.
+  const frames = [], el = fakeEl({ closest: (sel) => (sel.includes("role=dialog") ? {} : null), animate: undefined });
+  const lazy = fakeEl();   // a card below the fold: still waits for the observer
+  const canvas = () => ({ width: 0, height: 0, getContext: () => ({ createImageData: (W, H) => ({ data: new Uint8ClampedArray(W * H * 4) }), putImageData() {} }), toDataURL: () => "data:image/png;base64,AA==" });
+  const saved = {};
+  const set = (k, v) => { saved[k] = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true }); };
+  set("IntersectionObserver", class { observe() {} disconnect() {} });   // never reports anything
+  set("requestAnimationFrame", (f) => frames.push(f)); set("cancelAnimationFrame", () => {});
+  set("getComputedStyle", () => ({ getPropertyValue: () => "", position: "static" }));
+  set("document", { createElement: canvas });
+  const objectUrl = URL.createObjectURL; URL.createObjectURL = () => "blob:x"; URL.revokeObjectURL = () => {};
+  try {
+    const ctl = makeMotion(() => null, { motionOf: () => "cartoon", pencilOf: () => false, can: () => ({}) });
+    const art = { W: 2, H: 2, dpr: 1, rgba: new Uint8Array(16), d: new Float32Array(4), sf: new Float32Array(4), sb: new Float32Array(4), line: [0, 0, 0], pencil: [0, 0, 0] };
+    const handle = { mode: "enter", art: "url(x)", motion: art, pad: 5, cssW: 12, cssH: 12, area: 4 };
+    ctl.hold(el); ctl.add(el, handle); ctl.hold(lazy); ctl.add(lazy, handle);
+    assert.ok(el.hasAttribute("data-pp-wait"), "held while it waits");
+    const t0 = performance.now(); while (performance.now() - t0 < 120) { /* past the stagger window */ }
+    for (let i = 0; i < 3 && frames.length; i++) frames.shift()();
+    assert.ok(!el.hasAttribute("data-pp-wait"), "the overlay is shown and drawing");
+    assert.equal(el.__ppPending, false);
+    assert.ok(lazy.hasAttribute("data-pp-wait") && lazy.__ppPending, "below the fold still waits for the observer");
+    ctl.disconnect();
+  } finally {
+    URL.createObjectURL = objectUrl;
+    for (const [k, d] of Object.entries(saved)) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; }
+  }
+});
+
+test("initPaperPencil: motion is off by default, nothing is held hidden and the head snippet's .pp-motion is taken off", () => {
+  withGlobals(({ classes, watchedEls }) => {
+    classes.add("pp-motion");   // PAPER_BOOT put it there before first paint
+    const off = initPaperPencil();
+    assert.ok(!classes.has("pp-motion"), "default: no hide rule");
+    for (const el of watchedEls) assert.ok(!el.hasAttribute("data-pp-wait"), "default: nothing waits for a drawing");
+    off();
+    const on = initPaperPencil(undefined, { motion: "draw", pencil: false });
+    assert.ok(classes.has("pp-motion"), "opt in: pieces may wait for their drawing");
+    on();
+    assert.ok(!classes.has("pp-motion"));
+  });
+});
+
+test("the docs' Paper motion choice maps to painter options, off by default", async () => {
+  const { paperOptionsFor, isPaperMotionChoice } = await import("../src/docs/site/paper-motion.ts");
+  assert.deepEqual(paperOptionsFor("off"), { motion: "none", pencil: false });
+  assert.deepEqual(paperOptionsFor("draw"), { motion: "draw", pencil: false });
+  assert.deepEqual(paperOptionsFor("pencil"), { motion: "cartoon", pencil: true });
+  assert.ok(!isPaperMotionChoice("cartoon") && isPaperMotionChoice("off"));
+  const menu = (await import("node:fs")).readFileSync(new URL("../src/docs/site/MaterialMenu.tsx", import.meta.url), "utf8");
+  assert.match(menu, /hasMotionChoice &&/, "the choice is shown only while Paper is the material");
+  assert.match(menu, /Paper motion/);
+  const rt = (await import("node:fs")).readFileSync(new URL("../src/docs/site/PaperRuntime.tsx", import.meta.url), "utf8");
+  assert.match(rt, /prefers-reduced-motion/);
+  assert.match(rt, /\[choice\]/, "the painter is started again when the choice changes");
 });
