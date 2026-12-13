@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Coin, Grain, Pumpkin, Sprout, Tools, Tree } from "@/docs/art";
+import { Plate, art } from "@/docs/art/plate";
 
 /** Tiny Farm: plant, wait, harvest, upgrade. An idle game made only from Goozz UI parts. */
 
@@ -148,11 +149,11 @@ export default function TinyFarm() {
                   type="button"
                   onClick={() => tapPlot(i)}
                   className={cn("gz-card gz-card--interactive aspect-square items-center justify-center gap-2 p-2", ripe && "gz-motion-float")}
-                  style={{ background: p ? "linear-gradient(180deg, #A8794F, #8A5B3C)" : undefined, font: "inherit" }}
+                  style={{ background: p ? `center / cover url(${art("soil")})` : undefined, font: "inherit" }}
                   aria-label={!p ? `Plot ${i + 1}: empty, tap to plant ${CROPS[crop].name}` : ripe ? `Plot ${i + 1}: ${C!.name} is ripe, tap to harvest` : `Plot ${i + 1}: ${C!.name} growing, ${Math.round(g * 100)}%`}
                 >
                   {!p && <span className="text-sm text-text-muted">Plant</span>}
-                  {p && C && <C.Icon className={cn("transition-[scale] duration-300", ripe ? "size-16 sm:size-20 gz-motion-pop" : "size-16 sm:size-20")} style={{ scale: ripe ? 1 : 0.5 + g * 0.5 }} />}
+                  {p && <Plate name={ripe ? p.crop : "sprout"} className={cn("h-3/5 w-4/5 transition-[scale] duration-300 drop-shadow-[0_4px_0_rgb(0_0_0/0.18)]", ripe && "gz-motion-pop")} style={{ scale: ripe ? 1 : 0.45 + g * 0.45 }} />}
                   {p && !ripe && <Progress value={g * 100} tone="success" size="sm" className="w-4/5" aria-hidden />}
                   {ripe && <Badge variant="default" className="text-xs">Ready</Badge>}
                 </button>

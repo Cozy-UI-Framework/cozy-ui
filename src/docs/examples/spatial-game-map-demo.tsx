@@ -1,4 +1,5 @@
 import * as React from "react";
+import { art } from "@/docs/art/plate";
 import type { MapMarker, MapPoint } from "@/components/ui/game-map";
 import { Button } from "@/components/ui/button";
 import { SpatialButton, SpatialGameMap, iconMarkup } from "@/spatial";
@@ -13,15 +14,9 @@ const PLAYER = { x: 520, y: 300, heading: 120, label: "Mai (you)" };
 /** The ferry across the river: the one solid route of the board, the kind its dashed ones are dashed against. */
 const FERRY = { id: "ferry", label: "River ferry", points: [[300, 560], [420, 600]] as MapPoint[] };
 
-/**
- * The picture of a place, as an image URL: the only form a WebGL face draws. The 2D demo gives "Your house" a
- * React node (<Scene />), which is the same picture in the form a DOM draws.
- */
-const HOME_PICTURE =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140"><rect width="320" height="140" fill="#B5D86A"/><rect x="118" y="68" width="84" height="56" fill="#F3E2C0"/><polygon points="96,72 160,28 224,72" fill="#C0563A"/><rect x="150" y="94" width="20" height="30" fill="#8A5B3C"/><rect x="126" y="82" width="18" height="18" fill="#9CC9E8"/></svg>',
-  );
+/** The picture of a place, as an image URL: the only form a WebGL face draws. The 2D demo gives "Your house" the same
+ *  painted picture as a React node (<Scene />). */
+const HOME_PICTURE = art("village-scene");
 
 /**
  * The 2D demo's art of the village, in the form a face draws: the same drawing as an image URL. The 2D demo gives a
