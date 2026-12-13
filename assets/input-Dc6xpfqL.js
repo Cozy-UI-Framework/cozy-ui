@@ -1,1 +1,0 @@
-import{Tt as e,_t as t,gt as n}from"./index-uF4vrSPb.js";e();var r=t();function i({className:e,type:t,...i}){return(0,r.jsx)(`input`,{type:t,"data-slot":`input`,className:n(`cz-input`,e),...i})}export{i as t};

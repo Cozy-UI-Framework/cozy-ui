@@ -6,11 +6,11 @@ Optional UI sounds that match the material on screen: Plastic thocks and pops, G
 
 ## Sound design language
 
-A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm saturation round it off. Cozy sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
 
 | Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
 |---|---|---|---|
-| `press` | A round thock, the pitch dropping a little as it squashes | A drop: a rising bubble and a faint glass ting | A fingertip tap on paper over the desk |
+| `press` | A light, round thock, the pitch dipping a little as it squashes | A drop: a rising bubble and a faint glass ting | A fingertip tap on paper over the desk |
 | `release` | A light tock, springing back up | A smaller, higher drop | A paper flick |
 | `hover` | A tiny soft tick | A tiny crystal glint | A pencil grazing the paper |
 | `tick` | A plastic detent click | A crystal tick | A pencil tick |
@@ -18,10 +18,10 @@ A sound is part of the material, like its light and its edge. Each cue is render
 | `panelClose` | Air, then the board landing on its wall | Air falling and a lower glass note | A sheet laid down |
 | `drag` | A small pop up | A small drop | A short rustle |
 | `drop` | A thud and a little bounce | Glass set down: a muted knock and a ting | A soft paper thump |
-| `success` | Three toy marimba bars, C E G | Three glass bells, G C E | A pencil tick mark, then the pencil set down |
-| `error` | Two dull, falling bonks | Two muted, low glass knocks | An eraser rubbing back and forth |
+| `success` | Four toy marimba bars going up, C E G C | Four glass bells going up, G C E G | A pencil tick mark, then two happy taps of the pencil |
+| `error` | A soft two-note "oops" on the toy marimba | A soft two-note "oops" in glass | A light eraser rubbing back and forth |
 
-- **Plastic** is low and round: a thick shell that thocks as its face sinks into the wall, pops when a board springs up and bounces once when something lands. Nothing is sharp.
+- **Plastic** is light and round: a toy shell that thocks as its face sinks into the wall, pops when a board springs up and bounces once when something lands. Nothing is sharp.
 - **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
 - **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
 

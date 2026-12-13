@@ -1,0 +1,1 @@
+import{Ot as e,Tt as t,_t as n,l as r}from"./index-Dgu0cVmR.js";var i=e(t(),1),a=n();function o(){let[e,t]=(0,i.useState)(!1);return(0,a.jsx)(r,{variant:`success`,loading:e,onClick:()=>{t(!0),setTimeout(()=>t(!1),1600)},children:e?`Threshing…`:`Thresh rice`})}export{o as default};
