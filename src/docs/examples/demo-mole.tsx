@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Progress } from "@/components/ui/progress";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
-import { Plate, art } from "@/docs/art/plate";
+import { Plate, useArt } from "@/docs/art/plate";
 
 /** Bop the Mole: tap the moles before they hide. 30 seconds a round. */
 
@@ -14,6 +14,7 @@ const SPEED = { easy: 1100, normal: 800, hard: 560 } as const;
 type Level = keyof typeof SPEED;
 
 export default function BopTheMole() {
+  const art = useArt();
   const [level, setLevel] = useState<Level>("normal");
   const [playing, setPlaying] = useState(false);
   const [left, setLeft] = useState(ROUND);

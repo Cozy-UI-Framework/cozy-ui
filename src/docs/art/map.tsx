@@ -1,91 +1,173 @@
-// A snug village map for the GameMap examples (MIT), 1200 × 800 map units.
-// Original art: river, rice paddies, lanes, houses, bamboo and a hill.
-import type { SVGProps } from "react";
+// The village map of the GameMap examples, 1200 × 800 map units, built in code: the terrain (grass, the temple hill,
+// the river, the lanes, the pond and two rice paddies) is SVG drawn here in the look of the docs' material, and every
+// object on it (houses, the tea house, the temple, the market, trees, bamboo, the bridge, the dock, lotus) is a painted
+// piece from public/art/<material>/map, placed in map units. The places of map-data.tsx stand on these objects.
+import { useId } from "react";
+import { useMaterial } from "@/docs/site/palette";
+import { art, artMaterial, type ArtMaterial } from "./plate";
 
-const O = "var(--gz-outline)";
+export const MAP_SIZE = { w: 1200, h: 800 } as const;
 
-const house = (x: number, y: number, roof = "#C65A3A", s = 1) => (
-  <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">
-    <ellipse cx="0" cy="22" rx="30" ry="7" fill="#000" opacity="0.12" />
-    <rect x="-22" y="-4" width="44" height="26" rx="2" fill="#F1DDB0" stroke={O} strokeWidth="3" />
-    <path d="M-30 -2 0 -26 30 -2Z" fill={roof} stroke={O} strokeWidth="3" />
-    <rect x="-6" y="6" width="12" height="16" fill="#8A5B3C" stroke={O} strokeWidth="2.5" />
-  </g>
-);
-const tree = (x: number, y: number, r = 16, c = "#7DAA45") => (
-  <g key={`t${x}-${y}`}>
-    <ellipse cx={x} cy={y + r * 0.9} rx={r} ry={r * 0.3} fill="#000" opacity="0.12" />
-    <circle cx={x} cy={y} r={r} fill={c} stroke={O} strokeWidth="3" />
-    <path d={`M${x - r * 0.5} ${y - r * 0.3}a${r * 0.6} ${r * 0.6} 0 0 1 ${r * 0.5} ${-r * 0.4}`} fill="none" stroke="#C9E58F" strokeWidth="3" strokeLinecap="round" />
-  </g>
-);
-const bamboo = (x: number, y: number) => (
-  <g key={`b${x}-${y}`} stroke={O} strokeWidth="2.5" strokeLinecap="round">
-    <path d={`M${x} ${y}v-46M${x + 9} ${y + 4}v-40M${x - 9} ${y + 2}v-36`} />
-    <path d={`M${x} ${y - 46}c8-4 14-2 18 2M${x} ${y - 30}c-8-4-14-2-18 2M${x + 9} ${y - 22}c7-4 12-1 15 2`} fill="none" stroke="#5E9E3E" strokeWidth="4" />
-  </g>
-);
+/** The river's centre line and width; the bridge carries the south lane over it at x 600. */
+export const RIVER = { d: "M-20 515 C200 545 420 600 600 588 C760 576 860 522 1000 470 C1080 442 1140 428 1220 420", width: 84 };
+const ROADS = [
+  "M600 820 L600 410",
+  "M600 410 C560 382 450 352 300 338 C190 328 100 318 30 300",
+  "M600 410 C720 398 830 360 930 300 C1000 255 1030 200 1052 160",
+  "M548 372 C528 330 505 305 478 292",
+];
+const HILL = "M870 -20 L1220 -20 L1220 300 C1120 312 1010 282 950 212 C905 160 880 80 870 -20 Z";
+const POND = { cx: 300, cy: 172, rx: 96, ry: 56 };
+const PADDIES = [
+  { x: 80, y: 652, w: 440, h: 128 },
+  { x: 790, y: 616, w: 370, h: 150 },
+];
 
-export const VillageMapArt = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden {...p}>
-    <defs>
-      <pattern id="vm-paddy" width="64" height="44" patternUnits="userSpaceOnUse">
-        <rect width="64" height="44" fill="#B5D86A" />
-        <path d="M0 0h64M0 0v44" stroke="#8CB24C" strokeWidth="4" />
-        <path d="M10 14v6M22 26v6M36 12v6M48 28v6M14 34v4M54 10v6" stroke="#6E9A3A" strokeWidth="2.5" strokeLinecap="round" />
-      </pattern>
-      <pattern id="vm-grass" width="80" height="80" patternUnits="userSpaceOnUse">
-        <rect width="80" height="80" fill="#A9CF73" />
-        <path d="M12 20l3-6 3 6M52 58l3-6 3 6M60 18l2-5 2 5M24 64l2-5 2 5" fill="none" stroke="#8DB85B" strokeWidth="2" strokeLinecap="round" />
-      </pattern>
-    </defs>
-    <rect width="1200" height="800" fill="url(#vm-grass)" />
-    {/* hill in the north-east */}
-    <path d="M820 0h380v300c-60 30-150 10-210-30-70-50-150-120-170-270Z" fill="#9CC46A" stroke={O} strokeWidth="4" />
-    <path d="M900 0c20 120 90 190 190 230" fill="none" stroke="#B9DB86" strokeWidth="10" strokeLinecap="round" />
-    {/* river */}
-    <path d="M-20 520C120 470 230 560 360 600S600 640 700 560 900 420 1000 470 1160 620 1220 600" fill="none" stroke={O} strokeWidth="78" strokeLinecap="round" />
-    <path d="M-20 520C120 470 230 560 360 600S600 640 700 560 900 420 1000 470 1160 620 1220 600" fill="none" stroke="#8CC6DC" strokeWidth="70" strokeLinecap="round" />
-    <path d="M60 510c60-10 110 10 150 30M480 630c60 4 120-4 160-30M900 450c40-8 80 4 110 24" fill="none" stroke="#D8EEF7" strokeWidth="5" strokeLinecap="round" />
-    {/* rice paddies south of the river */}
-    <rect x="70" y="620" width="420" height="150" rx="14" fill="url(#vm-paddy)" stroke={O} strokeWidth="4" />
-    <rect x="760" y="600" width="380" height="170" rx="14" fill="url(#vm-paddy)" stroke={O} strokeWidth="4" />
-    {/* lanes */}
-    <path d="M600 800V420C600 360 560 330 500 320L120 300M600 420c80-30 160-40 260-120 40-32 80-80 100-150" fill="none" stroke={O} strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M600 800V420C600 360 560 330 500 320L120 300M600 420c80-30 160-40 260-120 40-32 80-80 100-150" fill="none" stroke="#E7CF98" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-    {/* bridge */}
-    <g transform="translate(600 600)">
-      <rect x="-26" y="-54" width="52" height="108" rx="6" fill="#B07A4E" stroke={O} strokeWidth="4" />
-      <path d="M-26-34h52M-26-14h52M-26 6h52M-26 26h52" stroke="#8A5B3C" strokeWidth="3" />
+type MapObject = { art: string; x: number; y: number; w: number };
+/** Objects by where they stand: x, y is the middle of the base, w the width in map units. */
+export const MAP_OBJECTS: MapObject[] = [
+  ...[[70, 196], [128, 232], [182, 180], [96, 262], [206, 252], [150, 286]].map(([x, y]) => ({ art: "bamboo", x, y, w: 62 })),
+  { art: "lotus", x: 262, y: 178, w: 52 },
+  { art: "lotus", x: 338, y: 190, w: 44 },
+  { art: "temple", x: 1060, y: 132, w: 120 },
+  { art: "house", x: 700, y: 212, w: 62 },
+  { art: "house2", x: 566, y: 246, w: 64 },
+  { art: "house", x: 398, y: 238, w: 70 },
+  { art: "home", x: 476, y: 282, w: 96 },
+  { art: "teahouse", x: 682, y: 312, w: 92 },
+  ...[[828, 206], [886, 196], [858, 248], [918, 242]].map(([x, y]) => ({ art: "mango", x, y, w: 54 })),
+  { art: "tree", x: 1150, y: 334, w: 52 },
+  { art: "tree", x: 972, y: 352, w: 50 },
+  { art: "banyan", x: 548, y: 368, w: 112 },
+  { art: "house", x: 784, y: 362, w: 62 },
+  { art: "house2", x: 420, y: 432, w: 62 },
+  { art: "tree", x: 214, y: 432, w: 50 },
+  { art: "tree", x: 282, y: 470, w: 44 },
+  { art: "dock", x: 1040, y: 452, w: 96 },
+  { art: "stalls", x: 746, y: 486, w: 150 },
+  { art: "bridge", x: 600, y: 588, w: 64 },
+  { art: "tree", x: 1124, y: 584, w: 48 },
+  { art: "tree", x: 690, y: 712, w: 50 },
+  { art: "tree", x: 40, y: 612, w: 46 },
+].sort((a, b) => a.y - b.y);
+/** Width over height of each piece, to stand it on its base. */
+const RATIO: Record<string, number> = { house: 0.97, house2: 0.96, home: 1.18, teahouse: 0.96, temple: 0.77, stalls: 2.57, banyan: 1.21, tree: 0.99, mango: 1.05, bamboo: 0.91, bridge: 0.44, dock: 1.41, lotus: 1.12 };
+const box = (o: MapObject) => {
+  const h = o.w / (RATIO[o.art] ?? 1);
+  // The bridge lies flat across the river, so it is centred on its point; everything else stands on it.
+  return o.art === "bridge" ? { x: o.x - o.w / 2, y: o.y - h / 2, w: o.w, h } : { x: o.x - o.w / 2, y: o.y - h, w: o.w, h };
+};
+
+type Look = { grass: string; grass2: string; hill: string; hillEdge: string; water: string; waterEdge: string; road: string; roadEdge: string; paddy: string; paddyRow: string; line: string };
+const LOOK: Record<ArtMaterial, Look> = {
+  paper: { grass: "#C6D58E", grass2: "#AFC474", hill: "#9DB866", hillEdge: "#4A3426", water: "#93C6DC", waterEdge: "#4A3426", road: "#EBD3A0", roadEdge: "#4A3426", paddy: "#D3E07E", paddyRow: "#9DB35A", line: "#4A3426" },
+  plastic: { grass: "#8ED35A", grass2: "#76BE45", hill: "#5FB040", hillEdge: "#3F8A2C", water: "#4DB4F0", waterEdge: "#2B86C4", road: "#F3CF8E", roadEdge: "#C99A55", paddy: "#C6E64E", paddyRow: "#94BC2E", line: "#2E5E22" },
+  glass: { grass: "#CDEBB2", grass2: "#B9E09A", hill: "#A9D98C", hillEdge: "#FFFFFF", water: "#A9DDF7", waterEdge: "#FFFFFF", road: "#F6E4C4", roadEdge: "#FFFFFF", paddy: "#DDF0A4", paddyRow: "#B5D776", line: "#FFFFFF" },
+};
+
+/** The terrain alone, as SVG in map units, in a material's look. Pure: it also renders to markup for a WebGL face. */
+export function VillageTerrain({ material, uid = "gz-map" }: { material: ArtMaterial; uid?: string }) {
+  const k = LOOK[material];
+  const glass = material === "glass";
+  const plastic = material === "plastic";
+  const id = (s: string) => `${uid}-${s}`;
+  const edge = glass ? 3 : 4;
+  return (
+    <g>
+      <defs>
+        <filter id={id("wobble")} x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale={material === "paper" ? 5 : 0} />
+        </filter>
+        <filter id={id("raise")} x="-5%" y="-5%" width="110%" height="115%">
+          <feDropShadow dx="0" dy={plastic ? 6 : glass ? 3 : 0} stdDeviation={plastic ? 1.5 : 4} floodColor={plastic ? "#2E5E22" : "#5A7A8A"} floodOpacity={plastic ? 0.45 : glass ? 0.25 : 0} />
+        </filter>
+        <filter id={id("grain")}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" />
+          <feColorMatrix values="0 0 0 0 0.29  0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0.55 -0.18" />
+        </filter>
+        <pattern id={id("rows")} width="28" height="18" patternUnits="userSpaceOnUse">
+          <rect width="28" height="18" fill={k.paddy} />
+          <path d="M4 13v-6M11 13v-7M18 13v-6M25 13v-7" stroke={k.paddyRow} strokeWidth="3" strokeLinecap="round" />
+        </pattern>
+        <pattern id={id("tufts")} width="90" height="70" patternUnits="userSpaceOnUse">
+          <path d="M18 30l4-9 3 9M62 58l3-8 4 8M48 14l3-7 3 7" fill="none" stroke={k.grass2} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </pattern>
+      </defs>
+      <rect x="-20" y="-20" width="1240" height="840" fill={k.grass} />
+      <rect x="-20" y="-20" width="1240" height="840" fill={`url(#${id("tufts")})`} />
+      <g filter={`url(#${id("wobble")})`}>
+        <path d={HILL} fill={k.hill} stroke={k.hillEdge} strokeWidth={edge} filter={`url(#${id("raise")})`} />
+        <path d="M930 -10 C 950 90 990 160 1060 205 C1110 235 1170 245 1220 240" fill="none" stroke={glass ? "#FFFFFF" : k.grass} strokeWidth="6" strokeLinecap="round" opacity="0.7" />
+        {PADDIES.map((p, i) => (
+          <g key={i} filter={`url(#${id("raise")})`}>
+            <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="18" fill={`url(#${id("rows")})`} stroke={k.line} strokeWidth={edge} opacity={glass ? 0.9 : 1} />
+            {Array.from({ length: Math.floor(p.w / 110) }, (_, j) => <path key={j} d={`M${p.x + (j + 1) * (p.w / (Math.floor(p.w / 110) + 1))} ${p.y + 4}v${p.h - 8}`} stroke={k.line} strokeWidth="2.5" opacity="0.45" />)}
+            <path d={`M${p.x + 4} ${p.y + p.h / 2}h${p.w - 8}`} stroke={k.line} strokeWidth="2.5" opacity="0.45" />
+          </g>
+        ))}
+        <path d={RIVER.d} fill="none" stroke={k.waterEdge} strokeWidth={RIVER.width + edge * 2} strokeLinecap="round" />
+        <path d={RIVER.d} fill="none" stroke={k.water} strokeWidth={RIVER.width} strokeLinecap="round" opacity={glass ? 0.92 : 1} />
+        <path d={RIVER.d} fill="none" stroke="#FFFFFF" strokeWidth="5" strokeDasharray="60 140" strokeLinecap="round" opacity="0.65" transform="translate(0 -14)" />
+        <ellipse {...POND} fill={k.waterEdge} />
+        <ellipse cx={POND.cx} cy={POND.cy} rx={POND.rx - edge} ry={POND.ry - edge} fill={k.water} />
+        <path d={`M${POND.cx - 55} ${POND.cy - 22} q30 -16 70 -6`} fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.7" />
+        {ROADS.map((d, i) => <path key={`e${i}`} d={d} fill="none" stroke={k.roadEdge} strokeWidth={i === 3 ? 20 + edge * 2 : 26 + edge * 2} strokeLinecap="round" strokeLinejoin="round" />)}
+        {ROADS.map((d, i) => <path key={`r${i}`} d={d} fill="none" stroke={k.road} strokeWidth={i === 3 ? 20 : 26} strokeLinecap="round" strokeLinejoin="round" />)}
+      </g>
+      {material === "paper" && <rect x="-20" y="-20" width="1240" height="840" filter={`url(#${id("grain")})`} opacity="0.5" style={{ mixBlendMode: "multiply" }} />}
     </g>
-    {/* pond */}
-    <ellipse cx="300" cy="170" rx="90" ry="54" fill="#8CC6DC" stroke={O} strokeWidth="4" />
-    <path d="M250 150c20-10 50-12 70-4" stroke="#D8EEF7" strokeWidth="5" fill="none" strokeLinecap="round" />
-    <circle cx="340" cy="190" r="9" fill="#7DAA45" stroke={O} strokeWidth="2.5" />
-    <circle cx="270" cy="185" r="7" fill="#F2A6B8" stroke={O} strokeWidth="2" />
-    {/* village houses */}
-    {[house(470, 260), house(540, 220, "#D88A3A"), house(400, 230, "#A9573A"), house(680, 300, "#C65A3A", 1.1), house(450, 380, "#B9694A"), house(730, 390, "#D88A3A", 0.9)]}
-    {/* market stalls */}
-    <g transform="translate(700 470)">
-      {[0, 46, 92].map((dx) => (
-        <g key={dx} transform={`translate(${dx} 0)`}>
-          <rect x="-18" y="-8" width="36" height="22" fill="#F1DDB0" stroke={O} strokeWidth="2.5" />
-          <path d="M-22-8h44l-6-14h-32Z" fill={dx === 46 ? "#4F97C7" : "#E07F5C"} stroke={O} strokeWidth="2.5" strokeLinejoin="round" />
-        </g>
-      ))}
-    </g>
-    {/* banyan by the lane */}
-    {tree(560, 360, 30, "#6F9440")}
-    {[tree(150, 380), tree(200, 420, 13), tree(860, 220), tree(1040, 380, 18), tree(1110, 330, 14), tree(80, 120, 20), tree(140, 80, 15), tree(980, 700, 14), tree(40, 640, 15)]}
-    {/* bamboo grove (west) */}
-    {[bamboo(70, 240), bamboo(110, 210), bamboo(60, 180), bamboo(140, 250), bamboo(190, 230)]}
-    {/* hill temple */}
-    <g transform="translate(1060 120)" strokeLinejoin="round">
-      <ellipse cy="40" rx="56" ry="10" fill="#000" opacity="0.12" />
-      <rect x="-40" y="0" width="80" height="40" fill="#F4E3BC" stroke={O} strokeWidth="3" />
-      <path d="M-54 4-36-22h72L54 4Z" fill="#C65A3A" stroke={O} strokeWidth="3" />
-      <path d="M-44-22-30-44h60L44-22Z" fill="#D86B48" stroke={O} strokeWidth="3" />
-      <rect x="-9" y="14" width="18" height="26" fill="#8A5B3C" stroke={O} strokeWidth="2.5" />
-    </g>
-  </svg>
-);
+  );
+}
+
+/** The whole map for a GameMap background: terrain plus the painted objects, stretched to the map box like map units. */
+export const VillageMapArt = ({ className }: { className?: string }) => {
+  const material = artMaterial(useMaterial());
+  const uid = `gz-map${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
+  return (
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden className={className ?? "block h-full w-full"}>
+      <VillageTerrain material={material} uid={uid} />
+      {MAP_OBJECTS.map((o, i) => {
+        const b = box(o);
+        return <image key={i} href={art(`map/${o.art}`, material)} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="xMidYMax meet" className="gz-art-plate" />;
+      })}
+    </svg>
+  );
+};
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+
+/**
+ * The same map as one image URL, for a WebGL face (which draws an image, not a DOM): the terrain markup and every
+ * object painted onto a canvas `scale` px per map unit. `markup` turns the terrain element into SVG text (the kit's iconMarkup).
+ */
+export async function villageMapImage(material: string, markup: (node: React.ReactElement) => Promise<string>, scale = 2): Promise<string> {
+  const m = artMaterial(material);
+  const terrain = await markup(
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width={1200 * scale} height={800 * scale} preserveAspectRatio="none">
+      <VillageTerrain material={m} uid="gz-map-face" />
+    </svg>,
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200 * scale;
+  canvas.height = 800 * scale;
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(await loadImage(`data:image/svg+xml,${encodeURIComponent(terrain)}`), 0, 0, canvas.width, canvas.height);
+  const pieces = await Promise.all(MAP_OBJECTS.map((o) => loadImage(art(`map/${o.art}`, m))));
+  MAP_OBJECTS.forEach((o, i) => {
+    const b = box(o);
+    const img = pieces[i];
+    // Fit the piece in its box, standing on the box's bottom edge (as preserveAspectRatio xMidYMax meet does).
+    const s = Math.min(b.w / img.width, b.h / img.height);
+    const w = img.width * s;
+    const h = img.height * s;
+    ctx.drawImage(img, (b.x + (b.w - w) / 2) * scale, (b.y + b.h - h) * scale, w * scale, h * scale);
+  });
+  return canvas.toDataURL("image/webp", 0.9);
+}

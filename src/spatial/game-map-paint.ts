@@ -5,7 +5,7 @@
 // rule through the theme; nothing is designed here. The fog's clouds are the tile of map-path.ts, tiled from the
 // map's origin and clipped per tile, as the 2D component's <pattern> is. Dependency-free: pnpm test.
 import { MAP_BOARD, MAP_MARK, MAP_PANEL, type MapRegionName } from "./game-map-state";
-import { fogTilesOver, mapPolygonBox, MAP_FOG_TILE, MAP_SHAPES, type MapPoint } from "./map-path";
+import { fogTilesOver, mapPolygonBox, MAP_FOG_TILE, MAP_SHAPES, roundedCorners, type MapPoint } from "./map-path";
 import { traceDisc } from "./geometry";
 import { colorWithAlpha } from "./material";
 import { drawRoundedRect, measureTextBlock, paintPolyline, paintShade, paintTextBlock, textDecorReach, type StrokeStyle, type TextBlock } from "./paint";
@@ -13,7 +13,7 @@ import { fitImage } from "./layout";
 import type { BoxShadow } from "./shadows";
 
 /** One region of the board: its polygon and the colours its rule mixes of --rc. */
-export type MapRegionPaint = { points: readonly MapPoint[]; fill: string; stroke: string };
+export type MapRegionPaint = { points: readonly MapPoint[]; fill: string; stroke: string; radius?: number };
 
 /** One route across the board: its line, its width and whether it is the dashed one. */
 export type MapPathPaint = { points: readonly MapPoint[]; colour: string; width: number; dashed: boolean };
@@ -62,7 +62,7 @@ export type MapBoardPaint = {
   regions: readonly MapRegionPaint[];
   paths: readonly MapPathPaint[];
   /** The polygons under clouds, drawn over the regions and the paths, in the 2D component's order. */
-  fog: readonly { points: readonly MapPoint[] }[];
+  fog: readonly { points: readonly MapPoint[]; radius?: number }[];
   /** The fog the clouds sit on (--gz-map-fog). */
   fogColour: string;
   /** The drop-shadow a route throws before itself, and the stroke and shadow of the fog. */
@@ -76,10 +76,17 @@ export type MapBoardPaint = {
   sheen: { alpha: number; fade: number } | null;
 };
 
-/** Traces a polygon of the map, from the inner box's top left corner, at `unit` canvas px to a map unit. */
-function tracePolygon(ctx: CanvasRenderingContext2D, points: readonly MapPoint[], origin: { x: number; y: number }, unit: number) {
+/**
+ * Traces a polygon of the map, from the inner box's top left corner, at `unit` canvas px to a map unit, its corners
+ * rounded by `radius` map units as the 2D component rounds them (0 keeps them sharp).
+ */
+function tracePolygon(ctx: CanvasRenderingContext2D, points: readonly MapPoint[], origin: { x: number; y: number }, unit: number, radius?: number) {
+  const at = ([x, y]: MapPoint) => [origin.x + x * unit, origin.y + y * unit] as const;
   ctx.beginPath();
-  points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, origin.x + x * unit, origin.y + y * unit));
+  roundedCorners(points, radius).forEach(({ a, c, b }, i) => {
+    (i === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, ...at(a));
+    ctx.quadraticCurveTo(...at(c), ...at(b));
+  });
   ctx.closePath();
 }
 
@@ -120,7 +127,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
 
   // .gz-map__region: fill and stroke of --rc, the outline dashed 8 and 8, 2px on the screen whatever the zoom.
   for (const region of board.regions) {
-    tracePolygon(ctx, region.points, origin, unit);
+    tracePolygon(ctx, region.points, origin, unit, region.radius);
     ctx.fillStyle = region.fill;
     ctx.fill();
     ctx.strokeStyle = region.stroke;
@@ -143,7 +150,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
     const shadow = board.fogShadow;
     ctx.save();
     ctx.translate(0, shadow.y * k);
-    tracePolygon(ctx, polygon.points, origin, unit);
+    tracePolygon(ctx, polygon.points, origin, unit, polygon.radius);
     ctx.fillStyle = colorWithAlpha(shadow.color, shadow.alpha);
     ctx.fill();
     ctx.strokeStyle = colorWithAlpha(shadow.color, shadow.alpha);
@@ -151,11 +158,11 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
     ctx.stroke();
     ctx.restore();
 
-    tracePolygon(ctx, polygon.points, origin, unit);
+    tracePolygon(ctx, polygon.points, origin, unit, polygon.radius);
     ctx.fillStyle = board.fogColour;
     ctx.fill();
     ctx.save();
-    tracePolygon(ctx, polygon.points, origin, unit);
+    tracePolygon(ctx, polygon.points, origin, unit, polygon.radius);
     ctx.clip();
     const tile = MAP_FOG_TILE;
     const tileWidth = tile.width * unit;
@@ -175,7 +182,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
       ctx.restore();
     }
     ctx.restore();
-    tracePolygon(ctx, polygon.points, origin, unit);
+    tracePolygon(ctx, polygon.points, origin, unit, polygon.radius);
     ctx.strokeStyle = board.fogStroke;
     ctx.lineWidth = MAP_BOARD.fogStrokeWidth * k;
     ctx.stroke();

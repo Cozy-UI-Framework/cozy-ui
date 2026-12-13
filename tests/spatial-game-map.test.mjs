@@ -982,15 +982,15 @@ test("the demo shows the 2D demo's map: the same places where it has them, its a
   const demo = source("../src/docs/examples/spatial-game-map-demo.tsx");
   // A place of the demo's own stood on the 2D demo's festival pin, at the same point of the map.
   assert.ok(
-    demo.includes('const PLACES = MARKERS.map((marker) => (marker.id === "home" ? { ...marker, image: HOME_PICTURE } : marker));'),
+    demo.includes('MARKERS.map((marker) => (marker.id === "home" ? { ...marker, image: homePicture } : marker))'),
     "the places are the 2D demo's; the one it gives a picture has it in the form a face draws",
   );
-  assert.ok(demo.includes("markers={PLACES}"), "and no other");
+  assert.ok(demo.includes("markers={places}"), "and no other");
   assert.ok(demo.includes('React.useState<string | null>("festival")'), "the quest's place is chosen at first");
-  // The art of the 2D demo is a React node. As an image of its own it needs the namespace a DOM gives an <svg>
-  // (without it the browser loads none, and the board stayed water), and a size to be drawn at.
-  assert.ok(demo.includes('iconMarkup(<VillageMapArt xmlns="http://www.w3.org/2000/svg" width={2400} height={1600} />)'), "the art as an image, with its namespace and a size");
-  assert.ok(demo.includes("background={art}"), "given to the board");
+  // The map of the 2D demo is a React node (terrain SVG plus painted pieces). A face draws an image, so the demo puts
+  // the same map together on a canvas (the terrain through iconMarkup, the pieces drawn over it) for the docs' material.
+  assert.ok(demo.includes("villageMapImage(material, iconMarkup)"), "the map as an image, in the docs' material");
+  assert.ok(demo.includes("background={mapArt}"), "given to the board");
 });
 
 test("the painter paints the chip of --kc and the close disc as their rules draw them", () => {

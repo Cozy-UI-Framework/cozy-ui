@@ -54,7 +54,34 @@ export type MapRegion = {
   discovered?: boolean;
   /** Where to put the name. Default: the centre of the points. */
   labelAt?: MapPoint;
+  /** Corner radius in map units; each corner rounds by up to half its shorter side. 0 keeps sharp corners. Default 64. */
+  radius?: number;
 };
+
+/** The default corner radius of a region, in map units. */
+export const MAP_REGION_RADIUS = 64;
+
+/**
+ * SVG path data of a closed polygon with rounded corners: each corner is cut back along both its sides by `radius`
+ * (or half the shorter side) and bent with a quadratic curve through the corner. `radius` 0 gives the polygon itself.
+ */
+export function roundedPolygonPath(points: readonly MapPoint[], radius = MAP_REGION_RADIUS): string {
+  const n = points.length;
+  if (n < 3 || radius <= 0) return `M${points.map((p) => p.join(" ")).join(" L")} Z`;
+  const cut = (i: number) => {
+    const [x0, y0] = points[(i - 1 + n) % n], [x1, y1] = points[i], [x2, y2] = points[(i + 1) % n];
+    const d1 = Math.hypot(x0 - x1, y0 - y1) || 1, d2 = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const r = Math.min(radius, d1 / 2, d2 / 2);
+    return { a: [x1 + ((x0 - x1) * r) / d1, y1 + ((y0 - y1) * r) / d1], c: [x1, y1], b: [x1 + ((x2 - x1) * r) / d2, y1 + ((y2 - y1) * r) / d2] };
+  };
+  const f = (v: number) => +v.toFixed(2);
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const { a, c, b } = cut(i);
+    d += `${i === 0 ? "M" : "L"}${f(a[0])} ${f(a[1])} Q${c[0]} ${c[1]} ${f(b[0])} ${f(b[1])} `;
+  }
+  return `${d}Z`;
+}
 
 export type MapPath = {
   id: string;
@@ -274,7 +301,7 @@ function MapLayer<T>({
           </pattern>
         </defs>
         {(regions ?? []).filter((r) => r.discovered !== false).map((r) => (
-          <polygon key={r.id} className="gz-map__region" points={r.points.join(" ")} style={{ "--rc": r.color ?? "var(--gz-primary)" } as React.CSSProperties} />
+          <path key={r.id} className="gz-map__region" d={roundedPolygonPath(r.points, r.radius)} style={{ "--rc": r.color ?? "var(--gz-primary)" } as React.CSSProperties} />
         ))}
         {(paths ?? []).map((p) => (
           <polyline
@@ -287,7 +314,7 @@ function MapLayer<T>({
             {p.label && <title>{p.label}</title>}
           </polyline>
         ))}
-        {fogged.map((r) => <polygon key={r.id} className="gz-map__fog" points={r.points.join(" ")} fill={`url(#${fogId})`} />)}
+        {fogged.map((r) => <path key={r.id} className="gz-map__fog" d={roundedPolygonPath(r.points, r.radius)} fill={`url(#${fogId})`} />)}
       </svg>
       {(regions ?? []).filter((r) => layout.regionNames.has(r.id)).map((r) => {
         const [x, y] = r.labelAt ?? centroid(r.points);
