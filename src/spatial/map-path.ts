@@ -93,7 +93,7 @@ export const MAP_SHAPES = {
 } as const;
 
 /** The default corner radius of a region, in map units (MAP_REGION_RADIUS of the 2D component). */
-export const MAP_REGION_RADIUS = 24;
+export const MAP_REGION_RADIUS = 64;
 
 /**
  * The corners of a closed polygon rounded as the 2D component's roundedPolygonPath rounds them: per corner, where the

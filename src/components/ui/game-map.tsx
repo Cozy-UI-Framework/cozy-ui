@@ -54,12 +54,12 @@ export type MapRegion = {
   discovered?: boolean;
   /** Where to put the name. Default: the centre of the points. */
   labelAt?: MapPoint;
-  /** Corner radius in map units; each corner rounds by up to half its shorter side. 0 keeps sharp corners. Default 24. */
+  /** Corner radius in map units; each corner rounds by up to half its shorter side. 0 keeps sharp corners. Default 64. */
   radius?: number;
 };
 
 /** The default corner radius of a region, in map units. */
-export const MAP_REGION_RADIUS = 24;
+export const MAP_REGION_RADIUS = 64;
 
 /**
  * SVG path data of a closed polygon with rounded corners: each corner is cut back along both its sides by `radius`
