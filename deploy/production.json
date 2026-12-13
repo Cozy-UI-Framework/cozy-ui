@@ -39,15 +39,11 @@
     ],
     "workers": [
       {
-        "name": "goozz-ui-stats",
-        "source": "workers/site-stats (wrangler.toml)",
+        "name": "solo-engineer-stats",
+        "source": "0xtrou/solo.engineer packages/stats (src/products/goozz-ui.ts); deployed and checked there, not from this repo",
         "route": "framework.solo.engineer/goozz-ui/api/*",
         "zone_id": "04c8962c262cd2ceece2fea6271d8c69",
-        "secrets": [
-          "POSTHOG_PERSONAL_API_KEY (PostHog personal key, read-only scopes, project 233876)"
-        ],
-        "comment": "Public stats API of the docs (one business metric per endpoint, workers/site-stats/metrics.mjs); the homepage Community Quest reads /goozz-ui/api/stats. Only /goozz-ui/api/*: it must not grow back into the retired framework.solo.engineer/goozz-ui* catch-all.",
-        "deploy_command": "npx wrangler deploy -c workers/site-stats/wrangler.toml"
+        "comment": "Public stats API of the docs; the homepage Community Quest reads /goozz-ui/api/stats. Since 2026-12-13 it is one product of the single solo.engineer stats Worker; the goozz-ui-stats Worker (workers/site-stats) is retired, only workers/site-stats/catalogue.json stays here. Do not deploy a separate stats Worker. Only /goozz-ui/api/*: it must not grow back into the retired framework.solo.engineer/goozz-ui* catch-all."
       }
     ]
   },
