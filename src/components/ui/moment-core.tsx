@@ -6,8 +6,8 @@ import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
 
 export type MomentProps = { at?: number; scale?: number };
 
-/** Reads `(prefers-reduced-motion: reduce)`, live. Private: the moment hook is the only user. */
-function useReducedMotion(): boolean {
+/** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
+export function useReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   React.useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");

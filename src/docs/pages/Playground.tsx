@@ -1,8 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { blocks, demos } from "../content";
+import { blocks, demos, SPATIAL_DEMOS } from "../content";
 import { Link } from "../site/router";
-
-const SPATIAL_SLUGS = new Set(["pump-station"]);
 
 const EXTRA_PLAYGROUNDS = [
   {
@@ -26,8 +24,9 @@ const EXTRA_PLAYGROUNDS = [
 ];
 
 export function Playground() {
-  const spatialDemos = demos.filter((d) => SPATIAL_SLUGS.has(d.slug));
-  const gameDemos = demos.filter((d) => !SPATIAL_SLUGS.has(d.slug));
+  const spatialDemos = demos.filter((d) => SPATIAL_DEMOS.has(d.slug));
+  const gameDemos = demos.filter((d) => !SPATIAL_DEMOS.has(d.slug));
+  const motionDemos = gameDemos.filter((d) => d.slug === "parallax");
 
   return (
     <article>
@@ -74,9 +73,28 @@ export function Playground() {
         </Link>
       </div>
 
+      <h2 className="doc-h2" id="motion">Camera &amp; Parallax</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {motionDemos.map((d) => (
+          <Link
+            key={d.slug}
+            to={`/demos/${d.slug}`}
+            className="gz-card gz-card--interactive no-underline"
+            style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <strong className="text-base text-[var(--gz-text)]">{d.title}</strong>
+              <Badge variant="default">Camera</Badge>
+            </div>
+            <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">{d.description}</p>
+            <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Play →</span>
+          </Link>
+        ))}
+      </div>
+
       <h2 className="doc-h2" id="games">Playable Games</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {gameDemos.map((d) => (
+        {gameDemos.filter((d) => d.slug !== "parallax").map((d) => (
           <Link
             key={d.slug}
             to={`/demos/${d.slug}`}

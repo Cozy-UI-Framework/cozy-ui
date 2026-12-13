@@ -427,6 +427,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/parallax-scene",
+      "title": "Parallax Scene",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/parallax-layer",
+      "title": "Parallax Layer",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/paper-tear",
+      "title": "Paper Tear",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-button",
       "title": "Spatial Button",
       "group": "Components"
@@ -790,6 +805,26 @@
       "path": "/docs/components/spatial-camera-path",
       "title": "Spatial Camera Path",
       "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-parallax",
+      "title": "Spatial Parallax",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-paper-tear",
+      "title": "Spatial Paper Tear",
+      "group": "Components"
+    },
+    {
+      "path": "/demos/parallax",
+      "title": "Parallax (camera, depth and paper tear)",
+      "group": "Demos"
+    },
+    {
+      "path": "/demos/spatial-parallax",
+      "title": "Spatial Parallax (3D / VR / AR)",
+      "group": "Demos"
     },
     {
       "path": "/demos/pump-station",

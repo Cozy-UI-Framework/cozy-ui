@@ -286,6 +286,13 @@ export type { TreePaint } from "./prop-look";
 export { CAMERA, cameraAt, cameraFrame, cameraPortrait, cameraShake } from "./camera-state";
 export type { CameraKey, CameraPortrait, CameraShake, CameraShot } from "./camera-state";
 
+// The parallax camera: the 2D camera of src/lib/camera.ts (a copy, cam.ts) and its mapping into a diorama of real depth.
+export { STAGE, WIDE, camera, camMix, camAt, camLength, camKick, camShake, camFrame, handheld, layerView, layerStyle, tiltOf, tearEdge, tearClipPath, tearOutgoing, tearProgress, tearFade } from "./cam";
+export type { Cam, CamState, CamKey, CamKick, CamEase, TearDirection, TearOptions } from "./cam";
+export { PARALLAX, layerPlacement, parallaxRig } from "./parallax-state";
+export type { ParallaxRig, ParallaxOptions } from "./parallax-state";
+export { tearSheet, TEAR_EDGE, TEAR_SHEET } from "./paper-tear-state";
+
 // The components, one line per entry file in src/docs/entries and in the order of the docs.
 // spatial:components:start
 export * from "./components/spatial-button";
@@ -361,6 +368,8 @@ export * from "./components/spatial-order-board";
 export * from "./components/spatial-leaderboard";
 export * from "./components/spatial-tree";
 export * from "./components/spatial-camera-path";
+export * from "./components/spatial-parallax";
+export * from "./components/spatial-paper-tear";
 // spatial:components:end
 
 export { SpatialText, useSpatialMeasure } from "./text";
