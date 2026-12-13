@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Progress } from "@/components/ui/progress";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
-import { Mole } from "@/docs/art";
+import { Plate, art } from "@/docs/art/plate";
 
 /** Bop the Mole: tap the moles before they hide. 30 seconds a round. */
 
@@ -85,11 +85,12 @@ export default function BopTheMole() {
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && bop(i)}
               aria-label={out ? `Hole ${i + 1}: mole! Bop it` : `Hole ${i + 1}: empty`}
               className={cn("relative aspect-square overflow-hidden rounded-[22px] border-3 border-outline p-0", bopped === i && "gz-motion-shake")}
-              style={{ background: "radial-gradient(ellipse at 50% 78%, #3B2618 0 30%, #6E4A33 31% 40%, #8DB84A 41%)", boxShadow: "inset 0 4px 0 rgb(255 255 255 / .3), 0 5px 0 var(--gz-outline)", cursor: playing ? "pointer" : "default" }}
+              style={{ background: `center / cover url(${art("burrow")})`, boxShadow: "inset 0 4px 0 rgb(255 255 255 / .3), 0 5px 0 var(--gz-outline)", cursor: playing ? "pointer" : "default" }}
             >
-              <Mole
-                className="absolute bottom-[-6%] left-1/2 w-3/4 -translate-x-1/2"
-                style={{ translate: `0 ${out ? "0%" : "110%"}`, transition: "translate 180ms var(--gz-motion-ease-bounce)" }}
+              <Plate
+                name="mole"
+                className="absolute bottom-[4%] left-[14%] w-[72%]"
+                style={{ height: "auto", translate: `0 ${out ? "0%" : "130%"}`, transition: "translate 180ms var(--gz-motion-ease-bounce)" }}
               />
               {bopped === i && <span className="gz-motion-pop absolute left-1/2 top-2 -translate-x-1/2 gz-badge">+1</span>}
             </button>
