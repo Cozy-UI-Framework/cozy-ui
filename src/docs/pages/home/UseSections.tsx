@@ -96,9 +96,9 @@ function Use3d() {
   return (
     <UseBlock
       id="web-3d" eyebrow="3D" title="Controls you can press inside a 3D scene."
-      text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@0xtrou/cozy-ui/spatial</code>. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.</>}
+      text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@0xtrou/goozz-ui/spatial</code>. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.</>}
       action={<Button asChild variant="reward"><Link to="/demos/pump-station">Open the Pump Station</Link></Button>}
-      more={<p className="home-use__links"><Link to="/docs/spatial">Cozy Spatial docs</Link><Link to="/docs/installation#spatial">Install Spatial</Link></p>}
+      more={<p className="home-use__links"><Link to="/docs/spatial">Goozz Spatial docs</Link><Link to="/docs/installation#spatial">Install Spatial</Link></p>}
     >
       <LazyStage Stage={PumpStation} label="Start the 3D demo" />
     </UseBlock>

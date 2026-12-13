@@ -1,4 +1,4 @@
-// The kit's avatar with real depth (.cz-avatar in components.css, drawn in 2D by src/components/ui/avatar.tsx):
+// The kit's avatar with real depth (.gz-avatar in components.css, drawn in 2D by src/components/ui/avatar.tsx):
 // a round disc in a thick outline, standing on 4px of it, with the image fitted to the disc (SpatialImage, the
 // 2D img's object-fit: cover) and, until the image is there, the radial gem of the fallback and its initials.
 // Hovering it leans the disc 6deg back and stands it 2px taller, on the rule's own transition, tweened by the
@@ -15,19 +15,19 @@ import { AVATAR, AVATAR_FALLBACK, AVATAR_GLASS, AVATAR_HOVER, AVATAR_SIZE_RULE, 
 import { paintBackground } from "../gradient";
 import { SpatialInkContext, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialAvatarProps = {
   /** The picture in the disc, fitted as the 2D img is (object-fit: cover). Left out, or until it loads, the fallback shows. */
   src?: string;
-  /** The initials the fallback shows, in --cz-secondary-text (.cz-avatar__fallback's own text). */
+  /** The initials the fallback shows, in --gz-secondary-text (.gz-avatar__fallback's own text). */
   fallback?: string;
-  /** .cz-avatar--sm / --lg: 36px in a thin border, or 72px. Default is 48px in a thick one. */
+  /** .gz-avatar--sm / --lg: 36px in a thin border, or 72px. Default is 48px in a thick one. */
   size?: AvatarSize;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -38,7 +38,7 @@ export type SpatialAvatarProps = {
 };
 
 /**
- * 3D Cozy avatar, the .cz-avatar of the kit with real depth: a disc of --cz-accent in an outline, a picture or
+ * 3D Goozz avatar, the .gz-avatar of the kit with real depth: a disc of --gz-accent in an outline, a picture or
  * a pair of initials in it, and the tilt of :hover. Under Liquid Glass it keeps its colour and floats.
  */
 function SpatialAvatar({
@@ -52,11 +52,11 @@ function SpatialAvatar({
   box,
   lift = 0,
 }: SpatialAvatarProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const each = px(1);
   const glass = colors.isGlass;
-  // .cz-avatar: border var(--cz-border-thick) solid var(--cz-outline); the small one a thin one.
+  // .gz-avatar: border var(--gz-border-thick) solid var(--gz-outline); the small one a thin one.
   const border = tokens.border[AVATAR_SIZE_RULE[size].border];
   const disc = AVATAR.size[size];
   const radius = tokens.radius.full;
@@ -68,8 +68,8 @@ function SpatialAvatar({
   const height = sizeM[1] / each;
   const inner = width - 2 * border;
 
-  // .cz-avatar:hover: rotate: -6deg; translate: 0 -2px — the rule's transition (rotate and translate on
-  // --cz-motion-base with ease-bounce) is the tween the kit's tokens time.
+  // .gz-avatar:hover: rotate: -6deg; translate: 0 -2px — the rule's transition (rotate and translate on
+  // --gz-motion-base with ease-bounce) is the tween the kit's tokens time.
   const [hovered, setHovered] = React.useState(false);
   const turn = useSpatialTween(hovered ? AVATAR_HOVER.turn : 0, tokens.motion.base, tokens.motion.easeBounce);
   const rise = useSpatialTween(hovered ? AVATAR_HOVER.rise : 0, tokens.motion.base, tokens.motion.easeBounce);
@@ -85,7 +85,7 @@ function SpatialAvatar({
   // is there, and shows again when the image cannot be loaded.
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
-      // .cz-avatar { overflow: hidden }: the gem is cut to the round padding box, as the 2D one is.
+      // .gz-avatar { overflow: hidden }: the gem is cut to the round padding box, as the 2D one is.
       const wide = (width - 2 * border) * k;
       const tall = (height - 2 * border) * k;
       ctx.save();
@@ -109,7 +109,7 @@ function SpatialAvatar({
     <group position={at} rotation={rotation} scale={scale}>
       <group ref={lean}>
         {glass && (
-          // glass.css: box-shadow var(--cz-glass-rim), var(--cz-glass-float) — the rim is the surface's own,
+          // glass.css: box-shadow var(--gz-glass-rim), var(--gz-glass-float) — the rim is the surface's own,
           // the float is the glass token's shadow behind the disc.
           <SpatialCast size={sizeM} radius={radius} shadow={AVATAR_GLASS.float} />
         )}
@@ -119,13 +119,13 @@ function SpatialAvatar({
           material={material}
           finish="plain"
           relief={glass ? "flat" : "raised"}
-          // .cz-avatar: box-shadow 0 4px 0 var(--cz-outline) — the drop is the outline.
+          // .gz-avatar: box-shadow 0 4px 0 var(--gz-outline) — the drop is the outline.
           depth={AVATAR.drop}
           wall={colors.outline}
           band={0}
           border={border}
           radius={radius}
-          // glass.css keeps .cz-avatar's background: the disc is opaque, and carries no sheen layer.
+          // glass.css keeps .gz-avatar's background: the disc is opaque, and carries no sheen layer.
           fillAlpha={glass ? 1 : undefined}
           sheen={false}
           animate={false}

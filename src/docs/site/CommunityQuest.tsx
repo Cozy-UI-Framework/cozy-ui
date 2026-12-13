@@ -8,7 +8,7 @@ import { siteStats } from "../site-stats";
 import { countryFlag, hasStats, nextMilestone, questBadges, toSiteStats, VISITOR_MILESTONES, type SiteStats } from "./quest";
 import { withBase } from "./router";
 
-const SITE_URL = "https://framework.solo.engineer/cozy-ui/";
+const SITE_URL = "https://framework.solo.engineer/goozz-ui/";
 const BADGE_ICONS: Record<string, string> = {
   "first-steps": "🌱", village: "🏡", town: "🏘️", city: "🏙️", passport: "🛂", "world-tour": "🌍", regulars: "☕", "page-turner": "📖", collector: "🧺",
 };
@@ -84,14 +84,14 @@ function StatTile({ icon, label, value, children }: { icon: string; label: strin
 function invite() {
   const done = () => toast.success("Link copied", { description: "Thanks for bringing a friend to the village!" });
   if (navigator.share) {
-    navigator.share({ title: "Cozy UI", text: "Chunky, toy-like React components you can press, in 2D, 3D, VR and AR.", url: SITE_URL }).catch(() => {});
+    navigator.share({ title: "Goozz UI", text: "Chunky, toy-like React components you can press, in 2D, 3D, VR and AR.", url: SITE_URL }).catch(() => {});
     return;
   }
   navigator.clipboard?.writeText(SITE_URL).then(done, () => toast.error("Could not copy the link"));
 }
 
 /**
- * On the public docs host, swaps the build-time snapshot for the live numbers from the cozy-ui-stats Worker
+ * On the public docs host, swaps the build-time snapshot for the live numbers from the goozz-ui-stats Worker
  * (same origin, cached at the edge for 10 minutes). Anywhere else, or if the call fails, the snapshot stays.
  */
 function useLiveStats(initial: SiteStats) {
@@ -135,7 +135,7 @@ export function CommunityQuest({ stats: initial = siteStats }: { stats?: SiteSta
         <p className="home-kit__eyebrow">Community quest</p>
         <h2 id="quest" className="home-h2">Road to {fmt(goal.target)} explorers.</h2>
         <p className="home-p">
-          Cozy UI opened its doors on {fmtDate(stats.since!)}. Every visit moves the village forward and unlocks the next
+          Goozz UI opened its doors on {fmtDate(stats.since!)}. Every visit moves the village forward and unlocks the next
           badge. These are the docs' real numbers, bots left out.
         </p>
       </div>

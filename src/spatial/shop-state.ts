@@ -1,14 +1,14 @@
-// The arithmetic of the kit's shop (.cz-shop in components.css, glass.css; drawn in 2D by src/components/ui/shop.tsx): the
+// The arithmetic of the kit's shop (.gz-shop in components.css, glass.css; drawn in 2D by src/components/ui/shop.tsx): the
 // card grid (auto-fill over a card's width, gaps of 18px between rows and 12px across), a card's art (62% of its width, at
 // most 120px), its text stack (gap 4px), its foot (gap 6px), the buy button's state, and the strings the 2D file builds.
 // The pure parts of the 2D file (the state of an item, the words of its button) are copied and held to its source by
 // tests/spatial-shop.test.mjs.
 
-/** `.cz-shop__grid`: `repeat(auto-fill, minmax(min(var(--card, 168px), 100%), 1fr))`, `gap: 18px 12px`. */
+/** `.gz-shop__grid`: `repeat(auto-fill, minmax(min(var(--card, 168px), 100%), 1fr))`, `gap: 18px 12px`. */
 export const SHOP_GRID = { cardSize: 168, rowGap: 18, colGap: 12 } as const;
-/** `.cz-shop__art`: width 62%, max-width 120px; a pack's art 70% and at most 132px. */
+/** `.gz-shop__art`: width 62%, max-width 120px; a pack's art 70% and at most 132px. */
 export const SHOP_ART = { share: 0.62, max: 120, packShare: 0.7, packMax: 132 } as const;
-/** `.cz-shop__text` gap 4px; `.cz-shop__foot` gap 6px. */
+/** `.gz-shop__text` gap 4px; `.gz-shop__foot` gap 6px. */
 export const SHOP_GAP = { text: 4, foot: 6 } as const;
 /** The 2D strings, as the 2D file gives them. */
 export const SHOP_LABELS = {

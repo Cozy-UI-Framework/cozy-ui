@@ -1,12 +1,12 @@
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
-import { spatialAccent, type CozySpatialMaterial, type SpatialAccent } from "../material";
+import { spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { SpatialDimContext } from "../materials";
 import { fitText } from "../layout";
 import { SpatialSurface } from "../surface";
 import { SpatialText, useSpatialMeasure, type SpatialTextAnchor } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { paintLamp } from "../paint";
 
 export type SpatialLabelFacing = "camera" | "fixed";
@@ -16,7 +16,7 @@ export type SpatialLabelProps = {
   text: string;
   subtitle?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   facing?: SpatialLabelFacing;
@@ -29,7 +29,7 @@ export type SpatialLabelProps = {
   onSelect?: () => void;
 };
 
-/** .cz-status__lamp is 12px wide; the pill keeps --cz-space-2 between the lamp and its label (.cz-status). */
+/** .gz-status__lamp is 12px wide; the pill keeps --gz-space-2 between the lamp and its label (.gz-status). */
 const LAMP = { size: 12 } as const;
 /** Opacity a faded label keeps when something stands in front of it. */
 const FADED = 0.22;
@@ -42,7 +42,7 @@ function anchor(x: number, y: number, width: number, height: number): SpatialTex
 }
 
 /**
- * 3D Cozy anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
+ * 3D Goozz anchor label: a real pill (tactile plastic or Liquid Glass) with a status dot, a line of text and an
  * optional second line. It faces the camera or a fixed angle, and hides or fades behind scene geometry.
  */
 function SpatialLabel({
@@ -59,7 +59,7 @@ function SpatialLabel({
   height,
   onSelect,
 }: SpatialLabelProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px } = theme;
   const measure = useSpatialMeasure();
   const { camera, scene } = useThree();
@@ -75,7 +75,7 @@ function SpatialLabel({
   const resolvedHeight = height ?? (subtitle ? 0.2 : 0.15);
   const accent = spatialAccent(colors, tone);
 
-  // Layout in design px, as .cz-status--pill: 12px in from each end, the lamp, 8px, then the label, which has
+  // Layout in design px, as .gz-status--pill: 12px in from each end, the lamp, 8px, then the label, which has
   // the width left to it; the pill keeps 4px above and below its content.
   const padX = tokens.space["3"];
   const dot = LAMP.size;

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
 
 /* Shared money pieces for the economy components (CurrencyBar, Shop,
-   PurchaseDialog): currencies, prices, a wallet and a price tag. Cozy UI
+   PurchaseDialog): currencies, prices, a wallet and a price tag. Goozz UI
    only draws the store. Charging real money stays in your game: call your
    payment provider (App Store / Google Play in-app purchase, Stripe on the
    web) from the events these components emit. */
@@ -28,14 +28,14 @@ export type Price = CurrencyPrice | RealPrice | "free";
 
 const coinIcon = (
   <svg viewBox="0 0 32 32" aria-hidden>
-    <circle cx="16" cy="16" r="12.5" fill="#F2C14E" stroke="var(--cz-outline)" strokeWidth="2.6" />
+    <circle cx="16" cy="16" r="12.5" fill="#F2C14E" stroke="var(--gz-outline)" strokeWidth="2.6" />
     <circle cx="16" cy="16" r="7.5" fill="none" stroke="#D49A2A" strokeWidth="2.4" />
     <path d="M10 11a8 8 0 0 1 6-3" fill="none" stroke="#FFF3C4" strokeWidth="2.2" strokeLinecap="round" />
   </svg>
 );
 const gemIcon = (
   <svg viewBox="0 0 32 32" aria-hidden>
-    <path d="M9 6h14l6 8-13 13L3 14Z" fill="#7FC4E0" stroke="var(--cz-outline)" strokeWidth="2.6" strokeLinejoin="round" />
+    <path d="M9 6h14l6 8-13 13L3 14Z" fill="#7FC4E0" stroke="var(--gz-outline)" strokeWidth="2.6" strokeLinejoin="round" />
     <path d="M3 14h26M12 6l4 21 4-21" fill="none" stroke="#4F97C7" strokeWidth="1.8" strokeLinejoin="round" />
     <path d="M10 9l-2.5 3.5" stroke="#E6F6FC" strokeWidth="2" strokeLinecap="round" />
   </svg>
@@ -96,17 +96,17 @@ function PriceTag({ price, currencies = DEFAULT_CURRENCIES, wallet, size = "md",
   const short = wallet !== undefined && !canAfford(price, wallet);
   const cur = isCurrencyPrice(price) ? currencies[price.currency] : undefined;
   return (
-    <span data-slot="price-tag" data-size={size} data-short={short || undefined} className={cn("cz-price", className)} aria-label={`${priceLabel(price, currencies)}${short ? ", not enough" : ""}`} {...props}>
-      {price === "free" ? <span className="cz-price__amount">{freeLabel}</span> : isRealPrice(price) ? (
+    <span data-slot="price-tag" data-size={size} data-short={short || undefined} className={cn("gz-price", className)} aria-label={`${priceLabel(price, currencies)}${short ? ", not enough" : ""}`} {...props}>
+      {price === "free" ? <span className="gz-price__amount">{freeLabel}</span> : isRealPrice(price) ? (
         <>
-          {price.was != null && <s className="cz-price__was">{price.was}</s>}
-          <span className="cz-price__amount">{price.real}</span>
+          {price.was != null && <s className="gz-price__was">{price.was}</s>}
+          <span className="gz-price__amount">{price.real}</span>
         </>
       ) : (
         <>
-          <span className="cz-price__icon" style={cur?.color ? ({ "--cur": cur.color } as React.CSSProperties) : undefined}><GameIcon icon={cur?.icon} alt="" /></span>
-          {price.was != null && <s className="cz-price__was">{formatAmount(price.was)}</s>}
-          <span className="cz-price__amount">{formatAmount(price.amount)}</span>
+          <span className="gz-price__icon" style={cur?.color ? ({ "--cur": cur.color } as React.CSSProperties) : undefined}><GameIcon icon={cur?.icon} alt="" /></span>
+          {price.was != null && <s className="gz-price__was">{formatAmount(price.was)}</s>}
+          <span className="gz-price__amount">{formatAmount(price.amount)}</span>
         </>
       )}
     </span>

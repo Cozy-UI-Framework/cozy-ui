@@ -1,6 +1,6 @@
 import * as React from "react";
-import { SpatialCharacterInfo, useCozySpatialTheme, type SpatialCharacterAction } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialCharacterInfo, useGoozzSpatialTheme, type SpatialCharacterAction } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MeasuredBoard, MEASURED_STAND } from "@/docs/spatial/stage-measure";
 import { Grain, Pumpkin } from "@/docs/art";
@@ -62,7 +62,7 @@ const FRAME = fitStage(ROW.width, ROW.height, { centre: MEASURED_STAND, distance
 export default function SpatialCharacterInfoDemo() {
   const [picked, setPicked] = React.useState<string | null>("head");
   const [log, setLog] = React.useState("Press an equipment slot of Mai's sheet.");
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const pick = (slot: { id: string; label: string }) => {
     setPicked(slot.id);
     setLog(`${slot.label} picked.`);
@@ -74,9 +74,9 @@ export default function SpatialCharacterInfoDemo() {
   ];
   return (
     <SpatialDemoFrame status={log} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       {/* The two sheets stand in a row by the stage rule, for what they draw. Mai's is the sheet of the 2D demo:
-          its slots pressable, the chosen one in the ring of --cz-reward, and the demo's two actions under it. Bình's
+          its slots pressable, the chosen one in the ring of --gz-reward, and the demo's two actions under it. Bình's
           is the compact sheet of the HUD — portrait, name, level, xp and the bars, no status, description,
           attributes or equipment, as the 2D compact renders none. */}
       <MeasuredBoard distance={CAMERA.distance} gap={tokens.space["6"]}>

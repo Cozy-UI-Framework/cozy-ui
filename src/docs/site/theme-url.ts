@@ -33,8 +33,8 @@ export function themeSearch(search: string, s: ThemeState): string {
 export function themeBootScript(palettes: string[], materials: string[]): string {
   return `try{var q=new URLSearchParams(location.search),P=${JSON.stringify(palettes)},M=${JSON.stringify(materials)},`
     + `p=(q.get("palette")||"").toLowerCase(),m=(q.get("material")||"").toLowerCase();`
-    + `if(P.indexOf(p)<0&&p!=="auto")p=localStorage.getItem("cz-palette");`
-    + `if(M.indexOf(m)<0&&m!=="plastic")m=localStorage.getItem("cz-material");`
+    + `if(P.indexOf(p)<0&&p!=="auto")p=localStorage.getItem("gz-palette");`
+    + `if(M.indexOf(m)<0&&m!=="plastic")m=localStorage.getItem("gz-material");`
     + `if(p&&p!=="auto"&&P.indexOf(p)>=0)document.documentElement.setAttribute("data-palette",p);`
     + `if(m&&M.indexOf(m)>=0)document.documentElement.setAttribute("data-material",m)}catch(e){}`;
 }

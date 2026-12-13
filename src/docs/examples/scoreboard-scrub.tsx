@@ -1,10 +1,10 @@
 import { Scoreboard } from "@/components/ui/scoreboard";
-import { useCozyTime } from "@/components/ui/cozy-frame";
+import { useGoozzTime } from "@/components/ui/goozz-frame";
 import { ScrubStage } from "./moment-stage";
 
 /* Sun scores at 1.0 s and Moon at 2.0 s. Each change time is passed as changedAt. */
 function Board() {
-  const t = useCozyTime();
+  const t = useGoozzTime();
   return (
     <Scoreboard
       home={{ name: "Sun", score: t >= 1 ? 1 : 0, changedAt: t >= 1 ? 1.0 : undefined }}

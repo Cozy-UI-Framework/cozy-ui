@@ -8,12 +8,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme"
+    "goozz-ui/goozz-ui/goozz-theme"
   ],
   "files": [
     {
       "path": "src/components/ui/popover.tsx",
-      "content": "import * as React from \"react\";\nimport { Popover as PopoverPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Popover(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {\n  return <PopoverPrimitive.Root data-slot=\"popover\" {...props} />;\n}\nfunction PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {\n  return <PopoverPrimitive.Trigger data-slot=\"popover-trigger\" {...props} />;\n}\nfunction PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {\n  return <PopoverPrimitive.Anchor data-slot=\"popover-anchor\" {...props} />;\n}\nfunction PopoverContent({ className, align = \"center\", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content data-slot=\"popover-content\" align={align} sideOffset={sideOffset} className={cn(\"cz-popover\", className)} {...props}>\n        {children}\n        <PopoverPrimitive.Arrow className=\"cz-popover__arrow\" width={16} height={8} />\n      </PopoverPrimitive.Content>\n    </PopoverPrimitive.Portal>\n  );\n}\n\nexport { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };\n",
+      "content": "import * as React from \"react\";\nimport { Popover as PopoverPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Popover(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {\n  return <PopoverPrimitive.Root data-slot=\"popover\" {...props} />;\n}\nfunction PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {\n  return <PopoverPrimitive.Trigger data-slot=\"popover-trigger\" {...props} />;\n}\nfunction PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {\n  return <PopoverPrimitive.Anchor data-slot=\"popover-anchor\" {...props} />;\n}\nfunction PopoverContent({ className, align = \"center\", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Content data-slot=\"popover-content\" align={align} sideOffset={sideOffset} className={cn(\"gz-popover\", className)} {...props}>\n        {children}\n        <PopoverPrimitive.Arrow className=\"gz-popover__arrow\" width={16} height={8} />\n      </PopoverPrimitive.Content>\n    </PopoverPrimitive.Portal>\n  );\n}\n\nexport { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };\n",
       "type": "registry:ui"
     }
   ],

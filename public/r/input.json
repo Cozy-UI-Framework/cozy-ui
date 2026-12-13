@@ -6,12 +6,12 @@
   "dependencies": [],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme"
+    "goozz-ui/goozz-ui/goozz-theme"
   ],
   "files": [
     {
       "path": "src/components/ui/input.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Input({ className, type, ...props }: React.ComponentProps<\"input\">) {\n  return <input type={type} data-slot=\"input\" className={cn(\"cz-input\", className)} {...props} />;\n}\n\nexport { Input };\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Input({ className, type, ...props }: React.ComponentProps<\"input\">) {\n  return <input type={type} data-slot=\"input\" className={cn(\"gz-input\", className)} {...props} />;\n}\n\nexport { Input };\n",
       "type": "registry:ui"
     }
   ],

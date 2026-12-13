@@ -4,8 +4,8 @@
 // The prompt is short on purpose. It names what the user chose and leaves the discovery to the agent, which reads
 // llms.txt. The detailed install procedure lives in AGENT_PROCEDURE, which prerender writes into llms.txt (and so into
 // the MCP data). Copies of the default prompt (everything ticked) are generated, never edited by hand:
-//   README.md and packages/cozy-ui/README.md   pnpm agent-prompt
-//   llms.txt, llms-full.txt, packages/cozy-ui-mcp/data.json   scripts/prerender.mjs (pnpm build)
+//   README.md and packages/goozz-ui/README.md   pnpm agent-prompt
+//   llms.txt, llms-full.txt, packages/goozz-ui-mcp/data.json   scripts/prerender.mjs (pnpm build)
 //   the docs pages and the landing configurator   import this module
 // tests/agent-prompt.test.mjs fails when a copy drifts.
 
@@ -51,7 +51,7 @@ function group<T extends keyof typeof AGENT_LABELS>(title: string, all: readonly
 export function buildAgentPrompt(selection: Partial<AgentSelection> = {}): string {
   const s: AgentSelection = { ...DEFAULT_AGENT_SELECTION, ...selection };
   return [
-    "Install Cozy UI in this project, then start working with it. Read https://framework.solo.engineer/cozy-ui/llms.txt first: it has the install procedure, the components, the materials and the palettes.",
+    "Install Goozz UI in this project, then start working with it. Read https://framework.solo.engineer/goozz-ui/llms.txt first: it has the install procedure, the components, the materials and the palettes.",
     "",
     "What I chose:",
     "- " + group("Surfaces", AGENT_SURFACES, s.surfaces, "Do not use", "none chosen. Install the core only and ask me which surface to build."),
@@ -62,10 +62,10 @@ export function buildAgentPrompt(selection: Partial<AgentSelection> = {}): strin
     "You detect the stack, the package manager, the install path (npm package, shadcn registry or CSS only), whether this is a new or an existing project, and whether it is a monorepo.",
     "",
     "Rules:",
-    "1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Cozy UI with data-material on the section that uses it.",
+    "1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.",
     "2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.",
     "3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.",
-    "Cozy UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.",
+    "Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.",
   ].join("\n");
 }
 
@@ -85,46 +85,46 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
 2. Pick exactly one path and say which and why. If React is older than 18, stop and tell the user.
    - A. shadcn registry: components.json exists AND Tailwind CSS v4 is used. The source is copied into the repo.
    - B. npm package: React 18 or 19, every other React case (no Tailwind, Tailwind v3, or no components.json).
-   - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Cozy Spatial (3D / VR / AR) needs React, so use A or B for it.
+   - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Goozz Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button (Cozy UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @0xtrou/cozy-ui (it ships the Cozy Paper font files). More components: npx shadcn@latest add Cozy-UI-Framework/cozy-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
-   - B. Install @0xtrou/cozy-ui. For 3D / VR / AR also install the optional peers of @0xtrou/cozy-ui/spatial: three, @react-three/fiber and @react-three/xr.
+   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @0xtrou/goozz-ui (it ships the Goozz Paper font files). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - B. Install @0xtrou/goozz-ui. For 3D / VR / AR also install the optional peers of @0xtrou/goozz-ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
-       @import "@0xtrou/cozy-ui/fonts.css";
-       @import "<relative path to the cozy.css the CLI wrote, usually styles/cozy.css>";
-     New project: after the shadcn theme variables. Existing project: with the file's other @import lines at the top (CSS needs @import first), so the app's own :root variables come later and keep their values; cozy.css also defines shadcn-style variables such as --background and --primary, so check the existing screens afterwards.
+       @import "@0xtrou/goozz-ui/fonts.css";
+       @import "<relative path to the goozz.css the CLI wrote, usually styles/goozz.css>";
+     New project: after the shadcn theme variables. Existing project: with the file's other @import lines at the top (CSS needs @import first), so the app's own :root variables come later and keep their values; goozz.css also defines shadcn-style variables such as --background and --primary, so check the existing screens afterwards.
    - B. In the root entry file (Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Vite: src/main.tsx; Remix / React Router: app/root.tsx):
-       import "@0xtrou/cozy-ui/fonts.css";
-       import "@0xtrou/cozy-ui/styles.css";
-     If Tailwind CSS v4 is used, import "@0xtrou/cozy-ui/cozy.css" instead of "@0xtrou/cozy-ui/styles.css", so utilities are not shipped twice. styles.css also sets a zero-specificity baseline on body (margin, background, colour, font): the app's own body rules win, but check that an existing page does not shift. cozy.css sets nothing on body.
+       import "@0xtrou/goozz-ui/fonts.css";
+       import "@0xtrou/goozz-ui/styles.css";
+     If Tailwind CSS v4 is used, import "@0xtrou/goozz-ui/goozz.css" instead of "@0xtrou/goozz-ui/styles.css", so utilities are not shipped twice. styles.css also sets a zero-specificity baseline on body (margin, background, colour, font): the app's own body rules win, but check that an existing page does not shift. goozz.css sets nothing on body.
    - C. In the <head> of the main HTML template:
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />
-       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />
+       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />
+       <link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />
    New project (the kit owns the page): give the page the kit's background and type in the global CSS:
-       body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }
-   Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Cozy UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
+       body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }
+   Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Goozz UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
    - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. A page can mix them by section.
    - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
-   - Glass is clear, so put it over a colourful background: add class cz-glass-backdrop to the section if there is none.
-   - Paper is a CSS skin, included in cozy.css (paths A and C). On path B with styles.css, also import "@0xtrou/cozy-ui/paper.css". The drawn-on painter (usePaperPencil from "@0xtrou/cozy-ui/paper", npm package only) is optional: skip it unless the user asks.
+   - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
+   - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@0xtrou/goozz-ui/paper.css". The drawn-on painter (usePaperPencil from "@0xtrou/goozz-ui/paper", npm package only) is optional: skip it unless the user asks.
 
 6. Verify with one sample. Add one button to a page (in an existing project, inside the wrapper):
    - A. import { Button } from "@/components/ui/button" (use the "ui" alias from components.json), then <Button variant="reward">Harvest</Button>
-   - B. import { Button } from "@0xtrou/cozy-ui", then <Button variant="reward">Harvest</Button>
-   - C. <button class="cz-button cz-button--reward">Harvest</button>
-   If the app uses toast: mount <Toaster /> once at the root (B: import { Toaster, toast } from "@0xtrou/cozy-ui"; A: run npx shadcn@latest add Cozy-UI-Framework/cozy-ui/sonner, then import { Toaster } from "@/components/ui/sonner" and toast from "sonner").
-   If the app uses Tooltip: wrap the root in <TooltipProvider> (B: from "@0xtrou/cozy-ui"; A: from "@/components/ui/tooltip").
-   UI sound (only if the user chose it): wrap the app, or just the screen that uses Cozy UI, in <CozySoundProvider> once (B: import { CozySoundProvider } from "@0xtrou/cozy-ui"; A: from "@/components/ui/sound", which button already installed). Controls inside it play their cues; outside it they stay silent. Pass muted or defaultMuted to start muted, and sound={false} on a control to silence it.
-   Server components (Next.js App Router only; skip this on every other framework): check before you add any "use client". B: open node_modules/@0xtrou/cozy-ui/dist/components/ui/button.js; if it starts with "use client", importing from the package in a server file works. A: check the top of the copied components/ui/button.tsx; if it has no "use client", import the copied components, the providers (Toaster, TooltipProvider, CozySoundProvider) and anything with state or handlers only from a file that starts with "use client". Name the files you marked.
+   - B. import { Button } from "@0xtrou/goozz-ui", then <Button variant="reward">Harvest</Button>
+   - C. <button class="gz-button gz-button--reward">Harvest</button>
+   If the app uses toast: mount <Toaster /> once at the root (B: import { Toaster, toast } from "@0xtrou/goozz-ui"; A: run npx shadcn@latest add goozz-ui/goozz-ui/sonner, then import { Toaster } from "@/components/ui/sonner" and toast from "sonner").
+   If the app uses Tooltip: wrap the root in <TooltipProvider> (B: from "@0xtrou/goozz-ui"; A: from "@/components/ui/tooltip").
+   UI sound (only if the user chose it): wrap the app, or just the screen that uses Goozz UI, in <GoozzSoundProvider> once (B: import { GoozzSoundProvider } from "@0xtrou/goozz-ui"; A: from "@/components/ui/sound", which button already installed). Controls inside it play their cues; outside it they stay silent. Pass muted or defaultMuted to start muted, and sound={false} on a control to silence it.
+   Server components (Next.js App Router only; skip this on every other framework): check before you add any "use client". B: open node_modules/@0xtrou/goozz-ui/dist/components/ui/button.js; if it starts with "use client", importing from the package in a server file works. A: check the top of the copied components/ui/button.tsx; if it has no "use client", import the copied components, the providers (Toaster, TooltipProvider, GoozzSoundProvider) and anything with state or handlers only from a file that starts with "use client". Name the files you marked.
 
 7. Run the same "build", "test" and type check scripts as in the baseline (step 1), only those that exist. Compare with the baseline: report a failure as caused by this install only if it is new; list failures that were already there as pre-existing, and do not fix them. Fix any new error you caused.
 
 8. Report the path you chose, every file you changed, the baseline versus after results of each script, and anything you skipped. Then, if the user chose the MCP server, set it up so you can look up components and props from the real docs:
-   Claude Code: claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp
-   Cursor, VS Code, Claude Desktop (mcpServers config): "cozy-ui": { "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }`;
+   Claude Code: claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp
+   Cursor, VS Code, Claude Desktop (mcpServers config): "goozz-ui": { "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }`;

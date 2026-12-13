@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialSeasonCalendar, type SpatialCalendarEvent } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Lantern, Teapot } from "../art/game";
@@ -20,7 +20,7 @@ export default function SpatialSeasonCalendarDemo() {
   const [status, setStatus] = React.useState("Press a day to see what is on it");
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <MeasuredBoard distance={1.5}>
       <SpatialSeasonCalendar
         id="demo-season-calendar"

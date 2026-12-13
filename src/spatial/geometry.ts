@@ -1,4 +1,4 @@
-// Paths for Cozy Spatial faces on a canvas, in the same place the 3D shapes of shapes.ts put them, so what a
+// Paths for Goozz Spatial faces on a canvas, in the same place the 3D shapes of shapes.ts put them, so what a
 // face paints lines up with what it extrudes. Dependency-free: a canvas is asked for only when a path is traced,
 // and the PR workflow runs the tests without node_modules.
 

@@ -1,4 +1,4 @@
-// The kit's leaderboard with real depth (.cz-ranks in components.css, glass.css, drawn in 2D by
+// The kit's leaderboard with real depth (.gz-ranks in components.css, glass.css, drawn in 2D by
 // src/components/ui/leaderboard.tsx): a podium for the first three (second, first, third from left to right), the rows
 // for the rest, each with its rank, its avatar or initial, its name and subtitle, its rank change and its score, period
 // tabs over it, skeleton rows while it loads, and a load-more button. A row, and a podium step, is a button when the app
@@ -10,14 +10,14 @@ import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialTabs, SpatialTabsTrigger } from "./spatial-tabs";
 import { SpatialButton } from "./spatial-button";
 import { LEADERBOARD_LABELS, LEADERBOARD_ROW, deltaMark, deltaText, initialOf, podiumOrder, rowText, splitRanks, type LeaderboardSpatialLabels } from "../leaderboard-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One place on the board, as the 2D LeaderboardEntry is. */
 export type SpatialLeaderboardEntry<T = unknown> = {
@@ -65,7 +65,7 @@ export type SpatialLeaderboardProps<T = unknown> = {
   title?: string;
   /** Override built-in text for translation. */
   labels?: Partial<LeaderboardSpatialLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -117,7 +117,7 @@ function SpatialLeaderboard<T = unknown>({
   box,
   lift = 0,
 }: SpatialLeaderboardProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: LeaderboardSpatialLabels = { ...LEADERBOARD_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -193,7 +193,7 @@ function SpatialLeaderboard<T = unknown>({
 }
 
 /** The period tabs in the board's frame at their box. */
-function TabsRow({ id, periods, active, onChoose, label, box, material }: { id: string; periods: { id: string; label: string }[]; active: string; onChoose: (id: string) => void; label: string; box: SpatialBox; material?: CozySpatialMaterial }) {
+function TabsRow({ id, periods, active, onChoose, label, box, material }: { id: string; periods: { id: string; label: string }[]; active: string; onChoose: (id: string) => void; label: string; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
@@ -211,7 +211,7 @@ function StepAt<T>({ id, label: _label, box, e, mine, you, format, onSelect }: {
   const item = useSpatialGroup(`${id}-item`, rowText({ rank: e.rank, name: e.name }, format(e.score), LEADERBOARD_LABELS), "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: e.name, onPress: onSelect ?? (() => undefined) });
   if (!frame) return null;
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   return (
     <SpatialGroupContext.Provider value={item}>
       <group position={frame.place(box)}>
@@ -244,7 +244,7 @@ function RowAt<T>({ id, e, mine, you, format, box, onSelect, labels }: { id: str
 
 /** The row's own frame: its surface and what stands on it. */
 function RowFaceFrame<T>({ id, label: _label, e, mine, you, format, width, height, labels, handlers, focus }: { id: string; label: string; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; width: number; height: number; labels: LeaderboardSpatialLabels; handlers?: unknown; focus: boolean }) {
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const scoreText = format(e.score);
   const scoreW = measure(scoreText, "label").width;
@@ -272,7 +272,7 @@ function RowFaceFrame<T>({ id, label: _label, e, mine, you, format, width, heigh
 /** A skeleton row: a sunken block where the row will be. */
 function SkeletonAt({ box }: { box: SpatialBox }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>

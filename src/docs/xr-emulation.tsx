@@ -1,18 +1,18 @@
 // Docs only. Lets every Spatial demo be tried in VR and AR on a desktop: when the browser has no real WebXR for a
-// mode, "Enter WebXR VR/AR" enters an emulated Meta Quest 3 (@0xtrou/cozy-ui-xr-emulator, built on IWER).
+// mode, "Enter WebXR VR/AR" enters an emulated Meta Quest 3 (@0xtrou/goozz-ui-xr-emulator, built on IWER).
 //
 // Lazy: the package is imported only when a session is entered (or the switch is turned on) with emulation on,
 // never on page load. Install order: @react-three/xr reads navigator.xr when a session is requested, not when its
-// store is created, so installing right before the request is early enough; useCozyXR needs no change. The package
+// store is created, so installing right before the request is early enough; useGoozzXR needs no change. The package
 // installs with forceInstall, so it replaces a desktop Chromium's own navigator.xr, and uninstall puts that back.
-// ?xr=emulate (xr-flag.ts) installs it before the page mounts and starts the switch on. The kit (@0xtrou/cozy-ui) never imports this file (tests/xr-emulator.test.mjs).
+// ?xr=emulate (xr-flag.ts) installs it before the page mounts and starts the switch on. The kit (@0xtrou/goozz-ui) never imports this file (tests/xr-emulator.test.mjs).
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import type { XREmulatorHandle } from "@0xtrou/cozy-ui-xr-emulator";
+import type { XREmulatorHandle } from "@0xtrou/goozz-ui-xr-emulator";
 
 export type XrMode = "immersive-vr" | "immersive-ar";
 
@@ -88,7 +88,7 @@ export function installEmulator(): Promise<void> {
     set({ loading: true, error: null });
     try {
       await detectNative();
-      const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
+      const { installXREmulator } = await import("@0xtrou/goozz-ui-xr-emulator");
       handle = installXREmulator();
       await installDevUI(handle);
       set({ installed: true });
@@ -113,7 +113,7 @@ export function uninstallEmulator(): void {
 /** ?xr=emulate: install before React mounts and keep the handle, so the switch starts on and can turn it off. */
 export async function installDocsEmulatorFromFlag(): Promise<void> {
   await detectNative();
-  const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
+  const { installXREmulator } = await import("@0xtrou/goozz-ui-xr-emulator");
   const h = installXREmulator();
   await installDevUI(h);
   adoptInstalled(h);
@@ -191,7 +191,7 @@ export function EmulatedQuestSwitch({ emulation, sessionMode, onExit }: { emulat
       : "Using this browser's own WebXR.";
   return (
     <div className="flex flex-wrap items-center gap-2" data-slot="xr-emulation">
-      <label className="flex items-center gap-2 text-xs font-semibold text-[var(--cz-text)]">
+      <label className="flex items-center gap-2 text-xs font-semibold text-[var(--gz-text)]">
         <Switch
           data-slot="xr-emulation-switch"
           checked={on}
@@ -202,7 +202,7 @@ export function EmulatedQuestSwitch({ emulation, sessionMode, onExit }: { emulat
         Emulated Quest 3
       </label>
       {sessionMode !== "none" && s.installed && <EmulatedSessionBar mode={sessionMode} onExit={onExit} controls={s.controls} />}
-      <span id={hintId} className={`text-xs ${s.error ? "font-semibold text-[var(--cz-text)]" : "text-[var(--cz-text-muted)]"}`} role={s.error ? "alert" : undefined}>
+      <span id={hintId} className={`text-xs ${s.error ? "font-semibold text-[var(--gz-text)]" : "text-[var(--gz-text-muted)]"}`} role={s.error ? "alert" : undefined}>
         {hint}
       </span>
     </div>
@@ -230,7 +230,7 @@ function EmulatedSessionBar({ mode, onExit, controls }: { mode: XrMode; onExit: 
     <div
       data-slot="xr-emulated-bar"
       role="status"
-      className="fixed bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 text-[var(--cz-text)] shadow-md"
+      className="fixed bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 text-[var(--gz-text)] shadow-md"
     >
       <Badge variant="info" data-slot="xr-emulated-badge">Emulated Quest 3 {label} session</Badge>
       {handle?.device.devui && (
@@ -247,7 +247,7 @@ function EmulatedSessionBar({ mode, onExit, controls }: { mode: XrMode; onExit: 
       <Button size="sm" variant="destructive" autoFocus onClick={() => void exit.current()}>
         Exit {label} session
       </Button>
-      <span className="text-xs text-[var(--cz-text-muted)]">or press Esc</span>
+      <span className="text-xs text-[var(--gz-text-muted)]">or press Esc</span>
     </div>,
     document.body,
   );

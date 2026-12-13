@@ -1,4 +1,4 @@
-// The kit's growth timer with real depth (.cz-timer in components.css, glass.css, drawn in 2D by
+// The kit's growth timer with real depth (.gz-timer in components.css, glass.css, drawn in 2D by
 // src/components/ui/growth-timer.tsx): a countdown for crops, crafting and building, in three shapes. The ring is a round
 // dial with its countdown arc, the time in its centre (or "Ready!" when done); the bar is a progress track with the time
 // on its head; the chip is one pill with a mini ring, the label and the time. Each can offer a paid speed-up: a button
@@ -20,10 +20,10 @@ import {
   type GrowthTimerSpatialSize, type GrowthTimerSpatialVariant,
 } from "../growth-timer-state";
 import { TimerDial } from "../growth-timer-parts";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 
 /** Every built-in string. `{time}` and `{cost}` are replaced. The keys of the 2D GrowthTimerLabels. */
@@ -70,7 +70,7 @@ export type SpatialGrowthTimerProps = {
   /** Override built-in text for translation. */
   labels?: Partial<SpatialGrowthTimerLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -81,7 +81,7 @@ export type SpatialGrowthTimerProps = {
 };
 
 /** A dial of the timer at a point of the frame it stands in (its centre), as a child of the timer's face. */
-function DialAt({ side, x, y, fraction, done, paused, material }: { side: number; x: number; y: number; fraction: number; done: boolean; paused: boolean; material?: CozySpatialMaterial }) {
+function DialAt({ side, x, y, fraction, done, paused, material }: { side: number; x: number; y: number; fraction: number; done: boolean; paused: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
@@ -93,7 +93,7 @@ function DialAt({ side, x, y, fraction, done, paused, material }: { side: number
 
 /** The speed-up button, and its price beside it, in the frame of the timer's face. */
 function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box, material }: {
-  id: string; label: string; disabled: boolean; onPress: () => void; price: CurrencyPrice; currencies: Record<string, Currency>; wallet?: Wallet; box: SpatialBox; material?: CozySpatialMaterial;
+  id: string; label: string; disabled: boolean; onPress: () => void; price: CurrencyPrice; currencies: Record<string, Currency>; wallet?: Wallet; box: SpatialBox; material?: GoozzSpatialMaterial;
 }) {
   return (
     <>
@@ -104,7 +104,7 @@ function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box
 }
 
 /**
- * 3D Cozy growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
+ * 3D Goozz growth timer: a countdown in a ring, a bar or a chip, with its paid speed-up.
  */
 function SpatialGrowthTimer({
   id,
@@ -130,7 +130,7 @@ function SpatialGrowthTimer({
   box,
   lift = 0,
 }: SpatialGrowthTimerProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const generated = React.useId();

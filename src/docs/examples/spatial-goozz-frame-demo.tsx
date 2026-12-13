@@ -1,11 +1,11 @@
 import * as React from "react";
-import { SpatialCozyFrame, SpatialCutIn, SpatialSlider } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialGoozzFrame, SpatialCutIn, SpatialSlider } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The slider counts hundredths of a second: 0 to 2 s. */
 const HUNDREDTHS = 200;
 
-export default function SpatialCozyFrameDemo() {
+export default function SpatialGoozzFrameDemo() {
   const [time, setTime] = React.useState(0.5);
   return (
     <SpatialDemoFrame
@@ -14,11 +14,11 @@ export default function SpatialCozyFrameDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
-      <SpatialSlider id="demo-cozy-frame-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
-      <SpatialCozyFrame time={time}>
+      <GoozzConsole />
+      <SpatialSlider id="demo-goozz-frame-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
+      <SpatialGoozzFrame time={time}>
         <SpatialCutIn title="PETAL BURST!" tone="reward" />
-      </SpatialCozyFrame>
+      </SpatialGoozzFrame>
     </SpatialDemoFrame>
   );
 }

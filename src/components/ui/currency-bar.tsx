@@ -159,17 +159,17 @@ function Chip({ id, currency, value, cap, compact, alert, instant, canAdd, onAdd
 
   const body = (
     <>
-      <span className="cz-currency__icon" aria-hidden><GameIcon icon={currency.icon} alt="" /></span>
-      <span className="cz-currency__text" aria-hidden>
-        <span className="cz-currency__line">
-          <span className="cz-currency__value">{formatAmount(shown, compact)}</span>
-          {cap != null && <span className="cz-currency__max">/ {formatAmount(cap, compact)}</span>}
+      <span className="gz-currency__icon" aria-hidden><GameIcon icon={currency.icon} alt="" /></span>
+      <span className="gz-currency__text" aria-hidden>
+        <span className="gz-currency__line">
+          <span className="gz-currency__value">{formatAmount(shown, compact)}</span>
+          {cap != null && <span className="gz-currency__max">/ {formatAmount(cap, compact)}</span>}
         </span>
         {cap != null && (
-          <span className="cz-currency__cap"><span className="cz-currency__cap-fill" style={{ width: `${cap > 0 ? Math.max(0, Math.min(1, shown / cap)) * 100 : 0}%` }} /></span>
+          <span className="gz-currency__cap"><span className="gz-currency__cap-fill" style={{ width: `${cap > 0 ? Math.max(0, Math.min(1, shown / cap)) * 100 : 0}%` }} /></span>
         )}
       </span>
-      <span className="cz-sr-only">{text}</span>
+      <span className="gz-sr-only">{text}</span>
     </>
   );
 
@@ -180,27 +180,27 @@ function Chip({ id, currency, value, cap, compact, alert, instant, canAdd, onAdd
       data-alert={alert ?? undefined}
       data-full={cap != null && value >= cap ? "" : undefined}
       data-addable={canAdd || undefined}
-      className="cz-currency"
+      className="gz-currency"
       style={currency.color ? ({ "--cur": currency.color } as React.CSSProperties) : undefined}
     >
       {onSelect ? (
-        <button type="button" className="cz-currency__main" onClick={() => onSelect(id)}>{body}</button>
+        <button type="button" className="gz-currency__main" onClick={() => onSelect(id)}>{body}</button>
       ) : (
-        <div className="cz-currency__main">{body}</div>
+        <div className="gz-currency__main">{body}</div>
       )}
       {canAdd && (
-        <button type="button" className="cz-currency__add" aria-label={fill(labels.add, { currency: currency.label })} onClick={() => onAdd?.(id)}>
+        <button type="button" className="gz-currency__add" aria-label={fill(labels.add, { currency: currency.label })} onClick={() => onAdd?.(id)}>
           <svg viewBox="0 0 16 16" aria-hidden><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
         </button>
       )}
-      <span className="cz-currency__deltas" aria-hidden>
+      <span className="gz-currency__deltas" aria-hidden>
         {deltas.map((d) => (
-          <span key={d.key} className="cz-currency__delta" data-sign={d.amount > 0 ? "up" : "down"}>
+          <span key={d.key} className="gz-currency__delta" data-sign={d.amount > 0 ? "up" : "down"}>
             {d.amount > 0 ? "+" : "−"}{formatAmount(Math.abs(d.amount), compact)}
           </span>
         ))}
       </span>
-      <span className="cz-sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
+      <span className="gz-sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
     </div>
   );
 }
@@ -233,7 +233,7 @@ function CurrencyBar({
   React.useEffect(() => () => window.clearTimeout(alertTimer.current), []);
 
   return (
-    <div role="group" aria-label={labels.label} data-slot="currency-bar" data-size={size} data-orientation={orientation} className={cn("cz-currency-bar", className)} {...props}>
+    <div role="group" aria-label={labels.label} data-slot="currency-bar" data-size={size} data-orientation={orientation} className={cn("gz-currency-bar", className)} {...props}>
       {ids.map((id) => (
         <Chip
           key={id}

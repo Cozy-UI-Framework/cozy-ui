@@ -20,12 +20,12 @@ export type ConfettiProps = Omit<React.ComponentProps<"div">, "children"> & {
 };
 
 const CONFETTI_COLOURS: readonly string[] = [
-  "var(--cz-primary)",
-  "var(--cz-reward)",
-  "var(--cz-info)",
-  "var(--cz-success-bright)",
-  "var(--cz-surface-top)",
-  "var(--cz-secondary)",
+  "var(--gz-primary)",
+  "var(--gz-reward)",
+  "var(--gz-info)",
+  "var(--gz-success-bright)",
+  "var(--gz-surface-top)",
+  "var(--gz-secondary)",
 ];
 
 /**
@@ -39,20 +39,20 @@ export function Confetti({ at = 0, count = 90, origin = "corners", colors = CONF
   const since = t - at;
   if (since < 0) return null;
   return (
-    <div data-slot="confetti" aria-hidden="true" className={cn("cz-confetti", className)} style={momentStyle(scale, style)} {...props}>
-      <div className="cz-confetti__field">
+    <div data-slot="confetti" aria-hidden="true" className={cn("gz-confetti", className)} style={momentStyle(scale, style)} {...props}>
+      <div className="gz-confetti__field">
         {bits.map((bit, i) => {
           const p = confettiAt(bit, since, origin);
           if (!p.visible) return null;
           return (
             <span
               key={i}
-              className="cz-confetti__bit"
+              className="gz-confetti__bit"
               style={{
                 left: `${p.x * 100}%`,
                 top: `${p.y * 100}%`,
-                width: `calc(var(--cz-confetti-u) * ${bit.w * 100})`,
-                height: `calc(var(--cz-confetti-u) * ${bit.h * 100})`,
+                width: `calc(var(--gz-confetti-u) * ${bit.w * 100})`,
+                height: `calc(var(--gz-confetti-u) * ${bit.h * 100})`,
                 background: colors[bit.color % colors.length],
                 rotate: `${p.rotation}deg`,
               }}
@@ -82,7 +82,7 @@ export type VictoryBannerProps = Omit<React.ComponentProps<"div">, "children"> &
 /**
  * A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a
  * confetti burst behind them and an optional slot under them for a result card. It fills the nearest positioned
- * parent. Inside a CozyFrame it is a pure function of the frame time; a live banner announces its text once, and under
+ * parent. Inside a GoozzFrame it is a pure function of the frame time; a live banner announces its text once, and under
  * reduced motion it shows the letters settled and the confetti at rest.
  */
 export function VictoryBanner({
@@ -102,20 +102,20 @@ export function VictoryBanner({
     <div
       data-slot="victory-banner"
       role={frame ? undefined : "status"}
-      className={cn("cz-banner", className)}
+      className={cn("gz-banner", className)}
       style={momentStyle(scale, style)}
       {...props}
     >
       {confetti !== false && <Confetti at={at} count={typeof confetti === "number" ? confetti : 90} />}
-      <div className="cz-banner__inner">
-        <div className="cz-banner__letters" role="img" aria-label={text}>
+      <div className="gz-banner__inner">
+        <div className="gz-banner__letters" role="img" aria-label={text}>
           {letters.map((ch, i) => {
-            if (ch === " ") return <span key={i} className="cz-banner__space" />;
+            if (ch === " ") return <span key={i} className="gz-banner__space" />;
             const s = letterState(t, at, i, letters.length, { stagger });
             return (
               <span
                 key={i}
-                className="cz-banner__letter"
+                className="gz-banner__letter"
                 aria-hidden="true"
                 style={{
                   translate: `0 calc((${s.rise} * 0.9 + ${s.bob} * 0.04) * 1em)`,
@@ -123,7 +123,7 @@ export function VictoryBanner({
                   rotate: `${s.rotate}deg`,
                 }}
               >
-                <DisplayText tone={i % 2 ? "reward" : "surface"} className="cz-banner__text">
+                <DisplayText tone={i % 2 ? "reward" : "surface"} className="gz-banner__text">
                   {ch}
                 </DisplayText>
               </span>
@@ -131,7 +131,7 @@ export function VictoryBanner({
           })}
         </div>
         {children && (
-          <div className="cz-banner__slot" style={{ scale: pop(t, at + 0.45, 0.45) }}>
+          <div className="gz-banner__slot" style={{ scale: pop(t, at + 0.45, 0.45) }}>
             {children}
           </div>
         )}

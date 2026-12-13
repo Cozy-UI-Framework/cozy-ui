@@ -32,7 +32,7 @@ export function iconSvg(svg: string, px: number, color: string | null, tall: num
 
 /**
  * The same document with every `var(--name)` of it written out: the kit's own art draws with the palette's roles
- * (`stroke="var(--cz-outline)"`), which a browser reads in a page but not in an image made from a document of its own,
+ * (`stroke="var(--gz-outline)"`), which a browser reads in a page but not in an image made from a document of its own,
  * where a stroke it cannot read is no stroke. `resolve` answers for a property name; `var(--name, fallback)` keeps its
  * fallback where `resolve` has none, and a property neither can give is left as written.
  */
@@ -44,7 +44,7 @@ export function resolveSvgVars(svg: string, resolve: (name: string) => string | 
  * The classes of a stylesheet written into the document, which has no stylesheet of its own to read them from: an
  * element that carries one of `classes` gets its declarations as its style, ahead of the style it has (so what it
  * sets itself still wins, as the cascade has it). `classes` maps a class to its declarations, as the rule writes
- * them ("fill: var(--portrait-skin); stroke: var(--cz-outline)"); run it before resolveSvgVars, which writes the vars.
+ * them ("fill: var(--portrait-skin); stroke: var(--gz-outline)"); run it before resolveSvgVars, which writes the vars.
  */
 export function inlineClassPaint(svg: string, classes: Record<string, string>): string {
   return svg.replace(/<([A-Za-z][\w:-]*)(\s[^<>]*?)?(\/?)>/g, (tag, name: string, attrs: string = "", selfClose: string) => {

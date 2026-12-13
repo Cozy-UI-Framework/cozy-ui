@@ -54,11 +54,11 @@ export default function Demo() {
             className="flex h-full min-h-[520px] flex-col items-center justify-center gap-3 p-6 text-center"
             style={{
               background:
-                "radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--cz-reward) 24%, var(--cz-page-sky)), var(--cz-page))",
+                "radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--gz-reward) 24%, var(--gz-page-sky)), var(--gz-page))",
             }}
           >
             <div className="text-xl font-bold">Playable Stage</div>
-            <p className="max-w-sm text-sm text-[var(--cz-text-muted)]">
+            <p className="max-w-sm text-sm text-[var(--gz-text-muted)]">
               Click or tap anywhere here to verify scene input passes through empty HUD space. Taps received:{" "}
               <strong>{stageClicks}</strong>
             </p>
@@ -147,8 +147,8 @@ export default function Demo() {
         </GameShellOverlay>
       </GameShell>
 
-      <div className="rounded-xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-3 text-xs text-[var(--cz-text-muted)]" aria-live="polite">
-        <div className="mb-1 font-semibold text-[var(--cz-text)]">Callback &amp; focus log</div>
+      <div className="rounded-xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-3 text-xs text-[var(--gz-text-muted)]" aria-live="polite">
+        <div className="mb-1 font-semibold text-[var(--gz-text)]">Callback &amp; focus log</div>
         {events.map((line, i) => (
           <div key={i}>{line}</div>
         ))}

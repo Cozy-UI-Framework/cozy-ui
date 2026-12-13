@@ -1,4 +1,4 @@
-// The camera of a Cozy Spatial scene as arithmetic: keys of position, target and field of view eased
+// The camera of a Goozz Spatial scene as arithmetic: keys of position, target and field of view eased
 // between their neighbours, a portrait pull-back that widens the view, and shake impulses that wobble the position.
 // `at` is the clock time a key is reached. Pure functions of time, so a frame always draws the same picture.
 // Dependency-free: pnpm test runs without node_modules.

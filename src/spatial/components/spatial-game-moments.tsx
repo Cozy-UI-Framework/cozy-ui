@@ -3,7 +3,7 @@
 // the scoreboard) draws at that time, so the same time always draws the same combo, scrubbed or played.
 import type { ReactNode } from "react";
 import { SpatialClock } from "../clock";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialMomentLayer } from "../moment";
 
 export type SpatialGameMomentsProps = {
@@ -16,7 +16,7 @@ export type SpatialGameMomentsProps = {
   /** Multiplies the layer's size. Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 function SpatialGameMoments({ time, children, distance, scale, material }: SpatialGameMomentsProps) {

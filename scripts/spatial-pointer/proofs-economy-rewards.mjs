@@ -129,7 +129,7 @@ export const proofs = [
     async run({ page }) {
       // The chest opens; its Claim button closes the reveal and says what was claimed on the status line.
       await press(page, { label: "Open the chest" });
-      // The board bounces in over about a second (cz-bounce-in): its Claim is pressed once it has settled.
+      // The board bounces in over about a second (gz-bounce-in): its Claim is pressed once it has settled.
       await page.waitForTimeout(1500);
       await press(page, { label: "Claim" });
       const after = await status(page);

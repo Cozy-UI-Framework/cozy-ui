@@ -1,4 +1,4 @@
-// The inset shadows of Cozy Spatial: how the kit's --cz-shadow-* tokens are read and painted, and which pieces
+// The inset shadows of Goozz Spatial: how the kit's --gz-shadow-* tokens are read and painted, and which pieces
 // wear which. A pure module (nothing imported but paths), so its numbers are tested under node: pnpm test.
 import { traceRoundedRect } from "./geometry";
 import type { SpatialSurfaceFinish, SpatialSurfaceRelief } from "./surface";
@@ -29,7 +29,7 @@ export type BoxShadow = { x: number; y: number; blur: number; spread: number; co
 export type InsetShadow = BoxShadow;
 
 /**
- * Reads the entries of a box-shadow ("inset 0 2px 0 …, inset 0 6px 10px -4px …", or one --cz-shadow-* token) that
+ * Reads the entries of a box-shadow ("inset 0 2px 0 …, inset 0 6px 10px -4px …", or one --gz-shadow-* token) that
  * are inset, or those that are outside. A zero may come without its unit, as CSS lets it: the kit writes its x
  * offsets so. A spread is read when there is one (-4px in the rim's soft light), and nothing when there is not.
  * Entries whose colour is neither rgb() nor a hex (color-mix, a custom property) are skipped: there is nothing to fade.
@@ -51,7 +51,7 @@ function readShadows(token: string | null | undefined, inset: boolean): BoxShado
 /** The inset entries of a box-shadow: read whole, so a shadow is never cut where a colour has a comma in it. */
 export const parseInsetShadows = (token: string | null | undefined): InsetShadow[] => readShadows(token, true);
 
-/** The entries of a box-shadow that fall outside the piece (.cz-input: 0 2px 0 color-mix(…) is one it names by a color-mix, and so is skipped). */
+/** The entries of a box-shadow that fall outside the piece (.gz-input: 0 2px 0 color-mix(…) is one it names by a color-mix, and so is skipped). */
 export const parseOuterShadows = (token: string | null | undefined): BoxShadow[] => readShadows(token, false);
 
 const splitTopLevel = (text: string) => {
@@ -88,7 +88,7 @@ const blurs = (ctx: CanvasRenderingContext2D): ctx is Blurring =>
  * An inset box shadow without blur, the way the browser draws one: the box's shape, less the same shape shrunk
  * by the spread and moved by the offset. With neither, that is a band as deep as the offset along the edge it
  * points to, and, because the two rounded corners there no longer lie one on the other, a crescent down each
- * side of the box that thins out where the corner's curve meets its straight edge (.cz-button's rim light,
+ * side of the box that thins out where the corner's curve meets its straight edge (.gz-button's rim light,
  * 0 2px 0, is such a band with two crescents). paintInsetShadows keeps it inside the padding edge.
  */
 function paintSolidInset(ctx: Blurring, shadow: InsetShadow, box: { x: number; y: number; w: number; h: number }, scale: number, radius: number) {
@@ -230,7 +230,7 @@ export type PlasticInset = "well" | "rim" | "bevel";
 
 /** What a tactile plastic face wears over its colour. */
 export type PlasticRecipe = {
-  /** The kit's satin dome (--cz-shadow-plastic) over the face, before any shadow. */
+  /** The kit's satin dome (--gz-shadow-plastic) over the face, before any shadow. */
   dome: boolean;
   /** The inset shadows from the padding edge, the first on top. */
   insets: PlasticInset[];
@@ -238,13 +238,13 @@ export type PlasticRecipe = {
 
 /**
  * What a tactile plastic face wears inside its border, from what it is and its state: what its 2D rule lists.
- * - In the well (--cz-shadow-well): a field (.cz-input), every sunken piece (.cz-switch, .cz-slider__track,
- *   .cz-radio, the tray of a .cz-toggle-group), a chosen .cz-toggle, and a pressed .cz-button (.cz-button:active).
- * - In the rim light (--cz-shadow-rim): a .cz-button that is neither pressed nor disabled, a .cz-toggle, a
- *   checked .cz-checkbox and a .cz-toast; a popover over its gradient.
- * - The bevel (--cz-shadow-bevel) is a .cz-button's alone.
- * - The satin dome: the same pieces as the rim, a chosen .cz-toggle with them, and never a disabled .cz-button,
- *   which is its colour alone (.cz-button:disabled).
+ * - In the well (--gz-shadow-well): a field (.gz-input), every sunken piece (.gz-switch, .gz-slider__track,
+ *   .gz-radio, the tray of a .gz-toggle-group), a chosen .gz-toggle, and a pressed .gz-button (.gz-button:active).
+ * - In the rim light (--gz-shadow-rim): a .gz-button that is neither pressed nor disabled, a .gz-toggle, a
+ *   checked .gz-checkbox and a .gz-toast; a popover over its gradient.
+ * - The bevel (--gz-shadow-bevel) is a .gz-button's alone.
+ * - The satin dome: the same pieces as the rim, a chosen .gz-toggle with them, and never a disabled .gz-button,
+ *   which is its colour alone (.gz-button:disabled).
  * The cards, the framed boards, a tag and the round pieces carry the shadows of their own rules, painted where
  * they are painted.
  */
@@ -265,7 +265,7 @@ export function plasticRecipe(finish: SpatialSurfaceFinish, relief: SpatialSurfa
 
 /**
  * The shade glass.css puts inside a piece sunk into Liquid Glass: `inset 0 2px 6px rgb(0 0 0 / …)`, in place of
- * the well's three shadows. A field (.cz-input, .cz-menu__search, .cz-dt__facet) keeps 8% of it, the tray of a
+ * the well's three shadows. A field (.gz-input, .gz-menu__search, .gz-dt__facet) keeps 8% of it, the tray of a
  * tab list and of a toggle group 10%, a switch, a slider track and a progress 12%.
  */
 export const GLASS_INSET = { y: 2, blur: 6, field: 0.08, tray: 0.1, track: 0.12 } as const;
@@ -334,9 +334,9 @@ function runStops(from: RunPoint, to: RunPoint, depth: number, out: GradientStop
 
 /**
  * The stops of a CSS linear-gradient as a canvas must be given them, for the kit's gradient tokens
- * (--cz-shadow-plastic, the satin dome; --cz-shadow-specular, the glint). CSS interpolates a run in premultiplied
+ * (--gz-shadow-plastic, the satin dome; --gz-shadow-specular, the glint). CSS interpolates a run in premultiplied
  * space, where a white that fades out stays white; a canvas interpolates the colour and the alpha each on their
- * own, where the same run goes through grey: the dome's white 2% into black 11% comes out lighter than .cz-button's
+ * own, where the same run goes through grey: the dome's white 2% into black 11% comes out lighter than .gz-button's
  * face, and the glint's white 36% into transparent gets a grey tail. So a run is cut at its premultiplied middle
  * for as long as a chord's two readings lie more than PREMUL_CHORD_LEVELS apart, and the stops handed over end on
  * the premultiplied colour at their point. A run whose ends share a colour, or are both opaque, reads the same

@@ -4,13 +4,13 @@
 // 2D icon draws it here: nothing in the kit retraces an icon's paths. It draws nothing until the icon is
 // rasterised (once for an icon, a size and an ink), as SpatialImage draws nothing until its image has loaded.
 import * as React from "react";
-import type { CozySpatialMaterial } from "./material";
+import type { GoozzSpatialMaterial } from "./material";
 import { iconSvg, inlineClassPaint, resolveSvgVars, svgIn } from "./icon-source";
 import { withVars, type CssRead } from "./css";
 import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SpatialInkContext, SpatialOrderContext, useSpatialFrame } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { SPATIAL_FINE_PX_PER_METER, SPATIAL_METERS_PER_PX, SPATIAL_TEXTURE_MAX_PX } from "./units";
 import { SpatialUnlitMaterial } from "./materials";
 
@@ -32,10 +32,10 @@ export type SpatialIconProps = {
   /** Where it draws among the pieces of a face: by default the order of the surface it lies on, a step above that. */
   renderOrder?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
-  /** The stylesheet's rules for the classes the icon's art is drawn with, by class (the kit's `.cz-portrait__skin`): written into the document, which has no stylesheet. */
+  material?: GoozzSpatialMaterial;
+  /** The stylesheet's rules for the classes the icon's art is drawn with, by class (the kit's `.gz-portrait__skin`): written into the document, which has no stylesheet. */
   classes?: Record<string, string>;
-  /** The kit class that wears the icon's art, whose own custom properties (`--portrait-skin` on `.cz-portrait`) the document reads from it. */
+  /** The kit class that wears the icon's art, whose own custom properties (`--portrait-skin` on `.gz-portrait`) the document reads from it. */
   kit?: string;
   /** Custom properties the icon's art sets on itself, by name (`--portrait-skin` for a skin given as a prop). */
   vars?: Record<string, string>;
@@ -49,14 +49,14 @@ export async function iconMarkup(icon: React.ReactNode): Promise<string> {
   // Loaded when an icon is first drawn: an app that gives a component no icon never carries the renderer.
   const { renderToStaticMarkup } = await import("react-dom/server");
   const svg = svgIn(renderToStaticMarkup(React.createElement(React.Fragment, null, icon)));
-  if (svg === null) throw new Error("Cozy Spatial: SpatialIcon's icon must render an <svg>");
+  if (svg === null) throw new Error("Goozz Spatial: SpatialIcon's icon must render an <svg>");
   return svg;
 }
 
 /** A probe that wears a kit class, one per class: the custom properties the class sets on its own element are read from it. */
 const kitProbes = new Map<string, HTMLElement>();
 
-/** What the kit's stylesheet says of a custom property its class sets on its element (.cz-portrait's --portrait-skin); undefined where there is no document. */
+/** What the kit's stylesheet says of a custom property its class sets on its element (.gz-portrait's --portrait-skin); undefined where there is no document. */
 function kitVar(kit: string, name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
   let probe = kitProbes.get(kit);
@@ -92,7 +92,7 @@ function rasterise(svg: string): Promise<HTMLImageElement | null> {
 
 /** An icon fitted to a box of `size` design px, centred where `at` says on the nearest surface: the 2D `<svg>` of the kit with its currentColor in the ink of the surface. */
 function SpatialIcon({ icon, size, height, color = "auto", rotation = 0, at, lift = 0, material, renderOrder, classes, kit, vars }: SpatialIconProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, px, scale, read: themeRead } = theme;
   // The theme's words, and the kit's own custom properties of the art where the art names its class, each overridden by the icon's vars.
   const read = React.useMemo(() => {

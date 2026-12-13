@@ -1,6 +1,6 @@
 // The public stats API, one business metric per endpoint. The PostHog key behind it can read the whole project (it
 // is shared with other sites), so this file is where "what may be shown" is decided:
-// - every query is a constant written here, scoped by DOCS_PAGEVIEWS to the Cozy UI docs;
+// - every query is a constant written here, scoped by DOCS_PAGEVIEWS to the Goozz UI docs;
 // - every endpoint builds its answer field by field, so only what is named below can ever leave the Worker;
 // - only aggregates: counts, dates, country codes, and docs pages that exist (catalogue.json). Never events,
 //   persons, sessions, raw paths or raw referrers.
@@ -31,8 +31,8 @@ const count = (v) => {
 const DAY = 86_400_000;
 const isoDay = (d) => new Date(d).toISOString().slice(0, 10);
 
-// The docs path without the /cozy-ui base and the trailing slash: "/cozy-ui/docs/mcp/" -> "/docs/mcp", "/cozy-ui/" -> "/".
-const PAGE_PATH = `if(replaceRegexpOne(properties.$pathname, '^/cozy-ui(/.*?)/?$', '\\\\1') = '', '/', replaceRegexpOne(properties.$pathname, '^/cozy-ui(/.*?)/?$', '\\\\1'))`;
+// The docs path without the /goozz-ui base and the trailing slash: "/goozz-ui/docs/mcp/" -> "/docs/mcp", "/goozz-ui/" -> "/".
+const PAGE_PATH = `if(replaceRegexpOne(properties.$pathname, '^/goozz-ui(/.*?)/?$', '\\\\1') = '', '/', replaceRegexpOne(properties.$pathname, '^/goozz-ui(/.*?)/?$', '\\\\1'))`;
 
 export const PAGES_QUERY = `
 SELECT ${PAGE_PATH} AS path, count(DISTINCT person_id) AS explorers
@@ -164,7 +164,7 @@ export const METRICS = {
     },
   },
   sources: {
-    title: "How explorers find Cozy UI",
+    title: "How explorers find Goozz UI",
     description: "Explorers per acquisition channel since launch. Referrers are grouped into channels and never listed; one explorer can arrive through more than one channel.",
     queries: [SOURCES_QUERY],
     async build(run, now) {

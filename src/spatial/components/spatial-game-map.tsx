@@ -1,8 +1,8 @@
-// The kit's map board with real depth (.cz-map in components.css, drawn in 2D by src/components/ui/game-map.tsx):
+// The kit's map board with real depth (.gz-map in components.css, drawn in 2D by src/components/ui/game-map.tsx):
 // the board itself and what stands on it — the water face, the background art, the regions and their dashed
 // outlines, the routes, the clouds of the undiscovered and the names over all of it, and the pins of the places
-// with their labels, the bubbles the close pins gather into, the alert dots, the player with its cz-map-ping
-// ring and the flag of a waypoint. The block is the rule's: a 3px outline in --cz-radius-lg, the water inside
+// with their labels, the bubbles the close pins gather into, the alert dots, the player with its gz-map-ping
+// ring and the flag of a waypoint. The block is the rule's: a 3px outline in --gz-radius-lg, the water inside
 // it, standing 5px off its outline band. Every number and colour is read once from the rule in
 // game-map-state.ts; the board's shapes are painted by game-map-paint.ts on the face, and each mark is a piece
 // of its own (SpatialPaint) with its icon the foundation rasterises (SpatialIcon), its keyboard and screen
@@ -39,9 +39,9 @@ import { SpatialUnlitMaterial } from "../materials";
 import { SpatialWindow } from "../window";
 import { SpatialLoop } from "../pose-group";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import type { CssRead } from "../css";
 
 export type SpatialGameMapProps<T = unknown> = {
@@ -80,7 +80,7 @@ export type SpatialGameMapProps<T = unknown> = {
   /** Map size in the game's own units (x 0..mapWidth, y 0..mapHeight), as MapData carries them. */
   mapWidth: number;
   mapHeight: number;
-  /** The art of .cz-map__bg, as an image URL. The 2D component's React-node art is a DOM node, which no WebGL face can draw. */
+  /** The art of .gz-map__bg, as an image URL. The 2D component's React-node art is a DOM node, which no WebGL face can draw. */
   background?: string;
   /** The regions of the map, discovered or still under clouds (MapRegion of the 2D component). */
   regions?: MapRegion[];
@@ -92,9 +92,9 @@ export type SpatialGameMapProps<T = unknown> = {
   kinds?: Record<string, MapKind>;
   /** The flag the player placed (MapPoint of the 2D component). */
   waypoint?: MapPoint | null;
-  /** The player, as MapData carries it: turned to its heading, with the ring of cz-map-ping. */
+  /** The player, as MapData carries it: turned to its heading, with the ring of gz-map-ping. */
   player?: MapPlayer | null;
-  /** The pin the map shows as chosen: its pin scales 1.35, lifts 6px and wears its 3px ring of --cz-reward. */
+  /** The pin the map shows as chosen: its pin scales 1.35, lifts 6px and wears its 3px ring of --gz-reward. */
   selectedId?: string | null;
   defaultSelectedId?: string | null;
   /** Called when a pin is pressed; the chosen pin pressed again is given as null, as the 2D component does. */
@@ -106,7 +106,7 @@ export type SpatialGameMapProps<T = unknown> = {
   /** Name for regions still under clouds. Default "???". */
   lockedName?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -134,7 +134,7 @@ function localFrame(frame: SpatialSurfaceFrame, centre: { x: number; y: number }
   };
 }
 
-/** One pin of a place, as .cz-map__marker draws it: a teardrop of --kc on its outline, its icon turned upright, its alert dot of --cz-danger; hovered it lifts 3px, chosen it scales 1.35, lifts 6px and wears its ring of --cz-reward, on --cz-motion-base ease-bounce. To the mirror it is the 2D component's own button with aria-pressed. */
+/** One pin of a place, as .gz-map__marker draws it: a teardrop of --kc on its outline, its icon turned upright, its alert dot of --gz-danger; hovered it lifts 3px, chosen it scales 1.35, lifts 6px and wears its ring of --gz-reward, on --gz-motion-base ease-bounce. To the mirror it is the 2D component's own button with aria-pressed. */
 function MapPin({
   boardId,
   marker,
@@ -163,7 +163,7 @@ function MapPin({
   /** Whether a box of the mark's own (its x, y from the marks' origin, in design px) stands under the map's controls: a label that does is not drawn. */
   covers: (x: number, y: number, w: number, h: number) => boolean;
 }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme();
+  const { tokens, px, colors, read } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const order = React.useContext(SpatialOrderContext);
   const controlId = `${boardId}-pin-${marker.id}`;
@@ -178,7 +178,7 @@ function MapPin({
   // z-index: 5 chosen, 4 hovered, 1 otherwise (MAP_LAYERS), each a step above the board's face: the pin, its icon
   // and its label draw where the rule puts the whole marker.
   const drawOrder = order + 1 + (selected ? MAP_LAYERS.selected : state.phase === "hovered" ? MAP_LAYERS.hovered : MAP_LAYERS.marker);
-  // transition: scale, translate var(--cz-motion-base) var(--cz-motion-ease-bounce).
+  // transition: scale, translate var(--gz-motion-base) var(--gz-motion-ease-bounce).
   const lift = useSpatialTween(selected ? mark.selectLift : state.phase === "hovered" ? mark.hoverLift : 0, tokens.motion.base, tokens.motion.easeBounce);
   const grow = useSpatialTween(selected ? mark.selectScale : 1, tokens.motion.base, tokens.motion.easeBounce);
   const pin = React.useRef<THREE.Group>(null);
@@ -228,14 +228,14 @@ function PinIcon({ frame, icon, size, drawOrder }: { frame: SpatialSurfaceFrame;
   const about = localFrame(frame, { x: 0, y: 0 });
   return (
     <SpatialSurfaceFrameContext.Provider value={about}>
-      {/* Upright: the rule's 45deg on .cz-map__pin-icon only cancels its pin's own -45deg, and the pin's turn is
+      {/* Upright: the rule's 45deg on .gz-map__pin-icon only cancels its pin's own -45deg, and the pin's turn is
           already inside the paint of the pin here. */}
       <SpatialIcon icon={icon} size={size} at={{ x: 0, y: 0 }} lift={2} renderOrder={drawOrder} />
     </SpatialSurfaceFrameContext.Provider>
   );
 }
 
-/** A label beside its pin, as .cz-map__label draws it: the halo under the letters, or the pill a hidden one rises in on hover; chosen, it is 15px at the top of the pin. */
+/** A label beside its pin, as .gz-map__label draws it: the halo under the letters, or the pill a hidden one rises in on hover; chosen, it is 15px at the top of the pin. */
 function MapLabel({
   marker,
   side,
@@ -261,7 +261,7 @@ function MapLabel({
   /** Whether a box stands under the map's controls (search, chips, zoom buttons): such a label is not drawn. */
   covers: (x: number, y: number, w: number, h: number) => boolean;
 }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const label = MAP_MARK.label;
   const size = selected ? label.selectedSize : label.size;
@@ -309,7 +309,7 @@ function MapLabel({
   );
 }
 
-/** One bubble the close pins gathered into, as .cz-map__cluster draws it: a pill of --kc on its outline and its 4px halo, the count set in it. To the mirror it is the 2D component's own button. */
+/** One bubble the close pins gathered into, as .gz-map__cluster draws it: a pill of --kc on its outline and its 4px halo, the count set in it. To the mirror it is the 2D component's own button. */
 function MapCluster({
   boardId,
   cluster,
@@ -328,7 +328,7 @@ function MapCluster({
   read: (name: string) => string | undefined;
   onActivate: (members: MapMarkerLike[]) => void;
 }) {
-  const { tokens, px, colors } = useCozySpatialTheme();
+  const { tokens, px, colors } = useGoozzSpatialTheme();
   const controlId = `${boardId}-${cluster.id}`;
 
   const { pointerHandlers } = useSpatialControl({
@@ -384,7 +384,7 @@ function MapCluster({
   );
 }
 
-/** The player, as .cz-map__player draws it: the arrow of the 2D component, or the icon an app gives in its disc of --cz-reward, turned to its heading about the place it stands at, with the ring of cz-map-ping swelling out around it. To the mirror it is role="img". */
+/** The player, as .gz-map__player draws it: the arrow of the 2D component, or the icon an app gives in its disc of --gz-reward, turned to its heading about the place it stands at, with the ring of gz-map-ping swelling out around it. To the mirror it is role="img". */
 /** The room the player's paint keeps round its mark, in design px: the canvas is the mark and this, all round. */
 const PLAYER_MARGIN = 3;
 
@@ -407,7 +407,7 @@ function MapPlayerMark({
   unit: number;
   look: MapLook;
 }) {
-  const { px, colors } = useCozySpatialTheme();
+  const { px, colors } = useGoozzSpatialTheme();
   const order = React.useContext(SpatialOrderContext);
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -461,7 +461,7 @@ function MapPlayerMark({
             <SpatialIcon icon={icon} size={mark.side * mark.iconFill} at={{ x: 0, y: 0 }} lift={2} renderOrder={playerOrder} />
           </SpatialSurfaceFrameContext.Provider>
         )}
-        {/* .cz-map__player-ring: inset -10px, 3px of --cz-reward, cz-map-ping 2s ease-out infinite. */}
+        {/* .gz-map__player-ring: inset -10px, 3px of --gz-reward, gz-map-ping 2s ease-out infinite. */}
         <SpatialLoop animation={MARK_ANIMATION.ping} unit={px(1)}>
           <SpatialPaint size={{ width: ringSide, height: ringSide }} paint={ringPaint} z={2 * SPATIAL_PLANE_GAP} renderOrder={playerOrder} />
         </SpatialLoop>
@@ -470,7 +470,7 @@ function MapPlayerMark({
   );
 }
 
-/** The flag of a waypoint, as .cz-map__waypoint draws it: the 2D component's own flag, anchored a quarter in from its left and almost all the way down. To the mirror it is role="img". */
+/** The flag of a waypoint, as .gz-map__waypoint draws it: the 2D component's own flag, anchored a quarter in from its left and almost all the way down. To the mirror it is role="img". */
 function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; point: MapPoint; unit: number; look: MapLook }) {
   const order = React.useContext(SpatialOrderContext);
   const spatial = useOptionalSpatialContext();
@@ -508,9 +508,9 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
 }
 
 /**
- * 3D Cozy game map, the .cz-map of the kit as a block you orbit: the water in a 3px outline, the regions in
+ * 3D Goozz game map, the .gz-map of the kit as a block you orbit: the water in a 3px outline, the regions in
  * their dashed colour, the routes in theirs, the clouds over what is not discovered yet and the names over all
- * of it, each with its halo of --cz-map-halo, an undiscovered one in the locked pill of clouds; and on it the
+ * of it, each with its halo of --gz-map-halo, an undiscovered one in the locked pill of clouds; and on it the
  * pins of the places with their labels, the bubbles the close pins gather into, the player with its ping ring
  * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
  * clouds and the sheen glass.css gives it.
@@ -625,7 +625,7 @@ function SpatialGameMap<T = unknown>({
   // The layer the HUD (search, chips, zoom buttons) draws over the marks: above every mark's step (MAP_LAYERS) of this face.
   const faceOrder = React.useContext(SpatialOrderContext);
   const hudOrder = faceOrder + 12;
-  const { colors, tokens, px, read } = useCozySpatialTheme(material);
+  const { colors, tokens, px, read } = useGoozzSpatialTheme(material);
   // A web font only loads once something asks for it; the first paint may be in the fallback face and is redone.
   const fontsReady = useSpatialFontsReady(tokens.font.family, [tokens.font.weightRegular]);
   const image = useSpatialImage(background ?? "");
@@ -920,7 +920,7 @@ function SpatialGameMap<T = unknown>({
               read,
               gathered.members.every((member) => member.kind === gathered.members[0].kind)
                 ? mapMarkerColour(gathered.members[0], kinds)
-                : "var(--cz-surface-top)",
+                : "var(--gz-surface-top)",
             )}
             read={read}
             onActivate={(members) => {
@@ -988,7 +988,7 @@ function SpatialGameMap<T = unknown>({
 }
 
 
-/** The sheet a chosen place opens: the layer the 2D map's panel (.cz-map__panel, cz-map-sheet-in) is drawn as, and nothing else — its board is PlaceSheetBoard, the layer's child. */
+/** The sheet a chosen place opens: the layer the 2D map's panel (.gz-map__panel, gz-map-sheet-in) is drawn as, and nothing else — its board is PlaceSheetBoard, the layer's child. */
 function PlaceSheet({
   boardId,
   boardAnchor,
@@ -1018,7 +1018,7 @@ function PlaceSheet({
   onClose: () => void;
 }) {
   return (
-    // The kind the rule matches: the 2D map opens its place panel as a sheet (cz-map-sheet-in), and the layer
+    // The kind the rule matches: the 2D map opens its place panel as a sheet (gz-map-sheet-in), and the layer
     // is the sheet's — its face, its slide in from its edge, its place at the foot of the board and its
     // dismissal are the layer's, once. The 2D panel takes no veil: not modal. It grows with the place it shows
     // to half the map and no further (mapSheetHeight); what is past that scrolls, as the rule's overflow does.
@@ -1041,7 +1041,7 @@ function PlaceSheet({
 }
 
 /**
- * The board of the sheet (.cz-map__panel): the art of the place on its sunken strip, the chip of --kc with the
+ * The board of the sheet (.gz-map__panel): the art of the place on its sunken strip, the chip of --kc with the
  * place's icon and its title, the small of its kind and region, its second line, its description under the dashed
  * edge — and the close disc, which speaks to the mirror as the 2D component's own button. It stands inside the
  * sheet's layer, where the room a layer gives its content and the frame of its board are: read anywhere else
@@ -1070,7 +1070,7 @@ function PlaceSheetBoard({
   read: CssRead;
   onClose: () => void;
 }) {
-  const { tokens, px, colors } = useCozySpatialTheme();
+  const { tokens, px, colors } = useGoozzSpatialTheme();
   const panel = MAP_PANEL;
   const pad = LAYER_RULE.sheet.padding;
   // What the sheet holds draws by the layer's own order, as the paint and the text of any layer do: a number of
@@ -1147,7 +1147,7 @@ function PlaceSheetBoard({
   const ink = React.useContext(SpatialInkContext) ?? colors.text;
   return (
     <>
-      {/* .cz-map__panel-image: the art of the place, cover, over a 2.5px outline, on the sunken surface. */}
+      {/* .gz-map__panel-image: the art of the place, cover, over a 2.5px outline, on the sunken surface. */}
       {hasImage && (
         <group position={frame.place({ x: -pad.left, y: -pad.top, width: innerW + pad.left + pad.right, height: panel.imageHeight })}>
           <SpatialImage src={marker.image as string} size={{ width: innerW + pad.left + pad.right, height: panel.imageHeight }} fit="cover" color={colors.surfaceSunken} />
@@ -1157,7 +1157,7 @@ function PlaceSheetBoard({
           </mesh>
         </group>
       )}
-      {/* .cz-map__panel-head: the chip of --kc and its icon, the title, and the small of its kind and region. */}
+      {/* .gz-map__panel-head: the chip of --kc and its icon, the title, and the small of its kind and region. */}
       <group position={frame.place({ x: headBox.x, y: headBox.y, width: panel.iconSide, height: panel.iconSide })}>
         <SpatialPaint
           size={{ width: panel.iconSide, height: panel.iconSide }}
@@ -1178,7 +1178,7 @@ function PlaceSheetBoard({
           />
         </group>
       )}
-      {/* .cz-map__panel-sub: the place's own second line. */}
+      {/* .gz-map__panel-sub: the place's own second line. */}
       {line && (
         <group position={frame.place({ x: 0, y: subBox.y, width: line.width, height: line.height })}>
           <SpatialPaint
@@ -1187,7 +1187,7 @@ function PlaceSheetBoard({
           />
         </group>
       )}
-      {/* .cz-map__panel-desc: the text of the place, under the rule's dashed edge. */}
+      {/* .gz-map__panel-desc: the text of the place, under the rule's dashed edge. */}
       {actionsBox && (
         <>
           {actions.map((child, i) => {
@@ -1208,7 +1208,7 @@ function PlaceSheetBoard({
           />
         </group>
       )}
-      {/* .cz-map__panel-close: the close disc of the rule, over its 0 2px shadow, with the kit's own × in it. */}
+      {/* .gz-map__panel-close: the close disc of the rule, over its 0 2px shadow, with the kit's own × in it. */}
       <group position={frame.place(closeBox)}>
         {/* The volume the 2D button takes; with the keyboard on it, the foundation's own focus ring. */}
         <SpatialSurface size={[panel.closeSide * px(1), panel.closeSide * px(1)]} shape="rect" radius={panel.closeSide / 2} finish="none" relief="flat" animate={false} handlers={pointerHandlers} hitPadding={0} focus={state.focused} />

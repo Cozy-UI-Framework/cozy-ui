@@ -1,10 +1,10 @@
 // Docs only. The sky, lights and grass ground the prop demos stand on, all from the palette.
-import { useCozySpatialColors } from "@/spatial";
+import { useGoozzSpatialColors } from "@/spatial";
 import { mixHexColors } from "@/spatial/material";
 
 /** Sky, lights and a grass ground for a scene of props. Every colour is a role of the active palette, so Lantern is an evening. */
 export function PropStage({ radius = 14 }: { radius?: number }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const grass = mixHexColors(colors.successBright, colors.page, 0.65);
   return (
     <>

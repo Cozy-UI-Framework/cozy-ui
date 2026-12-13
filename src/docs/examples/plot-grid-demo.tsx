@@ -59,10 +59,10 @@ export default function Demo() {
           onDropItem={(tile, item) => { setSelectedId(tile.id); run([tile], (item.data ?? null) as FarmTool | null); }}
           onTileReady={(tile) => setTiles((all) => all.map((x) => (x.id === tile.id ? { ...x, state: "ready" } : x)))}
         />
-        <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log}</p>
+        <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log}</p>
       </div>
-      <div className="grid min-w-0 gap-3 rounded-[var(--cz-radius-lg)] border-[length:var(--cz-border-thick)] border-[var(--cz-outline)] bg-[var(--cz-surface)] p-4">
-        <strong className="text-[var(--cz-text)]">{selected ? (selected.crop?.name && selected.state !== "tilled" ? `${selected.crop.name}: ` : "") + STATE_TEXT[selected.state] : "Pick a plot"}</strong>
+      <div className="grid min-w-0 gap-3 rounded-[var(--gz-radius-lg)] border-[length:var(--gz-border-thick)] border-[var(--gz-outline)] bg-[var(--gz-surface)] p-4">
+        <strong className="text-[var(--gz-text)]">{selected ? (selected.crop?.name && selected.state !== "tilled" ? `${selected.crop.name}: ` : "") + STATE_TEXT[selected.state] : "Pick a plot"}</strong>
         {selected?.state === "growing" && selected.plantedAt != null && selected.endsAt != null && (
           <GrowthTimer
             key={`${selected.id}${selected.endsAt}`}
@@ -76,9 +76,9 @@ export default function Demo() {
             onSpeedUp={() => { setGems((g) => g - 2); setTiles((all) => all.map((x) => (x.id === selected.id ? { ...x, endsAt: Date.now() } : x))); }}
           />
         )}
-        {selected?.state === "ready" && <p className="m-0 text-sm text-[var(--cz-text)]">Pick it with the basket.</p>}
-        <p className="m-0 text-sm text-[var(--cz-text-muted)]">Gems: {gems} · Basket: {Object.keys(basket).length ? Object.entries(basket).map(([k, v]) => `${k} ×${v}`).join(", ") : "empty"}</p>
-        <p className="m-0 text-sm text-[var(--cz-text-muted)]">Tip: drag a seed from the hotbar straight onto a tilled plot.</p>
+        {selected?.state === "ready" && <p className="m-0 text-sm text-[var(--gz-text)]">Pick it with the basket.</p>}
+        <p className="m-0 text-sm text-[var(--gz-text-muted)]">Gems: {gems} · Basket: {Object.keys(basket).length ? Object.entries(basket).map(([k, v]) => `${k} ×${v}`).join(", ") : "empty"}</p>
+        <p className="m-0 text-sm text-[var(--gz-text-muted)]">Tip: drag a seed from the hotbar straight onto a tilled plot.</p>
       </div>
     </div>
   );

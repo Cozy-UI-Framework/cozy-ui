@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialBuffBar, SpatialButton, type SpatialBuff } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { Grain, Sun } from "../art";
 import { Lantern, Teapot } from "../art/game";
@@ -38,7 +38,7 @@ export default function SpatialBuffBarDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialBuffBar
         id="demo-buffs"
         buffs={buffs}

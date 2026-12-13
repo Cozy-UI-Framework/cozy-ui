@@ -1,4 +1,4 @@
-// The wheel in Cozy Spatial. A piece that scrolls by itself (a window, SpatialScroller; a field of several lines,
+// The wheel in Goozz Spatial. A piece that scrolls by itself (a window, SpatialScroller; a field of several lines,
 // SpatialField) takes the wheel while the pointer is over it, before the page and the camera do. One listener on
 // what holds the canvas serves every such piece, the innermost first: a piece inside another one has the wheel
 // first, and the one around it only when that one has nothing more to take, as a page scrolls under a textarea

@@ -1,4 +1,4 @@
-// The Cozy Spatial pages, collected from the entry files next to this folder: one file per component
+// The Goozz Spatial pages, collected from the entry files next to this folder: one file per component
 // (../spatial-<slug>.ts), and nothing registers a component by hand. The same files feed scripts/spatial-collect.mjs,
 // which keeps the package index, the registry and the READMEs in step with them.
 import { SPATIAL_SECTION_ORDER, type SpatialSection } from "./sections";

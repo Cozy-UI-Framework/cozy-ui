@@ -5,14 +5,14 @@
   "description": "A full-frame impact flash at one or more times.",
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme",
-    "Cozy-UI-Framework/cozy-ui/moment-core",
-    "Cozy-UI-Framework/cozy-ui/moments"
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/moment-core",
+    "goozz-ui/goozz-ui/moments"
   ],
   "files": [
     {
       "path": "src/components/ui/screen-flash.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { flashOpacity } from \"@/lib/moments\";\nimport { useMoment } from \"@/components/ui/moment-core\";\n\nexport type ScreenFlashProps = React.ComponentProps<\"div\"> & {\n  /** Clock time in seconds at which the flash peaks, or several times. Default 0. */\n  at?: number | readonly number[];\n  /** Seconds the flash takes to fade in and out either side of each peak. Default 0.1. */\n  width?: number;\n  /** Peak opacity, 0 to 1. Default 0.85. */\n  peak?: number;\n  /** `surface` washes the frame in the surface colour, `reward` in the reward colour. Default `surface`. */\n  tone?: \"surface\" | \"reward\";\n};\n\n/**\n * A full-frame impact flash that fills the nearest positioned ancestor. It draws nothing between its peaks, and\n * nothing at all under reduced motion while live.\n */\nexport function ScreenFlash({ at, width, peak, tone = \"surface\", className, style, ...props }: ScreenFlashProps) {\n  const { t, reduced } = useMoment({ rest: 0 });\n  const o = flashOpacity(t, at ?? 0, { width, peak });\n  if (reduced || o <= 0.01) return null;\n  return <div data-slot=\"screen-flash\" aria-hidden=\"true\" data-tone={tone} className={cn(\"cz-flash\", className)} style={{ opacity: o, ...style }} {...props} />;\n}\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { flashOpacity } from \"@/lib/moments\";\nimport { useMoment } from \"@/components/ui/moment-core\";\n\nexport type ScreenFlashProps = React.ComponentProps<\"div\"> & {\n  /** Clock time in seconds at which the flash peaks, or several times. Default 0. */\n  at?: number | readonly number[];\n  /** Seconds the flash takes to fade in and out either side of each peak. Default 0.1. */\n  width?: number;\n  /** Peak opacity, 0 to 1. Default 0.85. */\n  peak?: number;\n  /** `surface` washes the frame in the surface colour, `reward` in the reward colour. Default `surface`. */\n  tone?: \"surface\" | \"reward\";\n};\n\n/**\n * A full-frame impact flash that fills the nearest positioned ancestor. It draws nothing between its peaks, and\n * nothing at all under reduced motion while live.\n */\nexport function ScreenFlash({ at, width, peak, tone = \"surface\", className, style, ...props }: ScreenFlashProps) {\n  const { t, reduced } = useMoment({ rest: 0 });\n  const o = flashOpacity(t, at ?? 0, { width, peak });\n  if (reduced || o <= 0.01) return null;\n  return <div data-slot=\"screen-flash\" aria-hidden=\"true\" data-tone={tone} className={cn(\"gz-flash\", className)} style={{ opacity: o, ...style }} {...props} />;\n}\n",
       "type": "registry:ui"
     }
   ],

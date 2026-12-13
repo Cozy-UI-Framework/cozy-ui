@@ -1,7 +1,7 @@
 // SpatialText: a line of the kit's type, painted to a canvas texture on a plane the WebGL (and so the WebXR)
 // renderer draws. A DOM node would not appear in an immersive session; a canvas always does.
 import * as React from "react";
-import { spatialInk, type CozySpatialMaterial, type SpatialAccent } from "./material";
+import { spatialInk, type GoozzSpatialMaterial, type SpatialAccent } from "./material";
 import { cssTextShadows, cssTextStroke } from "./css";
 import { createCanvas, measureTextBlock, paintTextBlock, textDecorReach, type TextDecor } from "./paint";
 import { makeCanvasTexture } from "./texture";
@@ -9,13 +9,13 @@ import { useSpatialFontsReady } from "./fonts";
 import { SPATIAL_FINE_PX_PER_METER, SPATIAL_METERS_PER_PX, SPATIAL_TEXTURE_MAX_PX } from "./units";
 import { resolveTextStyle, type SpatialTextSpec } from "./text-style";
 import { SpatialInkContext, SpatialOrderContext, useSpatialFrame, type SpatialBox } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { SpatialUnlitMaterial } from "./materials";
 
 export type SpatialTextProps = {
   children: string;
   variant?: SpatialTextSpec;
-  /** "auto" is the label colour of the surface the text sits on, "muted" is --cz-text-muted, a status tone is its AA ink. */
+  /** "auto" is the label colour of the surface the text sits on, "muted" is --gz-text-muted, a status tone is its AA ink. */
   tone?: "auto" | "muted" | SpatialAccent;
   align?: "left" | "center" | "right";
   /** Longest line in design px; the text wraps inside it. */
@@ -34,14 +34,14 @@ export type SpatialTextProps = {
   /** Lift above the face in design px, for text stacked over other content. */
   lift?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
-   * The rule's -webkit-text-stroke, as it writes it ("4px var(--cz-map-halo)", the halo of a map label): stroked
+   * The rule's -webkit-text-stroke, as it writes it ("4px var(--gz-map-halo)", the halo of a map label): stroked
    * under the letters, as paint-order: stroke fill draws it, so what shows is its outer half. "0" and "none"
    * draw none.
    */
   stroke?: string;
-  /** The rule's text-shadow, as it writes it ("0 1px 0 var(--cz-primary-wall)", the shade under a tinted button's label): laid under the letters. "none" is none. */
+  /** The rule's text-shadow, as it writes it ("0 1px 0 var(--gz-primary-wall)", the shade under a tinted button's label): laid under the letters. "none" is none. */
   shadow?: string;
   name?: string;
 };
@@ -82,7 +82,7 @@ export function textDensity(scale: number, blockWidth: number, blockHeight: numb
  * The function changes identity when the theme or the web font changes.
  */
 export function useSpatialMeasure() {
-  const { tokens, scale } = useCozySpatialTheme();
+  const { tokens, scale } = useGoozzSpatialTheme();
   const family = tokens.font.family;
   const fontsReady = useSpatialFontsReady(family, [tokens.font.weightRegular, tokens.font.weightStrong, tokens.font.weightThin]);
   return React.useCallback(
@@ -108,7 +108,7 @@ function SpatialText({
   shadow: shadowWords,
   name,
 }: SpatialTextProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px, read } = theme;
   const frame = useSpatialFrame();
   const surfaceInk = React.useContext(SpatialInkContext);
@@ -123,7 +123,7 @@ function SpatialText({
     const stroke = readStroke && readStroke.width > 0 && readStroke.color ? { width: readStroke.width, color: readStroke.color } : null;
     const shadows = shadowWords ? cssTextShadows(shadowWords, read) : null;
     const unreadable = (strokeWords && !readStroke ? strokeWords : "") || (shadowWords && !shadows ? shadowWords : "");
-    if (unreadable) throw new Error(`Cozy Spatial: "${unreadable}" cannot be read as the stroke or the shadow of text`);
+    if (unreadable) throw new Error(`Goozz Spatial: "${unreadable}" cannot be read as the stroke or the shadow of text`);
     return { stroke, shadows };
   }, [strokeWords, shadowWords, read]);
 

@@ -1,9 +1,9 @@
-// Small toy-like illustrations for the docs examples, drawn for Cozy UI (MIT, like the rest).
+// Small toy-like illustrations for the docs examples, drawn for Goozz UI (MIT, like the rest).
 // One light from the top left; every shape has a dark outline, a flat fill, a lighter top and a shadow side.
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
-const O = "var(--cz-outline)";
+const O = "var(--gz-outline)";
 const sw = 3.2;
 const common = { strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
@@ -72,7 +72,7 @@ export const Tools = (p: P) => (
 
 /** A small diorama for the HUD block: sky, hills, a field, a cottage and trees. */
 export const Scene = (p: P) => (
-  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A cozy village yard with a tiled cottage, trees and a green field" {...p} {...common}>
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A snug village yard with a tiled cottage, trees and a green field" {...p} {...common}>
     <defs>
       <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9FD3E6" /><stop offset="1" stopColor="#E6F2E4" /></linearGradient>
       <linearGradient id="field" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#9CC85A" /><stop offset="1" stopColor="#6F9440" /></linearGradient>

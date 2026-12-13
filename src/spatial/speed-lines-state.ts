@@ -1,17 +1,17 @@
-// The rule words and arithmetic of the speed lines and the screen flash (.cz-speed-lines and .cz-flash in
+// The rule words and arithmetic of the speed lines and the screen flash (.gz-speed-lines and .gz-flash in
 // components.css 336-339, drawn in 2D by src/components/ui/speed-lines.tsx and screen-flash.tsx). The line geometry
 // and the flash timing are copies of src/lib/particles.ts and src/lib/moments.ts (held to them by the tests).
 // Dependency-free apart from ./moment-state, which is itself dependency-free: the tests run without node_modules.
 
 import { flashOpacity } from "./moment-state";
 
-/** .cz-speed-lines colour: the lines are drawn in the surface top colour at 55%, fully transparent elsewhere. */
-export const SPEED_LINES_COLOR = "color-mix(in srgb, var(--cz-surface-top) 55%, transparent)";
+/** .gz-speed-lines colour: the lines are drawn in the surface top colour at 55%, fully transparent elsewhere. */
+export const SPEED_LINES_COLOR = "color-mix(in srgb, var(--gz-surface-top) 55%, transparent)";
 
-/** .cz-flash background, by its tone: `.cz-flash` (surface) and `.cz-flash[data-tone="reward"]`. */
+/** .gz-flash background, by its tone: `.gz-flash` (surface) and `.gz-flash[data-tone="reward"]`. */
 export const FLASH_COLOR = {
-  surface: "color-mix(in srgb, var(--cz-surface-top) 55%, white)",
-  reward: "color-mix(in srgb, var(--cz-reward) 45%, white)",
+  surface: "color-mix(in srgb, var(--gz-surface-top) 55%, white)",
+  reward: "color-mix(in srgb, var(--gz-reward) 45%, white)",
 } as const;
 
 /** The 2D component's own defaults: 64 radial lines or 26 streaks, the flash 0.1 s either side, peak 0.85. */

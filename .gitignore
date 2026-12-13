@@ -3,11 +3,11 @@ dist/
 dist-ssr/
 dist-single/
 *.tsbuildinfo
-packages/cozy-ui/dist/
-packages/cozy-ui/LICENSE
-packages/cozy-ui-mcp/node_modules/
-packages/cozy-ui-mcp/package-lock.json
+packages/goozz-ui/dist/
+packages/goozz-ui/LICENSE
+packages/goozz-ui-mcp/node_modules/
+packages/goozz-ui-mcp/package-lock.json
 xr-shots/
-packages/cozy-ui-xr-emulator/dist/
+packages/goozz-ui-xr-emulator/dist/
 menu-shots/
 xrui-shots/

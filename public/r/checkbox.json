@@ -8,13 +8,13 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme",
-    "Cozy-UI-Framework/cozy-ui/glyphs"
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/glyphs"
   ],
   "files": [
     {
       "path": "src/components/ui/checkbox.tsx",
-      "content": "import * as React from \"react\";\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { CheckGlyph } from \"./glyphs\";\n\nfunction Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root data-slot=\"checkbox\" className={cn(\"cz-checkbox\", className)} {...props}>\n      <CheckboxPrimitive.Indicator data-slot=\"checkbox-indicator\">\n        <CheckGlyph />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
+      "content": "import * as React from \"react\";\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { CheckGlyph } from \"./glyphs\";\n\nfunction Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root data-slot=\"checkbox\" className={cn(\"gz-checkbox\", className)} {...props}>\n      <CheckboxPrimitive.Indicator data-slot=\"checkbox-indicator\">\n        <CheckGlyph />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
       "type": "registry:ui"
     }
   ],

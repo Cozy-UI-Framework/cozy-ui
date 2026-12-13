@@ -1,4 +1,4 @@
-// The kit's purchase dialog (purchase-dialog-state.ts) held against its rule (.cz-purchase in components.css and glass.css),
+// The kit's purchase dialog (purchase-dialog-state.ts) held against its rule (.gz-purchase in components.css and glass.css),
 // the 2D PurchaseDialog's own source (src/components/ui/purchase-dialog.tsx: its labels, its fill, its long press) and the
 // Spatial part that draws it. Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-purchase-dialog.test.mjs
 import { test } from "node:test";
@@ -31,36 +31,36 @@ test("the 2D labels and fill are the Spatial dialog's, word for word", () => {
 });
 
 test("the rule's numbers are the stylesheet's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-purchase", "gap: var(--cz-space-3)", "max-width: 420px");
-  plastic.declares(".cz-purchase__head", "gap: var(--cz-space-1)", "padding-right: 48px");
-  plastic.declares(".cz-purchase__item", "padding: var(--cz-space-3)", "gap: var(--cz-space-3)", "border-radius: var(--cz-radius-lg)");
-  plastic.declares(".cz-purchase__icon", "width: 64px", "height: 64px", "padding: 6px", "border-radius: var(--cz-radius-md)");
-  plastic.declares(".cz-purchase__pop", "width: 96px", "height: 96px", "padding: 10px");
-  plastic.declares(".cz-purchase__units", "margin-left: 0.5em", "padding: 1px 0.5em", "border: 2px solid var(--cz-outline)", "font-size: 0.7em", "font-weight: 800", "vertical-align: 0.15em");
-  plastic.declares(".cz-purchase__name", "font-size: var(--cz-font-size-lg)", "line-height: 1.25");
-  plastic.declares(".cz-purchase__row", "gap: var(--cz-space-3)");
-  plastic.declares(".cz-purchase__qty", "min-width: 2.2ch", "font-weight: 800");
-  plastic.declares(".cz-purchase__total", "padding: var(--cz-space-2) var(--cz-space-3)", "border: var(--cz-border-thin) solid var(--cz-outline-soft)", "border-radius: var(--cz-radius-md)");
-  plastic.declares(".cz-purchase__free", "font-size: 19px", "font-weight: 800");
-  plastic.declares(".cz-purchase__cur-icon", "width: 22px", "height: 22px");
-  plastic.declares(".cz-purchase__balances", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-purchase__need", "padding: var(--cz-space-2) var(--cz-space-3)", "border: var(--cz-border-thin) solid var(--cz-danger)", "border-radius: var(--cz-radius-md)");
-  plastic.declares(".cz-purchase__error", "padding: var(--cz-space-2) var(--cz-space-3)", "font-weight: 700", "background: var(--cz-danger)");
-  plastic.declares(".cz-purchase__success-text", "font-size: var(--cz-font-size-lg)", "font-weight: 800");
-  plastic.declares(".cz-purchase__actions", "gap: var(--cz-space-3)");
-  plastic.declares(".cz-purchase__pop", `animation: ${local.PURCHASE_ANIMATION.pop}`);
+  plastic.declares(".gz-purchase", "gap: var(--gz-space-3)", "max-width: 420px");
+  plastic.declares(".gz-purchase__head", "gap: var(--gz-space-1)", "padding-right: 48px");
+  plastic.declares(".gz-purchase__item", "padding: var(--gz-space-3)", "gap: var(--gz-space-3)", "border-radius: var(--gz-radius-lg)");
+  plastic.declares(".gz-purchase__icon", "width: 64px", "height: 64px", "padding: 6px", "border-radius: var(--gz-radius-md)");
+  plastic.declares(".gz-purchase__pop", "width: 96px", "height: 96px", "padding: 10px");
+  plastic.declares(".gz-purchase__units", "margin-left: 0.5em", "padding: 1px 0.5em", "border: 2px solid var(--gz-outline)", "font-size: 0.7em", "font-weight: 800", "vertical-align: 0.15em");
+  plastic.declares(".gz-purchase__name", "font-size: var(--gz-font-size-lg)", "line-height: 1.25");
+  plastic.declares(".gz-purchase__row", "gap: var(--gz-space-3)");
+  plastic.declares(".gz-purchase__qty", "min-width: 2.2ch", "font-weight: 800");
+  plastic.declares(".gz-purchase__total", "padding: var(--gz-space-2) var(--gz-space-3)", "border: var(--gz-border-thin) solid var(--gz-outline-soft)", "border-radius: var(--gz-radius-md)");
+  plastic.declares(".gz-purchase__free", "font-size: 19px", "font-weight: 800");
+  plastic.declares(".gz-purchase__cur-icon", "width: 22px", "height: 22px");
+  plastic.declares(".gz-purchase__balances", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-purchase__need", "padding: var(--gz-space-2) var(--gz-space-3)", "border: var(--gz-border-thin) solid var(--gz-danger)", "border-radius: var(--gz-radius-md)");
+  plastic.declares(".gz-purchase__error", "padding: var(--gz-space-2) var(--gz-space-3)", "font-weight: 700", "background: var(--gz-danger)");
+  plastic.declares(".gz-purchase__success-text", "font-size: var(--gz-font-size-lg)", "font-weight: 800");
+  plastic.declares(".gz-purchase__actions", "gap: var(--gz-space-3)");
+  plastic.declares(".gz-purchase__pop", `animation: ${local.PURCHASE_ANIMATION.pop}`);
   assert.ok(kitPlays(local.PURCHASE_ANIMATION.pop), "the pop is a shorthand the kit plays");
   assert.deepEqual([local.PURCHASE_RULE.maxWidth, local.PURCHASE_RULE.headPadRight, local.PURCHASE_RULE.icon, local.PURCHASE_RULE.iconPad, local.PURCHASE_RULE.pop, local.PURCHASE_RULE.popPad], [420, 48, 64, 6, 96, 10]);
   assert.deepEqual([local.PURCHASE_RULE.unitsMarginEm, local.PURCHASE_RULE.unitsPadYPx, local.PURCHASE_RULE.unitsPadXEm, local.PURCHASE_RULE.unitsBorderPx, local.PURCHASE_RULE.unitsFontEm, local.PURCHASE_RULE.unitsValignEm], [0.5, 1, 0.5, 2, 0.7, 0.15]);
   assert.deepEqual([local.PURCHASE_RULE.qtyMinWidthCh, local.PURCHASE_RULE.freePx, local.PURCHASE_RULE.curIcon], [2.2, 19, 22]);
   assert.equal(local.PURCHASE_RULE.nameLineHeight, 1.25);
-  assert.equal(local.PURCHASE_PAINT.total, "var(--cz-surface-sunken)");
+  assert.equal(local.PURCHASE_PAINT.total, "var(--gz-surface-sunken)");
 });
 
 test("under Liquid Glass the item and the total are panes, the need a tinted pane, and the pop keeps its rim", () => {
-  glass.declares(".cz-purchase__item", "border-color: color-mix(in srgb, var(--rarity, var(--cz-outline)) 40%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-purchase__total", "border-color: color-mix(in srgb, var(--rarity, var(--cz-outline)) 40%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-purchase__need", "border-color: color-mix(in srgb, var(--cz-danger) 55%, transparent)", "box-shadow: var(--cz-glass-rim)");
+  glass.declares(".gz-purchase__item", "border-color: color-mix(in srgb, var(--rarity, var(--gz-outline)) 40%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-purchase__total", "border-color: color-mix(in srgb, var(--rarity, var(--gz-outline)) 40%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-purchase__need", "border-color: color-mix(in srgb, var(--gz-danger) 55%, transparent)", "box-shadow: var(--gz-glass-rim)");
 });
 
 test("the arithmetic: the quantity clamps, a real price is one, the totals and the shortfall", () => {

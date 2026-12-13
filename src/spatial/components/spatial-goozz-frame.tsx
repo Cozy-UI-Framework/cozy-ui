@@ -1,3 +1,3 @@
 import { SpatialClock } from "../clock";
-const SpatialCozyFrame = SpatialClock;
-export { SpatialCozyFrame };
+const SpatialGoozzFrame = SpatialClock;
+export { SpatialGoozzFrame };

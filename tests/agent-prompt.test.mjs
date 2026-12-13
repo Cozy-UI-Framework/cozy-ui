@@ -30,7 +30,7 @@ test("AGENT_PROMPT is the default selection (everything ticked)", () => {
 });
 
 test("the MCP data (overview = llms.txt, install = llms-full.txt) carries the default prompt and the procedure", () => {
-  const data = JSON.parse(readFileSync(join(root, "packages/cozy-ui-mcp/data.json"), "utf8"));
+  const data = JSON.parse(readFileSync(join(root, "packages/goozz-ui-mcp/data.json"), "utf8"));
   for (const part of [prompt, AGENT_PROCEDURE.trim()]) {
     assert.ok(data.overview.includes(part), "data.json overview is out of date. Run: pnpm build");
     assert.ok(data.install.includes(part), "data.json install is out of date. Run: pnpm build");
@@ -47,7 +47,7 @@ test("prerender builds llms.txt from the module, and the docs pages import it", 
 });
 
 test("no hand-written second copy of the prompt exists in the sources", () => {
-  const generated = new Set(["README.md", "packages/cozy-ui/README.md", "packages/cozy-ui-mcp/data.json", "tests/agent-prompt.test.mjs"]);
+  const generated = new Set(["README.md", "packages/goozz-ui/README.md", "packages/goozz-ui-mcp/data.json", "tests/agent-prompt.test.mjs"]);
   const hits = [];
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
@@ -56,7 +56,7 @@ test("no hand-written second copy of the prompt exists in the sources", () => {
       const rel = path.slice(root.length + 1);
       if (statSync(path).isDirectory()) { walk(path); continue; }
       if (!/\.(md|ts|tsx|mjs|json|html)$/.test(name) || generated.has(rel) || rel === "src/docs/agent-prompt.ts") continue;
-      if (readFileSync(path, "utf8").includes("Install Cozy UI in this project.")) hits.push(rel);
+      if (readFileSync(path, "utf8").includes("Install Goozz UI in this project.")) hits.push(rel);
     }
   };
   for (const dir of ["src", "scripts", "packages", "tests"]) if (existsSync(join(root, dir))) walk(join(root, dir));
@@ -75,7 +75,7 @@ test("the prompt is short and always carries the rules, the docs URL and the sco
     assert.ok(!text.includes("```"));
     assert.equal(text, buildAgentPrompt({ ...sel }), "pure");
     for (const s of [
-      "https://framework.solo.engineer/cozy-ui/llms.txt",
+      "https://framework.solo.engineer/goozz-ui/llms.txt",
       "Do not change existing global styles",
       "data-material on the section that uses it",
       "Do not overwrite a file that was customized locally. On a conflict, stop and ask me.",
@@ -129,19 +129,19 @@ test("every ticked option has a label (the selection model covers the configurat
 test("the procedure keeps the detail the short prompt dropped", () => {
   for (const s of [
     "components.json",
-    "npx shadcn@latest add Cozy-UI-Framework/cozy-ui/cozy-theme Cozy-UI-Framework/cozy-ui/button",
-    "@0xtrou/cozy-ui/fonts.css", "@0xtrou/cozy-ui/styles.css", "@0xtrou/cozy-ui/cozy.css",
-    "https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css",
-    "<Toaster />", "claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp",
+    "npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button",
+    "@0xtrou/goozz-ui/fonts.css", "@0xtrou/goozz-ui/styles.css", "@0xtrou/goozz-ui/goozz.css",
+    "https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css",
+    "<Toaster />", "claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp",
     'data-material="glass"', 'data-material="paper"', "Plastic is the default (no attribute)",
-    "New project (the kit owns the page)", "body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }",
+    "New project (the kit owns the page)", "body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }",
     "Existing project: do NOT change body, html, global styles or fonts",
     'the "build" and "test" scripts', "only those that exist in package.json", "Never invent a script",
     "with no tsconfig.json skip the type check", "report a failure as caused by this install only if it is new",
     "Monorepo", "workspace package that owns the app",
     "do not pass --overwrite", "On a conflict, stop and ask",
     'check before you add any "use client"',
-    "<CozySoundProvider>", 'import { CozySoundProvider } from "@0xtrou/cozy-ui"', '"@/components/ui/sound"',
+    "<GoozzSoundProvider>", 'import { GoozzSoundProvider } from "@0xtrou/goozz-ui"', '"@/components/ui/sound"',
     "three, @react-three/fiber and @react-three/xr",
   ]) assert.ok(AGENT_PROCEDURE.includes(s), `missing: ${s}`);
   assert.ok(!AGENT_PROCEDURE.includes("```"));
@@ -153,9 +153,9 @@ test("the claims of the procedure match the code", () => {
   const vite = readFileSync(join(root, "vite.lib.config.ts"), "utf8");
   assert.ok(vite.includes('"use client"') && vite.includes('includes("components/")'), "the package banner adds use client to components/");
   assert.ok(!readFileSync(join(root, "src/components/ui/button.tsx"), "utf8").includes("use client"), "the registry source has no directive");
-  assert.ok(readFileSync(join(root, "src/components/ui/sound.tsx"), "utf8").includes("function CozySoundProvider"));
+  assert.ok(readFileSync(join(root, "src/components/ui/sound.tsx"), "utf8").includes("function GoozzSoundProvider"));
   const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
   assert.ok(registry.items.find((i) => i.name === "sound").files.some((f) => f.path === "src/components/ui/sound.tsx"));
   assert.ok(readFileSync(join(root, "src/lib.css"), "utf8").includes(":where(body)"), "styles.css has a zero-specificity body baseline");
-  assert.ok(!readFileSync(join(root, "public/r/cozy.css"), "utf8").includes(":where(body)"), "cozy.css sets nothing on body");
+  assert.ok(!readFileSync(join(root, "public/r/goozz.css"), "utf8").includes(":where(body)"), "goozz.css sets nothing on body");
 });

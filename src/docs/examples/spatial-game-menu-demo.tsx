@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialGameMenu, type SpatialGameMenuItem, type SpatialGameSetting } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ITEMS: SpatialGameMenuItem[] = [
   { id: "resume", label: "Resume", primary: true },
@@ -47,7 +47,7 @@ export default function SpatialGameMenuDemo() {
       target={[0, 0.3, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialGameMenu
         id="demo-game-menu"
         open={open}

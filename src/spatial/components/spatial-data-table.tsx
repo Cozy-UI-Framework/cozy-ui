@@ -1,7 +1,7 @@
-// The kit's data table (.cz-dt__* in components.css, under Liquid Glass in glass.css, drawn in 2D by
+// The kit's data table (.gz-dt__* in components.css, under Liquid Glass in glass.css, drawn in 2D by
 // src/components/ui/data-table.tsx on TanStack Table): the toolbar of search and facets, the board of
-// .cz-dt__board with the sticky head and the rows of .cz-table--data, the selection bar that rises in with
-// the rule's cz-rise, and the pager under it. The Spatial one takes plain columns and rows — no TanStack
+// .gz-dt__board with the sticky head and the rows of .gz-table--data, the selection bar that rises in with
+// the rule's gz-rise, and the pager under it. The Spatial one takes plain columns and rows — no TanStack
 // Table, no dependency beyond the kit — and plays the kit's own parts: SpatialInput for the search,
 // SpatialPopover and SpatialCheckbox for the facets, SpatialDropdownMenu for "Columns", SpatialSelect for
 // rows per page, SpatialSkeleton for loading, SpatialTooltip for the icon actions, and the table package's
@@ -34,7 +34,7 @@ import { paintTableRow } from "../table-paint";
 import { TABLE, TABLE_DATA_PAINT, TABLE_GLASS_PAINT, TABLE_PAINT, columnStarts, columnWidths, cycleSort, rowLabel, sortRows, tableColumnBox, type SortDirection } from "../table-state";
 import { SpatialGroupContext, useOptionalSpatialContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialList } from "../list";
-import { colorWithAlpha, type CozySpatialMaterial, type SpatialSurfaceState } from "../material";
+import { colorWithAlpha, type GoozzSpatialMaterial, type SpatialSurfaceState } from "../material";
 import { parseInsetShadows, paintInsetShadows, type SpatialGlyphName } from "../paint";
 import { SpatialCast } from "../cast";
 import { SpatialPaint } from "../paint-plane";
@@ -43,7 +43,7 @@ import { SPATIAL_SCROLLBAR_PX } from "../scroll-state";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, SpatialSurfaceFrameContext, innerFrame, spatialBorderPx, useSpatialFrame, type SpatialBox, type SpatialSurfaceFrame } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
 import { SpatialCheckbox } from "./spatial-checkbox";
 import { SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
@@ -89,13 +89,13 @@ export type SpatialDataTableAction<T> = {
   onPress: (rows: T[]) => void;
 };
 
-/** The gap of the toolbar row (.cz-dt__toolbar: gap var(--cz-space-2)). */
+/** The gap of the toolbar row (.gz-dt__toolbar: gap var(--gz-space-2)). */
 const TOOLBAR_GAP = 8;
 
 /**
- * The 2D IconAction (.cz-dt__action): a square icon button whose tooltip text is also its accessible name.
- * "outline" is the kit's outline button, the face the pager's steps wear; "ghost" is .cz-button--ghost, the
- * painted label of the rule — nothing at all until touched, the --cz-secondary tint lying behind the glyph,
+ * The 2D IconAction (.gz-dt__action): a square icon button whose tooltip text is also its accessible name.
+ * "outline" is the kit's outline button, the face the pager's steps wear; "ghost" is .gz-button--ghost, the
+ * painted label of the rule — nothing at all until touched, the --gz-secondary tint lying behind the glyph,
  * the well of :active under it.
  */
 function GlyphAction({
@@ -116,20 +116,20 @@ function GlyphAction({
   /** Turn about the centre, in degrees (the 2D pager's steps back stand turned 180deg). */
   rotation?: number;
   onPress?: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({ id: `spatial-dt-action-${React.useId()}`, label, disabled, onPress });
   if (!frame || !box) return null;
   const glass = colors.isGlass;
   const surfaceState: SpatialSurfaceState = disabled ? "disabled" : state.phase === "pressed" ? "pressed" : state.phase === "hovered" ? "hover" : "rest";
-  // .cz-button--ghost: background color-mix(in srgb, var(--cz-secondary) 45%, transparent) hovered, 75% held,
+  // .gz-button--ghost: background color-mix(in srgb, var(--gz-secondary) 45%, transparent) hovered, 75% held,
   // with the well of :active under the tint; nothing at all at rest.
   const paintGhost = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       const held = state.phase === "pressed";
-      const colour = cssColor(`color-mix(in srgb, var(--cz-secondary) ${held ? 75 : 45}%, transparent)`, read);
+      const colour = cssColor(`color-mix(in srgb, var(--gz-secondary) ${held ? 75 : 45}%, transparent)`, read);
       if (colour) {
         ctx.fillStyle = cssColorString(colour);
         ctx.fillRect(0, 0, box.width * k, box.height * k);
@@ -154,22 +154,22 @@ function GlyphAction({
         handlers={disabled ? undefined : pointerHandlers}
         hitPadding={tokens.space["2"]}
       >
-        {/* .cz-button svg: 1.15em of the button's size-sm text, centred on the face. */}
+        {/* .gz-button svg: 1.15em of the button's size-sm text, centred on the face. */}
         <SpatialGlyph glyph={glyph} size={1.15 * tokens.font.sizeSm} rotation={rotation} at={{ x: box.width / 2, y: box.height / 2 }} material={material} />
       </SpatialSurface>
     </group>
   );
 }
 
-/** The ghost text button of the toolbar and the facet board (.cz-button--ghost .cz-button--sm): the words on nothing at all, tinted while it is touched. */
-function TextAction({ box, words, onPress, material }: { box: SpatialBox; words: string; onPress?: () => void; material?: CozySpatialMaterial }) {
+/** The ghost text button of the toolbar and the facet board (.gz-button--ghost .gz-button--sm): the words on nothing at all, tinted while it is touched. */
+function TextAction({ box, words, onPress, material }: { box: SpatialBox; words: string; onPress?: () => void; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({ id: `spatial-dt-text-${React.useId()}`, label: words, onPress });
   if (!frame || !box) return null;
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
-      const colour = cssColor(`color-mix(in srgb, var(--cz-secondary) ${state.phase === "pressed" ? 75 : 45}%, transparent)`, read);
+      const colour = cssColor(`color-mix(in srgb, var(--gz-secondary) ${state.phase === "pressed" ? 75 : 45}%, transparent)`, read);
       if (colour) {
         ctx.fillStyle = cssColorString(colour);
         ctx.fillRect(0, 0, box.width * k, box.height * k);
@@ -193,7 +193,7 @@ function TextAction({ box, words, onPress, material }: { box: SpatialBox; words:
         handlers={pointerHandlers}
         hitPadding={0}
       >
-        {/* .cz-button--sm: font-size var(--cz-font-size-sm), padding 0 var(--cz-space-3). */}
+        {/* .gz-button--sm: font-size var(--gz-font-size-sm), padding 0 var(--gz-space-3). */}
         <SpatialText variant="small" box={{ x: tokens.space["3"], y: box.height / 2 }}>
           {words}
         </SpatialText>
@@ -202,13 +202,13 @@ function TextAction({ box, words, onPress, material }: { box: SpatialBox; words:
   );
 }
 
-/** The trigger of one facet (.cz-dt__facet): the kit's filter glyph, the title, and the chips of what is chosen, on the dashed face of the rule — solid, and 3px out, once values are chosen. */
-function FacetTrigger({ box, title, chips, active, material }: { box: SpatialBox; title: string; chips: readonly string[]; active: boolean; material?: CozySpatialMaterial }) {
+/** The trigger of one facet (.gz-dt__facet): the kit's filter glyph, the title, and the chips of what is chosen, on the dashed face of the rule — solid, and 3px out, once values are chosen. */
+function FacetTrigger({ box, title, chips, active, material }: { box: SpatialBox; title: string; chips: readonly string[]; active: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const { state, pointerHandlers } = useSpatialControl({ id: `spatial-dt-facet-${React.useId()}`, label: title });
-  // .cz-dt__facet: transition translate var(--cz-motion-fast) var(--cz-motion-ease-bounce); :hover translate 0 -1px.
+  // .gz-dt__facet: transition translate var(--gz-motion-fast) var(--gz-motion-ease-bounce); :hover translate 0 -1px.
   const rise = useSpatialTween(state.phase === "hovered" ? DT.facetHoverLift : 0, tokens.motion.fast, tokens.motion.easeBounce);
   const lifted = React.useRef<THREE.Group>(null);
   useFrame(() => {
@@ -225,7 +225,7 @@ function FacetTrigger({ box, title, chips, active, material }: { box: SpatialBox
     (ctx: CanvasRenderingContext2D, k: number) => paintFacetFace(ctx, k, box.width, box.height, tokens.radius.md, skin, read),
     [box.width, box.height, tokens.radius.md, skin, read],
   );
-  // .cz-dt__facet[data-active]: box-shadow 0 3px 0 var(--cz-outline), the flat drop of the rule.
+  // .gz-dt__facet[data-active]: box-shadow 0 3px 0 var(--gz-outline), the flat drop of the rule.
   const drop = React.useMemo(() => {
     const entry = cssOuterShadows(DT_PAINT.facetDrop, read)?.[0];
     return entry ? `${entry.x}px ${entry.y}px ${entry.blur}px ${entry.spread}px ${colorWithAlpha(entry.color, entry.alpha)}` : null;
@@ -257,10 +257,10 @@ function FacetTrigger({ box, title, chips, active, material }: { box: SpatialBox
   );
 }
 
-/** What the face of a facet button holds, laid on the button's own face: the 16px filter glyph, the title, then the chips behind their rule of --cz-surface-sunken. */
-function FacetFace({ title, chips, material }: { title: string; chips: readonly string[]; material?: CozySpatialMaterial }) {
+/** What the face of a facet button holds, laid on the button's own face: the 16px filter glyph, the title, then the chips behind their rule of --gz-surface-sunken. */
+function FacetFace({ title, chips, material }: { title: string; chips: readonly string[]; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const titleWords = measure(title, "small");
@@ -277,14 +277,14 @@ function FacetFace({ title, chips, material }: { title: string; chips: readonly 
   );
   return (
     <>
-      {/* .cz-dt__facet svg: 16px, in --cz-text-muted, on the button's 12px of padding. */}
+      {/* .gz-dt__facet svg: 16px, in --gz-text-muted, on the button's 12px of padding. */}
       <SpatialGlyph glyph="filter" size={DT.facetGlyph} tone="muted" at={{ x: at + DT.facetGlyph / 2, y: frame.height / 2 }} material={material} />
       <SpatialText variant="small" box={{ x: at + DT.facetGlyph + DT.facetGap, y: frame.height / 2 }}>
         {title}
       </SpatialText>
       {chips.length > 0 && (
         <>
-          {/* .cz-dt__facet-values: border-left 2px solid var(--cz-surface-sunken), then the chips on 6px. */}
+          {/* .gz-dt__facet-values: border-left 2px solid var(--gz-surface-sunken), then the chips on 6px. */}
           <group position={frame.place({ x: valuesAt, y: (frame.height - DT.chipLine) / 2, width: DT.facetValuesBorder, height: DT.chipLine })}>
             <SpatialPaint size={{ width: DT.facetValuesBorder, height: DT.chipLine }} paint={rule} />
           </group>
@@ -309,15 +309,15 @@ function chipRowWidth(chips: readonly string[], measure: (text: string, variant:
   return chips.reduce((sum, chip, index) => sum + (index > 0 ? DT.facetValuesGap : 0) + 2 * DT.chipPadX + measure(chip, "tiny").width, 0);
 }
 
-/** One chip of the facet button (.cz-dt__chip): the value on --cz-secondary in the tone's own ink, cut 6px. */
-function Chip({ box, words, material }: { box: SpatialBox; words: string; material?: CozySpatialMaterial }) {
+/** One chip of the facet button (.gz-dt__chip): the value on --gz-secondary in the tone's own ink, cut 6px. */
+function Chip({ box, words, material }: { box: SpatialBox; words: string; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
       <SpatialSurface size={[box.width * px(1), box.height * px(1)]} tone="secondary" material={material} relief="flat" finish="plain" border={0} band={0} depth={0} radius={DT.chipRadius} animate={false}>
-        {/* .cz-dt__chip: padding 0 6px, line-height 20px, at font-size-xs. */}
+        {/* .gz-dt__chip: padding 0 6px, line-height 20px, at font-size-xs. */}
         <SpatialText variant="tiny" box={{ x: DT.chipPadX, y: box.height / 2 }}>
           {words}
         </SpatialText>
@@ -334,7 +334,7 @@ export type HeadCell<T> = {
   onToggle: () => void;
 };
 
-/** The strip of heads of the board (.cz-table--data .cz-table__head): the select-all box of the selection column, the sort buttons of the columns that sort, and the 2px outline rule under it all. */
+/** The strip of heads of the board (.gz-table--data .gz-table__head): the select-all box of the selection column, the sort buttons of the columns that sort, and the 2px outline rule under it all. */
 function HeadStrip<T>({
   at,
   inset,
@@ -355,13 +355,13 @@ function HeadStrip<T>({
   selectCol: number;
   allOn: boolean;
   onAll: (on: boolean) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, colors, px, read } = useCozySpatialTheme(material);
+  const { tokens, colors, px, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const glass = colors.isGlass;
-  // .cz-table__head: border-bottom 2px solid var(--cz-outline); under Liquid Glass a quarter of it (glass.css).
+  // .gz-table__head: border-bottom 2px solid var(--gz-outline); under Liquid Glass a quarter of it (glass.css).
   const rule = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       const colour = cssColor(glass ? TABLE_GLASS_PAINT.headBorder : TABLE_PAINT.headBorder, read);
@@ -378,14 +378,14 @@ function HeadStrip<T>({
         <SpatialPaint size={{ width: contentWidth, height: TABLE.headBorder }} paint={rule} />
       </group>
       {selectCol > 0 && (
-        // .cz-table__head: padding 0 var(--cz-space-3): the checkbox stands a padding in from where the column starts.
+        // .gz-table__head: padding 0 var(--gz-space-3): the checkbox stands a padding in from where the column starts.
         <group position={frame.place({ x: inset + pad, y: at + (TABLE.headHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
           <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
         </group>
       )}
       {cells.map((cell) =>
         cell.column.sortable === false ? (
-          // .cz-table__head: the words of a column that does not sort, in --cz-text-muted, on --cz-space-3.
+          // .gz-table__head: the words of a column that does not sort, in --gz-text-muted, on --gz-space-3.
           <SpatialText
             key={cell.column.id}
             variant="tiny"
@@ -412,12 +412,12 @@ type RowProps = {
   onCheck: (on: boolean) => void;
   selected: boolean;
   last: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
-/** One row of the body (.cz-table--data): the cells' own face over the board, the hovered and chosen tints of the rule, the 2px rule under every row but the last, the kit's ring inside it on the keyboard, and the checkbox of the selection column. A control of the mirror, named by its cells, where the app opens rows. */
+/** One row of the body (.gz-table--data): the cells' own face over the board, the hovered and chosen tints of the rule, the 2px rule under every row but the last, the kit's ring inside it on the keyboard, and the checkbox of the selection column. A control of the mirror, named by its cells, where the app opens rows. */
 function DataTableRow({ box, label, cells, checkbox, checked, onCheck, selected, last, onPress, material }: Omit<RowProps, "cells" | "checkbox" | "checked" | "onCheck"> & { label: string; cells: RowProps["cells"]; checkbox: SpatialBox | null; checked: boolean; onCheck: (on: boolean) => void; onPress?: () => void }) {
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const control = useSpatialControl({
     id: `spatial-dt-row-${React.useId()}`,
     label,
@@ -438,7 +438,7 @@ function DataTableRow({ box, label, cells, checkbox, checked, onCheck, selected,
 
 /** A row that opens nothing, as the 2D one without onRowClick: content of the board, its checkbox its only control. */
 function StaticDataTableRow({ box, cells, checkbox, checked, onCheck, selected, last, material }: RowProps) {
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const face = React.useMemo(
     () => ({
       tint: selected ? TABLE_DATA_PAINT.cellSelected : TABLE_DATA_PAINT.cell,
@@ -467,7 +467,7 @@ function RowFace({
   read: (name: string) => string | undefined;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
   // The list's window placed the row; the row's own face places what it holds, so the checkbox stands at its
@@ -498,7 +498,7 @@ function RowFace({
         ))}
         {checkboxAt && checkbox && (
           <group position={checkboxAt}>
-            {/* .cz-table--data .cz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
+            {/* .gz-table--data .gz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
             <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
           </group>
         )}
@@ -507,8 +507,8 @@ function RowFace({
   );
 }
 
-/** .cz-table--data .cz-table__row.is-clickable:focus-visible: outline 3px solid var(--cz-ring), offset -3px in. */
-const RING_WORDS = "var(--cz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
+const RING_WORDS = "var(--gz-ring)";
 
 /**
  * One row of loading bars (data-table.tsx draws them aria-hidden at the real cell sizes): a bar per column, at
@@ -516,12 +516,12 @@ const RING_WORDS = "var(--cz-ring)";
  * are placed by the window's frame as it stands inside the row (innerFrame), so the row is no group of its own —
  * a group moved to the row first would move every bar a second time.
  */
-function SkeletonRow({ box, bars, material }: { box: SpatialBox; bars: { box: SpatialBox }[]; material?: CozySpatialMaterial }) {
+function SkeletonRow({ box, bars, material }: { box: SpatialBox; bars: { box: SpatialBox }[]; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   return (
     <SpatialSurfaceFrameContext.Provider value={innerFrame(frame, box)}>
-      {/* .cz-table--data loading rows: Skeleton h-4, the bars at the cell sizes the columns give. */}
+      {/* .gz-table--data loading rows: Skeleton h-4, the bars at the cell sizes the columns give. */}
       {bars.map((bar, index) => (
         <SpatialSkeleton key={index} width={bar.box.width} height={bar.box.height} box={bar.box} material={material} />
       ))}
@@ -529,17 +529,17 @@ function SkeletonRow({ box, bars, material }: { box: SpatialBox; bars: { box: Sp
   );
 }
 
-/** What an empty or error state stands in (.cz-dt__state): the dashed box of the rule, its words, and the action beside them. */
+/** What an empty or error state stands in (.gz-dt__state): the dashed box of the rule, its words, and the action beside them. */
 function StateBox({ box, words, error, action, material }: {
   box: SpatialBox;
   words: string;
   error: boolean;
   /** The icon action of the state: the Retry of an error, the Reset filters of an empty, filtered one. */
   action?: { label: string; glyph: SpatialGlyphName; onPress: () => void };
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame || !box) return null;
   const paint = React.useCallback(
@@ -547,7 +547,7 @@ function StateBox({ box, words, error, action, material }: {
     [box.width, box.height, tokens.radius.md, error, read],
   );
   if (error) {
-    // .cz-dt__state--error: the box in --cz-danger, the words at its left, the 24px close glyph, and the Retry at the right.
+    // .gz-dt__state--error: the box in --gz-danger, the words at its left, the 24px close glyph, and the Retry at the right.
     return (
       <group position={frame.place(box)}>
         <SpatialSurface size={[box.width * px(1), box.height * px(1)]} material={material} relief="flat" finish="none" border={0} band={0} depth={0} radius={tokens.radius.md} animate={false} paint={paint} hitPadding={0}>
@@ -564,7 +564,7 @@ function StateBox({ box, words, error, action, material }: {
       </group>
     );
   }
-  // .cz-dt__state: the muted words of the rule, centred, with the action beside them when there is one.
+  // .gz-dt__state: the muted words of the rule, centred, with the action beside them when there is one.
   const wordsWidth = measure(words, "small").width;
   const cluster = wordsWidth + (action ? tokens.space["3"] + DT.iconButton : 0);
   return (
@@ -583,7 +583,7 @@ function StateBox({ box, words, error, action, material }: {
   );
 }
 
-/** The board of one facet (.cz-dt__pop): the find field of a long list, the options a window scrolls, and the clear of what is chosen. */
+/** The board of one facet (.gz-dt__pop): the find field of a long list, the options a window scrolls, and the clear of what is chosen. */
 function FacetBoard({ title, options, counts, chosen, onToggle, onClear, material }: {
   title: string;
   options: readonly string[];
@@ -591,22 +591,22 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
   chosen: readonly string[];
   onToggle: (value: string, on: boolean) => void;
   onClear: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, read } = useCozySpatialTheme(material);
+  const { tokens, read } = useGoozzSpatialTheme(material);
   const [finding, setFinding] = React.useState("");
   const measure = useSpatialMeasure();
   if (!frame || !frame.width) return null;
   const shown = options.filter((option) => option.toLowerCase().includes(finding.trim().toLowerCase()));
-  // .cz-dt__pop: the search stands only where the 2D one puts it, over six options (data-table.tsx).
+  // .gz-dt__pop: the search stands only where the 2D one puts it, over six options (data-table.tsx).
   const field = options.length > 6;
   let cursor = 0;
   if (field) {
     cursor = DT.popSearchHeight + tokens.space["2"];
   }
   const listHeight = Math.min(shown.length * DT.popItemHeight, DT.popListHeight);
-  // .cz-dt__pop-foot: the 2px rule of --cz-surface-sunken, then the clear on --cz-space-2 of air.
+  // .gz-dt__pop-foot: the 2px rule of --gz-surface-sunken, then the clear on --gz-space-2 of air.
   const footAt = cursor + listHeight + tokens.space["2"];
   return (
     <group>
@@ -645,18 +645,18 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
 }
 
 /**
- * One option of a facet board (.cz-dt__pop-item: a label round a checkbox): the option's checkbox on --cz-space-2
- * of padding, its words beside it, and the count at the right in --cz-text-muted. The row is the label, and no
+ * One option of a facet board (.gz-dt__pop-item: a label round a checkbox): the option's checkbox on --gz-space-2
+ * of padding, its words beside it, and the count at the right in --gz-text-muted. The row is the label, and no
  * control of its own: the checkbox is the row's one control, named by the option. A pointer resting anywhere on
- * the row wears the rule's tint (.cz-dt__pop-item:hover), and a press anywhere on it toggles the checkbox, as
+ * the row wears the rule's tint (.gz-dt__pop-item:hover), and a press anywhere on it toggles the checkbox, as
  * pressing a label does. The row's pieces are placed by the row's own frame, in its content coordinates.
  */
-function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: SpatialBox; option: string; count: number; on: boolean; onToggle: (value: string, on: boolean) => void; material?: CozySpatialMaterial }) {
+function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: SpatialBox; option: string; count: number; on: boolean; onToggle: (value: string, on: boolean) => void; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const spatial = useOptionalSpatialContext();
   const holdNavigation = spatial?.holdNavigation;
   const releaseNavigation = spatial?.releaseNavigation;
-  const { px, tokens, read } = useCozySpatialTheme(material);
+  const { px, tokens, read } = useGoozzSpatialTheme(material);
   const [hovered, setHovered] = React.useState(false);
   // The press is the label's while the pointer stays a space of the kit from where it went down; past that it is
   // a drag of the camera, as a control's press is.
@@ -718,7 +718,7 @@ function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: S
         <SpatialText variant="small" box={{ x: tokens.space["2"] + TABLE.checkbox + tokens.space["2"], y: DT.popItemHeight / 2 }}>
           {option}
         </SpatialText>
-        {/* .cz-dt__count: --cz-text-muted, tabular-nums in 2D. */}
+        {/* .gz-dt__count: --gz-text-muted, tabular-nums in 2D. */}
         <SpatialText variant="small" tone="muted" align="right" box={{ x: frame.width - tokens.space["2"], y: DT.popItemHeight / 2 }}>
           {String(count)}
         </SpatialText>
@@ -727,7 +727,7 @@ function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: S
   );
 }
 
-/** The 2px rule at the foot of a facet board (.cz-dt__pop-foot: border-top 2px solid var(--cz-surface-sunken)). */
+/** The 2px rule at the foot of a facet board (.gz-dt__pop-foot: border-top 2px solid var(--gz-surface-sunken)). */
 function footRule(width: number, read: (name: string) => string | undefined) {
   return (ctx: CanvasRenderingContext2D, k: number) => {
     const colour = cssColor(DT_PAINT.popFootRule, read);
@@ -737,16 +737,16 @@ function footRule(width: number, read: (name: string) => string | undefined) {
   };
 }
 
-/** The board's selection bar (.cz-dt__select-bar): the chosen count, the bulk actions of the app, and the clear at its right, risen in on the rule's cz-rise each time it comes. */
+/** The board's selection bar (.gz-dt__select-bar): the chosen count, the bulk actions of the app, and the clear at its right, risen in on the rule's gz-rise each time it comes. */
 function SelectBar({ box, count, actions, onClear, material }: {
   box: SpatialBox;
   count: number;
   actions: readonly { label: string; glyph: SpatialGlyphName; onPress: () => void }[];
   onClear: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame || !box) return null;
   const glass = colors.isGlass;
@@ -754,15 +754,15 @@ function SelectBar({ box, count, actions, onClear, material }: {
     (ctx: CanvasRenderingContext2D, k: number) => paintSelectBar(ctx, k, box.width, box.height, glass ? DT_GLASS_PAINT.selectBar : DT_PAINT.selectBar, DT_PAINT.selectBarRule, read),
     [box.width, box.height, glass, read],
   );
-  // .cz-dt__select-bar: animation: cz-rise var(--cz-motion-base) var(--cz-motion-ease-out).
+  // .gz-dt__select-bar: animation: gz-rise var(--gz-motion-base) var(--gz-motion-ease-out).
   const pose = useSpatialPose(useKitAnimation(DT_ANIMATION.selectBar), count, true);
   const words = measure(`${count} selected`, "small");
   const actionsAt = tokens.space["4"] + words.width + tokens.space["3"];
-  // The bar's own line: inside its 2px of padding above and its 2px rule below, its pieces centred (.cz-dt__select-bar: align-items center).
+  // The bar's own line: inside its 2px of padding above and its 2px rule below, its pieces centred (.gz-dt__select-bar: align-items center).
   const line = box.height - DT.selectBarPadTop - DT.selectBarBorder;
   const inLine = (piece: number) => DT.selectBarPadTop + (line - piece) / 2;
-  // .cz-dt__row-actions .cz-button: margin-bottom 0, so the bulk actions are centred as they stand. The clear is an
-  // IconAction (.cz-dt__action: 4px under it): its 48px margin box is centred in the 44px line, and it stands from the bar's top.
+  // .gz-dt__row-actions .gz-button: margin-bottom 0, so the bulk actions are centred as they stand. The clear is an
+  // IconAction (.gz-dt__action: 4px under it): its 48px margin box is centred in the 44px line, and it stands from the bar's top.
   const clearTop = DT.selectBarPadTop + (line - DT.iconButton - DT.actionMargin) / 2;
   return (
     <SpatialPoseGroup pose={pose}>
@@ -771,7 +771,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
           <SpatialText variant="small" box={{ x: tokens.space["4"], y: DT.selectBarPadTop + line / 2 }}>{`${count} selected`}</SpatialText>
           {actions.map((action, index) => (
             <SpatialTooltip key={action.label} content={action.label}>
-              {/* .cz-dt__row-actions: the icon actions on 4px of gap between them (.cz-button gap-1). */}
+              {/* .gz-dt__row-actions: the icon actions on 4px of gap between them (.gz-button gap-1). */}
               <GlyphAction box={{ x: actionsAt + index * (DT.iconButton + 4), y: inLine(DT.iconButton), width: DT.iconButton, height: DT.iconButton }} label={action.label} glyph={action.glyph} onPress={action.onPress} material={material} />
             </SpatialTooltip>
           ))}
@@ -785,8 +785,8 @@ function SelectBar({ box, count, actions, onClear, material }: {
 }
 
 /**
- * 3D Cozy data table, the .cz-dt of the kit with real depth: the toolbar of search and facets, the board with
- * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's cz-rise, and
+ * 3D Goozz data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
+ * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
  * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
  * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,
  * and by keyboard on the mirror. Loading draws bars at the real cell sizes; empty and error keep the frame.
@@ -845,14 +845,14 @@ function SpatialDataTable<T>({
   /** How wide the whole table stands, in design px. */
   width: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
 }) {
   const dtId = `spatial-data-table-${React.useId()}`;
   const spatial = useOptionalSpatialContext();
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const glass = colors.isGlass;
   const border = spatialBorderPx("plain", glass, tokens);
@@ -971,7 +971,7 @@ function SpatialDataTable<T>({
     [width, totalHeight, px],
   );
 
-  // The toolbar: the search, the facets, the Reset of a filtered table, then the count and "Columns" at the right (.cz-dt__total margin-left auto).
+  // The toolbar: the search, the facets, the Reset of a filtered table, then the count and "Columns" at the right (.gz-dt__total margin-left auto).
   const toolbarY = 0;
   const searchBox: SpatialBox = { x: 0, y: toolbarY + toolbarTop(DT.searchFieldHeight), width: DT.searchWidth, height: DT.searchFieldHeight };
   let cursor = DT.searchWidth + TOOLBAR_GAP;
@@ -984,12 +984,12 @@ function SpatialDataTable<T>({
     return { facet, index, chips, active: chips.length > 0, box };
   });
   const resetWords = "Reset";
-  // .cz-button--sm: 36px, and lift-sm + 3px under it; its padding 0 var(--cz-space-3).
+  // .gz-button--sm: 36px, and lift-sm + 3px under it; its padding 0 var(--gz-space-3).
   const resetBox: SpatialBox | null = isFiltered
     ? { x: cursor, y: toolbarY + toolbarTop(tokens.size.controlSm, lines.smallButtonMargin), width: 2 * tokens.space["3"] + measure(resetWords, "small").width, height: tokens.size.controlSm }
     : null;
   const totalWords = `${sorted.length} ${sorted.length === 1 ? "row" : "rows"}`;
-  // .cz-button--icon.cz-button--sm: 44px square, .cz-dt__action's 4px under it; the toolbar's line is its margin box.
+  // .gz-button--icon.gz-button--sm: 44px square, .gz-dt__action's 4px under it; the toolbar's line is its margin box.
   const columnsBox: SpatialBox = { x: width - DT.iconButton, y: toolbarY + toolbarTop(DT.iconButton, DT.actionMargin), width: DT.iconButton, height: DT.iconButton };
   const totalAt = { x: columnsBox.x - TOOLBAR_GAP - measure(totalWords, "small").width, y: toolbarY + toolbarHeight / 2 };
 
@@ -1013,7 +1013,7 @@ function SpatialDataTable<T>({
   // its right edge (contentWidth), over no column of theirs. It stands on the board's face, so its place is the
   // board's own: from the board's top edge inside its border, where the head and the bar end.
   const windowBox: SpatialBox = { x: border, y: bodyY, width: innerWidth, height: bodyHeight };
-  // .cz-table__cell and .cz-table__head: padding var(--cz-space-3), so the checkbox stands a padding in from where
+  // .gz-table__cell and .gz-table__head: padding var(--gz-space-3), so the checkbox stands a padding in from where
   // its column starts (data-table.tsx: the checkbox is the cell's one inline thing).
   const checkboxBox: SpatialBox | null = selecting
     ? { x: cellPad, y: (TABLE.dataCellHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox }
@@ -1028,7 +1028,7 @@ function SpatialDataTable<T>({
       onToggle: toggleSortOf(column.id),
     };
   });
-  // .cz-table--data .cz-table__cell: padding var(--cz-space-3), and a column that ends its words ends them a padding in from where it ends.
+  // .gz-table--data .gz-table__cell: padding var(--gz-space-3), and a column that ends its words ends them a padding in from where it ends.
   const cellBoxes = shownColumns.map((column, index) => ({
     box: { x: column.align === "end" ? columnBox(index).end : columnBox(index).start, y: TABLE.dataCellHeight / 2 },
     align: (column.align ?? "start") as "start" | "end",
@@ -1080,7 +1080,7 @@ function SpatialDataTable<T>({
   return (
     <group position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
-        {/* .cz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
+        {/* .gz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
         <SpatialInput
           box={searchBox}
           label={`Search ${label}`}
@@ -1090,7 +1090,7 @@ function SpatialDataTable<T>({
           inset={{ left: DT.searchPadLeft }}
           material={material}
         >
-          {/* .cz-dt__search svg: 18px at left 12px, in --cz-text-muted. */}
+          {/* .gz-dt__search svg: 18px at left 12px, in --gz-text-muted. */}
           <SpatialGlyph glyph="search" size={DT.searchGlyph} tone="muted" at={{ x: DT.searchGlyphLeft + DT.searchGlyph / 2, y: DT.searchFieldHeight / 2 }} material={material} />
         </SpatialInput>
         {facetPieces.map(({ facet, chips, active, box }) => (
@@ -1099,7 +1099,7 @@ function SpatialDataTable<T>({
             trigger={<FacetTrigger box={box} title={facet.title} chips={chips} active={active} material={material} />}
             label={facet.title}
             width={DT.popWidth}
-            // .cz-dt__pop: padding var(--cz-space-2), where .cz-popover keeps --cz-space-4.
+            // .gz-dt__pop: padding var(--gz-space-2), where .gz-popover keeps --gz-space-4.
             padding={{ top: DT.popPad, right: DT.popPad, bottom: DT.popPad, left: DT.popPad }}
             // PopoverContent align="start" (data-table.tsx): the board leans on its trigger's left edge.
             align="start"
@@ -1109,7 +1109,7 @@ function SpatialDataTable<T>({
           </SpatialPopover>
         ))}
         {resetBox && <TextAction box={resetBox} words={resetWords} onPress={reset} material={material} />}
-        {/* .cz-dt__total: the count, at the right. */}
+        {/* .gz-dt__total: the count, at the right. */}
         <SpatialText variant="small" tone="muted" box={totalAt}>
           {totalWords}
         </SpatialText>
@@ -1126,7 +1126,7 @@ function SpatialDataTable<T>({
             ))}
         </SpatialDropdownMenu>
 
-        {/* .cz-dt__board: the board of the rule, with the selection bar, the sticky head and the body. */}
+        {/* .gz-dt__board: the board of the rule, with the selection bar, the sticky head and the body. */}
         <group position={frame.place(boardBox)}>
           <SpatialSurface
             size={[width * px(1), boardHeight * px(1)]}
@@ -1145,7 +1145,7 @@ function SpatialDataTable<T>({
             <SpatialGroupContext.Provider value={grid}>
               <HeadStrip at={contentY} inset={border} contentWidth={contentWidth} cells={headCells} selectCol={selectCol} allOn={allOn} onAll={toggleAll} material={material} />
               {status === "error" || (status === "ready" && sorted.length === 0) ? (
-                // .cz-dt__state: the empty and error states keep the frame, inside the window.
+                // .gz-dt__state: the empty and error states keep the frame, inside the window.
                 <SpatialScroller box={windowBox} scrollable={false}>
                   <StateBox
                     box={stateBox}
@@ -1210,7 +1210,7 @@ function SpatialDataTable<T>({
           </SpatialSurface>
         </group>
 
-        {/* .cz-dt__pager: the range, Rows per page, the page, and the four steps. */}
+        {/* .gz-dt__pager: the range, Rows per page, the page, and the four steps. */}
         <SpatialText variant="small" tone="muted" box={{ x: 0, y: pagerY + pagerHeight / 2 }}>
           {rangeWords}
         </SpatialText>

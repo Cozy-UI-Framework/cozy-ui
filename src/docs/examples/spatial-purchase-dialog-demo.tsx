@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton, SpatialPurchaseDialog, type SpatialPurchaseItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { Coin } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
 
@@ -28,7 +28,7 @@ export default function SpatialPurchaseDialogDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={{ position: [0.1, 0.5, 1.55], fov: 38 }} target={[0, 0.3, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialPurchaseDialog
         trigger={<SpatialButton id="demo-purchase-trigger" label="Buy lucky charm" width={TRIGGER.width} position={[TRIGGER.x, TRIGGER.y, 0.02]} />}
         item={CHARM}

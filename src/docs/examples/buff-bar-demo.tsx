@@ -34,7 +34,7 @@ export default function Demo() {
         <Button size="sm" onClick={add}>Add Tea break (30 s)</Button>
         <Button size="sm" variant="secondary" onClick={() => setBuffs(start())}>Refresh all</Button>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Hover or focus an icon for details."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Hover or focus an icon for details."}</p>
     </div>
   );
 }

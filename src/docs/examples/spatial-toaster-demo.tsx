@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton, SpatialToaster, toast } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of the buttons of the demo, in metres, and the two rows they stand on. */
 const WIDTH = 0.42;
@@ -21,7 +21,7 @@ export default function SpatialToastDemo() {
       target={[0, 0.05, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The kinds the kit skins: the tint face of each class, with its glyph in the rule's 32px box. */}
       <SayButton
         id="demo-toast-success"

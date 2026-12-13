@@ -1,6 +1,6 @@
 import * as React from "react";
-import { SpatialButton, SpatialCheckbox, SpatialText, SpatialTooltip, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialCheckbox, SpatialText, SpatialTooltip, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of the buttons of the demo, in metres, and the row they stand on. */
 const WIDTH = 0.4;
@@ -9,13 +9,13 @@ const ROW = 0.36;
 const COLUMNS = [-0.6, -0.14, 0.32];
 /** Where the checkbox of the last row stands, in metres. */
 const CHECK = { x: -0.3, y: 0.04, z: 0.02 };
-/** .cz-checkbox: 28px square. */
+/** .gz-checkbox: 28px square. */
 const CHECK_SIDE = 28;
 const WATER = "Water at dawn";
 
-/** A checkbox and its name on one line: .cz-label sets them var(--cz-space-2) apart, centred on the line. */
+/** A checkbox and its name on one line: .gz-label sets them var(--gz-space-2) apart, centred on the line. */
 function WaterRow({ water, onChange }: { water: boolean; onChange: (on: boolean) => void }) {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   // The name begins a gap past the checkbox's right edge; a text given only a position is centred on it.
   const caption = measure(WATER, "small");
@@ -48,7 +48,7 @@ export default function SpatialTooltipDemo() {
       target={[0, 0.3, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* Above the control (the 2D default), open from the start: the tag and its arrow, standing off the console. */}
       <SpatialTooltip content="Save the village" defaultOpen>
         <SpatialButton id="demo-tooltip-save" label="Save" variant="primary" width={WIDTH} position={[COLUMNS[0], ROW, 0.02]} />

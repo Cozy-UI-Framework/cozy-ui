@@ -14,9 +14,9 @@ function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Ancho
 function PopoverContent({ className, align = "center", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
     <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("cz-popover", className)} {...props}>
+      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
         {children}
-        <PopoverPrimitive.Arrow className="cz-popover__arrow" width={16} height={8} />
+        <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   );

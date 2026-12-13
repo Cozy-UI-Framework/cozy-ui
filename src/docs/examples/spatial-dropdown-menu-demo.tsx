@@ -3,15 +3,15 @@ import {
   LAYER_RULE, SpatialButton, SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuItem, SpatialMenuLabel, SpatialMenuRadioGroup,
   SpatialMenuRadioItem, SpatialMenuSearch, SpatialMenuSeparator, SpatialMenuSub,
 } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStageUnderTrigger } from "@/docs/spatial/stage-fit";
 
 /** How wide the board is: the 2D demo opens it `w-60`. */
 const WIDTH = 240;
 /**
  * How tall the board is with its rows, each by its rule: the search wrap over the rule's padding (62px), two labels
- * (a --cz-space-2, a line of the smallest text and a --cz-space-1: 29px), nine rows (.cz-menu__item, 40px), four
- * separators (a --cz-space-1, 2px and a --cz-space-1), the rule's padding below and its 3px outline.
+ * (a --gz-space-2, a line of the smallest text and a --gz-space-1: 29px), nine rows (.gz-menu__item, 40px), four
+ * separators (a --gz-space-1, 2px and a --gz-space-1), the rule's padding below and its 3px outline.
  */
 const BOARD = 62 + 2 * 29 + 9 * 40 + 4 * 10 + 4 + 2 * 3;
 /** The trigger: a button of its own size, 0.42 x 0.18 m, which is 112 x 48 design px. */
@@ -39,7 +39,7 @@ export default function SpatialDropdownMenuDemo() {
       target={STAGE.target}
       orbit={STAGE.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The board is open from the start, so the page shows the rows before anyone presses the trigger. The search
           row stands at its head, outside the window: the rows scroll under it. The trigger stands at the head of the
           column, its left edge on the board's, at the stage's scale: the board takes the scale of what it is anchored to. */}

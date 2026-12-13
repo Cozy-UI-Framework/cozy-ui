@@ -18,29 +18,29 @@ const SECTIONS = SPATIAL_SECTIONS.map(([title, slugs]) => ({
 export function Spatial() {
   return (
     <article>
-      <h1 className="doc-h1">Cozy Spatial (3D / VR / AR)</h1>
+      <h1 className="doc-h1">Goozz Spatial (3D / VR / AR)</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Badge variant="default">@0xtrou/cozy-ui/spatial</Badge>
+        <Badge variant="default">@0xtrou/goozz-ui/spatial</Badge>
         <Badge variant="outline">three.js r159+ · React Three Fiber v9 · WebXR</Badge>
         <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
       </div>
       <p className="doc-lead">
-        3D Cozy UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
-        <code className="doc-inline">@0xtrou/cozy-ui/spatial</code> with shared system versioning, automatic{" "}
+        3D Goozz UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
+        <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> with shared system versioning, automatic{" "}
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a
         synchronized keyboard/screen-reader DOM mirror.
       </p>
       <p className="doc-p">
-        <strong>Works with three.js.</strong> Cozy Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and{" "}
+        <strong>Works with three.js.</strong> Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and{" "}
         <code className="doc-inline">@react-three/xr</code> v6. The controls are real meshes in your scene: they share its camera, lights and depth,
         so you can add them to an existing R3F project without changing how it renders.
       </p>
 
-      <div className="my-5 flex flex-wrap items-center gap-3 rounded-2xl border-3 border-[var(--cz-outline)] bg-[var(--cz-surface)] p-5 shadow-md">
+      <div className="my-5 flex flex-wrap items-center gap-3 rounded-2xl border-3 border-[var(--gz-outline)] bg-[var(--gz-surface)] p-5 shadow-md">
         <div className="min-w-[220px] flex-1">
-          <div className="text-base font-bold text-[var(--cz-text)]">Interactive Pump Station Playground</div>
-          <p className="m-0 mt-1 text-sm text-[var(--cz-text-muted)]">
+          <div className="text-base font-bold text-[var(--gz-text)]">Interactive Pump Station Playground</div>
+          <p className="m-0 mt-1 text-sm text-[var(--gz-text-muted)]">
             Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2D time-series chart update
             together, orbit behind the pump for real occlusion, and switch between Desktop 3D, VR and AR placement.
           </p>
@@ -61,14 +61,14 @@ export function Spatial() {
               <Link
                 key={item.slug}
                 to={`/docs/components/${item.slug}`}
-                className="cz-card cz-card--interactive"
-                style={{ gap: "var(--cz-space-2)", padding: "var(--cz-space-4)", textDecoration: "none" }}
+                className="gz-card gz-card--interactive"
+                style={{ gap: "var(--gz-space-2)", padding: "var(--gz-space-4)", textDecoration: "none" }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <strong className="text-[var(--cz-text)]">{item.name}</strong>
+                  <strong className="text-[var(--gz-text)]">{item.name}</strong>
                   <Badge variant="outline">3D / XR</Badge>
                 </div>
-                <p className="m-0 text-xs leading-relaxed text-[var(--cz-text-muted)]">{item.what}</p>
+                <p className="m-0 text-xs leading-relaxed text-[var(--gz-text-muted)]">{item.what}</p>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {item.props.split(", ").map((p) => (
                     <code key={p} className="doc-inline text-[11px]">{p}</code>
@@ -119,7 +119,7 @@ export function Spatial() {
       <CodeBlock
         title="PumpControls.tsx"
         code={`import { Canvas } from "@react-three/fiber"
-import { CozySoundProvider } from "@0xtrou/cozy-ui"
+import { GoozzSoundProvider } from "@0xtrou/goozz-ui"
 import {
   SpatialProvider,
   SpatialA11yMirror,
@@ -128,11 +128,11 @@ import {
   SpatialLabel,
   SpatialPanel,
   SpatialOrbitControls,
-} from "@0xtrou/cozy-ui/spatial"
+} from "@0xtrou/goozz-ui/spatial"
 
 export function PumpControls({ pressure, testing, onTest }: Props) {
   return (
-    <CozySoundProvider>
+    <GoozzSoundProvider>
       <SpatialProvider>
         <Canvas shadows camera={{ position: [0, 1.3, 3], fov: 42 }}>
           <SpatialGauge label="PRESSURE" value={pressure} min={0} max={10} unit="bar" position={[-0.22, 0.75, 0.48]} />
@@ -142,7 +142,7 @@ export function PumpControls({ pressure, testing, onTest }: Props) {
         </Canvas>
         <SpatialA11yMirror />
       </SpatialProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   )
 }`}
       />

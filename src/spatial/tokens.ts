@@ -1,11 +1,11 @@
-// Cozy Spatial token defaults. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs — do not edit.
-// Cozy Spatial paints from the live --cz-* custom properties (readSpatialTokens, readCozySpatialColors), so every
+// Goozz Spatial token defaults. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs — do not edit.
+// Goozz Spatial paints from the live --gz-* custom properties (readSpatialTokens, readGoozzSpatialColors), so every
 // palette and theme pack applies. These values are the fallback for SSR and for runtimes that cannot read CSS.
 // Dependency-free on purpose: the PR workflow runs the tests without node_modules.
 
 export type SpatialScheme = "light" | "dark";
 
-/** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--cz-surface-top -> surfaceTop). */
+/** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--gz-surface-top -> surfaceTop). */
 export type SpatialPalette = {
   readonly page: string;
   readonly pageSky: string;
@@ -49,7 +49,7 @@ export type SpatialPalette = {
   readonly tooltipText: string;
 };
 
-/** Colour roles in tokens.json order. readCozySpatialColors walks this list against the live --cz-* properties. */
+/** Colour roles in tokens.json order. readGoozzSpatialColors walks this list against the live --gz-* properties. */
 export const SPATIAL_PALETTE_ROLES = ["page", "pageSky", "surface", "surfaceTop", "surfaceBottom", "surfaceWall", "surfaceSunken", "text", "textMuted", "textInverse", "outline", "outlineSoft", "primary", "primaryWall", "primaryText", "secondary", "secondaryWall", "secondaryText", "success", "successWall", "successText", "successBright", "reward", "rewardWall", "rewardText", "danger", "dangerWall", "dangerText", "info", "infoText", "accent", "accentText", "tintSuccess", "tintInfo", "tintDanger", "ring", "overlay", "contact", "tooltip", "tooltipText"] as const;
 
 /** Village palette, the default. */
@@ -253,7 +253,7 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     controlLg: 56,
   },
   font: {
-    family: "\"Cozy Paper\", ui-rounded, system-ui, sans-serif",
+    family: "\"Goozz Paper\", ui-rounded, system-ui, sans-serif",
     weightRegular: 400,
     weightThin: 200,
     weightStrong: 700,
@@ -316,7 +316,7 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
 
 export type SpatialTokenKind = "px" | "ms" | "percent" | "number" | "bezier" | "raw";
 
-/** Every base token as [css suffix, kind], in tokens.json order. --cz-<suffix> is the live property. */
+/** Every base token as [css suffix, kind], in tokens.json order. --gz-<suffix> is the live property. */
 export const SPATIAL_TOKEN_ENTRIES = [
   ["radius-sm", "px"],
   ["radius-md", "px"],

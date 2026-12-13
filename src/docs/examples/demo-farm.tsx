@@ -10,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 import { Coin, Grain, Pumpkin, Sprout, Tools, Tree } from "@/docs/art";
 
-/** Tiny Farm: plant, wait, harvest, upgrade. An idle game made only from Cozy UI parts. */
+/** Tiny Farm: plant, wait, harvest, upgrade. An idle game made only from Goozz UI parts. */
 
 type CropId = "rice" | "corn" | "pumpkin";
 const CROPS: Record<CropId, { name: string; seed: number; sell: number; secs: number; xp: number; Icon: typeof Grain }> = {
@@ -103,8 +103,8 @@ export default function TinyFarm() {
   return (
     <div className="grid w-full gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="cz-badge cz-badge--outline gap-2 px-3 py-1 text-base"><Coin className="!h-6 !w-6" /><span className="tabular-nums">{coins}</span><span className="sr-only">coins</span></span>
-        <span className="cz-badge cz-badge--outline gap-2 px-3 py-1"><Badge variant="secondary" className="!shadow-none">Lv {level}</Badge><Progress value={(xp / need) * 100} size="sm" className="w-24" aria-label="Experience" /></span>
+        <span className="gz-badge gz-badge--outline gap-2 px-3 py-1 text-base"><Coin className="!h-6 !w-6" /><span className="tabular-nums">{coins}</span><span className="sr-only">coins</span></span>
+        <span className="gz-badge gz-badge--outline gap-2 px-3 py-1"><Badge variant="secondary" className="!shadow-none">Lv {level}</Badge><Progress value={(xp / need) * 100} size="sm" className="w-24" aria-label="Experience" /></span>
         {freeSeeds > 0 && <Badge variant="success" bounce>{freeSeeds} free seeds</Badge>}
         <div className="ml-auto flex gap-2">
           <Button size="sm" variant="reward" disabled={ripeCount === 0} onClick={harvestAll}>Harvest all{ripeCount ? ` (${ripeCount})` : ""}</Button>
@@ -116,7 +116,7 @@ export default function TinyFarm() {
                 {UPGRADES.map((u) => {
                   const have = u.id !== "plot" && owned.includes(u.id);
                   return (
-                    <div key={u.id} className="cz-card flex-row items-center gap-3 p-3">
+                    <div key={u.id} className="gz-card flex-row items-center gap-3 p-3">
                       <u.Icon className="size-10 shrink-0" />
                       <div className="grid min-w-0 flex-1"><span>{u.title}</span><span className="text-sm text-text-muted">{u.text}</span></div>
                       <Button size="sm" variant={have ? "ghost" : "secondary"} disabled={have || coins < u.cost} onClick={() => buy(u)}>{have ? "Owned" : `${u.cost}`}</Button>
@@ -147,12 +147,12 @@ export default function TinyFarm() {
                 <button
                   type="button"
                   onClick={() => tapPlot(i)}
-                  className={cn("cz-card cz-card--interactive aspect-square items-center justify-center gap-2 p-2", ripe && "cz-motion-float")}
+                  className={cn("gz-card gz-card--interactive aspect-square items-center justify-center gap-2 p-2", ripe && "gz-motion-float")}
                   style={{ background: p ? "linear-gradient(180deg, #A8794F, #8A5B3C)" : undefined, font: "inherit" }}
                   aria-label={!p ? `Plot ${i + 1}: empty, tap to plant ${CROPS[crop].name}` : ripe ? `Plot ${i + 1}: ${C!.name} is ripe, tap to harvest` : `Plot ${i + 1}: ${C!.name} growing, ${Math.round(g * 100)}%`}
                 >
                   {!p && <span className="text-sm text-text-muted">Plant</span>}
-                  {p && C && <C.Icon className={cn("transition-[scale] duration-300", ripe ? "size-16 sm:size-20 cz-motion-pop" : "size-16 sm:size-20")} style={{ scale: ripe ? 1 : 0.5 + g * 0.5 }} />}
+                  {p && C && <C.Icon className={cn("transition-[scale] duration-300", ripe ? "size-16 sm:size-20 gz-motion-pop" : "size-16 sm:size-20")} style={{ scale: ripe ? 1 : 0.5 + g * 0.5 }} />}
                   {p && !ripe && <Progress value={g * 100} tone="success" size="sm" className="w-4/5" aria-hidden />}
                   {ripe && <Badge variant="default" className="text-xs">Ready</Badge>}
                 </button>
@@ -168,7 +168,7 @@ export default function TinyFarm() {
           <DialogHeader><DialogTitle>Level {level}! Pick one</DialogTitle><DialogDescription>A small gift from the village.</DialogDescription></DialogHeader>
           <div className="grid grid-cols-3 gap-3">
             {PERKS.map((k, i) => (
-              <button key={k.id} type="button" onClick={() => pickPerk(k.id)} className="cz-card cz-card--interactive cz-motion-bounce-in items-center gap-1 p-3 text-center" style={{ animationDelay: `${i * 90}ms`, font: "inherit" }}>
+              <button key={k.id} type="button" onClick={() => pickPerk(k.id)} className="gz-card gz-card--interactive gz-motion-bounce-in items-center gap-1 p-3 text-center" style={{ animationDelay: `${i * 90}ms`, font: "inherit" }}>
                 <k.Icon className="size-12" /><span>{k.title}</span><span className="text-xs text-text-muted">{k.text}</span>
               </button>
             ))}

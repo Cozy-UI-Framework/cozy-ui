@@ -1,4 +1,4 @@
-// The arithmetic of the kit's rotary knob (knob-state.ts), held against the rule that draws it (.cz-knob) and the
+// The arithmetic of the kit's rotary knob (knob-state.ts), held against the rule that draws it (.gz-knob) and the
 // 2D component that turns it (src/components/ui/knob.tsx); and the strokes a dial and a chart are drawn with
 // (paint.ts): an arc, a segment, a polyline. Run: pnpm test
 import { test } from "node:test";
@@ -30,21 +30,21 @@ const spatial = source("../src/spatial/components/spatial-knob.tsx");
 const foundation = source("../src/spatial/state.ts");
 const near = (actual, expected, what) => assert.ok(Math.abs(actual - expected) < 1e-9, `${what}: ${actual} is not ${expected}`);
 
-test("the numbers are the ones .cz-knob and the 2D knob are drawn with", () => {
+test("the numbers are the ones .gz-knob and the 2D knob are drawn with", () => {
   for (const declaration of [
-    ".cz-knob--sm { --knob-size: 68px; }",
-    ".cz-knob--lg { --knob-size: 108px; }",
-    "stroke: var(--cz-surface-sunken); stroke-width: 7; stroke-linecap: round;",
+    ".gz-knob--sm { --knob-size: 68px; }",
+    ".gz-knob--lg { --knob-size: 108px; }",
+    "stroke: var(--gz-surface-sunken); stroke-width: 7; stroke-linecap: round;",
     "stroke: var(--tone); stroke-width: 7; stroke-linecap: round;",
-    ".cz-knob__tick { stroke: var(--cz-outline-soft); stroke-width: 2; stroke-linecap: round; }",
+    ".gz-knob__tick { stroke: var(--gz-outline-soft); stroke-width: 2; stroke-linecap: round; }",
     "top: 6px;\n    left: 50%;\n    width: 6px;\n    height: 15px;",
   ]) {
-    assert.ok(css.includes(declaration), `.cz-knob no longer says "${declaration}".`);
+    assert.ok(css.includes(declaration), `.gz-knob no longer says "${declaration}".`);
   }
-  const size = css.match(/\.cz-knob \{\s*--tone: var\(--cz-reward\);\s*--knob-size: (\d+)px;/);
-  assert.ok(size, ".cz-knob sets --knob-size");
+  const size = css.match(/\.gz-knob \{\s*--tone: var\(--gz-reward\);\s*--knob-size: (\d+)px;/);
+  assert.ok(size, ".gz-knob sets --knob-size");
   assert.equal(Number(size[1]), KNOB.sizePx);
-  assert.match(css.match(/\.cz-knob__cap \{[^}]*\}/)[0], new RegExp(`width: ${KNOB.capShare * 100}%;\\s*height: ${KNOB.capShare * 100}%;`));
+  assert.match(css.match(/\.gz-knob__cap \{[^}]*\}/)[0], new RegExp(`width: ${KNOB.capShare * 100}%;\\s*height: ${KNOB.capShare * 100}%;`));
   // The 2D knob: where the dial starts and how far it sweeps, how a drag and its ring are read.
   for (const line of ["const START_DEG = -135;", "const SWEEP_DEG = 270;", "const sensitivity = e.shiftKey ? 360 : 160;", "arcPath(50, 50, 42, START_DEG, angle)", "polar(50, 50, 46, deg)", "polar(50, 50, 49, deg)", "ratio > 0.002 &&", "const span = Math.max(0.01, endDeg - startDeg);", "const lit = deg <= angle + 0.5;"]) {
     assert.ok(knob.includes(line), `the 2D knob no longer says "${line}"`);
@@ -168,57 +168,57 @@ test("an arc is stroked clockwise from the top, a segment from end to end, a pol
 });
 
 test("the cap, the pointer and the states are drawn with the rule's own numbers, in plastic and under glass", () => {
-  plastic.declares(".cz-knob", "--tone: var(--cz-reward)", "--knob-size: 86px", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-knob--sm", "--knob-size: 68px");
-  plastic.declares(".cz-knob--lg", "--knob-size: 108px");
-  plastic.declares(".cz-knob--primary", "--tone: var(--cz-primary)");
-  plastic.declares(".cz-knob--success", "--tone: var(--cz-success-bright)");
-  plastic.declares(".cz-knob--info", "--tone: var(--cz-info)");
-  plastic.declares(".cz-knob__dial", "width: var(--knob-size)", "height: var(--knob-size)", "border-radius: var(--cz-radius-full)", "cursor: grab");
-  plastic.declares('.cz-knob[data-dragging="true"] .cz-knob__dial', "cursor: grabbing");
-  plastic.declares(".cz-knob__dial:focus-visible", "outline: 3px solid var(--cz-ring)", "outline-offset: 4px");
-  plastic.declares('.cz-knob[data-selected="true"] .cz-knob__dial', "box-shadow: 0 0 0 4px var(--cz-ring)");
-  plastic.declares('.cz-knob[data-disabled="true"]', "opacity: 0.55");
-  plastic.declares('.cz-knob[data-pending="true"] .cz-knob__dial', "cursor: progress");
+  plastic.declares(".gz-knob", "--tone: var(--gz-reward)", "--knob-size: 86px", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-knob--sm", "--knob-size: 68px");
+  plastic.declares(".gz-knob--lg", "--knob-size: 108px");
+  plastic.declares(".gz-knob--primary", "--tone: var(--gz-primary)");
+  plastic.declares(".gz-knob--success", "--tone: var(--gz-success-bright)");
+  plastic.declares(".gz-knob--info", "--tone: var(--gz-info)");
+  plastic.declares(".gz-knob__dial", "width: var(--knob-size)", "height: var(--knob-size)", "border-radius: var(--gz-radius-full)", "cursor: grab");
+  plastic.declares('.gz-knob[data-dragging="true"] .gz-knob__dial', "cursor: grabbing");
+  plastic.declares(".gz-knob__dial:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 4px");
+  plastic.declares('.gz-knob[data-selected="true"] .gz-knob__dial', "box-shadow: 0 0 0 4px var(--gz-ring)");
+  plastic.declares('.gz-knob[data-disabled="true"]', "opacity: 0.55");
+  plastic.declares('.gz-knob[data-pending="true"] .gz-knob__dial', "cursor: progress");
   plastic.declares(
-    '.cz-knob[data-error="true"] .cz-knob__dial',
-    "box-shadow: 0 0 0 3px color-mix(in srgb, var(--cz-danger) 42%, transparent)",
+    '.gz-knob[data-error="true"] .gz-knob__dial',
+    "box-shadow: 0 0 0 3px color-mix(in srgb, var(--gz-danger) 42%, transparent)",
     `animation: ${KNOB_ANIMATION.shake}`,
   );
   plastic.declares(
-    ".cz-knob__cap",
+    ".gz-knob__cap",
     "width: 64%",
     "height: 64%",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    `background: ${KNOB_PAINT.catchlight}, var(--cz-shadow-plastic), var(--cz-surface)`,
-    "box-shadow: var(--cz-shadow-rim), var(--cz-shadow-bevel), 0 5px 0 var(--cz-surface-wall), 0 5px 0 var(--cz-border-thick) var(--cz-outline), 0 12px 18px -6px var(--cz-contact)",
-    "transition: scale var(--cz-motion-fast) var(--cz-motion-ease-bounce)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    `background: ${KNOB_PAINT.catchlight}, var(--gz-shadow-plastic), var(--gz-surface)`,
+    "box-shadow: var(--gz-shadow-rim), var(--gz-shadow-bevel), 0 5px 0 var(--gz-surface-wall), 0 5px 0 var(--gz-border-thick) var(--gz-outline), 0 12px 18px -6px var(--gz-contact)",
+    "transition: scale var(--gz-motion-fast) var(--gz-motion-ease-bounce)",
   );
-  plastic.declares('.cz-knob__dial:hover .cz-knob__cap', "scale: 1.04");
-  plastic.declares('.cz-knob[data-dragging="true"] .cz-knob__cap', "scale: 0.96");
+  plastic.declares('.gz-knob__dial:hover .gz-knob__cap', "scale: 1.04");
+  plastic.declares('.gz-knob[data-dragging="true"] .gz-knob__cap', "scale: 0.96");
   plastic.declares(
-    ".cz-knob__pointer",
+    ".gz-knob__pointer",
     "top: 6px",
     "left: 50%",
     "width: 6px",
     "height: 15px",
     "translate: -50% 0",
-    "border: 1.5px solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
+    "border: 1.5px solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
     "background: var(--tone)",
   );
-  plastic.declares(".cz-knob__spinner", "width: 20px", "height: 20px", "color: var(--cz-text)");
-  plastic.declares(".cz-knob__meta", "gap: 1px", "line-height: 1.25");
-  plastic.declares(".cz-knob__value", "font-size: var(--cz-font-size-sm)", "font-weight: 700", "color: var(--cz-text)");
-  plastic.declares(".cz-knob__label", "font-size: var(--cz-font-size-xs)", "color: var(--cz-text-muted)");
+  plastic.declares(".gz-knob__spinner", "width: 20px", "height: 20px", "color: var(--gz-text)");
+  plastic.declares(".gz-knob__meta", "gap: 1px", "line-height: 1.25");
+  plastic.declares(".gz-knob__value", "font-size: var(--gz-font-size-sm)", "font-weight: 700", "color: var(--gz-text)");
+  plastic.declares(".gz-knob__label", "font-size: var(--gz-font-size-xs)", "color: var(--gz-text-muted)");
   // glass.css says nothing of the knob: under Liquid Glass its rules are the plastic ones, followed as the material goes.
-  assert.ok(!glass.text.includes("cz-knob"), "glass.css keeps its hands off the knob");
+  assert.ok(!glass.text.includes("gz-knob"), "glass.css keeps its hands off the knob");
 
   // The table keeps the appended numbers, and the ring of an error is read from the rule's own words.
   assert.deepEqual([KNOB.capWall, KNOB.capLip, KNOB.capLipAlpha, KNOB.pointerStroke, KNOB.errorRing, KNOB.errorAlpha, KNOB.spin, KNOB.metaGap], [5, 4, 0.18, 1.5, 3, 0.42, 20, 1]);
-  const ring = plastic.declaration('.cz-knob[data-error="true"] .cz-knob__dial', "box-shadow").match(/0 0 0 (\d+)px color-mix\(in srgb, var\(--cz-danger\) (\d+)%, transparent\)/);
-  assert.ok(ring, ".cz-knob[data-error] throws a ring of danger");
+  const ring = plastic.declaration('.gz-knob[data-error="true"] .gz-knob__dial', "box-shadow").match(/0 0 0 (\d+)px color-mix\(in srgb, var\(--gz-danger\) (\d+)%, transparent\)/);
+  assert.ok(ring, ".gz-knob[data-error] throws a ring of danger");
   assert.deepEqual([Number(ring[1]), Number(ring[2]) / 100], [KNOB.errorRing, KNOB.errorAlpha]);
   // The dark lip of the cap is the bevel's flat part, as the kit's lips are.
   assert.match(tokens.shadow.bevel, /inset 0 -4px 0 rgb\(0 0 0 \/ 0\.18\)/);
@@ -231,10 +231,10 @@ test("each animation of the knob is the rule's own shorthand, whichever material
     kitPlays(KNOB_ANIMATION.shake, { material });
     kitPlays(KNOB_ANIMATION.spin, { material });
   }
-  // cz-shake: the dial is carried -6, 5, -3 and 2px across once, over 360ms, on the kit's ease-out.
+  // gz-shake: the dial is carried -6, 5, -3 and 2px across once, over 360ms, on the kit's ease-out.
   const shake = kitPlays(KNOB_ANIMATION.shake);
   assert.deepEqual([shake.durationMs, shake.ease], [360, tokens.motion.easeOut]);
-  // cz-spin: the spinner turns once round in 800ms, at an even pace.
+  // gz-spin: the spinner turns once round in 800ms, at an even pace.
   const spin = kitPlays(KNOB_ANIMATION.spin);
   assert.deepEqual([spin.durationMs, spin.ease], [800, [0, 0, 1, 1]]);
 });

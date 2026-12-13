@@ -1,7 +1,7 @@
-// The kit's accordion with real depth (.cz-accordion in components.css, drawn in 2D by
+// The kit's accordion with real depth (.gz-accordion in components.css, drawn in 2D by
 // src/components/ui/accordion.tsx on Radix): stacked boards, the trigger of each a control with its chevron, the
 // open one's content unfolding and the closing one folding away. The content's opacity is the pose of the rule's
-// own cz-unfold and cz-fold; the height they write is no pose's to carry (PLAYBOOK section 6), so the board grows
+// own gz-unfold and gz-fold; the height they write is no pose's to carry (PLAYBOOK section 6), so the board grows
 // and shrinks on a tween of the same tokens, and the rows below stand where the fold has reached. The rows are a
 // SpatialList in a window of their own, from the first row; the triggers are on the mirror as the 2D triggers
 // are, and the arrows, Home and End step through them.
@@ -9,7 +9,7 @@ import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { SPATIAL_EASINGS } from "../motion";
-import { resolveSpatialGlassVeil, type CozySpatialMaterial } from "../material";
+import { resolveSpatialGlassVeil, type GoozzSpatialMaterial } from "../material";
 import { useSpatialControl } from "../input";
 import { useSpatialValue } from "../state";
 import {
@@ -35,7 +35,7 @@ import { SpatialPoseGroup } from "../pose-group";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialWindow } from "../window";
 import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
 
@@ -70,9 +70,9 @@ function AccordionBoard({
   open: boolean;
   onPress: (value: string) => void;
   onLive: (value: string, height: number) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const each = px(1);
   const glass = colors.isGlass;
@@ -88,14 +88,14 @@ function AccordionBoard({
   const hovered = !disabled && state.phase === "hovered";
 
   // The height the content stands at now: the unfold and the fold write a height no pose carries, so the board's
-  // own tween takes it, on the tokens the rule's two animations are timed with (cz-unfold slow ease-out, cz-fold
-  // base ease-in; the keyword ease-in, not the --cz-motion-ease-out token).
+  // own tween takes it, on the tokens the rule's two animations are timed with (gz-unfold slow ease-out, gz-fold
+  // base ease-in; the keyword ease-in, not the --gz-motion-ease-out token).
   const share = useSpatialTween(open ? 1 : 0, open ? tokens.motion.slow : tokens.motion.base, open ? tokens.motion.easeOut : SPATIAL_EASINGS["ease-in"]);
   // The opacity the two animations carry: the rule's own shorthands, read by kitAnimation, posed once a press.
   const unfoldPose = useSpatialPose(useKitAnimation(ACCORDION_ANIMATION.open), open, open);
   const foldPose = useSpatialPose(useKitAnimation(ACCORDION_ANIMATION.close), open, !open);
 
-  // .cz-accordion__trigger svg: transition rotate var(--cz-motion-slow) var(--cz-motion-ease-bounce) — the
+  // .gz-accordion__trigger svg: transition rotate var(--gz-motion-slow) var(--gz-motion-ease-bounce) — the
   // chevron turns about its own centre, down while closed and up while open.
   const turn = useSpatialTween(open ? CHEVRON_TURN.open : CHEVRON_TURN.closed, tokens.motion.slow, tokens.motion.easeBounce);
   const chevron = React.useRef<THREE.Group>(null);
@@ -156,19 +156,19 @@ function AccordionBoard({
   return (
     <group position={frame.place(boardBox)}>
       {glass && (
-        // glass.css, the panels row: box-shadow var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3),
+        // glass.css, the panels row: box-shadow var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3),
         // 0 2px 6px rgb(0 0 0 / 0.06) — the rim is the surface's own; the two float shadows fall behind the board.
         <SpatialCast size={[width * each, boardHeight * each]} radius={tokens.radius.lg} shadow={ACCORDION_GLASS.drop} />
       )}
       <SpatialSurface
         size={[width * each, boardHeight * each]}
-        // .cz-accordion__item: background var(--cz-surface) — the plain face; the trigger's strip paints over it.
+        // .gz-accordion__item: background var(--gz-surface) — the plain face; the trigger's strip paints over it.
         tone="surface"
         finish="plain"
         material={material}
         relief={glass ? "flat" : "raised"}
-        // .cz-accordion__item: box-shadow 0 4px 0 var(--cz-surface-wall), 0 4px 0 var(--cz-border-thick)
-        // var(--cz-outline) — the 4px of wall under the board, on the outline band the rule spreads 3px round it.
+        // .gz-accordion__item: box-shadow 0 4px 0 var(--gz-surface-wall), 0 4px 0 var(--gz-border-thick)
+        // var(--gz-outline) — the 4px of wall under the board, on the outline band the rule spreads 3px round it.
         depth={ACCORDION.drop}
         band={tokens.border.thick}
         border={border}
@@ -176,15 +176,15 @@ function AccordionBoard({
         animate={false}
         paint={paint}
       >
-        {/* The content: overflow hidden, the opacity of cz-unfold and cz-fold carried, the height tweened. */}
+        {/* The content: overflow hidden, the opacity of gz-unfold and gz-fold carried, the height tweened. */}
         {shown > 0 && (
           <group position={at}>
             <SpatialWindow size={{ width: innerWidth, height: shown }} unit={each}>
               {/* The text stands where the board's frame puts it; the window follows where it stands. */}
               <group position={[-at[0], -at[1], 0]}>
                 <SpatialPoseGroup pose={open ? unfoldPose : foldPose} unit={each}>
-                  {/* .cz-accordion__content: color var(--cz-text-muted), font-size var(--cz-font-size-sm);
-                      .cz-accordion__inner: padding var(--cz-space-3) var(--cz-space-4) var(--cz-space-4). */}
+                  {/* .gz-accordion__content: color var(--gz-text-muted), font-size var(--gz-font-size-sm);
+                      .gz-accordion__inner: padding var(--gz-space-3) var(--gz-space-4) var(--gz-space-4). */}
                   <SpatialText
                     variant="small"
                     tone="muted"
@@ -213,12 +213,12 @@ function AccordionBoard({
             hitPadding={0}
             name={controlId}
           >
-            {/* .cz-accordion__trigger: font: inherit, font-size var(--cz-font-size-md), on its centre line. */}
+            {/* .gz-accordion__trigger: font: inherit, font-size var(--gz-font-size-md), on its centre line. */}
             <SpatialText variant="body" box={{ x: padX, y: laid.trigger / 2, width: wordsWidth, height: laid.title.height }} maxWidth={wordsWidth}>
               {laid.row.title}
             </SpatialText>
             <group ref={chevron}>
-              {/* .cz-accordion__trigger svg: 18px, at the right, turned on the rule's own transition. */}
+              {/* .gz-accordion__trigger svg: 18px, at the right, turned on the rule's own transition. */}
               <SpatialGlyph glyph="chevron" size={ACCORDION.chevron} at={{ x: innerWidth - padX - ACCORDION.chevron / 2, y: laid.trigger / 2 }} material={material} />
             </group>
           </SpatialSurface>
@@ -247,14 +247,14 @@ export type SpatialAccordionProps = {
    */
   width?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
 };
 
 /**
- * 3D Cozy accordion, the .cz-accordion of the kit with real depth: the rows stacked on their 4px walls, the open
+ * 3D Goozz accordion, the .gz-accordion of the kit with real depth: the rows stacked on their 4px walls, the open
  * row's content unfolding on the rule's own motion while its chevron flips with a bounce. Press a trigger with
  * the pointer or Enter on its mirror item, and step through them with the arrows, Home and End.
  */
@@ -272,7 +272,7 @@ function SpatialAccordion({
   rotation = [0, 0, 0],
   scale = 1,
 }: SpatialAccordionProps) {
-  const { tokens, colors } = useCozySpatialTheme(material);
+  const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const glass = colors.isGlass;
   const groupId = id ?? `spatial-accordion-${React.useId()}`;
@@ -288,9 +288,9 @@ function SpatialAccordion({
     [],
   );
 
-  // .cz-accordion: gap var(--cz-space-3); .cz-accordion__item: margin-bottom 4px — the row carries both under its
-  // board. The trigger pads var(--cz-space-3) var(--cz-space-4); its chevron follows a var(--cz-space-3) gap;
-  // the content's inner keeps var(--cz-space-3) var(--cz-space-4) var(--cz-space-4).
+  // .gz-accordion: gap var(--gz-space-3); .gz-accordion__item: margin-bottom 4px — the row carries both under its
+  // board. The trigger pads var(--gz-space-3) var(--gz-space-4); its chevron follows a var(--gz-space-3) gap;
+  // the content's inner keeps var(--gz-space-3) var(--gz-space-4) var(--gz-space-4).
   const border = glass ? 0 : tokens.border.thick;
   const rowGap = tokens.space["3"] + ACCORDION.margin;
   const padY = tokens.space["3"];

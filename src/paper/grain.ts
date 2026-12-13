@@ -335,7 +335,7 @@ function drawBorder(g: CanvasRenderingContext2D, paper: Paper, poly: Pt[], lift:
    motionPlan turns that into a schedule in 0..1 of the component's own time:
      0.00-0.30  the outline is sketched first (the face's, then the wall line), the way people draw a shape before colouring it;
      0.18-0.80  the colouring, patch by patch, in the order the hand laid it (face, then the wall strip under it);
-     0.70-1.00  (content: written in by CSS, left to right, see cozy-paper.css)
+     0.70-1.00  (content: written in by CSS, left to right, see goozz-paper.css)
    A pixel no stroke reached (the even under-layer) takes the time of the nearest stroke. */
 export const MOTION = { outline: [0, 0.28], fill: [0.28, 0.82], content: [0.76, 1], ramp: 0.035, fps: 12 } as const;   // fps: drawn "on twos", like hand-drawn animation
 function nearestTime(T: Float32Array, W: number, H: number, r: number): void {   // fill unset times from the nearest set ones (min filter, rows then columns), a few rounds
@@ -379,7 +379,7 @@ export function motionFrame(m: PaperMotionData, s: number, img: ImageData): void
 function insetPoly(w: number, h: number, r: number, d: number, seed: number): Pt[] { const p = roundedPoly(w - 2 * d, h - 2 * d, Math.max(0, r - d), rng(seed)).map(([x, y]): Pt => [x + d, y + d]); return [...p, p[0]]; }
 
 /**
- * A seamless square of coloured-pencil wax, for 3D (Cozy Spatial). Same paper, same pencil, same hand:
+ * A seamless square of coloured-pencil wax, for 3D (Goozz Spatial). Same paper, same pencil, same hand:
  * zigzag patches scattered uniformly over a sheet that wraps around, so it tiles without seams.
  * Returns { canvas, coverage }: grey = how much wax sits on each texel (white = full, black = bare paper).
  * The shader turns it into the same two inks as the 2D painter: paper + one pencil per surface colour.

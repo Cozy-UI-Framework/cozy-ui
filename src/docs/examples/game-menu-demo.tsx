@@ -30,9 +30,9 @@ export default function Demo() {
     <div className="grid w-full gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setOpen(true)}>Pause</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]">or press Escape</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">or press Escape</span>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
       <GameMenu
         open={open}
         onOpenChange={setOpen}

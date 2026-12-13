@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
 
-/* Collectible cards for games: an original cozy frame with a rarity edge,
+/* Collectible cards for games: an original rounded frame with a rarity edge,
    an element tint, a big art window, abilities, flavour text and a footer.
    They tilt toward the pointer with a foil shine, flip to a custom back, and
    scale every part with their width (container units), so one prop sizes
@@ -66,7 +66,7 @@ type ItemCardProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
   onFlippedChange?: (flipped: boolean) => void;
   /** Click (or Enter) flips the card instead of selecting it. */
   flipOnClick?: boolean;
-  /** Custom back face. Default: a cozy pattern with the logo slot. */
+  /** Custom back face. Default: a warm pattern with the logo slot. */
   back?: React.ReactNode;
   /** Tilt toward the pointer with a foil shine. Off under reduced motion. Default true. */
   tilt?: boolean;
@@ -151,7 +151,7 @@ function ItemCard<T = unknown>({
       data-unowned={!owned || undefined}
       data-selected={selected || undefined}
       data-disabled={disabled || undefined}
-      className={cn("cz-tcard", className)}
+      className={cn("gz-tcard", className)}
       style={{ "--card-w": `${width}px`, ...(el ? { "--element": el.color } : null), ...rarityStyle(card.rarity, rarities), ...style } as React.CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -161,51 +161,51 @@ function ItemCard<T = unknown>({
         : { role: "img", "aria-label": a11y })}
       {...props}
     >
-      <div className="cz-tcard__inner">
-        <div className="cz-tcard__face cz-tcard__front" aria-hidden={flipped || undefined}>
-          <div className="cz-tcard__head">
-            <span className="cz-tcard__name">{name}</span>
+      <div className="gz-tcard__inner">
+        <div className="gz-tcard__face gz-tcard__front" aria-hidden={flipped || undefined}>
+          <div className="gz-tcard__head">
+            <span className="gz-tcard__name">{name}</span>
             {owned && card.stat && (
-              <span className="cz-tcard__stat">{card.stat.label != null && <small>{card.stat.label}</small>}{card.stat.value}</span>
+              <span className="gz-tcard__stat">{card.stat.label != null && <small>{card.stat.label}</small>}{card.stat.value}</span>
             )}
           </div>
-          <div className="cz-tcard__art">
+          <div className="gz-tcard__art">
             {renderArt ? renderArt(card) : <GameIcon icon={card.art} alt="" />}
-            {owned && card.badge != null && <span className="cz-tcard__badge">{card.badge}</span>}
+            {owned && card.badge != null && <span className="gz-tcard__badge">{card.badge}</span>}
           </div>
-          <div className="cz-tcard__type">
+          <div className="gz-tcard__type">
             <span>{owned ? card.type : "Not collected yet"}</span>
-            {owned && el && <span className="cz-tcard__element">{el.icon}{el.label}</span>}
+            {owned && el && <span className="gz-tcard__element">{el.icon}{el.label}</span>}
           </div>
           {owned && (card.abilities?.length || card.flavor != null) ? (
-            <div className="cz-tcard__body">
+            <div className="gz-tcard__body">
               {card.abilities?.map((a, i) => renderAbility ? <React.Fragment key={i}>{renderAbility(a, i, card)}</React.Fragment> : (
-                <div key={i} className="cz-tcard__ability">
-                  <div className="cz-tcard__ability-head">
-                    {a.cost != null && <span className="cz-tcard__cost">{a.cost}</span>}
-                    <span className="cz-tcard__ability-name">{a.name}</span>
-                    {a.value != null && <span className="cz-tcard__ability-value">{a.value}</span>}
+                <div key={i} className="gz-tcard__ability">
+                  <div className="gz-tcard__ability-head">
+                    {a.cost != null && <span className="gz-tcard__cost">{a.cost}</span>}
+                    <span className="gz-tcard__ability-name">{a.name}</span>
+                    {a.value != null && <span className="gz-tcard__ability-value">{a.value}</span>}
                   </div>
-                  {a.text != null && <div className="cz-tcard__ability-text">{a.text}</div>}
+                  {a.text != null && <div className="gz-tcard__ability-text">{a.text}</div>}
                 </div>
               ))}
-              {card.flavor != null && <div className="cz-tcard__flavor">{card.flavor}</div>}
+              {card.flavor != null && <div className="gz-tcard__flavor">{card.flavor}</div>}
             </div>
-          ) : <div className="cz-tcard__body cz-tcard__body--empty" />}
-          <div className="cz-tcard__foot">
+          ) : <div className="gz-tcard__body gz-tcard__body--empty" />}
+          <div className="gz-tcard__foot">
             {renderFooter ? renderFooter(card) : (
               <>
                 <span>{card.footer?.number}</span>
-                {card.rarity && <span className="cz-tcard__gem" title={rarityLabel(card.rarity, rarities)} aria-hidden />}
-                <span className="cz-tcard__set">{card.footer?.set}{card.footer?.artist != null && <> · {card.footer.artist}</>}</span>
+                {card.rarity && <span className="gz-tcard__gem" title={rarityLabel(card.rarity, rarities)} aria-hidden />}
+                <span className="gz-tcard__set">{card.footer?.set}{card.footer?.artist != null && <> · {card.footer.artist}</>}</span>
               </>
             )}
           </div>
-          {foil !== "none" && <span className="cz-tcard__foil" aria-hidden />}
-          <span className="cz-tcard__glare" aria-hidden />
+          {foil !== "none" && <span className="gz-tcard__foil" aria-hidden />}
+          <span className="gz-tcard__glare" aria-hidden />
         </div>
-        <div className="cz-tcard__face cz-tcard__back" aria-hidden={!flipped || undefined}>
-          {back ?? <div className="cz-tcard__back-art"><span className="cz-tcard__back-mark" /></div>}
+        <div className="gz-tcard__face gz-tcard__back" aria-hidden={!flipped || undefined}>
+          {back ?? <div className="gz-tcard__back-art"><span className="gz-tcard__back-mark" /></div>}
         </div>
       </div>
     </div>
@@ -232,11 +232,11 @@ function CardHand<T = unknown>({ cards, size = "sm", selectedId, onSelect, sprea
   const width = typeof size === "number" ? size : SIZES[size];
   const n = cards.length;
   return (
-    <div data-slot="card-hand" role="group" aria-label={label} className={cn("cz-hand", className)} style={{ "--card-w": `${width}px`, "--overlap": overlap, "--n": n, ...style } as React.CSSProperties} {...props}>
+    <div data-slot="card-hand" role="group" aria-label={label} className={cn("gz-hand", className)} style={{ "--card-w": `${width}px`, "--overlap": overlap, "--n": n, ...style } as React.CSSProperties} {...props}>
       {cards.map((c, i) => {
         const t = n > 1 ? i / (n - 1) - 0.5 : 0;
         return (
-          <div key={c.id} className="cz-hand__slot" style={{ "--a": `${t * spread}deg`, "--lift": `${Math.abs(t) * Math.abs(t) * width * 0.35}px`, zIndex: i } as React.CSSProperties} data-selected={selectedId === c.id || undefined}>
+          <div key={c.id} className="gz-hand__slot" style={{ "--a": `${t * spread}deg`, "--lift": `${Math.abs(t) * Math.abs(t) * width * 0.35}px`, zIndex: i } as React.CSSProperties} data-selected={selectedId === c.id || undefined}>
             <ItemCard card={c} size={width} tilt={false} selected={selectedId === c.id} disabled={disabledIds?.includes(c.id)} onSelect={onSelect ? () => onSelect(c, i) : undefined} {...cardProps} style={{ "--card-w": "var(--hand-card)", ...cardProps?.style } as React.CSSProperties} />
           </div>
         );
@@ -260,9 +260,9 @@ type CardGridProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
 function CardGrid<T = unknown>({ cards, size = "sm", selectedId, onSelect, ownedIds, cardProps, label = "Cards", className, style, ...props }: CardGridProps<T>) {
   const width = typeof size === "number" ? size : SIZES[size];
   return (
-    <div data-slot="card-grid" role="list" aria-label={label} className={cn("cz-cardgrid", className)} style={{ "--card-w": `${width}px`, ...style } as React.CSSProperties} {...props}>
+    <div data-slot="card-grid" role="list" aria-label={label} className={cn("gz-cardgrid", className)} style={{ "--card-w": `${width}px`, ...style } as React.CSSProperties} {...props}>
       {cards.map((c, i) => (
-        <div key={c.id} role="listitem" className="cz-cardgrid__cell">
+        <div key={c.id} role="listitem" className="gz-cardgrid__cell">
           <ItemCard card={c} size={width} owned={ownedIds ? ownedIds.includes(c.id) : true} selected={selectedId === c.id} onSelect={onSelect ? () => onSelect(c, i) : undefined} {...cardProps} />
         </div>
       ))}

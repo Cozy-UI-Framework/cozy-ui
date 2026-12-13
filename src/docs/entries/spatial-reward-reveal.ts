@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-reward-reveal",
   section: "Game kit",
   order: 72,
-  short: "3D Cozy reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
+  short: "3D Goozz reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
   card: {
     what: "The kit's celebration in depth: a hero, the rewards popping in with a rarity, and the Claim button.",
     props: "open, title, rewards, variant, onClaim",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy reward reveal, the .cz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.",
+    "3D Goozz reward reveal, the .gz-reward of the kit: a celebration over the scene for what the player won. A hero stands at the top (a chest, a level badge with its level, or a star, or a node of your own), then each reward pops in after the last, one stagger apart, with its amount and rarity; epic and legendary rewards glow. The game decides what was won: onClaim closes the reveal and grants it.",
   examples: [
     {
       id: "spatial-reward-reveal-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>

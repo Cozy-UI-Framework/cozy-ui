@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialSpeedLines } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 export default function SpatialSpeedLinesDemo() {
   const [streak, setStreak] = React.useState(false);
@@ -12,7 +12,7 @@ export default function SpatialSpeedLinesDemo() {
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
       toggles={[{ id: "streak", label: "Streaks", checked: streak, onChange: setStreak }]}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSpeedLines kind={streak ? "streak" : "radial"} />
     </SpatialDemoFrame>
   );

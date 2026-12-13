@@ -1,31 +1,31 @@
 {
-  "name": "@0xtrou/cozy-ui-mcp",
-  "version": "0.1.21",
-  "mcpName": "io.github.0xtrou/cozy-ui-mcp",
-  "description": "MCP server for Cozy UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
+  "name": "@0xtrou/goozz-ui-mcp",
+  "version": "0.2.0",
+  "mcpName": "io.github.0xtrou/goozz-ui-mcp",
+  "description": "MCP server for Goozz UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
   "license": "MIT",
   "author": "0xtrou",
-  "homepage": "https://framework.solo.engineer/cozy-ui/docs/mcp/",
+  "homepage": "https://framework.solo.engineer/goozz-ui/docs/mcp/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Cozy-UI-Framework/cozy-ui.git",
-    "directory": "packages/cozy-ui-mcp"
+    "url": "git+https://github.com/goozz-ui/goozz-ui.git",
+    "directory": "packages/goozz-ui-mcp"
   },
   "bugs": {
-    "url": "https://github.com/Cozy-UI-Framework/cozy-ui/issues"
+    "url": "https://github.com/goozz-ui/goozz-ui/issues"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
     "mcpfs",
-    "cozy-ui",
+    "goozz-ui",
     "shadcn",
     "react",
     "components"
   ],
   "type": "module",
   "bin": {
-    "cozy-ui-mcp": "./server.js"
+    "goozz-ui-mcp": "./server.js"
   },
   "main": "./server.js",
   "files": [

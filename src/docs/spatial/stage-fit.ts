@@ -19,7 +19,7 @@ const FILL = 0.94;
 const NEAR = 1.3;
 const FAR = 2.2;
 
-/** Where the centre of the console's wall is (demo-stage.tsx CozyConsole): 2.15 m wide, from -0.21 m to 0.71 m up, its face at z = 0.01. */
+/** Where the centre of the console's wall is (demo-stage.tsx GoozzConsole): 2.15 m wide, from -0.21 m to 0.71 m up, its face at z = 0.01. */
 export const STAGE_WALL = [0, 0.25, 0.03] as const;
 /** The desk stands in front of the wall from here down (its top, -0.21 m up): what a board puts behind it is not seen. */
 export const STAGE_DESK_TOP = -0.21;

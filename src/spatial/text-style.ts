@@ -1,4 +1,4 @@
-// Type ramp for Cozy Spatial text. Each role takes size, weight and line height from the same tokens as its
+// Type ramp for Goozz Spatial text. Each role takes size, weight and line height from the same tokens as its
 // 2D counterpart, so a 3D label is set like the 2D component it mirrors.
 // Dependency-free (types only from ./tokens): the PR workflow runs the tests without node_modules.
 import type { SpatialTokens } from "./tokens";
@@ -6,33 +6,33 @@ import type { SpatialTokens } from "./tokens";
 export type SpatialTextVariant =
   /** size-3xl, weight-thin: hero numbers. */
   | "display"
-  /** size-lg: card titles (.cz-card__title). */
+  /** size-lg: card titles (.gz-card__title). */
   | "title"
-  /** size-xl: dialog and sheet titles (.cz-dialog__title, which the sheet's content is given too). */
+  /** size-xl: dialog and sheet titles (.gz-dialog__title, which the sheet's content is given too). */
   | "heading"
-  /** size-xl, weight-strong: numeric readouts (.cz-gauge__readout). */
+  /** size-xl, weight-strong: numeric readouts (.gz-gauge__readout). */
   | "value"
-  /** size-md: single-line control text (.cz-button). */
+  /** size-md: single-line control text (.gz-button). */
   | "label"
   /** size-md: body copy. */
   | "body"
   /** size-md, weight-strong: emphasised text, the weight a 2D <strong> gets. */
   | "strong"
-  /** size-sm on the tight line: the label of a small button (.cz-button--sm sets the size alone; the line is .cz-button's). */
+  /** size-sm on the tight line: the label of a small button (.gz-button--sm sets the size alone; the line is .gz-button's). */
   | "label-sm"
-  /** size-sm: descriptions and secondary text (.cz-card__description). */
+  /** size-sm: descriptions and secondary text (.gz-card__description). */
   | "small"
-  /** size-sm at the rule's own 600 on its 1.25 line: the label of a status pill (.cz-status__label; the kit has no token for either number). */
+  /** size-sm at the rule's own 600 on its 1.25 line: the label of a status pill (.gz-status__label; the kit has no token for either number). */
   | "status"
-  /** size-xs, weight-strong: the smallest permitted text (.cz-gauge__tick-text). */
+  /** size-xs, weight-strong: the smallest permitted text (.gz-gauge__tick-text). */
   | "caption"
-  /** size-sm on a line 1.4 times its size, as .cz-tooltip writes it (the kit has no token for 1.4): the tag of a tooltip. */
+  /** size-sm on a line 1.4 times its size, as .gz-tooltip writes it (the kit has no token for 1.4): the tag of a tooltip. */
   | "tooltip"
-  /** size-xs, weight-regular: the smallest regular text (.cz-menu__label, .cz-menu__shortcut). */
+  /** size-xs, weight-regular: the smallest regular text (.gz-menu__label, .gz-menu__shortcut). */
   | "tiny"
-  /** size-xl, weight-regular: the initials of a large avatar (.cz-avatar__fallback--lg, whose face the kit has no variant for). */
+  /** size-xl, weight-regular: the initials of a large avatar (.gz-avatar__fallback--lg, whose face the kit has no variant for). */
   | "avatar"
-  /** size-md on a line 1.35 times it, as .cz-alert__title writes it (the kit has no token for 1.35): the title of an alert. */
+  /** size-md on a line 1.35 times it, as .gz-alert__title writes it (the kit has no token for 1.35): the title of an alert. */
   | "alert";
 
 export type SpatialTextStyle = {
@@ -71,17 +71,17 @@ export function resolveTextStyle(tokens: SpatialTokens, variant: SpatialTextSpec
     case "small":
       return { size: f.sizeSm, weight: f.weightRegular, lineHeight: f.lineHeight };
     case "status":
-      // .cz-status__label { font-weight: 600; line-height: 1.25 }: the rule's own numbers, not a token's.
+      // .gz-status__label { font-weight: 600; line-height: 1.25 }: the rule's own numbers, not a token's.
       return { size: f.sizeSm, weight: 600, lineHeight: 1.25 };
     case "tooltip":
       return { size: f.sizeSm, weight: f.weightRegular, lineHeight: 1.4 };
     case "tiny":
       return { size: f.sizeXs, weight: f.weightRegular, lineHeight: f.lineHeight };
     case "avatar":
-      // .cz-avatar__fallback sets only font-size; the weight and the line are the ones it inherits.
+      // .gz-avatar__fallback sets only font-size; the weight and the line are the ones it inherits.
       return { size: f.sizeXl, weight: f.weightRegular, lineHeight: f.lineHeight };
     case "alert":
-      // .cz-alert__title: font-size var(--cz-font-size-md), line-height 1.35; the weight is the regular one
+      // .gz-alert__title: font-size var(--gz-font-size-md), line-height 1.35; the weight is the regular one
       // the :where(...) rule at the head of the sheet gives every heading-like title.
       return { size: f.sizeMd, weight: f.weightRegular, lineHeight: 1.35 };
     default:
@@ -89,7 +89,7 @@ export function resolveTextStyle(tokens: SpatialTokens, variant: SpatialTextSpec
   }
 }
 
-/** The canvas font shorthand for a style: "400 16px \"Cozy Paper\", ui-rounded, system-ui, sans-serif". */
+/** The canvas font shorthand for a style: "400 16px \"Goozz Paper\", ui-rounded, system-ui, sans-serif". */
 export function fontShorthand(style: SpatialTextStyle, family: string): string {
   return `${style.weight} ${style.size}px ${family}`;
 }

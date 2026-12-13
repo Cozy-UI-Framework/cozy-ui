@@ -1,4 +1,4 @@
-// Pure state machines for Cozy Spatial controls (shared across Desktop 3D, VR ray, AR and Keyboard/DOM mirror)
+// Pure state machines for Goozz Spatial controls (shared across Desktop 3D, VR ray, AR and Keyboard/DOM mirror)
 // and AR placement flow (preview -> place -> reposition). Zero DOM or Three.js dependencies so tests run in Node.
 
 export type SpatialInputMode = "desktop" | "vr" | "ar";

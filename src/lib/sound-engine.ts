@@ -1,8 +1,8 @@
-// Procedural Web Audio sound engine for Cozy UI tactile feedback.
+// Procedural Web Audio sound engine for Goozz UI tactile feedback.
 // Every cue is synthesised in code from small physical models (no audio files, no MIDI, no oscillator beeps);
 // runs offline and silently no-ops under SSR or when muted.
 
-export type CozySoundCue =
+export type GoozzSoundCue =
   | "press"
   | "release"
   | "hover"
@@ -17,18 +17,18 @@ export type CozySoundCue =
 /** A cue as code. `target` is the element that made the sound, when known (used to pick its material). */
 export type SoundSynthFn = (ctx: AudioContext, volume: number, target?: Element | null) => void;
 export type SoundCueSource = SoundSynthFn | string; // synth patch or URL to an audio file
-export type SoundPreset = Record<CozySoundCue, SoundCueSource>;
+export type SoundPreset = Record<GoozzSoundCue, SoundCueSource>;
 
-export type CozyThemePack = {
+export type GoozzThemePack = {
   id: string;
   label: string;
   soundPreset: string;
 };
 
-export const COZY_THEME_PACK: CozyThemePack = {
-  id: "cozy",
-  label: "Cozy",
-  soundPreset: "cozy",
+export const GOOZZ_THEME_PACK: GoozzThemePack = {
+  id: "goozz",
+  label: "Goozz",
+  soundPreset: "goozz",
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -46,8 +46,8 @@ export const COZY_THEME_PACK: CozyThemePack = {
 // bright and cheerful, nothing low or boomy, outcomes in a major key.
 // ---------------------------------------------------------------------------------------------
 
-export type CozySoundMaterial = "plastic" | "glass" | "paper";
-export const COZY_SOUND_MATERIALS: readonly CozySoundMaterial[] = ["plastic", "glass", "paper"];
+export type GoozzSoundMaterial = "plastic" | "glass" | "paper";
+export const GOOZZ_SOUND_MATERIALS: readonly GoozzSoundMaterial[] = ["plastic", "glass", "paper"];
 
 type Rng = () => number;
 function seeded(seed: number): Rng {
@@ -203,7 +203,7 @@ const G5 = 784, C6 = 1046.5, E6 = 1318.5, G6 = 1568, C7 = 2093, E7 = 2637, G7 = 
 
 // Bright and light on purpose: nothing sits low. Bodies start around 300 Hz (a toy, not a door), outcomes are
 // major and go up, and an error is a soft two-note "oops", never a low buzz.
-const RECIPES: Record<CozySoundMaterial, Record<CozySoundCue, Recipe>> = {
+const RECIPES: Record<GoozzSoundMaterial, Record<GoozzSoundCue, Recipe>> = {
   plastic: {
     press: { seconds: 0.16, level: 0.85, draw: (t, p) => plasticThock(t, 0, 420 * p, 1, 0.88) },
     release: { seconds: 0.12, level: 0.48, draw: (t, p) => {
@@ -322,7 +322,7 @@ const RECIPES: Record<CozySoundMaterial, Record<CozySoundCue, Recipe>> = {
  * Render one take of a cue in a material, as mono samples at `sampleRate`. Pure and deterministic for a given seed;
  * the engine renders a few takes per cue and plays them in turn, so repeats are never identical.
  */
-export function renderCozySound(material: CozySoundMaterial, cue: CozySoundCue, sampleRate: number, seed = 1): Float32Array {
+export function renderGoozzSound(material: GoozzSoundMaterial, cue: GoozzSoundCue, sampleRate: number, seed = 1): Float32Array {
   const recipe = RECIPES[material][cue];
   const t = new Take(sampleRate, recipe.seconds, seeded(seed + cue.length * 101 + material.length * 7));
   recipe.draw(t, t.vary(0.05));
@@ -333,14 +333,14 @@ const TAKES = 4;
 type Bank = { takes: AudioBuffer[]; last: number };
 const banks = new WeakMap<object, Map<string, Bank>>();
 
-function playMaterial(ctx: AudioContext, material: CozySoundMaterial, cue: CozySoundCue, volume: number) {
+function playMaterial(ctx: AudioContext, material: GoozzSoundMaterial, cue: GoozzSoundCue, volume: number) {
   let byCtx = banks.get(ctx);
   if (!byCtx) banks.set(ctx, (byCtx = new Map()));
   const key = `${material}:${cue}`;
   let bank = byCtx.get(key);
   if (!bank) {
     const takes = Array.from({ length: TAKES }, (_, i) => {
-      const data = renderCozySound(material, cue, ctx.sampleRate, i + 1);
+      const data = renderGoozzSound(material, cue, ctx.sampleRate, i + 1);
       const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
       buf.getChannelData(0).set(data);
       return buf;
@@ -361,15 +361,15 @@ function playMaterial(ctx: AudioContext, material: CozySoundMaterial, cue: CozyS
 }
 
 /** The material a cue belongs to: the nearest `data-material` around the element that made it, else the page's. */
-export function soundMaterialFor(target?: Element | null): CozySoundMaterial {
+export function soundMaterialFor(target?: Element | null): GoozzSoundMaterial {
   const doc = typeof document === "undefined" ? null : document;
   const from = target ?? (doc?.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null);
   const value = from?.closest?.("[data-material]")?.getAttribute("data-material") ?? doc?.documentElement.getAttribute("data-material");
   return value === "glass" || value === "paper" ? value : "plastic";
 }
 
-const CUES: CozySoundCue[] = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];
-function presetFor(material: CozySoundMaterial | "auto"): SoundPreset {
+const CUES: GoozzSoundCue[] = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];
+function presetFor(material: GoozzSoundMaterial | "auto"): SoundPreset {
   return Object.fromEntries(
     CUES.map((cue) => [cue, ((ctx, vol, target) => playMaterial(ctx, material === "auto" ? soundMaterialFor(target) : material, cue, vol)) as SoundSynthFn]),
   ) as SoundPreset;
@@ -382,44 +382,44 @@ export const GLASS_SOUND_PRESET: SoundPreset = presetFor("glass");
 /** Paper: pencil on paper. */
 export const PAPER_SOUND_PRESET: SoundPreset = presetFor("paper");
 /** The default pack: each cue sounds like the material of the piece that made it (plastic, glass or paper). */
-export const COZY_SOUND_PRESET: SoundPreset = presetFor("auto");
+export const GOOZZ_SOUND_PRESET: SoundPreset = presetFor("auto");
 
 const presetRegistry = new Map<string, SoundPreset>([
-  ["cozy", COZY_SOUND_PRESET],
+  ["goozz", GOOZZ_SOUND_PRESET],
   ["plastic", PLASTIC_SOUND_PRESET],
   ["glass", GLASS_SOUND_PRESET],
   ["paper", PAPER_SOUND_PRESET],
 ]);
 
 export function registerSoundPreset(name: string, preset: Partial<SoundPreset>): void {
-  presetRegistry.set(name, { ...COZY_SOUND_PRESET, ...preset });
+  presetRegistry.set(name, { ...GOOZZ_SOUND_PRESET, ...preset });
 }
 
 export function getSoundPreset(name: string): SoundPreset {
-  return presetRegistry.get(name) ?? COZY_SOUND_PRESET;
+  return presetRegistry.get(name) ?? GOOZZ_SOUND_PRESET;
 }
 
 export type SoundEngineOptions = {
   muted?: boolean;
   volume?: number;
   preset?: string;
-  overrides?: Partial<Record<CozySoundCue, SoundCueSource>>;
+  overrides?: Partial<Record<GoozzSoundCue, SoundCueSource>>;
   /** Optional AudioContext factory for testing. */
   createContext?: () => AudioContext | null;
   /** Optional observer invoked whenever a cue fires (after mute/volume filtering). */
-  onCuePlayed?: (cue: CozySoundCue, volume: number) => void;
+  onCuePlayed?: (cue: GoozzSoundCue, volume: number) => void;
 };
 
 export type SoundEngine = {
   /** Play a cue. Pass the element that made it so the default pack can match its material. */
-  play: (cue: CozySoundCue, target?: Element | null) => boolean;
+  play: (cue: GoozzSoundCue, target?: Element | null) => boolean;
   isMuted: () => boolean;
   setMuted: (muted: boolean) => void;
   getVolume: () => number;
   setVolume: (volume: number) => void;
   getPreset: () => string;
   setPreset: (preset: string) => void;
-  setOverrides: (overrides?: Partial<Record<CozySoundCue, SoundCueSource>>) => void;
+  setOverrides: (overrides?: Partial<Record<GoozzSoundCue, SoundCueSource>>) => void;
 };
 
 function clampVolume(v: number): number {
@@ -436,7 +436,7 @@ function defaultCreateContext(): AudioContext | null {
 export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine {
   let muted = Boolean(options.muted ?? false);
   let volume = clampVolume(options.volume ?? 0.7);
-  let preset = options.preset ?? "cozy";
+  let preset = options.preset ?? "goozz";
   let overrides = options.overrides;
   let audioCtx: AudioContext | null = null;
   const decodedCache = new Map<string, AudioBuffer>();
@@ -472,7 +472,7 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
   };
 
   return {
-    play(cue: CozySoundCue, target?: Element | null): boolean {
+    play(cue: GoozzSoundCue, target?: Element | null): boolean {
       if (muted || volume <= 0) return false;
       const source = overrides?.[cue] ?? getSoundPreset(preset)[cue];
       if (!source) return false;

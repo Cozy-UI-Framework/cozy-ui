@@ -1,21 +1,21 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "cozy-ui",
-  "homepage": "https://framework.solo.engineer/cozy-ui",
+  "name": "goozz-ui",
+  "homepage": "https://framework.solo.engineer/goozz-ui",
   "items": [
     {
-      "name": "cozy-theme",
+      "name": "goozz-theme",
       "type": "registry:file",
-      "title": "Cozy theme",
-      "description": "Tokens, five palettes, component skins and motion (cozy.css). Import it after your shadcn variables.",
+      "title": "Goozz theme",
+      "description": "Tokens, five palettes, component skins and motion (goozz.css). Import it after your shadcn variables.",
       "dependencies": [
-        "@0xtrou/cozy-ui"
+        "@0xtrou/goozz-ui"
       ],
       "files": [
         {
-          "path": "public/r/cozy.css",
+          "path": "public/r/goozz.css",
           "type": "registry:file",
-          "target": "styles/cozy.css"
+          "target": "styles/goozz.css"
         }
       ]
     },
@@ -25,7 +25,7 @@
       "title": "Paper painter",
       "description": "Coloured-pencil painter and draw-on motion for the Paper material (data-material=\"paper\"): initPaperPencil, usePaperPencil.",
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -78,15 +78,15 @@
     {
       "name": "paper-spatial",
       "type": "registry:file",
-      "title": "Paper for Cozy Spatial",
-      "description": "SpatialPaper: pencil-on-paper re-skin for every Cozy Spatial surface, in 3D, VR and AR.",
+      "title": "Paper for Goozz Spatial",
+      "description": "SpatialPaper: pencil-on-paper re-skin for every Goozz Spatial surface, in 3D, VR and AR.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/paper"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/paper"
       ],
       "files": [
         {
@@ -129,8 +129,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -147,7 +147,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -164,7 +164,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -183,7 +183,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -202,8 +202,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -222,8 +222,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -242,8 +242,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -260,7 +260,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -279,7 +279,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -299,7 +299,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -319,7 +319,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -329,17 +329,17 @@
       ]
     },
     {
-      "name": "cozy-frame",
+      "name": "goozz-frame",
       "type": "registry:ui",
-      "title": "Cozy Frame",
+      "title": "Goozz Frame",
       "description": "Draws the kit one frame at a time, for video and capture: a clock in seconds and no wall-clock motion.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
-          "path": "src/components/ui/cozy-frame.tsx",
+          "path": "src/components/ui/goozz-frame.tsx",
           "type": "registry:ui"
         }
       ]
@@ -379,7 +379,7 @@
       "title": "Moments",
       "description": "Pure arithmetic for game moments: cut-in slide, letter stagger, charge, shake, bump and flash.",
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/timeline"
+        "goozz-ui/goozz-ui/timeline"
       ],
       "files": [
         {
@@ -407,8 +407,8 @@
       "description": "The clock hook behind every game moment: start time, frame or live, reduced motion.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/cozy-frame"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/goozz-frame"
       ],
       "files": [
         {
@@ -424,9 +424,9 @@
       "description": "Radial and streak speed lines for action moments.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/particles"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/particles"
       ],
       "files": [
         {
@@ -442,7 +442,7 @@
       "description": "A toy-style SVG face with moods and toppers, for cut-ins and result cards.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -458,11 +458,11 @@
       "description": "A diagonal manga-style banner with portrait, badges and a big title that slides in and out.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments",
-        "Cozy-UI-Framework/cozy-ui/speed-lines",
-        "Cozy-UI-Framework/cozy-ui/display-text"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments",
+        "goozz-ui/goozz-ui/speed-lines",
+        "goozz-ui/goozz-ui/display-text"
       ],
       "files": [
         {
@@ -478,10 +478,10 @@
       "description": "A combo badge that pops each time the count rises.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments",
-        "Cozy-UI-Framework/cozy-ui/badge"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments",
+        "goozz-ui/goozz-ui/badge"
       ],
       "files": [
         {
@@ -497,9 +497,9 @@
       "description": "A HUD score card whose numbers bump when a score changes.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments"
       ],
       "files": [
         {
@@ -515,13 +515,13 @@
       "description": "A full-panel special-move moment: iris, speed lines, portrait, move name and a power bar that charges and shakes.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments",
-        "Cozy-UI-Framework/cozy-ui/speed-lines",
-        "Cozy-UI-Framework/cozy-ui/display-text",
-        "Cozy-UI-Framework/cozy-ui/badge",
-        "Cozy-UI-Framework/cozy-ui/progress"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments",
+        "goozz-ui/goozz-ui/speed-lines",
+        "goozz-ui/goozz-ui/display-text",
+        "goozz-ui/goozz-ui/badge",
+        "goozz-ui/goozz-ui/progress"
       ],
       "files": [
         {
@@ -537,12 +537,12 @@
       "description": "Staggered bouncing letters with a confetti burst and a slot for a result card.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments",
-        "Cozy-UI-Framework/cozy-ui/particles",
-        "Cozy-UI-Framework/cozy-ui/timeline",
-        "Cozy-UI-Framework/cozy-ui/display-text"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments",
+        "goozz-ui/goozz-ui/particles",
+        "goozz-ui/goozz-ui/timeline",
+        "goozz-ui/goozz-ui/display-text"
       ],
       "files": [
         {
@@ -558,9 +558,9 @@
       "description": "A full-frame impact flash at one or more times.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/moment-core",
-        "Cozy-UI-Framework/cozy-ui/moments"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/moments"
       ],
       "files": [
         {
@@ -579,7 +579,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -598,7 +598,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -617,7 +617,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -636,9 +636,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -651,14 +651,14 @@
       "name": "sonner",
       "type": "registry:ui",
       "title": "Sonner",
-      "description": "Toasts in the cozy skin.",
+      "description": "Toasts in the goozz skin.",
       "dependencies": [
         "sonner"
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -677,8 +677,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -697,15 +697,15 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/checkbox",
-        "Cozy-UI-Framework/cozy-ui/dropdown-menu",
-        "Cozy-UI-Framework/cozy-ui/glyphs",
-        "Cozy-UI-Framework/cozy-ui/popover",
-        "Cozy-UI-Framework/cozy-ui/select",
-        "Cozy-UI-Framework/cozy-ui/skeleton",
-        "Cozy-UI-Framework/cozy-ui/tooltip"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/checkbox",
+        "goozz-ui/goozz-ui/dropdown-menu",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/popover",
+        "goozz-ui/goozz-ui/select",
+        "goozz-ui/goozz-ui/skeleton",
+        "goozz-ui/goozz-ui/tooltip"
       ],
       "files": [
         {
@@ -724,9 +724,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -742,8 +742,8 @@
       "description": "Board of date tiles: single day or range, marked days, full keyboard support, no date library.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -762,8 +762,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -782,8 +782,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -802,7 +802,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -821,8 +821,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -841,7 +841,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -860,7 +860,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -879,7 +879,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -896,7 +896,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -913,9 +913,9 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -934,8 +934,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -954,7 +954,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -970,7 +970,7 @@
       "description": "Item and rarity types, ItemSlot, RarityBadge and StatBar shared by the game components.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme"
+        "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [
         {
@@ -989,10 +989,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/tooltip"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/tooltip"
       ],
       "files": [
         {
@@ -1011,11 +1011,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/item-info",
-        "Cozy-UI-Framework/cozy-ui/tooltip",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/item-info",
+        "goozz-ui/goozz-ui/tooltip",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -1034,10 +1034,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/item-info",
-        "Cozy-UI-Framework/cozy-ui/tooltip"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/item-info",
+        "goozz-ui/goozz-ui/tooltip"
       ],
       "files": [
         {
@@ -1056,10 +1056,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/dialog"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/dialog"
       ],
       "files": [
         {
@@ -1075,8 +1075,8 @@
       "description": "Collectible game cards with rarity frames, elements, abilities, foil, 3D tilt and flip, plus a fanned hand and a binder grid.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -1092,8 +1092,8 @@
       "description": "A pannable, zoomable world map with pins, regions, cloud fog, routes, a player, legend and search, plus a HUD minimap with edge arrows and a compass.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -1109,8 +1109,8 @@
       "description": "Shared currencies, prices, wallet helpers and the PriceTag for the economy components.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -1126,8 +1126,8 @@
       "description": "HUD wallet chips with animated amounts, floating deltas, caps, get-more buttons and a not-enough shake.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -1143,11 +1143,11 @@
       "description": "Purchase confirm dialog with quantity, totals, balance before and after, get-more, busy, success and error states.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/dialog",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1166,10 +1166,10 @@
       "description": "In-game store grid with category tabs, featured deals, countdowns, discounts, stock, owned and currency packs.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1188,9 +1188,9 @@
       "description": "Pick-one-of-three perk cards with rarity, level-up text, reroll, skip and confirm.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1209,9 +1209,9 @@
       "description": "HUD row of buffs and debuffs with countdown rings, stacks and tooltips.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/tooltip"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/tooltip"
       ],
       "files": [
         {
@@ -1230,9 +1230,9 @@
       "description": "Talent tree with prerequisites, ranks, points, learn and refund, pan and zoom, and a details panel.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1251,10 +1251,10 @@
       "description": "Recipe book and workbench with category tabs, search, have / need ingredients, a quantity stepper and a craft queue.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/input"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/input"
       ],
       "files": [
         {
@@ -1273,10 +1273,10 @@
       "description": "Delivery orders pinned like notes with have / need items, rewards, countdowns and a delivered stamp.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1295,10 +1295,10 @@
       "description": "Ranking with a podium, rank changes, period tabs, skeleton rows and the current player pinned.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/skeleton"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/skeleton"
       ],
       "files": [
         {
@@ -1317,9 +1317,9 @@
       "description": "NPC conversation box with typewriter text, speaker plate, portraits and numbered choices.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1336,11 +1336,11 @@
       "description": "Celebration modal with a chest or level-up hero and staggered, rarity-glowing rewards.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/dialog",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/glyphs"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs"
       ],
       "files": [
         {
@@ -1359,16 +1359,16 @@
       "description": "Pause menu with a data-driven settings screen: sliders, switches, selects and segmented choices.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/dialog",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/glyphs",
-        "Cozy-UI-Framework/cozy-ui/slider",
-        "Cozy-UI-Framework/cozy-ui/switch",
-        "Cozy-UI-Framework/cozy-ui/select",
-        "Cozy-UI-Framework/cozy-ui/tabs",
-        "Cozy-UI-Framework/cozy-ui/toggle-group"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/slider",
+        "goozz-ui/goozz-ui/switch",
+        "goozz-ui/goozz-ui/select",
+        "goozz-ui/goozz-ui/tabs",
+        "goozz-ui/goozz-ui/toggle-group"
       ],
       "files": [
         {
@@ -1387,8 +1387,8 @@
       "description": "Field of farming tiles with tools, painting, growth stages, progress rings and drag and drop from an inventory.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -1404,10 +1404,10 @@
       "description": "Countdown as a ring, bar or chip with a done state and an optional paid speed-up.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1426,8 +1426,8 @@
       "description": "In-game time HUD with a sky dial, sun and moon, season and weather, plus a season calendar.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -1443,9 +1443,9 @@
       "description": "Shared reward types and chips (currency amounts and items) for quests and daily rewards.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -1461,13 +1461,13 @@
       "description": "Quest journal with Active and Completed tabs, a details panel (objectives, rewards, time left, giver), claim, track and abandon, plus a HUD QuestTracker.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/reward-core",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/tabs",
-        "Cozy-UI-Framework/cozy-ui/dialog"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/reward-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/tabs",
+        "goozz-ui/goozz-ui/dialog"
       ],
       "files": [
         {
@@ -1486,10 +1486,10 @@
       "description": "Badge grid with locked, hidden and unlocked states, progress, points, filter and details, plus an unlock toast helper.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/toggle-group",
-        "Cozy-UI-Framework/cozy-ui/sonner"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/toggle-group",
+        "goozz-ui/goozz-ui/sonner"
       ],
       "files": [
         {
@@ -1509,11 +1509,11 @@
       "description": "Login calendar with claimed, today, missed and upcoming days, a streak and a live countdown. Works inline or in a Dialog.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core",
-        "Cozy-UI-Framework/cozy-ui/reward-core",
-        "Cozy-UI-Framework/cozy-ui/button"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/reward-core",
+        "goozz-ui/goozz-ui/button"
       ],
       "files": [
         {
@@ -1532,10 +1532,10 @@
       "description": "Playable viewport shell with floating HUD slots, desktop side panels that switch to touch bottom sheets on phones, stacked overlays and LIFO Escape focus restoration.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/button",
-        "Cozy-UI-Framework/cozy-ui/glyphs",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -1574,9 +1574,9 @@
       "description": "Tactile 3D rotary dial with vertical drag, wheel and keyboard support, tick collar, unit readout and pending/error/disabled states.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/selection-core",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/selection-core",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -1589,11 +1589,11 @@
       "name": "gauge",
       "type": "registry:ui",
       "title": "Gauge",
-      "description": "SVG Cozy meter (arc, semi-circle or linear) with scale ticks, threshold zones, spring needle, numeric readout and selection sync.",
+      "description": "SVG Goozz meter (arc, semi-circle or linear) with scale ticks, threshold zones, spring needle, numeric readout and selection sync.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/selection-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/selection-core"
       ],
       "files": [
         {
@@ -1609,8 +1609,8 @@
       "description": "Glowing jewel status lamp and pill for online, idle, pending, warning, error and offline states.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/selection-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/selection-core"
       ],
       "files": [
         {
@@ -1626,8 +1626,8 @@
       "description": "Zero-dependency SVG time-series line and area chart with threshold lines, live streaming, pointer/keyboard scrubber and selectedId highlight.",
       "registryDependencies": [
         "utils",
-        "Cozy-UI-Framework/cozy-ui/cozy-theme",
-        "Cozy-UI-Framework/cozy-ui/selection-core"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/selection-core"
       ],
       "files": [
         {
@@ -1659,15 +1659,15 @@
       "name": "spatial-core",
       "type": "registry:lib",
       "title": "Spatial Core",
-      "description": "Shared Desktop 3D / VR ray / AR placement input state machine, Cozy --cz-* spatial theme reader, WebXR store helpers, DOM accessibility mirror, and the foundation every Cozy Spatial component is assembled from: the tokens as design px, kit materials, SpatialSurface, SpatialText and layout.",
+      "description": "Shared Desktop 3D / VR ray / AR placement input state machine, Goozz --gz-* spatial theme reader, WebXR store helpers, DOM accessibility mirror, and the foundation every Goozz Spatial component is assembled from: the tokens as design px, kit materials, SpatialSurface, SpatialText and layout.",
       "dependencies": [
         "three",
         "@react-three/fiber",
         "@react-three/xr"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/sound",
-        "Cozy-UI-Framework/cozy-ui/cozy-frame"
+        "goozz-ui/goozz-ui/sound",
+        "goozz-ui/goozz-ui/goozz-frame"
       ],
       "files": [
         {
@@ -2391,14 +2391,14 @@
       "name": "spatial-button",
       "type": "registry:ui",
       "title": "Spatial Button",
-      "description": "3D Cozy plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and CozySound feedback.",
+      "description": "3D Goozz plastic button mesh with dedicated hit area, local-axis press travel, pending spinner, focus rim and GoozzSound feedback.",
       "dependencies": [
         "three",
         "@react-three/fiber",
         "@react-three/xr"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2412,13 +2412,13 @@
       "name": "spatial-label",
       "type": "registry:ui",
       "title": "Spatial Label",
-      "description": "3D Cozy anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
+      "description": "3D Goozz anchor pill label with camera billboard or fixed orientation and depth/hide/fade occlusion rules.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2432,15 +2432,15 @@
       "name": "spatial-panel",
       "type": "registry:ui",
       "title": "Spatial Panel",
-      "description": "3D Cozy rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
+      "description": "3D Goozz rounded panel for machine-mounted or beside-object inspection with metrics, embedded SpatialButton CTAs, close callback and real depth occlusion.",
       "dependencies": [
         "three",
         "@react-three/fiber",
         "@react-three/xr"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -2454,14 +2454,14 @@
       "name": "spatial-gauge",
       "type": "registry:ui",
       "title": "Spatial Gauge",
-      "description": "3D Cozy beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
+      "description": "3D Goozz beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/gauge"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/gauge"
       ],
       "files": [
         {
@@ -2475,13 +2475,13 @@
       "name": "spatial-checkbox",
       "type": "registry:ui",
       "title": "Spatial Checkbox",
-      "description": "3D Cozy checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
+      "description": "3D Goozz checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2495,13 +2495,13 @@
       "name": "spatial-switch",
       "type": "registry:ui",
       "title": "Spatial Switch",
-      "description": "3D Cozy switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
+      "description": "3D Goozz switch with real depth: a jewel thumb sliding 28px across its well, with pending, error and disabled states; keyboard and screen-reader mirror.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2515,13 +2515,13 @@
       "name": "spatial-radio-group",
       "type": "registry:ui",
       "title": "Spatial Radio Group",
-      "description": "3D Cozy radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
+      "description": "3D Goozz radio group with real depth: round wells in a row or a column, the chosen one holding the success jewel; one keyboard tab stop with arrow keys.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2535,13 +2535,13 @@
       "name": "spatial-toggle-group",
       "type": "registry:ui",
       "title": "Spatial Toggle Group",
-      "description": "3D Cozy toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
+      "description": "3D Goozz toggle group with real depth: a sunken tray of keys that stay pressed in while chosen, one choice or several; tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2555,13 +2555,13 @@
       "name": "spatial-slider",
       "type": "registry:ui",
       "title": "Spatial Slider",
-      "description": "3D Cozy slider with real depth: a sunken track, a reward-coloured run and a jewel thumb to drag, click or step with the keyboard; pending, error and disabled states.",
+      "description": "3D Goozz slider with real depth: a sunken track, a reward-coloured run and a jewel thumb to drag, click or step with the keyboard; pending, error and disabled states.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2575,13 +2575,13 @@
       "name": "spatial-input",
       "type": "registry:ui",
       "title": "Spatial Input",
-      "description": "3D Cozy input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
+      "description": "3D Goozz input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2595,13 +2595,13 @@
       "name": "spatial-textarea",
       "type": "registry:ui",
       "title": "Spatial Textarea",
-      "description": "3D Cozy textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
+      "description": "3D Goozz textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2615,13 +2615,13 @@
       "name": "spatial-calendar",
       "type": "registry:ui",
       "title": "Spatial Calendar",
-      "description": "3D Cozy calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
+      "description": "3D Goozz calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2635,14 +2635,14 @@
       "name": "spatial-select",
       "type": "registry:ui",
       "title": "Spatial Select",
-      "description": "3D Cozy select: a trigger that presses in while its menu board of options stands under it — single or multiple choice, grouped, chosen by pointer or keyboard.",
+      "description": "3D Goozz select: a trigger that presses in while its menu board of options stands under it — single or multiple choice, grouped, chosen by pointer or keyboard.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-dropdown-menu"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dropdown-menu"
       ],
       "files": [
         {
@@ -2656,13 +2656,13 @@
       "name": "spatial-knob",
       "type": "registry:ui",
       "title": "Spatial Knob",
-      "description": "3D Cozy knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
+      "description": "3D Goozz knob: a jewel cap that turns over its painted ring as you drag it up, wheel it or step it by key, its ticks lighting as the value passes them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2676,15 +2676,15 @@
       "name": "spatial-time-series-chart",
       "type": "registry:ui",
       "title": "Spatial Time Series Chart",
-      "description": "3D Cozy telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
+      "description": "3D Goozz telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/selection-core",
-        "Cozy-UI-Framework/cozy-ui/time-series-chart"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/selection-core",
+        "goozz-ui/goozz-ui/time-series-chart"
       ],
       "files": [
         {
@@ -2698,13 +2698,13 @@
       "name": "spatial-status-indicator",
       "type": "registry:ui",
       "title": "Spatial Status Indicator",
-      "description": "3D Cozy status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
+      "description": "3D Goozz status: the jewel lamp of the kit — circle, diamond, square, spinner — beside its label, in the framed pill or bare, its ring pulsing on the active states.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2718,13 +2718,13 @@
       "name": "spatial-accordion",
       "type": "registry:ui",
       "title": "Spatial Accordion",
-      "description": "3D Cozy accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
+      "description": "3D Goozz accordion: stacked boards on their 4px walls; the open row unfolds on the rule's own motion while its chevron flips with a bounce.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2738,13 +2738,13 @@
       "name": "spatial-separator",
       "type": "registry:ui",
       "title": "Spatial Separator",
-      "description": "3D Cozy separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
+      "description": "3D Goozz separator: a carved groove 2px thick with the light line of its rule beside it, running across or down, or a strip of tinted glass under Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2758,13 +2758,13 @@
       "name": "spatial-dialog",
       "type": "registry:ui",
       "title": "Spatial Dialog",
-      "description": "3D Cozy dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
+      "description": "3D Goozz dialog: a framed board that bounces in over a dimmed scene, and drops away on close.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2778,14 +2778,14 @@
       "name": "spatial-sheet",
       "type": "registry:ui",
       "title": "Spatial Sheet",
-      "description": "3D Cozy sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
+      "description": "3D Goozz sheet: a framed board that slides in from an edge with a springy settle, and slides back out on close.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dialog"
       ],
       "files": [
         {
@@ -2799,13 +2799,13 @@
       "name": "spatial-popover",
       "type": "registry:ui",
       "title": "Spatial Popover",
-      "description": "3D Cozy popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
+      "description": "3D Goozz popover: a 300px board of whatever the app puts on it, anchored under its control, closed by Escape or a press outside.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2819,13 +2819,13 @@
       "name": "spatial-tooltip",
       "type": "registry:ui",
       "title": "Spatial Tooltip",
-      "description": "3D Cozy tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
+      "description": "3D Goozz tooltip: a little tag that swings in beside a control when the pointer rests on it, or at once when the keyboard reaches it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2839,13 +2839,13 @@
       "name": "spatial-dropdown-menu",
       "type": "registry:ui",
       "title": "Spatial Dropdown Menu",
-      "description": "3D Cozy dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
+      "description": "3D Goozz dropdown menu: a board of rows that pops in under its trigger, chosen by pointer or keyboard, searched and with sub-menus of its own.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2859,13 +2859,13 @@
       "name": "spatial-alert",
       "type": "registry:ui",
       "title": "Spatial Alert",
-      "description": "3D Cozy alert: an inline notice board on its 4px drop of outline, the kit's glyph in the ink its variant sets, the title and the muted line beside it.",
+      "description": "3D Goozz alert: an inline notice board on its 4px drop of outline, the kit's glyph in the ink its variant sets, the title and the muted line beside it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2879,13 +2879,13 @@
       "name": "spatial-progress",
       "type": "registry:ui",
       "title": "Spatial Progress",
-      "description": "3D Cozy progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
+      "description": "3D Goozz progress: a sunken tube whose fill springs to its value while stripes roll across it, glints when full and sweeps while pending.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2899,13 +2899,13 @@
       "name": "spatial-skeleton",
       "type": "registry:ui",
       "title": "Spatial Skeleton",
-      "description": "3D Cozy skeleton: a sunken placeholder in --cz-radius-md whose sheen slides across it, round after round, on the rule's own cz-sheen.",
+      "description": "3D Goozz skeleton: a sunken placeholder in --gz-radius-md whose sheen slides across it, round after round, on the rule's own gz-sheen.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2919,13 +2919,13 @@
       "name": "spatial-toaster",
       "type": "registry:ui",
       "title": "Spatial Toaster",
-      "description": "3D Cozy toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's cz-pop.",
+      "description": "3D Goozz toaster: a stack of pale boards hung at the top of the view, the newest in front, each with its glyph, its own timer and the rule's gz-pop.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2939,13 +2939,13 @@
       "name": "spatial-table",
       "type": "registry:ui",
       "title": "Spatial Table",
-      "description": "3D Cozy table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
+      "description": "3D Goozz table: the plain table on its board, the rows a list in a window that scrolls under the sticky header, the sort buttons of the rule on the columns that sort.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -2959,21 +2959,21 @@
       "name": "spatial-data-table",
       "type": "registry:ui",
       "title": "Spatial Data Table",
-      "description": "3D Cozy data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on cz-rise, and the pager.",
+      "description": "3D Goozz data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-checkbox",
-        "Cozy-UI-Framework/cozy-ui/spatial-dropdown-menu",
-        "Cozy-UI-Framework/cozy-ui/spatial-input",
-        "Cozy-UI-Framework/cozy-ui/spatial-popover",
-        "Cozy-UI-Framework/cozy-ui/spatial-select",
-        "Cozy-UI-Framework/cozy-ui/spatial-skeleton",
-        "Cozy-UI-Framework/cozy-ui/spatial-table",
-        "Cozy-UI-Framework/cozy-ui/spatial-tooltip"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-checkbox",
+        "goozz-ui/goozz-ui/spatial-dropdown-menu",
+        "goozz-ui/goozz-ui/spatial-input",
+        "goozz-ui/goozz-ui/spatial-popover",
+        "goozz-ui/goozz-ui/spatial-select",
+        "goozz-ui/goozz-ui/spatial-skeleton",
+        "goozz-ui/goozz-ui/spatial-table",
+        "goozz-ui/goozz-ui/spatial-tooltip"
       ],
       "files": [
         {
@@ -2987,13 +2987,13 @@
       "name": "spatial-badge",
       "type": "registry:ui",
       "title": "Spatial Badge",
-      "description": "3D Cozy badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
+      "description": "3D Goozz badge: a small raised chip on its variant's face, dropping 3px of outline in plastic or lying flat under Liquid Glass, bobbing when it bounces.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3007,13 +3007,13 @@
       "name": "spatial-avatar",
       "type": "registry:ui",
       "title": "Spatial Avatar",
-      "description": "3D Cozy avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
+      "description": "3D Goozz avatar: a round disc of accent in an outline that leans back on hover, with a fitted picture or the gem of a fallback and its initials.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3027,13 +3027,13 @@
       "name": "spatial-breadcrumb",
       "type": "registry:ui",
       "title": "Spatial Breadcrumb",
-      "description": "3D Cozy breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
+      "description": "3D Goozz breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3047,14 +3047,14 @@
       "name": "spatial-pagination",
       "type": "registry:ui",
       "title": "Spatial Pagination",
-      "description": "3D Cozy pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
+      "description": "3D Goozz pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -3068,13 +3068,13 @@
       "name": "spatial-tabs",
       "type": "registry:ui",
       "title": "Spatial Tabs",
-      "description": "3D Cozy tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on cz-rise; the row scrolls and hides its scrollbar.",
+      "description": "3D Goozz tabs: a sunken tray of triggers with the one indicator of the rule sliding beneath the active one, the panel rising in on gz-rise; the row scrolls and hides its scrollbar.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3088,13 +3088,13 @@
       "name": "spatial-display-text",
       "type": "registry:ui",
       "title": "Spatial Display Text",
-      "description": "3D Cozy display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
+      "description": "3D Goozz display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3105,22 +3105,22 @@
       ]
     },
     {
-      "name": "spatial-cozy-frame",
+      "name": "spatial-goozz-frame",
       "type": "registry:ui",
-      "title": "Spatial Cozy Frame",
-      "description": "3D Cozy frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
+      "title": "Spatial Goozz Frame",
+      "description": "3D Goozz frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
-          "path": "src/spatial/components/spatial-cozy-frame.tsx",
+          "path": "src/spatial/components/spatial-goozz-frame.tsx",
           "type": "registry:file",
-          "target": "spatial/components/spatial-cozy-frame.tsx"
+          "target": "spatial/components/spatial-goozz-frame.tsx"
         }
       ]
     },
@@ -3128,17 +3128,17 @@
       "name": "spatial-game-map",
       "type": "registry:ui",
       "title": "Spatial Game Map",
-      "description": "3D Cozy game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
+      "description": "3D Goozz game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-input",
-        "Cozy-UI-Framework/cozy-ui/spatial-toggle-group",
-        "Cozy-UI-Framework/cozy-ui/game-map"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-input",
+        "goozz-ui/goozz-ui/spatial-toggle-group",
+        "goozz-ui/goozz-ui/game-map"
       ],
       "files": [
         {
@@ -3152,15 +3152,15 @@
       "name": "spatial-item-info",
       "type": "registry:ui",
       "title": "Spatial Item Info",
-      "description": "3D Cozy item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
+      "description": "3D Goozz item card: the rarity wash and its band, the icon in its sunken tile, the stats and their deltas, the value and the actions.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -3174,17 +3174,17 @@
       "name": "spatial-character-info",
       "type": "registry:ui",
       "title": "Spatial Character Info",
-      "description": "3D Cozy character sheet: the portrait on its rarity stage, the level chip, the bars, the status chips, the attributes and their +/-, the equipment slots.",
+      "description": "3D Goozz character sheet: the portrait on its rarity stage, the level chip, the bars, the status chips, the attributes and their +/-, the equipment slots.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-badge",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-badge",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -3198,14 +3198,14 @@
       "name": "spatial-perk-picker",
       "type": "registry:ui",
       "title": "Spatial Perk Picker",
-      "description": "3D Cozy perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
+      "description": "3D Goozz perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -3219,14 +3219,14 @@
       "name": "spatial-skill-tree",
       "type": "registry:ui",
       "title": "Spatial Skill Tree",
-      "description": "3D Cozy skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
+      "description": "3D Goozz skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -3240,14 +3240,14 @@
       "name": "spatial-buff-bar",
       "type": "registry:ui",
       "title": "Spatial Buff Bar",
-      "description": "3D Cozy buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
+      "description": "3D Goozz buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-tooltip"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-tooltip"
       ],
       "files": [
         {
@@ -3261,17 +3261,17 @@
       "name": "spatial-inventory",
       "type": "registry:ui",
       "title": "Spatial Inventory",
-      "description": "3D Cozy inventory: the shared game board with its head and tools — title and capacity, category tabs, search, sorts — over a grid of .cz-slot tiles with items that drag, swap and merge, and each item's own card beside it.",
+      "description": "3D Goozz inventory: the shared game board with its head and tools — title and capacity, category tabs, search, sorts — over a grid of .gz-slot tiles with items that drag, swap and merge, and each item's own card beside it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-item-info",
-        "Cozy-UI-Framework/cozy-ui/spatial-input",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/sound"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-item-info",
+        "goozz-ui/goozz-ui/spatial-input",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/sound"
       ],
       "files": [
         {
@@ -3291,9 +3291,9 @@
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/game-core",
-        "Cozy-UI-Framework/cozy-ui/item-card"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/item-card"
       ],
       "files": [
         {
@@ -3313,11 +3313,11 @@
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog",
-        "Cozy-UI-Framework/cozy-ui/spatial-inventory",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-dialog",
+        "goozz-ui/goozz-ui/spatial-inventory",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -3331,17 +3331,17 @@
       "name": "spatial-quest-log",
       "type": "registry:ui",
       "title": "Spatial Quest Log",
-      "description": "3D Cozy quest log: the journal of quests, Active and Completed, with each quest's objectives, rewards, time left and its claim, track and abandon.",
+      "description": "3D Goozz quest log: the journal of quests, Active and Completed, with each quest's objectives, rewards, time left and its claim, track and abandon.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress",
-        "Cozy-UI-Framework/cozy-ui/spatial-tabs",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/spatial-tabs",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-dialog"
       ],
       "files": [
         {
@@ -3355,15 +3355,15 @@
       "name": "spatial-achievements",
       "type": "registry:ui",
       "title": "Spatial Achievements",
-      "description": "3D Cozy achievements: the game's badges, how many are unlocked and their points, a filter, and the details of the badge picked.",
+      "description": "3D Goozz achievements: the game's badges, how many are unlocked and their points, a filter, and the details of the badge picked.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress",
-        "Cozy-UI-Framework/cozy-ui/spatial-toggle-group"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/spatial-toggle-group"
       ],
       "files": [
         {
@@ -3377,15 +3377,15 @@
       "name": "spatial-daily-reward",
       "type": "registry:ui",
       "title": "Spatial Daily Reward",
-      "description": "3D Cozy daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
+      "description": "3D Goozz daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3399,14 +3399,14 @@
       "name": "spatial-plot-grid",
       "type": "registry:ui",
       "title": "Spatial Plot Grid",
-      "description": "3D Cozy plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
+      "description": "3D Goozz plot grid: a sunken tray of farm plots, each tilled, planted, growing, ready, withered or locked, with items dropped on it and strokes painted across it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/game-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/game-core"
       ],
       "files": [
         {
@@ -3420,16 +3420,16 @@
       "name": "spatial-growth-timer",
       "type": "registry:ui",
       "title": "Spatial Growth Timer",
-      "description": "3D Cozy growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
+      "description": "3D Goozz growth timer: a countdown for crops, crafting and building, as a ring, a bar or a chip, with a paid speed-up.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3443,14 +3443,14 @@
       "name": "spatial-day-clock",
       "type": "registry:ui",
       "title": "Spatial Day Clock",
-      "description": "3D Cozy day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
+      "description": "3D Goozz day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/day-clock"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/day-clock"
       ],
       "files": [
         {
@@ -3464,14 +3464,14 @@
       "name": "spatial-season-calendar",
       "type": "registry:ui",
       "title": "Spatial Season Calendar",
-      "description": "3D Cozy season calendar: the month grid of a season, with today, the past days, the festivals and birthdays marked, and the events of the day in a list.",
+      "description": "3D Goozz season calendar: the month grid of a season, with today, the past days, the festivals and birthdays marked, and the events of the day in a list.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/day-clock"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/day-clock"
       ],
       "files": [
         {
@@ -3485,14 +3485,14 @@
       "name": "spatial-game-shell",
       "type": "registry:ui",
       "title": "Spatial Game Shell",
-      "description": "3D Cozy game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
+      "description": "3D Goozz game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dialog"
       ],
       "files": [
         {
@@ -3506,14 +3506,14 @@
       "name": "spatial-dialogue-box",
       "type": "registry:ui",
       "title": "Spatial Dialogue Box",
-      "description": "3D Cozy conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
+      "description": "3D Goozz conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -3527,15 +3527,15 @@
       "name": "spatial-reward-reveal",
       "type": "registry:ui",
       "title": "Spatial Reward Reveal",
-      "description": "3D Cozy reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
+      "description": "3D Goozz reward reveal: a celebration with a chest, a level badge or a star, then the rewards pop in one by one and the player claims them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-dialog"
       ],
       "files": [
         {
@@ -3549,20 +3549,20 @@
       "name": "spatial-game-menu",
       "type": "registry:ui",
       "title": "Spatial Game Menu",
-      "description": "3D Cozy pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
+      "description": "3D Goozz pause menu: a dialog board of big buttons, a question step, and a settings view of sliders, switches, selects and segments.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog",
-        "Cozy-UI-Framework/cozy-ui/spatial-slider",
-        "Cozy-UI-Framework/cozy-ui/spatial-switch",
-        "Cozy-UI-Framework/cozy-ui/spatial-select",
-        "Cozy-UI-Framework/cozy-ui/spatial-toggle-group",
-        "Cozy-UI-Framework/cozy-ui/spatial-tabs"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-dialog",
+        "goozz-ui/goozz-ui/spatial-slider",
+        "goozz-ui/goozz-ui/spatial-switch",
+        "goozz-ui/goozz-ui/spatial-select",
+        "goozz-ui/goozz-ui/spatial-toggle-group",
+        "goozz-ui/goozz-ui/spatial-tabs"
       ],
       "files": [
         {
@@ -3576,13 +3576,13 @@
       "name": "spatial-game-moments",
       "type": "registry:ui",
       "title": "Spatial Game Moments",
-      "description": "3D Cozy game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
+      "description": "3D Goozz game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3596,14 +3596,14 @@
       "name": "spatial-cut-in",
       "type": "registry:ui",
       "title": "Spatial Cut In",
-      "description": "3D Cozy cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
+      "description": "3D Goozz cut-in: a tilted manga banner that slides in across the view, holds, and slides out, with a title, badges and a portrait slot.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-display-text"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-display-text"
       ],
       "files": [
         {
@@ -3617,17 +3617,17 @@
       "name": "spatial-skill-charge",
       "type": "registry:ui",
       "title": "Spatial Skill Charge",
-      "description": "3D Cozy skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
+      "description": "3D Goozz skill charge: a full-panel special move, an iris opening over a radial wash, a name, and a power bar that fills while the panel shakes.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-badge",
-        "Cozy-UI-Framework/cozy-ui/spatial-display-text",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress",
-        "Cozy-UI-Framework/cozy-ui/spatial-speed-lines"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-badge",
+        "goozz-ui/goozz-ui/spatial-display-text",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/spatial-speed-lines"
       ],
       "files": [
         {
@@ -3641,14 +3641,14 @@
       "name": "spatial-victory-banner",
       "type": "registry:ui",
       "title": "Spatial Victory Banner",
-      "description": "3D Cozy victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
+      "description": "3D Goozz victory banner: big letters that rise, pop and bob in one by one, a confetti burst behind them, and a slot for a card under them.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-display-text"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-display-text"
       ],
       "files": [
         {
@@ -3662,14 +3662,14 @@
       "name": "spatial-combo-counter",
       "type": "registry:ui",
       "title": "Spatial Combo Counter",
-      "description": "3D Cozy combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
+      "description": "3D Goozz combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-badge"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-badge"
       ],
       "files": [
         {
@@ -3683,13 +3683,13 @@
       "name": "spatial-scoreboard",
       "type": "registry:ui",
       "title": "Spatial Scoreboard",
-      "description": "3D Cozy scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
+      "description": "3D Goozz scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3703,14 +3703,14 @@
       "name": "spatial-character-portrait",
       "type": "registry:ui",
       "title": "Spatial Character Portrait",
-      "description": "3D Cozy character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
+      "description": "3D Goozz character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/character-portrait"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/character-portrait"
       ],
       "files": [
         {
@@ -3724,13 +3724,13 @@
       "name": "spatial-speed-lines",
       "type": "registry:ui",
       "title": "Spatial Speed Lines",
-      "description": "3D Cozy speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
+      "description": "3D Goozz speed lines: radial rays fanning from the view's centre, or streaks running across it, drawn on a moment layer in front of the camera.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3744,13 +3744,13 @@
       "name": "spatial-screen-flash",
       "type": "registry:ui",
       "title": "Spatial Screen Flash",
-      "description": "3D Cozy screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
+      "description": "3D Goozz screen flash: a full-view wash that peaks at each time you give and fades either side, halved in an immersive session.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3764,14 +3764,14 @@
       "name": "spatial-currency-bar",
       "type": "registry:ui",
       "title": "Spatial Currency Bar",
-      "description": "3D Cozy wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
+      "description": "3D Goozz wallet bar: a sunken pill chip per currency with its icon and a heavy amount that counts to its new value, optional caps, a + button, rising deltas and a not-enough shake.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3785,16 +3785,16 @@
       "name": "spatial-shop",
       "type": "registry:ui",
       "title": "Spatial Shop",
-      "description": "3D Cozy shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
+      "description": "3D Goozz shop: category tabs over a grid of cards for sale, each with its picture, name, price and buy button.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-tabs",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-tabs",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3808,16 +3808,16 @@
       "name": "spatial-purchase-dialog",
       "type": "registry:ui",
       "title": "Spatial Purchase Dialog",
-      "description": "3D Cozy purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
+      "description": "3D Goozz purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-dialog",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dialog",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3831,16 +3831,16 @@
       "name": "spatial-crafting",
       "type": "registry:ui",
       "title": "Spatial Crafting",
-      "description": "3D Cozy crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
+      "description": "3D Goozz crafting workbench: a recipe book with tabs and search, a bench with ingredients and a stepper, and a queue of timed jobs.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/spatial-input",
-        "Cozy-UI-Framework/cozy-ui/spatial-progress"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-input",
+        "goozz-ui/goozz-ui/spatial-progress"
       ],
       "files": [
         {
@@ -3854,15 +3854,15 @@
       "name": "spatial-order-board",
       "type": "registry:ui",
       "title": "Spatial Order Board",
-      "description": "3D Cozy order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
+      "description": "3D Goozz order board: delivery orders pinned like paper notes, each with its customer, its clock, what it needs and what it pays, and a Deliver button that is on only when the stock covers it.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-button",
-        "Cozy-UI-Framework/cozy-ui/economy-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/economy-core"
       ],
       "files": [
         {
@@ -3876,15 +3876,15 @@
       "name": "spatial-leaderboard",
       "type": "registry:ui",
       "title": "Spatial Leaderboard",
-      "description": "3D Cozy leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
+      "description": "3D Goozz leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core",
-        "Cozy-UI-Framework/cozy-ui/spatial-tabs",
-        "Cozy-UI-Framework/cozy-ui/spatial-button"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-tabs",
+        "goozz-ui/goozz-ui/spatial-button"
       ],
       "files": [
         {
@@ -3898,13 +3898,13 @@
       "name": "spatial-tree",
       "type": "registry:ui",
       "title": "Spatial Tree",
-      "description": "3D Cozy tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
+      "description": "3D Goozz tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {
@@ -3918,13 +3918,13 @@
       "name": "spatial-camera-path",
       "type": "registry:ui",
       "title": "Spatial Camera Path",
-      "description": "3D Cozy camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
+      "description": "3D Goozz camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
       "dependencies": [
         "three",
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "Cozy-UI-Framework/cozy-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core"
       ],
       "files": [
         {

@@ -1,4 +1,4 @@
-// The kit's reward chip with real depth (.cz-rwd in components.css, drawn in 2D by RewardChip in src/components/ui/reward-core.tsx):
+// The kit's reward chip with real depth (.gz-rwd in components.css, drawn in 2D by RewardChip in src/components/ui/reward-core.tsx):
 // one reward, a currency amount or an item, with its icon. "inline" shows the icon, then the amount and the name; "stack"
 // shows the icon over a short amount ("+12.5K", "×3"). The face is the rule's sunken pill with its 2px outline; under
 // Liquid Glass the outline goes and the surface paints the glass tint. It is a piece of a board, not a board: it stands
@@ -14,8 +14,8 @@ import { RWD_RULE, isCurrencyReward, isItemReward, rewardChipSize, rewardIconBox
 import { SpatialSurface, useSpatialFrame } from "./surface";
 import { SpatialText, useSpatialMeasure } from "./text";
 import type { SpatialTextStyle } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
-import type { CozySpatialMaterial } from "./material";
+import { useGoozzSpatialTheme } from "./theme";
+import type { GoozzSpatialMaterial } from "./material";
 
 /** A currency as a chip reads it: its label, its icon (a node or an image URL) and its colour. The 2D `Currency` fits. */
 export type RewardChipCurrency = { label: string; icon?: unknown; color?: string };
@@ -30,14 +30,14 @@ export type SpatialRewardChipProps = {
   at: { x: number; y: number };
   /** How far the chip stands off the face it is on, in design px. */
   lift?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 const chipStyle = (size: number, weight: number): SpatialTextStyle => ({ size, weight, lineHeight: RWD_RULE.lineHeight });
 
 /** The strings a chip draws and their measured widths, in design px, under the material the chip is on. */
-function useChipText(reward: Reward, currencies: Record<string, RewardChipCurrency>, layout: RewardChipLayout, material?: CozySpatialMaterial) {
-  const theme = useCozySpatialTheme(material);
+function useChipText(reward: Reward, currencies: Record<string, RewardChipCurrency>, layout: RewardChipLayout, material?: GoozzSpatialMaterial) {
+  const theme = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const parts = rewardParts(reward, currencies);
   // Inline: the head is the amount (bold) of a currency, or the name of an item; the tail is " Name" of a currency
@@ -55,21 +55,21 @@ function useChipText(reward: Reward, currencies: Record<string, RewardChipCurren
 }
 
 /** How wide and tall a reward chip is for these props: what a board needs to lay out round it. */
-export function useRewardChipSize(reward: Reward, currencies: Record<string, RewardChipCurrency> = {}, layout: RewardChipLayout = "inline", material?: CozySpatialMaterial) {
+export function useRewardChipSize(reward: Reward, currencies: Record<string, RewardChipCurrency> = {}, layout: RewardChipLayout = "inline", material?: GoozzSpatialMaterial) {
   const { box } = useChipText(reward, currencies, layout, material);
   return { width: box.width, height: box.height };
 }
 
 /** The chip's content on its face: the icon (or the letter's disc), then the text. Its placements are the surface's own. */
-function ChipContent({ text, layout, reward, currencies, material }: { text: ReturnType<typeof useChipText>; layout: RewardChipLayout; reward: Reward; currencies: Record<string, RewardChipCurrency>; material?: CozySpatialMaterial }) {
+function ChipContent({ text, layout, reward, currencies, material }: { text: ReturnType<typeof useChipText>; layout: RewardChipLayout; reward: Reward; currencies: Record<string, RewardChipCurrency>; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const { theme, parts, box } = text;
   const iconBox = rewardIconBox(layout, box);
   const iconNode = parts.icon;
   const curColor = isCurrencyReward(reward) ? currencies[reward.currency]?.color : undefined;
-  // The letter's disc is the currency's colour, or the surface top: the rule's var(--cur, var(--cz-surface-top)).
+  // The letter's disc is the currency's colour, or the surface top: the rule's var(--cur, var(--gz-surface-top)).
   const discColour = React.useMemo(() => {
-    const c = cssColor(curColor ?? "var(--cz-surface-top)", theme.read);
+    const c = cssColor(curColor ?? "var(--gz-surface-top)", theme.read);
     return c ? cssColorString(c) : null;
   }, [curColor, theme.read]);
   const disc = React.useCallback(

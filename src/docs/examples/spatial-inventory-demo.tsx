@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialInventory, type SpatialInventoryChange, type SpatialInventoryItem } from "@/spatial";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Coin, Fish, Grain, Pumpkin, Sprout, Tools, Tree } from "@/docs/art";
@@ -110,7 +110,7 @@ export default function SpatialInventoryDemo() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The board of the 2D demo, on the console's wall: its head and its tools — the title and the capacity
          chip, the tabs of Seeds through Treasure in their tray, the search field, and the two sorts — over the
          grid of tiles. Drag a tile past a hair's width and its ghost follows the pointer; drop it on another

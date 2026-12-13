@@ -25,7 +25,7 @@ export function Home() {
           <h2 id="install-title" className="home-h2">Install it in one prompt.</h2>
           <p className="home-p">Paste this into Claude Code, Cursor or Copilot. Your agent picks npm, the shadcn registry or plain CSS, wires the imports and checks the build. Prefer doing it yourself? It is one command.</p>
           <AgentPromptConfigurator className="home-install" />
-          <CodeBlock className="home-install" code={`npm install @0xtrou/cozy-ui\n# or copy the source with the shadcn CLI\nnpx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/button`} />
+          <CodeBlock className="home-install" code={`npm install @0xtrou/goozz-ui\n# or copy the source with the shadcn CLI\nnpx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/button`} />
         </section>
 
         <CommunityQuest />

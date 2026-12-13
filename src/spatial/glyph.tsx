@@ -3,19 +3,19 @@
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { spatialInk, type CozySpatialMaterial, type SpatialAccent, type SpatialPose } from "./material";
+import { spatialInk, type GoozzSpatialMaterial, type SpatialAccent, type SpatialPose } from "./material";
 import { createCanvas, paintGlyph, type SpatialGlyphName } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SPATIAL_FINE_PX_PER_METER, SPATIAL_METERS_PER_PX, SPATIAL_TEXTURE_MAX_PX } from "./units";
 import { SpatialInkContext, SpatialOrderContext, useSpatialFrame } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { SpatialDimContext, SpatialUnlitMaterial } from "./materials";
 
 export type SpatialGlyphProps = {
   glyph: SpatialGlyphName;
   /** Width of the glyph's box in design px, the size the 2D <svg> is given. The stroke follows it. */
   size: number;
-  /** "auto" is the label colour of the surface the glyph sits on, "muted" is --cz-text-muted, a status tone is its AA ink. */
+  /** "auto" is the label colour of the surface the glyph sits on, "muted" is --gz-text-muted, a status tone is its AA ink. */
   tone?: "auto" | "muted" | SpatialAccent;
   /** Turn about the centre, in degrees, as the chevron of a select points right and down while it is open. */
   rotation?: number;
@@ -24,8 +24,8 @@ export type SpatialGlyphProps = {
   /** Lift above the face in design px, for a glyph stacked over other content. */
   lift?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
-  /** Carries the glyph through a one-shot animation of the kit (useSpatialPose): cz-stamp as a check mark appears. */
+  material?: GoozzSpatialMaterial;
+  /** Carries the glyph through a one-shot animation of the kit (useSpatialPose): gz-stamp as a check mark appears. */
   pose?: React.RefObject<SpatialPose>;
 };
 
@@ -33,7 +33,7 @@ export type SpatialGlyphProps = {
 const GLYPH_MARGIN = 1;
 
 function SpatialGlyph({ glyph, size, tone = "auto", rotation = 0, at, lift = 0, material, pose }: SpatialGlyphProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, px, scale } = theme;
   const frame = useSpatialFrame();
   const surfaceInk = React.useContext(SpatialInkContext);

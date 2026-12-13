@@ -1,14 +1,14 @@
 {
-  "name": "cozy-ui",
+  "name": "goozz-ui",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cozy 2D, 3D, VR & AR components for React and shadcn/ui: tactile toy-like UI, built-in Game Kit, simulation controls, procedural Web Audio UI sound, Cozy Spatial on React Three Fiber + WebXR, five palettes and three materials (Plastic, Liquid Glass, Paper).",
+  "description": "Playful 2D, 3D, VR & AR components for React and shadcn/ui: tactile toy-like UI, built-in Game Kit, simulation controls, procedural Web Audio UI sound, Goozz Spatial on React Three Fiber + WebXR, five palettes and three materials (Plastic, Liquid Glass, Paper).",
   "license": "MIT",
-  "homepage": "https://framework.solo.engineer/cozy-ui/",
+  "homepage": "https://framework.solo.engineer/goozz-ui/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Cozy-UI-Framework/cozy-ui.git"
+    "url": "https://github.com/goozz-ui/goozz-ui.git"
   },
   "keywords": [
     "shadcn",
@@ -24,7 +24,7 @@
     "webxr",
     "spatial-ui",
     "react-three-fiber",
-    "cozy",
+    "goozz",
     "game-ui",
     "simulation-ui",
     "data-table",
@@ -47,7 +47,7 @@
     "logo": "python3 scripts/make-logo.py",
     "shots": "node scripts/screenshots.mjs",
     "xr": "node scripts/xr-check.mjs",
-    "build:xr-emulator": "tsc -p packages/cozy-ui-xr-emulator/tsconfig.json",
+    "build:xr-emulator": "tsc -p packages/goozz-ui-xr-emulator/tsconfig.json",
     "test": "node --import ./tests/resolve-ts.mjs --test tests/*.test.mjs",
     "agent-prompt": "node --import ./tests/resolve-ts.mjs scripts/sync-agent-prompt.mjs",
     "check-pr": "node scripts/check-pr.mjs",

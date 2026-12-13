@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialAccordion, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialAccordion, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage, STAGE_WALL } from "@/docs/spatial/stage-fit";
 import { ACCORDION, accordionHeight, layoutAccordionRows } from "@/spatial/accordion-state";
 import type { AccordionRow } from "@/spatial/accordion-state";
@@ -13,7 +13,7 @@ const ROWS: AccordionRow[] = [
   { value: "rain", title: "What happens when it rains?", content: "Bring drying rice inside. Fields love it: rain waters every plot at once." },
 ];
 
-/** How wide the stack is: .cz-accordion in the 2D demo, max-w-md. */
+/** How wide the stack is: .gz-accordion in the 2D demo, max-w-md. */
 const WIDTH = 448;
 /**
  * Where the camera stands from the stack: 1.5 m in front of a centre high enough for the tallest stack, every row
@@ -31,7 +31,7 @@ const FRAME = fitStage(WIDTH, 360, { centre: STAND, distance: CAMERA.distance })
  * stands behind the desk.
  */
 function OnWall({ type }: { type: "single" | "multiple" }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const border = tokens.border.thick;
   const gap = tokens.space["3"] + ACCORDION.margin;
@@ -76,7 +76,7 @@ export default function SpatialAccordionDemo() {
       target={FRAME.target}
       orbit={FRAME.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The rows of the 2D demo, the first open, unfolding on the rule's own motion. */}
       <OnWall type={type} />
     </SpatialDemoFrame>

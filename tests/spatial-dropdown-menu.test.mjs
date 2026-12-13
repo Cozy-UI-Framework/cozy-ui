@@ -1,5 +1,5 @@
 // The kit's dropdown menu (menu-state.ts, menu-paint.ts, components/spatial-dropdown-menu.tsx) held against the
-// 2D one (src/components/ui/dropdown-menu.tsx on Radix) and the rules that draw it (.cz-menu and its rows in
+// 2D one (src/components/ui/dropdown-menu.tsx on Radix) and the rules that draw it (.gz-menu and its rows in
 // components.css, the same rows under Liquid Glass in glass.css): the lengths of its rows, when it opens and
 // closes, the typeahead its keyboard plays, the board it is cut from (already the floating layer's,
 // LAYER_RULE.menu), and the way its rows and sub-boards are built. Run: pnpm test
@@ -23,47 +23,47 @@ const entry = source("../src/docs/entries/spatial-dropdown-menu.ts");
 /** A component's source without its comments: what it says is what it does. */
 const code = (text) => text.replace(/\/\/.*$/gm, "").replace(/\/\*[^]*?\*\//g, "");
 
-test("the rows are cut from .cz-menu and its rows, in plastic and under Liquid Glass", () => {
-  // .cz-menu__item: min-height 40px, its label from 34px in with --cz-space-3 at the right.
-  plastic.declares(".cz-menu__item", "min-height: 40px", "padding: 0 var(--cz-space-3) 0 34px", "gap: var(--cz-space-2)", "border: var(--cz-border-thin) solid transparent", "border-radius: var(--cz-radius-md)", "font-size: var(--cz-font-size-sm)");
+test("the rows are cut from .gz-menu and its rows, in plastic and under Liquid Glass", () => {
+  // .gz-menu__item: min-height 40px, its label from 34px in with --gz-space-3 at the right.
+  plastic.declares(".gz-menu__item", "min-height: 40px", "padding: 0 var(--gz-space-3) 0 34px", "gap: var(--gz-space-2)", "border: var(--gz-border-thin) solid transparent", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
   assert.deepEqual([MENU.itemHeight, MENU.labelLeft], [40, 34]);
   // The highlight, and the motion its rule writes: a 3px drop and a 2px rise on the fast bounce.
-  plastic.declares(".cz-menu__item[data-highlighted]", "border-color: var(--cz-outline)", "background: var(--cz-shadow-plastic), var(--cz-secondary)", "color: var(--cz-secondary-text)", "box-shadow: 0 3px 0 var(--cz-outline)", "translate: 0 -2px");
-  plastic.declares(".cz-menu__item", "transition: translate var(--cz-motion-fast) var(--cz-motion-ease-bounce)");
+  plastic.declares(".gz-menu__item[data-highlighted]", "border-color: var(--gz-outline)", "background: var(--gz-shadow-plastic), var(--gz-secondary)", "color: var(--gz-secondary-text)", "box-shadow: 0 3px 0 var(--gz-outline)", "translate: 0 -2px");
+  plastic.declares(".gz-menu__item", "transition: translate var(--gz-motion-fast) var(--gz-motion-ease-bounce)");
   assert.deepEqual([MENU.rowDrop, MENU.rowRise], [3, 2]);
-  assert.equal(MENU_PAINT.dome, "var(--cz-shadow-plastic)", "the first layer of the highlight's background, read by cssGradient, never retyped");
-  assert.equal(plastic.declaration(".cz-menu__item[data-highlighted]", "background").split(",")[0], MENU_PAINT.dome);
+  assert.equal(MENU_PAINT.dome, "var(--gz-shadow-plastic)", "the first layer of the highlight's background, read by cssGradient, never retyped");
+  assert.equal(plastic.declaration(".gz-menu__item[data-highlighted]", "background").split(",")[0], MENU_PAINT.dome);
   // A row that cannot be chosen keeps half its strength.
-  plastic.declares(".cz-menu__item[data-disabled]", "opacity: 0.5");
+  plastic.declares(".gz-menu__item[data-disabled]", "opacity: 0.5");
   assert.equal(MENU.disabledOpacity, 0.5);
-  // A destructive row: --cz-danger-ink at rest, --cz-danger under its highlight.
-  plastic.declares(".cz-menu__item--danger", "color: var(--cz-danger-ink)");
-  plastic.declares(".cz-menu__item--danger[data-highlighted]", "background: var(--cz-shadow-plastic), var(--cz-danger)", "color: var(--cz-danger-text)");
+  // A destructive row: --gz-danger-ink at rest, --gz-danger under its highlight.
+  plastic.declares(".gz-menu__item--danger", "color: var(--gz-danger-ink)");
+  plastic.declares(".gz-menu__item--danger[data-highlighted]", "background: var(--gz-shadow-plastic), var(--gz-danger)", "color: var(--gz-danger-text)");
   // The indicator: a square at 9px, 18px wide, its svg 16px.
-  plastic.declares(".cz-menu__indicator", "left: 9px", "width: 18px", "height: 18px");
-  plastic.declares(".cz-menu__indicator svg", "width: 16px", "height: 16px");
+  plastic.declares(".gz-menu__indicator", "left: 9px", "width: 18px", "height: 18px");
+  plastic.declares(".gz-menu__indicator svg", "width: 16px", "height: 16px");
   assert.deepEqual([MENU.indicatorAt, MENU.indicatorSide, MENU.indicatorGlyph], [9, 18, 16]);
   // The name of a group of rows, the smallest regular text there is: the ramp has a variant of its own.
-  plastic.declares(".cz-menu__label", "padding: var(--cz-space-2) var(--cz-space-3) var(--cz-space-1) 34px", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
+  plastic.declares(".gz-menu__label", "padding: var(--gz-space-2) var(--gz-space-3) var(--gz-space-1) 34px", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   assert.deepEqual(resolveTextStyle(tokens, "tiny"), { size: tokens.font.sizeXs, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight });
   // The rule between two groups of rows.
-  plastic.declares(".cz-menu__separator", "height: 2px", "margin: var(--cz-space-1) var(--cz-space-2)", "background: var(--cz-surface-sunken)");
+  plastic.declares(".gz-menu__separator", "height: 2px", "margin: var(--gz-space-1) var(--gz-space-2)", "background: var(--gz-surface-sunken)");
   assert.equal(MENU.separatorHeight, 2);
   // The shortcut at the right of a row.
-  plastic.declares(".cz-menu__shortcut", "margin-left: auto", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
-  plastic.declares(".cz-menu__item[data-highlighted] .cz-menu__shortcut", "color: inherit");
+  plastic.declares(".gz-menu__shortcut", "margin-left: auto", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
+  plastic.declares(".gz-menu__item[data-highlighted] .gz-menu__shortcut", "color: inherit");
   // Under Liquid Glass a highlighted row is a clear capsule with the glass rim, and no border.
-  glass.declares(".cz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--cz-radius-full)", "background: var(--cz-glass-fill-hover)", "color: var(--cz-text)", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-menu__item--danger[data-highlighted]", "color: var(--cz-danger)");
+  glass.declares(".gz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill-hover)", "color: var(--gz-text)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-menu__item--danger[data-highlighted]", "color: var(--gz-danger)");
   // The dot of a radio row: the 2D component draws it as an inline span, in both materials.
-  assert.ok(twoD.includes('className="block size-3 rounded-full border-2 border-[var(--cz-outline)] bg-[var(--cz-success-bright)]"'), "the 2D radio indicator, as its span is written");
+  assert.ok(twoD.includes('className="block size-3 rounded-full border-2 border-[var(--gz-outline)] bg-[var(--gz-success-bright)]"'), "the 2D radio indicator, as its span is written");
   assert.deepEqual([MENU_RADIO_DOT.side, MENU_RADIO_DOT.ring], [12, 2]);
 });
 
 test("the board is the rule's own (already the floating layer's): the rows are a list in its window", () => {
-  // .cz-menu: min-width 200px, the room of --cz-space-1, and a window that scrolls. Held against the layer here:
+  // .gz-menu: min-width 200px, the room of --gz-space-1, and a window that scrolls. Held against the layer here:
   // the motion and the look of the board are tests/spatial-layer.test.mjs's.
-  plastic.declares(".cz-menu", "min-width: 200px", "padding: var(--cz-space-1)", "overflow-y: auto");
+  plastic.declares(".gz-menu", "min-width: 200px", "padding: var(--gz-space-1)", "overflow-y: auto");
   assert.equal(LAYER_RULE.menu.width, 200);
   assert.deepEqual([LAYER_RULE.menu.padding.top, LAYER_RULE.menu.padding.left], [tokens.space["1"], tokens.space["1"]]);
   assert.equal(LAYER_RULE.menu.scrolls, true);
@@ -90,8 +90,8 @@ test("the rows are parts the board lays out where each stands, and the select re
   assert.ok(spatial.includes("export { MenuBoard };"), "MenuBoard is exported for the select");
   // The board lays each row out in the box the list gives it, as a toggle group lays out its segments.
   assert.ok(spatial.includes("React.cloneElement(row, group ? { box, material, mirrorSet: place } : { box, material })"), "each row stands where its box says, and a radio group is handed its place in the set");
-  // The 2D select is the same board on the same rows (.cz-menu--select is .cz-menu): it will import these parts.
-  assert.ok(select2D.includes('cn("cz-menu", position === "popper" && "cz-menu--select", className)'), "the 2D select is built on the menu");
+  // The 2D select is the same board on the same rows (.gz-menu--select is .gz-menu): it will import these parts.
+  assert.ok(select2D.includes('cn("gz-menu", position === "popper" && "gz-menu--select", className)'), "the 2D select is built on the menu");
   assert.match(entry, /The row parts are exported for the select/);
   // The rows say where they stand on the mirror, as list rows: the keyboard steps through them by row. What
   // each row is, and what the trigger says, is held by tests/spatial-mirror.test.mjs.
@@ -144,16 +144,16 @@ test("the typeahead is the 2D menu's own, on the mirror and in the state module"
 });
 
 test("a marked row is stamped in, as the rule's own animation plays", () => {
-  // .cz-menu__indicator svg: animation: cz-stamp var(--cz-motion-base) var(--cz-motion-ease-bounce).
-  assert.equal(MENU_ANIMATION.stamp, "cz-stamp var(--cz-motion-base) var(--cz-motion-ease-bounce)");
-  plastic.declares(".cz-menu__indicator svg", "animation: cz-stamp var(--cz-motion-base) var(--cz-motion-ease-bounce)");
+  // .gz-menu__indicator svg: animation: gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce).
+  assert.equal(MENU_ANIMATION.stamp, "gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce)");
+  plastic.declares(".gz-menu__indicator svg", "animation: gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce)");
   for (const material of ["plastic", "glass"]) {
     const stamp = kitPlays(MENU_ANIMATION.stamp, { material });
     assert.equal(stamp.durationMs, tokens.motion.base);
   }
   assert.ok(spatial.includes("useSpatialPose(useKitAnimation(MENU_ANIMATION.stamp), on, on)"), "the check is carried by it each time the row is marked");
   // The board's own pop and fade are the layer's: the component names no animation of the board.
-  assert.ok(!/cz-pop |cz-fade-out /.test(code(spatial)), "SpatialDropdownMenu names no animation of the board: SpatialLayer does");
+  assert.ok(!/gz-pop |gz-fade-out /.test(code(spatial)), "SpatialDropdownMenu names no animation of the board: SpatialLayer does");
 });
 
 test("a sub-menu is a board of the same parts standing beside its row, out of its board's window", () => {
@@ -175,7 +175,7 @@ test("the component decides no look of its own", () => {
   assert.ok(spatial.includes("paintGradient(ctx, MENU_PAINT.dome, read"), "the highlight's background is read, not designed");
   // The look of the rows is the surface's, with what the rules make of each material.
   assert.ok(spatial.includes('veil={highlighted && glass ? "hover" : undefined}'), "the glass highlight is the clear hover veil");
-  assert.ok(spatial.includes("radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}"), "a capsule under glass, --cz-radius-md in plastic");
+  assert.ok(spatial.includes("radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}"), "a capsule under glass, --gz-radius-md in plastic");
 });
 
 test("the page says what the board is and what it is still missing", () => {
@@ -192,25 +192,25 @@ test("the page says what the board is and what it is still missing", () => {
 });
 
 test("the search row is the 2D one's field and wrap, cut from their rules, in plastic and under Liquid Glass", () => {
-  // .cz-menu__search: the field of the kit, a well on a thin border, its glyph 16px before the writing.
-  plastic.declares(".cz-menu__search", "display: flex", "gap: var(--cz-space-2)", "height: 40px", "padding: 0 var(--cz-space-3)", "border: var(--cz-border-thin) solid var(--cz-outline)", "border-radius: var(--cz-radius-md)", "background: var(--cz-surface-sunken)", "box-shadow: var(--cz-shadow-well)", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-menu__search:focus-within", "border-color: var(--cz-primary)", "color: var(--cz-text)");
-  plastic.declares(".cz-menu__search svg", "width: 16px", "height: 16px");
-  plastic.declares(".cz-menu__search-input", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-menu__search-input::placeholder", "color: var(--cz-text-muted)");
+  // .gz-menu__search: the field of the kit, a well on a thin border, its glyph 16px before the writing.
+  plastic.declares(".gz-menu__search", "display: flex", "gap: var(--gz-space-2)", "height: 40px", "padding: 0 var(--gz-space-3)", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: var(--gz-radius-md)", "background: var(--gz-surface-sunken)", "box-shadow: var(--gz-shadow-well)", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-menu__search:focus-within", "border-color: var(--gz-primary)", "color: var(--gz-text)");
+  plastic.declares(".gz-menu__search svg", "width: 16px", "height: 16px");
+  plastic.declares(".gz-menu__search-input", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-menu__search-input::placeholder", "color: var(--gz-text-muted)");
   assert.deepEqual([MENU_SEARCH.fieldHeight, MENU_SEARCH.glyph, MENU_SEARCH.wrapBorder], [40, 16, 2]);
   // The wrap: sticky in 2D — it stands outside the overflow, over the rule's padding, on the board's own background.
-  plastic.declares(".cz-menu__search-wrap", "position: sticky", "top: calc(-1 * var(--cz-space-1))", "margin: calc(-1 * var(--cz-space-1)) calc(-1 * var(--cz-space-1)) var(--cz-space-1)", "padding: var(--cz-space-2)", "background: inherit", "border-bottom: 2px solid var(--cz-surface-sunken)");
+  plastic.declares(".gz-menu__search-wrap", "position: sticky", "top: calc(-1 * var(--gz-space-1))", "margin: calc(-1 * var(--gz-space-1)) calc(-1 * var(--gz-space-1)) var(--gz-space-1)", "padding: var(--gz-space-2)", "background: inherit", "border-bottom: 2px solid var(--gz-surface-sunken)");
   // The background it takes over is the board's own gradient, kept once as the rule writes it.
-  plastic.declares(".cz-menu", "background: linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface) 50%, var(--cz-surface-bottom))");
-  assert.equal(MENU_BOARD_BACKGROUND, plastic.declaration(".cz-menu", "background"), "the wrap paints the slice of the board's own background, never a retyped one");
+  plastic.declares(".gz-menu", "background: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface) 50%, var(--gz-surface-bottom))");
+  assert.equal(MENU_BOARD_BACKGROUND, plastic.declaration(".gz-menu", "background"), "the wrap paints the slice of the board's own background, never a retyped one");
   // What the board says when a query leaves it nothing.
-  plastic.declares(".cz-menu__empty", "padding: var(--cz-space-3) var(--cz-space-2) var(--cz-space-1)", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)", "text-align: center");
+  plastic.declares(".gz-menu__empty", "padding: var(--gz-space-3) var(--gz-space-2) var(--gz-space-1)", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)", "text-align: center");
   assert.ok(twoD.includes('role="status"'), "the 2D empty state is a status");
   // Under Liquid Glass: the field is the glass of the board, the wrap transparent, and the rules stand.
-  glass.declares(".cz-menu__search", "border-color: transparent", "background: color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)", "-webkit-backdrop-filter: var(--cz-glass-control-filter)", "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)");
-  glass.declares(".cz-menu__search:focus-within", "border-color: var(--cz-primary)", "background: color-mix(in srgb, var(--cz-surface-top) 88%, transparent)");
-  glass.declares(".cz-menu__search-wrap", "background: transparent");
+  glass.declares(".gz-menu__search", "border-color: transparent", "background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)", "-webkit-backdrop-filter: var(--gz-glass-control-filter)", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)");
+  glass.declares(".gz-menu__search:focus-within", "border-color: var(--gz-primary)", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent)");
+  glass.declares(".gz-menu__search-wrap", "background: transparent");
   // The focus rim of the field is the field's own (finish "field"), on a thin border where the 2D one writes it.
   assert.ok(spatial.includes('finish="field"') && spatial.includes("border={tokens.border.thin}"), "the search field is a field of the kit on the thin border");
   assert.ok(spatial.includes("paintBackground(ctx, MENU_BOARD_BACKGROUND, read"), "the wrap's background is the board's slice, read through the theme");
@@ -223,9 +223,9 @@ test("the search row stands outside the board's window, and the query filters th
   // In 2D the wrap is in the flow at the top of the scroll, over the rule's padding (its top margin takes that
   // padding back): a row starts 62px from the border's inside edge, the wrap's 58px and its 4px bottom margin, and
   // slides under it. So the window is the whole room, and the content starts below the piece that stands outside it.
-  plastic.declares(".cz-menu", "padding: var(--cz-space-1)");
+  plastic.declares(".gz-menu", "padding: var(--gz-space-1)");
   assert.equal(tokens.space["2"] + MENU_SEARCH.fieldHeight + tokens.space["2"] + MENU_SEARCH.wrapBorder, 58, "the wrap is 58px tall");
-  assert.equal(58 + tokens.space["1"], 62, "and a row starts a --cz-space-1 below it");
+  assert.equal(58 + tokens.space["1"], 62, "and a row starts a --gz-space-1 below it");
   assert.ok(layer.includes("height={room.height}") && layer.includes("padding={{ ...pad, top: pad.top + unscrolledHeight }}"), "the content starts below the piece outside the window, in a window as tall as the room");
   assert.ok(layer.includes("+ unscrolledHeight"), "the board grows with what stands outside the window too");
   assert.ok(spatial.includes("unscrolled={search ? React.cloneElement(search, { onValueChange: setQuery }) : null}"), "the search row is the layer's, and its field reports to the board's state");
@@ -254,7 +254,7 @@ test("the search row stands outside the board's window, and the query filters th
 
 test("a radio set is one row part, as tall as its own rows, and lays them out where each stands", () => {
   // The 2D demo declares its radio set among the rows, after the label of "Game speed"; its three items are
-  // .cz-menu__item rows, one under the other.
+  // .gz-menu__item rows, one under the other.
   const demo2D = source("../src/docs/examples/dropdown-menu-demo.tsx");
   assert.ok(demo2D.includes("<DropdownMenuRadioGroup value={speed} onValueChange={setSpeed}>") && demo2D.includes("<DropdownMenuRadioItem value=\"normal\">Normal</DropdownMenuRadioItem>"), "the 2D demo has a radio set among its rows");
   // Every row part is known to the board as one. A radio set taken for anything else was taken for the trigger (the one
@@ -265,7 +265,7 @@ test("a radio set is one row part, as tall as its own rows, and lays them out wh
   for (const part of ["SpatialMenuItem", "SpatialMenuCheckboxItem", "SpatialMenuRadioItem", "SpatialMenuRadioGroup", "SpatialMenuLabel", "SpatialMenuSeparator", "SpatialMenuSub"]) {
     assert.ok(isRow[0].includes(`child.type === ${part}`), `${part} is a row part`);
   }
-  // It is as tall as its own rows, each .cz-menu__item's 40px, and it lays them out itself: each in the box the set
+  // It is as tall as its own rows, each .gz-menu__item's 40px, and it lays them out itself: each in the box the set
   // is given, one under the other, as a 2D group holds its items.
   assert.ok(spatial.includes("if (row.type === SpatialMenuRadioGroup) return MENU.itemHeight * React.Children.count(row.props.children);"), "as tall as its rows are");
   assert.ok(spatial.includes("top += MENU.itemHeight;"), "its rows stand one under the other, 40px apart");

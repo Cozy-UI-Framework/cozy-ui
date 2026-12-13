@@ -1,8 +1,8 @@
-// cozy-ui-stats: the public stats API of the Cozy UI docs, at https://framework.solo.engineer/cozy-ui/api/
+// goozz-ui-stats: the public stats API of the Goozz UI docs, at https://framework.solo.engineer/goozz-ui/api/
 // (a Cloudflare Workers route on the docs' own origin, so the page needs no CORS).
 //
-//   GET /cozy-ui/api/            the list of endpoints
-//   GET /cozy-ui/api/<metric>    one business metric: stats, popular, components, activity, sources (metrics.mjs)
+//   GET /goozz-ui/api/            the list of endpoints
+//   GET /goozz-ui/api/<metric>    one business metric: stats, popular, components, activity, sources (metrics.mjs)
 //
 // The PostHog key (secret POSTHOG_PERSONAL_API_KEY, read-only) can read the whole project; what is shown is decided
 // in metrics.mjs, one fixed query and one fixed output per metric. The request only picks a metric by name: its
@@ -13,7 +13,7 @@
 import { DEFAULT_HOST, DEFAULT_PROJECT_ID, runQuery } from "../../scripts/site-stats-core.mjs";
 import { METRICS } from "./metrics.mjs";
 
-export const BASE = "/cozy-ui/api/";
+export const BASE = "/goozz-ui/api/";
 export const FRESH_SECONDS = 600;
 export const STALE_SECONDS = 7 * 24 * 3600;
 const BROWSER_SECONDS = 60;
@@ -24,7 +24,7 @@ const json = (body, status, cacheControl, extra = {}) =>
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cacheControl, "X-Content-Type-Options": "nosniff", ...extra },
   });
 
-/** "/cozy-ui/api/" -> "", "/cozy-ui/api/stats" or ".../stats/" -> "stats", anything else -> null. */
+/** "/goozz-ui/api/" -> "", "/goozz-ui/api/stats" or ".../stats/" -> "stats", anything else -> null. */
 export function route(pathname) {
   if (!pathname.startsWith(BASE)) return null;
   const name = pathname.slice(BASE.length).replace(/\/$/, "");
@@ -56,7 +56,7 @@ export async function handle(request, env, ctx, { cache, fetchImpl = fetch, now 
 
   try {
     // Host, project and queries are pinned in code; nothing from the request or the Worker's vars is passed on.
-    const run = (query) => runQuery({ key: env.POSTHOG_PERSONAL_API_KEY, query, name: `cozy-ui stats api: ${name}`, host: DEFAULT_HOST, projectId: DEFAULT_PROJECT_ID, timeoutMs: 8_000, fetchImpl });
+    const run = (query) => runQuery({ key: env.POSTHOG_PERSONAL_API_KEY, query, name: `goozz-ui stats api: ${name}`, host: DEFAULT_HOST, projectId: DEFAULT_PROJECT_ID, timeoutMs: 8_000, fetchImpl });
     const body = { ...(await METRICS[name].build(run, now())), live: true };
     const res = json(body, 200, `public, max-age=${BROWSER_SECONDS}, s-maxage=${FRESH_SECONDS}`, { "X-Stats-Cache": "miss" });
     ctx.waitUntil(Promise.all([
@@ -67,7 +67,7 @@ export async function handle(request, env, ctx, { cache, fetchImpl = fetch, now 
   } catch (err) {
     const last = await cache.match(stale);
     if (last) return withHeaders(last, { "X-Stats-Cache": "stale", "Cache-Control": `public, max-age=${BROWSER_SECONDS}` });
-    console.error(`cozy-ui-stats ${name}: ${err.message}`);
+    console.error(`goozz-ui-stats ${name}: ${err.message}`);
     return json({ error: "stats unavailable" }, 503, "no-store", { "Retry-After": "60" });
   }
 }

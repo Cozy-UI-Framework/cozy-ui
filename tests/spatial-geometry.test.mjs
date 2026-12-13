@@ -1,4 +1,4 @@
-// The outlines of Cozy Spatial faces: the corners a CSS border-radius draws, in the path its texture is painted
+// The outlines of Goozz Spatial faces: the corners a CSS border-radius draws, in the path its texture is painted
 // along (geometry.ts) and in the shape a surface extrudes (shapes.ts, read through three). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";

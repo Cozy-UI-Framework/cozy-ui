@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function ToggleRows({ range, layers, disabled, onRange, onLayers }: { range: string; layers: string[]; disabled: boolean; onRange: (value: string) => void; onLayers: (value: string[]) => void }) {
   // Two trays, one under the other: one choice, then several
@@ -42,7 +42,7 @@ export default function SpatialToggleGroupDemo() {
       target={[0, 0.42, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <ToggleRows range={range} layers={layers} disabled={disabled} onRange={setRange} onLayers={setLayers} />
     </SpatialDemoFrame>
   );

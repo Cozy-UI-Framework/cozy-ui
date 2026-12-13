@@ -1,21 +1,21 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "spatial-cozy-frame",
-  "title": "Spatial Cozy Frame",
-  "description": "3D Cozy frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
+  "name": "spatial-goozz-frame",
+  "title": "Spatial Goozz Frame",
+  "description": "3D Goozz frame: sets the time for every moment and piece beneath it, so a video render draws the same picture at the same time.",
   "dependencies": [
     "three",
     "@react-three/fiber"
   ],
   "registryDependencies": [
-    "Cozy-UI-Framework/cozy-ui/spatial-core"
+    "goozz-ui/goozz-ui/spatial-core"
   ],
   "files": [
     {
-      "path": "src/spatial/components/spatial-cozy-frame.tsx",
-      "content": "import { SpatialClock } from \"../clock\";\nconst SpatialCozyFrame = SpatialClock;\nexport { SpatialCozyFrame };\n",
+      "path": "src/spatial/components/spatial-goozz-frame.tsx",
+      "content": "import { SpatialClock } from \"../clock\";\nconst SpatialGoozzFrame = SpatialClock;\nexport { SpatialGoozzFrame };\n",
       "type": "registry:file",
-      "target": "spatial/components/spatial-cozy-frame.tsx"
+      "target": "spatial/components/spatial-goozz-frame.tsx"
     }
   ],
   "type": "registry:ui"

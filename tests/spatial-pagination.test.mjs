@@ -1,4 +1,4 @@
-// The kit's pager (pagination-state.ts) held against the rules that draw it (.cz-pagination and the button
+// The kit's pager (pagination-state.ts) held against the rules that draw it (.gz-pagination and the button
 // it is built on) and the 2D component (src/components/ui/pagination.tsx): the window of pages its own demo
 // shows, the lengths of its pieces, and what each material gives a hovered, held and disabled piece.
 // Run: pnpm test
@@ -15,29 +15,29 @@ const twoDee = source("../src/components/ui/pagination.tsx");
 const demo = source("../src/docs/examples/pagination-demo.tsx");
 const spatial = source("../src/spatial/components/spatial-pagination.tsx");
 
-test("the numbers are the ones .cz-pagination and its button are drawn with", () => {
-  plastic.declares(".cz-pagination", "display: flex", "justify-content: center");
-  plastic.declares(".cz-pagination__list", "display: flex", "flex-wrap: wrap", "align-items: center", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-pagination__ellipsis", "width: 36px", "height: 36px", "color: var(--cz-text-muted)");
-  // The pieces are the kit's button: .cz-button--icon .cz-button--sm is the square a page link is.
-  assert.equal(plastic.declaration(".cz-button--icon.cz-button--sm", "width"), "var(--cz-size-touch)");
-  assert.equal(plastic.declaration(".cz-button--icon.cz-button--sm", "min-height"), "var(--cz-size-touch)");
-  assert.equal(plastic.declaration(".cz-button--sm", "padding"), "0 var(--cz-space-3)");
-  assert.equal(plastic.declaration(".cz-button--sm", "border-radius"), "var(--cz-radius-sm)");
-  assert.equal(plastic.declaration(".cz-button svg", "width"), "1.15em");
+test("the numbers are the ones .gz-pagination and its button are drawn with", () => {
+  plastic.declares(".gz-pagination", "display: flex", "justify-content: center");
+  plastic.declares(".gz-pagination__list", "display: flex", "flex-wrap: wrap", "align-items: center", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-pagination__ellipsis", "width: 36px", "height: 36px", "color: var(--gz-text-muted)");
+  // The pieces are the kit's button: .gz-button--icon .gz-button--sm is the square a page link is.
+  assert.equal(plastic.declaration(".gz-button--icon.gz-button--sm", "width"), "var(--gz-size-touch)");
+  assert.equal(plastic.declaration(".gz-button--icon.gz-button--sm", "min-height"), "var(--gz-size-touch)");
+  assert.equal(plastic.declaration(".gz-button--sm", "padding"), "0 var(--gz-space-3)");
+  assert.equal(plastic.declaration(".gz-button--sm", "border-radius"), "var(--gz-radius-sm)");
+  assert.equal(plastic.declaration(".gz-button svg", "width"), "1.15em");
   // Every number the state keeps is the rule's own, and the lengths it takes from the tokens are theirs.
-  assert.equal(PAGINATION.ellipsis, Number(plastic.declaration(".cz-pagination__ellipsis", "width").match(/(\d+)px/)[1]));
+  assert.equal(PAGINATION.ellipsis, Number(plastic.declaration(".gz-pagination__ellipsis", "width").match(/(\d+)px/)[1]));
   assert.equal(PAGINATION.glyphEm, 1.15);
   assert.deepEqual(pageLinkSize(tokens), { width: 44, height: 44 });
-  // A step: the --cz-space-3 padding at each side, the chevron 1.15em of its small label, the --cz-space-1
-  // gap, then the label — 44px tall, as icon-sm stands on --cz-size-touch.
+  // A step: the --gz-space-3 padding at each side, the chevron 1.15em of its small label, the --gz-space-1
+  // gap, then the label — 44px tall, as icon-sm stands on --gz-size-touch.
   const step = stepSize(52, tokens);
   assert.deepEqual([step.width, step.height], [2 * 12 + 1.15 * 14 + 4 + 52, 44]);
   // Where the 2D demo hides the label under 640px, the padding closes around the chevron.
   const bare = stepSize(52, tokens, { label: false });
   assert.equal(bare.width, 2 * 12 + 1.15 * 14);
   // The gap of the row is the token the rule names, read as the reader reads it.
-  assert.equal(cssPx(plastic.declaration(".cz-pagination__list", "gap"), theme), 8);
+  assert.equal(cssPx(plastic.declaration(".gz-pagination__list", "gap"), theme), 8);
   assert.equal(PAGINATION.previousLabel, "Previous page");
   assert.equal(PAGINATION.nextLabel, "Next page");
 });
@@ -98,7 +98,7 @@ test("the 3D pager is the kit's button and the glyphs, laid out on the rule's ga
   // A step is a control of the mirror under the 2D aria-label; the ellipsis is aria-hidden and takes none.
   assert.ok(spatial.includes("PAGINATION.previousLabel"), "the step back is named as the 2D one names itself");
   // The ellipsis is a glyph, not a control: aria-hidden in the 2D one, nothing registers it on the mirror.
-  const ellipsis = spatial.slice(spatial.indexOf("function PagerEllipsis"), spatial.indexOf("/**\n * 3D Cozy pagination"));
+  const ellipsis = spatial.slice(spatial.indexOf("function PagerEllipsis"), spatial.indexOf("/**\n * 3D Goozz pagination"));
   assert.ok(!ellipsis.includes("useSpatialControl"), "the ellipsis takes no place on the mirror");
   // The pager reads as one group under the 2D nav's name, and the page the user is on says so on the mirror,
   // as the 2D link does (tests/spatial-mirror.test.mjs holds the attribute).
@@ -111,23 +111,23 @@ test("the 3D pager is the kit's button and the glyphs, laid out on the rule's ga
 
 test("the held, hovered and disabled states are the button's own, in plastic and under Liquid Glass", () => {
   // The step wears the button's own anatomy: the dome and the rim, the wall under it, the outline band.
-  plastic.declares(".cz-button", "border: var(--cz-border-thick) solid var(--cz-outline)", "background: var(--cz-shadow-plastic), var(--face)");
-  const shadow = plastic.declaration(".cz-button", "box-shadow");
-  for (const piece of ["var(--cz-shadow-rim), var(--cz-shadow-bevel)", "0 var(--lift) 0 var(--wall)", "0 calc(var(--lift) - 1px) 0 var(--cz-border-thick) var(--cz-outline)"]) {
-    assert.ok(shadow.includes(piece), `.cz-button's box-shadow carries ${piece}`);
+  plastic.declares(".gz-button", "border: var(--gz-border-thick) solid var(--gz-outline)", "background: var(--gz-shadow-plastic), var(--face)");
+  const shadow = plastic.declaration(".gz-button", "box-shadow");
+  for (const piece of ["var(--gz-shadow-rim), var(--gz-shadow-bevel)", "0 var(--lift) 0 var(--wall)", "0 calc(var(--lift) - 1px) 0 var(--gz-border-thick) var(--gz-outline)"]) {
+    assert.ok(shadow.includes(piece), `.gz-button's box-shadow carries ${piece}`);
   }
-  plastic.declares(".cz-button--outline", "--face: var(--cz-surface)", "--wall: var(--cz-surface-wall)");
+  plastic.declares(".gz-button--outline", "--face: var(--gz-surface)", "--wall: var(--gz-surface-wall)");
   // Under Liquid Glass the button is a capsule, hovered it brightens instead of rising, pressed it swells.
-  glass.declares(".cz-tabs__indicator", "border-radius: var(--cz-radius-full)");
+  glass.declares(".gz-tabs__indicator", "border-radius: var(--gz-radius-full)");
   glass.says(
-    ".cz-button:hover:not(:disabled), .cz-button[data-force=\"hover\"] { translate: 0 0; filter: brightness(var(--cz-glass-hover-brightness)) saturate(var(--cz-glass-hover-saturate)); box-shadow: var(--cz-glass-rim), var(--cz-glass-float); }",
+    ".gz-button:hover:not(:disabled), .gz-button[data-force=\"hover\"] { translate: 0 0; filter: brightness(var(--gz-glass-hover-brightness)) saturate(var(--gz-glass-hover-saturate)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }",
   );
-  glass.says(".cz-button:active:not(:disabled), .cz-button[data-force=\"active\"] {");
+  glass.says(".gz-button:active:not(:disabled), .gz-button[data-force=\"active\"] {");
   // A step held sinks as the button sinks: the surface's pressed state is the button's anatomy.
   assert.ok(spatial.includes('state.phase === "pressed"'), "a held step is the button held");
   assert.ok(spatial.includes('"disabled"'), "a held-at-the-end step is the button disabled");
   // The ellipsis reads muted, as the rule colours it.
-  assert.ok(spatial.includes('tone="muted"'), "the dots are --cz-text-muted");
+  assert.ok(spatial.includes('tone="muted"'), "the dots are --gz-text-muted");
 });
 
 test("the label's box gives x and y only, so the label and the chevron share one centre line", () => {

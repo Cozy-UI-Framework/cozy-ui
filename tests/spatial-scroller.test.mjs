@@ -1,4 +1,4 @@
-// The window that scrolls in Cozy Spatial (SpatialScroller) and the list that mounts only the rows it shows
+// The window that scrolls in Goozz Spatial (SpatialScroller) and the list that mounts only the rows it shows
 // (SpatialList): how far the content moves, what a wheel, a drag and the thumb of the scrollbar do to it, which
 // rows a window shows and where the keyboard goes, and the numbers of the 2D rules they mirror, held against
 // components.css. Run: pnpm test
@@ -221,33 +221,33 @@ test("the keyboard steps through the rows: around the ends when it may, over the
 /* ------------------------------------------------------------------ the 2D rules */
 
 test("the kinds of layer whose rule scrolls its content do scroll in 3D, in the room their rule pads around it", () => {
-  // --cz-space-1 .. --cz-space-6
+  // --gz-space-1 .. --gz-space-6
   assert.deepEqual([tokens.space["1"], tokens.space["2"], tokens.space["3"], tokens.space["4"], tokens.space["5"], tokens.space["6"]], [4, 8, 12, 16, 20, 24]);
   const pad = (top, right = top, bottom = top, left = right) => ({ top, right, bottom, left });
 
-  // .cz-menu: padding var(--cz-space-1), overflow-y auto
-  declares(css, ".cz-menu", "overflow-y: auto;", "padding: var(--cz-space-1);");
+  // .gz-menu: padding var(--gz-space-1), overflow-y auto
+  declares(css, ".gz-menu", "overflow-y: auto;", "padding: var(--gz-space-1);");
   assert.deepEqual([LAYER_RULE.menu.scrolls, LAYER_RULE.menu.padding], [true, pad(4)]);
-  // .cz-dialog, .cz-sheet: padding var(--cz-space-6) var(--cz-space-5) var(--cz-space-5), overflow-y auto
-  declares(css, ".cz-dialog", "overflow-y: auto;", "padding: var(--cz-space-6) var(--cz-space-5) var(--cz-space-5);");
-  declares(css, ".cz-sheet", "overflow-y: auto;", "padding: var(--cz-space-6) var(--cz-space-5) var(--cz-space-5);");
+  // .gz-dialog, .gz-sheet: padding var(--gz-space-6) var(--gz-space-5) var(--gz-space-5), overflow-y auto
+  declares(css, ".gz-dialog", "overflow-y: auto;", "padding: var(--gz-space-6) var(--gz-space-5) var(--gz-space-5);");
+  declares(css, ".gz-sheet", "overflow-y: auto;", "padding: var(--gz-space-6) var(--gz-space-5) var(--gz-space-5);");
   assert.deepEqual([LAYER_RULE.dialog.scrolls, LAYER_RULE.dialog.padding], [true, pad(24, 20, 20, 20)]);
   assert.deepEqual([LAYER_RULE.sheet.scrolls, LAYER_RULE.sheet.padding], [true, pad(24, 20, 20, 20)]);
-  // .cz-popover, .cz-tooltip and .cz-toast show all of what they hold: their rule does not scroll.
-  declares(css, ".cz-popover", "padding: var(--cz-space-4);");
-  declares(css, ".cz-tooltip", "padding: var(--cz-space-2) var(--cz-space-3);");
-  declares(css, ".cz-toast", "padding: var(--cz-space-3) var(--cz-space-4);");
-  for (const kind of [".cz-popover", ".cz-tooltip", ".cz-toast"]) assert.ok(!rule(css, kind).includes("overflow"), `${kind} does not scroll in 2D`);
+  // .gz-popover, .gz-tooltip and .gz-toast show all of what they hold: their rule does not scroll.
+  declares(css, ".gz-popover", "padding: var(--gz-space-4);");
+  declares(css, ".gz-tooltip", "padding: var(--gz-space-2) var(--gz-space-3);");
+  declares(css, ".gz-toast", "padding: var(--gz-space-3) var(--gz-space-4);");
+  for (const kind of [".gz-popover", ".gz-tooltip", ".gz-toast"]) assert.ok(!rule(css, kind).includes("overflow"), `${kind} does not scroll in 2D`);
   assert.deepEqual([LAYER_RULE.popover.scrolls, LAYER_RULE.popover.padding], [false, pad(16)]);
   assert.deepEqual([LAYER_RULE.tooltip.scrolls, LAYER_RULE.tooltip.padding], [false, pad(8, 12, 8, 12)]);
   assert.deepEqual([LAYER_RULE.toast.scrolls, LAYER_RULE.toast.padding], [false, pad(12, 16, 12, 16)]);
 });
 
 test("the scrollbar is the kit's slider track stood on end, its thumb a run of the range, and a wheel's line is the kit's own", () => {
-  declares(css, ".cz-slider__track", "height: 16px;", "border: var(--cz-border-thick) solid var(--cz-outline);", "border-radius: var(--cz-radius-full);", "background: var(--cz-surface-sunken);");
+  declares(css, ".gz-slider__track", "height: 16px;", "border: var(--gz-border-thick) solid var(--gz-outline);", "border-radius: var(--gz-radius-full);", "background: var(--gz-surface-sunken);");
   assert.equal(SPATIAL_SCROLLBAR_PX, 16);
-  // .cz-slider__range: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%, rgb(0 0 0 / 0.15) 100%), var(--cz-reward)
-  declares(css, ".cz-slider__range", "background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%, rgb(0 0 0 / 0.15) 100%), var(--cz-reward);");
+  // .gz-slider__range: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%, rgb(0 0 0 / 0.15) 100%), var(--gz-reward)
+  declares(css, ".gz-slider__range", "background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%, rgb(0 0 0 / 0.15) 100%), var(--gz-reward);");
   const range = resolveSpatialShade(palette, "range");
   assert.equal(range.angle, 180);
   assert.deepEqual(
@@ -260,7 +260,7 @@ test("the scrollbar is the kit's slider track stood on end, its thumb a run of t
 });
 
 test("a window can hide its scrollbar, as the rule of a tab list does, and a drag waits for a space of the kit", () => {
-  declares(css, ".cz-tabs__list", "overflow-x: auto;", "scrollbar-width: none;");
+  declares(css, ".gz-tabs__list", "overflow-x: auto;", "scrollbar-width: none;");
   const scroller = source("../src/spatial/scroller.tsx");
   assert.ok(scroller.includes('scrollbar?: "auto" | "none"'), "a window draws its scrollbar by default and can be told never to");
   assert.equal(SPATIAL_SCROLL_SLOP, "2");
@@ -284,11 +284,11 @@ test("what a window cuts out of its window is out of the reach of the pointer to
 });
 
 test("the keyboard focus that comes to a control in a window moves the window to show it, never the page: the mirror takes no room, with the stylesheet or without it", () => {
-  // The bug this holds: the mirror of the keyboard was kept out of sight by .cz-sr-only alone. On a page that
+  // The bug this holds: the mirror of the keyboard was kept out of sight by .gz-sr-only alone. On a page that
   // does not carry the stylesheet it took a row under the scene, and the focus coming to a control of it
   // scrolled the page to show that row, scene and all.
   const said = Object.fromEntries(
-    rule(css, ".cz-sr-only")
+    rule(css, ".gz-sr-only")
       .split(";")
       .map((declaration) => declaration.trim())
       .filter(Boolean)
@@ -301,13 +301,13 @@ test("the keyboard focus that comes to a control in a window moves the window to
   assert.deepEqual(said, { position: "absolute", width: 1, height: 1, margin: -1, padding: 0, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 });
   const input = source("../src/spatial/input.tsx");
   const own = input.match(/const MIRROR_OFF_PAGE: React\.CSSProperties = \{([^}]*)\}/)?.[1];
-  assert.ok(own, "the mirror carries what .cz-sr-only says as its own");
+  assert.ok(own, "the mirror carries what .gz-sr-only says as its own");
   assert.deepEqual(
     Object.fromEntries([...own.matchAll(/(\w+): ("[^"]*"|-?[\d.]+),/g)].map((m) => [m[1], m[2].startsWith('"') ? m[2].slice(1, -1) : Number(m[2])])),
     said,
-    "every declaration of .cz-sr-only, and nothing the rule does not say",
+    "every declaration of .gz-sr-only, and nothing the rule does not say",
   );
-  assert.ok(input.includes('className={className ?? "cz-sr-only"}'));
+  assert.ok(input.includes('className={className ?? "gz-sr-only"}'));
   assert.ok(input.includes("style={className ? undefined : MIRROR_OFF_PAGE}"), "a className of its own dresses the mirror instead");
 });
 

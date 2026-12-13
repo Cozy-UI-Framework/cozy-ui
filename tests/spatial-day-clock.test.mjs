@@ -1,4 +1,4 @@
-// The kit's day clock (day-clock-state.ts) held against its rules (.cz-clock* in components.css, glass.css) and the 2D
+// The kit's day clock (day-clock-state.ts) held against its rules (.gz-clock* in components.css, glass.css) and the 2D
 // component (src/components/ui/day-clock.tsx): every copied function is a line of that source, and the component's
 // wiring is read from its text. Run: pnpm test
 import { test } from "node:test";
@@ -15,21 +15,21 @@ const dial = source("../src/components/ui/day-clock.tsx");
 const component = source("../src/spatial/components/spatial-day-clock.tsx");
 
 test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-clock", "--w: 240px", "display: grid", "gap: 10px", "width: min(100%, var(--w))");
-  plastic.declares('.cz-clock[data-size="sm"]', "--w: 180px");
-  plastic.declares('.cz-clock[data-size="lg"]', "--w: 320px");
-  plastic.declares(".cz-clock__sky", "aspect-ratio: 5 / 3", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)", "box-shadow: var(--cz-shadow-well), 0 3px 0 var(--cz-outline)");
-  plastic.declares(".cz-clock__time", "font-size: 1.9rem", "font-weight: 800", "line-height: 1");
-  plastic.declares('.cz-clock[data-size="sm"] .cz-clock__time', "font-size: 1.5rem");
-  plastic.declares('.cz-clock[data-size="lg"] .cz-clock__time', "font-size: 2.4rem");
-  plastic.declares(".cz-clock__readout", "gap: 4px", "text-align: center");
-  plastic.declares(".cz-clock__line", "gap: 2px 10px", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-clock__tags", "gap: 6px");
-  plastic.declares(".cz-clock__tag", "min-height: 30px", "padding: 2px 10px 2px 5px", "border: var(--cz-border-thin) solid var(--cz-outline)", "border-radius: var(--cz-radius-full)", "background: var(--cz-surface-top)", "box-shadow: 0 2px 0 var(--cz-outline)", "font-size: 0.85rem");
-  plastic.declares(".cz-clock__tag svg", "width: 22px", "height: 22px");
-  plastic.declares('.cz-clock[data-variant="chip"]', "min-height: 44px", "padding: 4px 14px 4px 8px", "gap: 10px");
-  plastic.declares(".cz-clock__icon", "width: 30px", "height: 30px");
-  glass.declares(".cz-clock__sky", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  plastic.declares(".gz-clock", "--w: 240px", "display: grid", "gap: 10px", "width: min(100%, var(--w))");
+  plastic.declares('.gz-clock[data-size="sm"]', "--w: 180px");
+  plastic.declares('.gz-clock[data-size="lg"]', "--w: 320px");
+  plastic.declares(".gz-clock__sky", "aspect-ratio: 5 / 3", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)", "box-shadow: var(--gz-shadow-well), 0 3px 0 var(--gz-outline)");
+  plastic.declares(".gz-clock__time", "font-size: 1.9rem", "font-weight: 800", "line-height: 1");
+  plastic.declares('.gz-clock[data-size="sm"] .gz-clock__time', "font-size: 1.5rem");
+  plastic.declares('.gz-clock[data-size="lg"] .gz-clock__time', "font-size: 2.4rem");
+  plastic.declares(".gz-clock__readout", "gap: 4px", "text-align: center");
+  plastic.declares(".gz-clock__line", "gap: 2px 10px", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-clock__tags", "gap: 6px");
+  plastic.declares(".gz-clock__tag", "min-height: 30px", "padding: 2px 10px 2px 5px", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: var(--gz-radius-full)", "background: var(--gz-surface-top)", "box-shadow: 0 2px 0 var(--gz-outline)", "font-size: 0.85rem");
+  plastic.declares(".gz-clock__tag svg", "width: 22px", "height: 22px");
+  plastic.declares('.gz-clock[data-variant="chip"]', "min-height: 44px", "padding: 4px 14px 4px 8px", "gap: 10px");
+  plastic.declares(".gz-clock__icon", "width: 30px", "height: 30px");
+  glass.declares(".gz-clock__sky", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
   assert.deepEqual(
     [DAY_CLOCK_WIDTH.sm, DAY_CLOCK_WIDTH.md, DAY_CLOCK_WIDTH.lg, DAY_CLOCK_TIME_REM.sm, DAY_CLOCK_TIME_REM.md, DAY_CLOCK_TIME_REM.lg],
     [180, 240, 320, 1.5, 1.9, 2.4],

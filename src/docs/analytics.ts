@@ -17,5 +17,5 @@ export function initAnalytics() {
     capture_pageview: "history_change",
     session_recording: { maskAllInputs: true },
   });
-  posthog.register({ site: ANALYTICS_HOST, app: "cozy-ui" });
+  posthog.register({ site: ANALYTICS_HOST, app: "goozz-ui" });
 }

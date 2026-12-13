@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { ComboCounter } from "@/components/ui/combo-counter";
-import { useCozyTime } from "@/components/ui/cozy-frame";
+import { useGoozzTime } from "@/components/ui/goozz-frame";
 import { CharacterPortrait } from "@/components/ui/character-portrait";
 import { CutIn } from "@/components/ui/cut-in";
 import { ScreenFlash } from "@/components/ui/screen-flash";
@@ -12,12 +12,12 @@ import { ScrubStage } from "./moment-stage";
 
 /* One 7.5 s combo: two cut-ins, a combo counter that climbs, a skill charge, a flash and a victory banner. */
 function Scene() {
-  const t = useCozyTime();
+  const t = useGoozzTime();
   const combo = t >= 3.4 ? 3 : t >= 2.0 ? 2 : t >= 0.6 ? 1 : 0;
   const comboAt = [undefined, 0.6, 2.0, 3.4][combo];
   return (
     <>
-      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--cz-page-sky, var(--cz-surface-sunken)) 0 62%, var(--cz-success) 62% 100%)" }} />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--gz-page-sky, var(--gz-surface-sunken)) 0 62%, var(--gz-success) 62% 100%)" }} />
       <div className="absolute left-1/2 top-[4%] flex -translate-x-1/2 items-center gap-2">
         <Scoreboard home={{ name: "Sun", score: t >= 6.0 ? 1 : 0, changedAt: 6.0 }} away={{ name: "Moon", score: 0, tone: "info" }} style={{ fontSize: "0.7rem" }} />
         <ComboCounter count={combo} changedAt={comboAt} style={{ fontSize: "0.7rem" }} />

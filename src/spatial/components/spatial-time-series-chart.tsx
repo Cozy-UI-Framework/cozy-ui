@@ -1,4 +1,4 @@
-// The kit's time-series chart with real depth (.cz-chart in components.css, drawn in 2D by
+// The kit's time-series chart with real depth (.gz-chart in components.css, drawn in 2D by
 // src/components/ui/time-series-chart.tsx): a card board whose head carries the title and the legend pills,
 // and a sunken plot where the grid, the thresholds, the series and the scrubber are painted on one canvas by
 // the painter of the package (../chart-paint), every colour of the rules read through the theme's read. The
@@ -43,14 +43,14 @@ import {
 import { paintBackground } from "../gradient";
 import { useOptionalSpatialContext, useSpatialControl } from "../input";
 import { GLASS_INSET } from "../paint";
-import { scaledSpatialFeedback, type CozySpatialMaterial } from "../material";
+import { scaledSpatialFeedback, type GoozzSpatialMaterial } from "../material";
 import { SpatialUnlitMaterial } from "../materials";
 import { SpatialPaint } from "../paint-plane";
 import { SpatialLoop } from "../pose-group";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox, type SpatialSurfacePointerEvent } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { makeSpinnerTexture } from "../texture";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialFontsReady } from "../fonts";
 
 export type SpatialTimeSeriesChartProps = {
@@ -75,7 +75,7 @@ export type SpatialTimeSeriesChartProps = {
   error?: string | boolean;
   emptyText?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -87,10 +87,10 @@ export type SpatialTimeSeriesChartProps = {
   lift?: number;
 };
 
-/** .cz-chart__legend keeps 6px between its pills; .cz-chart__spinner is a 16px ring of the .cz-spinner. */
+/** .gz-chart__legend keeps 6px between its pills; .gz-chart__spinner is a 16px ring of the .gz-spinner. */
 const LEGEND_GAP = 6;
 const SPINNER_PX = 16;
-/** A selected pill stands 3px on the outline it throws under itself (.cz-chart__pill[data-selected]: box-shadow 0 3px 0 var(--cz-outline)). */
+/** A selected pill stands 3px on the outline it throws under itself (.gz-chart__pill[data-selected]: box-shadow 0 3px 0 var(--gz-outline)). */
 const PILL_SELECTED_DROP = 3;
 
 /** The two default formats of the 2D chart, as it writes them: the time of day past epoch, else whole seconds. */
@@ -112,13 +112,13 @@ type ChartPillSpec = {
   height: number;
 };
 
-/** A legend pill (.cz-chart__pill): a small key on the board, its 10px swatch, label and value painted on its face. */
-function ChartPill({ id, pill, box, material, selected, onSelect }: { id: string; pill: ChartPillSpec; box: SpatialBox; material: CozySpatialMaterial | undefined; selected: boolean; onSelect: () => void }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+/** A legend pill (.gz-chart__pill): a small key on the board, its 10px swatch, label and value painted on its face. */
+function ChartPill({ id, pill, box, material, selected, onSelect }: { id: string; pill: ChartPillSpec; box: SpatialBox; material: GoozzSpatialMaterial | undefined; selected: boolean; onSelect: () => void }) {
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const { state, pointerHandlers } = useSpatialControl({ id, label: pill.value ? `${pill.label}: ${pill.value}` : pill.label, onPress: onSelect });
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], px(1));
-  // .cz-chart__pill:hover and [data-selected="true"] both set border-color: var(--cz-outline); at rest the border is --cz-outline-soft.
+  // .gz-chart__pill:hover and [data-selected="true"] both set border-color: var(--gz-outline); at rest the border is --gz-outline-soft.
   const strong = selected || state.phase === "hovered";
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
@@ -136,20 +136,20 @@ function ChartPill({ id, pill, box, material, selected, onSelect }: { id: string
       state={state.phase === "pressed" ? "pressed" : state.phase === "hovered" ? "hover" : "rest"}
       material={material}
       relief="raised"
-      // .cz-chart__pill: background var(--cz-surface-top), and no box-shadow at rest: the colour alone, with no
+      // .gz-chart__pill: background var(--gz-surface-top), and no box-shadow at rest: the colour alone, with no
       // satin dome and no rim, which a button's finish wears. In plastic the surface paints nothing and the pill
       // paints its own face. Under Liquid Glass the capsule is glass, as a toggle's is: glass.css names no
-      // .cz-chart__pill rule, and the kit's pieces are glass there all the same.
+      // .gz-chart__pill rule, and the kit's pieces are glass there all the same.
       finish={glass ? "plastic" : "none"}
       band={0}
       wall={colors.outline}
       border={tokens.border.thin}
       radius={tokens.radius.full}
-      // .cz-chart__pill:hover { translate: 0 -1px } and [data-selected] { box-shadow: 0 3px 0 var(--cz-outline) }: the pill stands 1px proud while hovered, 3px while selected. The rule gives no :active look, and no filter in any state.
+      // .gz-chart__pill:hover { translate: 0 -1px } and [data-selected] { box-shadow: 0 3px 0 var(--gz-outline) }: the pill stands 1px proud while hovered, 3px while selected. The rule gives no :active look, and no filter in any state.
       depth={selected ? PILL_SELECTED_DROP : state.phase === "hovered" ? CHART_PILL.hoverRise : 0}
       animate
       feedback={scaledSpatialFeedback(1)}
-      // Selected, the surface draws the rule's own ring round the pill (box-shadow 0 0 0 3px var(--cz-ring)); focused, the ring of the page's :focus-visible.
+      // Selected, the surface draws the rule's own ring round the pill (box-shadow 0 0 0 3px var(--gz-ring)); focused, the ring of the page's :focus-visible.
       selected={selected}
       focus={state.focused}
       handlers={pointerHandlers}
@@ -160,16 +160,16 @@ function ChartPill({ id, pill, box, material, selected, onSelect }: { id: string
   );
 }
 
-/** The pending ring of the head (.cz-spinner at .cz-chart__spinner's 16px), turning cz-spin as long as it shows. */
-function ChartSpinner({ box, material }: { box: SpatialBox; material: CozySpatialMaterial | undefined }) {
+/** The pending ring of the head (.gz-spinner at .gz-chart__spinner's 16px), turning gz-spin as long as it shows. */
+function ChartSpinner({ box, material }: { box: SpatialBox; material: GoozzSpatialMaterial | undefined }) {
   const frame = useSpatialFrame();
-  const { tokens, px, colors, scale } = useCozySpatialTheme(material);
+  const { tokens, px, colors, scale } = useGoozzSpatialTheme(material);
   const texture = React.useMemo(() => makeSpinnerTexture(SPINNER_PX, tokens.border.thick, Math.PI * 1.5, colors.text, scale), [tokens.border.thick, colors.text, scale]);
   React.useEffect(() => () => texture?.dispose(), [texture]);
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
-      <SpatialLoop animation="cz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
         <mesh>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -195,13 +195,13 @@ function PlotSvg({ box, paint, unit }: { box: SpatialBox; paint: (ctx: CanvasRen
 }
 
 /**
- * The scrub tooltip (.cz-chart__tooltip: absolute, a --cz-space-2 from the top and the right of the well's padding
+ * The scrub tooltip (.gz-chart__tooltip: absolute, a --gz-space-2 from the top and the right of the well's padding
  * box): the tag face of the kit, its rows painted on it, in the well's own frame. It takes no pointer, as
  * pointer-events: none does.
  */
-function PlotTooltip({ box, material, paint }: { box: SpatialBox; material: CozySpatialMaterial | undefined; paint: (ctx: CanvasRenderingContext2D, k: number) => void }) {
+function PlotTooltip({ box, material, paint }: { box: SpatialBox; material: GoozzSpatialMaterial | undefined; paint: (ctx: CanvasRenderingContext2D, k: number) => void }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
@@ -249,7 +249,7 @@ function BoardFace({
   pending: boolean;
   spinnerBox: SpatialBox;
   pillBoxes: { pill: ChartPillSpec; box: SpatialBox }[];
-  material: CozySpatialMaterial | undefined;
+  material: GoozzSpatialMaterial | undefined;
   selectedId: string | null;
   onSelect: (id: string) => void;
   plotBox: SpatialBox;
@@ -272,7 +272,7 @@ function BoardFace({
   family: string;
 }) {
   const frame = useSpatialFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const paintTooltip = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (!tooltip) return;
@@ -310,7 +310,7 @@ function BoardFace({
             material={material}
             relief={glassShade ? "flat" : "sunken"}
             finish="plain"
-            // glass.css names no .cz-chart rule: the well wears the kit's tray shade under Liquid Glass, as the sunken trays do.
+            // glass.css names no .gz-chart rule: the well wears the kit's tray shade under Liquid Glass, as the sunken trays do.
             glassShade={glassShade}
             radius={plotRadius}
             border={plotBorder}
@@ -333,7 +333,7 @@ function BoardFace({
 }
 
 /**
- * 3D Cozy time-series chart, the .cz-chart of the kit with real depth: a card board with the title and the
+ * 3D Goozz time-series chart, the .gz-chart of the kit with real depth: a card board with the title and the
  * legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — the grid,
  * the dashed thresholds, the lines, areas and end dots of the series, the scrubber and the 10px labels — with
  * the scrub tooltip at the plot's top right. Select a series by pressing its pill; scrub by hovering or
@@ -364,7 +364,7 @@ function SpatialTimeSeriesChart({
   lift = 0,
 }: SpatialTimeSeriesChartProps) {
   const chartId = id ?? `spatial-chart-${React.useId()}`;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const each = px(1);
   const family = tokens.font.family;
   const placed = useSpatialPlacement(box, lift, position, each);
@@ -398,12 +398,12 @@ function SpatialTimeSeriesChart({
 
   /* ------------------------------------------------------------------ the board and its head, in design px */
 
-  const pad = tokens.space["4"]; // .cz-chart padding
-  const gap = tokens.space["3"]; // .cz-chart grid gap
-  const border = tokens.border.thick; // .cz-chart border
-  const headGap = tokens.space["2"]; // .cz-chart__head gap
-  const plotPad = tokens.space["2"]; // .cz-chart__plot padding
-  const plotBorder = tokens.border.thin; // .cz-chart__plot border
+  const pad = tokens.space["4"]; // .gz-chart padding
+  const gap = tokens.space["3"]; // .gz-chart grid gap
+  const border = tokens.border.thick; // .gz-chart border
+  const headGap = tokens.space["2"]; // .gz-chart__head gap
+  const plotPad = tokens.space["2"]; // .gz-chart__plot padding
+  const plotBorder = tokens.border.thin; // .gz-chart__plot border
 
   const boardW = (placed.size ? placed.size[0] : (width ?? px(CHART.width + 2 * pad + 2 * border))) / each;
   const innerW = boardW - 2 * pad - 2 * border;
@@ -534,9 +534,9 @@ function SpatialTimeSeriesChart({
   const paintBoard = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
-      // .cz-chart's own background, over the padding box of the card face.
+      // .gz-chart's own background, over the padding box of the card face.
       paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k);
-      // .cz-chart[data-error="true"]: the border is the danger.
+      // .gz-chart[data-error="true"]: the border is the danger.
       if (hasError) paintChartBoardBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, true);
     },
     [glass, read, border, hasError],

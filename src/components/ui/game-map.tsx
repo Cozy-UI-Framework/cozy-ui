@@ -222,7 +222,7 @@ function useLayout<T>(opts: {
 function PlayerArrow() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden>
-      <path d="M16 3 27 27 16 21 5 27Z" fill="var(--cz-reward)" stroke="var(--cz-outline)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M16 3 27 27 16 21 5 27Z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -230,8 +230,8 @@ function PlayerArrow() {
 function Flag() {
   return (
     <svg viewBox="0 0 32 40" aria-hidden>
-      <path d="M8 38V4" stroke="var(--cz-outline)" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M9 5h17l-4 6 4 6H9Z" fill="var(--cz-danger)" stroke="var(--cz-outline)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M8 38V4" stroke="var(--gz-outline)" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M9 5h17l-4 6 4 6H9Z" fill="var(--gz-danger)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -262,37 +262,37 @@ function MapLayer<T>({
 
   return (
     <>
-      <div className="cz-map__bg" aria-hidden>{bg}</div>
-      <svg className="cz-map__shapes" viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden>
+      <div className="gz-map__bg" aria-hidden>{bg}</div>
+      <svg className="gz-map__shapes" viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden>
         <defs>
           <pattern id={fogId} width="120" height="90" patternUnits="userSpaceOnUse">
-            <rect width="120" height="90" fill="var(--cz-map-fog)" />
-            <g fill="var(--cz-map-cloud)">
+            <rect width="120" height="90" fill="var(--gz-map-fog)" />
+            <g fill="var(--gz-map-cloud)">
               <circle cx="22" cy="30" r="20" /><circle cx="46" cy="22" r="24" /><circle cx="70" cy="34" r="18" />
               <circle cx="90" cy="72" r="16" /><circle cx="110" cy="66" r="20" /><circle cx="2" cy="70" r="14" />
             </g>
           </pattern>
         </defs>
         {(regions ?? []).filter((r) => r.discovered !== false).map((r) => (
-          <polygon key={r.id} className="cz-map__region" points={r.points.join(" ")} style={{ "--rc": r.color ?? "var(--cz-primary)" } as React.CSSProperties} />
+          <polygon key={r.id} className="gz-map__region" points={r.points.join(" ")} style={{ "--rc": r.color ?? "var(--gz-primary)" } as React.CSSProperties} />
         ))}
         {(paths ?? []).map((p) => (
           <polyline
             key={p.id}
-            className="cz-map__path"
+            className="gz-map__path"
             data-dashed={p.dashed || undefined}
             points={p.points.join(" ")}
-            style={{ "--pc": p.color ?? "var(--cz-reward)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
+            style={{ "--pc": p.color ?? "var(--gz-reward)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
           >
             {p.label && <title>{p.label}</title>}
           </polyline>
         ))}
-        {fogged.map((r) => <polygon key={r.id} className="cz-map__fog" points={r.points.join(" ")} fill={`url(#${fogId})`} />)}
+        {fogged.map((r) => <polygon key={r.id} className="gz-map__fog" points={r.points.join(" ")} fill={`url(#${fogId})`} />)}
       </svg>
       {(regions ?? []).filter((r) => layout.regionNames.has(r.id)).map((r) => {
         const [x, y] = r.labelAt ?? centroid(r.points);
         return (
-          <span key={r.id} className="cz-map__region-name" data-fog={r.discovered === false || undefined} style={{ left: x, top: y, "--cr": `${counterRotate}deg` } as React.CSSProperties}>
+          <span key={r.id} className="gz-map__region-name" data-fog={r.discovered === false || undefined} style={{ left: x, top: y, "--cr": `${counterRotate}deg` } as React.CSSProperties}>
             {r.discovered === false ? lockedName : r.name}
           </span>
         );
@@ -300,32 +300,32 @@ function MapLayer<T>({
       {layout.clusters.map((c) => {
         const k = c.members[0].kind ? kinds?.[c.members[0].kind!] : undefined;
         const same = c.members.every((m) => m.kind === c.members[0].kind);
-        const style = { left: c.x, top: c.y, "--kc": same ? k?.color ?? "var(--cz-primary)" : "var(--cz-surface-top)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
+        const style = { left: c.x, top: c.y, "--kc": same ? k?.color ?? "var(--gz-primary)" : "var(--gz-surface-top)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
         const names = c.members.map((m) => m.label).join(", ");
         return interactive ? (
-          <button key={c.id} type="button" className="cz-map__cluster" style={style} aria-label={`${c.members.length} places: ${names}. Zoom in`} onClick={() => onCluster?.(c)}>
+          <button key={c.id} type="button" className="gz-map__cluster" style={style} aria-label={`${c.members.length} places: ${names}. Zoom in`} onClick={() => onCluster?.(c)}>
             {c.members.length}
-            {c.members.some((m) => m.alert) && <span className="cz-map__alert" />}
+            {c.members.some((m) => m.alert) && <span className="gz-map__alert" />}
           </button>
         ) : (
-          <span key={c.id} className="cz-map__cluster" style={style} aria-hidden>{c.members.length}</span>
+          <span key={c.id} className="gz-map__cluster" style={style} aria-hidden>{c.members.length}</span>
         );
       })}
       {layout.singles.map((m) => {
         const kind = kindOf(m);
         const selected = selectedId === m.id;
         const side = layout.labels.get(m.id);
-        const style = { left: m.x, top: m.y, "--kc": m.color ?? kind?.color ?? "var(--cz-primary)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
+        const style = { left: m.x, top: m.y, "--kc": m.color ?? kind?.color ?? "var(--gz-primary)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
         const inner = renderMarker ? renderMarker(m, { selected }) : (
-          <span className="cz-map__pin"><span className="cz-map__pin-icon"><GameIcon icon={m.icon ?? kind?.icon} alt="" /></span>{m.alert && <span className="cz-map__alert" />}</span>
+          <span className="gz-map__pin"><span className="gz-map__pin-icon"><GameIcon icon={m.icon ?? kind?.icon} alt="" /></span>{m.alert && <span className="gz-map__alert" />}</span>
         );
-        const label = interactive ? <span className="cz-map__label" data-side={side ?? "right"} data-hidden={!side || undefined}>{m.label}</span> : null;
+        const label = interactive ? <span className="gz-map__label" data-side={side ?? "right"} data-hidden={!side || undefined}>{m.label}</span> : null;
         return interactive ? (
           <button
             key={m.id}
             type="button"
             data-marker-id={m.id}
-            className="cz-map__marker"
+            className="gz-map__marker"
             data-kind={m.kind}
             data-selected={selected || undefined}
             aria-label={`${m.label}${kind ? `, ${kind.label}` : ""}`}
@@ -336,16 +336,16 @@ function MapLayer<T>({
             {inner}{label}
           </button>
         ) : (
-          <span key={m.id} className="cz-map__marker" data-kind={m.kind} style={style} aria-hidden>{inner}</span>
+          <span key={m.id} className="gz-map__marker" data-kind={m.kind} style={style} aria-hidden>{inner}</span>
         );
       })}
       {waypoint && (
-        <span className="cz-map__waypoint" role="img" aria-label="Waypoint" style={{ left: waypoint[0], top: waypoint[1], "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties}><Flag /></span>
+        <span className="gz-map__waypoint" role="img" aria-label="Waypoint" style={{ left: waypoint[0], top: waypoint[1], "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties}><Flag /></span>
       )}
       {player && (
-        <span className="cz-map__player" role="img" aria-label={player.label ?? "You"} style={{ left: player.x, top: player.y, "--heading": `${player.heading ?? 0}deg`, "--ps": pinScale } as React.CSSProperties}>
-          <span className="cz-map__player-ring" />
-          {player.icon ? <span className="cz-map__player-icon"><GameIcon icon={player.icon} alt="" /></span> : <PlayerArrow />}
+        <span className="gz-map__player" role="img" aria-label={player.label ?? "You"} style={{ left: player.x, top: player.y, "--heading": `${player.heading ?? 0}deg`, "--ps": pinScale } as React.CSSProperties}>
+          <span className="gz-map__player-ring" />
+          {player.icon ? <span className="gz-map__player-icon"><GameIcon icon={player.icon} alt="" /></span> : <PlayerArrow />}
         </span>
       )}
     </>
@@ -379,9 +379,9 @@ function ScaleBar({ zoom, perUnit, unit }: { zoom: number; perUnit: number; unit
   const nice = [1, 2, 5, 10].map((n) => n * pow).reduce((best, n) => (Math.abs(n - target) < Math.abs(best - target) ? n : best), pow);
   const px = (nice / perUnit) * zoom;
   return (
-    <div className="cz-map__scale" aria-hidden>
+    <div className="gz-map__scale" aria-hidden>
       <span>{nice.toLocaleString("en")} {unit}</span>
-      <span className="cz-map__scale-bar" style={{ width: px }} />
+      <span className="gz-map__scale-bar" style={{ width: px }} />
     </div>
   );
 }
@@ -452,7 +452,7 @@ function GameMap<T = unknown>({
   const [topH, setTopH] = React.useState(0);
   const [box, setBox] = React.useState({ w: 0, h: 0 });
   const [panelSize, setPanelSize] = React.useState({ w: 0, h: 0 });
-  const fogId = `cz-fog-${React.useId().replace(/:/g, "")}`;
+  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
   const family = useFontFamily(rootRef);
 
   React.useEffect(() => {
@@ -755,12 +755,12 @@ function GameMap<T = unknown>({
   const where = selected ? regionAt(regions, selected.x, selected.y) : undefined;
 
   return (
-    <div ref={rootRef} data-slot="game-map" className={cn("cz-map", className)} data-layout={wide ? "wide" : "narrow"} style={{ height: typeof height === "number" ? `${height}px` : height, ...style }}
+    <div ref={rootRef} data-slot="game-map" className={cn("gz-map", className)} data-layout={wide ? "wide" : "narrow"} style={{ height: typeof height === "number" ? `${height}px` : height, ...style }}
       onKeyDown={(e) => { if (e.key === "Escape" && selected && !e.defaultPrevented) { e.preventDefault(); select(null); boxRef.current?.focus(); } }}
       {...props}>
       <div
         ref={boxRef}
-        className="cz-map__viewport"
+        className="gz-map__viewport"
         role="application"
         aria-roledescription="map"
         aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself.`}
@@ -778,7 +778,7 @@ function GameMap<T = unknown>({
         onKeyDown={onKeyDown}
       >
         <div
-          className="cz-map__world"
+          className="gz-map__world"
           style={{ width: mapWidth, height: mapHeight, "--z": view.zoom, transform: `translate(${box.w / 2 - view.x * view.zoom}px, ${box.h / 2 - view.y * view.zoom}px) scale(${view.zoom})` } as React.CSSProperties}
         >
           <MapLayer
@@ -790,10 +790,10 @@ function GameMap<T = unknown>({
       </div>
 
       {(search || showChips) && (
-        <div ref={topRef} className="cz-map__top">
+        <div ref={topRef} className="gz-map__top">
           {search ? (
-            <div className="cz-map__search">
-              <svg viewBox="0 0 24 24" aria-hidden className="cz-map__search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+            <div className="gz-map__search">
+              <svg viewBox="0 0 24 24" aria-hidden className="gz-map__search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
               <input
                 type="search"
                 role="combobox"
@@ -812,27 +812,27 @@ function GameMap<T = unknown>({
                   else if (e.key === "Escape" && query) { e.preventDefault(); e.stopPropagation(); setQuery(""); }
                 }}
               />
-              {query && <button type="button" className="cz-map__search-clear" aria-label="Clear search" onClick={() => setQuery("")}>×</button>}
+              {query && <button type="button" className="gz-map__search-clear" aria-label="Clear search" onClick={() => setQuery("")}>×</button>}
               {q && (
-                <ul id={listId} className="cz-map__results" role="listbox" aria-label="Places">
+                <ul id={listId} className="gz-map__results" role="listbox" aria-label="Places">
                   {results.length ? results.map((m, i) => (
                     <li key={m.id} id={`${listId}-${m.id}`} role="option" aria-selected={i === active} data-active={i === active || undefined} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(m)}>
-                      <span className="cz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--cz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
-                      <span className="cz-map__results-text">
+                      <span className="gz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--gz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
+                      <span className="gz-map__results-text">
                         <span>{m.label}</span>
                         <small>{[kindOf(m)?.label, regionAt(regions, m.x, m.y)?.name].filter(Boolean).join(" · ")}</small>
                       </span>
                     </li>
-                  )) : <li className="cz-map__results-empty" role="presentation">No places found</li>}
+                  )) : <li className="gz-map__results-empty" role="presentation">No places found</li>}
                 </ul>
               )}
             </div>
           ) : null}
           {showChips && (
-            <div className="cz-map__chips" role="group" aria-label="Show on map">
+            <div className="gz-map__chips" role="group" aria-label="Show on map">
               {kindIds.map((k) => (
-                <button key={k} type="button" className="cz-map__chip" aria-pressed={!hiddenSet.has(k)} onClick={() => toggleKind(k)} style={{ "--kc": kinds![k].color ?? "var(--cz-primary)" } as React.CSSProperties}>
-                  <span className="cz-map__chip-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
+                <button key={k} type="button" className="gz-map__chip" aria-pressed={!hiddenSet.has(k)} onClick={() => toggleKind(k)} style={{ "--kc": kinds![k].color ?? "var(--gz-primary)" } as React.CSSProperties}>
+                  <span className="gz-map__chip-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
                   {kinds![k].label}
                 </button>
               ))}
@@ -844,14 +844,14 @@ function GameMap<T = unknown>({
       {selected && (
         <div
           ref={panelRef}
-          className="cz-map__panel"
+          className="gz-map__panel"
           role="dialog"
           aria-label={selected.label}
           style={sheetDy ? { translate: `0 ${sheetDy}px`, transition: "none" } : undefined}
         >
           {!wide && (
             <div
-              className="cz-map__handle"
+              className="gz-map__handle"
               aria-hidden
               onPointerDown={(e) => { sheetDrag.current = { y: e.clientY, dy: 0 }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); }}
               onPointerMove={(e) => { if (sheetDrag.current) { sheetDrag.current.dy = Math.max(0, e.clientY - sheetDrag.current.y); setSheetDy(sheetDrag.current.dy); } }}
@@ -859,42 +859,42 @@ function GameMap<T = unknown>({
               onPointerCancel={() => { sheetDrag.current = null; setSheetDy(0); }}
             ><span /></div>
           )}
-          <button type="button" className="cz-map__panel-close" aria-label="Close" onClick={() => { select(null); boxRef.current?.focus(); }}>×</button>
+          <button type="button" className="gz-map__panel-close" aria-label="Close" onClick={() => { select(null); boxRef.current?.focus(); }}>×</button>
           {renderDetails ? renderDetails(selected) : (
             <>
               {selected.image != null && (
-                <div className="cz-map__panel-image">{typeof selected.image === "string" ? <img src={selected.image} alt="" /> : selected.image}</div>
+                <div className="gz-map__panel-image">{typeof selected.image === "string" ? <img src={selected.image} alt="" /> : selected.image}</div>
               )}
-              <div className="cz-map__panel-head">
-                <span className="cz-map__panel-icon" style={{ "--kc": selected.color ?? kindOf(selected)?.color ?? "var(--cz-primary)" } as React.CSSProperties}>
+              <div className="gz-map__panel-head">
+                <span className="gz-map__panel-icon" style={{ "--kc": selected.color ?? kindOf(selected)?.color ?? "var(--gz-primary)" } as React.CSSProperties}>
                   <GameIcon icon={selected.icon ?? kindOf(selected)?.icon} alt="" />
                 </span>
-                <div className="cz-map__panel-title">
+                <div className="gz-map__panel-title">
                   <h3>{selected.label}</h3>
                   <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined].filter(Boolean).join(" · ")}</small>
                 </div>
               </div>
-              {selected.subtitle != null && <div className="cz-map__panel-sub">{selected.subtitle}</div>}
-              {markerActions && <div className="cz-map__panel-actions">{markerActions(selected)}</div>}
-              {selected.description != null && <div className="cz-map__panel-desc">{selected.description}</div>}
+              {selected.subtitle != null && <div className="gz-map__panel-sub">{selected.subtitle}</div>}
+              {markerActions && <div className="gz-map__panel-actions">{markerActions(selected)}</div>}
+              {selected.description != null && <div className="gz-map__panel-desc">{selected.description}</div>}
             </>
           )}
         </div>
       )}
 
       {controls && (
-        <div className="cz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
-          <button type="button" className="cz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
+        <div className="gz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
+          <button type="button" className="gz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
             <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" /><circle cx="12" cy="12" r="2.4" fill="currentColor" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
           </button>
-          <div className="cz-map__zoom" role="group" aria-label="Zoom">
+          <div className="gz-map__zoom" role="group" aria-label="Zoom">
             <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
             <button type="button" aria-label="Zoom out" onClick={() => zoomAt(view.zoom / 1.5)} disabled={view.zoom <= minZ + 1e-6}>−</button>
           </div>
         </div>
       )}
-      {scale && !(selected && !wide) && <div className="cz-map__scale-wrap" style={selected && wide ? { left: panelSize.w + 24 } : undefined}><ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} /></div>}
-      {hint && <div className="cz-map__hint" role="status">{hint}</div>}
+      {scale && !(selected && !wide) && <div className="gz-map__scale-wrap" style={selected && wide ? { left: panelSize.w + 24 } : undefined}><ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} /></div>}
+      {hint && <div className="gz-map__hint" role="status">{hint}</div>}
       {children}
     </div>
   );
@@ -943,7 +943,7 @@ function MiniMap<T = unknown>({
     if (zoomProp === undefined) setZInner(c);
     onZoomChange?.(c);
   };
-  const fogId = `cz-fog-${React.useId().replace(/:/g, "")}`;
+  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
   const [cx, cy] = center ?? (player ? [player.x, player.y] : [mapWidth / 2, mapHeight / 2]);
   const turn = rotate ? player?.heading ?? 0 : 0;
   const half = size / 2;
@@ -955,7 +955,7 @@ function MiniMap<T = unknown>({
   const edge = half - 13;
   const targets = [
     ...visible.filter((m) => m.tracked).map((m) => ({ id: m.id, label: m.label, x: m.x, y: m.y, color: m.color ?? (m.kind ? kinds?.[m.kind]?.color : undefined), icon: m.icon ?? (m.kind ? kinds?.[m.kind]?.icon : undefined) })),
-    ...(waypoint ? [{ id: "__waypoint", label: "Waypoint", x: waypoint[0], y: waypoint[1], color: "var(--cz-danger)", icon: <Flag /> }] : []),
+    ...(waypoint ? [{ id: "__waypoint", label: "Waypoint", x: waypoint[0], y: waypoint[1], color: "var(--gz-danger)", icon: <Flag /> }] : []),
   ];
   const arrows = targets.flatMap((m) => {
     const dx = (m.x - cx) * zoom, dy = (m.y - cy) * zoom;
@@ -969,7 +969,7 @@ function MiniMap<T = unknown>({
 
   const world = (
     <div
-      className="cz-minimap__world"
+      className="gz-minimap__world"
       style={{ width: mapWidth, height: mapHeight, "--z": zoom, transform: `translate(${half}px, ${half}px) rotate(${-turn}deg) scale(${zoom}) translate(${-cx}px, ${-cy}px)` } as React.CSSProperties}
     >
       <MapLayer
@@ -980,28 +980,28 @@ function MiniMap<T = unknown>({
   );
 
   return (
-    <div data-slot="minimap" className={cn("cz-minimap", className)} data-shape={shape} style={{ "--mm": `${size}px`, ...style } as React.CSSProperties} {...props}>
+    <div data-slot="minimap" className={cn("gz-minimap", className)} data-shape={shape} style={{ "--mm": `${size}px`, ...style } as React.CSSProperties} {...props}>
       {onOpen ? (
-        <button type="button" className="cz-minimap__view" aria-label={`${label}${where ? `, ${where}` : ""}. Open the map`} onClick={onOpen}>{world}</button>
+        <button type="button" className="gz-minimap__view" aria-label={`${label}${where ? `, ${where}` : ""}. Open the map`} onClick={onOpen}>{world}</button>
       ) : (
-        <div className="cz-minimap__view" role="img" aria-label={`${label}${where ? `, ${where}` : ""}`}>{world}</div>
+        <div className="gz-minimap__view" role="img" aria-label={`${label}${where ? `, ${where}` : ""}`}>{world}</div>
       )}
       {arrows.map((a) => (
-        <span key={a.id} className="cz-minimap__arrow" title={a.label} style={{ left: a.ax, top: a.ay, "--a": `${a.angle}deg`, "--kc": a.color ?? "var(--cz-reward)" } as React.CSSProperties}>
-          <span className="cz-minimap__arrow-tip" />
-          <span className="cz-minimap__arrow-icon"><GameIcon icon={a.icon} alt="" /></span>
+        <span key={a.id} className="gz-minimap__arrow" title={a.label} style={{ left: a.ax, top: a.ay, "--a": `${a.angle}deg`, "--kc": a.color ?? "var(--gz-reward)" } as React.CSSProperties}>
+          <span className="gz-minimap__arrow-tip" />
+          <span className="gz-minimap__arrow-icon"><GameIcon icon={a.icon} alt="" /></span>
         </span>
       ))}
       {compass && (
-        <span className="cz-minimap__north" aria-hidden style={{ "--a": `${-turn}deg` } as React.CSSProperties}><span>N</span></span>
+        <span className="gz-minimap__north" aria-hidden style={{ "--a": `${-turn}deg` } as React.CSSProperties}><span>N</span></span>
       )}
       {zoomControls && (
-        <span className="cz-minimap__zoom">
+        <span className="gz-minimap__zoom">
           <button type="button" aria-label="Zoom in minimap" onClick={() => setZoom(zoom * 1.4)} disabled={zoom >= maxZoom}>+</button>
           <button type="button" aria-label="Zoom out minimap" onClick={() => setZoom(zoom / 1.4)} disabled={zoom <= minZoom}>−</button>
         </span>
       )}
-      {region && <span className="cz-minimap__region">{region.discovered === false ? lockedName : region.name}</span>}
+      {region && <span className="gz-minimap__region">{region.discovered === false ? lockedName : region.name}</span>}
       {children}
     </div>
   );

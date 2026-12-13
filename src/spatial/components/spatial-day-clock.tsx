@@ -1,4 +1,4 @@
-// The kit's day clock with real depth (.cz-clock in components.css, glass.css, drawn in 2D by src/components/ui/day-clock.tsx):
+// The kit's day clock with real depth (.gz-clock in components.css, glass.css, drawn in 2D by src/components/ui/day-clock.tsx):
 // a sky dial, 5 by 3, with the sun and the moon crossing it, drawn by the 2D component's own svg through SpatialIcon with
 // its height; under it the time in big figures, the day, and the season and weather tags (the 2D season and weather
 // glyphs). The chip variant is one row: the season glyph, the day and the time, and the weather glyph. It is a statement,
@@ -12,10 +12,10 @@ import {
 } from "../day-clock-state";
 import { SpatialGroupContext, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialDayClockProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
@@ -39,7 +39,7 @@ export type SpatialDayClockProps = {
   /** Override built-in text for translation. */
   labels?: Partial<DayClockSpatialLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -64,7 +64,7 @@ function ClockSky({ id, label }: { id: string; label: string }) {
   return null;
 }
 
-/** A tag: the kit's pill with a glyph on its left and its label, as .cz-clock__tag is. Placed in the readout's face. */
+/** A tag: the kit's pill with a glyph on its left and its label, as .gz-clock__tag is. Placed in the readout's face. */
 function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; box: SpatialBox }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
@@ -80,7 +80,7 @@ function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; 
 }
 
 /**
- * 3D Cozy day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
+ * 3D Goozz day clock, the HUD of the game's time: the sky dial (the 2D component's own sky, drawn through SpatialIcon),
  * the time, the day and the season and weather tags; or the chip, one row.
  */
 function SpatialDayClock({
@@ -102,7 +102,7 @@ function SpatialDayClock({
   box,
   lift = 0,
 }: SpatialDayClockProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = React.useMemo<DayClockSpatialLabels>(() => ({ ...DAY_CLOCK_LABELS, ...labelsProp }), [labelsProp]);
   const generated = React.useId();
@@ -128,12 +128,12 @@ function SpatialDayClock({
     () => (
       <svg viewBox="0 0 200 120" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="cz-day-clock-sky" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="gz-day-clock-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={skyTop} />
             <stop offset="1" stopColor={skyBottom} />
           </linearGradient>
         </defs>
-        <rect width="200" height="120" fill="url(#cz-day-clock-sky)" />
+        <rect width="200" height="120" fill="url(#gz-day-clock-sky)" />
       </svg>
     ),
     [skyTop, skyBottom],

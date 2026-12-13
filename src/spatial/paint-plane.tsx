@@ -10,7 +10,7 @@ import { SpatialUnlitMaterial } from "./materials";
 import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { canvasSizeFor } from "./units";
 
 export type SpatialPaintProps = {
@@ -38,7 +38,7 @@ const PAINTABLE = 1e-3;
  * A flat piece centred on the origin of its group, `size` design px wide and tall, showing what `paint` paints.
  */
 function SpatialPaint({ size, radius = 0, paint, unit, z = SPATIAL_PLANE_GAP, renderOrder }: SpatialPaintProps) {
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const each = unit ?? theme.px(1);
   const order = React.useContext(SpatialOrderContext);
   const paintable = size.width > PAINTABLE && size.height > PAINTABLE;

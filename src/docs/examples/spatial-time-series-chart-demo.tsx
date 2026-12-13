@@ -2,7 +2,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import type { TimeSeries } from "@/components/ui/time-series-chart";
 import { SpatialTimeSeriesChart } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
 /** The three valves of the 2D chart demo, area-filled where the 2D one fills them. */
@@ -90,7 +90,7 @@ export default function SpatialTimeSeriesChartDemo() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The telemetry board, standing on the console top. */}
       <SpatialTimeSeriesChart
         id="demo-chart-manifold"

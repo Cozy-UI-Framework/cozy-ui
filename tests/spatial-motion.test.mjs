@@ -1,4 +1,4 @@
-// Unit tests for Cozy Spatial easing: CSS cubic-bezier() solved the way the browser solves it.
+// Unit tests for Goozz Spatial easing: CSS cubic-bezier() solved the way the browser solves it.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";

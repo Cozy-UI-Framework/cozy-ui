@@ -36,7 +36,7 @@ export type CutInProps = Omit<React.ComponentProps<"div">, "title"> &
 /**
  * A diagonal manga-style banner: a tilted band with a wall under it, a portrait in a ring at one end, badges and a
  * big title. It slides in from one side, holds, and slides out. It fills the nearest positioned parent, which must be
- * `position: relative` (a CozyFrame is). Inside a CozyFrame it is a pure function of the frame time.
+ * `position: relative` (a GoozzFrame is). Inside a GoozzFrame it is a pure function of the frame time.
  */
 export function CutIn({
   title,
@@ -64,25 +64,25 @@ export function CutIn({
       data-side={side}
       role={frame ? undefined : "status"}
       aria-hidden={frame ? true : undefined}
-      className={cn("cz-cutin", className)}
+      className={cn("gz-cutin", className)}
       style={momentStyle(scale, style)}
       {...props}
     >
-      <div className="cz-cutin__band" style={{ top: `${y}%`, translate: `${(s.offset * 100).toFixed(3)}cqw 0` }}>
-        <div className="cz-cutin__bg">
+      <div className="gz-cutin__band" style={{ top: `${y}%`, translate: `${(s.offset * 100).toFixed(3)}cqw 0` }}>
+        <div className="gz-cutin__bg">
           <SpeedLines kind="streak" at={at} />
         </div>
-        <div className="cz-cutin__content">
+        <div className="gz-cutin__content">
           {portrait && (
-            <div className="cz-cutin__portrait" style={{ rotate: `${s.portraitTilt}deg` }}>
+            <div className="gz-cutin__portrait" style={{ rotate: `${s.portraitTilt}deg` }}>
               {portrait}
             </div>
           )}
-          <div className="cz-cutin__text">
-            {badges && <div className="cz-cutin__badges">{badges}</div>}
+          <div className="gz-cutin__text">
+            {badges && <div className="gz-cutin__badges">{badges}</div>}
             <DisplayText
-              className="cz-cutin__title"
-              style={{ translate: `calc(${s.titleShift} * ${side === "left" ? 8 : -8} * var(--cz-moment-u)) 0` }}
+              className="gz-cutin__title"
+              style={{ translate: `calc(${s.titleShift} * ${side === "left" ? 8 : -8} * var(--gz-moment-u)) 0` }}
             >
               {title}
             </DisplayText>

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useOptionalSelection } from "./selection-core";
-import { useOptionalCozySound } from "./sound";
+import { useOptionalGoozzSound } from "./sound";
 
 export type KnobSize = "sm" | "md" | "lg";
 
@@ -82,7 +82,7 @@ function Knob({
   ...props
 }: KnobProps) {
   const sel = useOptionalSelection();
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const lastTick = React.useRef(0);
   const isSelected = selectedProp ?? (entityId ? sel?.isSelected(entityId) : false);
   const [inner, setInner] = React.useState<number>(() => clampSnap(defaultValue ?? min, min, max, step));
@@ -190,7 +190,7 @@ function Knob({
       data-error={hasError || undefined}
       data-disabled={disabled || undefined}
       title={typeof error === "string" ? error : props.title}
-      className={cn("cz-knob", `cz-knob--${size}`, `cz-knob--${tone}`, className)}
+      className={cn("gz-knob", `gz-knob--${size}`, `gz-knob--${tone}`, className)}
       {...props}
     >
       <div
@@ -204,7 +204,7 @@ function Knob({
         aria-disabled={disabled || undefined}
         aria-busy={pending || undefined}
         aria-invalid={hasError || undefined}
-        className="cz-knob__dial"
+        className="gz-knob__dial"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -212,10 +212,10 @@ function Knob({
         onKeyDown={onKeyDown}
         onWheel={onWheel}
       >
-        <svg className="cz-knob__ring" viewBox="0 0 100 100" aria-hidden>
-          <path d={arcPath(50, 50, 42, START_DEG, START_DEG + SWEEP_DEG)} className="cz-knob__track" />
+        <svg className="gz-knob__ring" viewBox="0 0 100 100" aria-hidden>
+          <path d={arcPath(50, 50, 42, START_DEG, START_DEG + SWEEP_DEG)} className="gz-knob__track" />
           {ratio > 0.002 && (
-            <path d={arcPath(50, 50, 42, START_DEG, angle)} className="cz-knob__arc" />
+            <path d={arcPath(50, 50, 42, START_DEG, angle)} className="gz-knob__arc" />
           )}
           {tickAngles.map((deg, i) => {
             const p1 = polar(50, 50, 46, deg);
@@ -228,19 +228,19 @@ function Knob({
                 y1={p1.y}
                 x2={p2.x}
                 y2={p2.y}
-                className={cn("cz-knob__tick", lit && "cz-knob__tick--lit")}
+                className={cn("gz-knob__tick", lit && "gz-knob__tick--lit")}
               />
             );
           })}
         </svg>
-        <div className="cz-knob__cap" style={{ rotate: `${angle}deg` }}>
-          <span className="cz-knob__pointer" aria-hidden />
+        <div className="gz-knob__cap" style={{ rotate: `${angle}deg` }}>
+          <span className="gz-knob__pointer" aria-hidden />
         </div>
-        {pending && <span className="cz-spinner cz-knob__spinner" aria-hidden />}
+        {pending && <span className="gz-spinner gz-knob__spinner" aria-hidden />}
       </div>
-      <div className="cz-knob__meta">
-        <span className="cz-knob__value">{formatted}</span>
-        {label != null && <span className="cz-knob__label">{label}</span>}
+      <div className="gz-knob__meta">
+        <span className="gz-knob__value">{formatted}</span>
+        {label != null && <span className="gz-knob__label">{label}</span>}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-// The pause menu's state (src/spatial/game-menu-state.ts) held against the rule that draws it (.cz-gamemenu in
+// The pause menu's state (src/spatial/game-menu-state.ts) held against the rule that draws it (.gz-gamemenu in
 // components.css) and the 2D component it copies (src/components/ui/game-menu.tsx): the board and the item's numbers,
 // the declarations, what a press does, where Escape goes, the grouping of the settings and the tabs.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-game-menu.test.mjs
@@ -28,25 +28,25 @@ const twoD = source("../src/components/ui/game-menu.tsx");
 const css = source("../src/styles/components.css");
 const spatial = source("../src/spatial/components/spatial-game-menu.tsx");
 
-test("the board and its parts are drawn with the declarations of .cz-gamemenu, as the stylesheet writes them", () => {
-  plastic.declares(".cz-gamemenu", ...GAME_MENU_RULE.root);
-  plastic.declares('.cz-gamemenu[data-view="settings"]', GAME_MENU_RULE.rootSettings);
-  plastic.declares(".cz-gamemenu__item.cz-button", ...GAME_MENU_RULE.item);
-  plastic.declares('.cz-gamemenu__item[aria-disabled="true"]', ...GAME_MENU_RULE.itemDisabled);
-  plastic.declares(".cz-gamemenu__icon", ...GAME_MENU_RULE.icon);
-  plastic.declares(".cz-gamemenu__text small", ...GAME_MENU_RULE.textSmall);
-  plastic.declares(".cz-gamemenu__list", ...GAME_MENU_RULE.list);
-  plastic.declares(".cz-gamemenu__confirm", ...GAME_MENU_RULE.confirm);
-  plastic.declares(".cz-gamemenu__buttons", ...GAME_MENU_RULE.buttons);
-  plastic.declares(".cz-gamemenu__row", ...GAME_MENU_RULE.row);
-  plastic.declares(".cz-gamemenu__bar", ...GAME_MENU_RULE.bar);
-  plastic.declares(".cz-gamemenu__settings", ...GAME_MENU_RULE.settings);
-  plastic.declares(".cz-gamemenu__sections", ...GAME_MENU_RULE.sections);
-  plastic.declares(".cz-gamemenu__heading", ...GAME_MENU_RULE.heading);
-  plastic.declares(".cz-gamemenu__info", ...GAME_MENU_RULE.info);
-  plastic.declares(".cz-gamemenu__desc", ...GAME_MENU_RULE.desc);
-  plastic.declares(".cz-gamemenu__slider", ...GAME_MENU_RULE.slider);
-  plastic.declares(".cz-gamemenu__value", ...GAME_MENU_RULE.value);
+test("the board and its parts are drawn with the declarations of .gz-gamemenu, as the stylesheet writes them", () => {
+  plastic.declares(".gz-gamemenu", ...GAME_MENU_RULE.root);
+  plastic.declares('.gz-gamemenu[data-view="settings"]', GAME_MENU_RULE.rootSettings);
+  plastic.declares(".gz-gamemenu__item.gz-button", ...GAME_MENU_RULE.item);
+  plastic.declares('.gz-gamemenu__item[aria-disabled="true"]', ...GAME_MENU_RULE.itemDisabled);
+  plastic.declares(".gz-gamemenu__icon", ...GAME_MENU_RULE.icon);
+  plastic.declares(".gz-gamemenu__text small", ...GAME_MENU_RULE.textSmall);
+  plastic.declares(".gz-gamemenu__list", ...GAME_MENU_RULE.list);
+  plastic.declares(".gz-gamemenu__confirm", ...GAME_MENU_RULE.confirm);
+  plastic.declares(".gz-gamemenu__buttons", ...GAME_MENU_RULE.buttons);
+  plastic.declares(".gz-gamemenu__row", ...GAME_MENU_RULE.row);
+  plastic.declares(".gz-gamemenu__bar", ...GAME_MENU_RULE.bar);
+  plastic.declares(".gz-gamemenu__settings", ...GAME_MENU_RULE.settings);
+  plastic.declares(".gz-gamemenu__sections", ...GAME_MENU_RULE.sections);
+  plastic.declares(".gz-gamemenu__heading", ...GAME_MENU_RULE.heading);
+  plastic.declares(".gz-gamemenu__info", ...GAME_MENU_RULE.info);
+  plastic.declares(".gz-gamemenu__desc", ...GAME_MENU_RULE.desc);
+  plastic.declares(".gz-gamemenu__slider", ...GAME_MENU_RULE.slider);
+  plastic.declares(".gz-gamemenu__value", ...GAME_MENU_RULE.value);
   assert.ok(css.includes(GAME_MENU_RULE.rowWide), "the wide row is not the one the stylesheet writes");
 });
 
@@ -144,5 +144,5 @@ test("the component draws its controls through the twins, with the 2D labels on 
 });
 
 test("one negative: a number of the rule changed by one unit is named by the stylesheet", () => {
-  assert.throws(() => plastic.declares(".cz-gamemenu__item.cz-button", "min-height: 57px"), /min-height/);
+  assert.throws(() => plastic.declares(".gz-gamemenu__item.gz-button", "min-height: 57px"), /min-height/);
 });

@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-calendar",
   section: "Forms",
   order: 70,
-  short: "3D Cozy calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
+  short: "3D Goozz calendar: a board of date tiles with real depth — pick a day or a range, marked days get a dot, and the weeks scroll as a list.",
   card: {
     what: "The kit's calendar in depth: a board whose days lift, sink and stand chosen on their own walls.",
     props: "mode, selected, month, marked, disabled, weekStartsOn",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy calendar, the `.cz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--cz-reward`, today wears a ring and a marked day a dot of `--cz-success`. A range lays its band of `--cz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.",
+    "3D Goozz calendar, the `.gz-calendar` of the kit with real depth: a board with a head of two nav buttons and the month, over a grid of six weeks. Every day is a control: hovered it wears the satin dome on a 3px drop, chosen it is the dome over `--gz-reward`, today wears a ring and a marked day a dot of `--gz-success`. A range lays its band of `--gz-reward` between its two ends and previews its second end under the pointer. The weeks are a list in a `SpatialScroller`, from the first row whatever the length.",
   examples: [
     {
       id: "spatial-calendar-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.12, 1.45, 2.75], fov: 38 }}>
@@ -34,12 +34,12 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@0xtrou/coz
     { name: "selected", type: "Date | { from?: Date; to?: Date }", default: "controlled", description: "The selection. Leave it out and the calendar reports through onSelect while the app owns none — as the 2D component is, the selection is always the app's." },
     { name: "onSelect", type: "(selection) => void", default: "", description: "Called with the day (single) or the range (range) a tap chooses." },
     { name: "month, defaultMonth, onMonthChange", type: "Date, Date, (month: Date) => void", default: "uncontrolled", description: "The month shown. The nav buttons and a day chosen outside the month move it; it always stands on the 1st." },
-    { name: "marked", type: "Date[]", default: "", description: "Dates with a 6px dot of --cz-success under the number, on a ring of the face it sits on (--cz-reward where the day is chosen)." },
+    { name: "marked", type: "Date[]", default: "", description: "Dates with a 6px dot of --gz-success under the number, on a ring of the face it sits on (--gz-reward where the day is chosen)." },
     { name: "disabled", type: "(day: Date) => boolean", default: "", description: "Return true to disable a day: its number is the muted ink dimmed to the rule's 55% share, and it can be neither pressed nor chosen." },
     { name: "weekStartsOn", type: "0 | 1", default: "1", description: "0 = Sunday, 1 = Monday, as the 2D component is." },
     { name: "locale", type: "string", default: "the browser's", description: "BCP 47 locale for the month and weekday names." },
     { name: "aria-label", type: "string", default: "the month title", description: "The accessible name of the grid." },
-    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --cz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css)." },
+    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --gz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css)." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the board stands, turned and sized. It is as big as the rule lays it out: 312 × 399 design px." },
   ],
   notes: [

@@ -1,4 +1,4 @@
-// Unit tests for Cozy Spatial unit helpers: token parsers, gradients, design px -> metres, canvas resolution.
+// Unit tests for Goozz Spatial unit helpers: token parsers, gradients, design px -> metres, canvas resolution.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";

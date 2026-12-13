@@ -1,4 +1,4 @@
-// The kit's inventory (inventory-state.ts) held against the rules that draw it (.cz-inventory and .cz-slot in
+// The kit's inventory (inventory-state.ts) held against the rules that draw it (.gz-inventory and .gz-slot in
 // components.css, their Liquid Glass halves in glass.css) and the 2D components that render it
 // (src/components/ui/inventory.tsx on game-core.tsx): the shared game board, the grid of slots and its
 // auto-filled or fixed columns, the tile and every state it stands in — empty, locked, chosen, hovered, the
@@ -56,60 +56,60 @@ const itemInfo = source("../src/components/ui/item-info.tsx");
 const spatial = source("../src/spatial/components/spatial-inventory.tsx");
 const ROOT = ":where(:root, [data-palette], [data-theme])";
 const rarityColours = Object.fromEntries(
-  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--cz-rarity-${rarity}`, plastic.declaration(ROOT, `--cz-rarity-${rarity}`)]),
+  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--gz-rarity-${rarity}`, plastic.declaration(ROOT, `--gz-rarity-${rarity}`)]),
 );
 const withRoot = withVars(theme, rarityColours);
 
 test("the board is the shared game board's rule, whole, in plastic and under Liquid Glass", () => {
-  // components.css, the rule `.cz-inventory, .cz-character, .cz-gallery` says together.
+  // components.css, the rule `.gz-inventory, .gz-character, .gz-gallery` says together.
   plastic.declares(
-    ".cz-inventory",
-    "gap: var(--cz-space-3)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "margin-bottom: calc(var(--cz-depth-lift) + 4px)",
+    ".gz-inventory",
+    "gap: var(--gz-space-3)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "margin-bottom: calc(var(--gz-depth-lift) + 4px)",
   );
   // The board's background and box-shadow are the rule's own words, kept once and read by the painters.
-  assert.equal(plastic.declaration(".cz-inventory", "background"), INVENTORY_BOARD.background);
-  assert.equal(plastic.declaration(".cz-inventory", "box-shadow"), INVENTORY_BOARD.boxShadow);
+  assert.equal(plastic.declaration(".gz-inventory", "background"), INVENTORY_BOARD.background);
+  assert.equal(plastic.declaration(".gz-inventory", "box-shadow"), INVENTORY_BOARD.boxShadow);
   // glass.css takes the border away and lays the sheen, the rim and the soft drops.
   glass.declares(
-    ".cz-inventory",
+    ".gz-inventory",
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-    "-webkit-backdrop-filter: var(--cz-glass-board-filter)",
-    "backdrop-filter: var(--cz-glass-board-filter)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+    "-webkit-backdrop-filter: var(--gz-glass-board-filter)",
+    "backdrop-filter: var(--gz-glass-board-filter)",
   );
-  assert.equal(glass.declaration(".cz-inventory", "box-shadow"), INVENTORY_GLASS.boxShadow);
-  assert.equal(INVENTORY_GLASS.background, glass.declaration(".cz-inventory", "background"));
+  assert.equal(glass.declaration(".gz-inventory", "box-shadow"), INVENTORY_GLASS.boxShadow);
+  assert.equal(INVENTORY_GLASS.background, glass.declaration(".gz-inventory", "background"));
   // The same rule, held twice in the kit (the character sheet keeps it too), stays in step.
   assert.deepEqual(INVENTORY_BOARD, CHARACTER_BOARD);
   assert.deepEqual(INVENTORY_GLASS, CHARACTER_GLASS);
-  // The padding is the rule's own --cz-space-4, and the tokens it is the value of.
-  assert.equal(INVENTORY_PADDING, plastic.declaration(".cz-inventory", "padding"));
+  // The padding is the rule's own --gz-space-4, and the tokens it is the value of.
+  assert.equal(INVENTORY_PADDING, plastic.declaration(".gz-inventory", "padding"));
   assert.equal(cssPx(INVENTORY_PADDING, theme), tokens.space["4"]);
   assert.deepEqual([tokens.border.thick, tokens.radius.lg], [3, 16]);
 });
 
-test("the grid lays its columns as .cz-inventory__grid does: auto-fill, or a fixed count that shrinks", () => {
+test("the grid lays its columns as .gz-inventory__grid does: auto-fill, or a fixed count that shrinks", () => {
   plastic.declares(
-    ".cz-inventory__grid",
+    ".gz-inventory__grid",
     "grid-template-columns: repeat(var(--cols, auto-fill), var(--slot))",
     "gap: 8px",
     "justify-content: start",
   );
   // A fixed column count shrinks the tiles instead of overflowing: minmax(0, var(--slot)).
-  plastic.declares(".cz-inventory__grid[data-cols]", "grid-template-columns: repeat(var(--cols), minmax(0, var(--slot)))");
+  plastic.declares(".gz-inventory__grid[data-cols]", "grid-template-columns: repeat(var(--cols), minmax(0, var(--slot)))");
   plastic.declares(
-    ".cz-inventory__grid[data-cols] > .cz-slot",
+    ".gz-inventory__grid[data-cols] > .gz-slot",
     "width: 100%",
     "height: auto",
     "aspect-ratio: 1",
   );
   assert.equal(INVENTORY.gridGap, 8);
   assert.equal(INVENTORY.slot, 64);
-  assert.equal(Number(plastic.declaration(".cz-slot", "--slot").replace("px", "")), INVENTORY.slot);
+  assert.equal(Number(plastic.declaration(".gz-slot", "--slot").replace("px", "")), INVENTORY.slot);
 
   // auto-fill: as many 64px columns as 424px of width fills, never none.
   assert.equal(inventoryColumns(424, 64, 8), 6);
@@ -129,7 +129,7 @@ test("the grid lays its columns as .cz-inventory__grid does: auto-fill, or a fix
   // Where the slot stands in its row: the column's own cell, a grid gap past the one before it.
   assert.deepEqual(inventorySlotBox(13, 6, 64, 8), { x: 1 * 72, y: 0, width: 64, height: 64 });
 
-  // The board: the window of tiles inside --cz-space-4 of padding, as tall as the rows need, or the height
+  // The board: the window of tiles inside --gz-space-4 of padding, as tall as the rows need, or the height
   // the bag is given — and the empty message in its own box when there is no slot at all.
   const measure = (text) => ({ width: text.length * 8, height: 21 });
   const full = layoutInventory(456, { padding: 16, gridGap: 8, slot: 64 }, { slots: 24, columns: 6, emptyText: null }, null, measure);
@@ -142,9 +142,9 @@ test("the grid lays its columns as .cz-inventory__grid does: auto-fill, or a fix
   // A window shorter than the rows is the window the bag is given; the rows scroll in it.
   const capped = layoutInventory(456, { padding: 16, gridGap: 8, slot: 64 }, { slots: 24, columns: 6, emptyText: null }, 200, measure);
   assert.deepEqual([capped.height, capped.window.height], [2 * 16 + 200, 200]);
-  // No slot at all: the empty message stands in `.cz-inventory__empty`'s box, the rule's padding round it.
+  // No slot at all: the empty message stands in `.gz-inventory__empty`'s box, the rule's padding round it.
   const bare = layoutInventory(200, { padding: 16, gridGap: 8, slot: 64 }, { slots: 0, columns: null, emptyText: "Nothing here" }, null, measure);
-  plastic.declares(".cz-inventory__empty", "grid-column: 1 / -1", "padding: var(--cz-space-4)", "color: var(--cz-text-muted)", "text-align: center");
+  plastic.declares(".gz-inventory__empty", "grid-column: 1 / -1", "padding: var(--gz-space-4)", "color: var(--gz-text-muted)", "text-align: center");
   assert.deepEqual([bare.rows, bare.rowsHeight], [0, 0]);
   assert.deepEqual(bare.empty, { x: 16, y: 16, width: 168, height: 21 + 2 * 16 });
   assert.equal(bare.height, 2 * 16 + 21 + 2 * 16);
@@ -153,20 +153,20 @@ test("the grid lays its columns as .cz-inventory__grid does: auto-fill, or a fix
   assert.deepEqual([filling.columns, filling.cell, filling.gridWidth, filling.rows], [6, 64, 424, 2]);
 });
 
-test("the tile is .cz-slot whole: the rarity-tinted edge over the sunken face, the well, and the rule's own transition", () => {
+test("the tile is .gz-slot whole: the rarity-tinted edge over the sunken face, the well, and the rule's own transition", () => {
   plastic.declares(
-    ".cz-slot",
-    "--edge: var(--rarity, var(--cz-outline-soft))",
-    "border: var(--cz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-md)",
-    "box-shadow: var(--cz-shadow-well)",
-    "color: var(--cz-text)",
+    ".gz-slot",
+    "--edge: var(--rarity, var(--gz-outline-soft))",
+    "border: var(--gz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-md)",
+    "box-shadow: var(--gz-shadow-well)",
+    "color: var(--gz-text)",
     // The rise and swell ride the rule's own fast bounce; the shadows ease out.
-    "transition: translate var(--cz-motion-fast) var(--cz-motion-ease-bounce), scale var(--cz-motion-fast) var(--cz-motion-ease-bounce), box-shadow var(--cz-motion-fast) ease-out",
+    "transition: translate var(--gz-motion-fast) var(--gz-motion-ease-bounce), scale var(--gz-motion-fast) var(--gz-motion-ease-bounce), box-shadow var(--gz-motion-fast) ease-out",
   );
-  assert.equal(plastic.declaration(".cz-slot", "background"), INVENTORY_SLOT.background);
-  assert.equal(INVENTORY_SLOT.border, plastic.declaration(".cz-slot", "border").match(/^var\(--cz-border-thick\) solid (.*)$/)[1]);
-  assert.equal(INVENTORY_SLOT.boxShadow, plastic.declaration(".cz-slot", "box-shadow"));
+  assert.equal(plastic.declaration(".gz-slot", "background"), INVENTORY_SLOT.background);
+  assert.equal(INVENTORY_SLOT.border, plastic.declaration(".gz-slot", "border").match(/^var\(--gz-border-thick\) solid (.*)$/)[1]);
+  assert.equal(INVENTORY_SLOT.boxShadow, plastic.declaration(".gz-slot", "box-shadow"));
   // The same words the character sheet's equipment tiles keep (the same rule), in step — every word the sheet
   // holds, the inventory holds too; the glass tile keeps the chosen edge in addition, as glass.css's own
   // [data-selected] rule writes it, and that one is held to the rule above.
@@ -176,54 +176,54 @@ test("the tile is .cz-slot whole: the rarity-tinted edge over the sunken face, t
   }
   // The shares of the tile the pieces stand at, and the tokens they read against.
   assert.deepEqual([INVENTORY.iconFill, INVENTORY.lockFill, INVENTORY.placeholderFill], [0.72, 0.38, 0.54]);
-  plastic.declares(".cz-slot__icon", "width: 72%", "height: 72%");
-  plastic.declares(".cz-slot__lock", "width: 38%", "height: 38%");
-  plastic.declares(".cz-slot__placeholder", "width: 54%", "height: 54%", "opacity: 0.3");
+  plastic.declares(".gz-slot__icon", "width: 72%", "height: 72%");
+  plastic.declares(".gz-slot__lock", "width: 38%", "height: 38%");
+  plastic.declares(".gz-slot__placeholder", "width: 54%", "height: 54%", "opacity: 0.3");
   assert.deepEqual([tokens.radius.md, tokens.border.thick], [12, 3]);
   // Under Liquid Glass: the rarity pulled to white over the clear fill, the rim and inner light, at
-  // calc(--cz-radius-md + 4px); the chosen tile keeps the reward edge, the rim, the ring and the float.
+  // calc(--gz-radius-md + 4px); the chosen tile keeps the reward edge, the rim, the ring and the float.
   glass.declares(
-    ".cz-slot",
+    ".gz-slot",
     "border-color: color-mix(in srgb, var(--rarity, rgb(255 255 255)) 55%, transparent)",
-    "border-radius: calc(var(--cz-radius-md) + 4px)",
-    "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--cz-glass-fill)",
-    "-webkit-backdrop-filter: var(--cz-glass-control-filter)",
-    "backdrop-filter: var(--cz-glass-control-filter)",
+    "border-radius: calc(var(--gz-radius-md) + 4px)",
+    "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--gz-glass-fill)",
+    "-webkit-backdrop-filter: var(--gz-glass-control-filter)",
+    "backdrop-filter: var(--gz-glass-control-filter)",
   );
-  assert.equal(glass.declaration(".cz-slot", "box-shadow"), INVENTORY_SLOT_GLASS.boxShadow);
+  assert.equal(glass.declaration(".gz-slot", "box-shadow"), INVENTORY_SLOT_GLASS.boxShadow);
   assert.equal(INVENTORY_SLOT_GLASS.radiusExtra, 4);
 });
 
 test("the states of a tile are the rule's own: hovered, chosen, and the glow of an epic or a legendary item", () => {
   // Hovered — a filled, unlocked tile only: it rises 2px and swells to 1.04.
-  plastic.declares(".cz-slot:not([data-empty]):not([data-locked]):hover", "translate: 0 -2px", "scale: 1.04");
+  plastic.declares(".gz-slot:not([data-empty]):not([data-locked]):hover", "translate: 0 -2px", "scale: 1.04");
   assert.deepEqual([INVENTORY.hoverLift, INVENTORY.hoverScale], [2, 1.04]);
   // Chosen: the reward edge, its 3px ring at 55%, and the rule's own rise again.
-  plastic.declares(".cz-slot[data-selected]", "border-color: var(--cz-reward)", "translate: 0 -2px");
-  assert.equal(plastic.declaration(".cz-slot[data-selected]", "box-shadow"), `var(--cz-shadow-well), ${INVENTORY_SLOT.selectedRing}`);
-  assert.equal(INVENTORY_SLOT.selectedBorder, plastic.declaration(".cz-slot[data-selected]", "border-color"));
+  plastic.declares(".gz-slot[data-selected]", "border-color: var(--gz-reward)", "translate: 0 -2px");
+  assert.equal(plastic.declaration(".gz-slot[data-selected]", "box-shadow"), `var(--gz-shadow-well), ${INVENTORY_SLOT.selectedRing}`);
+  assert.equal(INVENTORY_SLOT.selectedBorder, plastic.declaration(".gz-slot[data-selected]", "border-color"));
   assert.equal(INVENTORY.selectedLift, 2);
   // The glow of an epic or a legendary item: the well again, and the rarity's ring and halo over it. The
   // chosen state is said after it in the sheet, and takes the shadow's place, as the cascade does.
   assert.ok(
-    plastic.rulesOf(".cz-slot[data-selected]").length >= 1 &&
-      plastic.declaration(".cz-slot[data-rarity=\"epic\"]", "box-shadow") === `var(--cz-shadow-well), ${INVENTORY_SLOT_GLOW.ring}, ${INVENTORY_SLOT_GLOW.halo}`,
+    plastic.rulesOf(".gz-slot[data-selected]").length >= 1 &&
+      plastic.declaration(".gz-slot[data-rarity=\"epic\"]", "box-shadow") === `var(--gz-shadow-well), ${INVENTORY_SLOT_GLOW.ring}, ${INVENTORY_SLOT_GLOW.halo}`,
   );
-  assert.equal(glass.declaration(".cz-slot[data-selected]", "box-shadow"), INVENTORY_SLOT_GLASS.selectedRing);
-  assert.equal(glass.declaration(".cz-slot[data-selected]", "border-color"), INVENTORY_SLOT_GLASS.selectedBorder);
+  assert.equal(glass.declaration(".gz-slot[data-selected]", "box-shadow"), INVENTORY_SLOT_GLASS.selectedRing);
+  assert.equal(glass.declaration(".gz-slot[data-selected]", "border-color"), INVENTORY_SLOT_GLASS.selectedBorder);
   // glass.css says nothing of the rarity glow: the clear slot's own shadow takes its place.
-  assert.ok(!glass.text.includes('.cz-slot[data-rarity="epic"]'), "glass.css keeps no rarity glow of its own for the slots");
+  assert.ok(!glass.text.includes('.gz-slot[data-rarity="epic"]'), "glass.css keeps no rarity glow of its own for the slots");
   // Locked: the stripes at 8% over the sunken face, the muted ink pulled to 70%, a dashed border.
-  plastic.declares(".cz-slot[data-locked]", "border-style: dashed", "cursor: not-allowed");
-  assert.equal(plastic.declaration(".cz-slot[data-locked]", "background"), INVENTORY_SLOT.lockedBackground);
-  assert.equal(plastic.declaration(".cz-slot[data-locked]", "color"), INVENTORY_SLOT.lockedInk);
-  // The keyboard's ring is the 2D :focus-visible outline in --cz-ring.
-  plastic.declares(".cz-slot:focus-visible", "outline: 3px solid var(--cz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-slot[data-locked]", "border-style: dashed", "cursor: not-allowed");
+  assert.equal(plastic.declaration(".gz-slot[data-locked]", "background"), INVENTORY_SLOT.lockedBackground);
+  assert.equal(plastic.declaration(".gz-slot[data-locked]", "color"), INVENTORY_SLOT.lockedInk);
+  // The keyboard's ring is the 2D :focus-visible outline in --gz-ring.
+  plastic.declares(".gz-slot:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
 });
 
 test("the pieces of a filled tile are the rule's own: the count, the corner mark, the meter strip", () => {
   plastic.declares(
-    ".cz-slot__qty",
+    ".gz-slot__qty",
     "right: 4px",
     "bottom: 2px",
     "color: #fff",
@@ -231,29 +231,29 @@ test("the pieces of a filled tile are the rule's own: the count, the corner mark
     "line-height: 1",
     "-webkit-text-stroke: 3px #2a1c12",
   );
-  plastic.declares(".cz-slot:has(.cz-slot__meter) .cz-slot__qty", "bottom: 9px");
+  plastic.declares(".gz-slot:has(.gz-slot__meter) .gz-slot__qty", "bottom: 9px");
   plastic.declares(
-    ".cz-slot__corner",
+    ".gz-slot__corner",
     "left: 3px",
     "top: 3px",
     "min-width: 16px",
     "height: 16px",
     "padding: 0 4px",
     "border-radius: 6px",
-    "background: var(--cz-outline)",
+    "background: var(--gz-outline)",
     "color: #fff",
     "font-size: 11px",
   );
   plastic.declares(
-    ".cz-slot__meter",
+    ".gz-slot__meter",
     "left: 5px",
     "right: 5px",
     "bottom: 4px",
     "height: 4px",
     "border-radius: 99px",
-    "background: color-mix(in srgb, var(--cz-outline) 25%, transparent)",
+    "background: color-mix(in srgb, var(--gz-outline) 25%, transparent)",
   );
-  plastic.declares(".cz-slot__meter::after", "width: var(--meter)", "background: var(--cz-success)");
+  plastic.declares(".gz-slot__meter::after", "width: var(--meter)", "background: var(--gz-success)");
   assert.deepEqual(
     [INVENTORY.qtyRight, INVENTORY.qtyBottom, INVENTORY.qtyBottomWithMeter, INVENTORY.qtySize],
     [4, 2, 9, 14],
@@ -264,8 +264,8 @@ test("the pieces of a filled tile are the rule's own: the count, the corner mark
     [INVENTORY.cornerLeft, INVENTORY.cornerTop, INVENTORY.cornerSide, INVENTORY.cornerPadX, INVENTORY.cornerRadius, INVENTORY.cornerSize],
     [3, 3, 16, 4, 6, 11],
   );
-  assert.deepEqual(INVENTORY_SLOT.meterTrack, plastic.declaration(".cz-slot__meter", "background"));
-  assert.equal(INVENTORY_SLOT.meterFill, plastic.declaration(".cz-slot__meter::after", "background"));
+  assert.deepEqual(INVENTORY_SLOT.meterTrack, plastic.declaration(".gz-slot__meter", "background"));
+  assert.equal(INVENTORY_SLOT.meterFill, plastic.declaration(".gz-slot__meter::after", "background"));
   assert.deepEqual(
     [INVENTORY.meterInsetX, INVENTORY.meterBottom, INVENTORY.meterHeight],
     [5, 4, 4],
@@ -275,8 +275,8 @@ test("the pieces of a filled tile are the rule's own: the count, the corner mark
 test("the rarities are the colours the sheet defines at its root, and the tile reads them through --rarity", () => {
   // The tile's --rarity is what the 2D rarityStyle() sets it to: each rarity's word resolves to the very
   // colour the :root rule mixes, and the glow reads the rarity through it.
-  assert.equal(cssColorText("var(--cz-rarity-epic)", withRoot), "#8e5bd0");
-  const epic = withVars(withRoot, { "--rarity": "var(--cz-rarity-epic)" });
+  assert.equal(cssColorText("var(--gz-rarity-epic)", withRoot), "#8e5bd0");
+  const epic = withVars(withRoot, { "--rarity": "var(--gz-rarity-epic)" });
   const halo = cssOuterShadows(INVENTORY_SLOT_GLOW.halo, epic);
   assert.deepEqual(
     (halo ?? []).map(({ blur, color, alpha }) => [blur, color, alpha]),
@@ -284,13 +284,13 @@ test("the rarities are the colours the sheet defines at its root, and the tile r
   );
   const ring = cssOuterShadows(INVENTORY_SLOT_GLOW.ring, epic);
   assert.deepEqual((ring ?? []).map(({ spread, alpha }) => [spread, alpha]), [[3, 0.3]]);
-  // The chosen ring reads through --cz-reward, which the reader finds where the palette keeps it.
-  const chosen = cssOuterShadows(INVENTORY_SLOT.selectedRing, withVars(withRoot, { "--edge": "var(--cz-outline-soft)" }));
+  // The chosen ring reads through --gz-reward, which the reader finds where the palette keeps it.
+  const chosen = cssOuterShadows(INVENTORY_SLOT.selectedRing, withVars(withRoot, { "--edge": "var(--gz-outline-soft)" }));
   assert.equal(chosen?.length, 1);
   assert.equal(chosen?.[0].spread, 3);
   // The edge of an empty tile falls back on the rule's own outline-soft, as the 2D --edge does.
   assert.equal(
-    cssColorText("color-mix(in srgb, var(--edge) 80%, var(--cz-outline))", withVars(withRoot, { "--edge": "var(--cz-outline-soft)" })).toLowerCase(),
+    cssColorText("color-mix(in srgb, var(--edge) 80%, var(--gz-outline))", withVars(withRoot, { "--edge": "var(--gz-outline-soft)" })).toLowerCase(),
     "#805438",
   );
 });
@@ -352,12 +352,12 @@ test("the keyboard map is the 2D grid's, held line for line and step for step", 
 
 test("the board and its tiles are the rule composed: painted from the rule's words, on the mirror as the 2D one is", () => {
   // The board: the gradient and the light read whole; the drop is the wall the raised block stands on; under
-  // glass the board is the surface at --cz-glass-board and the soft drops are cast behind it.
+  // glass the board is the surface at --gz-glass-board and the soft drops are cast behind it.
   assert.ok(spatial.includes("paintBackground(ctx, INVENTORY_BOARD.background, read, face, k)"), "the board is the rule's own background");
   assert.ok(spatial.includes("cssInsetShadows(INVENTORY_BOARD.boxShadow, read)"), "the light along the top edge is the rule's own box-shadow");
   assert.ok(spatial.includes('relief={glass ? "flat" : "raised"}'), "the board is a raised block in plastic, a flat board under glass");
   assert.ok(spatial.includes("depth={glass ? undefined : tokens.depth.lift}"), "the drop is the wall the block stands on");
-  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --cz-glass-board");
+  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --gz-glass-board");
   assert.ok(spatial.includes('shadow={INVENTORY_GLASS.boxShadow}'), "the glass board's soft drops are the rule's own");
   // The tile: the wash (the stripes on a locked tile), the well, the rarity-tinted edge, the chosen ring, and
   // the ring and halo of an epic or a legendary item cast round the tile, as the rule's box-shadow lays them.
@@ -482,19 +482,19 @@ test("moving an item is the 2D applyMove, held line for line and move for move",
 test("the drag is the rule's own: the tile picked up, the tile hung over, and the ghost that follows", () => {
   // The tile the keyboard has picked up: 45% of itself, shrunk to 0.94, dashed. Under glass the rule says
   // nothing of it, and the base rule stands.
-  plastic.declares(".cz-slot[data-grabbed]", "opacity: 0.45", "scale: 0.94", "border-style: dashed");
+  plastic.declares(".gz-slot[data-grabbed]", "opacity: 0.45", "scale: 0.94", "border-style: dashed");
   assert.deepEqual([INVENTORY_DRAG.grabbedAlpha, INVENTORY_DRAG.grabbedScale], [0.45, 0.94]);
   // The tile an item hangs over: the primary edge, its 4px ring at 35%, and a swell to 1.06.
   plastic.declares(
-    ".cz-slot[data-drop-target]",
-    "border-color: var(--cz-primary)",
+    ".gz-slot[data-drop-target]",
+    "border-color: var(--gz-primary)",
     "scale: 1.06",
-    `box-shadow: var(--cz-shadow-well), ${INVENTORY_DRAG.dropRing}`,
+    `box-shadow: var(--gz-shadow-well), ${INVENTORY_DRAG.dropRing}`,
   );
-  assert.equal(INVENTORY_DRAG.dropEdge, plastic.declaration(".cz-slot[data-drop-target]", "border-color"));
+  assert.equal(INVENTORY_DRAG.dropEdge, plastic.declaration(".gz-slot[data-drop-target]", "border-color"));
   // The ghost: the tile turned -6° and swollen to 1.12, at the pointer, casting the contact shadow.
   plastic.declares(
-    ".cz-inventory__ghost",
+    ".gz-inventory__ghost",
     "position: fixed",
     "z-index: 60",
     "pointer-events: none",
@@ -505,7 +505,7 @@ test("the drag is the rule's own: the tile picked up, the tile hung over, and th
   );
   assert.deepEqual([INVENTORY_DRAG.rotate, INVENTORY_DRAG.scale], [-6, 1.12]);
   // The grid a drag is running in holds the grabbing cursor.
-  plastic.declares(".cz-inventory__grid[data-dragging]", "cursor: grabbing");
+  plastic.declares(".gz-inventory__grid[data-dragging]", "cursor: grabbing");
   // glass.css says nothing of any of the three: the base rules stand under Liquid Glass.
   for (const word of ['data-grabbed', "data-drop-target", "__ghost"]) {
     assert.ok(!glass.text.includes(word), `glass.css keeps no ${word} of its own`);
@@ -517,8 +517,8 @@ test("the drag is the rule's own: the tile picked up, the tile hung over, and th
   for (const line of [
     "grabbed={grabbed === index || drag?.from === index}",
     "dropTarget={(drag != null && drag.over === index && drag.from !== index) || (grabbed != null && pos === focus && grabbed !== index)}",
-    '<div className="cz-slot cz-inventory__ghost" style={{ left: drag.x, top: drag.y, ...rarityStyle(dragItem.rarity, rarities) }} aria-hidden>',
-    'className="cz-slot cz-inventory__ghost"',
+    '<div className="gz-slot gz-inventory__ghost" style={{ left: drag.x, top: drag.y, ...rarityStyle(dragItem.rarity, rarities) }} aria-hidden>',
+    'className="gz-slot gz-inventory__ghost"',
   ]) {
     assert.ok(twoDee.includes(line), `the 2D drag no longer says "${line}"`);
   }
@@ -575,66 +575,66 @@ test("the bag moves its items: the pointer drags, the mirror picks up, and the c
 test("the head and the tools are the rules' own, in plastic and under Liquid Glass", () => {
   // The head: a wrapping row of title and chip, the title at its own size, the chip the sunken pill.
   plastic.declares(
-    ".cz-inventory__head",
+    ".gz-inventory__head",
     "display: flex",
     "flex-wrap: wrap",
     "align-items: center",
-    "gap: var(--cz-space-2) var(--cz-space-3)",
+    "gap: var(--gz-space-2) var(--gz-space-3)",
   );
-  plastic.declares(".cz-inventory__title", "font-size: var(--cz-font-size-lg)");
+  plastic.declares(".gz-inventory__title", "font-size: var(--gz-font-size-lg)");
   plastic.declares(
-    ".cz-inventory__cap",
+    ".gz-inventory__cap",
     "padding: 2px 10px",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-surface-sunken)",
-    "color: var(--cz-text-muted)",
-    "font-size: var(--cz-font-size-sm)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-surface-sunken)",
+    "color: var(--gz-text-muted)",
+    "font-size: var(--gz-font-size-sm)",
   );
-  assert.equal(INVENTORY_CAP_GLASS.background, glass.declaration(".cz-inventory__cap", "background"));
-  assert.equal(INVENTORY_CAP_GLASS.boxShadow, glass.declaration(".cz-inventory__cap", "box-shadow"));
+  assert.equal(INVENTORY_CAP_GLASS.background, glass.declaration(".gz-inventory__cap", "background"));
+  assert.equal(INVENTORY_CAP_GLASS.boxShadow, glass.declaration(".gz-inventory__cap", "box-shadow"));
   // The head's own numbers, the tokens they are the values of.
   assert.deepEqual([INVENTORY_HEAD.columnGap, INVENTORY_HEAD.rowGap, INVENTORY_HEAD.capPadX, INVENTORY_HEAD.capPadY], [tokens.space["3"], tokens.space["2"], 10, 2]);
   // The tools: the wrapping row, the tray with its tabs 4px apart and 4px in, and the buttons of 34px.
-  plastic.declares(".cz-inventory__tools", "gap: var(--cz-space-2)");
+  plastic.declares(".gz-inventory__tools", "gap: var(--gz-space-2)");
   plastic.declares(
-    ".cz-inventory__tabs",
+    ".gz-inventory__tabs",
     "gap: 4px",
     "padding: 4px",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
   plastic.declares(
-    ".cz-inventory__tab",
+    ".gz-inventory__tab",
     "gap: 6px",
     "min-height: 34px",
     "padding: 0 12px",
-    "border: var(--cz-border-thin) solid transparent",
-    "border-radius: var(--cz-radius-sm)",
-    "color: var(--cz-text-muted)",
-    "font-size: var(--cz-font-size-sm)",
+    "border: var(--gz-border-thin) solid transparent",
+    "border-radius: var(--gz-radius-sm)",
+    "color: var(--gz-text-muted)",
+    "font-size: var(--gz-font-size-sm)",
   );
-  plastic.declares(".cz-inventory__tab:hover", "color: var(--cz-text)");
+  plastic.declares(".gz-inventory__tab:hover", "color: var(--gz-text)");
   plastic.declares(
-    ".cz-inventory__tab[aria-selected=\"true\"]",
-    "border-color: var(--cz-outline)",
-    "background: var(--cz-shadow-plastic), var(--cz-surface)",
-    "color: var(--cz-text)",
-    "box-shadow: 0 2px 0 var(--cz-outline)",
+    ".gz-inventory__tab[aria-selected=\"true\"]",
+    "border-color: var(--gz-outline)",
+    "background: var(--gz-shadow-plastic), var(--gz-surface)",
+    "color: var(--gz-text)",
+    "box-shadow: 0 2px 0 var(--gz-outline)",
   );
-  plastic.declares(".cz-inventory__tab-icon", "width: 18px", "height: 18px");
-  plastic.declares(".cz-inventory__sort", "border-color: var(--cz-outline)", "background: var(--cz-shadow-plastic), var(--cz-surface)", "box-shadow: 0 3px 0 var(--cz-outline)");
-  plastic.declares(".cz-inventory__sort:active", "translate: 0 2px", "box-shadow: 0 1px 0 var(--cz-outline)");
-  plastic.declares(".cz-inventory__search", "flex: 1 1 160px", "max-width: 260px", "min-height: 40px");
+  plastic.declares(".gz-inventory__tab-icon", "width: 18px", "height: 18px");
+  plastic.declares(".gz-inventory__sort", "border-color: var(--gz-outline)", "background: var(--gz-shadow-plastic), var(--gz-surface)", "box-shadow: 0 3px 0 var(--gz-outline)");
+  plastic.declares(".gz-inventory__sort:active", "translate: 0 2px", "box-shadow: 0 1px 0 var(--gz-outline)");
+  plastic.declares(".gz-inventory__search", "flex: 1 1 160px", "max-width: 260px", "min-height: 40px");
   // The tray and its buttons paint the rule's own words, held once in the state module.
-  assert.equal(INVENTORY_TOOLS_LOOK.trayBackground, plastic.declaration(".cz-inventory__tabs", "background"));
-  assert.equal(INVENTORY_TOOLS_LOOK.trayBoxShadow, plastic.declaration(".cz-inventory__tabs", "box-shadow"));
-  assert.equal(INVENTORY_TOOLS_LOOK.selectedBackground, plastic.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "background"));
-  assert.equal(INVENTORY_TOOLS_LOOK.selectedBorder, plastic.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "border-color"));
-  assert.equal(INVENTORY_TOOLS_LOOK.selectedBoxShadow, plastic.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
-  assert.equal(INVENTORY_TOOLS_LOOK.sortBorder, plastic.declaration(".cz-inventory__sort", "border-color"));
-  assert.equal(INVENTORY_TOOLS_LOOK.sortBoxShadow, plastic.declaration(".cz-inventory__sort", "box-shadow"));
-  assert.equal(INVENTORY_TOOLS_LOOK.sortPressBoxShadow, plastic.declaration(".cz-inventory__sort:active", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_LOOK.trayBackground, plastic.declaration(".gz-inventory__tabs", "background"));
+  assert.equal(INVENTORY_TOOLS_LOOK.trayBoxShadow, plastic.declaration(".gz-inventory__tabs", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_LOOK.selectedBackground, plastic.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "background"));
+  assert.equal(INVENTORY_TOOLS_LOOK.selectedBorder, plastic.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "border-color"));
+  assert.equal(INVENTORY_TOOLS_LOOK.selectedBoxShadow, plastic.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_LOOK.sortBorder, plastic.declaration(".gz-inventory__sort", "border-color"));
+  assert.equal(INVENTORY_TOOLS_LOOK.sortBoxShadow, plastic.declaration(".gz-inventory__sort", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_LOOK.sortPressBoxShadow, plastic.declaration(".gz-inventory__sort:active", "box-shadow"));
   // The tools' own numbers, held where the rules write them.
   assert.equal(INVENTORY_TOOLS.gap, tokens.space["2"]);
   assert.deepEqual(
@@ -646,26 +646,26 @@ test("the head and the tools are the rules' own, in plastic and under Liquid Gla
   // Under Liquid Glass the tray is the track mix on the rim and its inner light; the chosen tab and the sort
   // are the clear fill on the rule's own soft drop.
   glass.declares(
-    ".cz-inventory__tabs",
-    "border-radius: var(--cz-radius-full)",
-    "background: color-mix(in srgb, var(--cz-surface-sunken) var(--cz-glass-track), transparent)",
-    "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.1)",
+    ".gz-inventory__tabs",
+    "border-radius: var(--gz-radius-full)",
+    "background: color-mix(in srgb, var(--gz-surface-sunken) var(--gz-glass-track), transparent)",
+    "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.1)",
   );
   glass.declares(
-    ".cz-inventory__tab[aria-selected=\"true\"]",
+    ".gz-inventory__tab[aria-selected=\"true\"]",
     "border-color: transparent",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-glass-sheen), var(--cz-glass-fill-hover)",
-    "box-shadow: var(--cz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-glass-sheen), var(--gz-glass-fill-hover)",
+    "box-shadow: var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
   );
-  assert.equal(INVENTORY_TOOLS_GLASS.trayBackground, glass.declaration(".cz-inventory__tabs", "background"));
-  assert.equal(INVENTORY_TOOLS_GLASS.trayBoxShadow, glass.declaration(".cz-inventory__tabs", "box-shadow"));
-  assert.equal(INVENTORY_TOOLS_GLASS.selectedBackground, glass.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "background"));
-  assert.equal(INVENTORY_TOOLS_GLASS.selectedBoxShadow, glass.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
-  assert.equal(INVENTORY_TOOLS_GLASS.sortBackground, glass.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "background"));
-  assert.equal(INVENTORY_TOOLS_GLASS.sortBoxShadow, glass.declaration(".cz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
-  // The board's own gap, the --cz-space-3 its grid lays its children with.
-  assert.equal(INVENTORY_GAP, plastic.declaration(".cz-inventory", "gap"));
+  assert.equal(INVENTORY_TOOLS_GLASS.trayBackground, glass.declaration(".gz-inventory__tabs", "background"));
+  assert.equal(INVENTORY_TOOLS_GLASS.trayBoxShadow, glass.declaration(".gz-inventory__tabs", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_GLASS.selectedBackground, glass.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "background"));
+  assert.equal(INVENTORY_TOOLS_GLASS.selectedBoxShadow, glass.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
+  assert.equal(INVENTORY_TOOLS_GLASS.sortBackground, glass.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "background"));
+  assert.equal(INVENTORY_TOOLS_GLASS.sortBoxShadow, glass.declaration(".gz-inventory__tab[aria-selected=\"true\"]", "box-shadow"));
+  // The board's own gap, the --gz-space-3 its grid lays its children with.
+  assert.equal(INVENTORY_GAP, plastic.declaration(".gz-inventory", "gap"));
   assert.equal(cssPx(INVENTORY_GAP, theme), tokens.space["3"]);
 });
 

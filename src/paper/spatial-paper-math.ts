@@ -4,7 +4,7 @@ import type { PaperMotion } from "./types";
 /** How a piece is drawn in: "cartoon" (on twos, with a squash on landing), "draw" (smooth), "none" (appears at once). */
 export type PaperStyle = PaperMotion;
 
-/** squash & stretch as the last stroke lands (same curve as pp-land in cozy-paper.css): [scaleX, scaleY] at time t (0..1) */
+/** squash & stretch as the last stroke lands (same curve as pp-land in goozz-paper.css): [scaleX, scaleY] at time t (0..1) */
 const LAND: [number, number, number][] = [
   [0.8, 1, 1],
   [0.85, 1.03, 0.955],
@@ -26,7 +26,7 @@ export function land(t: number): [number, number] {
   return [1, 1];
 }
 
-/** the outline pencil: --cz-outline taken 45% toward a deep plum, as dark as the plastic outline (sRGB 0..255) */
+/** the outline pencil: --gz-outline taken 45% toward a deep plum, as dark as the plastic outline (sRGB 0..255) */
 export function lineColor(outline: [number, number, number] | null): [number, number, number] {
   if (!outline) return [0, 0, 0];
   const toward = (v: number, target: number): number => v + (target - v) * 0.45;

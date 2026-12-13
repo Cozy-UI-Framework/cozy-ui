@@ -1,14 +1,14 @@
-// The combo counter of a game moment (.cz-combo in components.css, drawn in 2D by src/components/ui/combo-counter.tsx):
+// The combo counter of a game moment (.gz-combo in components.css, drawn in 2D by src/components/ui/combo-counter.tsx):
 // a raised badge that pops each time the count rises, from 40% to full size in a third of a second. It is a
 // SpatialBadge drawn at the font the combo rule gives it (1.1em of the root), its pop the counterScale of its clock.
 // It draws nothing at 0 unless `showZero`. A world piece: position, box, rotation, scale.
 import type { BadgeVariant } from "../badge-state";
 import { counterScale } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialChangedAt, useSpatialMoment } from "../moment";
 import { useSpatialNote } from "../input";
 import type { SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { comboFontScale, comboTone } from "../scoreboard-state";
 import { SpatialBadge } from "./spatial-badge";
 
@@ -31,14 +31,14 @@ export type SpatialComboCounterProps = {
   rotation?: [number, number, number];
   /** Multiplies the badge (its size, about its centre). Default 1. */
   scale?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   id?: string;
 };
 
 function SpatialComboCounter({ count, changedAt: changedAtProp, label = "COMBO", tone, showZero = false, live = false, box, lift, position, rotation, scale = 1, material, id }: SpatialComboCounterProps) {
   const moment = useSpatialMoment();
   const { t, frame, reduced } = moment;
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const changedAt = useSpatialChangedAt(count, { t, frame, given: changedAtProp, initial: 0 });
   const pop = reduced ? 1 : counterScale(t, changedAt);
   const text = `${label} ×${count}`;

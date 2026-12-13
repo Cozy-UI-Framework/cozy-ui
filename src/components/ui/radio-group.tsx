@@ -7,9 +7,9 @@ function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGr
 }
 function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
   return (
-    <RadioGroupPrimitive.Item data-slot="radio-group-item" className={cn("cz-radio", className)} {...props}>
+    <RadioGroupPrimitive.Item data-slot="radio-group-item" className={cn("gz-radio", className)} {...props}>
       <RadioGroupPrimitive.Indicator data-slot="radio-group-indicator">
-        <span className="cz-radio__dot" />
+        <span className="gz-radio__dot" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   );

@@ -1,5 +1,5 @@
 import { SpatialDisplayText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The three fixed sizes, a column on the left (positions are the centres of the words). The hero follows a board, so the demo leaves it out. */
 // Each line stands clear of the next: the xl words draw about 0.2 m tall, so the lines are 0.25 m apart.
@@ -26,7 +26,7 @@ export default function SpatialDisplayTextDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {SIZES.map(({ size, y }) => (
         <SpatialDisplayText key={size} size={size} position={[-0.38, y, 0.02]}>
           {size === "xl" ? "PERFECT!" : size === "lg" ? "LEVEL UP!" : "Combo x3"}

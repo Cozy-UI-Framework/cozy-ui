@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-skill-tree",
   section: "Game kit",
   order: 32,
-  short: "3D Cozy skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
+  short: "3D Goozz skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
   card: {
     what: "A talent tree in depth: learn ranks of nodes that need others, pan and zoom the stage, and read what each node does.",
     props: "nodes, branches, ranks, onRanksChange, points, level, allowRefund, onSelect",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>

@@ -1,4 +1,4 @@
-// Paper for Cozy Spatial: the material resolution and the pure drawing helpers. Dependency-free.
+// Paper for Goozz Spatial: the material resolution and the pure drawing helpers. Dependency-free.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -83,8 +83,8 @@ test("SpatialPaper keeps a piece's drawing state off its userData", () => {
 
 test("SpatialPaper reads the pencil colours again when the palette changes", () => {
   const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
-  assert.match(src, /cssColor\("--cz-outline"\), \[colors\]\)/);
-  assert.match(src, /cssColor\("--cz-secondary"\)\), \[tint, colors\]\)/);
+  assert.match(src, /cssColor\("--gz-outline"\), \[colors\]\)/);
+  assert.match(src, /cssColor\("--gz-secondary"\)\), \[tint, colors\]\)/);
 });
 
 // the baked text mask (replaces two rings of 12 texture taps per fragment)

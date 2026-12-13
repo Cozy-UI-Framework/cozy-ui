@@ -1,5 +1,5 @@
-// Public entry of @0xtrou/cozy-ui/spatial (Cozy Spatial, React Three Fiber + WebXR).
-// Shares versioning with @0xtrou/cozy-ui while staying completely out of the 2D root bundle.
+// Public entry of @0xtrou/goozz-ui/spatial (Goozz Spatial, React Three Fiber + WebXR).
+// Shares versioning with @0xtrou/goozz-ui while staying completely out of the 2D root bundle.
 
 export {
   createSpatialControlState,
@@ -26,9 +26,9 @@ export type {
 } from "./control-state";
 
 export {
-  readCozySpatialColors,
-  useCozySpatialColors,
-  useCozySpatialTheme,
+  readGoozzSpatialColors,
+  useGoozzSpatialColors,
+  useGoozzSpatialTheme,
   resolveSpatialMaterial,
   computeSpatialGlassSwatch,
   prefersReducedMotion,
@@ -36,9 +36,9 @@ export {
   createRoundedRectShape,
 } from "./theme";
 export type {
-  CozySpatialColors,
-  CozySpatialMaterial,
-  CozySpatialScheme,
+  GoozzSpatialColors,
+  GoozzSpatialMaterial,
+  GoozzSpatialScheme,
   SpatialGlassVariant,
   SpatialGlassSwatch,
   SpatialTheme,
@@ -158,7 +158,7 @@ export type { SpatialCaret, SpatialCaretPlace, SpatialCaretStep, SpatialTextLayo
 export { SpatialField, useSpatialField } from "./field";
 export type { SpatialFieldProps, SpatialFieldState, UseSpatialFieldOptions } from "./field";
 
-// The outer box shadow of a flat piece of the kit (.cz-input's light line), on a plane just behind the piece.
+// The outer box shadow of a flat piece of the kit (.gz-input's light line), on a plane just behind the piece.
 export { SpatialCast } from "./cast";
 export type { SpatialCastProps } from "./cast";
 export { GLASS_INSET, glassInset, parseInsetShadows, parseOuterShadows, paintInsetShadows, paintOuterShadows } from "./shadows";
@@ -169,7 +169,7 @@ export { useSpatialWheel } from "./wheel";
 export type { SpatialWheelTaker } from "./wheel";
 
 // The animations of the kit as its stylesheet writes them: kitAnimation reads the rule a component names
-// ("cz-bob 1.6s ease-in-out infinite"), and a piece plays it once with useSpatialPose or round after round with
+// ("gz-bob 1.6s ease-in-out infinite"), and a piece plays it once with useSpatialPose or round after round with
 // useSpatialLoop, or simply stands inside a SpatialLoop that carries it.
 export {
   resolveSpatialKeyframes,
@@ -258,15 +258,15 @@ export type { SpatialLayerKind, SpatialLayerRule } from "./layer-rule";
 
 export {
   XR,
-  useCozyXR,
+  useGoozzXR,
   SpatialOrbitControls,
   SpatialArPlacementRig,
   SpatialSessionOrigin,
 } from "./xr";
 export type {
-  CozyXRSessionState,
-  CozyXRStore,
-  CozyXRHandle,
+  GoozzXRSessionState,
+  GoozzXRStore,
+  GoozzXRHandle,
   SpatialOrbitControlsProps,
   SpatialArPlacementRigProps,
   SpatialSessionOriginProps,
@@ -278,7 +278,7 @@ export type { SessionKind } from "./session-origin";
 export { SpatialClock, useSpatialTime } from "./clock";
 export type { SpatialClockProps, SpatialTimeOptions } from "./clock";
 
-// What the props of Cozy Spatial are painted with, decided once from the palette's roles.
+// What the props of Goozz Spatial are painted with, decided once from the palette's roles.
 export { treePaint } from "./prop-look";
 export type { TreePaint } from "./prop-look";
 
@@ -323,7 +323,7 @@ export * from "./components/spatial-breadcrumb";
 export * from "./components/spatial-pagination";
 export * from "./components/spatial-tabs";
 export * from "./components/spatial-display-text";
-export * from "./components/spatial-cozy-frame";
+export * from "./components/spatial-goozz-frame";
 export * from "./components/spatial-game-map";
 export * from "./components/spatial-item-info";
 export * from "./components/spatial-character-info";
@@ -366,6 +366,6 @@ export * from "./components/spatial-camera-path";
 export { SpatialText, useSpatialMeasure } from "./text";
 export type { SpatialTextProps, SpatialTextAnchor } from "./text";
 
-// Paper for Cozy Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
+// Paper for Goozz Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
 export { SpatialPaper, paperifyMaterial } from "../paper/spatial-paper";
 export type { SpatialPaperProps } from "../paper/spatial-paper";

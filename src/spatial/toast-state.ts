@@ -1,4 +1,4 @@
-// The arithmetic of the kit's toasts (src/components/ui/sonner.tsx: an unstyled sonner wearing the .cz-toast
+// The arithmetic of the kit's toasts (src/components/ui/sonner.tsx: an unstyled sonner wearing the .gz-toast
 // skin): what the toaster's stack holds, which of its toasts show, where each board stands while the stack is
 // collapsed and while a pointer over it expands it, and when a timer closes one. The kit's rule styles only
 // the board itself; the stacking and the timers are sonner's own, and this module is theirs, written out.
@@ -29,9 +29,9 @@ export type SpatialToastVariant = "default" | "success" | "info" | "warning" | "
 /** One toast of the stack, as sonner keeps it. */
 export type ToastItem = {
   id: string;
-  /** The first line, in --cz-text on the board. */
+  /** The first line, in --gz-text on the board. */
   title: string;
-  /** The second line, in --cz-text-muted, or null when the toast is one line. */
+  /** The second line, in --gz-text-muted, or null when the toast is one line. */
   description: string | null;
   variant: SpatialToastVariant;
   /** How long the toast lasts once its timer runs, in ms. Infinity never times out. */

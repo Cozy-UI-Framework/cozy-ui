@@ -10,7 +10,7 @@ export function AgentPrompt({ className, maxHeight = 260 }: { className?: string
         Paste it into Claude Code, Cursor or GitHub Copilot. The agent detects your stack, picks the npm package, the shadcn
         registry or CSS only, installs it, adds the imports, renders one sample button and runs your build.
       </p>
-      <CodeBlock code={AGENT_PROMPT} title="Install Cozy UI (prompt)" copyLabel="Copy prompt" prose maxHeight={maxHeight} />
+      <CodeBlock code={AGENT_PROMPT} title="Install Goozz UI (prompt)" copyLabel="Copy prompt" prose maxHeight={maxHeight} />
     </section>
   );
 }

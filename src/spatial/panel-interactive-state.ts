@@ -1,11 +1,11 @@
-// The interactive card's rule words (.cz-card and .cz-card--interactive in components.css, drawn in 2D by the card and its
+// The interactive card's rule words (.gz-card and .gz-card--interactive in components.css, drawn in 2D by the card and its
 // hover and press): a card that rises a little under the pointer and sinks when it is pressed. Dependency-free: the numbers the
 // rule writes, and what a card's state turns its depth and its height into.
 
-/** .cz-card--interactive:hover: translate 0 -4px, and its shadow stands 2px further down (depth lift + 2px). */
+/** .gz-card--interactive:hover: translate 0 -4px, and its shadow stands 2px further down (depth lift + 2px). */
 export const CARD_HOVER = { riseY: 4, depthAdd: 2 } as const;
 
-/** .cz-card--interactive:active: translate 0 3px (it sinks), and the press is not animated (motion-instant). */
+/** .gz-card--interactive:active: translate 0 3px (it sinks), and the press is not animated (motion-instant). */
 export const CARD_ACTIVE = { sinkY: 3 } as const;
 
 export type CardPhase = "rest" | "hover" | "pressed";

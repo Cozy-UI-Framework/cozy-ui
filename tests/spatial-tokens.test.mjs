@@ -1,4 +1,4 @@
-// Drift gates for the token layer: tokens.json is the single source for the stylesheet and for Cozy Spatial.
+// Drift gates for the token layer: tokens.json is the single source for the stylesheet and for Goozz Spatial.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ test("tokens.css declares every base token with the value tokens.json gives it",
   const css = parseTokensCss(read("../src/styles/tokens.css"));
   for (const [group, entries] of Object.entries(tokens.base)) {
     for (const [name, { value }] of Object.entries(entries)) {
-      assert.equal(css[`${group}-${name}`], value, `--cz-${group}-${name}`);
+      assert.equal(css[`${group}-${name}`], value, `--gz-${group}-${name}`);
     }
   }
 });
@@ -39,20 +39,20 @@ test("readSpatialTokens reads the stylesheet back into exactly the generated def
 test("readSpatialTokens falls back property by property and parses what it is given", () => {
   assert.deepEqual(readSpatialTokens(() => ""), SPATIAL_TOKEN_DEFAULTS);
   const live = readSpatialTokens((property) => ({
-    "--cz-depth-lift": " 9px ",
-    "--cz-motion-base": "300ms",
-    "--cz-glass-tint": "64%",
-    "--cz-motion-ease-out": "cubic-bezier(0.1, 0.2, 0.3, 0.4)",
-    "--cz-font-line-height": "1.5",
-    "--cz-font-family": "\"Cozy\", sans-serif",
-    "--cz-radius-md": "not a length",
+    "--gz-depth-lift": " 9px ",
+    "--gz-motion-base": "300ms",
+    "--gz-glass-tint": "64%",
+    "--gz-motion-ease-out": "cubic-bezier(0.1, 0.2, 0.3, 0.4)",
+    "--gz-font-line-height": "1.5",
+    "--gz-font-family": "\"Goozz\", sans-serif",
+    "--gz-radius-md": "not a length",
   })[property] ?? "");
   assert.equal(live.depth.lift, 9);
   assert.equal(live.motion.base, 300);
   assert.equal(live.glass.tint, 0.64);
   assert.deepEqual(live.motion.easeOut, [0.1, 0.2, 0.3, 0.4]);
   assert.equal(live.font.lineHeight, 1.5);
-  assert.equal(live.font.family, '"Cozy", sans-serif');
+  assert.equal(live.font.family, '"Goozz", sans-serif');
   assert.equal(live.radius.md, SPATIAL_TOKEN_DEFAULTS.radius.md, "an unreadable value keeps the default");
   assert.equal(live.space["12"], 48, "untouched properties keep their defaults");
 });

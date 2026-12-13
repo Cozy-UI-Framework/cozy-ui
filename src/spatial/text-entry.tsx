@@ -4,7 +4,7 @@
 // blinks; the texture itself stays, so nothing is made or thrown away while someone types.
 import * as React from "react";
 import { useFrame } from "@react-three/fiber";
-import { colorWithAlpha, mixHexColors, type CozySpatialMaterial } from "./material";
+import { colorWithAlpha, mixHexColors, type GoozzSpatialMaterial } from "./material";
 import { createCanvas, measureCanvasText } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { useSpatialFontsReady } from "./fonts";
@@ -25,12 +25,12 @@ import {
   type SpatialTextLine,
 } from "./text-state";
 import { fontShorthand, lineHeightPx, type SpatialTextStyle } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { SpatialUnlitMaterial } from "./materials";
 
-/** .cz-input::selection: --cz-reward kept at this share. */
+/** .gz-input::selection: --gz-reward kept at this share. */
 export const SPATIAL_FIELD_SELECTION = 0.45;
-/** .cz-input::placeholder: --cz-text-muted, with this share of itself mixed into --cz-surface. */
+/** .gz-input::placeholder: --gz-text-muted, with this share of itself mixed into --gz-surface. */
 export const SPATIAL_FIELD_PLACEHOLDER = 0.82;
 
 /**
@@ -63,7 +63,7 @@ export type SpatialTextEntryProps = {
   masked?: boolean;
   placeholder?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** A scroll asked from outside, by a wheel: applied once, then the caret rules again. */
   scrollTo?: { at: number } | null;
 };
@@ -100,16 +100,16 @@ function runsOf(line: SpatialTextLine, text: string): { text: string; x: number 
 /**
  * What a field shows of its value, on the face it is given a box on. The value and the caret are the field's
  * (useSpatialField); the text is laid out here, in the kit's own type (size-md at the font's line height, as
- * .cz-input is set), and kept where the caret can be seen.
+ * .gz-input is set), and kept where the caret can be seen.
  */
 function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked = false, placeholder, material, scrollTo = null }: SpatialTextEntryProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px, scale } = theme;
   const frame = useSpatialFrame();
   const order = React.useContext(SpatialOrderContext);
   const ink = React.useContext(SpatialInkContext) ?? colors.text;
   const family = tokens.font.family;
-  // .cz-input: font-size-md at the font's line height, in the regular weight.
+  // .gz-input: font-size-md at the font's line height, in the regular weight.
   const { sizeMd: size, weightRegular: weight, lineHeight: fontLineHeight } = tokens.font;
   const style = React.useMemo<SpatialTextStyle>(() => ({ size, weight, lineHeight: fontLineHeight }), [size, weight, fontLineHeight]);
   // A web font only loads once something asks for it; the first layout may be in the fallback face and is made again.
@@ -202,7 +202,7 @@ function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked 
         ctx.fillText(placeholder, x(0), y(top + lineHeight / 2));
       }
 
-      // The caret: as wide as the kit's hairline, as tall as a line, in --cz-primary (.cz-input:focus caret-color).
+      // The caret: as wide as the kit's hairline, as tall as a line, in --gz-primary (.gz-input:focus caret-color).
       if (caretOn) {
         const place = caretPlace(layout, caretEdge(caret));
         ctx.fillStyle = colors.primary;

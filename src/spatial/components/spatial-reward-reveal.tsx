@@ -1,10 +1,10 @@
-// The kit's reward reveal with real depth (.cz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D by
+// The kit's reward reveal with real depth (.gz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D by
 // RewardReveal in src/components/ui/reward-reveal.tsx): a celebration over the scene, a hero (a chest, a level badge, or a
 // star), then the rewards pop in one after another and the Claim button. It is the kit's dialog, with the rewards as a list on
 // the mirror. The game decides what was won; this shows it and reports the claim. The arithmetic and the rule's words, the
 // delay of each reward's pop, are in reward-reveal-state.ts.
 import * as React from "react";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { useSpatialNote, useSpatialGroup, SpatialGroupContext } from "../input";
@@ -13,7 +13,7 @@ import { SpatialPoseGroup } from "../pose-group";
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { rarityLabel } from "../item-info-state";
 import { SpatialButton } from "./spatial-button";
 import { SpatialDialog, useSpatialDialogFlow } from "./spatial-dialog";
@@ -70,7 +70,7 @@ export type SpatialRewardRevealProps<T = unknown> = {
   labels?: Partial<RewardRevealLabels>;
   /** How far in front of the camera the board stands, in metres: farther, the whole of a long reveal is in view. Default: the dialog's own. */
   distance?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 const style = (size: number, weight: number, lineHeight: number): SpatialTextStyle => ({ size, weight, lineHeight });
@@ -83,10 +83,10 @@ function RewardTile<T>({ reward, index, open, stagger, rarities, box, material }
   stagger: number;
   rarities?: Record<string, { label: string; color: string }>;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const pop = useSpatialPose(useKitAnimation(popAnimation(index, stagger)), open, open);
   useSpatialNote(`reward-${reward.id}`, "listitem", revealRewardText(reward, rarities));
@@ -139,10 +139,10 @@ function RewardTile<T>({ reward, index, open, stagger, rarities, box, material }
 }
 
 /** The hero at the top of the reveal: a chest, a level badge or a star, or the node the app gives, on its box of the board. */
-function RevealHero({ variant, level, hero, material }: { variant: "chest" | "level-up" | "generic"; level?: React.ReactNode; hero?: React.ReactNode; material?: CozySpatialMaterial }) {
+function RevealHero({ variant, level, hero, material }: { variant: "chest" | "level-up" | "generic"; level?: React.ReactNode; hero?: React.ReactNode; material?: GoozzSpatialMaterial }) {
   const flow = useSpatialDialogFlow();
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   if (!flow || !frame) return null;
   const R = REVEAL_RULE;
   const width = flow.width;
@@ -191,11 +191,11 @@ function RevealBody<T>({ rewards, open, stagger, rarities, labels, variant, leve
   hero?: React.ReactNode;
   onClaim?: () => void;
   secondaryAction?: { label: string; onClick: () => void; disabled?: boolean };
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   id: string;
 }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const summary = revealSummary(labels, rewards.map((r) => revealRewardText(r, rarities)));
   const group = useSpatialGroup(`${id}-rewards`, labels.rewards, "list");

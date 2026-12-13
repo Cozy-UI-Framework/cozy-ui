@@ -19,7 +19,7 @@ export default function Chips() {
         <DayClock size="sm" minutes={18 * 60 + 10} day={1} season="winter" weather="snow" />
         <DayClock size="sm" minutes={23 * 60} day={1} season="spring" weather="storm" />
       </div>
-      <div className="flex flex-wrap items-center gap-3 text-[var(--cz-text)]">
+      <div className="flex flex-wrap items-center gap-3 text-[var(--gz-text)]">
         {SEASONS.map((s) => <SeasonIcon key={s} season={s} width={36} height={36} aria-label={s} role="img" />)}
         <span aria-hidden>·</span>
         {WEATHER.map((w) => <WeatherIcon key={w} weather={w} width={36} height={36} aria-label={w} role="img" />)}

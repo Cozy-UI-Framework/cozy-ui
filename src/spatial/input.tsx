@@ -1,6 +1,6 @@
 import * as React from "react";
-import { useOptionalCozySound } from "@/components/ui/sound";
-import { SpatialMaterialContext, SpatialScaleContext, type CozySpatialMaterial } from "./theme";
+import { useOptionalGoozzSound } from "@/components/ui/sound";
+import { SpatialMaterialContext, SpatialScaleContext, type GoozzSpatialMaterial } from "./theme";
 import {
   createArPlacementState,
   createSpatialControlState,
@@ -237,7 +237,7 @@ export type SpatialMirrorItem = (
       /** A status indicator (SpatialStatusIndicator): a live status, read only; nothing can focus it or change it by key. */
       kind: "status";
       label: string;
-      /** The lamp alone (.cz-status--dot), which carries its name as an aria-label. */
+      /** The lamp alone (.gz-status--dot), which carries its name as an aria-label. */
       dot?: boolean;
     }
   | {
@@ -245,7 +245,7 @@ export type SpatialMirrorItem = (
       /** An alert (SpatialAlert): the inline notice, read as the 2D role="alert" is, the moment it appears. */
       kind: "alert";
       label: string;
-      /** The line under the title (.cz-alert__description), read with it. */
+      /** The line under the title (.gz-alert__description), read with it. */
       description?: string;
     }
 ) & { layer?: string };
@@ -363,7 +363,7 @@ export type SpatialProviderProps = {
   onModeChange?: (mode: SpatialInputMode) => void;
   initialArPosition?: [number, number, number];
   /** Override surface material ("plastic" | "glass" | "paper") for all spatial controls inside this provider. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * How many metres one design px spans inside this provider. 1 (the default) makes a 48 px control 0.18 m
    * tall, sized for a hand in VR; a smaller value packs more kit-sized content into the same space.
@@ -388,7 +388,7 @@ function SpatialProvider({
   const [mirrors, setMirrors] = React.useState<SpatialMirrorItem[]>([]);
   const [announcement, setAnnouncement] = React.useState("");
   const hostRef = React.useRef<HTMLSpanElement | null>(null);
-  const [scopedMaterial, setScopedMaterial] = React.useState<CozySpatialMaterial | undefined>(material);
+  const [scopedMaterial, setScopedMaterial] = React.useState<GoozzSpatialMaterial | undefined>(material);
 
   React.useEffect(() => {
     if (material !== undefined) {
@@ -742,7 +742,7 @@ export function useSpatialControl({
   // The list the control is a row of, when it is one (SpatialList): the mirror says where the row stands in its set.
   const row = React.useContext(SpatialListRowContext);
   const rowControl = spatial?.rowControl;
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const playSfx = sfx?.play;
   // What wraps this one control (a tooltip) is told what it is doing, as Radix's Trigger is told by its element.
   const tellTrigger = React.useContext(SpatialTriggerContext)?.onChange;
@@ -983,7 +983,7 @@ export type UseSpatialSliderOptions = {
   onChange: (value: number) => void;
 };
 
-/** The shortest time between two of the kit's ticks while a slider moves (.cz-slider: 45ms). */
+/** The shortest time between two of the kit's ticks while a slider moves (.gz-slider: 45ms). */
 const SLIDER_TICK_MS = 45;
 
 /** The key of a slider on a keyboard, as Radix Slider reads it: arrows step, Page keys step ten, Home and End go to the ends. */
@@ -1018,7 +1018,7 @@ export function useSpatialSlider({ id, label, value, min, max, step, disabled = 
   const unregisterMirror = spatial?.unregisterMirror;
   const setDraggingControl = spatial?.setDraggingControl;
   const layer = React.useContext(SpatialLayerMirrorContext) ?? undefined;
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const playSfx = sfx?.play;
   const [drag, dispatch] = React.useReducer(reduceSpatialSliderDrag, { dragging: false, pointerId: null });
   const [focused, setFocused] = React.useState(false);
@@ -1388,7 +1388,7 @@ function MirrorField({ item }: { item: TextBoxItem }) {
 }
 
 /**
- * What .cz-sr-only says, in the mirror's own attributes: with the kit's stylesheet or without it, the mirror takes
+ * What .gz-sr-only says, in the mirror's own attributes: with the kit's stylesheet or without it, the mirror takes
  * no room in the page and shows nothing. Left to the class alone, a page that does not carry the stylesheet grows
  * by the mirror's rows, and scrolls the scene away when the keyboard focus comes to one of them.
  */
@@ -1404,7 +1404,7 @@ const MIRROR_OFF_PAGE: React.CSSProperties = {
   border: 0,
 };
 
-/** Keyboard & screen-reader DOM mirror for all mounted 3D Spatial controls. A `className` of its own dresses it instead of .cz-sr-only. */
+/** Keyboard & screen-reader DOM mirror for all mounted 3D Spatial controls. A `className` of its own dresses it instead of .gz-sr-only. */
 function SpatialA11yMirror({ className }: { className?: string }) {
   const { mirrors, announcement } = React.useContext(SpatialMirrorContext);
   const spatial = React.useContext(SpatialContext);
@@ -1654,7 +1654,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
   return (
     <div
       data-slot="spatial-a11y-mirror"
-      className={className ?? "cz-sr-only"}
+      className={className ?? "gz-sr-only"}
       style={className ? undefined : MIRROR_OFF_PAGE}
       role="region"
       aria-label="3D spatial controls"

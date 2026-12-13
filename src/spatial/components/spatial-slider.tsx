@@ -1,12 +1,12 @@
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { resolveSpatialShade, resolveSpatialThumbFeedback, SPATIAL_THUMB_DRAG_DROP, type CozySpatialMaterial, type SpatialSurfaceState } from "../material";
+import { resolveSpatialShade, resolveSpatialThumbFeedback, SPATIAL_THUMB_DRAG_DROP, type GoozzSpatialMaterial, type SpatialSurfaceState } from "../material";
 import { useOptionalSpatialContext, useSpatialPointerVoice, useSpatialSlider } from "../input";
 import { SpatialDimContext } from "../materials";
 import { GLASS_INSET, GLASS_RUN_LIGHT, paintSliderRange } from "../paint";
 import { sliderFractionOf, sliderValueAt } from "../control-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox, type SpatialSurfacePointerEvent } from "../surface";
 import { DISABLED, useSpatialValue } from "../state";
 import { useSpatialTween } from "../use-motion";
@@ -23,12 +23,12 @@ export type SpatialSliderProps = {
   max?: number;
   step?: number;
   disabled?: boolean;
-  /** Blocks the slider while something is pending (.cz-slider[data-pending]): its thumb breathes. */
+  /** Blocks the slider while something is pending (.gz-slider[data-pending]): its thumb breathes. */
   pending?: boolean;
-  /** Marks the slider invalid: a --cz-danger track border and range (.cz-slider[data-error]). */
+  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). */
   error?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -45,11 +45,11 @@ export type SpatialSliderProps = {
   sound?: boolean;
 };
 
-/** .cz-slider: 44px tall; .cz-slider__track: 16px inside a thick border; .cz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
+/** .gz-slider: 44px tall; .gz-slider__track: 16px inside a thick border; .gz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
 const SLIDER = { width: 384, height: 44, track: 16, thumb: 32, wall: 4, lip: 4, invalidAlpha: 0.25 } as const;
 
 /**
- * 3D Cozy slider, the .cz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
+ * 3D Goozz slider, the .gz-slider of the kit with real depth: a sunken track with the reward-coloured run up to
  * its thumb, a round jewel standing on its outline wall. Drag the thumb or the track with the pointer, a touch
  * or a controller ray; the keyboard drives it on its SpatialA11yMirror slider (arrows, Page Up and Down, Home
  * and End). Under Liquid Glass the track is a strip of tinted glass and the thumb a clear drop.
@@ -76,7 +76,7 @@ function SpatialSlider({
   sound = true,
 }: SpatialSliderProps) {
   const controlId = id ?? `spatial-slider-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   // A window the thumb is dragged in lets the thumb keep the drag: it hears that the pointer holds a thing dragged along x.
   const holdPress = spatial?.holdPress;
@@ -97,7 +97,7 @@ function SpatialSlider({
   // The thumb centres on its value, measured inside the border, as the Radix thumb does.
   const fraction = sliderFractionOf(current, min, max);
   const thumbX = -trackWidth / 2 + px(thick) + fraction * innerWidth;
-  // .cz-slider__thumb:active sinks 2px; the transition is --cz-motion-fast on ease-bounce.
+  // .gz-slider__thumb:active sinks 2px; the transition is --gz-motion-fast on ease-bounce.
   const drop = useSpatialTween(slider.drag.dragging ? -px(SPATIAL_THUMB_DRAG_DROP) : 0, tokens.motion.fast, tokens.motion.easeBounce);
   const dropRef = React.useRef<THREE.Group>(null);
   useFrame(() => {
@@ -117,7 +117,7 @@ function SpatialSlider({
     },
     [hit, trackWidth, px, thick, innerWidth],
   );
-  // Whether the ray is over the thumb itself (.cz-slider__thumb:hover), and not only over the track.
+  // Whether the ray is over the thumb itself (.gz-slider__thumb:hover), and not only over the track.
   const onThumb = React.useCallback(
     (event: SpatialSurfacePointerEvent) => {
       const root = rootRef.current;
@@ -188,7 +188,7 @@ function SpatialSlider({
     [disabled, pending, slider, fractionAt, onThumb, min, max, step, holdPress, releasePress, voice],
   );
 
-  // .cz-slider__range: --cz-reward under the kit's shade, or --cz-danger alone while the slider is invalid.
+  // .gz-slider__range: --gz-reward under the kit's shade, or --gz-danger alone while the slider is invalid.
   // Under Liquid Glass the run wears an inner light along its top edge (glass.css).
   const shade = React.useMemo(() => (error ? null : resolveSpatialShade(colors, "range")), [error, colors]);
   const runLight = glass ? GLASS_RUN_LIGHT : null;
@@ -211,7 +211,7 @@ function SpatialSlider({
           material={material}
           relief={glass ? "flat" : "sunken"}
           finish="plain"
-          // glass.css, .cz-slider__track: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
+          // glass.css, .gz-slider__track: inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
           glassShade={GLASS_INSET.track}
           radius={tokens.radius.full}
           band={0}

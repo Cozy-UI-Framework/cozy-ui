@@ -1,4 +1,4 @@
-// The kit's achievements with real depth (.cz-ach in components.css, glass.css, drawn in 2D by
+// The kit's achievements with real depth (.gz-ach in components.css, glass.css, drawn in 2D by
 // src/components/ui/achievements.tsx): a header (how many are unlocked, the points, a meter and the filter), a grid of
 // badges (a medal, a name, and a bar for a locked one's progress; a hidden locked one shows "???"), and a details strip
 // for the selected badge. A badge is a button: pressing it selects it, pressing it again deselects it. The badges are a
@@ -8,7 +8,7 @@ import * as React from "react";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialProgress } from "./spatial-progress";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
@@ -17,7 +17,7 @@ import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-gro
 import {
   ACHIEVEMENTS_LABELS, type AchievementsSpatialFilter, type AchievementsSpatialLabels, badgeSpoken, countText, fill, isUnlocked, pointsOf, progressFraction, progressText, shownBy, stateText,
 } from "../achievements-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One achievement, as the 2D Achievement is. */
 export type SpatialAchievement<T = unknown> = {
@@ -58,7 +58,7 @@ export type SpatialAchievementsProps<T = unknown> = {
   hideHeader?: boolean;
   /** Override built-in text for translation. */
   labels?: Partial<AchievementsSpatialLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -89,7 +89,7 @@ function BadgeAt<T>({
   selected?: boolean;
 }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   const item = useSpatialGroup(`${id}-item`, labelText, "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: labelText, onPress: pressed });
   if (!frame) return null;
@@ -117,7 +117,7 @@ function BadgeAt<T>({
 }
 
 /**
- * 3D Cozy achievements: the badges of the game, how many are unlocked and how many points they make, a filter, and the
+ * 3D Goozz achievements: the badges of the game, how many are unlocked and how many points they make, a filter, and the
  * details of the selected badge.
  */
 function SpatialAchievements<T = unknown>({
@@ -138,7 +138,7 @@ function SpatialAchievements<T = unknown>({
   box,
   lift = 0,
 }: SpatialAchievementsProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: AchievementsSpatialLabels = { ...ACHIEVEMENTS_LABELS, ...labelsProp };
   const generated = React.useId();
@@ -242,7 +242,7 @@ function FilterRow({ id, label, value, labels, onChange, box }: { id: string; la
 function Detail<T>({ y, width, height, selected, labels }: { y: number; width: number; height: number; selected: SpatialAchievement<T> | undefined; labels: AchievementsSpatialLabels }) {
   const measure = useSpatialMeasure();
   const frame = useSpatialFrame();
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   if (!frame) return null;
   if (!selected) {
     return <SpatialText variant="small" tone="muted" align="center" box={{ x: 0, y: y + height / 2 - 10, width, height: 20 }}>{labels.hint}</SpatialText>;

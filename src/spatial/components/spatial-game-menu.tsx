@@ -1,4 +1,4 @@
-// The kit's pause menu with real depth (.cz-gamemenu in components.css, drawn in 2D by
+// The kit's pause menu with real depth (.gz-gamemenu in components.css, drawn in 2D by
 // src/components/ui/game-menu.tsx): a dialog board over the dimmed game, holding a list of big buttons (Resume,
 // Settings, Save, Quit), a question step (the item's own text, Cancel and the item's button), and a settings view of
 // rows built from data (a slider, a switch, a select or a segmented control), in a list or under tabs. The board is
@@ -17,7 +17,7 @@ import { SpatialSwitch } from "./spatial-switch";
 import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger } from "./spatial-tabs";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 
 /** One item of the menu, as the 2D GameMenuItem carries it. */
 export type SpatialGameMenuItem = {
@@ -62,7 +62,7 @@ export type SpatialGameMenuProps<T = unknown> = {
   settingsId?: string;
   settingsLayout?: "auto" | "tabs" | "list";
   labels?: Partial<GameMenuLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** How far in front of the camera the board stands, in metres: a longer one shows the whole menu on a small view. */
   distance?: number;
   position?: [number, number, number];
@@ -73,9 +73,9 @@ export type SpatialGameMenuProps<T = unknown> = {
 /** The heights of the controls a row holds, in design px: the twins' own (slider 44, select 48, switch 36, segments 40). */
 const CONTROL = { slider: 44, select: 48, switch: 36, segments: 40 } as const;
 const BACK = 36;
-/** The value a slider shows beside it (.cz-gamemenu__value: min-width 3.2em, at the body's size). */
+/** The value a slider shows beside it (.gz-gamemenu__value: min-width 3.2em, at the body's size). */
 const SLIDER_VALUE = 64;
-/** The switch's own box, its right-hand side in a row (.cz-switch: 64 x 36). */
+/** The switch's own box, its right-hand side in a row (.gz-switch: 64 x 36). */
 const SWITCH = { width: 64 } as const;
 
 type View = "main" | "settings";
@@ -283,7 +283,7 @@ function Row<T>({
 }
 
 /**
- * 3D Cozy pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
+ * 3D Goozz pause menu: the 2D game menu on the kit's dialog. Its list of items, its question step, and its settings
  * (a slider, a switch, a select or a segmented control, in sections, under tabs when the settings are wide enough).
  */
 function SpatialGameMenu<T = unknown>({

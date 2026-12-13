@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialStatusIndicator } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import type { StatusKind } from "@/components/ui/status-indicator";
 
@@ -30,7 +30,7 @@ export default function SpatialStatusIndicatorDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The six kinds, each in its own pill: a circle, a circle, a spinner over a circle, a diamond, a square, a flat disc. */}
       {KINDS.slice(0, 3).map((kind, i) => (
         <SpatialStatusIndicator key={`pill-${kind}`} id={`demo-status-${kind}`} status={kind} pulse={steady ? false : undefined} selected={selected} position={at(COLUMNS[i], 0)} />

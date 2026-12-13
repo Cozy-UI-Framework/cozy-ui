@@ -1,5 +1,5 @@
 // The kit's leaderboard (leaderboard-state.ts) held against the 2D component (src/components/ui/leaderboard.tsx) and the
-// rules it names (.cz-ranks* in components.css and glass.css). Run: pnpm test
+// rules it names (.gz-ranks* in components.css and glass.css). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,9 +13,9 @@ const board = source("../src/components/ui/leaderboard.tsx");
 const component = source("../src/spatial/components/spatial-leaderboard.tsx");
 
 test("the rules the board names are in the stylesheet", () => {
-  plastic.declares(".cz-ranks__row", "min-height: 56px", "padding: 6px var(--cz-space-3)", "border: var(--cz-border-thin) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)");
-  plastic.declares(".cz-ranks__delta", "display: inline-flex", "color: var(--cz-text-muted)");
-  plastic.declares('.cz-ranks__delta[data-dir="down"]', "color: var(--cz-danger-ink)");
+  plastic.declares(".gz-ranks__row", "min-height: 56px", "padding: 6px var(--gz-space-3)", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)");
+  plastic.declares(".gz-ranks__delta", "display: inline-flex", "color: var(--gz-text-muted)");
+  plastic.declares('.gz-ranks__delta[data-dir="down"]', "color: var(--gz-danger-ink)");
 });
 
 test("the 2D file's lines this file copies", () => {

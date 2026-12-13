@@ -1,4 +1,4 @@
-// The kit's time-series chart (chart-state.ts, chart-paint.ts) held against the rule that draws it (.cz-chart)
+// The kit's time-series chart (chart-state.ts, chart-paint.ts) held against the rule that draws it (.gz-chart)
 // and the 2D component that fills it (src/components/ui/time-series-chart.tsx): its viewBox and its board, the
 // ranges and the scrubber, the series painted from the rule's own words, the pill and the tooltip at the rule's
 // sizes, the legend as the head lays it out, and the mirror node the plot reads as.
@@ -91,30 +91,30 @@ test("the plot is the 2D chart's own viewBox, and the board is the rule's", () =
 
   // The board is the rule's: a card with the chart's own gradient, in the thick border and the lg radius.
   plastic.declares(
-    ".cz-chart",
-    "gap: var(--cz-space-3)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
+    ".gz-chart",
+    "gap: var(--gz-space-3)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
     `background: ${CHART_PAINT.background}`,
   );
-  plastic.declares('.cz-chart[data-error="true"]', "border-color: var(--cz-danger)");
+  plastic.declares('.gz-chart[data-error="true"]', "border-color: var(--gz-danger)");
   // The well the plot stands in, and the state box that stands in for it.
   plastic.declares(
-    ".cz-chart__plot",
-    "padding: var(--cz-space-2)",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    ".gz-chart__plot",
+    "padding: var(--gz-space-2)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
-  plastic.declares(".cz-chart__plot:focus-visible", "outline: 3px solid var(--cz-ring)", "outline-offset: 2px");
-  plastic.declares(".cz-chart__state", "min-height: 150px", "padding: var(--cz-space-4)", "border: var(--cz-border-thin) dashed var(--cz-outline-soft)", "border-radius: var(--cz-radius-md)", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-chart__state--error", "border-color: var(--cz-danger)", "color: var(--cz-danger-ink)");
+  plastic.declares(".gz-chart__plot:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-chart__state", "min-height: 150px", "padding: var(--gz-space-4)", "border: var(--gz-border-thin) dashed var(--gz-outline-soft)", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-chart__state--error", "border-color: var(--gz-danger)", "color: var(--gz-danger-ink)");
   assert.equal(CHART_STATE.minHeight, 150);
 
-  // glass.css names no .cz-chart rule but the tooltip's, which it dresses with the status pill.
-  glass.declares(".cz-chart__tooltip", "border-width: 0", "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  // glass.css names no .gz-chart rule but the tooltip's, which it dresses with the status pill.
+  glass.declares(".gz-chart__tooltip", "border-width: 0", "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
   // The component paints the rule's own background (plastic alone) and overpaints a danger border in error.
   assert.ok(spatial.includes("paintBackground(ctx, CHART_PAINT.background, read,"), "the board paints the rule's own background");
   assert.ok(spatial.includes("if (glass) return;"), "under Liquid Glass the board keeps the glass card face");
@@ -124,43 +124,43 @@ test("the plot is the 2D chart's own viewBox, and the board is the rule's", () =
 test("the tones, the strokes and the labels are the ones the rules write", () => {
   // --line of every tone class, as each rule sets it.
   const tones = {
-    primary: "var(--cz-primary)",
-    success: "var(--cz-success-bright)",
-    reward: "var(--cz-reward)",
-    warning: "var(--cz-reward)",
-    danger: "var(--cz-danger)",
-    info: "var(--cz-info)",
+    primary: "var(--gz-primary)",
+    success: "var(--gz-success-bright)",
+    reward: "var(--gz-reward)",
+    warning: "var(--gz-reward)",
+    danger: "var(--gz-danger)",
+    info: "var(--gz-info)",
   };
-  for (const [tone, line] of Object.entries(tones)) plastic.declares(`.cz-chart__tone--${tone}`, `--line: ${line}`);
+  for (const [tone, line] of Object.entries(tones)) plastic.declares(`.gz-chart__tone--${tone}`, `--line: ${line}`);
   assert.deepEqual(CHART_LOOK.tones, tones);
 
-  // The strokes of the plot, as .cz-chart__grid, __threshold-line, __line, __area, __dot and __cursor-line write them.
-  plastic.declares(".cz-chart__grid", "stroke: color-mix(in srgb, var(--cz-outline) 14%, transparent)", "stroke-width: 1");
-  assert.deepEqual([CHART_LOOK.grid.line, CHART_LOOK.grid.width], ["color-mix(in srgb, var(--cz-outline) 14%, transparent)", 1]);
-  plastic.declares(".cz-chart__threshold-line", "stroke: var(--line)", "stroke-width: 1.8", "stroke-dasharray: 5 4");
+  // The strokes of the plot, as .gz-chart__grid, __threshold-line, __line, __area, __dot and __cursor-line write them.
+  plastic.declares(".gz-chart__grid", "stroke: color-mix(in srgb, var(--gz-outline) 14%, transparent)", "stroke-width: 1");
+  assert.deepEqual([CHART_LOOK.grid.line, CHART_LOOK.grid.width], ["color-mix(in srgb, var(--gz-outline) 14%, transparent)", 1]);
+  plastic.declares(".gz-chart__threshold-line", "stroke: var(--line)", "stroke-width: 1.8", "stroke-dasharray: 5 4");
   assert.deepEqual([CHART_LOOK.threshold.width, [...CHART_LOOK.threshold.dash]], [1.8, [5, 4]]);
-  plastic.declares(".cz-chart__line", "stroke: var(--line)", "stroke-width: 3", "stroke-linecap: round", "stroke-linejoin: round");
-  plastic.declares('.cz-chart__series[data-selected="true"] .cz-chart__line', "stroke-width: 4");
+  plastic.declares(".gz-chart__line", "stroke: var(--line)", "stroke-width: 3", "stroke-linecap: round", "stroke-linejoin: round");
+  plastic.declares('.gz-chart__series[data-selected="true"] .gz-chart__line', "stroke-width: 4");
   assert.deepEqual([CHART_LOOK.line.width, CHART_LOOK.line.widthSelected], [3, 4]);
-  plastic.declares(".cz-chart__area", "fill: var(--line)", "opacity: 0.16");
+  plastic.declares(".gz-chart__area", "fill: var(--line)", "opacity: 0.16");
   assert.equal(CHART_LOOK.areaAlpha, 0.16);
-  plastic.declares(".cz-chart__dot", "stroke: var(--cz-outline)", "stroke-width: 2");
-  assert.deepEqual([CHART_LOOK.dot.ring, CHART_LOOK.dot.ringWidth], ["var(--cz-outline)", 2]);
-  plastic.declares(".cz-chart__cursor-line", "stroke: var(--cz-outline)", "stroke-width: 1.5", "stroke-dasharray: 3 3");
-  assert.deepEqual([CHART_LOOK.cursor.line, CHART_LOOK.cursor.width, [...CHART_LOOK.cursor.dash]], ["var(--cz-outline)", 1.5, [3, 3]]);
-  plastic.declares('.cz-chart__series[data-dimmed="true"]', "opacity: 0.32");
+  plastic.declares(".gz-chart__dot", "stroke: var(--gz-outline)", "stroke-width: 2");
+  assert.deepEqual([CHART_LOOK.dot.ring, CHART_LOOK.dot.ringWidth], ["var(--gz-outline)", 2]);
+  plastic.declares(".gz-chart__cursor-line", "stroke: var(--gz-outline)", "stroke-width: 1.5", "stroke-dasharray: 3 3");
+  assert.deepEqual([CHART_LOOK.cursor.line, CHART_LOOK.cursor.width, [...CHART_LOOK.cursor.dash]], ["var(--gz-outline)", 1.5, [3, 3]]);
+  plastic.declares('.gz-chart__series[data-dimmed="true"]', "opacity: 0.32");
   assert.equal(CHART_LOOK.dimmedAlpha, 0.32);
   // The two 10px labels.
-  plastic.declares(".cz-chart__axis", "fill: var(--cz-text-muted)", "font-size: 10px");
-  assert.deepEqual([CHART_LOOK.axis.ink, CHART_LOOK.axis.size, CHART_LOOK.axis.weight], ["var(--cz-text-muted)", 10, 400]);
-  plastic.declares(".cz-chart__threshold-label", "fill: var(--cz-text)", "font-size: 10px", "font-weight: 700");
-  assert.deepEqual([CHART_LOOK.thresholdLabel.ink, CHART_LOOK.thresholdLabel.size, CHART_LOOK.thresholdLabel.weight], ["var(--cz-text)", 10, 700]);
+  plastic.declares(".gz-chart__axis", "fill: var(--gz-text-muted)", "font-size: 10px");
+  assert.deepEqual([CHART_LOOK.axis.ink, CHART_LOOK.axis.size, CHART_LOOK.axis.weight], ["var(--gz-text-muted)", 10, 400]);
+  plastic.declares(".gz-chart__threshold-label", "fill: var(--gz-text)", "font-size: 10px", "font-weight: 700");
+  assert.deepEqual([CHART_LOOK.thresholdLabel.ink, CHART_LOOK.thresholdLabel.size, CHART_LOOK.thresholdLabel.weight], ["var(--gz-text)", 10, 700]);
   // The dots' radii are the 2D component's own: r 4, r 5 selected, r 5.5 under the scrubber.
   assert.ok(twoDee.includes("r={isSelected ? 5 : 4}") && twoDee.includes("r={5.5}"), "the 2D dots have moved");
   assert.deepEqual([CHART_LOOK.dot.radius, CHART_LOOK.dot.radiusSelected, CHART_LOOK.dot.radiusActive], [4, 5, 5.5]);
 
   // A tone reads as its palette colour: the word of the rule through the theme's read.
-  assert.deepEqual(cssColor("var(--cz-primary)", theme), [176, 74, 44, 1]);
+  assert.deepEqual(cssColor("var(--gz-primary)", theme), [176, 74, 44, 1]);
   for (const tone of Object.keys(tones)) {
     const colour = cssColor(CHART_LOOK.tones[tone], theme);
     assert.ok(colour, `${tone} reads`);
@@ -301,14 +301,14 @@ test("the painter paints the plot from the rule's own words, read through the th
 
   // The thresholds: dashed 5 4 at 1.8px in the tone, the 10px strong label above the line at the right end.
   const limits = recorder();
-  assert.ok(paintChartThresholds(limits.ctx, [{ value: 5, label: "Limit 5 bar", tone: "danger" }], bounds, theme, "Cozy Paper"));
+  assert.ok(paintChartThresholds(limits.ctx, [{ value: 5, label: "Limit 5 bar", tone: "danger" }], bounds, theme, "Goozz Paper"));
   assert.deepEqual(limits.calls.filter(([call, dash]) => call === "setLineDash" && dash.length).at(-1), ["setLineDash", [5, 4]]);
   assert.ok(limits.calls.some(([call, width]) => call === "=lineWidth" && width === 1.8), "the threshold line is 1.8px");
   assert.deepEqual(
     limits.calls.filter(([call]) => call === "fillText").map(([, text, x, y]) => [text, x, y]),
     [["Limit 5 bar", 540, 89]],
   );
-  assert.deepEqual(limits.calls.filter(([call]) => call === "=font").at(-1), ["=font", "700 10px Cozy Paper"]);
+  assert.deepEqual(limits.calls.filter(([call]) => call === "=font").at(-1), ["=font", "700 10px Goozz Paper"]);
 
   // The scrubber: its dashed 1.5px cursor, and the 5.5px dots of the series that have a sample at its time.
   const cursor = recorder();
@@ -319,27 +319,27 @@ test("the painter paints the plot from the rule's own words, read through the th
 
   // A dot is the tone ringed 2px of the outline, and a label is set in the 10px the rule asks.
   const dot = recorder();
-  assert.ok(paintChartDot(dot.ctx, 10, 20, 4, "var(--cz-primary)", theme));
+  assert.ok(paintChartDot(dot.ctx, 10, 20, 4, "var(--gz-primary)", theme));
   assert.deepEqual(arcRadii(dot.calls), [4]);
   assert.equal(dot.calls.filter(([call]) => call === "=strokeStyle").at(-1)[1], palette.outline.toLowerCase());
   const label = recorder();
-  assert.ok(paintChartLabel(label.ctx, "Cozy Paper", theme, "3.9", 36, 94, "right"));
-  assert.deepEqual(label.calls.filter(([call]) => call === "=font").at(-1), ["=font", "400 10px Cozy Paper"]);
+  assert.ok(paintChartLabel(label.ctx, "Goozz Paper", theme, "3.9", 36, 94, "right"));
+  assert.deepEqual(label.calls.filter(([call]) => call === "=font").at(-1), ["=font", "400 10px Goozz Paper"]);
   assert.deepEqual(label.calls.filter(([call]) => call === "=textAlign").at(-1), ["=textAlign", "right"]);
   assert.deepEqual(label.calls.filter(([call]) => call === "=fillStyle").at(-1), ["=fillStyle", palette.textMuted.toLowerCase()]);
 });
 
 test("the pill and the tooltip are painted at the rule's sizes, and the state box is dashed", () => {
-  // The pill: 32px tall, 10px of side padding, the 10px swatch 6px from the words, --cz-font-size-xs.
-  plastic.declares(".cz-chart__pill", "min-height: 32px", "padding: 2px 10px", "font-size: var(--cz-font-size-xs)", "font: inherit");
-  plastic.declares(".cz-chart__legend", "gap: 6px");
-  plastic.declares(".cz-chart__swatch", "width: 10px", "height: 10px", "border: 1.5px solid var(--cz-outline)");
-  plastic.declares('.cz-chart__pill[data-selected="true"]', "border-color: var(--cz-outline)", "box-shadow: 0 3px 0 var(--cz-outline), 0 0 0 3px var(--cz-ring)");
+  // The pill: 32px tall, 10px of side padding, the 10px swatch 6px from the words, --gz-font-size-xs.
+  plastic.declares(".gz-chart__pill", "min-height: 32px", "padding: 2px 10px", "font-size: var(--gz-font-size-xs)", "font: inherit");
+  plastic.declares(".gz-chart__legend", "gap: 6px");
+  plastic.declares(".gz-chart__swatch", "width: 10px", "height: 10px", "border: 1.5px solid var(--gz-outline)");
+  plastic.declares('.gz-chart__pill[data-selected="true"]', "border-color: var(--gz-outline)", "box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 3px var(--gz-ring)");
   assert.equal(CHART_PILL.size, 12);
   assert.equal(CHART_TOOLTIP.size, 12);
   // Under node the canvas measures no text: the fallback is 0.6 of a size per letter, which both sides of the
   // width run through, so the layout is exact either way.
-  const family = "Cozy Paper";
+  const family = "Goozz Paper";
   const pill = chartPillSize("V-101", "3.9 bar", family);
   assert.deepEqual([pill.width, pill.height], [2 * 10 + 10 + 6 + 5 * 7.2 + 6 + 7 * 7.2, 32]);
 
@@ -349,11 +349,11 @@ test("the pill and the tooltip are painted at the rule's sizes, and the state bo
   const [swatch] = painted.calls.filter(([call]) => call === "fill").map(([, path]) => path);
   assert.deepEqual(swatch.ops, [["arc", 15, 16, 5]], "the 10px swatch, centred in the row");
   assert.deepEqual(painted.calls.filter(([call]) => call === "=lineWidth").at(-1), ["=lineWidth", 1.5]);
-  assert.deepEqual(painted.calls.filter(([call]) => call === "=font").map(([, font]) => font), ["400 12px Cozy Paper", "700 12px Cozy Paper"]);
+  assert.deepEqual(painted.calls.filter(([call]) => call === "=font").map(([, font]) => font), ["400 12px Goozz Paper", "700 12px Goozz Paper"]);
   assert.deepEqual(painted.calls.filter(([call]) => call === "fillText").map(([, text]) => text), ["V-101", "3.9 bar"]);
 
   // The tooltip: 6px 10px of padding, 3px between its rows, its swatch 6px from the words.
-  plastic.declares(".cz-chart__tooltip", "top: var(--cz-space-2)", "right: var(--cz-space-2)", "gap: 3px", "padding: 6px 10px", "font-size: var(--cz-font-size-xs)");
+  plastic.declares(".gz-chart__tooltip", "top: var(--gz-space-2)", "right: var(--gz-space-2)", "gap: 3px", "padding: 6px 10px", "font-size: var(--gz-font-size-xs)");
   const box = chartTooltipSize("12:00", [{ label: "A", value: "3.90 bar" }], family);
   const lineHeight = 12 * 1.45;
   assert.deepEqual([box.width, box.height], [20 + Math.max(5 * 7.2, 10 + 6 + 7.2 + 6 + 8 * 7.2), 12 + lineHeight + 3 + lineHeight]);
@@ -384,13 +384,13 @@ test("the pill and the tooltip are painted at the rule's sizes, and the state bo
 
 test("the legend pill is the key its rule draws: a 1px hover rise in the soft border, the outline border when used, and no filter", () => {
   // The rule's border, its hover, its selected state, and the transition the rise runs on.
-  plastic.declares(".cz-chart__pill", "border: var(--cz-border-thin) solid var(--cz-outline-soft)", "transition: translate var(--cz-motion-fast) var(--cz-motion-ease-bounce), border-color var(--cz-motion-fast)");
-  plastic.declares(".cz-chart__pill:hover", "translate: 0 -1px", "border-color: var(--cz-outline)");
+  plastic.declares(".gz-chart__pill", "border: var(--gz-border-thin) solid var(--gz-outline-soft)", "transition: translate var(--gz-motion-fast) var(--gz-motion-ease-bounce), border-color var(--gz-motion-fast)");
+  plastic.declares(".gz-chart__pill:hover", "translate: 0 -1px", "border-color: var(--gz-outline)");
   assert.equal(CHART_PILL.hoverRise, 1);
   // The rule gives the pill no :active look and no filter in any state: the 3D key takes none either.
-  assert.equal(plastic.declaration(".cz-chart__pill", "filter"), null);
-  assert.equal(plastic.declaration(".cz-chart__pill:hover", "filter"), null);
-  assert.ok(!twoDee.includes("cz-chart__pill:active"), "the 2D pill grew an :active look");
+  assert.equal(plastic.declaration(".gz-chart__pill", "filter"), null);
+  assert.equal(plastic.declaration(".gz-chart__pill:hover", "filter"), null);
+  assert.ok(!twoDee.includes("gz-chart__pill:active"), "the 2D pill grew an :active look");
   // The component carries them: the rise and the selected drop as depths on the rule's own fast bounce, no
   // feedback, the border painted per state, and the focus ring of the page's :focus-visible.
   assert.ok(spatial.includes('depth={selected ? PILL_SELECTED_DROP : state.phase === "hovered" ? CHART_PILL.hoverRise : 0}'), "the rise is the hovered pill's depth");
@@ -398,28 +398,28 @@ test("the legend pill is the key its rule draws: a 1px hover rise in the soft bo
   assert.ok(spatial.includes("focus={state.focused}"), "the pill takes the page's :focus-visible ring");
   assert.ok(spatial.includes("paintChartPillBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, strong)"), "the border is painted in the rule's colours");
   // The rule puts no satin dome and no rim on the pill, where a button's finish wears both: its face is
-  // --cz-surface-top alone (.cz-chart__pill: background var(--cz-surface-top); no box-shadow at rest). In plastic
-  // the surface paints nothing and the pill paints its own face. (glass.css names no .cz-chart__pill rule, and
+  // --gz-surface-top alone (.gz-chart__pill: background var(--gz-surface-top); no box-shadow at rest). In plastic
+  // the surface paints nothing and the pill paints its own face. (glass.css names no .gz-chart__pill rule, and
   // under Liquid Glass the capsule is glass, as the kit's pieces are.)
-  assert.equal(plastic.declaration(".cz-chart__pill", "background"), "var(--cz-surface-top)");
-  assert.equal(plastic.declaration(".cz-chart__pill", "box-shadow"), null, "no rim and no drop at rest");
-  assert.equal(CHART_PAINT.pillFace, plastic.declaration(".cz-chart__pill", "background"));
+  assert.equal(plastic.declaration(".gz-chart__pill", "background"), "var(--gz-surface-top)");
+  assert.equal(plastic.declaration(".gz-chart__pill", "box-shadow"), null, "no rim and no drop at rest");
+  assert.equal(CHART_PAINT.pillFace, plastic.declaration(".gz-chart__pill", "background"));
   assert.ok(spatial.includes('finish={glass ? "plastic" : "none"}'), "in plastic the surface wears no finish of a button's");
   assert.ok(spatial.includes("paintChartPillFace(ctx, ctx.canvas.width, ctx.canvas.height, read);"), "the pill paints the face of its own rule first");
   const faced = recorder();
   assert.ok(paintChartPillFace(faced.ctx, 100, 32, theme));
-  assert.deepEqual(faced.calls.filter(([call]) => call === "=fillStyle").at(-1), ["=fillStyle", palette.surfaceTop.toLowerCase()], "in --cz-surface-top");
+  assert.deepEqual(faced.calls.filter(([call]) => call === "=fillStyle").at(-1), ["=fillStyle", palette.surfaceTop.toLowerCase()], "in --gz-surface-top");
   const [facePath] = faced.calls.filter(([call]) => call === "fill").map(([, path]) => path.ops);
-  assert.deepEqual(facePath[0], ["moveTo", 32 / 2, 0], "on a capsule: the corner arc starts half the face's height in, whatever --cz-radius-full says");
+  assert.deepEqual(facePath[0], ["moveTo", 32 / 2, 0], "on a capsule: the corner arc starts half the face's height in, whatever --gz-radius-full says");
   // The painter strokes the band in the soft outline at rest and in the outline while hovered or selected.
   const rest = recorder();
   assert.ok(paintChartPillBorder(rest.ctx, 1, 100, 32, theme, false));
   assert.deepEqual(rest.calls.filter(([call]) => call === "=strokeStyle").at(-1), ["=strokeStyle", palette.outlineSoft.toLowerCase()]);
-  assert.deepEqual(rest.calls.filter(([call]) => call === "=lineWidth").at(-1), ["=lineWidth", 2], "the band is --cz-border-thin wide");
+  assert.deepEqual(rest.calls.filter(([call]) => call === "=lineWidth").at(-1), ["=lineWidth", 2], "the band is --gz-border-thin wide");
   const used = recorder();
   assert.ok(paintChartPillBorder(used.ctx, 1, 100, 32, theme, true));
   assert.deepEqual(used.calls.filter(([call]) => call === "=strokeStyle").at(-1), ["=strokeStyle", palette.outline.toLowerCase()]);
-  // A capsule: the corners clamp to half the face, whatever --cz-radius-full says, and the band runs just inside the border.
+  // A capsule: the corners clamp to half the face, whatever --gz-radius-full says, and the band runs just inside the border.
   const [capsule] = used.calls.filter(([call]) => call === "stroke").map(([, path]) => path.ops);
   assert.equal(capsule[0][0], "moveTo");
   assert.deepEqual(capsule[0][1], 1 + (32 - 2) / 2, "half a border in, then the corner arc of a capsule 30px inside the face");
@@ -478,10 +478,10 @@ test("to assistive technology the plot is an img with its arrow keys, and the pi
 });
 
 test("the plot's svg and its tooltip stand in the well's own frame, where the fit and the rule put them", () => {
-  // .cz-chart__svg fills the plot's padding box and keeps its 560 x 200 viewBox in it (xMidYMid meet): the fit is
-  // chartSvgFit's. The tooltip is absolute in the plot, a --cz-space-2 from its top and right, inside its border.
-  plastic.declares(".cz-chart__svg", "width: 100%", "height: 100%");
-  plastic.declares(".cz-chart__tooltip", "position: absolute", "top: var(--cz-space-2)", "right: var(--cz-space-2)");
+  // .gz-chart__svg fills the plot's padding box and keeps its 560 x 200 viewBox in it (xMidYMid meet): the fit is
+  // chartSvgFit's. The tooltip is absolute in the plot, a --gz-space-2 from its top and right, inside its border.
+  plastic.declares(".gz-chart__svg", "width: 100%", "height: 100%");
+  plastic.declares(".gz-chart__tooltip", "position: absolute", "top: var(--gz-space-2)", "right: var(--gz-space-2)");
   assert.ok(twoDee.includes('preserveAspectRatio="xMidYMid meet"'), "the 2D svg fits its viewBox into the plot, whole");
   // Both are drawn on the well, so both are placed in the well's frame. Placed by the board's — the frame of the
   // surface that holds the well — the plot stood a quarter of the well too high: its top tick hung over the head,
@@ -496,7 +496,7 @@ test("the plot's svg and its tooltip stand in the well's own frame, where the fi
     assert.ok(body.includes("useSpatialFrame()") && body.includes("<group position={frame.place(box)}>"), `${name} is placed in the frame of the surface it is drawn on`);
   }
   assert.ok(spatial.includes("<PlotSvg box={svgBox} paint={plot} unit={unit} />"), "the svg, where its fit stands in the plot box");
-  assert.ok(spatial.includes("x: plotBox.width - plotBorder - plotPad - tooltip.size.width, y: plotBorder + plotPad"), "the tooltip a --cz-space-2 in from the well's top and right");
+  assert.ok(spatial.includes("x: plotBox.width - plotBorder - plotPad - tooltip.size.width, y: plotBorder + plotPad"), "the tooltip a --gz-space-2 in from the well's top and right");
   // The board's own face places the well, and nothing in it.
   const board = part("BoardFace");
   assert.ok(board.includes("position={frame.place(plotBox)}") && !board.includes("frame.place(svgBox)") && !board.includes("SpatialPaint size={{ width: svgBox.width"), "the board's face places the well, and not the svg in it");

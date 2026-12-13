@@ -1,4 +1,4 @@
-// The kit's daily reward calendar (daily-reward-state.ts) held against its rule (.cz-daily in components.css and glass.css),
+// The kit's daily reward calendar (daily-reward-state.ts) held against its rule (.gz-daily in components.css and glass.css),
 // the 2D DailyReward's own source (src/components/ui/daily-reward.tsx: its labels, its fill and its tile states, sliced and run)
 // and the Spatial part that draws it. Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-daily-reward.test.mjs
 import { test } from "node:test";
@@ -42,25 +42,25 @@ test("a day's state and its bigness follow the 2D calendar", () => {
 });
 
 test("the rule's numbers are the stylesheet's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-daily", "padding: 16px", "gap: 14px");
-  plastic.declares(".cz-daily__grid", "gap: 10px");
-  plastic.declares(".cz-daily__tile", "min-height: 108px", "padding: 8px 6px", "gap: 6px");
-  plastic.declares(".cz-daily__tile[data-big]", "--rwd-icon: 52px");
-  plastic.declares(".cz-daily__day", "font-size: 12.5px", "font-weight: 800", "line-height: 1.2");
-  plastic.declares(".cz-daily__title", "font-size: 20px", "font-weight: 800", "line-height: 1.2");
-  plastic.declares(".cz-daily__streak", "padding: 3px 12px 3px 8px", "gap: 6px", "font-size: 14px");
-  plastic.declares(".cz-daily__streak svg", "width: 20px", "height: 20px");
-  plastic.declares(".cz-daily__done", "width: 24px", "height: 24px");
-  plastic.declares(".cz-daily__done svg", "width: 14px", "height: 14px");
-  plastic.declares(".cz-daily__pill", "padding: 1px 12px", "font-size: 12.5px", "font-weight: 800");
-  plastic.declares(".cz-daily__miss", "font-size: 12px", "font-weight: 800");
-  plastic.declares(".cz-daily__status", "font-size: 15px", "font-weight: 800");
-  plastic.declares(".cz-daily__bar", "gap: 10px 14px");
-  plastic.declares(".cz-daily__bar .cz-button", "min-height: 44px");
-  plastic.declares('.cz-daily__tile[data-state="claimed"]', "background: var(--cz-surface-sunken)");
-  plastic.declares('.cz-daily__tile[data-state="missed"]', "border-style: dashed", "background: var(--cz-surface-sunken)");
-  plastic.declares('.cz-daily__tile[data-state="today"]', "box-shadow: 0 3px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--cz-reward) 55%, transparent)");
-  plastic.declares('button.cz-daily__tile[data-state="today"]', `animation: ${local.DAILY_ANIMATION.bounce}`);
+  plastic.declares(".gz-daily", "padding: 16px", "gap: 14px");
+  plastic.declares(".gz-daily__grid", "gap: 10px");
+  plastic.declares(".gz-daily__tile", "min-height: 108px", "padding: 8px 6px", "gap: 6px");
+  plastic.declares(".gz-daily__tile[data-big]", "--rwd-icon: 52px");
+  plastic.declares(".gz-daily__day", "font-size: 12.5px", "font-weight: 800", "line-height: 1.2");
+  plastic.declares(".gz-daily__title", "font-size: 20px", "font-weight: 800", "line-height: 1.2");
+  plastic.declares(".gz-daily__streak", "padding: 3px 12px 3px 8px", "gap: 6px", "font-size: 14px");
+  plastic.declares(".gz-daily__streak svg", "width: 20px", "height: 20px");
+  plastic.declares(".gz-daily__done", "width: 24px", "height: 24px");
+  plastic.declares(".gz-daily__done svg", "width: 14px", "height: 14px");
+  plastic.declares(".gz-daily__pill", "padding: 1px 12px", "font-size: 12.5px", "font-weight: 800");
+  plastic.declares(".gz-daily__miss", "font-size: 12px", "font-weight: 800");
+  plastic.declares(".gz-daily__status", "font-size: 15px", "font-weight: 800");
+  plastic.declares(".gz-daily__bar", "gap: 10px 14px");
+  plastic.declares(".gz-daily__bar .gz-button", "min-height: 44px");
+  plastic.declares('.gz-daily__tile[data-state="claimed"]', "background: var(--gz-surface-sunken)");
+  plastic.declares('.gz-daily__tile[data-state="missed"]', "border-style: dashed", "background: var(--gz-surface-sunken)");
+  plastic.declares('.gz-daily__tile[data-state="today"]', "box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--gz-reward) 55%, transparent)");
+  plastic.declares('button.gz-daily__tile[data-state="today"]', `animation: ${local.DAILY_ANIMATION.bounce}`);
   assert.ok(kitPlays(local.DAILY_ANIMATION.bounce), "the bounce is a shorthand the kit plays");
   assert.deepEqual(
     [local.DAILY_RULE.padding, local.DAILY_RULE.gap, local.DAILY_RULE.gridGap, local.DAILY_RULE.tileMinHeight, local.DAILY_RULE.tilePadY, local.DAILY_RULE.tilePadX, local.DAILY_RULE.tileGap],
@@ -71,10 +71,10 @@ test("the rule's numbers are the stylesheet's, in plastic and under Liquid Glass
 });
 
 test("under Liquid Glass the streak and the claim pill are glass, and a claimed or missed day is a veil", () => {
-  glass.declares(".cz-daily__streak", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-daily__pill", "background: color-mix(in srgb, var(--cz-reward) var(--cz-glass-tint), transparent)");
-  glass.declares('.cz-daily__tile[data-state="claimed"]', "border-color: transparent", "box-shadow: var(--cz-glass-rim)");
-  glass.declares('.cz-daily__tile[data-state="missed"]', "border-color: color-mix(in srgb, var(--cz-outline) 35%, transparent)");
+  glass.declares(".gz-daily__streak", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-daily__pill", "background: color-mix(in srgb, var(--gz-reward) var(--gz-glass-tint), transparent)");
+  glass.declares('.gz-daily__tile[data-state="claimed"]', "border-color: transparent", "box-shadow: var(--gz-glass-rim)");
+  glass.declares('.gz-daily__tile[data-state="missed"]', "border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent)");
 });
 
 test("the arithmetic: the columns, the grid's auto-placement of a two-column day, and the countdown's words", () => {

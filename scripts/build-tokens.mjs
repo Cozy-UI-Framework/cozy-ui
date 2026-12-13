@@ -1,7 +1,7 @@
 // Turns src/tokens/tokens.json into CSS and TypeScript:
 //   src/styles/tokens.css   — base tokens, every palette, shadcn variable bridge (imported by the docs)
-//   public/r/cozy.css       — tokens.css + components.css + glass.css + paper.css in one file (what users copy or install)
-//   src/spatial/tokens.ts   — the same tokens as typed defaults for Cozy Spatial (3D/AR/VR)
+//   public/r/goozz.css       — tokens.css + components.css + glass.css + paper.css in one file (what users copy or install)
+//   src/spatial/tokens.ts   — the same tokens as typed defaults for Goozz Spatial (3D/AR/VR)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,7 @@ import { loadTokens, renderSpatialTokens } from "./tokens.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const tokens = loadTokens();
 const out = [];
-const decl = (name, value, note) => `  --cz-${name}: ${value};${note ? ` /* ${note} */` : ""}`;
+const decl = (name, value, note) => `  --gz-${name}: ${value};${note ? ` /* ${note} */` : ""}`;
 
 const palette = (p, indent = "") =>
   [`${indent}  color-scheme: ${p.scheme};`, ...Object.entries(p.colors).map(([k, v]) => indent + decl(k, v))].join("\n");
@@ -24,12 +24,12 @@ const bridge = {
   destructive: "danger", border: "outline", input: "outline", ring: "ring",
 };
 
-out.push("/* Cozy UI tokens. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */", "");
+out.push("/* Goozz UI tokens. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */", "");
 out.push(":root {");
 for (const [group, entries] of Object.entries(tokens.base)) {
   for (const [name, { value, note }] of Object.entries(entries)) out.push(decl(`${group}-${name}`, value, note));
 }
-out.push("  --radius: var(--cz-radius-md);", "}", "");
+out.push("  --radius: var(--gz-radius-md);", "}", "");
 
 const names = Object.keys(tokens.palettes);
 const dark = names.find((n) => tokens.palettes[n].scheme === "dark");
@@ -39,7 +39,7 @@ if (dark) {
     `/* follow the system dark setting unless a palette or a named/light theme pack is set */`,
     `@media (prefers-color-scheme: dark) {`,
     `  :root:not([data-theme]):not([data-palette]),`,
-    `  :root[data-theme="cozy"]:not([data-palette]) {`,
+    `  :root[data-theme="goozz"]:not([data-palette]) {`,
     palette(tokens.palettes[dark], "  "),
     "  }",
     "}",
@@ -53,18 +53,18 @@ for (const n of names) out.push(`[data-palette="${n}"] {`, palette(tokens.palett
 
 // A nested data-material="plastic" area restores the plastic shading tokens that glass overrides
 // (without overriding named theme packs such as a future data-theme="forge").
-out.push('[data-material="plastic"]:not([data-theme]), [data-material="plastic"][data-theme="cozy"] {');
+out.push('[data-material="plastic"]:not([data-theme]), [data-material="plastic"][data-theme="goozz"] {');
 for (const k of ["plastic", "rim", "bevel", "specular"]) out.push(decl(`shadow-${k}`, tokens.base.shadow[k].value));
 out.push("}", "");
 
 out.push(":root, [data-palette], [data-theme] {");
-for (const [k, v] of Object.entries(bridge)) out.push(`  --${k}: var(--cz-${v});`);
+for (const [k, v] of Object.entries(bridge)) out.push(`  --${k}: var(--gz-${v});`);
 out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
 const components = ["components.css", "glass.css", "paper.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
-writeFileSync(join(root, "public/r/cozy.css"), `${css}\n${components}`);
+writeFileSync(join(root, "public/r/goozz.css"), `${css}\n${components}`);
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));
-console.log(`tokens: ${names.length} palettes -> src/styles/tokens.css, public/r/cozy.css, src/spatial/tokens.ts`);
+console.log(`tokens: ${names.length} palettes -> src/styles/tokens.css, public/r/goozz.css, src/spatial/tokens.ts`);

@@ -32,7 +32,7 @@ export type MapNameStyle = {
   spacing: number;
 };
 
-/** The locked pill an undiscovered region is named with (.cz-map__region-name[data-fog]). */
+/** The locked pill an undiscovered region is named with (.gz-map__region-name[data-fog]). */
 export type MapFogNameStyle = {
   colour: string;
   borderColour: string;
@@ -49,9 +49,9 @@ export type MapBoardPaint = {
   /** The board's inner box — inside the border, the 2D viewport — in canvas px, and its rounded corners. */
   box: { x: number; y: number; w: number; h: number };
   radius: number;
-  /** The water the board shows where nothing else is drawn (--cz-map-water). */
+  /** The water the board shows where nothing else is drawn (--gz-map-water). */
   water: string;
-  /** The background art of .cz-map__bg, once it has loaded: an <img> at object-fit: cover. */
+  /** The background art of .gz-map__bg, once it has loaded: an <img> at object-fit: cover. */
   background: HTMLImageElement | null;
   /** Canvas px per map unit: the zoom the 2D world's --z stands for, one on a board that shows the whole map. */
   unit: number;
@@ -63,7 +63,7 @@ export type MapBoardPaint = {
   paths: readonly MapPathPaint[];
   /** The polygons under clouds, drawn over the regions and the paths, in the 2D component's order. */
   fog: readonly { points: readonly MapPoint[] }[];
-  /** The fog the clouds sit on (--cz-map-fog). */
+  /** The fog the clouds sit on (--gz-map-fog). */
   fogColour: string;
   /** The drop-shadow a route throws before itself, and the stroke and shadow of the fog. */
   pathShadow: BoxShadow;
@@ -109,7 +109,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
   drawRoundedRect(ctx, box.x, box.y, box.w, box.h, radius);
   ctx.clip();
 
-  // .cz-map: background: var(--cz-map-water), and over it the art of .cz-map__bg (an <img>, object-fit: cover).
+  // .gz-map: background: var(--gz-map-water), and over it the art of .gz-map__bg (an <img>, object-fit: cover).
   ctx.fillStyle = board.water;
   ctx.fillRect(box.x, box.y, box.w, box.h);
   if (board.background) {
@@ -118,7 +118,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
     ctx.drawImage(board.background, origin.x + at.x, origin.y + at.y, at.width, at.height);
   }
 
-  // .cz-map__region: fill and stroke of --rc, the outline dashed 8 and 8, 2px on the screen whatever the zoom.
+  // .gz-map__region: fill and stroke of --rc, the outline dashed 8 and 8, 2px on the screen whatever the zoom.
   for (const region of board.regions) {
     tracePolygon(ctx, region.points, origin, unit);
     ctx.fillStyle = region.fill;
@@ -130,14 +130,14 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
     ctx.setLineDash([]);
   }
 
-  // .cz-map__path: --pc at --pw, round at both ends; the dashed route 2px wider and marching — the march is a
+  // .gz-map__path: --pc at --pw, round at both ends; the dashed route 2px wider and marching — the march is a
   // stroke's dash offset, which no pose of the kit carries, so here the dashes stand where the rule starts them.
   for (const path of board.paths) {
     const width = (path.width + (path.dashed ? MAP_BOARD.pathDashWidth : 0)) * k;
     strokePolyline(ctx, path.points, origin, unit, width, path.colour, path.dashed ? MAP_BOARD.pathDash : null, board.pathShadow, k);
   }
 
-  // .cz-map__fog: the tile of clouds over the fog colour, tiled from the map's origin and clipped per tile as an
+  // .gz-map__fog: the tile of clouds over the fog colour, tiled from the map's origin and clipped per tile as an
   // SVG pattern clips it; then the clouds themselves as a 6px stroke, with its own drop-shadow.
   for (const polygon of board.fog) {
     const shadow = board.fogShadow;
@@ -181,14 +181,14 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
     ctx.stroke();
   }
 
-  // .cz-map__region-name: the big haloed names, and the locked pill of an undiscovered region, each centred on
+  // .gz-map__region-name: the big haloed names, and the locked pill of an undiscovered region, each centred on
   // its place, in front of everything the board holds.
   for (const entry of board.names) {
     const style = board.name;
     const centre = { x: box.x + entry.at[0] * unit, y: box.y + entry.at[1] * unit };
     const block = measureTextBlock(entry.text, { size: style.size, weight: style.weight, lineHeight: style.lineHeight }, style.family);
     if (entry.fog) {
-      // .cz-map__region-name[data-fog]: padding 1px 12px in a 2px dashed pill of 99px round, on the clouds.
+      // .gz-map__region-name[data-fog]: padding 1px 12px in a 2px dashed pill of 99px round, on the clouds.
       const fogName = board.fogName;
       const padX = fogName.padX * k;
       const padY = fogName.padY * k;
@@ -200,7 +200,7 @@ export function paintMapBoard(ctx: CanvasRenderingContext2D, k: number, board: M
       ctx.fillStyle = board.sheen ? fogName.glassBackground : fogName.background;
       ctx.fill();
       if (board.sheen) {
-        // glass.css builds --cz-glass-sheen of these two tokens, so the board paints it from them itself.
+        // glass.css builds --gz-glass-sheen of these two tokens, so the board paints it from them itself.
         const white = "#ffffff";
         paintShade(ctx, { stops: [{ at: 0, color: colorWithAlpha(white, board.sheen.alpha) }, { at: board.sheen.fade, color: colorWithAlpha(white, 0) }], angle: 180 }, pill);
       }
@@ -247,7 +247,7 @@ function traceCorners(ctx: CanvasRenderingContext2D, x: number, y: number, w: nu
 
 /** The pin of a marker, whole: its shadow and rings first, then the turned pin with its catchlight, then the alert. */
 export type MapPinPaint = {
-  /** The marker's box (the 30 × 38 of .cz-map__marker) in canvas px; the margin round it is the painter's own. */
+  /** The marker's box (the 30 × 38 of .gz-map__marker) in canvas px; the margin round it is the painter's own. */
   box: { x: number; y: number; w: number; h: number };
   /** --kc, resolved. */
   colour: string;
@@ -257,7 +257,7 @@ export type MapPinPaint = {
   selected: boolean;
   focus: boolean;
   alert: boolean;
-  /** --cz-ring of the keyboard focus, and --cz-danger and --cz-reward of the alert and the selected ring. */
+  /** --gz-ring of the keyboard focus, and --gz-danger and --gz-reward of the alert and the selected ring. */
   ring: string;
   danger: string;
   reward: string;
@@ -280,17 +280,17 @@ export function paintPin(ctx: CanvasRenderingContext2D, pin: MapPinPaint) {
     traceCorners(ctx, -side / 2 - grow, -side / 2 - grow, side + 2 * grow, side + 2 * grow, radii.map((r) => r + grow) as [number, number, number, number]);
     ctx.restore();
   };
-  // box-shadow: -1.5px 2.5px 0 var(--cz-outline) — the turned pin again, where its shadow is thrown.
+  // box-shadow: -1.5px 2.5px 0 var(--gz-outline) — the turned pin again, where its shadow is thrown.
   at(mark.shadow[0] * k, mark.shadow[1] * k);
   ctx.fillStyle = pin.outline;
   ctx.fill();
-  // [data-selected]: 0 0 0 3px var(--cz-reward) round the pin.
+  // [data-selected]: 0 0 0 3px var(--gz-reward) round the pin.
   if (pin.selected) {
     at(0, 0, mark.selectRing * k);
     ctx.fillStyle = pin.reward;
     ctx.fill();
   }
-  // :focus-visible: outline 3px of --cz-ring, 2px out.
+  // :focus-visible: outline 3px of --gz-ring, 2px out.
   if (pin.focus) {
     at(0, 0, (mark.focusOffset + mark.focusRing) * k);
     ctx.fillStyle = pin.ring;
@@ -321,7 +321,7 @@ export function paintPin(ctx: CanvasRenderingContext2D, pin: MapPinPaint) {
   ctx.strokeStyle = pin.outline;
   ctx.stroke();
   ctx.restore();
-  // .cz-map__alert: a disc of --cz-danger on a 2px outline, at right -5px top -5px of the marker's box.
+  // .gz-map__alert: a disc of --gz-danger on a 2px outline, at right -5px top -5px of the marker's box.
   if (pin.alert) {
     const [ax, ay] = mark.alertAt;
     const disc = mark.alert * k;
@@ -347,7 +347,7 @@ export type MapClusterPaint = {
   danger: string;
   alert: boolean;
   scale: number;
-  /** The count the 2D component sets in the pill: 15px, in --cz-text. */
+  /** The count the 2D component sets in the pill: 15px, in --gz-text. */
   count: string;
   countColour: string;
   countSize: number;
@@ -358,12 +358,12 @@ export type MapClusterPaint = {
 export function paintCluster(ctx: CanvasRenderingContext2D, cluster: MapClusterPaint) {
   const mark = MAP_MARK.cluster;
   const k = cluster.scale;
-  // .cz-map__cluster: border-radius: 99px — a capsule, as round as its height once it is taller than that.
+  // .gz-map__cluster: border-radius: 99px — a capsule, as round as its height once it is taller than that.
   const radius = Math.min(cluster.box.h / 2, 99 * k);
   const pill = (grow = 0) => {
     drawRoundedRect(ctx, cluster.box.x - grow, cluster.box.y - grow, cluster.box.w + 2 * grow, cluster.box.h + 2 * grow, radius + grow);
   };
-  // box-shadow: 0 2.5px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--kc) 35%, transparent).
+  // box-shadow: 0 2.5px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--kc) 35%, transparent).
   pill(mark.shadow[1] * k);
   ctx.fillStyle = cluster.outline;
   ctx.fill();
@@ -376,10 +376,10 @@ export function paintCluster(ctx: CanvasRenderingContext2D, cluster: MapClusterP
   ctx.lineWidth = mark.border * k;
   ctx.strokeStyle = cluster.outline;
   ctx.stroke();
-  // The count, centred: 15px in --cz-text (font-variant-numeric: tabular-nums is not a canvas's to set).
+  // The count, centred: 15px in --gz-text (font-variant-numeric: tabular-nums is not a canvas's to set).
   const block = measureTextBlock(cluster.count, { size: cluster.countSize, weight: cluster.countWeight, lineHeight: 1 }, cluster.countFamily);
   paintTextBlock(ctx, block, { size: cluster.countSize, weight: cluster.countWeight, lineHeight: 1 }, cluster.countFamily, cluster.countColour, { x: cluster.box.x + (cluster.box.w - block.width * k) / 2, y: cluster.box.y + (cluster.box.h - block.height * k) / 2 }, "left", k, {});
-  // .cz-map__cluster .cz-map__alert: unturned, at right -3px top -3px.
+  // .gz-map__cluster .gz-map__alert: unturned, at right -3px top -3px.
   if (cluster.alert) {
     const [ax, ay] = mark.alertAt;
     const disc = MAP_MARK.marker.alert * k;
@@ -412,7 +412,7 @@ export function pinLabelBox(
   return { width: block.width + 2 * room, height: style.lineHeight * style.size + 2 * room, block };
 }
 
-/** A pin's label beside it, as .cz-map__label draws it: the halo under the letters, or the pill it rises in on hover. `lineHeight` is a ratio of `size` (mapLabelLineHeight). */
+/** A pin's label beside it, as .gz-map__label draws it: the halo under the letters, or the pill it rises in on hover. `lineHeight` is a ratio of `size` (mapLabelLineHeight). */
 export type MapLabelPaint = {
   box: TextBlock;
   colour: string;
@@ -433,7 +433,7 @@ export function paintLabel(ctx: CanvasRenderingContext2D, label: MapLabelPaint) 
   const pill = label.pill;
   const room = pill ? pill.padX + pill.borderWidth : reach + 1;
   if (pill) {
-    // .cz-map__marker:hover .cz-map__label[data-hidden]: the pill of --cz-surface-top, on its 2px outline.
+    // .gz-map__marker:hover .gz-map__label[data-hidden]: the pill of --gz-surface-top, on its 2px outline.
     const pillBox = { x: room - pill.padX - pill.borderWidth, y: room - pill.borderWidth, w: label.box.width + 2 * pill.padX + 2 * pill.borderWidth, h: label.lineHeight * label.size + 2 * pill.borderWidth };
     const radius = Math.min(pillBox.h / 2, 99 * k);
     drawRoundedRect(ctx, pillBox.x, pillBox.y - pill.shadow.y * k, pillBox.w, pillBox.h, radius);
@@ -486,7 +486,7 @@ export function paintPlayerArrow(ctx: CanvasRenderingContext2D, arrow: MapPlayer
   ctx.stroke();
 }
 
-/** The disc a player icon stands in (.cz-map__player-icon): --cz-reward in a 3px outline. */
+/** The disc a player icon stands in (.gz-map__player-icon): --gz-reward in a 3px outline. */
 export function paintPlayerDisc(ctx: CanvasRenderingContext2D, disc: { reward: string; outline: string; shadow: string; scale: number; side: number; border: number }) {
   const centre = (disc.side * disc.scale) / 2;
   const trace = () => traceDisc(ctx, centre, centre, centre);
@@ -536,7 +536,7 @@ export function paintFlag(ctx: CanvasRenderingContext2D, flag: MapFlagPaint) {
   pennant(flag.fill, flag.stroke);
 }
 
-/** The ring of cz-map-ping (.cz-map__player-ring): a circle of --cz-reward, 3px wide, that the loop swells and fades. */
+/** The ring of gz-map-ping (.gz-map__player-ring): a circle of --gz-reward, 3px wide, that the loop swells and fades. */
 export function paintRing(ctx: CanvasRenderingContext2D, ring: { colour: string; border: number; side: number; scale: number }) {
   const centre = (ring.side * ring.scale) / 2;
   traceDisc(ctx, centre, centre, (ring.side * ring.scale - ring.border * ring.scale) / 2);
@@ -545,7 +545,7 @@ export function paintRing(ctx: CanvasRenderingContext2D, ring: { colour: string;
   ctx.stroke();
 }
 
-/** The chip of --kc a place's icon stands in (.cz-map__panel-icon): its shadow first, then the chip on its 2.5px outline. */
+/** The chip of --kc a place's icon stands in (.gz-map__panel-icon): its shadow first, then the chip on its 2.5px outline. */
 export function paintPanelIcon(ctx: CanvasRenderingContext2D, chip: { box: { x: number; y: number; w: number; h: number }; colour: string; outline: string; scale: number }) {
   const mark = MAP_PANEL;
   const k = chip.scale;
@@ -561,7 +561,7 @@ export function paintPanelIcon(ctx: CanvasRenderingContext2D, chip: { box: { x: 
   ctx.stroke();
 }
 
-/** The close disc of the place panel (.cz-map__panel-close): its 0 2px shadow, the disc of --cz-surface-top on its 2px outline, and the keyboard ring of the rule. */
+/** The close disc of the place panel (.gz-map__panel-close): its 0 2px shadow, the disc of --gz-surface-top on its 2px outline, and the keyboard ring of the rule. */
 export function paintCloseDisc(ctx: CanvasRenderingContext2D, disc: { side: number; border: number; background: string; outline: string; ring: string; focused: boolean; focusRing: number; focusOffset: number; shadow: readonly [number, number]; scale: number }) {
   const k = disc.scale;
   const side = disc.side * k;

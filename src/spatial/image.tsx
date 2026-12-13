@@ -8,7 +8,7 @@ import { SpatialUnlitMaterial } from "./materials";
 import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { canvasSizeFor } from "./units";
 
 export type SpatialImageProps = {
@@ -53,7 +53,7 @@ function load(src: string): Promise<HTMLImageElement> {
     const image = new Image();
     if (src.startsWith("http") || src.startsWith("//")) image.crossOrigin = "anonymous";
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Cozy Spatial: the image "${src}" could not be loaded`));
+    image.onerror = () => reject(new Error(`Goozz Spatial: the image "${src}" could not be loaded`));
     image.src = src;
   }).catch((problem: unknown) => {
     // Not kept: the next piece that asks for it tries again.
@@ -98,7 +98,7 @@ export function useSpatialImage(src: string, onLoad?: () => void, onError?: () =
  * the scene: onError hears of it.
  */
 function SpatialImage({ src, fit = "cover", size, radius = 0, color, filter, fallback, onLoad, onError, unit, z = SPATIAL_PLANE_GAP, renderOrder }: SpatialImageProps) {
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   // Not a number of its own: at 2 it stood under the face of every layer (drawn at 100 and more), and the art of a
   // place was measured in the scene, loaded and whole, under the sheet that was to show it.
   const order = React.useContext(SpatialOrderContext);

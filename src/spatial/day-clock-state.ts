@@ -1,4 +1,4 @@
-// The arithmetic of the kit's day clock (.cz-clock in components.css, glass.css; drawn in 2D by src/components/ui/day-clock.tsx):
+// The arithmetic of the kit's day clock (.gz-clock in components.css, glass.css; drawn in 2D by src/components/ui/day-clock.tsx):
 // the width of the dial (--w, by its size), the sky's shape (5 by 3, the 200 by 120 svg the 2D component draws), the
 // spacing of the readout and its tags, and the pure functions of the 2D file (the time text, the daylight, the sky
 // colours), copied line for line and held to the 2D source by tests/spatial-day-clock.test.mjs.
@@ -26,19 +26,19 @@ export const DAY_CLOCK_LABELS: DayClockSpatialLabels = {
   sunny: "Sunny", cloudy: "Cloudy", rain: "Rain", storm: "Storm", snow: "Snow",
 };
 
-/** `.cz-clock { --w: 240px }`, `[data-size="sm"] { --w: 180px }`, `[data-size="lg"] { --w: 320px }`, in design px. */
+/** `.gz-clock { --w: 240px }`, `[data-size="sm"] { --w: 180px }`, `[data-size="lg"] { --w: 320px }`, in design px. */
 export const DAY_CLOCK_WIDTH: Record<DayClockSpatialSize, number> = { sm: 180, md: 240, lg: 320 };
-/** `.cz-clock__time` font-size in rem (1.9rem; 1.5rem on sm, 2.4rem on lg), and the chip's 1.05rem. */
+/** `.gz-clock__time` font-size in rem (1.9rem; 1.5rem on sm, 2.4rem on lg), and the chip's 1.05rem. */
 export const DAY_CLOCK_TIME_REM: Record<DayClockSpatialSize, number> = { sm: 1.5, md: 1.9, lg: 2.4 };
 /** `aspect-ratio: 5 / 3` of the sky, and the 200 by 120 viewBox of the svg the 2D component draws in it. */
 export const DAY_CLOCK_SKY = { aspectW: 5, aspectH: 3, viewW: 200, viewH: 120 } as const;
 /** The grid's `gap: 10px` between the sky and the readout; the readout's `gap: 4px`; the tags' `gap: 6px`. */
 export const DAY_CLOCK_GAP = { grid: 10, readout: 4, tags: 6, tagLine: 10 } as const;
-/** `.cz-clock__tag`: min-height 30px, padding 2px 10px 2px 5px, a 22px icon, the 0.85rem label. */
+/** `.gz-clock__tag`: min-height 30px, padding 2px 10px 2px 5px, a 22px icon, the 0.85rem label. */
 export const DAY_CLOCK_TAG = { minHeight: 30, padTop: 2, padRight: 10, padBottom: 2, padLeft: 5, icon: 22, gap: 5, fontRem: 0.85 } as const;
-/** `.cz-clock__line` font-size is --cz-font-size-sm; its gap 2px 10px. */
+/** `.gz-clock__line` font-size is --gz-font-size-sm; its gap 2px 10px. */
 export const DAY_CLOCK_LINE = { gapRow: 2, gapCol: 10 } as const;
-/** `.cz-clock__chiptext .cz-clock__day`: 0.75rem. `.cz-clock[data-variant="chip"]` 44px tall, padding 4px 14px 4px 8px, gap 10px. */
+/** `.gz-clock__chiptext .gz-clock__day`: 0.75rem. `.gz-clock[data-variant="chip"]` 44px tall, padding 4px 14px 4px 8px, gap 10px. */
 export const DAY_CLOCK_CHIP = { minHeight: 44, padTop: 4, padRight: 14, padBottom: 4, padLeft: 8, gap: 10, icon: 30, iconSm: 24, iconLg: 38, dayRem: 0.75, timeRem: 1.05, timeRemLg: 1.3 } as const;
 
 /** The 2D `formatTime`, copied: wraps the minutes, and shows 24 hour or 12 hour text with AM and PM. */
@@ -103,7 +103,7 @@ export function daySpoken(
 
 /** The root's font size in design px: the rem of every rule above. */
 export const REM = 16;
-/** `.cz-clock__time` and `.cz-clock__chiptext` font-weight. */
+/** `.gz-clock__time` and `.gz-clock__chiptext` font-weight. */
 export const DAY_CLOCK_WEIGHT = 800;
 
 /** The readout's time text size in design px at the 16px root. */

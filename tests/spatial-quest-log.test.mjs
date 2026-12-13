@@ -1,5 +1,5 @@
 // The kit's quest log (quest-log-state.ts) held against the 2D component (src/components/ui/quest-log.tsx) and the rules it
-// names (.cz-quests* and .cz-qtrack* in components.css). Run: pnpm test
+// names (.gz-quests* and .gz-qtrack* in components.css). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,8 +13,8 @@ const quest = source("../src/components/ui/quest-log.tsx");
 const component = source("../src/spatial/components/spatial-quest-log.tsx");
 
 test("the rules the quest log names are in the stylesheet", () => {
-  plastic.declares(".cz-quests__bar", "border-radius: 99px");
-  plastic.declares(".cz-quests__bar-fill", "background: var(--cz-success)");
+  plastic.declares(".gz-quests__bar", "border-radius: 99px");
+  plastic.declares(".gz-quests__bar-fill", "background: var(--gz-success)");
 });
 
 test("the 2D file's lines this file copies", () => {

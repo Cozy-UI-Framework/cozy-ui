@@ -1,7 +1,7 @@
 import * as React from "react";
-import { SpatialSeparator, SpatialText, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
+import { SpatialSeparator, SpatialText, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
 import { SEPARATOR, SEPARATOR_LENGTH } from "@/spatial/separator-state";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 
 /** The camera: 1.55 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
@@ -14,13 +14,13 @@ const LINE = "A village in the clouds, population 12.";
 const WORDS = ["Fields", "Barn", "Market"];
 
 /**
- * The 2D demo's block (w-full max-w-sm): a title and a line under it a --cz-space-1 apart, the groove a
- * --cz-space-4 under them and above the row, and the row (h-6) of words a --cz-space-4 apart, parted by vertical
+ * The 2D demo's block (w-full max-w-sm): a title and a line under it a --gz-space-1 apart, the groove a
+ * --gz-space-4 under them and above the row, and the row (h-6) of words a --gz-space-4 apart, parted by vertical
  * grooves as tall as itself. A text given only a position is centred on it, so each stands where its measured
  * width puts its left edge on the block's.
  */
 function Block() {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const title = measure(TITLE, "body");
   const line = measure(LINE, "small");
@@ -76,7 +76,7 @@ export default function SpatialSeparatorDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Block />
     </SpatialDemoFrame>
   );

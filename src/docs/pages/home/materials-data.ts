@@ -17,7 +17,7 @@ export type HomeMaterial = {
 
 export const MATERIALS: HomeMaterial[] = [
   { id: "plastic", name: "Original", attr: "plastic", tagline: "Soft plastic: a face, a solid wall and a shadow that sinks when you press.", status: "ready" },
-  { id: "glass", name: "Liquid Glass", attr: "glass", tagline: "Clear capsules and frosted boards that float over colour and swell when pressed.", status: "ready", stageClass: "cz-glass-backdrop" },
+  { id: "glass", name: "Liquid Glass", attr: "glass", tagline: "Clear capsules and frosted boards that float over colour and swell when pressed.", status: "ready", stageClass: "gz-glass-backdrop" },
   { id: "paper", name: "Paper", attr: "paper", tagline: "Coloured pencil on paper: a drawn outline, crayon fills and a clay wall, with an opt-in draw-on animation.", status: "ready", motionChoice: true },
 ];
 

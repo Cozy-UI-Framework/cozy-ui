@@ -1,7 +1,7 @@
 import * as React from "react";
-import { SpatialButton, SpatialInput, SpatialPopover, SpatialText, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
+import { SpatialButton, SpatialInput, SpatialPopover, SpatialText, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
 import { useSpatialFrame } from "@/spatial/surface";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Where the trigger stands on the console, in metres. */
 const TRIGGER = { x: 0, y: 0.56, z: 0.02 };
@@ -12,13 +12,13 @@ const TRIGGER = { x: 0, y: 0.56, z: 0.02 };
  */
 function PlotRows() {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const width = frame.width;
   const title = measure("Plot size", "body");
   const line = measure("Bigger plots take longer to till.", "small", width);
-  // The 2D demo's grid: a --cz-space-1 between the title and its line, a --cz-space-3 between the blocks.
+  // The 2D demo's grid: a --gz-space-1 between the title and its line, a --gz-space-3 between the blocks.
   const gridY = title.height + tokens.space["1"] + line.height + tokens.space["3"];
   // grid-cols-[5rem_1fr]: the caption 80px, the field the width left to it, on rows a grid gap apart.
   const caption = 80;
@@ -57,7 +57,7 @@ export default function SpatialPopoverDemo() {
       target={[0, 0.14, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The 2D demo's board, on the 2D demo's trigger (an outline button) that opens and closes it: under it, centred, with its arrow. */}
       <SpatialPopover
         trigger={<SpatialButton id="demo-popover-trigger" label="Plot size" variant="outline" width={0.42} position={[TRIGGER.x, TRIGGER.y, TRIGGER.z]} />}

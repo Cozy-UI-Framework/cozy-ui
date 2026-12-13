@@ -1,5 +1,5 @@
 "use client";
-/* Paper for Cozy Spatial (3D): a re-skin of every Spatial surface as coloured pencil on paper, in 3D, VR and AR.
+/* Paper for Goozz Spatial (3D): a re-skin of every Spatial surface as coloured pencil on paper, in 3D, VR and AR.
    Spatial only knows "plastic" | "glass" | "paper": it draws plastic under paper, and this wrapper re-skins the lit meshes
    (and Spatial's painted faces) with the same Paper and Pencil as the 2D painter (src/paper/grain.ts):
    - one seamless wax tile (how much pencil sits on each spot of the sheet), drawn once;
@@ -20,7 +20,7 @@ import type { PaperMotion, RGB } from "./types";
 import { land, lineColor, pieceStart, resolveStyle } from "./spatial-paper-math";
 import { bakeTextMask, MASK_FAR_MAX } from "./spatial-paper-mask";
 import { prefersReducedMotion } from "../spatial/material";
-import { useCozySpatialColors } from "../spatial/theme";
+import { useGoozzSpatialColors } from "../spatial/theme";
 import { SPATIAL_TOKEN_DEFAULTS } from "../spatial/tokens";
 
 /** A three.js material the wrapper re-skins: its userData, shader hooks and uniforms are read by name. */
@@ -47,7 +47,7 @@ export type SpatialPaperProps = {
   ink?: number;
   /** options of the wax tile (paintWaxTile) */
   tile?: object;
-  /** the secondary colour a pale surface takes; a CSS colour, default --cz-secondary */
+  /** the secondary colour a pale surface takes; a CSS colour, default --gz-secondary */
   tint?: string;
   tintAmount?: number;
   /** how a piece is drawn in when it first appears: "none" (default, drawn at once), "draw" or "cartoon" (true = cartoon, false = none) */
@@ -59,7 +59,7 @@ export type SpatialPaperProps = {
   progress?: number;
   /** "full" (default) or "fast": no text detection on painted faces and one planar tile sample, for weak GPUs */
   quality?: PaperQuality;
-  /** re-skin on or off; default: on when the material is paper (useCozySpatialColors().isPaper) */
+  /** re-skin on or off; default: on when the material is paper (useGoozzSpatialColors().isPaper) */
   active?: boolean;
   children?: React.ReactNode;
 };
@@ -141,7 +141,7 @@ const paperLinear: THREE.Color = new THREE.Color().setRGB(PAPER[0] / 255, PAPER[
  *  Spatial"s painted faces (unlit planes with a canvas texture: panel face, button face, labels): the flat colour areas become
  *  pencil on paper, while text and icons are kept crisp: a texel that stands out from its blurred surroundings is left as is. */
 export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.6, ink = 1, box = null, tint = null, tintAmount = 0.35, outline = null, quality = "full" }: PaperifyOptions = {}): boolean {
-  if (!m || m.userData.cozyPaper || m.isMeshPhysicalMaterial) return false;
+  if (!m || m.userData.goozzPaper || m.isMeshPhysicalMaterial) return false;
   const lit = m.isMeshStandardMaterial && !m.map && !m.transparent, painted = m.isMeshBasicMaterial && m.map && m.opacity > 0.5;
   if (!lit && !painted) return false;
   if (lit) { m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0.3; }
@@ -160,7 +160,7 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
           vec3 w = pow(abs(normalize(vPPnrm)), vec3(4.0)); w /= (w.x + w.y + w.z);
           vec3 p = vPPpos / ppScale;
           // the outline is drawn with its own, darker pencil (as in 2D): Spatial paints every outline (the band a piece stands on,
-          // the border on its face) in --cz-outline, which Paper keeps soft for cards; on a piece it would read as a pale ring
+          // the border on its face) in --gz-outline, which Paper keeps soft for cards; on a piece it would read as a pale ring
           float ppLine = 1.0 - smoothstep(0.04, 0.09, length(ppS(diffuseColor.rgb) - ppOutS)); diffuseColor.rgb = mix(diffuseColor.rgb, ppLineL, ppLine);
           ${painted ? `vec4 tz = texture2D(ppMap, p.xy + ppOff);                   // a painted face is flat (normal +z): one tap, same as the blend
           float wax = tz.r, clk = tz.g;` : quality === "fast" ? `vec3 wa = abs(normalize(vPPnrm));                        // fast: the tile from the dominant axis only
@@ -227,11 +227,11 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
     // so a bevel turned to the light shows no bright rim
     if (lit) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight = min(outgoingLight, diffuseColor.rgb * ppLitMax);\n#include <opaque_fragment>");
   };
-  m.customProgramCacheKey = () => (lit ? "cozyPaperLit" : "cozyPaperPainted") + (quality === "fast" ? "Fast" : "");
+  m.customProgramCacheKey = () => (lit ? "goozzPaperLit" : "goozzPaperPainted") + (quality === "fast" ? "Fast" : "");
   if (search) m.onBeforeRender = () => {   // Spatial repaints its canvases (hover, press, live values): bake the mask again, before the draw
     const e = maskFor(m.map); if (uniforms.ppMask.value !== e.mask) { uniforms.ppMask.value = e.mask; uniforms.ppNear.value = e.near; }
   };
-  m.userData.cozyPaper = true; m.userData.ppU = uniforms; m.needsUpdate = true; return true;
+  m.userData.goozzPaper = true; m.userData.ppU = uniforms; m.needsUpdate = true; return true;
 }
 
 
@@ -263,12 +263,12 @@ function lineLinear(outline: RGB | null): THREE.Vector3 {
 /** motion: each piece is drawn in front of you when it first appears (not when Spatial swaps its material on hover/press).
  *  Containers first, what sits on them after (by depth under <SpatialPaper>), left to right; duration in seconds. */
 export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "none", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPaperProps) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const active = activeProp ?? Boolean(colors.isPaper);
   const live = React.useRef<LiveDraw[]>([]);
-  const tone = React.useMemo(() => (tint ? parseCss(tint) : cssColor("--cz-secondary")), [tint, colors]);
+  const tone = React.useMemo(() => (tint ? parseCss(tint) : cssColor("--gz-secondary")), [tint, colors]);
   // read again when the palette changes (the colours Spatial resolves change with it)
-  const outline = React.useMemo(() => cssColor("--cz-outline"), [colors]);
+  const outline = React.useMemo(() => cssColor("--gz-outline"), [colors]);
   const group = React.useRef<THREE.Group>(null);
   const pieces = React.useRef(new WeakMap<THREE.Object3D, Piece>());
   const landing = React.useRef(new WeakSet<THREE.Object3D>());
@@ -303,7 +303,7 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
       if (!(o as THREE.Mesh).isMesh) return;
       const mesh = o as THREE.Mesh;
       materialsOf(o).forEach((m) => {
-        if (!m || m.userData.cozyPaper) return;
+        if (!m || m.userData.goozzPaper) return;
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
         if (!paperifyMaterial(m, wax, { scale, ink, box: mesh.geometry.boundingBox, tint: tone, tintAmount, outline, quality })) return;
         const u = m.userData.ppU as Uniforms;

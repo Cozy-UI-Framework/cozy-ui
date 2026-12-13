@@ -46,20 +46,20 @@ function rewardText<T>(r: RevealReward<T>, rarities?: Record<string, RarityConfi
 
 function Chest() {
   return (
-    <svg className="cz-reward__chest" viewBox="0 0 140 120" aria-hidden>
+    <svg className="gz-reward__chest" viewBox="0 0 140 120" aria-hidden>
       <ellipse cx="70" cy="110" rx="52" ry="7" fill="rgb(0 0 0 / 0.2)" />
       {/* back of the open chest and the glow inside */}
-      <ellipse className="cz-reward__chest-glow" cx="70" cy="56" rx="46" ry="15" fill="var(--cz-reward)" />
-      <rect x="22" y="58" width="96" height="48" rx="9" fill="#a8683a" stroke="var(--cz-outline)" strokeWidth="4" />
-      <path d="M26 78h88" stroke="var(--cz-outline)" strokeWidth="3" opacity="0.35" />
-      <rect x="22" y="58" width="96" height="14" rx="6" fill="#c98750" stroke="var(--cz-outline)" strokeWidth="4" />
-      <rect x="58" y="62" width="24" height="26" rx="6" fill="var(--cz-reward)" stroke="var(--cz-outline)" strokeWidth="4" />
-      <circle cx="70" cy="74" r="4" fill="var(--cz-outline)" />
+      <ellipse className="gz-reward__chest-glow" cx="70" cy="56" rx="46" ry="15" fill="var(--gz-reward)" />
+      <rect x="22" y="58" width="96" height="48" rx="9" fill="#a8683a" stroke="var(--gz-outline)" strokeWidth="4" />
+      <path d="M26 78h88" stroke="var(--gz-outline)" strokeWidth="3" opacity="0.35" />
+      <rect x="22" y="58" width="96" height="14" rx="6" fill="#c98750" stroke="var(--gz-outline)" strokeWidth="4" />
+      <rect x="58" y="62" width="24" height="26" rx="6" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="4" />
+      <circle cx="70" cy="74" r="4" fill="var(--gz-outline)" />
       {/* lid, hinged at the back */}
-      <g className="cz-reward__lid">
-        <path d="M22 58V42a48 26 0 0 1 96 0v16z" fill="#c98750" stroke="var(--cz-outline)" strokeWidth="4" strokeLinejoin="round" />
+      <g className="gz-reward__lid">
+        <path d="M22 58V42a48 26 0 0 1 96 0v16z" fill="#c98750" stroke="var(--gz-outline)" strokeWidth="4" strokeLinejoin="round" />
         <path d="M30 40a42 20 0 0 1 80 0" fill="none" stroke="rgb(255 255 255 / 0.4)" strokeWidth="4" strokeLinecap="round" />
-        <rect x="58" y="50" width="24" height="12" rx="4" fill="var(--cz-reward)" stroke="var(--cz-outline)" strokeWidth="4" />
+        <rect x="58" y="50" width="24" height="12" rx="4" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="4" />
       </g>
     </svg>
   );
@@ -68,17 +68,17 @@ function Chest() {
 function Star({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z" fill="var(--cz-reward)" stroke="var(--cz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function LevelUp({ level }: { level?: React.ReactNode }) {
   return (
-    <div className="cz-reward__badge" aria-hidden>
-      <Star className="cz-reward__badge-star" />
-      {level != null ? <span className="cz-reward__badge-level">{level}</span> : (
-        <svg className="cz-reward__badge-arrow" viewBox="0 0 24 24"><path d="M12 5l7 8h-4.5v6h-5v-6H5z" fill="var(--cz-outline)" /></svg>
+    <div className="gz-reward__badge" aria-hidden>
+      <Star className="gz-reward__badge-star" />
+      {level != null ? <span className="gz-reward__badge-level">{level}</span> : (
+        <svg className="gz-reward__badge-arrow" viewBox="0 0 24 24"><path d="M12 5l7 8h-4.5v6h-5v-6H5z" fill="var(--gz-outline)" /></svg>
       )}
     </div>
   );
@@ -130,51 +130,51 @@ function RewardReveal<T = unknown>({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
-        <DialogOverlay className="cz-reward__overlay" />
+        <DialogOverlay className="gz-reward__overlay" />
         <DialogPrimitive.Content
           data-slot="reward-reveal"
           data-variant={variant}
           tabIndex={-1}
-          className={cn("cz-dialog cz-reward", className)}
+          className={cn("gz-dialog gz-reward", className)}
           style={{ "--stagger": `${stagger}ms` } as React.CSSProperties}
           onOpenAutoFocus={(e) => { e.preventDefault(); claimRef.current?.focus({ preventScroll: true }); }}
         >
-          <div className="cz-reward__hero" aria-hidden>
-            <div className="cz-reward__rays" />
-            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="cz-reward__bigstar" />)}
-            <Star className="cz-reward__spark cz-reward__spark--a" />
-            <Star className="cz-reward__spark cz-reward__spark--b" />
-            <Star className="cz-reward__spark cz-reward__spark--c" />
+          <div className="gz-reward__hero" aria-hidden>
+            <div className="gz-reward__rays" />
+            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" />)}
+            <Star className="gz-reward__spark gz-reward__spark--a" />
+            <Star className="gz-reward__spark gz-reward__spark--b" />
+            <Star className="gz-reward__spark gz-reward__spark--c" />
           </div>
-          <div className="cz-reward__head">
-            <DialogTitle className="cz-reward__title">{title}</DialogTitle>
-            {subtitle != null ? <DialogDescription className="cz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="cz-sr-only">{summary}</DialogDescription>}
+          <div className="gz-reward__head">
+            <DialogTitle className="gz-reward__title">{title}</DialogTitle>
+            {subtitle != null ? <DialogDescription className="gz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="gz-sr-only">{summary}</DialogDescription>}
           </div>
-          <ul className="cz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
+          <ul className="gz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
             {rewards.map((r, i) => (
               <li
                 key={r.id}
-                className="cz-reward__item"
+                className="gz-reward__item"
                 data-rarity={r.rarity}
                 style={{ ...rarityStyle(r.rarity, rarities), "--i": i } as React.CSSProperties}
               >
-                <span className="cz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
-                {r.amount != null && r.amount > 1 && <span className="cz-reward__amount" aria-hidden>×{r.amount}</span>}
-                <span className="cz-reward__name">{r.name}</span>
-                {r.rarity && <span className="cz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
+                <span className="gz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
+                {r.amount != null && r.amount > 1 && <span className="gz-reward__amount" aria-hidden>×{r.amount}</span>}
+                <span className="gz-reward__name">{r.name}</span>
+                {r.rarity && <span className="gz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
               </li>
             ))}
           </ul>
-          <p className="cz-sr-only" role="status">{said}</p>
-          <div className="cz-reward__actions">
-            <Button ref={claimRef} size="lg" variant="reward" className="cz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
+          <p className="gz-sr-only" role="status">{said}</p>
+          <div className="gz-reward__actions">
+            <Button ref={claimRef} size="lg" variant="reward" className="gz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
             {secondaryAction && (
               <Button size="lg" variant="secondary" disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</Button>
             )}
           </div>
           {showCloseButton && (
             <DialogPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="cz-dialog__close" aria-label="Close">
+              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
                 <CloseGlyph />
               </Button>
             </DialogPrimitive.Close>

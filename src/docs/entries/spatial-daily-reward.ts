@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-daily-reward",
   section: "Game kit",
   order: 52,
-  short: "3D Cozy daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
+  short: "3D Goozz daily reward calendar: a row of days, each claimed, today, missed or upcoming, with a streak and a countdown to the next reward.",
   card: {
     what: "The kit's login calendar in depth: its days as tiles, today's reward ready to claim, the streak, and the countdown to the next one.",
     props: "days, claimedDays, currentDay, streak, canClaim, nextClaimAt, onClaim",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy daily reward calendar, the .cz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.",
+    "3D Goozz daily reward calendar, the .gz-daily of the kit with real depth: a row of days, each a tile showing its reward (a currency as a chip, an item as its icon) and its state: claimed with a check, today raised and ready to claim with a Claim button, missed, or upcoming. The header has the streak; under the calendar, the status or a live countdown to the next reward. The game owns the clock and the claim rules: onClaim is told the day, and you mark it claimed.",
   examples: [
     {
       id: "spatial-daily-reward-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 2], fov: 38 }}>
@@ -55,7 +55,7 @@ import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@0xtrou/
     { name: "position / rotation / scale", type: "[x, y, z] / [x, y, z] / number", default: "[0, 0, 0] / [0, 0, 0] / 1", description: "Where the calendar's centre stands, in metres, how it is turned, and its scale." },
   ],
   notes: [
-    "Built from the numbers of the 2D `.cz-daily`: the panel's padding and gap, the grid's gap and the tile's minimum height (108 px, 132 px in a wide calendar, the container query's one row), the day, title, streak, status and pill sizes, all held in `daily-reward-state.ts` and the stylesheet by the test.",
+    "Built from the numbers of the 2D `.gz-daily`: the panel's padding and gap, the grid's gap and the tile's minimum height (108 px, 132 px in a wide calendar, the container query's one row), the day, title, streak, status and pill sizes, all held in `daily-reward-state.ts` and the stylesheet by the test.",
     "The grid places its days as CSS grid auto-placement does: a big day spans two columns, and a span that does not fit the row starts the next one. A wide calendar is one row of every slot; a narrow one is four columns.",
     "The reward of a day is the kit's reward chip (layout \"stack\"); a node the app gives is drawn as an icon at 36 px, or 52 px on a big day.",
     "Not carried yet: the flame of the streak (the 2D flame is a drawn icon the kit does not yet carry), the dashed border of a missed day, the bounce of today's tile (the kit's animation is not played on the tile), and the day's tint of the glass tile: a day is a flat tone of the kit (reward for today, sunken for claimed and missed, surface for the rest).",

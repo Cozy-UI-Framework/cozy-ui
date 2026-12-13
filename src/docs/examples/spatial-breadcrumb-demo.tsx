@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialBreadcrumb } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The trail the demo walks, root last when the user walks back up it. */
 const TRAIL = [
@@ -47,7 +47,7 @@ export default function SpatialBreadcrumbDemo() {
       target={[0, 0.42, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Trails onWalk={setWhere} />
     </SpatialDemoFrame>
   );

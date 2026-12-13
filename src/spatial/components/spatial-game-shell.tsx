@@ -1,4 +1,4 @@
-// The kit's game shell with real depth (.cz-gameshell in components.css, drawn in 2D by src/components/ui/game-shell.tsx):
+// The kit's game shell with real depth (.gz-gameshell in components.css, drawn in 2D by src/components/ui/game-shell.tsx):
 // the playable stage, a HUD over it, side panels that slide in from an edge, and a centred overlay that bounces in over a
 // dimmed stage. Every panel and the overlay is a SpatialLayer (a sheet and a dialog: their faces, their place, their
 // motion and their scrim are the layer's, from the rule); the stage is a mirror region; the layer stack, Escape and the
@@ -8,10 +8,10 @@
 // the `panels` and `overlay` props, and the HUD as the `hud` prop: a floating board has to be declared where it is drawn.
 import * as React from "react";
 import { useThree } from "@react-three/fiber";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialGroup } from "../input";
 import { SpatialLayer } from "../layer";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialBoardBody, SpatialBoardClose } from "./spatial-dialog";
 import {
   GAME_SHELL,
@@ -29,7 +29,7 @@ import {
  * The close control of a panel or an overlay: the board's own close, labelled as a control of the shell so a pointer can
  * find it by its name (the board's close has no label prop of its own). The label is not forwarded to the board's close.
  */
-function ShellClose({ id, label, finish, onPress, material }: { id: string; label: string; finish: "sheet" | "dialog"; onPress: () => void; material?: CozySpatialMaterial }) {
+function ShellClose({ id, label, finish, onPress, material }: { id: string; label: string; finish: "sheet" | "dialog"; onPress: () => void; material?: GoozzSpatialMaterial }) {
   return <SpatialBoardClose id={`${id}-close-${label.toLowerCase()}`} finish={finish} onPress={onPress} material={material} />;
 }
 
@@ -39,7 +39,7 @@ export type SpatialGameShellPanel = {
   id: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Heading of the panel (.cz-gameshell__panel-title). It names the panel for a screen reader. */
+  /** Heading of the panel (.gz-gameshell__panel-title). It names the panel for a screen reader. */
   title: string;
   description?: string;
   /** The side it slides from on a wide view. Default "right". */
@@ -90,14 +90,14 @@ export type SpatialGameShellProps = {
   onLayersChange?: (layers: readonly ShellLayer[]) => void;
   /** Localised UI strings. `stageLabel` names the stage; `close` is not carried yet (the close control is the board's own). */
   labels?: Partial<GameShellLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
 };
 
 /**
- * 3D Cozy game shell: the playable stage with a HUD over it, side panels that slide in and an overlay that bounces in
+ * 3D Goozz game shell: the playable stage with a HUD over it, side panels that slide in and an overlay that bounces in
  * over a dimmed stage. Press a panel's close control, Escape (the top layer closes, and a layer that keeps Escape holds
  * it), or a press outside a dismissible layer: each one closes what it stands on.
  */
@@ -120,7 +120,7 @@ function SpatialGameShell({
   const groupId = id ?? `spatial-game-shell-${React.useId()}`;
   const viewWidth = useThree((state) => state.size.width);
   const isMobile = viewWidth < mobileBreakpoint;
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const stage = useSpatialGroup(`${groupId}-stage`, labels.stageLabel, "region");
 
   // The layers that are open, in the order they were opened (the 2D shell's stack), and what each one is.

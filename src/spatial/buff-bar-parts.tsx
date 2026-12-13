@@ -1,4 +1,4 @@
-// What stands on one chip of the buff bar (.cz-buffs__buff and its parts, spatial-buff-bar.tsx): the round face with its
+// What stands on one chip of the buff bar (.gz-buffs__buff and its parts, spatial-buff-bar.tsx): the round face with its
 // countdown ring, the icon at 64% or the first letter of the name, and the pills that hang off it: the time under it, the
 // count at its top right, the debuff's minus at its top left. Every length is the rule's, read once in buff-bar-state.ts.
 import * as React from "react";
@@ -6,18 +6,18 @@ import { cssColorText } from "./css";
 import { BUFF_RING, BUFF_RULE, BUFF_TONE, REM, pillSize, type BuffKind } from "./buff-bar-state";
 import { SpatialIcon } from "./icon";
 import { SpatialImage } from "./image";
-import type { CozySpatialMaterial, SpatialTone } from "./material";
+import type { GoozzSpatialMaterial, SpatialTone } from "./material";
 import { paintRing } from "./ring-paint";
 import { SpatialSurface, useSpatialFrame, type SpatialBox, type SpatialSurfaceHandlers } from "./surface";
 import { SpatialText, useSpatialMeasure } from "./text";
 import type { SpatialTextStyle } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 
 type PillSpec = { minEm: number; padX: number; border: number; rem: number; weight: number; lineHeight: number };
 
 /** A pill hung on the chip: a surface of its own at `box`'s anchor, as wide as its text. `anchor` gives its left edge and top from its measured size. */
-function Pill({ text, spec, tone, anchor, fixed, material }: { text: string; spec: PillSpec; tone: SpatialTone; anchor: (size: { width: number; height: number }) => { x: number; y: number }; /** A pill of a size the rule gives (the minus mark is 16px round). */ fixed?: { width: number; height: number }; material?: CozySpatialMaterial }) {
-  const { tokens, px } = useCozySpatialTheme(material);
+function Pill({ text, spec, tone, anchor, fixed, material }: { text: string; spec: PillSpec; tone: SpatialTone; anchor: (size: { width: number; height: number }) => { x: number; y: number }; /** A pill of a size the rule gives (the minus mark is 16px round). */ fixed?: { width: number; height: number }; material?: GoozzSpatialMaterial }) {
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const measure = useSpatialMeasure();
   const style: SpatialTextStyle = { size: spec.rem * REM, weight: spec.weight, lineHeight: spec.lineHeight };
@@ -52,12 +52,12 @@ export type BuffFaceProps = {
   phase?: "rest" | "hovered" | "pressed";
   focused?: boolean;
   handlers?: SpatialSurfaceHandlers;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** The chip: a round block on its 3px drop, which rises when hovered and sinks when pressed (the rule's :hover and :active). */
 export function BuffFace({ side, kind, fraction, permanent, icon, letter, stacks, time, chip, phase = "rest", focused = false, handlers, material }: BuffFaceProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const border = tokens.border.thin;
   const r = BUFF_RULE;
@@ -67,7 +67,7 @@ export function BuffFace({ side, kind, fraction, permanent, icon, letter, stacks
       if (chip !== undefined) return;
       const read1 = (words: string) => {
         const colour = cssColorText(words, read);
-        if (!colour) throw new Error(`Cozy Spatial: "${words}" cannot be read as a colour of a buff`);
+        if (!colour) throw new Error(`Goozz Spatial: "${words}" cannot be read as a colour of a buff`);
         return colour;
       };
       if (debuff) {
@@ -84,7 +84,7 @@ export function BuffFace({ side, kind, fraction, permanent, icon, letter, stacks
         dash: permanent ? BUFF_RING.permanentDash : undefined,
         fraction,
         track: read1(r.trackWords),
-        arc: read1(`var(--cz-${BUFF_TONE[kind]})`),
+        arc: read1(`var(--gz-${BUFF_TONE[kind]})`),
       });
       ctx.restore();
     },

@@ -1,4 +1,4 @@
-// The arithmetic of the kit's popover (src/components/ui/popover.tsx, on Radix, drawn by .cz-popover): when
+// The arithmetic of the kit's popover (src/components/ui/popover.tsx, on Radix, drawn by .gz-popover): when
 // the board opens and when it closes. Pure state, as tooltip-state.ts and dialog-state.ts: SpatialPopover
 // reads it, and the tests hold it against the 2D component and the rule.
 // Dependency-free: the PR workflow runs the tests without node_modules.

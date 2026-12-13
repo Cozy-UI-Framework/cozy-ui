@@ -1,4 +1,4 @@
-// The kit's order board (.cz-orders in components.css, its Liquid Glass half in glass.css, drawn in 2D by OrderBoard in
+// The kit's order board (.gz-orders in components.css, its Liquid Glass half in glass.css, drawn in 2D by OrderBoard in
 // src/components/ui/order-board.tsx): what an order is, the status and urgency the 2D board derives from the clock, the
 // labels it reads, the rule's own words and lengths, and the arithmetic of its notes (columns, rows, heights). The 2D
 // helpers are copied here, because the foundation cannot import a module that loads React: tests/spatial-order-board.test.mjs
@@ -114,59 +114,59 @@ export function isShort(item: OrderItemLike, have: Record<string, number>): bool
   return (have[item.id] ?? 0) < item.qty;
 }
 
-/** The rule's own numbers, as .cz-orders writes them (px unless it says em or a token). */
+/** The rule's own numbers, as .gz-orders writes them (px unless it says em or a token). */
 export const ORDER_RULE = {
-  /** .cz-orders__grid: gap 22px 16px, padding 10px 4px 4px. */
+  /** .gz-orders__grid: gap 22px 16px, padding 10px 4px 4px. */
   gapY: 22,
   gapX: 16,
   padTop: 10,
   padX: 4,
   padBottom: 4,
-  /** .cz-orders: gap var(--cz-space-3). */
+  /** .gz-orders: gap var(--gz-space-3). */
   headGap: 12,
-  /** .cz-orders__note: gap var(--cz-space-2), padding var(--cz-space-4) var(--cz-space-3) var(--cz-space-3), margin-bottom 4px, a 0 4px 0 drop. */
+  /** .gz-orders__note: gap var(--gz-space-2), padding var(--gz-space-4) var(--gz-space-3) var(--gz-space-3), margin-bottom 4px, a 0 4px 0 drop. */
   noteGap: 8,
   notePadTop: 16,
   notePadX: 12,
   notePadBottom: 12,
   noteMarginBottom: 4,
   noteDrop: 4,
-  /** .cz-orders__pin: 16px, top -9px, centred on the note's top edge. */
+  /** .gz-orders__pin: 16px, top -9px, centred on the note's top edge. */
   pin: 16,
   pinTop: -9,
-  /** .cz-orders__discard: 44px at the top right; its glyph 16px. */
+  /** .gz-orders__discard: 44px at the top right; its glyph 16px. */
   discard: 44,
   discardGlyph: 16,
-  /** .cz-orders__who: gap var(--cz-space-2), padding-right 36px; its portrait 44px; the text gap 2px. */
+  /** .gz-orders__who: gap var(--gz-space-2), padding-right 36px; its portrait 44px; the text gap 2px. */
   whoGap: 8,
   whoPadRight: 36,
   portrait: 44,
   whoTextGap: 2,
-  /** .cz-orders__items: gap 6px; .cz-orders__slot 44px beside the name. */
+  /** .gz-orders__items: gap 6px; .gz-orders__slot 44px beside the name. */
   itemsGap: 6,
   slot: 44,
   itemGap: 8,
-  /** .cz-orders__reward: padding-top var(--cz-space-2), border-top 2px dashed; gap 4px var(--cz-space-3). */
+  /** .gz-orders__reward: padding-top var(--gz-space-2), border-top 2px dashed; gap 4px var(--gz-space-3). */
   rewardPadTop: 8,
   rewardBorder: 2,
   rewardGapY: 4,
   rewardGapX: 12,
-  /** .cz-orders__prize-icon: 20px; .cz-orders__prizes gap 4px 10px; .cz-orders__prize gap 4px. */
+  /** .gz-orders__prize-icon: 20px; .gz-orders__prizes gap 4px 10px; .gz-orders__prize gap 4px. */
   prizeIcon: 20,
   prizesGapY: 4,
   prizesGapX: 10,
   prizeGap: 4,
-  /** .cz-orders__deliver: width 100%, min-height 44px. */
+  /** .gz-orders__deliver: width 100%, min-height 44px. */
   deliverMinHeight: 44,
-  /** .cz-orders__stamp > span: padding 4px 18px, border 4px, rotate -10deg. */
+  /** .gz-orders__stamp > span: padding 4px 18px, border 4px, rotate -10deg. */
   stampPadY: 4,
   stampPadX: 18,
   stampBorder: 4,
   stampRotate: -10,
-  /** .cz-orders__refresh: padding 4px 12px, a pill. */
+  /** .gz-orders__refresh: padding 4px 12px, a pill. */
   refreshPadY: 4,
   refreshPadX: 12,
-  /** The type, in px: .cz-orders__title font-size lg (20); the customer's name at the body size (16); the time and the
+  /** The type, in px: .gz-orders__title font-size lg (20); the customer's name at the body size (16); the time and the
    * label, font-size xs (12); the item name and count, the prize, the refresh chip, font-size sm (14); the stamp, font-size xl (24).
    * Every line is at 1.2. */
   titleFontPx: 20,
@@ -186,36 +186,36 @@ export const ORDER_RULE = {
   itemRowGap: 6,
 } as const;
 
-/** The words the note paints with: the gradient over the note's own tint of --cz-reward, and the drop it throws. */
+/** The words the note paints with: the gradient over the note's own tint of --gz-reward, and the drop it throws. */
 export const ORDER_PAINT = {
-  /** .cz-orders__note: background var(--cz-shadow-plastic), then the gradient. */
-  note: "var(--cz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface-top)), color-mix(in srgb, var(--cz-reward) 6%, var(--cz-surface)))",
-  /** .cz-orders__note[data-status="delivered"|"expired"]: background var(--cz-surface-sunken). */
-  closed: "var(--cz-surface-sunken)",
-  /** .cz-orders__note: box-shadow inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline). */
-  noteShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)",
+  /** .gz-orders__note: background var(--gz-shadow-plastic), then the gradient. */
+  note: "var(--gz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--gz-reward) 16%, var(--gz-surface-top)), color-mix(in srgb, var(--gz-reward) 6%, var(--gz-surface)))",
+  /** .gz-orders__note[data-status="delivered"|"expired"]: background var(--gz-surface-sunken). */
+  closed: "var(--gz-surface-sunken)",
+  /** .gz-orders__note: box-shadow inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline). */
+  noteShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)",
   /** The light inside the top edge of a note: the inset of noteShadow, painted over the note's background. */
   noteLight: "inset 0 3px 0 rgb(255 255 255 / 0.4)",
-  /** .cz-orders__reward: border-top 2px dashed color-mix(in srgb, var(--cz-text-muted) 45%, transparent). */
-  dashed: "color-mix(in srgb, var(--cz-text-muted) 45%, transparent)",
-  /** .cz-orders__note[data-ready]: the border turns toward success. */
-  ready: "color-mix(in srgb, var(--cz-success) 70%, var(--cz-outline))",
-  /** .cz-orders__stamp > span: the border and ink of a delivered stamp; an expired one is danger. */
-  stampBorder: "var(--cz-success)",
-  stampInk: "color-mix(in srgb, var(--cz-success) 55%, var(--cz-text))",
-  expiredBorder: "var(--cz-danger)",
-  expiredInk: "var(--cz-danger-ink)",
+  /** .gz-orders__reward: border-top 2px dashed color-mix(in srgb, var(--gz-text-muted) 45%, transparent). */
+  dashed: "color-mix(in srgb, var(--gz-text-muted) 45%, transparent)",
+  /** .gz-orders__note[data-ready]: the border turns toward success. */
+  ready: "color-mix(in srgb, var(--gz-success) 70%, var(--gz-outline))",
+  /** .gz-orders__stamp > span: the border and ink of a delivered stamp; an expired one is danger. */
+  stampBorder: "var(--gz-success)",
+  stampInk: "color-mix(in srgb, var(--gz-success) 55%, var(--gz-text))",
+  expiredBorder: "var(--gz-danger)",
+  expiredInk: "var(--gz-danger-ink)",
 } as const;
 
 /** The animations the board plays, as its rule writes them. */
 export const ORDER_ANIMATION = {
-  /** .cz-orders__time[data-urgent]: cz-glint 1.2s ease-in-out infinite. */
-  glint: "cz-glint 1.2s ease-in-out infinite",
-  /** .cz-orders__stamp > span: cz-stamp 420ms var(--cz-motion-ease-bounce) both. */
-  stamp: "cz-stamp 420ms var(--cz-motion-ease-bounce) both",
+  /** .gz-orders__time[data-urgent]: gz-glint 1.2s ease-in-out infinite. */
+  glint: "gz-glint 1.2s ease-in-out infinite",
+  /** .gz-orders__stamp > span: gz-stamp 420ms var(--gz-motion-ease-bounce) both. */
+  stamp: "gz-stamp 420ms var(--gz-motion-ease-bounce) both",
 } as const;
 
-/** The opacity of what a closed note holds, but its stamp and its pin (.cz-orders__note[data-status] > :not(...)). */
+/** The opacity of what a closed note holds, but its stamp and its pin (.gz-orders__note[data-status] > :not(...)). */
 export const ORDER_CLOSED_OPACITY = 0.45;
 
 /**
@@ -250,7 +250,7 @@ export function orderNoteHeight(items: number, labelHeight: number, prizeHeight:
   return ORDER_RULE.notePadTop + parts.reduce((sum, part) => sum + part, 0) + gaps + ORDER_RULE.notePadBottom;
 }
 
-/** The height of one row of notes: its tallest note, and the rule's gap below it (.cz-orders__grid's row gap). */
+/** The height of one row of notes: its tallest note, and the rule's gap below it (.gz-orders__grid's row gap). */
 export function orderRowHeight(heights: readonly number[]): number {
   return Math.max(0, ...heights) + ORDER_RULE.gapY;
 }

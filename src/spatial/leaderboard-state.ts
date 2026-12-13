@@ -1,4 +1,4 @@
-// The arithmetic of the kit's leaderboard (.cz-ranks in components.css, glass.css; drawn in 2D by
+// The arithmetic of the kit's leaderboard (.gz-ranks in components.css, glass.css; drawn in 2D by
 // src/components/ui/leaderboard.tsx): the order of the podium (2, 1, 3 from left to right), the order of the rows by
 // rank, the rank change text (up, down, no change), the spoken text of a row, and the 2D strings. The 2D pure parts are
 // copied and held to the 2D source by tests/spatial-leaderboard.test.mjs.
@@ -69,5 +69,5 @@ export function rowText(e: { rank: number; name: string }, score: string, L: Pic
 /** The initial that stands for an entry with no avatar: its first letter, upper case (the 2D `Face`, copied). */
 export const initialOf = (name: string): string => name.charAt(0).toUpperCase();
 
-/** `.cz-ranks__row`: at least 56px tall, padding 6px on the block and --cz-space-3 across, the gap --cz-space-3. */
+/** `.gz-ranks__row`: at least 56px tall, padding 6px on the block and --gz-space-3 across, the gap --gz-space-3. */
 export const LEADERBOARD_ROW = { minHeight: 56, padY: 6, gap: 3 } as const;

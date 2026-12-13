@@ -1,21 +1,21 @@
-// The kit's status indicator with real depth (.cz-status in components.css, drawn in 2D by
+// The kit's status indicator with real depth (.gz-status in components.css, drawn in 2D by
 // src/components/ui/status-indicator.tsx): a jewel lamp — circle, diamond, square or spinner — beside its
 // label, in the framed pill of the kit or bare. The lamp is painted from its rule (the glow, the jewel
 // gradient, the ring), the pill is the kit's raised block (rim, 3px wall, 1.5px outline band), and each
-// animation is the rule's own shorthand: the pulse ring runs out of the lamp and fades (cz-status-ring), a
-// pending status spins (cz-spin). To assistive technology it is a status on its SpatialA11yMirror: read, not
+// animation is the rule's own shorthand: the pulse ring runs out of the lamp and fades (gz-status-ring), a
+// pending status spins (gz-spin). To assistive technology it is a status on its SpatialA11yMirror: read, not
 // worked. Under Liquid Glass the pill is a strip of tinted glass.
 import * as React from "react";
 import { cssGradient, cssOuterShadows, withVars } from "../css";
 import { useOptionalSpatialContext } from "../input";
-import { spatialAccent, type CozySpatialMaterial } from "../material";
+import { spatialAccent, type GoozzSpatialMaterial } from "../material";
 import { SpatialPaint } from "../paint-plane";
 import { SpatialLoop, type SpatialLoopProps } from "../pose-group";
 import { paintStatusLamp, paintStatusRing, paintStatusSpin } from "../status-paint";
 import { STATUS, STATUS_ANIMATION, STATUS_LAMP, STATUS_LABELS, STATUS_PAINT, STATUS_RING_SIDE, statusPulse, type StatusKind } from "../status-state";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation } from "../use-motion";
 
 export type SpatialStatusIndicatorProps = {
@@ -25,14 +25,14 @@ export type SpatialStatusIndicatorProps = {
   status: StatusKind;
   /** The words beside the lamp. Left out, the status's own name ("Online", "Idle", …). */
   label?: string;
-  /** The framed pill of the kit, a bare row, or the lamp alone (.cz-status--pill, --inline, --dot). */
+  /** The framed pill of the kit, a bare row, or the lamp alone (.gz-status--pill, --inline, --dot). */
   variant?: "pill" | "inline" | "dot";
   /** The ambient ring pulse. Left out, the active statuses pulse (online, pending, warning, error). */
   pulse?: boolean;
-  /** Marks the indicator selected: the flush ring of .cz-status[data-selected="true"]. */
+  /** Marks the indicator selected: the flush ring of .gz-status[data-selected="true"]. */
   selected?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -60,9 +60,9 @@ type LampPlanesProps = {
   paintLamp: (ctx: CanvasRenderingContext2D, k: number) => void;
   paintRing: (ctx: CanvasRenderingContext2D, k: number) => void;
   paintSpin: (ctx: CanvasRenderingContext2D, k: number) => void;
-  /** The pulse ring's round (cz-status-ring), played while the status pulses. */
+  /** The pulse ring's round (gz-status-ring), played while the status pulses. */
   ringAnimation: SpatialLoopProps["animation"];
-  /** The spinner's turn (cz-spin), played while the status is pending. */
+  /** The spinner's turn (gz-spin), played while the status is pending. */
   spinAnimation: SpatialLoopProps["animation"];
   pulsing: boolean;
   pending: boolean;
@@ -99,7 +99,7 @@ function LampPlanes({ lampBox, ringBox, spinBox, plane, ring, spin, paintLamp, p
 }
 
 /**
- * 3D Cozy status indicator, the .cz-status of the kit with real depth. Every kind keeps the shape and the
+ * 3D Goozz status indicator, the .gz-status of the kit with real depth. Every kind keeps the shape and the
  * colour of its 2D lamp — the circle of an online or idle one, the diamond of a warning, the square of an
  * error, the spinner of a pending one and the flat disc of an offline one — so states never rely on hue
  * alone. Active statuses pulse their ring round the lamp; a pending one spins.
@@ -119,7 +119,7 @@ function SpatialStatusIndicator({
   lift = 0,
 }: SpatialStatusIndicatorProps) {
   const controlId = id ?? `spatial-status-${React.useId()}`;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
@@ -133,7 +133,7 @@ function SpatialStatusIndicator({
   const glass = colors.isGlass;
 
   // The lamp's colours, read through the theme: --lamp is the kind's accent, or the theme's outlineSoft for
-  // an offline one, whose rule gives its disc --cz-surface-sunken in place of the jewel.
+  // an offline one, whose rule gives its disc --gz-surface-sunken in place of the jewel.
   const lampColour = lamp.accent === "offline" ? colors.outlineSoft : spatialAccent(colors, lamp.accent);
   const withLamp = React.useMemo(() => withVars(read, { "--lamp": lampColour }), [read, lampColour]);
   // The jewel gradient and the glow, as the lamp's rule writes them, read by the kit's own reader.
@@ -154,7 +154,7 @@ function SpatialStatusIndicator({
     return () => unregisterMirror(controlId);
   }, [controlId, text, variant, registerMirror, unregisterMirror]);
 
-  // The row, laid out as the 2D pill lays it out: --cz-space-3 in at the sides, the lamp, --cz-space-2, then
+  // The row, laid out as the 2D pill lays it out: --gz-space-3 in at the sides, the lamp, --gz-space-2, then
   // the label; 4px above and below the row in the pill. The measured label decides how wide the row is.
   const padX = tokens.space["3"];
   const gap = tokens.space["2"];

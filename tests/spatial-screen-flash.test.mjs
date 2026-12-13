@@ -1,4 +1,4 @@
-// The screen flash: the rule words of .cz-flash (components.css 338-339) held to the stylesheet; the 2D defaults and the
+// The screen flash: the rule words of .gz-flash (components.css 338-339) held to the stylesheet; the 2D defaults and the
 // flash curve held to src/lib/moments.ts; the immersive peak (halved) and the component's wiring. The 2D "screen" blend
 // is not carried by a plane: the test says so by reading the component's own note.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-screen-flash.test.mjs
@@ -13,10 +13,10 @@ const component = readFileSync(new URL("../src/spatial/components/spatial-screen
 const twoDMoments = readFileSync(new URL("../src/lib/moments.ts", import.meta.url), "utf8");
 
 test("the rule is the stylesheet's: the wash of each tone, and the screen blend", () => {
-  plastic.declares(".cz-flash", "background: color-mix(in srgb, var(--cz-surface-top) 55%, white)", "mix-blend-mode: screen");
-  plastic.declares('.cz-flash[data-tone="reward"]', "background: color-mix(in srgb, var(--cz-reward) 45%, white)");
-  assert.equal(local.FLASH_COLOR.surface, "color-mix(in srgb, var(--cz-surface-top) 55%, white)");
-  assert.equal(local.FLASH_COLOR.reward, "color-mix(in srgb, var(--cz-reward) 45%, white)");
+  plastic.declares(".gz-flash", "background: color-mix(in srgb, var(--gz-surface-top) 55%, white)", "mix-blend-mode: screen");
+  plastic.declares('.gz-flash[data-tone="reward"]', "background: color-mix(in srgb, var(--gz-reward) 45%, white)");
+  assert.equal(local.FLASH_COLOR.surface, "color-mix(in srgb, var(--gz-surface-top) 55%, white)");
+  assert.equal(local.FLASH_COLOR.reward, "color-mix(in srgb, var(--gz-reward) 45%, white)");
 });
 
 test("the 2D defaults are the flash's: 0.1 s either side, peak 0.85", () => {

@@ -1,6 +1,6 @@
-// Text entry in Cozy Spatial (SpatialField): how a value is laid out on the lines of a field, where the caret and
+// Text entry in Goozz Spatial (SpatialField): how a value is laid out on the lines of a field, where the caret and
 // a selection stand, what a point means for the caret, and how the keyboard takes it by lines, with the numbers of
-// the 2D rule it mirrors (.cz-input) held against components.css and glass.css. Run: pnpm test
+// the 2D rule it mirrors (.gz-input) held against components.css and glass.css. Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -68,11 +68,11 @@ test("a field counts what the platform counts as one character: a surrogate pair
 });
 
 test("a double click selects the word the platform finds, a run of spaces included, and at the end the last word", () => {
-  assert.deepEqual(wordAround("Hello cozy world", 8), { from: 6, to: 10 });
+  assert.deepEqual(wordAround("Hello warm world", 8), { from: 6, to: 10 });
   // On a boundary, the word that starts there.
-  assert.deepEqual(wordAround("Hello cozy world", 6), { from: 6, to: 10 });
-  assert.deepEqual(wordAround("Hello cozy world", 5), { from: 5, to: 6 }, "the space is a word of its own");
-  assert.deepEqual(wordAround("Hello cozy world", 16), { from: 11, to: 16 });
+  assert.deepEqual(wordAround("Hello warm world", 6), { from: 6, to: 10 });
+  assert.deepEqual(wordAround("Hello warm world", 5), { from: 5, to: 6 }, "the space is a word of its own");
+  assert.deepEqual(wordAround("Hello warm world", 16), { from: 11, to: 16 });
   assert.deepEqual(wordAround("Xin chào", 4), { from: 4, to: 8 }, "a word with diacritics is one");
   assert.deepEqual(wordAround("", 0), { from: 0, to: 0 });
 });
@@ -80,7 +80,7 @@ test("a double click selects the word the platform finds, a run of spaces includ
 /* ------------------------------------------------------------------ the layout */
 
 test("a field that does not wrap has one line, however long, and an empty value is one empty line", () => {
-  const long = one("Hello cozy world");
+  const long = one("Hello warm world");
   assert.equal(long.lines.length, 1);
   assert.equal(long.wrapped, false);
   assert.equal(long.width, 14 * 10 + 2 * 5);
@@ -301,49 +301,49 @@ test("a caret that moves is a bare caret where it goes, and a selection extended
 
 /* ------------------------------------------------------------------ the 2D rule */
 
-test("a field is the .cz-input of the kit: its padding, its border, its height, its type, and the caret and selection of its focus", () => {
+test("a field is the .gz-input of the kit: its padding, its border, its height, its type, and the caret and selection of its focus", () => {
   declares(
     components,
-    ".cz-input",
-    "min-height: var(--cz-size-control-md);",
-    "padding: var(--cz-space-2) var(--cz-space-4);",
-    "border: var(--cz-border-thick) solid var(--cz-outline);",
-    "border-radius: var(--cz-radius-md);",
-    "font-size: var(--cz-font-size-md);",
-    "line-height: var(--cz-font-line-height);",
-    "background: linear-gradient(180deg, var(--cz-surface-sunken) 0, var(--cz-surface) 14px);",
+    ".gz-input",
+    "min-height: var(--gz-size-control-md);",
+    "padding: var(--gz-space-2) var(--gz-space-4);",
+    "border: var(--gz-border-thick) solid var(--gz-outline);",
+    "border-radius: var(--gz-radius-md);",
+    "font-size: var(--gz-font-size-md);",
+    "line-height: var(--gz-font-line-height);",
+    "background: linear-gradient(180deg, var(--gz-surface-sunken) 0, var(--gz-surface) 14px);",
   );
-  declares(components, ".cz-input:hover:not(:disabled)", "background: linear-gradient(180deg, var(--cz-surface-sunken) 0, var(--cz-surface-top) 14px);");
-  declares(components, ".cz-input:focus", "outline: none;", "border-color: var(--cz-primary);", "background: var(--cz-surface-top);", "box-shadow: var(--cz-shadow-well), inset 0 0 0 1px var(--cz-primary);", "caret-color: var(--cz-primary);");
-  declares(components, ".cz-input::selection", "background: color-mix(in srgb, var(--cz-reward) 45%, transparent);");
-  declares(components, ".cz-input::placeholder", "color: color-mix(in srgb, var(--cz-text-muted) 82%, var(--cz-surface));");
-  declares(components, ".cz-input[aria-invalid=\"true\"]", "border-color: var(--cz-danger);", "0 0 0 3px color-mix(in srgb, var(--cz-danger) 25%, transparent);", "animation: cz-shake 360ms var(--cz-motion-ease-out) 1;");
-  declares(components, ".cz-input:disabled", "background: var(--cz-surface-sunken);", "color: var(--cz-text-muted);", "border-style: dashed;");
-  declares(components, "textarea.cz-input", "min-height: 96px;");
+  declares(components, ".gz-input:hover:not(:disabled)", "background: linear-gradient(180deg, var(--gz-surface-sunken) 0, var(--gz-surface-top) 14px);");
+  declares(components, ".gz-input:focus", "outline: none;", "border-color: var(--gz-primary);", "background: var(--gz-surface-top);", "box-shadow: var(--gz-shadow-well), inset 0 0 0 1px var(--gz-primary);", "caret-color: var(--gz-primary);");
+  declares(components, ".gz-input::selection", "background: color-mix(in srgb, var(--gz-reward) 45%, transparent);");
+  declares(components, ".gz-input::placeholder", "color: color-mix(in srgb, var(--gz-text-muted) 82%, var(--gz-surface));");
+  declares(components, ".gz-input[aria-invalid=\"true\"]", "border-color: var(--gz-danger);", "0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);", "animation: gz-shake 360ms var(--gz-motion-ease-out) 1;");
+  declares(components, ".gz-input:disabled", "background: var(--gz-surface-sunken);", "color: var(--gz-text-muted);", "border-style: dashed;");
+  declares(components, "textarea.gz-input", "min-height: 96px;");
   // The shares the rules keep, and the tokens they are written with, are the ones the field paints with.
-  assert.match(entry, /SPATIAL_FIELD_SELECTION = 0\.45/, ".cz-input::selection keeps --cz-reward at 45%");
-  assert.match(entry, /SPATIAL_FIELD_PLACEHOLDER = 0\.82/, ".cz-input::placeholder mixes --cz-text-muted at 82%");
+  assert.match(entry, /SPATIAL_FIELD_SELECTION = 0\.45/, ".gz-input::selection keeps --gz-reward at 45%");
+  assert.match(entry, /SPATIAL_FIELD_PLACEHOLDER = 0\.82/, ".gz-input::placeholder mixes --gz-text-muted at 82%");
   assert.match(field, /invalidAlpha:\s*0\.25/);
   assert.match(field, /minHeight:\s*96/);
   assert.match(field, /padding:\s*\{[^}]*x:\s*"4"[^}]*y:\s*"2"/);
   assert.match(field, /height:\s*"controlMd"/);
-  assert.match(field, /resolveSpatialKeyframes\("shake", tokens\)/, "an invalid field shakes once, as the rule plays cz-shake");
+  assert.match(field, /resolveSpatialKeyframes\("shake", tokens\)/, "an invalid field shakes once, as the rule plays gz-shake");
   assert.equal(tokens.font.sizeMd * tokens.font.lineHeight, 23.2, "the line box of a field: size-md at the font's line height");
 });
 
 test("under Liquid Glass a field is a board of glass with a clear border, and on focus its rim takes the primary colour", () => {
-  declares(glass, ".cz-input:where(:not(:disabled)), .cz-menu__search, .cz-dt__facet", "border-color: transparent;", "background: color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent);");
-  declares(glass, ".cz-input:where(:focus-visible, [data-force=\"focus\"]), .cz-menu__search:focus-within", "border-color: var(--cz-primary);", "background: color-mix(in srgb, var(--cz-surface-top) 88%, transparent);");
+  declares(glass, ".gz-input:where(:not(:disabled)), .gz-menu__search, .gz-dt__facet", "border-color: transparent;", "background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent);");
+  declares(glass, ".gz-input:where(:focus-visible, [data-force=\"focus\"]), .gz-menu__search:focus-within", "border-color: var(--gz-primary);", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent);");
   assert.match(surface, /SPATIAL_FIELD_FOCUS_KEEP = 0\.88/);
   assert.match(field, /focusKeep:\s*SPATIAL_FIELD_FOCUS_KEEP/);
-  // .cz-input:hover comes over the glass rule: the opaque well of the plastic field.
+  // .gz-input:hover comes over the glass rule: the opaque well of the plastic field.
   assert.match(surface, /anatomy\.hover && !focus/);
 });
 
-test("a disabled field is --cz-surface-sunken alone: the well's gradient is left out, its shadows stay, and under glass it is the plastic field", () => {
-  // .cz-input:disabled replaces the background and says nothing of the shadows, so the well's are still there.
-  assert.ok(rule(components, ".cz-input").includes("box-shadow: var(--cz-shadow-well)"));
-  assert.ok(!/box-shadow/.test(rule(components, ".cz-input:disabled")), ".cz-input:disabled now sets box-shadow: the field must follow");
+test("a disabled field is --gz-surface-sunken alone: the well's gradient is left out, its shadows stay, and under glass it is the plastic field", () => {
+  // .gz-input:disabled replaces the background and says nothing of the shadows, so the well's are still there.
+  assert.ok(rule(components, ".gz-input").includes("box-shadow: var(--gz-shadow-well)"));
+  assert.ok(!/box-shadow/.test(rule(components, ".gz-input:disabled")), ".gz-input:disabled now sets box-shadow: the field must follow");
   // The painter leaves the well's gradient out for a disabled field, as it does for one with the focus; the
   // shadows stay in every state (plasticRecipe, tested with the shadows), and begin at the padding edge, inside the
   // 3px border. Checked as text: assert.match would print the whole source should it fail.
@@ -351,7 +351,7 @@ test("a disabled field is --cz-surface-sunken alone: the well's gradient is left
   assert.ok(surface.includes("disabled: state === \"disabled\", pressed: state === \"pressed\""));
   assert.deepEqual(plasticRecipe("field", "sunken", "disabled"), { dome: false, insets: ["well"] });
   assert.deepEqual(plasticRecipe("field", "sunken", "rest"), { dome: false, insets: ["well"] });
-  assert.match(components, /\.cz-input \{[^}]*box-shadow: var\(--cz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--cz-surface-top\) 70%, transparent\);/);
+  assert.match(components, /\.gz-input \{[^}]*box-shadow: var\(--gz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--gz-surface-top\) 70%, transparent\);/);
   // The skin it paints with: the sunken face, and the dashed border is outline half mixed with it.
   const colors = { surfaceSunken: "#e8d7ae", outline: "#5a3a28", textMuted: "#6b4e36" };
   const disabled = resolveSpatialSkin(colors, "surface", "disabled", tokens);
@@ -359,19 +359,19 @@ test("a disabled field is --cz-surface-sunken alone: the well's gradient is left
   assert.equal(disabled.dashed, true);
   assert.equal(disabled.border, mixHexColors("#5a3a28", "#e8d7ae", 0.5));
   // glass.css leaves a disabled field out of its rule.
-  assert.match(glass, /\.cz-input:where\(:not\(:disabled\)\)/);
+  assert.match(glass, /\.gz-input:where\(:not\(:disabled\)\)/);
 });
 
 test("a field of plastic has the kit's light line under it, which the focus and an invalid field replace and glass leaves out", () => {
-  // The bug this holds: the line (.cz-input, 0 2px 0 color-mix(in srgb, var(--cz-surface-top) 70%, transparent)) was
+  // The bug this holds: the line (.gz-input, 0 2px 0 color-mix(in srgb, var(--gz-surface-top) 70%, transparent)) was
   // not painted in 3D, and the edge under a field read 50 to 80 levels darker than the 2D one.
-  assert.match(components, /\.cz-input \{[^}]*box-shadow: var\(--cz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--cz-surface-top\) 70%, transparent\);/);
+  assert.match(components, /\.gz-input \{[^}]*box-shadow: var\(--gz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--gz-surface-top\) 70%, transparent\);/);
   assert.match(field, /light: \{ y: 2, keep: 0\.7 \}/);
-  assert.ok(field.includes("!glass && !field.focused && !invalid && ("), "at rest and hovered only: .cz-input:focus and .cz-input[aria-invalid] name another shadow");
+  assert.ok(field.includes("!glass && !field.focused && !invalid && ("), "at rest and hovered only: .gz-input:focus and .gz-input[aria-invalid] name another shadow");
   assert.ok(field.includes("<SpatialCast size={size} radius={tokens.radius.md} shadow={`0 ${FIELD.light.y}px 0 ${colorWithAlpha(colors.surfaceTop, FIELD.light.keep)}`} />"));
-  declares(components, ".cz-input:focus", "box-shadow: var(--cz-shadow-well), inset 0 0 0 1px var(--cz-primary);");
-  declares(components, ".cz-input[aria-invalid=\"true\"]", "box-shadow: var(--cz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--cz-danger) 25%, transparent);");
-  declares(glass, ".cz-input:where(:not(:disabled)), .cz-menu__search, .cz-dt__facet", "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08);");
+  declares(components, ".gz-input:focus", "box-shadow: var(--gz-shadow-well), inset 0 0 0 1px var(--gz-primary);");
+  declares(components, ".gz-input[aria-invalid=\"true\"]", "box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);");
+  declares(glass, ".gz-input:where(:not(:disabled)), .gz-menu__search, .gz-dt__facet", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08);");
   // The plane stands between what the field is on and the field's face (a gap is 0.6mm; the face is one above
   // where the field stands), and is drawn after the face it falls on and before the field's own.
   const cast = source("../src/spatial/cast.tsx");

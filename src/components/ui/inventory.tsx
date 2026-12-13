@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { GameIcon, ItemSlot, rarityLabel, rarityStyle, type GameItem, type RarityConfig } from "./game-core";
 import { ItemTooltip } from "./item-info";
-import { useOptionalCozySound } from "./sound";
+import { useOptionalGoozzSound } from "./sound";
 
 /* A bag of item slots. Works controlled (items + onItemsChange) or
    uncontrolled (defaultItems). Drag and drop works with mouse, pen and touch;
@@ -109,7 +109,7 @@ function Inventory({
   const gridRef = React.useRef<HTMLDivElement>(null);
   const down = React.useRef<{ index: number; x: number; y: number; id: number } | null>(null);
   const [cols, setCols] = React.useState(columns ?? 6);
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const baseId = React.useId();
 
   const isLocked = (i: number) => lockedFrom != null && i >= lockedFrom;
@@ -184,7 +184,7 @@ function Inventory({
   };
 
   // pointer drag and drop (mouse, pen, touch)
-  // Other components (PlotGrid) can accept a dragged item: the bag announces "cz-item-drag", "cz-item-drop" (released outside the bag) and "cz-item-dragend" on window with detail { item, x, y }.
+  // Other components (PlotGrid) can accept a dragged item: the bag announces "gz-item-drag", "gz-item-drop" (released outside the bag) and "gz-item-dragend" on window with detail { item, x, y }.
   const announceDrag = (type: string, item: GameItem | null, x: number, y: number) => {
     if (item) window.dispatchEvent(new CustomEvent(type, { detail: { item, x, y } }));
   };
@@ -205,7 +205,7 @@ function Inventory({
       if (!drag) sfx?.play("drag");
       e.preventDefault();
       setDrag({ from: d.index, x: e.clientX, y: e.clientY, over: slotAt(e.clientX, e.clientY) });
-      announceDrag("cz-item-drag", items[d.index], e.clientX, e.clientY);
+      announceDrag("gz-item-drag", items[d.index], e.clientX, e.clientY);
     };
     const up = (e: PointerEvent) => {
       const d = down.current;
@@ -214,12 +214,12 @@ function Inventory({
       if (drag) {
         const to = slotAt(e.clientX, e.clientY);
         if (to != null) { doMove(drag.from, to); select(to); }
-        else announceDrag("cz-item-drop", items[drag.from], e.clientX, e.clientY);
-        announceDrag("cz-item-dragend", items[drag.from], e.clientX, e.clientY);
+        else announceDrag("gz-item-drop", items[drag.from], e.clientX, e.clientY);
+        announceDrag("gz-item-dragend", items[drag.from], e.clientX, e.clientY);
         setDrag(null);
       }
     };
-    const cancel = () => { down.current = null; if (drag) announceDrag("cz-item-dragend", items[drag.from], 0, 0); setDrag(null); };
+    const cancel = () => { down.current = null; if (drag) announceDrag("gz-item-dragend", items[drag.from], 0, 0); setDrag(null); };
     window.addEventListener("pointermove", move, { passive: false });
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
@@ -241,35 +241,35 @@ function Inventory({
 
   return (
     <TooltipProvider delayDuration={250}>
-      <div data-slot="inventory" className={cn("cz-inventory", className)} style={{ "--slot": `${slotSize}px`, ...(columns ? { "--cols": columns } : null), ...style } as React.CSSProperties} {...props}>
+      <div data-slot="inventory" className={cn("gz-inventory", className)} style={{ "--slot": `${slotSize}px`, ...(columns ? { "--cols": columns } : null), ...style } as React.CSSProperties} {...props}>
         {(title != null || headerEnd != null || (showCapacity ?? title != null)) && (
-          <div className="cz-inventory__head">
-            {title != null && <div className="cz-inventory__title">{title}</div>}
-            {(showCapacity ?? title != null) && <span className="cz-inventory__cap" aria-label={`${used} of ${capacity} slots used`}>{used} / {capacity}</span>}
-            {headerEnd != null && <div className="cz-inventory__end">{headerEnd}</div>}
+          <div className="gz-inventory__head">
+            {title != null && <div className="gz-inventory__title">{title}</div>}
+            {(showCapacity ?? title != null) && <span className="gz-inventory__cap" aria-label={`${used} of ${capacity} slots used`}>{used} / {capacity}</span>}
+            {headerEnd != null && <div className="gz-inventory__end">{headerEnd}</div>}
           </div>
         )}
         {(categories?.length || search || sorts?.length) ? (
-          <div className="cz-inventory__tools">
+          <div className="gz-inventory__tools">
             {categories?.length ? (
-              <div className="cz-inventory__tabs" role="tablist" aria-label="Categories">
+              <div className="gz-inventory__tabs" role="tablist" aria-label="Categories">
                 {[{ id: "__all", label: allLabel, icon: undefined as React.ReactNode }, ...categories].map((c) => (
-                  <button key={c.id} type="button" role="tab" aria-selected={category === c.id} className="cz-inventory__tab" onClick={() => { setCategory(c.id); setFocus(0); }}>
-                    {c.icon != null && <span className="cz-inventory__tab-icon">{c.icon}</span>}{c.label}
+                  <button key={c.id} type="button" role="tab" aria-selected={category === c.id} className="gz-inventory__tab" onClick={() => { setCategory(c.id); setFocus(0); }}>
+                    {c.icon != null && <span className="gz-inventory__tab-icon">{c.icon}</span>}{c.label}
                   </button>
                 ))}
               </div>
             ) : null}
             {search ? (
-              <input type="search" className="cz-input cz-inventory__search" placeholder={typeof search === "string" ? search : "Search items…"} aria-label="Search items" value={query} onChange={(e) => { setQuery(e.target.value); setFocus(0); }} />
+              <input type="search" className="gz-input gz-inventory__search" placeholder={typeof search === "string" ? search : "Search items…"} aria-label="Search items" value={query} onChange={(e) => { setQuery(e.target.value); setFocus(0); }} />
             ) : null}
             {sorts?.map((s) => (
-              <button key={s.id} type="button" className="cz-inventory__sort" onClick={() => sortBy(s)}>{s.label}</button>
+              <button key={s.id} type="button" className="gz-inventory__sort" onClick={() => sortBy(s)}>{s.label}</button>
             ))}
           </div>
         ) : null}
-        <div ref={gridRef} role="group" aria-label={name} aria-describedby={`${baseId}-help`} className="cz-inventory__grid" data-cols={columns ? "" : undefined} onKeyDown={onKeyDown} data-dragging={drag ? true : undefined}>
-          {visible.length === 0 && <div className="cz-inventory__empty">{emptyText}</div>}
+        <div ref={gridRef} role="group" aria-label={name} aria-describedby={`${baseId}-help`} className="gz-inventory__grid" data-cols={columns ? "" : undefined} onKeyDown={onKeyDown} data-dragging={drag ? true : undefined}>
+          {visible.length === 0 && <div className="gz-inventory__empty">{emptyText}</div>}
           {visible.map(({ item, index }, pos) => {
             const locked = isLocked(index);
             const labelText = locked ? `Slot ${index + 1}, locked` : item ? `Slot ${index + 1}: ${item.name}${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}` : `Slot ${index + 1}, empty`;
@@ -300,14 +300,14 @@ function Inventory({
             ) : slot;
           })}
         </div>
-        <p id={`${baseId}-help`} className="cz-sr-only">
+        <p id={`${baseId}-help`} className="gz-sr-only">
           {canDrag ? "Arrow keys move between slots. Space picks an item up and drops it. Enter uses it." : "Arrow keys move between slots. Enter uses an item."}
         </p>
-        <div aria-live="polite" className="cz-sr-only">{announce}</div>
+        <div aria-live="polite" className="gz-sr-only">{announce}</div>
         {drag && dragItem && (
-          <div className="cz-slot cz-inventory__ghost" style={{ left: drag.x, top: drag.y, ...rarityStyle(dragItem.rarity, rarities) }} aria-hidden>
-            <span className="cz-slot__icon"><GameIcon icon={dragItem.icon} /></span>
-            {dragItem.quantity != null && dragItem.quantity > 1 && <span className="cz-slot__qty">{dragItem.quantity}</span>}
+          <div className="gz-slot gz-inventory__ghost" style={{ left: drag.x, top: drag.y, ...rarityStyle(dragItem.rarity, rarities) }} aria-hidden>
+            <span className="gz-slot__icon"><GameIcon icon={dragItem.icon} /></span>
+            {dragItem.quantity != null && dragItem.quantity > 1 && <span className="gz-slot__qty">{dragItem.quantity}</span>}
           </div>
         )}
       </div>

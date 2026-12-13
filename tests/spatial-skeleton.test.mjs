@@ -1,4 +1,4 @@
-// The kit's skeleton (skeleton-state.ts) held against the rule that draws it (.cz-skeleton in components.css,
+// The kit's skeleton (skeleton-state.ts) held against the rule that draws it (.gz-skeleton in components.css,
 // its Liquid Glass half in glass.css) and the 2D component that renders it (src/components/ui/skeleton.tsx):
 // the radius and the well of the placeholder, the two sheens it is painted with, and the round its animation
 // slides. Run: pnpm test
@@ -15,10 +15,10 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/skeleton.tsx");
 const spatial = source("../src/spatial/components/spatial-skeleton.tsx");
 
-test("the numbers are the ones .cz-skeleton is drawn with", () => {
-  plastic.declares(".cz-skeleton", "border-radius: var(--cz-radius-md)", "box-shadow: var(--cz-shadow-well)", "animation: cz-sheen 1.6s ease-in-out infinite");
+test("the numbers are the ones .gz-skeleton is drawn with", () => {
+  plastic.declares(".gz-skeleton", "border-radius: var(--gz-radius-md)", "box-shadow: var(--gz-shadow-well)", "animation: gz-sheen 1.6s ease-in-out infinite");
   // The background is the sheen layer on one image 300% of the box, over the sunken face.
-  assert.equal(plastic.declaration(".cz-skeleton", "background"), `${SKELETON_PLASTIC.sheen} 0 0 / 300% 100%, ${SKELETON_PLASTIC.background}`);
+  assert.equal(plastic.declaration(".gz-skeleton", "background"), `${SKELETON_PLASTIC.sheen} 0 0 / 300% 100%, ${SKELETON_PLASTIC.background}`);
   assert.deepEqual([SKELETON_SHEEN_SHARE, tokens.radius.md], [3, 12]);
   // The 2D placeholder is aria-hidden, a div: no role, no control.
   assert.ok(twoDee.includes("aria-hidden"), "the 2D skeleton hides itself from assistive technology");
@@ -37,8 +37,8 @@ test("each material's sheen is the rule's own layer, read whole", () => {
     ],
   );
   // The glass sheen is the rule's own white one, over the clear fill.
-  glass.declares(".cz-skeleton", "background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%) 0 0 / 300% 100%, var(--cz-glass-fill)", "box-shadow: var(--cz-glass-rim)");
-  assert.equal(glass.declaration(".cz-skeleton", "background"), `${SKELETON_GLASS.sheen} 0 0 / 300% 100%, var(--cz-glass-fill)`);
+  glass.declares(".gz-skeleton", "background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%) 0 0 / 300% 100%, var(--gz-glass-fill)", "box-shadow: var(--gz-glass-rim)");
+  assert.equal(glass.declaration(".gz-skeleton", "background"), `${SKELETON_GLASS.sheen} 0 0 / 300% 100%, var(--gz-glass-fill)`);
   const white = cssGradient(SKELETON_GLASS.sheen, theme);
   assert.deepEqual(
     white.stops.map((stop) => [stop.color, stop.at.percent]),
@@ -54,9 +54,9 @@ test("each material's sheen is the rule's own layer, read whole", () => {
   assert.ok(spatial.includes("sheen={false}"), "the glass rule names no sheen layer of the surface's own");
 });
 
-test("the sheen slides as cz-sheen slides it, over an image 300% of the placeholder", () => {
+test("the sheen slides as gz-sheen slides it, over an image 300% of the placeholder", () => {
   for (const material of ["plastic", "glass"]) kitPlays(SKELETON_ANIMATION.sheen, { material });
-  assert.equal(plastic.declaration(".cz-skeleton", "animation"), SKELETON_ANIMATION.sheen);
+  assert.equal(plastic.declaration(".gz-skeleton", "animation"), SKELETON_ANIMATION.sheen);
   // From 100% (the image's right edge on the box's right edge) to -50% (a box's width past its left edge):
   // one image is three boxes wide, so the flow runs from -2 boxes to +1.
   const sheen = kitPlays(SKELETON_ANIMATION.sheen);

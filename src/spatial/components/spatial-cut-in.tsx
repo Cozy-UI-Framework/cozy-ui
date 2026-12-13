@@ -1,4 +1,4 @@
-// The cut-in of a game moment (.cz-cutin in components.css, drawn in 2D by src/components/ui/cut-in.tsx): a banner
+// The cut-in of a game moment (.gz-cutin in components.css, drawn in 2D by src/components/ui/cut-in.tsx): a banner
 // band tilted across the view, with a wall under it, streaks in it, a portrait slot, the badges and a big title. It
 // slides in from one side, holds, and slides out, as cutInState (moment-state.ts) says from its clock. One painted
 // band and its pieces on a moment layer; used alone it stands its own layer in front of the camera.
@@ -8,14 +8,14 @@ import { cssColorText } from "../css";
 import { cutInPlaneHeight, paintCutInBand } from "../cut-in-paint";
 import { CUT_IN_BAND, CUT_IN_BORDER, CUT_IN_CONTENT, CUT_IN_DEFAULT, CUT_IN_SPEED_LINES, CUT_IN_TEXT, CUT_IN_TITLE_SHIFT_U, CUT_IN_TONE, cutInBandCentre, cutInSkewDeg, cutInTextLeft, type CutInSide, type CutInTone } from "../cut-in-state";
 import { cutInState } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialNote } from "../input";
 import { SPATIAL_PLANE_GAP } from "../surface";
 import { useSpatialMeasure } from "../text";
 import { speedLinesStreak, speedLinesTime, SPEED_LINES_DEFAULT } from "../speed-lines-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { BADGE } from "../badge-state";
 import { SpatialDisplayText } from "./spatial-display-text";
 
@@ -43,19 +43,19 @@ export type SpatialCutInProps = {
   /** Multiplies the size unit u (the heights and the text; the band's width is the view's). Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
 
 type Motion = ReturnType<typeof cutInState>;
 
-/** .cz-badge line-height 1.4 (its text sits on that line). */
+/** .gz-badge line-height 1.4 (its text sits on that line). */
 const BADGE_LINE = 1.4;
 
 function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFAULT.y, title, badges, portrait, scale = 1, material, id }: Omit<SpatialCutInProps, "at" | "hold" | "slideIn" | "slideOut"> & { s: Motion; t: number; at: number }) {
   const frame = useSpatialMomentFrame();
-  const { read, tokens, px } = useCozySpatialTheme(material);
+  const { read, tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   useSpatialNote(id ?? "cut-in", "status", title);
   const u = frame.u * scale;
@@ -66,7 +66,7 @@ function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFA
   const wallColour = cssColorText(CUT_IN_TONE[tone].wall, read);
   const outline = cssColorText(CUT_IN_BORDER, read);
   const streakColour = cssColorText(CUT_IN_SPEED_LINES, read);
-  if (!fill || !wallColour || !outline || !streakColour) throw new Error("Cozy Spatial: a cut-in colour cannot be read");
+  if (!fill || !wallColour || !outline || !streakColour) throw new Error("Goozz Spatial: a cut-in colour cannot be read");
 
   const streaks = React.useMemo(() => speedLinesStreak(SPEED_LINES_DEFAULT.streak, speedLinesTime(t, at)), [t, at]);
   const bandWidth = CUT_IN_BAND.width * frame.u;
@@ -85,7 +85,7 @@ function CutInPiece({ s, t, at, side = "left", tone = "primary", y = CUT_IN_DEFA
   const hasPortrait = portrait !== undefined && portrait !== null && portrait !== false;
   const titleSize = CUT_IN_TEXT.titleU * u;
   const titleBox = measure(title, { size: titleSize, weight: 900, lineHeight: 0.95 });
-  // A badge keeps its own font (--cz-font-size-sm); the group scales it to the 2D row (2.6u of font), so its row is
+  // A badge keeps its own font (--gz-font-size-sm); the group scales it to the 2D row (2.6u of font), so its row is
   // its line of text and its padding at that scale.
   const badgeScale = (CUT_IN_TEXT.badgesU * u) / tokens.font.sizeSm;
   const badgeRow = badges ? badgeScale * (tokens.font.sizeSm * BADGE_LINE + 2 * BADGE.padY) : 0;

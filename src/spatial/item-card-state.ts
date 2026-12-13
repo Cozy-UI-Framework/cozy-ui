@@ -1,4 +1,4 @@
-// The arithmetic of the kit's collectible card (.cz-tcard in components.css, its Liquid Glass half in glass.css,
+// The arithmetic of the kit's collectible card (.gz-tcard in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/item-card.tsx on the shared pieces of game-core.tsx): the sizes the 2D `size`
 // prop stands for, the 5/7 shape, and every length of the front face — which the rule writes in cqw, hundredths
 // of the card's own width — held once as the rule's own words and resolved against the container width by
@@ -13,22 +13,22 @@ import type { LayoutBox } from "./layout";
 export const TCARD_SIZES = { sm: 160, md: 240, lg: 320 } as const;
 export type CardSizeName = keyof typeof TCARD_SIZES;
 
-/** The numbers of .cz-tcard that are not lengths of the rule: the shape, the states, the motion. */
+/** The numbers of .gz-tcard that are not lengths of the rule: the shape, the states, the motion. */
 export const TCARD = {
   /** aspect-ratio: 5 / 7 — the height is the width times this. */
   aspect: 7 / 5,
-  /** .cz-tcard__inner: transition transform 520ms var(--cz-motion-ease-bounce) — the flip, and the tilt's way home. */
+  /** .gz-tcard__inner: transition transform 520ms var(--gz-motion-ease-bounce) — the flip, and the tilt's way home. */
   flipDuration: 520,
-  /** .cz-tcard[data-active] .cz-tcard__inner: transition transform 90ms linear — the tilt following the pointer. */
+  /** .gz-tcard[data-active] .gz-tcard__inner: transition transform 90ms linear — the tilt following the pointer. */
   tiltDuration: 90,
   /** The 2D onMove: (0.5 - y) * 14deg of rotateX, (x - 0.5) * 18deg of rotateY. */
   tiltX: 14,
   tiltY: 18,
-  /** .cz-tcard[role="button"]:hover:not([data-disabled]) — translate: 0 -4px. */
+  /** .gz-tcard[role="button"]:hover:not([data-disabled]) — translate: 0 -4px. */
   hoverLift: 4,
-  /** .cz-tcard[data-selected] — translate: 0 -8px. */
+  /** .gz-tcard[data-selected] — translate: 0 -8px. */
   selectedLift: 8,
-  /** .cz-tcard[data-disabled] — opacity: 0.55 (the rule's filter: grayscale(0.6) is not carried). */
+  /** .gz-tcard[data-disabled] — opacity: 0.55 (the rule's filter: grayscale(0.6) is not carried). */
   disabledAlpha: 0.55,
 } as const;
 
@@ -38,52 +38,52 @@ export type CardMetrics = {
   width: number;
   /** The kit's own line for the small texts whose rules say no line of their own. */
   line: number;
-  /** .cz-tcard__front: padding 3.4cqw, gap 2cqw, radius 6cqw, border 1.6cqw, and the solid drop its own and
-     the back's box-shadows throw (0 3cqw 0 var(--cz-outline)). */
+  /** .gz-tcard__front: padding 3.4cqw, gap 2cqw, radius 6cqw, border 1.6cqw, and the solid drop its own and
+     the back's box-shadows throw (0 3cqw 0 var(--gz-outline)). */
   pad: number;
   gap: number;
   radius: number;
   border: number;
   drop: number;
-  /** .cz-tcard__head: padding 1.4cqw 2.8cqw, radius 3.4cqw, border 0.9cqw, gap 2cqw. */
+  /** .gz-tcard__head: padding 1.4cqw 2.8cqw, radius 3.4cqw, border 0.9cqw, gap 2cqw. */
   headPadY: number;
   headPadX: number;
   headRadius: number;
   headBorder: number;
   headGap: number;
-  /** .cz-tcard__name: 6.8cqw on a 1.15 line. .cz-tcard__stat: 7cqw, its small 3.8cqw, 1cqw before it. */
+  /** .gz-tcard__name: 6.8cqw on a 1.15 line. .gz-tcard__stat: 7cqw, its small 3.8cqw, 1cqw before it. */
   nameSize: number;
   nameLine: number;
   statSize: number;
   statLabelSize: number;
   statGap: number;
-  /** .cz-tcard__art: radius 3.6cqw, border 1.2cqw, aspect 4/3; the icon fills 70% of it across and 82% down,
+  /** .gz-tcard__art: radius 3.6cqw, border 1.2cqw, aspect 4/3; the icon fills 70% of it across and 82% down,
      an image fills the window cropped, on its 2.4cqw of radius. */
   artRadius: number;
   artBorder: number;
   artIconW: number;
   artIconH: number;
   imgRadius: number;
-  /** .cz-tcard__badge: right 2cqw top 2cqw, padding 0.6cqw 2.4cqw, border 0.8cqw, at 3.8cqw. */
+  /** .gz-tcard__badge: right 2cqw top 2cqw, padding 0.6cqw 2.4cqw, border 0.8cqw, at 3.8cqw. */
   badgeRight: number;
   badgeTop: number;
   badgePadY: number;
   badgePadX: number;
   badgeBorder: number;
   badgeSize: number;
-  /** .cz-tcard__type: padding 0.8cqw 2.6cqw, at 4cqw, 2cqw between its halves. */
+  /** .gz-tcard__type: padding 0.8cqw 2.6cqw, at 4cqw, 2cqw between its halves. */
   typePadY: number;
   typePadX: number;
   typeSize: number;
   typeGap: number;
-  /** .cz-tcard__element: padding 0.2cqw 2cqw, border 0.6cqw, at 3.6cqw, 1cqw before its label, its icon 4cqw. */
+  /** .gz-tcard__element: padding 0.2cqw 2cqw, border 0.6cqw, at 3.6cqw, 1cqw before its label, its icon 4cqw. */
   elementPadY: number;
   elementPadX: number;
   elementBorder: number;
   elementSize: number;
   elementGap: number;
   elementIcon: number;
-  /** .cz-tcard__body: padding 2.6cqw 3cqw, radius 3.4cqw, border 0.9cqw, gap 2cqw, at 4.2cqw on a 1.32 line. */
+  /** .gz-tcard__body: padding 2.6cqw 3cqw, radius 3.4cqw, border 0.9cqw, gap 2cqw, at 4.2cqw on a 1.32 line. */
   bodyPadY: number;
   bodyPadX: number;
   bodyRadius: number;
@@ -91,31 +91,31 @@ export type CardMetrics = {
   bodyGap: number;
   bodySize: number;
   bodyLine: number;
-  /** .cz-tcard__ability: 0.6cqw between its head and its text; the head's halves 1.6cqw apart. */
+  /** .gz-tcard__ability: 0.6cqw between its head and its text; the head's halves 1.6cqw apart. */
   abilityGap: number;
   abilityHeadGap: number;
-  /** .cz-tcard__ability + .cz-tcard__ability: 1.6cqw of padding and a 0.6cqw rule above. */
+  /** .gz-tcard__ability + .gz-tcard__ability: 1.6cqw of padding and a 0.6cqw rule above. */
   sepPad: number;
   sepBorder: number;
-  /** .cz-tcard__cost: 6cqw round, 1.4cqw of side padding, border 0.7cqw, at 3.8cqw. */
+  /** .gz-tcard__cost: 6cqw round, 1.4cqw of side padding, border 0.7cqw, at 3.8cqw. */
   costSide: number;
   costPadX: number;
   costBorder: number;
   costSize: number;
-  /** .cz-tcard__ability-name: 5cqw. .cz-tcard__ability-value: 6.2cqw. */
+  /** .gz-tcard__ability-name: 5cqw. .gz-tcard__ability-value: 6.2cqw. */
   abilityNameSize: number;
   abilityValueSize: number;
-  /** .cz-tcard__flavor: 1.4cqw of padding and a 0.6cqw rule above, at 3.7cqw. */
+  /** .gz-tcard__flavor: 1.4cqw of padding and a 0.6cqw rule above, at 3.7cqw. */
   flavorPad: number;
   flavorBorder: number;
   flavorSize: number;
-  /** .cz-tcard__foot: 1.4cqw of side padding, 2cqw between its halves, at 3.3cqw; the gem 3.4cqw, border 0.6cqw. */
+  /** .gz-tcard__foot: 1.4cqw of side padding, 2cqw between its halves, at 3.3cqw; the gem 3.4cqw, border 0.6cqw. */
   footPadX: number;
   footGap: number;
   footSize: number;
   gemSide: number;
   gemBorder: number;
-  /** .cz-tcard__back-art: inset 3cqw and radius 4cqw; .cz-tcard__back-mark: 34cqw round. */
+  /** .gz-tcard__back-art: inset 3cqw and radius 4cqw; .gz-tcard__back-mark: 34cqw round. */
   backInset: number;
   backArtRadius: number;
   markSide: number;
@@ -129,7 +129,7 @@ export function cardMetrics(width: number, read: CssRead, line: number): CardMet
   const r = withContainer(read, width);
   const at = (words: string): number => {
     const value = cssPx(words, r);
-    if (value === null) throw new Error(`Cozy Spatial: "${words}" cannot be read as a length of the item card`);
+    if (value === null) throw new Error(`Goozz Spatial: "${words}" cannot be read as a length of the item card`);
     return value;
   };
   return {
@@ -140,7 +140,7 @@ export function cardMetrics(width: number, read: CssRead, line: number): CardMet
     radius: at("6cqw"),
     border: at("1.6cqw"),
     drop: at("3cqw"),
-    /** .cz-tcard__back-art: inset 3cqw, radius 4cqw; .cz-tcard__back-mark: 34cqw round — each read off its own word. */
+    /** .gz-tcard__back-art: inset 3cqw, radius 4cqw; .gz-tcard__back-mark: 34cqw round — each read off its own word. */
     backInset: at(TCARD_BACK_ART.inset),
     backArtRadius: at(TCARD_BACK_ART.radius),
     markSide: at(TCARD_BACK_MARK.side),
@@ -206,90 +206,90 @@ export function cardMetrics(width: number, read: CssRead, line: number): CardMet
 /* ------------------------------------------------------------------ the words the faces paint with */
 
 /** The rule sets --frame on its own element; --element falls back on the reward when the card carries none. */
-export const TCARD_FRAME = "color-mix(in srgb, var(--element) 55%, var(--cz-surface-top))" as const;
-export const TCARD_ELEMENT_FALLBACK = "var(--cz-reward)" as const;
+export const TCARD_FRAME = "color-mix(in srgb, var(--element) 55%, var(--gz-surface-top))" as const;
+export const TCARD_ELEMENT_FALLBACK = "var(--gz-reward)" as const;
 
-/** .cz-tcard__front, as its rule paints it in plastic: the light in the top-left corner over the element's frame. */
+/** .gz-tcard__front, as its rule paints it in plastic: the light in the top-left corner over the element's frame. */
 export const TCARD_FRONT = {
-  border: "1.6cqw solid var(--cz-outline)",
+  border: "1.6cqw solid var(--gz-outline)",
   background:
-    "radial-gradient(120% 60% at 20% 0%, rgb(255 255 255 / 0.55), transparent 60%), linear-gradient(160deg, var(--frame), color-mix(in srgb, var(--element) 75%, var(--cz-outline)) 140%)",
+    "radial-gradient(120% 60% at 20% 0%, rgb(255 255 255 / 0.55), transparent 60%), linear-gradient(160deg, var(--frame), color-mix(in srgb, var(--element) 75%, var(--gz-outline)) 140%)",
   boxShadow:
-    "inset 0 0 0 1.2cqw color-mix(in srgb, var(--rarity, transparent) 85%, transparent), 0 3cqw 0 var(--cz-outline), 0 8cqw 10cqw -4cqw var(--cz-contact)",
+    "inset 0 0 0 1.2cqw color-mix(in srgb, var(--rarity, transparent) 85%, transparent), 0 3cqw 0 var(--gz-outline), 0 8cqw 10cqw -4cqw var(--gz-contact)",
 } as const;
 
-/** .cz-tcard[data-selected] .cz-tcard__front: the rarity ring again, the reward ring round it, the same drop. */
+/** .gz-tcard[data-selected] .gz-tcard__front: the rarity ring again, the reward ring round it, the same drop. */
 export const TCARD_SELECTED = {
   boxShadow:
-    "inset 0 0 0 1.2cqw var(--rarity, transparent), 0 0 0 1.6cqw var(--cz-reward), 0 3cqw 0 var(--cz-outline), 0 8cqw 10cqw -4cqw var(--cz-contact)",
+    "inset 0 0 0 1.2cqw var(--rarity, transparent), 0 0 0 1.6cqw var(--gz-reward), 0 3cqw 0 var(--gz-outline), 0 8cqw 10cqw -4cqw var(--gz-contact)",
 } as const;
 
-/** .cz-tcard[data-unowned] .cz-tcard__front: the sunken silhouette (its dashed border-style is not carried). */
+/** .gz-tcard[data-unowned] .gz-tcard__front: the sunken silhouette (its dashed border-style is not carried). */
 export const TCARD_UNOWNED = {
-  background: "var(--cz-surface-sunken)",
+  background: "var(--gz-surface-sunken)",
   boxShadow: "none",
-  /** .cz-tcard[data-unowned] .cz-tcard__head, .cz-tcard[data-unowned] .cz-tcard__type. */
-  ink: "var(--cz-text-muted)",
+  /** .gz-tcard[data-unowned] .gz-tcard__head, .gz-tcard[data-unowned] .gz-tcard__type. */
+  ink: "var(--gz-text-muted)",
 } as const;
 
 /** The panels of the front in plastic: the head, the art window, the type pill, the body. */
 export const TCARD_HEAD = {
-  border: "0.9cqw solid var(--cz-outline)",
-  background: "linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface))",
-  boxShadow: "0 1cqw 0 color-mix(in srgb, var(--cz-outline) 70%, transparent)",
+  border: "0.9cqw solid var(--gz-outline)",
+  background: "linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface))",
+  boxShadow: "0 1cqw 0 color-mix(in srgb, var(--gz-outline) 70%, transparent)",
 } as const;
-export const TCARD_STAT_LABEL = { color: "var(--cz-text-muted)" } as const;
+export const TCARD_STAT_LABEL = { color: "var(--gz-text-muted)" } as const;
 
 export const TCARD_ART = {
-  border: "1.2cqw solid var(--cz-outline)",
-  background: "radial-gradient(circle at 50% 42%, rgb(255 255 255 / 0.85), color-mix(in srgb, var(--element) 30%, var(--cz-surface-top)) 70%)",
+  border: "1.2cqw solid var(--gz-outline)",
+  background: "radial-gradient(circle at 50% 42%, rgb(255 255 255 / 0.85), color-mix(in srgb, var(--element) 30%, var(--gz-surface-top)) 70%)",
   boxShadow: "inset 0 -1.6cqw 0 color-mix(in srgb, var(--element) 25%, transparent)",
 } as const;
 
 export const TCARD_BADGE = {
-  border: "0.8cqw solid var(--cz-outline)",
-  background: "var(--cz-reward)",
-  color: "var(--cz-reward-text)",
+  border: "0.8cqw solid var(--gz-outline)",
+  background: "var(--gz-reward)",
+  color: "var(--gz-reward-text)",
 } as const;
 
 export const TCARD_TYPE = {
-  background: "color-mix(in srgb, var(--cz-surface-top) 82%, transparent)",
-  color: "var(--cz-text)",
+  background: "color-mix(in srgb, var(--gz-surface-top) 82%, transparent)",
+  color: "var(--gz-text)",
 } as const;
 export const TCARD_ELEMENT = {
-  border: "0.6cqw solid var(--cz-outline)",
-  background: "color-mix(in srgb, var(--element) 30%, var(--cz-surface-top))",
+  border: "0.6cqw solid var(--gz-outline)",
+  background: "color-mix(in srgb, var(--element) 30%, var(--gz-surface-top))",
 } as const;
 
 export const TCARD_BODY = {
-  border: "0.9cqw solid var(--cz-outline)",
-  background: "var(--cz-surface)",
+  border: "0.9cqw solid var(--gz-outline)",
+  background: "var(--gz-surface)",
 } as const;
-/** .cz-tcard__body--empty. */
+/** .gz-tcard__body--empty. */
 export const TCARD_BODY_EMPTY = {
-  background: "color-mix(in srgb, var(--cz-surface) 70%, transparent)",
+  background: "color-mix(in srgb, var(--gz-surface) 70%, transparent)",
 } as const;
-/** .cz-tcard__ability + .cz-tcard__ability, and .cz-tcard__flavor: the rule above each. */
+/** .gz-tcard__ability + .gz-tcard__ability, and .gz-tcard__flavor: the rule above each. */
 export const TCARD_SEP = {
-  border: "0.6cqw dashed color-mix(in srgb, var(--cz-outline) 30%, transparent)",
+  border: "0.6cqw dashed color-mix(in srgb, var(--gz-outline) 30%, transparent)",
 } as const;
 export const TCARD_COST = {
-  border: "0.7cqw solid var(--cz-outline)",
-  background: "color-mix(in srgb, var(--element) 35%, var(--cz-surface-top))",
+  border: "0.7cqw solid var(--gz-outline)",
+  background: "color-mix(in srgb, var(--element) 35%, var(--gz-surface-top))",
 } as const;
-export const TCARD_MUTED = { color: "var(--cz-text-muted)" } as const;
-/** .cz-tcard__foot: the ink pulled toward the element. */
+export const TCARD_MUTED = { color: "var(--gz-text-muted)" } as const;
+/** .gz-tcard__foot: the ink pulled toward the element. */
 export const TCARD_FOOT = {
-  color: "color-mix(in srgb, var(--cz-text) 85%, var(--element))",
+  color: "color-mix(in srgb, var(--gz-text) 85%, var(--element))",
 } as const;
 export const TCARD_GEM = {
-  border: "0.6cqw solid var(--cz-outline)",
-  background: "var(--rarity, var(--cz-surface))",
+  border: "0.6cqw solid var(--gz-outline)",
+  background: "var(--rarity, var(--gz-surface))",
 } as const;
 
 /** The foil, as each of its two finishes paints it: the rule's own gradient, where it stands, how large it is,
    the blend the face's one canvas carries with its own composite operation, and the animation the rule plays.
-   The cz-foil drift of the background-position is what a static face canvas cannot carry; the shorthand is kept
+   The gz-foil drift of the background-position is what a static face canvas cannot carry; the shorthand is kept
    here and named, never dropped in silence. */
 export const TCARD_FOIL = {
   holo: {
@@ -299,7 +299,7 @@ export const TCARD_FOIL = {
     size: "260% 260%",
     blend: "color-dodge",
     opacity: 0.35,
-    animation: "cz-foil 6s ease-in-out infinite alternate",
+    animation: "gz-foil 6s ease-in-out infinite alternate",
   },
   shimmer: {
     background: "linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.7) 50%, transparent 62%)",
@@ -307,85 +307,85 @@ export const TCARD_FOIL = {
     size: "300% 100%",
     blend: "soft-light",
     opacity: 0.6,
-    animation: "cz-foil 5s ease-in-out infinite alternate",
+    animation: "gz-foil 5s ease-in-out infinite alternate",
   },
 } as const;
-/** .cz-tcard[data-active] .cz-tcard__foil. */
+/** .gz-tcard[data-active] .gz-tcard__foil. */
 export const TCARD_FOIL_ACTIVE = 0.8;
 
-/** .cz-tcard__glare: the light round the pointer, over the face in the canvas's own overlay. */
+/** .gz-tcard__glare: the light round the pointer, over the face in the canvas's own overlay. */
 export const TCARD_GLARE = {
   background: "radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.5), transparent 46%)",
   blend: "overlay",
-  transition: "opacity var(--cz-motion-base) ease-out",
+  transition: "opacity var(--gz-motion-base) ease-out",
 } as const;
 
-/** .cz-tcard__back, .cz-tcard__back-art and .cz-tcard__back-mark, as the rule paints them in plastic. */
+/** .gz-tcard__back, .gz-tcard__back-art and .gz-tcard__back-mark, as the rule paints them in plastic. */
 export const TCARD_BACK = {
-  border: "1.6cqw solid var(--cz-outline)",
-  background: "var(--cz-primary)",
-  boxShadow: "0 3cqw 0 var(--cz-outline)",
+  border: "1.6cqw solid var(--gz-outline)",
+  background: "var(--gz-primary)",
+  boxShadow: "0 3cqw 0 var(--gz-outline)",
 } as const;
 export const TCARD_BACK_ART = {
   inset: "3cqw",
   radius: "4cqw",
-  border: "1cqw solid color-mix(in srgb, var(--cz-primary-text) 55%, transparent)",
+  border: "1cqw solid color-mix(in srgb, var(--gz-primary-text) 55%, transparent)",
   background:
-    "radial-gradient(circle, color-mix(in srgb, var(--cz-primary-text) 22%, transparent) 1.2cqw, transparent 1.4cqw) 0 0 / 8cqw 8cqw, linear-gradient(160deg, color-mix(in srgb, var(--cz-primary) 80%, #fff), var(--cz-primary-wall))",
+    "radial-gradient(circle, color-mix(in srgb, var(--gz-primary-text) 22%, transparent) 1.2cqw, transparent 1.4cqw) 0 0 / 8cqw 8cqw, linear-gradient(160deg, color-mix(in srgb, var(--gz-primary) 80%, #fff), var(--gz-primary-wall))",
 } as const;
 export const TCARD_BACK_MARK = {
   side: "34cqw",
-  border: "1.6cqw solid var(--cz-outline)",
-  background: "radial-gradient(circle at 35% 30%, #fff 0 12%, var(--cz-reward) 40%, color-mix(in srgb, var(--cz-reward) 70%, var(--cz-outline)) 100%)",
-  boxShadow: "0 2cqw 0 var(--cz-outline)",
+  border: "1.6cqw solid var(--gz-outline)",
+  background: "radial-gradient(circle at 35% 30%, #fff 0 12%, var(--gz-reward) 40%, color-mix(in srgb, var(--gz-reward) 70%, var(--gz-outline)) 100%)",
+  boxShadow: "0 2cqw 0 var(--gz-outline)",
 } as const;
 
 /* ------------------------------------------------------------------ Liquid Glass */
 
-/** .cz-tcard__front under Liquid Glass: the sheen over the element's wash at half, over the surface at 62%. */
+/** .gz-tcard__front under Liquid Glass: the sheen over the element's wash at half, over the surface at 62%. */
 export const TCARD_FRONT_GLASS = {
-  border: "color-mix(in srgb, var(--rarity, var(--cz-outline)) 55%, transparent)",
+  border: "color-mix(in srgb, var(--rarity, var(--gz-outline)) 55%, transparent)",
   background:
-    "var(--cz-glass-sheen), linear-gradient(160deg, color-mix(in srgb, var(--element) 42%, transparent), color-mix(in srgb, var(--element) 22%, transparent)), color-mix(in srgb, var(--cz-surface) 62%, transparent)",
-  boxShadow: "var(--cz-glass-rim), inset 0 0 0 1.2cqw color-mix(in srgb, var(--rarity, transparent) 45%, transparent), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
+    "var(--gz-glass-sheen), linear-gradient(160deg, color-mix(in srgb, var(--element) 42%, transparent), color-mix(in srgb, var(--element) 22%, transparent)), color-mix(in srgb, var(--gz-surface) 62%, transparent)",
+  boxShadow: "var(--gz-glass-rim), inset 0 0 0 1.2cqw color-mix(in srgb, var(--rarity, transparent) 45%, transparent), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
 } as const;
 
-/** .cz-tcard__head, .cz-tcard__body and .cz-tcard__type under Liquid Glass: the frost the rule gives them. */
+/** .gz-tcard__head, .gz-tcard__body and .gz-tcard__type under Liquid Glass: the frost the rule gives them. */
 export const TCARD_PANEL_GLASS = {
-  border: "color-mix(in srgb, var(--cz-outline) 22%, transparent)",
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface-top) var(--cz-glass-board), transparent)",
-  boxShadow: "var(--cz-glass-rim)",
+  border: "color-mix(in srgb, var(--gz-outline) 22%, transparent)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .cz-tcard__art under Liquid Glass. */
+/** .gz-tcard__art under Liquid Glass. */
 export const TCARD_ART_GLASS = {
-  border: "color-mix(in srgb, var(--cz-outline) 30%, transparent)",
-  boxShadow: "var(--cz-glass-rim), inset 0 -1.6cqw 0 color-mix(in srgb, var(--element) 20%, transparent)",
+  border: "color-mix(in srgb, var(--gz-outline) 30%, transparent)",
+  boxShadow: "var(--gz-glass-rim), inset 0 -1.6cqw 0 color-mix(in srgb, var(--element) 20%, transparent)",
 } as const;
 
-/** .cz-tcard__element, .cz-tcard__cost and .cz-tcard__badge under Liquid Glass. */
+/** .gz-tcard__element, .gz-tcard__cost and .gz-tcard__badge under Liquid Glass. */
 export const TCARD_CHIP_GLASS = {
-  border: "color-mix(in srgb, var(--cz-outline) 35%, transparent)",
-  boxShadow: "var(--cz-glass-rim)",
+  border: "color-mix(in srgb, var(--gz-outline) 35%, transparent)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .cz-tcard__back under Liquid Glass. */
+/** .gz-tcard__back under Liquid Glass. */
 export const TCARD_BACK_GLASS = {
-  border: "color-mix(in srgb, var(--cz-outline) 35%, transparent)",
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--cz-primary) var(--cz-glass-tint), transparent)",
-  boxShadow: "var(--cz-glass-rim), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
+  border: "color-mix(in srgb, var(--gz-outline) 35%, transparent)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--gz-primary) var(--gz-glass-tint), transparent)",
+  boxShadow: "var(--gz-glass-rim), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
 } as const;
 
-/** .cz-tcard[data-unowned] .cz-tcard__front under Liquid Glass. */
+/** .gz-tcard[data-unowned] .gz-tcard__front under Liquid Glass. */
 export const TCARD_UNOWNED_GLASS = {
-  border: "color-mix(in srgb, var(--cz-outline) 40%, transparent)",
-  background: "var(--cz-glass-fill)",
-  boxShadow: "var(--cz-glass-rim)",
+  border: "color-mix(in srgb, var(--gz-outline) 40%, transparent)",
+  background: "var(--gz-glass-fill)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .cz-tcard[data-selected] .cz-tcard__front under Liquid Glass. */
+/** .gz-tcard[data-selected] .gz-tcard__front under Liquid Glass. */
 export const TCARD_SELECTED_GLASS = {
-  boxShadow: "var(--cz-glass-rim), 0 0 0 1.6cqw color-mix(in srgb, var(--cz-reward) 70%, transparent), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
+  boxShadow: "var(--gz-glass-rim), 0 0 0 1.6cqw color-mix(in srgb, var(--gz-reward) 70%, transparent), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35)",
 } as const;
 
 /* ------------------------------------------------------------------ the front's five rows */

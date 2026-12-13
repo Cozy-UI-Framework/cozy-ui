@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   extraFiles: ["selection-core"],
   dependencies: [],
   description:
-    "Zero-dependency native SVG time-series chart in a Cozy telemetry frame: multiple series, threshold lines, live streaming updates, pointer/keyboard scrubber tooltip and shared selectedId highlight.",
+    "Zero-dependency native SVG time-series chart in a Goozz telemetry frame: multiple series, threshold lines, live streaming updates, pointer/keyboard scrubber tooltip and shared selectedId highlight.",
   examples: [
     { id: "time-series-chart-demo", description: "Click any valve badge or legend pill to sync selectedId across the schematic, gauge and chart. Press Sample spike to append live telemetry." },
   ],

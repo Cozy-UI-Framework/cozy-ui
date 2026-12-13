@@ -1,6 +1,6 @@
 import * as React from "react";
-import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger, SpatialText, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger, SpatialText, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 
 /** The camera: 1.55 m in front of the wall, a hand's width aside, where the stage shows the wall and the desk, and no page beyond the wall. */
@@ -25,14 +25,14 @@ function PanelLine({ text }: { text: string }) {
 
 /** The tabs of the demo, inside the scene: four triggers, one carrying a glyph. */
 function FarmTabs({ onPick }: { onPick: (where: string) => void }) {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const [tab, setTab] = React.useState("fields");
   const pick = (next: string) => {
     setTab(next);
     onPick(next);
   };
-  // The tabs are their tray and the line of the panel a --cz-space-4 under it (.cz-tabs__content): the tray's
+  // The tabs are their tray and the line of the panel a --gz-space-4 under it (.gz-tabs__content): the tray's
   // centre, where the tabs stand, is half that panel above the middle, so the two are centred on the wall.
   const panel = tokens.space["4"] + Math.max(...Object.values(PANELS).map((line) => measure(line, "body").height));
   const centre: [number, number, number] = [0, MID + (panel / 2) * px(1), 0.02];
@@ -60,7 +60,7 @@ export default function SpatialTabsDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <FarmTabs onPick={setTab} />
     </SpatialDemoFrame>
   );

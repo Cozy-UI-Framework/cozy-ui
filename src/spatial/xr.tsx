@@ -5,29 +5,29 @@ import { createXRStore, XR, XROrigin } from "@react-three/xr";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { useOptionalSpatialContext } from "./input";
 import { sessionOriginPosition, type SessionKind } from "./session-origin";
-import { useCozySpatialColors } from "./theme";
+import { useGoozzSpatialColors } from "./theme";
 
-export type CozyXRSessionState = {
+export type GoozzXRSessionState = {
   supportedVR: boolean;
   supportedAR: boolean;
   sessionMode: "none" | "immersive-vr" | "immersive-ar";
   error: string | null;
 };
 
-export type CozyXRStore = ReturnType<typeof createXRStore>;
+export type GoozzXRStore = ReturnType<typeof createXRStore>;
 
-export type CozyXRHandle = {
-  store: CozyXRStore;
-  xrState: CozyXRSessionState;
+export type GoozzXRHandle = {
+  store: GoozzXRStore;
+  xrState: GoozzXRSessionState;
   enterVR: () => Promise<boolean>;
   enterAR: () => Promise<boolean>;
   exitXR: () => Promise<void>;
 };
 
 /** Creates a reusable WebXR store + session helpers for Desktop 3D, VR ray and AR placement. */
-export function useCozyXR(): CozyXRHandle {
+export function useGoozzXR(): GoozzXRHandle {
   const store = React.useMemo(() => createXRStore({ emulate: false }), []);
-  const [xrState, setXrState] = React.useState<CozyXRSessionState>({
+  const [xrState, setXrState] = React.useState<GoozzXRSessionState>({
     supportedVR: false,
     supportedAR: false,
     sessionMode: "none",
@@ -202,7 +202,7 @@ export type SpatialArPlacementRigProps = {
 /** AR placement rig: renders a tabletop preview footprint in AR preview mode, then locks the UI cluster on place. */
 function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
   const spatial = useOptionalSpatialContext();
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const mode = spatial?.mode ?? "desktop";
   const ar = spatial?.arPlacement ?? { status: "idle", position: [0, 0, 0] as [number, number, number], rotationY: 0 };
   const ringRef = React.useRef<THREE.Mesh>(null);
@@ -247,7 +247,7 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
         <meshBasicMaterial transparent opacity={0} />
       </mesh>
 
-      {/* Cozy AR reticle ring while previewing placement */}
+      {/* Goozz AR reticle ring while previewing placement */}
       {ar.status === "preview" && (
         <mesh ref={ringRef} position={[ar.position[0], 0.015, ar.position[2]]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.78, 0.92, 48]} />
@@ -264,8 +264,8 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
 }
 
 export type SpatialSessionOriginProps = {
-  /** The session the app is in (CozyXRHandle xrState.sessionMode). "none" renders nothing. */
-  session: CozyXRSessionState["sessionMode"];
+  /** The session the app is in (GoozzXRHandle xrState.sessionMode). "none" renders nothing. */
+  session: GoozzXRSessionState["sessionMode"];
   /** The point of the scene to bring in front of the user, in metres. Only x and z are read: the user stands on the floor. Default [0, 0, 0]. */
   aim?: [number, number, number];
   /** Metres between the user and aim. Default 2 in VR, 1.8 in AR. */

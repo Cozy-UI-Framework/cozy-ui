@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-camera-path",
   section: "Props & camera",
   order: 30,
-  short: "3D Cozy camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
+  short: "3D Goozz camera path: keyed shots eased in time, a portrait widening and shake impulses, driven by a clock you control.",
   card: {
     what: "A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.",
     props: "keys, t, shakes, portrait, loop, enabled",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/cozy-ui/spatial"
+import { SpatialCameraPath, SpatialClock, SpatialTree, type CameraKey } from "@0xtrou/goozz-ui/spatial"
 
 const KEYS: CameraKey[] = [
   { at: 0, position: [-3.4, 1.3, 3.2], target: [0, 0.6, -0.5], fov: 42 },
@@ -55,7 +55,7 @@ const KEYS: CameraKey[] = [
     "The camera holds the first key before it and the last key after.",
     "portrait: \"auto\" reads the canvas: taller than wide is a portrait frame.",
     "The pure arithmetic is cameraAt, cameraShake, cameraPortrait and cameraFrame. They are exported and usable in a video composition or a test.",
-    "To drive it from a video frame give t={frame / fps}, or wrap the scene in <SpatialClock time={frame / fps}>. A CozyFrame around the <Canvas> does not reach inside it: React context does not cross the canvas, which is why t and SpatialClock exist.",
+    "To drive it from a video frame give t={frame / fps}, or wrap the scene in <SpatialClock time={frame / fps}>. A GoozzFrame around the <Canvas> does not reach inside it: React context does not cross the canvas, which is why t and SpatialClock exist.",
     "Under prefers-reduced-motion without t it rests on the last shot.",
   ],
 };

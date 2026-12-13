@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Cozy UI MCP server (stdio). Everything it serves is bundled in data.json, built from the docs site,
+// Goozz UI MCP server (stdio). Everything it serves is bundled in data.json, built from the docs site,
 // so it works offline and always matches the published version.
 //
-// Resources (mcpfs: resources/…): cozy-ui://overview.md, cozy-ui://install.md, cozy-ui://palettes.md,
-//   cozy-ui://tokens.json, one cozy-ui://guides/<slug>.md per guide (materials, motion, game UI, …)
-//   and one cozy-ui://components/<slug>.md per component.
+// Resources (mcpfs: resources/…): goozz-ui://overview.md, goozz-ui://install.md, goozz-ui://palettes.md,
+//   goozz-ui://tokens.json, one goozz-ui://guides/<slug>.md per guide (materials, motion, game UI, …)
+//   and one goozz-ui://components/<slug>.md per component.
 // Tools (mcpfs: tools/…): list_components, get_component, get_guide, search_docs, get_install_command.
 import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -22,7 +22,7 @@ for (const c of data.components) {
 const text = (t, isError = false) => (isError ? { content: [{ type: "text", text: t }], isError: true } : { content: [{ type: "text", text: t }] });
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const findComponent = (name) => {
-  const cleaned = String(name).trim().replace(/^(?:cozy-ui:\/\/components\/|@cozy\/|(?:0xtrou|Cozy-UI-Framework)\/cozy-ui\/|@0xtrou\/cozy-ui\/)/i, "").replace(/#.*$/, "").replace(/\.md$/i, "");
+  const cleaned = String(name).trim().replace(/^(?:goozz-ui:\/\/components\/|@goozz\/|(?:0xtrou|goozz-ui)\/goozz-ui\/|@0xtrou\/goozz-ui\/)/i, "").replace(/#.*$/, "").replace(/\.md$/i, "");
   const raw = cleaned.toLowerCase();
   if (!raw) return undefined;
   const slug = toSlug(cleaned);
@@ -32,33 +32,33 @@ const findComponent = (name) => {
 };
 const GUIDE_ALIASES = { install: "installation", intro: "introduction", glass: "materials", "liquid-glass": "materials" };
 const findGuide = (name) => {
-  const cleaned = String(name).trim().replace(/^cozy-ui:\/\/guides\//i, "").replace(/\.md$/i, "");
+  const cleaned = String(name).trim().replace(/^goozz-ui:\/\/guides\//i, "").replace(/\.md$/i, "");
   const raw = cleaned.toLowerCase();
   if (!raw) return undefined;
   const slug = GUIDE_ALIASES[toSlug(cleaned)] ?? toSlug(cleaned);
   return (data.guides ?? []).find((x) => x.slug === slug || x.title.toLowerCase() === raw);
 };
 
-const server = new McpServer({ name: "cozy-ui", title: "Cozy UI", version: pkg.version });
+const server = new McpServer({ name: "goozz-ui", title: "Goozz UI", version: pkg.version });
 
 const md = (uri, name, title, description, body) =>
   server.registerResource(name, uri, { title, description, mimeType: "text/markdown" }, async (u) => ({ contents: [{ uri: u.href, mimeType: "text/markdown", text: body }] }));
 
-md("cozy-ui://overview.md", "overview", "Cozy UI overview", "What Cozy UI is, the component list and where the docs live.", data.overview);
-md("cozy-ui://install.md", "install", "Install Cozy UI", "npm package and shadcn CLI install steps.", data.install);
-md("cozy-ui://palettes.md", "palettes", "Palettes", "The five colour palettes and their roles.", data.palettes);
-server.registerResource("tokens", "cozy-ui://tokens.json", { title: "Design tokens", description: "Base tokens and palette colour roles (tokens.json).", mimeType: "application/json" },
+md("goozz-ui://overview.md", "overview", "Goozz UI overview", "What Goozz UI is, the component list and where the docs live.", data.overview);
+md("goozz-ui://install.md", "install", "Install Goozz UI", "npm package and shadcn CLI install steps.", data.install);
+md("goozz-ui://palettes.md", "palettes", "Palettes", "The five colour palettes and their roles.", data.palettes);
+server.registerResource("tokens", "goozz-ui://tokens.json", { title: "Design tokens", description: "Base tokens and palette colour roles (tokens.json).", mimeType: "application/json" },
   async (u) => ({ contents: [{ uri: u.href, mimeType: "application/json", text: JSON.stringify(data.tokens, null, 2) }] }));
 for (const g of data.guides ?? []) {
-  md(`cozy-ui://guides/${g.slug}.md`, `guide-${g.slug}`, g.title, g.description, g.markdown);
+  md(`goozz-ui://guides/${g.slug}.md`, `guide-${g.slug}`, g.title, g.description, g.markdown);
 }
 for (const c of data.components) {
-  md(`cozy-ui://components/${c.slug}.md`, `component-${c.slug}`, c.title, c.description, c.markdown);
+  md(`goozz-ui://components/${c.slug}.md`, `component-${c.slug}`, c.title, c.description, c.markdown);
 }
 
 server.registerTool("list_components", {
   title: "List components",
-  description: "Lists every Cozy UI component, grouped by section (game kit sections first), with a one-line description and its exports.",
+  description: "Lists every Goozz UI component, grouped by section (game kit sections first), with a one-line description and its exports.",
   inputSchema: {},
   annotations: readOnly,
 }, async () => {
@@ -117,11 +117,11 @@ const addDoc = (uri, title, body, { weight = 1, summary = "" } = {}) => {
 };
 const counts = (toks) => { const m = new Map(); for (const t of toks) m.set(t, (m.get(t) ?? 0) + 1); return m; };
 const guideSlugs = new Set((data.guides ?? []).map((g) => g.slug));
-for (const c of data.components) addDoc(`cozy-ui://components/${c.slug}.md`, c.title, c.markdown, { summary: `${c.slug} ${c.section ?? ""} ${c.description}` });
-for (const g of data.guides ?? []) addDoc(`cozy-ui://guides/${g.slug}.md`, g.title, g.markdown, { summary: g.description });
-if (!guideSlugs.has("installation")) addDoc("cozy-ui://install.md", "Install", data.install);
-if (!guideSlugs.has("palettes")) addDoc("cozy-ui://palettes.md", "Palettes", data.palettes);
-addDoc("cozy-ui://overview.md", "Overview", data.overview, { weight: 0.5 });
+for (const c of data.components) addDoc(`goozz-ui://components/${c.slug}.md`, c.title, c.markdown, { summary: `${c.slug} ${c.section ?? ""} ${c.description}` });
+for (const g of data.guides ?? []) addDoc(`goozz-ui://guides/${g.slug}.md`, g.title, g.markdown, { summary: g.description });
+if (!guideSlugs.has("installation")) addDoc("goozz-ui://install.md", "Install", data.install);
+if (!guideSlugs.has("palettes")) addDoc("goozz-ui://palettes.md", "Palettes", data.palettes);
+addDoc("goozz-ui://overview.md", "Overview", data.overview, { weight: 0.5 });
 const avgLen = chunks.length ? chunks.reduce((s, c) => s + c.len, 0) / chunks.length : 1;
 const df = new Map();
 for (const c of chunks) for (const t of new Set([...c.tf.keys(), ...c.head.keys()])) df.set(t, (df.get(t) ?? 0) + 1);
@@ -209,19 +209,19 @@ server.registerTool("get_install_command", {
     const coreNames = [...new Set(core.flatMap((c) => c.exports))];
     const spatialNames = [...new Set(spatial.flatMap((c) => c.exports))];
     const installLine = spatialNames.length
-      ? "npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr"
-      : "npm install @0xtrou/cozy-ui";
+      ? "npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr"
+      : "npm install @0xtrou/goozz-ui";
     const imports = [
-      coreNames.length ? `import { ${coreNames.join(", ")} } from "@0xtrou/cozy-ui";` : "",
-      spatialNames.length ? `import { ${spatialNames.join(", ")} } from "@0xtrou/cozy-ui/spatial";` : "",
+      coreNames.length ? `import { ${coreNames.join(", ")} } from "@0xtrou/goozz-ui";` : "",
+      spatialNames.length ? `import { ${spatialNames.join(", ")} } from "@0xtrou/goozz-ui/spatial";` : "",
     ].filter(Boolean).join("\n");
-    return text(`${installLine}\n\n// once, at the root\nimport "@0xtrou/cozy-ui/fonts.css";\nimport "@0xtrou/cozy-ui/styles.css"; // or "@0xtrou/cozy-ui/cozy.css" on Tailwind CSS v4\n\n${imports}`);
+    return text(`${installLine}\n\n// once, at the root\nimport "@0xtrou/goozz-ui/fonts.css";\nimport "@0xtrou/goozz-ui/styles.css"; // or "@0xtrou/goozz-ui/goozz.css" on Tailwind CSS v4\n\n${imports}`);
   }
-  const ns = data.namespace || "Cozy-UI-Framework/cozy-ui";
+  const ns = data.namespace || "goozz-ui/goozz-ui";
   if (ns.includes("/")) {
-    return text(`# Zero-config shadcn GitHub Registry (no components.json registries entry needed)\nnpx shadcn@latest add ${ns}/cozy-theme ${unique.map((c) => `${ns}/${c.file}`).join(" ")}`);
+    return text(`# Zero-config shadcn GitHub Registry (no components.json registries entry needed)\nnpx shadcn@latest add ${ns}/goozz-theme ${unique.map((c) => `${ns}/${c.file}`).join(" ")}`);
   }
-  return text(`# components.json → "registries": { "${ns}": "${data.registryUrl}/{name}.json" }\nnpx shadcn@latest add ${ns}/cozy-theme ${unique.map((c) => `${ns}/${c.file}`).join(" ")}`);
+  return text(`# components.json → "registries": { "${ns}": "${data.registryUrl}/{name}.json" }\nnpx shadcn@latest add ${ns}/goozz-theme ${unique.map((c) => `${ns}/${c.file}`).join(" ")}`);
 });
 
 await server.connect(new StdioServerTransport());

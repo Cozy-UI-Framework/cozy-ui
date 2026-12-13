@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.0xtrou/cozy-ui-mcp",
-  "description": "Cozy UI React component docs, props, install commands and design tokens for AI assistants.",
+  "name": "io.github.0xtrou/goozz-ui-mcp",
+  "description": "Goozz UI React component docs, props, install commands and design tokens for AI assistants.",
   "repository": {
-    "url": "https://github.com/Cozy-UI-Framework/cozy-ui",
+    "url": "https://github.com/goozz-ui/goozz-ui",
     "source": "github",
-    "subfolder": "packages/cozy-ui-mcp"
+    "subfolder": "packages/goozz-ui-mcp"
   },
-  "websiteUrl": "https://framework.solo.engineer/cozy-ui/docs/mcp/",
-  "version": "0.1.21",
+  "websiteUrl": "https://framework.solo.engineer/goozz-ui/docs/mcp/",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@0xtrou/cozy-ui-mcp",
-      "version": "0.1.21",
+      "identifier": "@0xtrou/goozz-ui-mcp",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       }

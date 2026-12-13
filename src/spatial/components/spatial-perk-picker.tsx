@@ -1,4 +1,4 @@
-// The kit's perk picker with real depth (.cz-perks in components.css, its Liquid Glass half in glass.css, drawn in
+// The kit's perk picker with real depth (.gz-perks in components.css, its Liquid Glass half in glass.css, drawn in
 // 2D by src/components/ui/perk-picker.tsx): a title and a line under it, a row of perk cards (a column when the board
 // is narrow), each card a face with its rarity's edge and its lines, and a foot of Skip, Reroll and Take it. The
 // arithmetic and the rule's numbers are in perk-picker-state.ts. On the DOM mirror the cards are one radiogroup (its
@@ -12,7 +12,7 @@ import { centredFrame } from "../frame";
 import { SpatialIcon } from "../icon";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { rarityColour } from "../item-info-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { drawRoundedRect } from "../paint";
 import {
   PERK_PICKER,
@@ -34,7 +34,7 @@ import {
 } from "../perk-picker-state";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialButton } from "./spatial-button";
 
 /** One perk offered: the strings the 2D Perk carries, and the icon as one <svg>. */
@@ -80,7 +80,7 @@ export type SpatialPerkPickerProps<T = unknown> = {
   /** Replaces the inside of a card: drawn on the card's own face, with its frame. */
   renderPerk?: (perk: SpatialPerk<T>, state: SpatialPerkState) => React.ReactNode;
   labels?: Partial<PerkPickerLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -96,7 +96,7 @@ export type SpatialPerkPickerProps<T = unknown> = {
 };
 
 /** The edge of an unlocked card: color-mix of --edge (the rarity) and the outline, as the rule writes it. */
-const RARITY_EDGE = "color-mix(in srgb, var(--rarity, var(--cz-outline-soft)) 80%, var(--cz-outline))";
+const RARITY_EDGE = "color-mix(in srgb, var(--rarity, var(--gz-outline-soft)) 80%, var(--gz-outline))";
 
 type CardPlace = { perk: SpatialPerk<unknown>; index: number; box: SpatialBox; layout: PerkCardLayout; lines: PerkLine[] };
 
@@ -109,7 +109,7 @@ type PerkCardProps = CardPlace & {
   inRow: boolean;
   groupId: string;
   selected: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the card does not know the app's own data type
   renderPerk?: (perk: SpatialPerk<any>, state: SpatialPerkState) => React.ReactNode;
   onPick: (perk: SpatialPerk<unknown>) => void;
@@ -117,7 +117,7 @@ type PerkCardProps = CardPlace & {
 
 /** One perk card: a radio of the radiogroup on the mirror, its face with the rarity's edge, its lines and its icon. */
 function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow, groupId, selected, material, renderPerk, onPick }: PerkCardProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const locked = !!perk.locked;
   const { state, pointerHandlers } = useSpatialControl({
     id,
@@ -135,9 +135,9 @@ function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow,
   const at: [number, number, number] = [placed.at[0], placed.at[1] + rise * each, placed.at[2]];
   const { width, height } = { width: box.width, height: layout.height };
   const colour = rarityColour(perk.rarity, rarities);
-  const reads = withVars(read, { "--rarity": colour ?? "var(--cz-outline-soft)" });
+  const reads = withVars(read, { "--rarity": colour ?? "var(--gz-outline-soft)" });
   const edge = cssColorText(RARITY_EDGE, reads);
-  const reward = cssColorText("var(--cz-reward)", read);
+  const reward = cssColorText("var(--gz-reward)", read);
   const face = React.useMemo(() => centredFrame(width, height, each), [width, height, each]);
 
   // The edge of an unlocked card, drawn over its face in the rarity's colour (the 2D border).
@@ -157,7 +157,7 @@ function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow,
   return (
     <group position={at} name={id} userData={{ spatialLabel: label }}>
       {selected && reward && (
-        // .cz-perks__card[data-selected]: the 4px ring of --cz-reward round the card.
+        // .gz-perks__card[data-selected]: the 4px ring of --gz-reward round the card.
         <SpatialCast size={[px(width), px(height)]} radius={tokens.radius.lg} shadow={`0 0 0 ${PERK_PICKER.selectedRing}px ${reward}`} />
       )}
       <SpatialSurface
@@ -201,7 +201,7 @@ function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow,
 }
 
 /**
- * 3D Cozy perk picker: the 2D perk picker, drawn in depth. A radiogroup of perk cards with their rarity edges and the
+ * 3D Goozz perk picker: the 2D perk picker, drawn in depth. A radiogroup of perk cards with their rarity edges and the
  * chosen one raised under a reward ring, and the Skip, Reroll and Take it buttons under them.
  */
 function SpatialPerkPicker<T = unknown>({
@@ -232,7 +232,7 @@ function SpatialPerkPicker<T = unknown>({
   width: widthProp,
 }: SpatialPerkPickerProps<T>) {
   const groupId = id ?? `spatial-perk-picker-${React.useId()}`;
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const labels: PerkPickerLabels = { ...PERK_PICKER_LABELS, ...labelsProp };
   const [innerValue, setInner] = React.useState<string | null>(defaultValue);

@@ -1,5 +1,5 @@
 // What the wallet bar paints that no other piece of the kit does: the thin bar under a capped amount
-// (.cz-currency__cap and its fill). Dependency-free painter, as paint.ts is: the colours are handed in, read by the
+// (.gz-currency__cap and its fill). Dependency-free painter, as paint.ts is: the colours are handed in, read by the
 // component from the rule's words through the theme. pnpm test.
 import { drawRoundedRect } from "./paint";
 

@@ -1,4 +1,4 @@
-// Frame-loop motion for Cozy Spatial: durations and easings come from the motion tokens.
+// Frame-loop motion for Goozz Spatial: durations and easings come from the motion tokens.
 import * as React from "react";
 import { useFrame } from "@react-three/fiber";
 import {
@@ -12,7 +12,7 @@ import {
 } from "./material";
 import { easeProgress } from "./motion";
 import { kitAnimation } from "./kit-keyframes";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import type { Bezier } from "./units";
 
 /** Longest frame that still counts as time passing: a hitch or a waking tab must not finish a tween at once. */
@@ -53,7 +53,7 @@ export function useSpatialTween(target: number, durationMs: number, ease: Bezier
 
 /** An animation of the kit for the hooks here: its `animation:` as its rule plays it, read with the theme's tokens (kitAnimation). */
 export function useKitAnimation(animation: string): SpatialKeyframes {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   return kitAnimation(animation, { tokens });
 }
 
@@ -61,8 +61,8 @@ export function useKitAnimation(animation: string): SpatialKeyframes {
 const holds = (animation: SpatialKeyframes) => animation.fill === "forwards" || animation.fill === "both";
 
 /**
- * A piece playing a one-shot animation of the kit: cz-jelly when a checkbox is chosen, cz-squish as a switch
- * thumb lands, cz-stamp as a check mark appears, cz-rise as a panel of tabs comes in. It runs from the first
+ * A piece playing a one-shot animation of the kit: gz-jelly when a checkbox is chosen, gz-squish as a switch
+ * thumb lands, gz-stamp as a check mark appears, gz-rise as a panel of tabs comes in. It runs from the first
  * frame the piece is on stage and again whenever `take` changes while `when` holds (a checkbox is not carried
  * while it empties). Read the pose on the frame loop. `extent` is what a length the keyframes write in % is
  * taken of. As CSS fills: before a delay the piece holds the first keyframe when the animation fills backwards,
@@ -117,8 +117,8 @@ export function useSpatialPose(animation: SpatialKeyframes | null, take: unknown
 }
 
 /**
- * A piece playing a looping animation of the kit: cz-spin on a pending ring, cz-bob on a bouncing badge,
- * cz-pulse-soft on a pending thumb, cz-status-ring around a lamp, cz-glint on a finished progress. It runs from
+ * A piece playing a looping animation of the kit: gz-spin on a pending ring, gz-bob on a bouncing badge,
+ * gz-pulse-soft on a pending thumb, gz-status-ring around a lamp, gz-glint on a finished progress. It runs from
  * the first frame the piece is on stage, for as long as `when` holds, and starts over whenever `when` comes
  * back. Read the pose on the frame loop. It keeps the clock's time, as a CSS animation does, so pieces looping
  * together stay in step, and plays its direction: a round of alternate runs back from where the last one ended.

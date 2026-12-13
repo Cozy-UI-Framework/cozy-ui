@@ -1,4 +1,4 @@
-// The kit's reward chip (.cz-rwd in components.css, drawn in 2D by RewardChip in src/components/ui/reward-core.tsx):
+// The kit's reward chip (.gz-rwd in components.css, drawn in 2D by RewardChip in src/components/ui/reward-core.tsx):
 // what a reward is, the plain text a chip is labelled with, the lengths its rule writes, and how wide and tall a chip is
 // for its layout. The 2D helpers are copied here, because the foundation cannot import a module that loads React:
 // tests/spatial-reward-chip.test.mjs runs the 2D functions' own source against these. Dependency-free: pnpm test.
@@ -74,7 +74,7 @@ export function rewardParts(reward: Reward, currencies: Record<string, Currency>
 }
 
 /**
- * .cz-rwd, as its rule writes it: an inline-flex row of gap 6px, padding 3px 12px 3px 4px, a 2px outline, a pill, the
+ * .gz-rwd, as its rule writes it: an inline-flex row of gap 6px, padding 3px 12px 3px 4px, a 2px outline, a pill, the
  * text 14px at 1.2 in weight 700 (the amount 800). The icon is 26px square.
  */
 export const RWD_RULE = {
@@ -87,9 +87,9 @@ export const RWD_RULE = {
   fontPx: 14,
   lineHeight: 1.2,
   iconPx: 26,
-  /** .cz-rwd__letter: 13px at 800, the letter of a reward without an icon. */
+  /** .gz-rwd__letter: 13px at 800, the letter of a reward without an icon. */
   letterPx: 13,
-  /** .cz-rwd[data-layout="stack"]: 13px, gap 1px, no padding and no border; its icon is var(--rwd-icon, 36px). */
+  /** .gz-rwd[data-layout="stack"]: 13px, gap 1px, no padding and no border; its icon is var(--rwd-icon, 36px). */
   stackFontPx: 13,
   stackGapPx: 1,
   stackIconPx: 36,

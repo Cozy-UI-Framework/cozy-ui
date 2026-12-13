@@ -1,5 +1,5 @@
 // Synthesizes every sound in the video (no samples, no licences): UI clicks, pops,
-// a coin chime, typing, a whoosh, an end chime and a 38 s cozy lo-fi loop.
+// a coin chime, typing, a whoosh, an end chime and a 38 s warm lo-fi loop.
 // Writes 16-bit 44.1 kHz WAV files to public/.
 import { writeFileSync, mkdirSync } from "node:fs";
 

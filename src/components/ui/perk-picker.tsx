@@ -114,7 +114,7 @@ type PerkPickerProps<T = unknown> = Omit<React.ComponentProps<"div">, "title" | 
 
 function CheckMark() {
   return (
-    <span className="cz-perks__check" aria-hidden>
+    <span className="gz-perks__check" aria-hidden>
       <svg viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </span>
   );
@@ -186,18 +186,18 @@ function PerkPicker<T = unknown>({
     <div
       data-slot="perk-picker"
       data-variant={variant}
-      className={cn("cz-perks", className)}
+      className={cn("gz-perks", className)}
       {...props}
     >
-      <div className="cz-perks__head">
-        <h3 className="cz-perks__title" id={titleId}>{title ?? L.title}</h3>
-        {subtitle != null && <p className="cz-perks__subtitle">{subtitle}</p>}
+      <div className="gz-perks__head">
+        <h3 className="gz-perks__title" id={titleId}>{title ?? L.title}</h3>
+        {subtitle != null && <p className="gz-perks__subtitle">{subtitle}</p>}
       </div>
 
       {perks.length === 0 ? (
-        <p className="cz-perks__empty">{L.empty}</p>
+        <p className="gz-perks__empty">{L.empty}</p>
       ) : (
-        <div key={revealKey} className="cz-perks__cards" role="radiogroup" aria-labelledby={titleId} data-count={perks.length} style={{ "--n": Math.min(perks.length, 4) } as React.CSSProperties}>
+        <div key={revealKey} className="gz-perks__cards" role="radiogroup" aria-labelledby={titleId} data-count={perks.length} style={{ "--n": Math.min(perks.length, 4) } as React.CSSProperties}>
           {perks.map((perk, index) => {
             const locked = isLocked(perk);
             const isSel = perk.id === selectedId && !locked;
@@ -217,7 +217,7 @@ function PerkPicker<T = unknown>({
                 data-selected={isSel || undefined}
                 data-locked={locked || undefined}
                 data-rarity={perk.rarity}
-                className="cz-perks__card"
+                className="gz-perks__card"
                 style={{ "--i": index, ...rarityStyle(perk.rarity, rarities) } as React.CSSProperties}
                 onClick={() => select(perk)}
                 onDoubleClick={() => { if (!locked) { select(perk); confirm(perk); } }}
@@ -226,25 +226,25 @@ function PerkPicker<T = unknown>({
                 <CheckMark />
                 {renderPerk ? renderPerk(perk, { selected: isSel, locked, index }) : (
                   <>
-                    {perk.icon != null && <span className="cz-perks__icon"><GameIcon icon={perk.icon} alt="" /></span>}
-                    <span className="cz-perks__body">
+                    {perk.icon != null && <span className="gz-perks__icon"><GameIcon icon={perk.icon} alt="" /></span>}
+                    <span className="gz-perks__body">
                       {(perk.rarity || lvl) && (
-                        <span className="cz-perks__meta">
+                        <span className="gz-perks__meta">
                           <RarityBadge rarity={perk.rarity} rarities={rarities} />
-                          {lvl && <span className="cz-perks__level" data-new={lvl === L.new || undefined}>{lvl}</span>}
+                          {lvl && <span className="gz-perks__level" data-new={lvl === L.new || undefined}>{lvl}</span>}
                         </span>
                       )}
-                      <span className="cz-perks__name">{perk.name}</span>
-                      {perk.description != null && <span className="cz-perks__desc">{perk.description}</span>}
+                      <span className="gz-perks__name">{perk.name}</span>
+                      {perk.description != null && <span className="gz-perks__desc">{perk.description}</span>}
                       {perk.stats && perk.stats.length > 0 && (
-                        <span className="cz-perks__stats">
-                          {perk.stats.map((s, i) => <span key={i} className="cz-perks__stat"><span>{s.label}</span><b>{s.value}</b></span>)}
+                        <span className="gz-perks__stats">
+                          {perk.stats.map((s, i) => <span key={i} className="gz-perks__stat"><span>{s.label}</span><b>{s.value}</b></span>)}
                         </span>
                       )}
                       {perk.tags && perk.tags.length > 0 && (
-                        <span className="cz-perks__tags">{perk.tags.map((t) => <span key={t} className="cz-perks__tag">{t}</span>)}</span>
+                        <span className="gz-perks__tags">{perk.tags.map((t) => <span key={t} className="gz-perks__tag">{t}</span>)}</span>
                       )}
-                      {locked && <span className="cz-perks__lock">{reason}</span>}
+                      {locked && <span className="gz-perks__lock">{reason}</span>}
                     </span>
                   </>
                 )}
@@ -255,21 +255,21 @@ function PerkPicker<T = unknown>({
       )}
 
       {showFooter && (
-        <div className="cz-perks__foot">
-          {onSkip && <Button type="button" variant="outline" className="cz-perks__skip" onClick={onSkip}>{skipLabel ?? L.skip}</Button>}
+        <div className="gz-perks__foot">
+          {onSkip && <Button type="button" variant="outline" className="gz-perks__skip" onClick={onSkip}>{skipLabel ?? L.skip}</Button>}
           {showReroll && (
-            <Button type="button" variant="secondary" className="cz-perks__reroll" disabled={rerolls != null && rerolls <= 0} onClick={onReroll}>
+            <Button type="button" variant="secondary" className="gz-perks__reroll" disabled={rerolls != null && rerolls <= 0} onClick={onReroll}>
               {L.reroll}{rerolls != null ? ` (${rerolls})` : ""}
             </Button>
           )}
           {onConfirm && (
-            <Button type="button" variant="reward" className="cz-perks__confirm" disabled={!selected || isLocked(selected)} onClick={() => confirm(selected)}>
+            <Button type="button" variant="reward" className="gz-perks__confirm" disabled={!selected || isLocked(selected)} onClick={() => confirm(selected)}>
               {confirmLabel ?? L.confirm}
             </Button>
           )}
         </div>
       )}
-      <div className="cz-sr-only" aria-live="polite" role="status">{announce}</div>
+      <div className="gz-sr-only" aria-live="polite" role="status">{announce}</div>
     </div>
   );
 }

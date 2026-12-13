@@ -2,19 +2,19 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sonner",
   "title": "Sonner",
-  "description": "Toasts in the cozy skin.",
+  "description": "Toasts in the goozz skin.",
   "dependencies": [
     "sonner"
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme",
-    "Cozy-UI-Framework/cozy-ui/glyphs"
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/glyphs"
   ],
   "files": [
     {
       "path": "src/components/ui/sonner.tsx",
-      "content": "import { Toaster as Sonner, toast, type ToasterProps } from \"sonner\";\nimport { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph, SpinnerGlyph } from \"./glyphs\";\n\n/** shadcn Toaster: unstyled sonner wearing the cz-toast skin. Warnings use the rain glyph, never red. */\nfunction Toaster(props: ToasterProps) {\n  return (\n    <Sonner\n      position=\"top-center\"\n      gap={10}\n      toastOptions={{\n        unstyled: true,\n        classNames: {\n          toast: \"cz-toast\",\n          success: \"cz-toast--success\",\n          info: \"cz-toast--info\",\n          warning: \"cz-toast--warning\",\n          error: \"cz-toast--error\",\n        },\n      }}\n      icons={{\n        success: <RiceGlyph style={{ color: \"var(--cz-success)\" }} />,\n        info: <InfoGlyph style={{ color: \"var(--cz-outline)\" }} />,\n        warning: <RainGlyph style={{ color: \"var(--cz-info)\" }} />,\n        error: <CloseGlyph style={{ color: \"var(--cz-danger)\" }} />,\n        loading: <SpinnerGlyph style={{ color: \"var(--cz-outline)\" }} />,\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Toaster, toast };\n",
+      "content": "import { Toaster as Sonner, toast, type ToasterProps } from \"sonner\";\nimport { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph, SpinnerGlyph } from \"./glyphs\";\n\n/** shadcn Toaster: unstyled sonner wearing the gz-toast skin. Warnings use the rain glyph, never red. */\nfunction Toaster(props: ToasterProps) {\n  return (\n    <Sonner\n      position=\"top-center\"\n      gap={10}\n      toastOptions={{\n        unstyled: true,\n        classNames: {\n          toast: \"gz-toast\",\n          success: \"gz-toast--success\",\n          info: \"gz-toast--info\",\n          warning: \"gz-toast--warning\",\n          error: \"gz-toast--error\",\n        },\n      }}\n      icons={{\n        success: <RiceGlyph style={{ color: \"var(--gz-success)\" }} />,\n        info: <InfoGlyph style={{ color: \"var(--gz-outline)\" }} />,\n        warning: <RainGlyph style={{ color: \"var(--gz-info)\" }} />,\n        error: <CloseGlyph style={{ color: \"var(--gz-danger)\" }} />,\n        loading: <SpinnerGlyph style={{ color: \"var(--gz-outline)\" }} />,\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Toaster, toast };\n",
       "type": "registry:ui"
     }
   ],

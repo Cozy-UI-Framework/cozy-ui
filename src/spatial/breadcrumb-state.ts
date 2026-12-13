@@ -1,26 +1,26 @@
-// The arithmetic of the kit's breadcrumb trail (.cz-breadcrumb in components.css, drawn in 2D by
+// The arithmetic of the kit's breadcrumb trail (.gz-breadcrumb in components.css, drawn in 2D by
 // src/components/ui/breadcrumb.tsx): how wide its pieces are, and where each stands, as its
 // flex-wrap: wrap wraps whole pieces when the trail is given less width than it wants.
 // Dependency-free: pnpm test.
 
-/** .cz-breadcrumb and its pieces, as the rule writes them. */
+/** .gz-breadcrumb and its pieces, as the rule writes them. */
 export const BREADCRUMB = {
-  /** .cz-breadcrumb: gap: 6px — between neighbours on a line, and between the lines it wraps into. */
+  /** .gz-breadcrumb: gap: 6px — between neighbours on a line, and between the lines it wraps into. */
   gap: 6,
-  /** .cz-breadcrumb__link: padding: 2px 4px (its margin: -2px -4px only widens the 2D hit area). */
+  /** .gz-breadcrumb__link: padding: 2px 4px (its margin: -2px -4px only widens the 2D hit area). */
   linkPadX: 4,
   linkPadY: 2,
-  /** .cz-breadcrumb__link: border-radius: 6px — the link keeps its own, where --cz-radius-sm is 8px. */
+  /** .gz-breadcrumb__link: border-radius: 6px — the link keeps its own, where --gz-radius-sm is 8px. */
   radius: 6,
-  /** .cz-breadcrumb__sep svg: 14px square. */
+  /** .gz-breadcrumb__sep svg: 14px square. */
   sep: 14,
 } as const;
 
-/** What a hovered link paints itself with in plastic, as .cz-breadcrumb__link:hover writes it. */
-export const BREADCRUMB_PLASTIC = { hoverBackground: "var(--cz-surface-sunken)" } as const;
+/** What a hovered link paints itself with in plastic, as .gz-breadcrumb__link:hover writes it. */
+export const BREADCRUMB_PLASTIC = { hoverBackground: "var(--gz-surface-sunken)" } as const;
 
 /** What a hovered link paints itself with under Liquid Glass, as glass.css writes it. */
-export const BREADCRUMB_GLASS = { hoverBackground: "var(--cz-glass-fill)" } as const;
+export const BREADCRUMB_GLASS = { hoverBackground: "var(--gz-glass-fill)" } as const;
 
 /** A box of the trail, in design px from its top-left corner. */
 export type BreadcrumbBox = { x: number; y: number; width: number; height: number };
@@ -31,12 +31,12 @@ export type BreadcrumbPiece =
   | { kind: "page"; box: BreadcrumbBox }
   | { kind: "sep"; box: BreadcrumbBox };
 
-/** .cz-breadcrumb__link: its label plus the 4px of padding at each side. */
+/** .gz-breadcrumb__link: its label plus the 4px of padding at each side. */
 export function linkWidth(labelWidth: number): number {
   return labelWidth + 2 * BREADCRUMB.linkPadX;
 }
 
-/** .cz-breadcrumb__link: its label plus the 2px of padding above and below. */
+/** .gz-breadcrumb__link: its label plus the 2px of padding above and below. */
 export function linkHeight(labelHeight: number): number {
   return labelHeight + 2 * BREADCRUMB.linkPadY;
 }

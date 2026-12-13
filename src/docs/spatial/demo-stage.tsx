@@ -5,7 +5,7 @@ import * as React from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Button } from "@/components/ui/button";
-import { CozySoundProvider } from "@/components/ui/sound";
+import { GoozzSoundProvider } from "@/components/ui/sound";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   SpatialA11yMirror,
@@ -14,11 +14,11 @@ import {
   SpatialSessionOrigin,
   SpatialProvider,
   SpatialSessionContext,
-  useCozySpatialColors,
-  useCozyXR,
+  useGoozzSpatialColors,
+  useGoozzXR,
   useSpatialContext,
   XR,
-  type CozySpatialMaterial,
+  type GoozzSpatialMaterial,
 } from "@/spatial";
 import { SpatialPaper } from "@/paper/spatial-paper";
 import { paperOptionsFor, usePaperMotion } from "../site/palette";
@@ -47,7 +47,7 @@ const MODES = [
 export function DemoField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-[var(--cz-text-muted)]">{label}</span>
+      <span className="text-xs font-semibold text-[var(--gz-text-muted)]">{label}</span>
       {children}
     </div>
   );
@@ -181,7 +181,7 @@ const FORWARD = new THREE.Vector3(0, 0, -1);
  */
 function VrRayHint({ target, inSession }: { target: THREE.Vector3; inSession: boolean }) {
   const { mode } = useSpatialContext();
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const held = React.useRef<THREE.Group>(null);
   const beam = React.useRef<THREE.Group>(null);
   const aim = React.useMemo(() => new THREE.Vector3(), []);
@@ -227,7 +227,7 @@ const AR_SCALE = 0.6;
  * camera steps back and up from the desktop's close view, so the table it is placed on is in view.
  */
 export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: SpatialDemoCanvasProps) {
-  const { store, xrState, enterVR, enterAR, exitXR } = useCozyXR();
+  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR();
   // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
   const { mode } = useSpatialContext();
@@ -300,8 +300,8 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
 }
 
 /** The lights and the console the form controls are demonstrated on. */
-export function CozyConsole() {
-  const colors = useCozySpatialColors();
+export function GoozzConsole() {
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />
@@ -322,7 +322,7 @@ export function CozyConsole() {
 }
 
 /** The materials a demo can be shown in; the page's own material is chosen first. */
-const MATERIALS: { id: CozySpatialMaterial; label: string }[] = [
+const MATERIALS: { id: GoozzSpatialMaterial; label: string }[] = [
   { id: "plastic", label: "Plastic" },
   { id: "glass", label: "Liquid Glass" },
   { id: "paper", label: "Paper" },
@@ -359,10 +359,10 @@ export type SpatialDemoFrameProps = {
  */
 export function SpatialDemoFrame({ toggles = [], controls, status, camera, target, orbit, children }: SpatialDemoFrameProps) {
   const [mounted, setMounted] = React.useState(false);
-  const [material, setMaterial] = React.useState<CozySpatialMaterial | undefined>(undefined);
+  const [material, setMaterial] = React.useState<GoozzSpatialMaterial | undefined>(undefined);
   const [xr, setXr] = React.useState<SpatialXrApi | null>(null);
   const [log, setLog] = React.useState("");
-  const theme = useCozySpatialColors(material);
+  const theme = useGoozzSpatialColors(material);
   const emulation = useXrEmulation(async () => {
     await xr?.exitXR();
   });
@@ -372,13 +372,13 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
   const pressed = toggles.filter((option) => option.checked).map((option) => option.id);
 
   return (
-    <CozySoundProvider>
+    <GoozzSoundProvider>
       <SpatialProvider material={material}>
         <div className="flex h-full w-full flex-col gap-3">
-          <div className="grid gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 shadow-sm">
+          <div className="grid gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 shadow-sm">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <SpatialModeBar xr={xr} emulation={emulation} onLog={setLog} />
-              <div className="ml-auto text-xs text-[var(--cz-text-muted)]">
+              <div className="ml-auto text-xs text-[var(--gz-text-muted)]">
                 <span aria-live="polite">{status}</span>
               </div>
             </div>
@@ -387,7 +387,7 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
                 <ToggleGroup
                   type="single"
                   value={theme.material}
-                  onValueChange={(next) => next && setMaterial(next as CozySpatialMaterial)}
+                  onValueChange={(next) => next && setMaterial(next as GoozzSpatialMaterial)}
                   aria-label="Material of the 3D pieces"
                 >
                   {MATERIALS.map((m) => (
@@ -416,23 +416,23 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
               {controls}
             </div>
             <EmulatedQuestSwitch emulation={emulation} sessionMode={xr?.sessionMode ?? "none"} onExit={() => xr?.exitXR()} />
-            <p className="m-0 min-h-4 text-xs text-[var(--cz-text-muted)]" aria-live="polite">
+            <p className="m-0 min-h-4 text-xs text-[var(--gz-text-muted)]" aria-live="polite">
               {log || MODES.find((m) => m.id === "desktop")!.hint}
             </p>
           </div>
 
-          <div data-slot="spatial-stage" className="relative min-h-[380px] flex-1 overflow-hidden rounded-2xl border-3 border-[var(--cz-outline)] bg-[var(--cz-surface-sunken)] md:min-h-[520px]">
+          <div data-slot="spatial-stage" className="relative min-h-[380px] flex-1 overflow-hidden rounded-2xl border-3 border-[var(--gz-outline)] bg-[var(--gz-surface-sunken)] md:min-h-[520px]">
             {mounted ? (
               <SpatialDemoCanvas camera={camera} target={target} orbit={orbit} onXrApi={setXr}>
                 {children}
               </SpatialDemoCanvas>
             ) : (
-              <div className="grid h-full place-items-center text-sm text-[var(--cz-text-muted)]">Loading 3D Cozy Spatial scene…</div>
+              <div className="grid h-full place-items-center text-sm text-[var(--gz-text-muted)]">Loading 3D Goozz Spatial scene…</div>
             )}
           </div>
           <SpatialA11yMirror />
         </div>
       </SpatialProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   );
 }

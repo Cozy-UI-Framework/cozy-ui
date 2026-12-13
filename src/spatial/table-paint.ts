@@ -1,4 +1,4 @@
-// The flat pieces the kit's table paints itself (.cz-table__row in components.css and glass.css): the row's
+// The flat pieces the kit's table paints itself (.gz-table__row in components.css and glass.css): the row's
 // background while it is hovered or chosen, and the 2px rule under it. The colours are the rule's own words,
 // read whole by the kit's reader (`read`); this only lays them on the row's canvas.
 // Dependency-free: the PR workflow runs the tests without node_modules.
@@ -6,11 +6,11 @@ import { cssColor, cssColorString, type CssRead } from "./css";
 import { TABLE } from "./table-state";
 
 export type TableRowFace = {
-  /** The row's background, as the rule writes it ("color-mix(in srgb, var(--cz-secondary) 22%, transparent)"); null leaves the board's face showing through. */
+  /** The row's background, as the rule writes it ("color-mix(in srgb, var(--gz-secondary) 22%, transparent)"); null leaves the board's face showing through. */
   tint: string | null;
   /** The 2px rule under the row, as the rule writes it; null draws none (the last row of a body). */
   border: string | null;
-  /** The focus ring the rule draws inside a clickable row (.cz-table--data .is-clickable:focus-visible: outline 3px solid var(--cz-ring), offset -3px), as it writes the colour; null draws none. */
+  /** The focus ring the rule draws inside a clickable row (.gz-table--data .is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px), as it writes the colour; null draws none. */
   ring: string | null;
 };
 

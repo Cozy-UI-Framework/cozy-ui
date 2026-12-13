@@ -1,5 +1,5 @@
-// The victory banner: the confetti's pure part held to src/lib/particles.ts over a sweep, the rule words of .cz-banner*
-// and .cz-confetti* (components.css 446-458) held to the stylesheet, and the component's wiring by source. Run:
+// The victory banner: the confetti's pure part held to src/lib/particles.ts over a sweep, the rule words of .gz-banner*
+// and .gz-confetti* (components.css 446-458) held to the stylesheet, and the component's wiring by source. Run:
 // node --import ./tests/resolve-ts.mjs --test tests/spatial-victory-banner.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -34,21 +34,21 @@ test("where a bit is over a sweep of times is the particle helper's copy, both o
 
 test("the 2D defaults: 90 bits, six palette colours cycled, the outline and corners of the bit", () => {
   assert.equal(local.CONFETTI_COUNT, 90);
-  assert.deepEqual([...local.CONFETTI_COLOURS], ["var(--cz-primary)", "var(--cz-reward)", "var(--cz-info)", "var(--cz-success-bright)", "var(--cz-surface-top)", "var(--cz-secondary)"]);
-  plastic.declares(".cz-confetti__bit", "border: min(1px, calc(var(--cz-confetti-u) * 0.15)) solid var(--cz-outline)", "border-radius: calc(var(--cz-confetti-u) * 0.25)");
-  assert.deepEqual({ ...local.CONFETTI_BIT }, { outlineU: 0.15, outlinePx: 1, radiusU: 0.25, outline: "var(--cz-outline)" });
+  assert.deepEqual([...local.CONFETTI_COLOURS], ["var(--gz-primary)", "var(--gz-reward)", "var(--gz-info)", "var(--gz-success-bright)", "var(--gz-surface-top)", "var(--gz-secondary)"]);
+  plastic.declares(".gz-confetti__bit", "border: min(1px, calc(var(--gz-confetti-u) * 0.15)) solid var(--gz-outline)", "border-radius: calc(var(--gz-confetti-u) * 0.25)");
+  assert.deepEqual({ ...local.CONFETTI_BIT }, { outlineU: 0.15, outlinePx: 1, radiusU: 0.25, outline: "var(--gz-outline)" });
 });
 
 test("the confetti's unit is 1cqw, at least the scale: the 2D rule's max(scale, 1)", () => {
-  plastic.declares(".cz-confetti", "--cz-confetti-u: calc(1cqw * max(var(--cz-moment-scale, 1), 1))");
+  plastic.declares(".gz-confetti", "--gz-confetti-u: calc(1cqw * max(var(--gz-moment-scale, 1), 1))");
 });
 
 test("the banner's letters are the rule's sizes: 19u of font, 0.5u between, 6u for a space, 3u to the slot", () => {
-  plastic.declares(".cz-banner__letter", "font-size: calc(var(--cz-moment-u) * 19)");
-  plastic.declares(".cz-banner__text", "font-size: calc(var(--cz-moment-u) * 19)");
-  plastic.declares(".cz-banner__letters", "gap: calc(var(--cz-moment-u) * 0.5)");
-  plastic.declares(".cz-banner__space", "width: calc(var(--cz-moment-u) * 6)");
-  plastic.declares(".cz-banner__inner", "gap: calc(var(--cz-moment-u) * 3)");
+  plastic.declares(".gz-banner__letter", "font-size: calc(var(--gz-moment-u) * 19)");
+  plastic.declares(".gz-banner__text", "font-size: calc(var(--gz-moment-u) * 19)");
+  plastic.declares(".gz-banner__letters", "gap: calc(var(--gz-moment-u) * 0.5)");
+  plastic.declares(".gz-banner__space", "width: calc(var(--gz-moment-u) * 6)");
+  plastic.declares(".gz-banner__inner", "gap: calc(var(--gz-moment-u) * 3)");
 });
 
 test("the component is wired to the letters' motion, the confetti's paint and the slot's pop, and is a live status", () => {

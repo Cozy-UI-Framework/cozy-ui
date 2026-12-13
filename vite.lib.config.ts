@@ -1,6 +1,6 @@
-// Library build for the npm package (packages/cozy-ui/dist):
+// Library build for the npm package (packages/goozz-ui/dist):
 // - one ES module per source file (preserveModules), so bundlers tree-shake unused components
-// - each component also importable on its own: "@0xtrou/cozy-ui/button"
+// - each component also importable on its own: "@0xtrou/goozz-ui/button"
 // - styles.css built from src/lib.css; JS stays readable (libraries are minified by the app's bundler)
 import path from "node:path";
 import react from "@vitejs/plugin-react";
@@ -26,7 +26,7 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
   publicDir: false,
   build: {
-    outDir: "packages/cozy-ui/dist",
+    outDir: "packages/goozz-ui/dist",
     emptyOutDir: true,
     sourcemap: true,
     minify: false,

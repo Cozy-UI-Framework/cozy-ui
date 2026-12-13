@@ -65,7 +65,7 @@ export type ComponentDoc = {
   usage: string;
   props?: Prop[];
   notes?: string[];
-  // What a Cozy Spatial page states on top of that (every field, see SpatialDoc in ./entries/spatial): the
+  // What a Goozz Spatial page states on top of that (every field, see SpatialDoc in ./entries/spatial): the
   // sidebar section it stands in, its place in that section, its line in the registry and its overview card.
   section?: string;
   order?: number;
@@ -167,7 +167,7 @@ export const components: ComponentDoc[] = [
     description: "A thick paper board with a wall and a soft contact shadow.",
     examples: [
       { id: "card-demo" },
-      { id: "card-interactive", title: "Interactive", description: "Add `cz-card--interactive` for cards that lift on hover and press down when chosen." },
+      { id: "card-interactive", title: "Interactive", description: "Add `gz-card--interactive` for cards that lift on hover and press down when chosen." },
     ],
     usage: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"`,
   },
@@ -203,22 +203,22 @@ export const components: ComponentDoc[] = [
     notes: ["Display text is decorative lettering. For a page heading, render a heading element with `asChild` so it stays in the document outline."],
   },
   {
-    slug: "cozy-frame", title: "Cozy Frame", file: "cozy-frame", dependencies: [],
+    slug: "goozz-frame", title: "Goozz Frame", file: "goozz-frame", dependencies: [],
     description: "Draws the kit one frame at a time, for video and capture (Remotion, a canvas recorder, a server render). It gives every piece inside one clock in seconds and switches off the kit's wall-clock transitions and animations, so the same frame always draws the same picture.",
     examples: [
-      { id: "cozy-frame-demo", description: "A slider scrubs `time`; the scene is a pure function of it. Outside a CozyFrame, `useCozyTime()` is a live clock from mount." },
+      { id: "goozz-frame-demo", description: "A slider scrubs `time`; the scene is a pure function of it. Outside a GoozzFrame, `useGoozzTime()` is a live clock from mount." },
     ],
-    usage: `import { CozyFrame, useCozyTime } from "@/components/ui/cozy-frame"\nimport { pop, progress, ease } from "@/lib/timeline"\n\n// In a Remotion composition\nconst time = useCurrentFrame() / fps\n\n<CozyFrame time={time} palette="village">\n  <Scene />\n</CozyFrame>\n\nfunction Scene() {\n  const t = useCozyTime()\n  return <DisplayText style={{ scale: pop(t, 1.2) }}>LEVEL UP!</DisplayText>\n}`,
+    usage: `import { GoozzFrame, useGoozzTime } from "@/components/ui/goozz-frame"\nimport { pop, progress, ease } from "@/lib/timeline"\n\n// In a Remotion composition\nconst time = useCurrentFrame() / fps\n\n<GoozzFrame time={time} palette="village">\n  <Scene />\n</GoozzFrame>\n\nfunction Scene() {\n  const t = useGoozzTime()\n  return <DisplayText style={{ scale: pop(t, 1.2) }}>LEVEL UP!</DisplayText>\n}`,
     props: [
       { name: "time", type: "number", default: "", description: "The moment to draw, in seconds." },
       { name: "palette", type: '"village" | "meadow" | "lotus" | "river" | "lantern"', default: "", description: "Sets data-palette on the frame." },
-      { name: "useCozyTime({ paused? })", type: "() => number", default: "", description: "The frame's time inside a CozyFrame, else seconds since mount on a live clock." },
-      { name: "useIsCozyFrame()", type: "() => boolean", default: "", description: "Whether the caller is drawn one frame at a time." },
+      { name: "useGoozzTime({ paused? })", type: "() => number", default: "", description: "The frame's time inside a GoozzFrame, else seconds since mount on a live clock." },
+      { name: "useIsGoozzFrame()", type: "() => boolean", default: "", description: "Whether the caller is drawn one frame at a time." },
       { name: "@/lib/timeline", type: "progress, pop, pulse, keyframes, ease, lerp, within", default: "", description: "Pure helpers that turn a time into a number: eased progress between two times, a springy pop, a pulse, keyframed numbers and tuples." },
-      { name: "@/lib/palette", type: "cozyColors(palette), cozyColor(role, palette)", default: "", description: "Palette colours as plain strings, from tokens.json, for canvas, three.js and SVG code." },
+      { name: "@/lib/palette", type: "goozzColors(palette), goozzColor(role, palette)", default: "", description: "Palette colours as plain strings, from tokens.json, for canvas, three.js and SVG code." },
     ],
     notes: [
-      "Inside a CozyFrame, every transition and keyframe animation of the kit is off (`data-cz-motion=\"frame\"`). Hover, press and open states still apply; only their motion is gone.",
+      "Inside a GoozzFrame, every transition and keyframe animation of the kit is off (`data-gz-motion=\"frame\"`). Hover, press and open states still apply; only their motion is gone.",
       "Wait for the fonts before the first frame (in Remotion: delayRender until `document.fonts.ready`), or the first frames draw in the fallback font.",
     ],
   },
@@ -370,7 +370,7 @@ const columns: ColumnDef<Plot>[] = [
   {
     slug: "radio-group", title: "Radio Group", file: "radio-group", dependencies: ["radix-ui"],
     description: "Marbles dropped into sunken cups. Works as plain rows or as choice cards.",
-    examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.cz-radio-card`." }],
+    examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.gz-radio-card`." }],
     usage: `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
   },
   {
@@ -560,25 +560,25 @@ const columns: ColumnDef<Plot>[] = [
 ];
 
 export const demos = [
-  { slug: "pump-station", title: "Pump Station (3D / VR / AR)", example: "demo-pump-station", description: "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, CozySound feedback, geometric occlusion and Desktop 3D / VR / AR modes." },
-  { slug: "tiny-farm", title: "Tiny Farm", example: "demo-farm", description: "A small idle farming game built only from Cozy UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up." },
+  { slug: "pump-station", title: "Pump Station (3D / VR / AR)", example: "demo-pump-station", description: "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes." },
+  { slug: "tiny-farm", title: "Tiny Farm", example: "demo-farm", description: "A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up." },
   { slug: "memory-match", title: "Memory Match", example: "demo-memory", description: "Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars." },
   { slug: "bop-the-mole", title: "Bop the Mole", example: "demo-mole", description: "Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog." },
 ];
 
-export const blocks = [{ slug: "village-shop", title: "Village Shop", example: "block-village-shop", description: "An in-game store from Cozy UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and \"get more\" when the player is short." }, { slug: "character-screen", title: "Character Screen", example: "block-character-screen", description: "A full game character screen from Cozy UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab." }, { slug: "village-hud", title: "Village HUD", example: "block-village-hud", description: "A game HUD over a little village scene built only from Cozy UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card." }];
+export const blocks = [{ slug: "village-shop", title: "Village Shop", example: "block-village-shop", description: "An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and \"get more\" when the player is short." }, { slug: "character-screen", title: "Character Screen", example: "block-character-screen", description: "A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab." }, { slug: "village-hud", title: "Village HUD", example: "block-village-hud", description: "A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card." }];
 
 /** The published package's version, read from its package.json at build time: the site always names the release it documents. */
-export { version as VERSION } from "../../packages/cozy-ui/package.json";
-export const NPM_URL = "https://www.npmjs.com/package/@0xtrou/cozy-ui";
+export { version as VERSION } from "../../packages/goozz-ui/package.json";
+export const NPM_URL = "https://www.npmjs.com/package/@0xtrou/goozz-ui";
 
 export const SITE = {
-  name: "Cozy UI",
-  url: "https://framework.solo.engineer/cozy-ui",
-  repo: "https://github.com/Cozy-UI-Framework/cozy-ui",
-  tagline: "Cozy 2D, 3D, VR & AR components for React and shadcn/ui",
+  name: "Goozz UI",
+  url: "https://framework.solo.engineer/goozz-ui",
+  repo: "https://github.com/goozz-ui/goozz-ui",
+  tagline: "Playful 2D, 3D, VR & AR components for React and shadcn/ui",
   description:
-    `Cozy UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Cozy Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
 export type Group = "Getting started" | "Components" | "Playground" | "Demos" | "Blocks";
@@ -589,18 +589,18 @@ const gs = (slug: string, title: string, description: string): Page => ({
 });
 
 export const pages: Page[] = [
-  gs("introduction", "Introduction", "What Cozy UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Cozy Spatial."),
-  gs("installation", "Installation", "One installation guide for every Cozy UI surface: npm package, shadcn GitHub Registry, Cozy Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
+  gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
+  gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
   gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
   gs("materials", "Materials", "Three materials for every block: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Set data-material on the page or a section; all three work in every palette."),
-  gs("motion", "Motion", "Springy, physical motion for every component and cz-motion utilities, with reduced-motion support."),
+  gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
   gs("sound", "UI Sound & Theme Packs", "Optional procedural Web Audio tactile cues (press, panel, drag/drop, tick, success, error) with mute, volume, per-cue overrides and theme pack hooks."),
-  gs("spatial", "Cozy Spatial (3D / VR / AR)", "3D Cozy UI components on React Three Fiber + WebXR (@0xtrou/cozy-ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
+  gs("spatial", "Goozz Spatial (3D / VR / AR)", "3D Goozz UI components on React Three Fiber + WebXR (@0xtrou/goozz-ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
   gs("game-ui", "Game Kit", "Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard."),
-  gs("mcp", "MCP server", "Give AI assistants the Cozy UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens."),
-  gs("unity", "Unity UI Toolkit", "How Cozy UI tokens and class names map to Unity UI Toolkit (USS)."),
-  { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Cozy UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
+  gs("mcp", "MCP server", "Give AI assistants the Goozz UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens."),
+  gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
+  { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
   ...blocks.map((b) => ({ slug: b.slug, title: b.title, group: "Blocks" as const, description: b.description, path: `/blocks/${b.slug}` })),
@@ -615,7 +615,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],
-  ["Motion & video", ["display-text", "cozy-frame"]],
+  ["Motion & video", ["display-text", "goozz-frame"]],
 ];
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
@@ -632,7 +632,7 @@ export const GAME_SECTIONS: [string, string[]][] = [
 ];
 export const GAME_COMPONENTS = GAME_SECTIONS.flatMap(([, slugs]) => slugs);
 
-/** Cozy Spatial (3D / VR / AR) components and their sidebar sections, collected from src/docs/entries/spatial-*.ts. */
+/** Goozz Spatial (3D / VR / AR) components and their sidebar sections, collected from src/docs/entries/spatial-*.ts. */
 export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 
 /** The docs sidebar: top-level groups, each with optional sub-sections of page paths. */
@@ -669,11 +669,11 @@ export const NAV: NavGroup[] = [
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "cozy-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 
 /** GitHub Registry address for the shadcn CLI (zero components.json setup required). */
-export const REGISTRY_NAMESPACE = "Cozy-UI-Framework/cozy-ui";
-export const REGISTRY_LEGACY_NAMESPACE = "@cozy";
+export const REGISTRY_NAMESPACE = "goozz-ui/goozz-ui";
+export const REGISTRY_LEGACY_NAMESPACE = "@goozz";
 export const REGISTRY_URL = `${SITE.url}/r`;

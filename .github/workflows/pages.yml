@@ -1,9 +1,9 @@
 name: Deploy docs to GitHub Pages
 
-# Builds the docs (prerendered pages + shadcn registry, Vite base /cozy-ui/) and publishes dist/ to the
-# gh-pages branch. GitHub Pages serves it at https://cozy-ui-framework.github.io/cozy-ui/ (no custom domain), and a Vercel
-# rewrite in the solo-framework project proxies https://framework.solo.engineer/cozy-ui/ to it. Manual only:
-#   gh api -X POST repos/Cozy-UI-Framework/cozy-ui/actions/workflows/pages.yml/dispatches -f ref=main
+# Builds the docs (prerendered pages + shadcn registry, Vite base /goozz-ui/) and publishes dist/ to the
+# gh-pages branch. GitHub Pages serves it at https://goozz-ui.github.io/goozz-ui/ (no custom domain), and a Vercel
+# rewrite in the solo-framework project proxies https://framework.solo.engineer/goozz-ui/ to it. Manual only:
+#   gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main
 on:
   workflow_dispatch:
 

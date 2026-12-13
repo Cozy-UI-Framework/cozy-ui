@@ -1,31 +1,31 @@
 import * as React from "react";
-import { SpatialButton, SpatialDialog, SpatialInput, SpatialText, useCozySpatialTheme, useSpatialDialogFlow, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialDialog, SpatialInput, SpatialText, useGoozzSpatialTheme, useSpatialDialogFlow, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Where the trigger stands on the console, in metres, and how wide it is. */
 const TRIGGER = { x: -0.42, y: 0.36, width: 0.42 };
 
 /**
  * The rows the demo puts on the board, on the row the board gives them (useSpatialDialogFlow): a named field
- * and the footer of two buttons, as the 2D dialog demo lays them out — the label a .cz-label over the field,
+ * and the footer of two buttons, as the 2D dialog demo lays them out — the label a .gz-label over the field,
  * the buttons to the right, a grid gap under the row.
  */
 function RenameRows({ onDone }: { onDone: () => void }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   if (!flow) return null;
   const name = measure("Name", "small");
   const label = { x: 0, y: flow.at, width: flow.width, height: name.height };
   const field = { x: 0, y: label.y + label.height + tokens.space["2"], width: flow.width, height: tokens.size.controlMd };
-  // DialogFooter: the buttons to the right, var(--cz-space-3) apart, a grid gap under the row.
+  // DialogFooter: the buttons to the right, var(--gz-space-3) apart, a grid gap under the row.
   const buttonW = 96;
   const footerY = field.y + field.height + tokens.space["4"];
   const save = { x: flow.width - buttonW, y: footerY, width: buttonW, height: tokens.size.controlMd };
   const cancel = { x: save.x - tokens.space["3"] - buttonW, y: footerY, width: buttonW, height: tokens.size.controlMd };
   return (
     <>
-      {/* .cz-label: size-sm in the text colour, over the field. */}
+      {/* .gz-label: size-sm in the text colour, over the field. */}
       <SpatialText variant="small" box={label}>
         Name
       </SpatialText>
@@ -47,7 +47,7 @@ export default function SpatialDialogDemo() {
       target={[0, 0.3, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDialog
         trigger={<SpatialButton id="demo-dialog-trigger" label="Rename village" width={TRIGGER.width} position={[TRIGGER.x, TRIGGER.y, 0.02]} />}
         title="Rename your village"

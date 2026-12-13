@@ -1,7 +1,7 @@
 // The painters of the calendar's days and of the band a range lays under them: the parts of a day tile the
 // foundation's finishes do not paint (the outline of a transparent face, the ring of today, the dot of a
 // marked day), and the cells of a week with their corners rounded into the range. Everything they draw is a
-// colour or a length the component read from the .cz-calendar rules; the canvas paths live here, a foundation
+// colour or a length the component read from the .gz-calendar rules; the canvas paths live here, a foundation
 // module, so the components stay free of them (PLAYBOOK section 2).
 // Dependency-free: the PR workflow runs the tests without node_modules.
 import { drawRoundedRect } from "./paint";
@@ -22,7 +22,7 @@ export function paintInRoundedBox(ctx: CanvasRenderingContext2D, box: Box, radiu
 }
 
 /**
- * A rounded rectangle whose four corners are rounded each its own way, as `.cz-calendar__cell[data-range-start]`
+ * A rounded rectangle whose four corners are rounded each its own way, as `.gz-calendar__cell[data-range-start]`
  * (12px 0 0 12px) and `[data-range-end]` (0 12px 12px 0) are.
  */
 function roundCorners(ctx: CanvasRenderingContext2D, box: Box, radius: number, corners: readonly [number, number, number, number]) {
@@ -52,8 +52,8 @@ export function paintDayOutline(ctx: CanvasRenderingContext2D, k: number, size: 
 }
 
 /**
- * The dot of a marked day (.cz-calendar__day[data-marked]::after): `dot` design px across, `bottom` up from the
- * bottom edge, centred, in `colour`, on a ring `ring` wide of the face it sits on — `ringColour`, --cz-reward
+ * The dot of a marked day (.gz-calendar__day[data-marked]::after): `dot` design px across, `bottom` up from the
+ * bottom edge, centred, in `colour`, on a ring `ring` wide of the face it sits on — `ringColour`, --gz-reward
  * where the day is chosen. The ring is the dot's `0 0 0 ring` box-shadow: it lies outside the dot, from its
  * edge out.
  */
@@ -74,7 +74,7 @@ export function paintMarkedDot(ctx: CanvasRenderingContext2D, k: number, size: n
 }
 
 /**
- * The band a range lays under the days of one week (.cz-calendar__cell[data-in-range], [data-range-start],
+ * The band a range lays under the days of one week (.gz-calendar__cell[data-in-range], [data-range-start],
  * [data-range-end]): one rectangle `column` design px wide and `height` tall for each cell in the range, at
  * `x`, its corners rounded each its own way (`corners`, in shares of `radius`: a cell at the start of the
  * range rounds the corners that face into it, one at the end the others). The whole band is `colour`.

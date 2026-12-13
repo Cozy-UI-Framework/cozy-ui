@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialInput, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of a field, in metres: the 384px (max-w-sm) the kit's own field demo is given. */
 const WIDTH = 1.44;
@@ -41,7 +41,7 @@ export default function SpatialInputDemo() {
       target={[0, 0.24, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <FieldRows name={name} code={code} invalid={invalid} disabled={disabled} onName={setName} onCode={setCode} />
     </SpatialDemoFrame>
   );

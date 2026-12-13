@@ -2,7 +2,7 @@ import * as React from "react";
 import type { GaugeZone } from "@/components/ui/gauge";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { SpatialGauge, useCozySpatialColors } from "@/spatial";
+import { SpatialGauge, useGoozzSpatialColors } from "@/spatial";
 import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ZONES: GaugeZone[] = [
@@ -12,7 +12,7 @@ const ZONES: GaugeZone[] = [
 ];
 
 function GaugeScene({ value }: { value: number }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />

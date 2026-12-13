@@ -21,7 +21,7 @@ export default function Demo() {
           craftQty: "Fabriquer ×{qty}", quantity: "Quantité", decrease: "Moins", increase: "Plus", ready: "Prêt", missing: "Ingrédients manquants", haveOf: "{have} sur {need}",
         }}
       />
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{last || "Quantity is capped at 5 and at what the player can make."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{last || "Quantity is capped at 5 and at what the player can make."}</p>
     </div>
   );
 }

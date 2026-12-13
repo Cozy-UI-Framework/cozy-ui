@@ -1,4 +1,4 @@
-// The kit's gallery (gallery-state.ts) held against the rules that draw it (.cz-gallery and .cz-statbar in
+// The kit's gallery (gallery-state.ts) held against the rules that draw it (.gz-gallery and .gz-statbar in
 // components.css, their Liquid Glass halves in glass.css) and the 2D component that renders it
 // (src/components/ui/gallery.tsx on game-core.tsx): the shared game board, the head and its found/total
 // progress, the grid's auto-filled columns, the card and its locked silhouette, the filter and the viewer's
@@ -61,71 +61,71 @@ const ENTRIES = [
 ];
 
 test("the board is the shared game board's rule, whole, and the same words the bag keeps", () => {
-  // The rule `.cz-inventory, .cz-character, .cz-gallery` says together, held against the gallery's selector.
+  // The rule `.gz-inventory, .gz-character, .gz-gallery` says together, held against the gallery's selector.
   plastic.declares(
-    ".cz-gallery",
-    "gap: var(--cz-space-3)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
+    ".gz-gallery",
+    "gap: var(--gz-space-3)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
   );
-  assert.equal(plastic.declaration(".cz-gallery", "background"), GALLERY_BOARD.background);
-  assert.equal(plastic.declaration(".cz-gallery", "box-shadow"), GALLERY_BOARD.boxShadow);
+  assert.equal(plastic.declaration(".gz-gallery", "background"), GALLERY_BOARD.background);
+  assert.equal(plastic.declaration(".gz-gallery", "box-shadow"), GALLERY_BOARD.boxShadow);
   glass.declares(
-    ".cz-gallery",
+    ".gz-gallery",
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
   );
-  assert.equal(glass.declaration(".cz-gallery", "box-shadow"), GALLERY_GLASS.boxShadow);
+  assert.equal(glass.declaration(".gz-gallery", "box-shadow"), GALLERY_GLASS.boxShadow);
   // One rule, kept once: the gallery does not hold its own copy of the words.
   assert.deepEqual(GALLERY_BOARD, INVENTORY_BOARD);
   assert.deepEqual(GALLERY_GLASS, INVENTORY_GLASS);
   // The padding and the gap are the tokens the rule names.
-  assert.equal(GALLERY_PADDING, plastic.declaration(".cz-gallery", "padding"));
+  assert.equal(GALLERY_PADDING, plastic.declaration(".gz-gallery", "padding"));
   assert.equal(cssPx(GALLERY_PADDING, theme), tokens.space["4"]);
-  assert.equal(GALLERY_GAP, plastic.declaration(".cz-gallery", "gap"));
+  assert.equal(GALLERY_GAP, plastic.declaration(".gz-gallery", "gap"));
   assert.equal(cssPx(GALLERY_GAP, theme), tokens.space["3"]);
 });
 
-test("the head's progress is .cz-gallery__progress on .cz-statbar's track and fill, whole", () => {
+test("the head's progress is .gz-gallery__progress on .gz-statbar's track and fill, whole", () => {
   plastic.declares(
-    ".cz-gallery__progress",
+    ".gz-gallery__progress",
     "gap: 4px",
     "flex: 1 1 180px",
     "max-width: 280px",
     "margin-left: auto",
-    "color: var(--cz-text-muted)",
-    "font-size: var(--cz-font-size-sm)",
+    "color: var(--gz-text-muted)",
+    "font-size: var(--gz-font-size-sm)",
   );
   assert.deepEqual([GALLERY.progressGap, GALLERY.progressMin, GALLERY.progressMax], [4, 180, 280]);
   plastic.declares(
-    ".cz-statbar__track",
+    ".gz-statbar__track",
     "height: 14px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
-  assert.equal(GALLERY_TRACK.border, plastic.declaration(".cz-statbar__track", "border"));
-  assert.equal(GALLERY_TRACK.background, plastic.declaration(".cz-statbar__track", "background"));
-  assert.equal(GALLERY_TRACK.boxShadow, plastic.declaration(".cz-statbar__track", "box-shadow"));
+  assert.equal(GALLERY_TRACK.border, plastic.declaration(".gz-statbar__track", "border"));
+  assert.equal(GALLERY_TRACK.background, plastic.declaration(".gz-statbar__track", "background"));
+  assert.equal(GALLERY_TRACK.boxShadow, plastic.declaration(".gz-statbar__track", "box-shadow"));
   // The fill: the gloss over the bar's colour, width on the rule's own slow bounce; the gallery fills reward.
-  plastic.declares(".cz-statbar__fill", "background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%), var(--fill, var(--cz-success))", "transition: width var(--cz-motion-slow) var(--cz-motion-ease-bounce)");
-  assert.equal(GALLERY_FILL.background, plastic.declaration(".cz-statbar__fill", "background"));
-  assert.equal(GALLERY_FILL.transition, plastic.declaration(".cz-statbar__fill", "transition"));
-  assert.ok(twoDee.includes('"--fill": "var(--cz-reward)"'), "the 2D gallery no longer fills its progress with the reward");
-  assert.equal(GALLERY_FILL.fill, "var(--cz-reward)");
+  plastic.declares(".gz-statbar__fill", "background: linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%), var(--fill, var(--gz-success))", "transition: width var(--gz-motion-slow) var(--gz-motion-ease-bounce)");
+  assert.equal(GALLERY_FILL.background, plastic.declaration(".gz-statbar__fill", "background"));
+  assert.equal(GALLERY_FILL.transition, plastic.declaration(".gz-statbar__fill", "transition"));
+  assert.ok(twoDee.includes('"--fill": "var(--gz-reward)"'), "the 2D gallery no longer fills its progress with the reward");
+  assert.equal(GALLERY_FILL.fill, "var(--gz-reward)");
   // Under Liquid Glass the track is the sunken face at half on the rim, with its own inner light.
   glass.declares(
-    ".cz-statbar__track",
-    "border-color: color-mix(in srgb, var(--cz-outline) 30%, transparent)",
-    "background: color-mix(in srgb, var(--cz-surface-sunken) 46%, transparent)",
-    "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)",
+    ".gz-statbar__track",
+    "border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent)",
+    "background: color-mix(in srgb, var(--gz-surface-sunken) 46%, transparent)",
+    "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)",
   );
-  assert.equal(GALLERY_TRACK_GLASS.background, glass.declaration(".cz-statbar__track", "background"));
-  assert.equal(GALLERY_TRACK_GLASS.borderColor, glass.declaration(".cz-statbar__track", "border-color"));
-  assert.equal(GALLERY_TRACK_GLASS.boxShadow, glass.declaration(".cz-statbar__track", "box-shadow"));
-  // The head lays the title and the progress out as .cz-gallery__head wraps.
+  assert.equal(GALLERY_TRACK_GLASS.background, glass.declaration(".gz-statbar__track", "background"));
+  assert.equal(GALLERY_TRACK_GLASS.borderColor, glass.declaration(".gz-statbar__track", "border-color"));
+  assert.equal(GALLERY_TRACK_GLASS.boxShadow, glass.declaration(".gz-statbar__track", "box-shadow"));
+  // The head lays the title and the progress out as .gz-gallery__head wraps.
   const head = layoutGalleryHead(424, { title: "Collection", progress: { found: 3, total: 8 }, progressLabel: "Found" }, measure);
   const title = measure("Collection", "title");
   assert.equal(head.title.x, 0);
@@ -145,12 +145,12 @@ test("the head's progress is .cz-gallery__progress on .cz-statbar's track and fi
   assert.equal(bare.height, title.height);
 });
 
-test("the grid lays its columns as .cz-gallery__grid does: auto-fill of at least --card, cards at their 1fr", () => {
+test("the grid lays its columns as .gz-gallery__grid does: auto-fill of at least --card, cards at their 1fr", () => {
   plastic.declares(
-    ".cz-gallery__grid",
+    ".gz-gallery__grid",
     "grid-template-columns: repeat(auto-fill, minmax(var(--card), 1fr))",
     "grid-auto-rows: 1fr",
-    "gap: var(--cz-space-3)",
+    "gap: var(--gz-space-3)",
   );
   assert.equal(GALLERY.card, 132);
   assert.equal(GALLERY.gridGap, tokens.space["3"]);
@@ -169,76 +169,76 @@ test("the grid lays its columns as .cz-gallery__grid does: auto-fill of at least
   // A shorter window is the window the board is given; the rows scroll in it.
   const capped = layoutGalleryBoard(608, m, { head: null, tools: null, rowHeights: [180, 180], cardHeight: null, emptyText: null }, 200, measure);
   assert.deepEqual([capped.height, capped.window.height], [32 + 200, 200]);
-  // Nothing in the grid: the empty line in .cz-inventory__empty's box, the rule's padding round it.
-  plastic.declares(".cz-inventory__empty", "grid-column: 1 / -1", "padding: var(--cz-space-4)", "color: var(--cz-text-muted)", "text-align: center");
+  // Nothing in the grid: the empty line in .gz-inventory__empty's box, the rule's padding round it.
+  plastic.declares(".gz-inventory__empty", "grid-column: 1 / -1", "padding: var(--gz-space-4)", "color: var(--gz-text-muted)", "text-align: center");
   const bare = layoutGalleryBoard(608, m, { head: null, tools: null, rowHeights: [], cardHeight: null, emptyText: "Nothing here yet" }, null, measure);
   assert.deepEqual([bare.rows, bare.rowsHeight], [0, 0]);
   assert.ok(bare.empty.height > measure("Nothing here yet", "small").height);
   assert.equal(bare.height, 32 + bare.empty.height);
 });
 
-test("a card of the grid is .cz-gallery__card whole: the rarity wash, the light, the drop, the states", () => {
+test("a card of the grid is .gz-gallery__card whole: the rarity wash, the light, the drop, the states", () => {
   plastic.declares(
-    ".cz-gallery__card",
+    ".gz-gallery__card",
     "grid-template-rows: auto auto 1fr",
     "gap: 4px",
-    "padding: var(--cz-space-3) var(--cz-space-2) var(--cz-space-2)",
-    "border: var(--cz-border-thick) solid color-mix(in srgb, var(--rarity, var(--cz-outline)) 65%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-lg)",
-    "background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--cz-surface-top)) 16%, var(--cz-surface-top)), var(--cz-surface) 70%)",
-    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)",
-    "transition: translate var(--cz-motion-fast) var(--cz-motion-ease-bounce)",
+    "padding: var(--gz-space-3) var(--gz-space-2) var(--gz-space-2)",
+    "border: var(--gz-border-thick) solid color-mix(in srgb, var(--rarity, var(--gz-outline)) 65%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-lg)",
+    "background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 16%, var(--gz-surface-top)), var(--gz-surface) 70%)",
+    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)",
+    "transition: translate var(--gz-motion-fast) var(--gz-motion-ease-bounce)",
   );
-  assert.equal(GALLERY_CARD.border, plastic.declaration(".cz-gallery__card", "border"));
-  assert.equal(GALLERY_CARD.background, plastic.declaration(".cz-gallery__card", "background"));
-  assert.equal(GALLERY_CARD.boxShadow, plastic.declaration(".cz-gallery__card", "box-shadow"));
-  assert.equal(GALLERY_CARD.transition, plastic.declaration(".cz-gallery__card", "transition"));
-  plastic.declares(".cz-gallery__card:hover:not([aria-disabled])", "translate: 0 -3px");
-  plastic.declares(".cz-gallery__card:active:not([aria-disabled])", "translate: 0 2px", "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 2px 0 var(--cz-outline)");
-  plastic.declares(".cz-gallery__card:focus-visible", "outline: 3px solid var(--cz-ring)", "outline-offset: 3px");
+  assert.equal(GALLERY_CARD.border, plastic.declaration(".gz-gallery__card", "border"));
+  assert.equal(GALLERY_CARD.background, plastic.declaration(".gz-gallery__card", "background"));
+  assert.equal(GALLERY_CARD.boxShadow, plastic.declaration(".gz-gallery__card", "box-shadow"));
+  assert.equal(GALLERY_CARD.transition, plastic.declaration(".gz-gallery__card", "transition"));
+  plastic.declares(".gz-gallery__card:hover:not([aria-disabled])", "translate: 0 -3px");
+  plastic.declares(".gz-gallery__card:active:not([aria-disabled])", "translate: 0 2px", "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 2px 0 var(--gz-outline)");
+  plastic.declares(".gz-gallery__card:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 3px");
   assert.deepEqual([GALLERY.hoverLift, GALLERY.pressSink], [3, 2]);
-  assert.equal(GALLERY_CARD.pressBoxShadow, plastic.declaration(".cz-gallery__card:active:not([aria-disabled])", "box-shadow"));
+  assert.equal(GALLERY_CARD.pressBoxShadow, plastic.declaration(".gz-gallery__card:active:not([aria-disabled])", "box-shadow"));
   // Locked: the sunken face on the rule's own well, the dashed style a DOM border the canvas does not carry.
-  plastic.declares(".cz-gallery__card[data-locked]", "background: var(--cz-surface-sunken)", "box-shadow: var(--cz-shadow-well)", "border-style: dashed");
-  assert.equal(GALLERY_CARD_LOCKED.background, plastic.declaration(".cz-gallery__card[data-locked]", "background"));
-  assert.equal(GALLERY_CARD_LOCKED.boxShadow, plastic.declaration(".cz-gallery__card[data-locked]", "box-shadow"));
+  plastic.declares(".gz-gallery__card[data-locked]", "background: var(--gz-surface-sunken)", "box-shadow: var(--gz-shadow-well)", "border-style: dashed");
+  assert.equal(GALLERY_CARD_LOCKED.background, plastic.declaration(".gz-gallery__card[data-locked]", "background"));
+  assert.equal(GALLERY_CARD_LOCKED.boxShadow, plastic.declaration(".gz-gallery__card[data-locked]", "box-shadow"));
   // The locked art's dim: the rule's filter and its opacity, carried for an image by SpatialImage's filter.
-  plastic.declares(".cz-gallery__card[data-locked] .cz-gallery__art > *", "filter: brightness(0)", "opacity: 0.28");
+  plastic.declares(".gz-gallery__card[data-locked] .gz-gallery__art > *", "filter: brightness(0)", "opacity: 0.28");
   assert.equal(GALLERY.lockedArtFilter, "brightness(0)");
   assert.equal(GALLERY.lockedArtAlpha, 0.28);
   // The art at --art of the card, a square; the name on its 1.25 line; the caption in the muted ink.
-  plastic.declares(".cz-gallery__art", "width: var(--art, 74%)", "aspect-ratio: 1");
-  plastic.declares(".cz-gallery__name", "font-size: var(--cz-font-size-sm)", "line-height: 1.25");
-  plastic.declares(".cz-gallery__caption", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
+  plastic.declares(".gz-gallery__art", "width: var(--art, 74%)", "aspect-ratio: 1");
+  plastic.declares(".gz-gallery__name", "font-size: var(--gz-font-size-sm)", "line-height: 1.25");
+  plastic.declares(".gz-gallery__caption", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   assert.equal(GALLERY.artFill, 0.74);
   assert.equal(GALLERY.nameLine, 1.25);
   // The badge: the reward chip in the corner.
   plastic.declares(
-    ".cz-gallery__badge",
+    ".gz-gallery__badge",
     "right: 6px",
     "top: 6px",
     "padding: 1px 7px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "background: var(--cz-reward)",
-    "color: var(--cz-reward-text)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "background: var(--gz-reward)",
+    "color: var(--gz-reward-text)",
     "font-size: 11px",
   );
-  assert.equal(GALLERY_BADGE.background, plastic.declaration(".cz-gallery__badge", "background"));
-  assert.equal(GALLERY_BADGE.color, plastic.declaration(".cz-gallery__badge", "color"));
-  assert.equal(GALLERY_BADGE.border, plastic.declaration(".cz-gallery__badge", "border"));
+  assert.equal(GALLERY_BADGE.background, plastic.declaration(".gz-gallery__badge", "background"));
+  assert.equal(GALLERY_BADGE.color, plastic.declaration(".gz-gallery__badge", "color"));
+  assert.equal(GALLERY_BADGE.border, plastic.declaration(".gz-gallery__badge", "border"));
   assert.deepEqual([GALLERY.badgeRight, GALLERY.badgeTop, GALLERY.badgePadX, GALLERY.badgePadY, GALLERY.badgeSize], [6, 6, 7, 1, 11]);
   // Under Liquid Glass the unlocked cards are the rule's glass face on the rim and the float; the locked keep
   // the base rules, as glass.css says nothing of them.
   glass.declares(
-    ".cz-gallery__card:where(:not([data-locked]))",
+    ".gz-gallery__card:where(:not([data-locked]))",
     "border-color: color-mix(in srgb, var(--rarity, rgb(255 255 255)) 50%, transparent)",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--rarity, var(--cz-surface)) 12%, color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent))",
-    "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--rarity, var(--gz-surface)) 12%, color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent))",
+    "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)",
   );
-  assert.equal(GALLERY_CARD_GLASS.border, glass.declaration(".cz-gallery__card:where(:not([data-locked]))", "border-color"));
-  assert.equal(GALLERY_CARD_GLASS.background, glass.declaration(".cz-gallery__card:where(:not([data-locked]))", "background"));
-  assert.equal(GALLERY_CARD_GLASS.boxShadow, glass.declaration(".cz-gallery__card:where(:not([data-locked]))", "box-shadow"));
-  assert.ok(!glass.text.includes(".cz-gallery__card[data-locked]"), "glass.css keeps no locked card of its own");
+  assert.equal(GALLERY_CARD_GLASS.border, glass.declaration(".gz-gallery__card:where(:not([data-locked]))", "border-color"));
+  assert.equal(GALLERY_CARD_GLASS.background, glass.declaration(".gz-gallery__card:where(:not([data-locked]))", "background"));
+  assert.equal(GALLERY_CARD_GLASS.boxShadow, glass.declaration(".gz-gallery__card:where(:not([data-locked]))", "box-shadow"));
+  assert.ok(!glass.text.includes(".gz-gallery__card[data-locked]"), "glass.css keeps no locked card of its own");
   // The card's own boxes: the art square centred, the name under it, the badge in the corner.
   const m = { padTop: tokens.space["3"], padX: tokens.space["2"], padBottom: tokens.space["2"], gap: GALLERY.cellGap, artFill: GALLERY.artFill, nameLine: GALLERY.nameLine };
   const width = 160;
@@ -258,9 +258,9 @@ test("a card of the grid is .cz-gallery__card whole: the rarity wash, the light,
 test("the tools are the bag's row, and the filter and the step are the 2D arithmetic", () => {
   // The 2D gallery renders the bag's row and plays the bag's tabs and search, held line for line.
   for (const line of [
-    '<div className="cz-inventory__tools">',
-    '<div className="cz-inventory__tabs" role="tablist" aria-label="Groups">',
-    'className="cz-input cz-inventory__search"',
+    '<div className="gz-inventory__tools">',
+    '<div className="gz-inventory__tabs" role="tablist" aria-label="Groups">',
+    'className="gz-input gz-inventory__search"',
     'const visible = entries.filter((e) => (group === "__all" || e.group === group) && (!q || ((e.unlocked ?? true) && plain(e).toLowerCase().includes(q))));',
     'const found = entries.filter((e) => e.unlocked ?? true).length;',
     "const openable = (e: GalleryEntry<T>) => openLocked || (e.unlocked ?? true);",
@@ -331,7 +331,7 @@ test("the found bar, the locked entries, the groups and the search are the 2D co
   assert.equal(galleryFound(ENTRIES) / ENTRIES.length, 0.75);
   assert.equal(galleryFound([]), 0, "an empty collection has found none");
   // The fill runs to the share on the rule's own slow bounce, and the meter is the 2D meter's name.
-  assert.equal(GALLERY_FILL.transition, plastic.declaration(".cz-statbar__fill", "transition"));
+  assert.equal(GALLERY_FILL.transition, plastic.declaration(".gz-statbar__fill", "transition"));
   assert.ok(spatial.includes("useSpatialTween(fraction, tokens.motion.slow, tokens.motion.easeBounce)"), "the fill rides the rule's own slow bounce");
 
   // ---- the locked entries: what the 2D cell marks and says of one, and what the spatial card says
@@ -340,8 +340,8 @@ test("the found bar, the locked entries, the groups and the search are the 2D co
     'aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : plain(e)}',
     "aria-disabled={!openable(e) || undefined}",
     "{isLocked ? lockedName : e.name}",
-    "{!isLocked && e.caption != null && <span className=\"cz-gallery__caption\">{e.caption}</span>}",
-    "{!isLocked && e.badge != null && <span className=\"cz-gallery__badge\">{e.badge}</span>}",
+    "{!isLocked && e.caption != null && <span className=\"gz-gallery__caption\">{e.caption}</span>}",
+    "{!isLocked && e.badge != null && <span className=\"gz-gallery__badge\">{e.badge}</span>}",
   ]) {
     assert.ok(twoDee.includes(line), `the 2D grid no longer says "${line}"`);
   }
@@ -404,29 +404,29 @@ test("the found bar, the locked entries, the groups and the search are the 2D co
   assert.ok(long.rowsHeight > long.window.height, "nine rows of 180 run past a 220px window: the rows scroll");
 });
 
-test("the viewer is .cz-gallery__viewer in the dialog's own room: the stage, the name, the meta, the nav", () => {
-  plastic.declares(".cz-gallery__viewer", "justify-items: center", "text-align: center", "max-width: 420px");
+test("the viewer is .gz-gallery__viewer in the dialog's own room: the stage, the name, the meta, the nav", () => {
+  plastic.declares(".gz-gallery__viewer", "justify-items: center", "text-align: center", "max-width: 420px");
   assert.equal(GALLERY.viewerWidth, 420);
   plastic.declares(
-    ".cz-gallery__stage",
+    ".gz-gallery__stage",
     "width: 220px",
     "aspect-ratio: 1",
-    "border-radius: var(--cz-radius-xl)",
-    "background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--rarity, var(--cz-reward)) 40%, transparent), transparent 68%)",
+    "border-radius: var(--gz-radius-xl)",
+    "background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--rarity, var(--gz-reward)) 40%, transparent), transparent 68%)",
   );
-  assert.equal(GALLERY_STAGE.background, plastic.declaration(".cz-gallery__stage", "background"));
+  assert.equal(GALLERY_STAGE.background, plastic.declaration(".gz-gallery__stage", "background"));
   // The stage's art pops on the rule's own animation, and a locked one stands dark at 30%.
-  plastic.declares(".cz-gallery__stage > *", "width: 78%", "height: 78%", "object-fit: contain", "animation: cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out)");
-  assert.equal(GALLERY_STAGE.animation, plastic.declaration(".cz-gallery__stage > *", "animation"));
+  plastic.declares(".gz-gallery__stage > *", "width: 78%", "height: 78%", "object-fit: contain", "animation: gz-pop var(--gz-motion-slow) var(--gz-motion-ease-out)");
+  assert.equal(GALLERY_STAGE.animation, plastic.declaration(".gz-gallery__stage > *", "animation"));
   kitPlays(GALLERY_STAGE.animation);
-  plastic.declares(".cz-gallery__stage[data-locked] > *", "filter: brightness(0)", "opacity: 0.3");
+  plastic.declares(".gz-gallery__stage[data-locked] > *", "filter: brightness(0)", "opacity: 0.3");
   assert.equal(GALLERY.lockedStageFilter, "brightness(0)");
   assert.equal(GALLERY.lockedStageAlpha, 0.3);
-  plastic.declares(".cz-gallery__vname", "font-size: var(--cz-font-size-xl, 22px)", "font-weight: var(--cz-font-weight-regular)");
-  assert.equal(cssPx("var(--cz-font-size-xl, 22px)", theme), tokens.font.sizeXl);
-  plastic.declares(".cz-gallery__vmeta", "gap: 8px", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-gallery__vnav", "display: flex", "flex-wrap: wrap", "align-items: center", "justify-content: center", "gap: var(--cz-space-2)", "width: 100%");
-  plastic.declares(".cz-gallery__count", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)");
+  plastic.declares(".gz-gallery__vname", "font-size: var(--gz-font-size-xl, 22px)", "font-weight: var(--gz-font-weight-regular)");
+  assert.equal(cssPx("var(--gz-font-size-xl, 22px)", theme), tokens.font.sizeXl);
+  plastic.declares(".gz-gallery__vmeta", "gap: 8px", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-gallery__vnav", "display: flex", "flex-wrap: wrap", "align-items: center", "justify-content: center", "gap: var(--gz-space-2)", "width: 100%");
+  plastic.declares(".gz-gallery__count", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)");
   // The dialog's own gap and room, and the small button of the nav: the kit's own, with the room it keeps under itself.
   assert.equal(GALLERY_VIEWER.gap, tokens.space["4"]);
   assert.equal(GALLERY_VIEWER.stage, 220);
@@ -449,19 +449,19 @@ test("the viewer is .cz-gallery__viewer in the dialog's own room: the stage, the
   assert.equal(v.rarity.height, ITEMINFO.rarityHeight);
   assert.equal(v.rarity.x + v.rarity.width + GALLERY_VIEWER.metaGap, v.meta.x);
   assert.ok(Math.abs((v.rarity.x + v.meta.x + v.meta.width) / 2 - 190) < 1e-9, "the chip and the caption share the centred row");
-  // The nav's buttons are .cz-button--sm, their labels at size-sm: as wide as the label, its padding and its border make them.
+  // The nav's buttons are .gz-button--sm, their labels at size-sm: as wide as the label, its padding and its border make them.
   assert.equal(v.prev.width, buttonWidth(measure("‹ Prev", "button").width, "sm", false));
   assert.equal(v.next.width, buttonWidth(measure("Next ›", "button").width, "sm", false));
   assert.equal(v.prev.height, ITEMINFO.buttonHeight);
   assert.equal(v.prev.y, v.nav.y);
   // Each button stands in the row as its margin box: the room the rule keeps under it makes the row that tall.
   assert.equal(v.nav.height, ITEMINFO.buttonHeight + ITEMINFO.buttonMargin);
-  // The count is in its row's own size (.cz-gallery__count: size-sm), centred in the row, a gap from either button.
+  // The count is in its row's own size (.gz-gallery__count: size-sm), centred in the row, a gap from either button.
   assert.equal(v.count.width, measure("1 / 8", "small").width);
   assert.ok(Math.abs(v.count.y + v.count.height / 2 - (v.nav.y + v.nav.height / 2)) < 1e-9, "the count stands centred in the nav");
   assert.equal(v.count.x, v.prev.x + v.prev.width + GALLERY_VIEWER.metaGap);
   assert.equal(v.next.x, v.count.x + v.count.width + GALLERY_VIEWER.metaGap);
-  // The caption is the meta row's own text (.cz-gallery__vmeta: size-sm); the chip within it keeps its own size.
+  // The caption is the meta row's own text (.gz-gallery__vmeta: size-sm); the chip within it keeps its own size.
   assert.equal(v.meta.height, measure("River · Dawn", "small").height);
   assert.ok(v.description.y > v.meta.y);
   assert.equal(v.nav.y + v.nav.height, v.height);
@@ -498,11 +498,11 @@ test("the gallery is the rule composed: the bag's board, the bag's tools, a list
   // control of its own, and stands as wide as the viewer's rule keeps it; its rows begin where the board says.
   assert.ok(spatial.includes("<SpatialDialog"), "the viewer is the dialog package's own SpatialDialog");
   assert.ok(spatial.includes("title={name}"), "the board is read by the entry's name, as the 2D DialogTitle is");
-  assert.ok(spatial.includes("width={VIEWER_WIDTH}"), "the board stands at .cz-gallery__viewer's own 420px");
+  assert.ok(spatial.includes("width={VIEWER_WIDTH}"), "the board stands at .gz-gallery__viewer's own 420px");
   assert.ok(spatial.includes("useSpatialDialogFlow()"), "the rows begin where the board tells them to");
   assert.ok(!spatial.includes("SpatialBoardClose") && !spatial.includes("SpatialLayer"), "the board and its close control are the dialog package's, not the gallery's");
   assert.ok(spatial.includes("SpatialButton"), "the nav's buttons are the kit's own");
-  // They are the kit's small outline ones, as the 2D nav's are (.cz-button--sm); the caption and the count are
+  // They are the kit's small outline ones, as the 2D nav's are (.gz-button--sm); the caption and the count are
   // read at the size of their rows, and a capsule under Liquid Glass has no border.
   assert.ok(twoDee.includes('<Button size="sm" variant="outline"'), "the 2D nav's buttons are small outline ones");
   assert.ok(

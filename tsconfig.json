@@ -13,7 +13,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "types": ["vite/client", "node"],
-    "paths": { "@/*": ["./src/*"], "@0xtrou/cozy-ui-xr-emulator": ["./packages/cozy-ui-xr-emulator/src/index.ts"] }
+    "paths": { "@/*": ["./src/*"], "@0xtrou/goozz-ui-xr-emulator": ["./packages/goozz-ui-xr-emulator/src/index.ts"] }
   },
   "include": ["src", "vite.config.ts"]
 }

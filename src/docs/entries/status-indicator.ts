@@ -20,7 +20,7 @@ export const doc: ComponentDoc = {
   props: [
     { name: "status", type: '"online" | "idle" | "pending" | "warning" | "error" | "offline"', default: "", description: "State hue, lamp geometry (circle, diamond, square, spinner) and default label." },
     { name: "label", type: "ReactNode", default: "status label", description: "Custom text next to the lamp." },
-    { name: "variant", type: '"pill" | "inline" | "dot"', default: '"pill"', description: "Framed Cozy pill, bare inline row or compact status lamp." },
+    { name: "variant", type: '"pill" | "inline" | "dot"', default: '"pill"', description: "Framed Goozz pill, bare inline row or compact status lamp." },
     { name: "pulse", type: "boolean", default: "auto", description: "Subtle ambient ring pulse on active states (stops under prefers-reduced-motion)." },
     { name: "entityId / selected", type: "string / boolean", default: "", description: "Highlights when matching SelectionProvider's selectedId." },
   ],

@@ -1,4 +1,4 @@
-// The kit's reward chip (reward-state.ts) held against its rule (.cz-rwd in components.css, glass.css), the 2D helpers of
+// The kit's reward chip (reward-state.ts) held against its rule (.gz-rwd in components.css, glass.css), the 2D helpers of
 // src/components/ui/reward-core.tsx (sliced from its source and run) and the Spatial part that draws it. Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -31,12 +31,12 @@ const RICE = { item: { id: "rice", name: "Rice seeds", icon: "rice.png", quantit
 const REWARDS = [COIN, { currency: "gem", amount: 12500 }, { item: { id: "hoe", name: "Hoe" } }, RICE, { item: { id: "egg", name: "Egg", quantity: 3 } }];
 
 test("the numbers are the rule's", () => {
-  plastic.declares(".cz-rwd", "gap: 6px", "padding: 3px 12px 3px 4px", "border: 2px solid var(--cz-outline)", "border-radius: var(--cz-radius-full)", "background: var(--cz-surface-sunken)", "font-size: 14px", "line-height: 1.2");
-  plastic.declares(".cz-rwd__icon", "width: 26px", "height: 26px");
-  plastic.declares(".cz-rwd__letter", "font-size: 13px", "font-weight: 800", "background: var(--cur, var(--cz-surface-top))");
-  plastic.declares('.cz-rwd[data-layout="stack"]', "gap: 1px", "padding: 0", "border: 0", "font-size: 13px");
-  plastic.declares('.cz-rwd[data-layout="stack"] .cz-rwd__icon', "width: var(--rwd-icon, 36px)", "height: var(--rwd-icon, 36px)");
-  plastic.declares(".cz-rwd__text b", "font-weight: 800");
+  plastic.declares(".gz-rwd", "gap: 6px", "padding: 3px 12px 3px 4px", "border: 2px solid var(--gz-outline)", "border-radius: var(--gz-radius-full)", "background: var(--gz-surface-sunken)", "font-size: 14px", "line-height: 1.2");
+  plastic.declares(".gz-rwd__icon", "width: 26px", "height: 26px");
+  plastic.declares(".gz-rwd__letter", "font-size: 13px", "font-weight: 800", "background: var(--cur, var(--gz-surface-top))");
+  plastic.declares('.gz-rwd[data-layout="stack"]', "gap: 1px", "padding: 0", "border: 0", "font-size: 13px");
+  plastic.declares('.gz-rwd[data-layout="stack"] .gz-rwd__icon', "width: var(--rwd-icon, 36px)", "height: var(--rwd-icon, 36px)");
+  plastic.declares(".gz-rwd__text b", "font-weight: 800");
   assert.deepEqual(
     [local.RWD_RULE.gapPx, local.RWD_RULE.padTopPx, local.RWD_RULE.padRightPx, local.RWD_RULE.padBottomPx, local.RWD_RULE.padLeftPx, local.RWD_RULE.borderPx, local.RWD_RULE.fontPx, local.RWD_RULE.lineHeight, local.RWD_RULE.iconPx],
     [6, 3, 12, 3, 4, 2, 14, 1.2, 26],
@@ -45,9 +45,9 @@ test("the numbers are the rule's", () => {
 });
 
 test("glass takes the outline and keeps the rim, and paints the sheen over the sunken tint", () => {
-  glass.declares(".cz-rwd", "border-color: transparent", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-rwd", "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface-sunken) 60%, transparent)");
-  glass.declares('.cz-rwd[data-layout="stack"]', "background: none", "box-shadow: none");
+  glass.declares(".gz-rwd", "border-color: transparent", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-rwd", "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-sunken) 60%, transparent)");
+  glass.declares('.gz-rwd[data-layout="stack"]', "background: none", "box-shadow: none");
 });
 
 test("the copied 2D helpers agree with reward-core.tsx on every kind of reward and value", () => {

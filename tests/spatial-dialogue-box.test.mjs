@@ -1,4 +1,4 @@
-// The conversation box's state (src/spatial/dialogue-box-state.ts) held against the rule that draws it (.cz-dialogue in
+// The conversation box's state (src/spatial/dialogue-box-state.ts) held against the rule that draws it (.gz-dialogue in
 // components.css and glass.css) and the 2D component it copies (src/components/ui/dialogue-box.tsx): the declarations
 // and numbers, the typewriter's arithmetic, what a key and a click do, the choice names, the tones.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-dialogue-box.test.mjs
@@ -26,30 +26,30 @@ const twoD = source("../src/components/ui/dialogue-box.tsx");
 const css = source("../src/styles/components.css");
 const spatial = source("../src/spatial/components/spatial-dialogue-box.tsx");
 
-test("the box, its portrait, its plate and its choices are drawn with the declarations of .cz-dialogue", () => {
-  plastic.declares(".cz-dialogue", ...DIALOGUE_RULE.root);
-  plastic.declares('.cz-dialogue[data-size="sm"]', ...DIALOGUE_RULE.sm);
-  plastic.declares('.cz-dialogue[data-size="lg"]', ...DIALOGUE_RULE.lg);
-  plastic.declares(".cz-dialogue__portrait", ...DIALOGUE_RULE.portrait);
-  plastic.declares('.cz-dialogue[data-size="sm"] .cz-dialogue__portrait', ...DIALOGUE_RULE.portraitSmall);
-  plastic.declares('.cz-dialogue[data-size="lg"] .cz-dialogue__portrait', ...DIALOGUE_RULE.portraitLarge);
-  plastic.declares(".cz-dialogue__name", ...DIALOGUE_RULE.name);
-  plastic.declares(".cz-dialogue__text", ...DIALOGUE_RULE.text);
-  plastic.declares(".cz-dialogue__main", ...DIALOGUE_RULE.main);
-  plastic.declares(".cz-dialogue__choices", ...DIALOGUE_RULE.choices);
-  plastic.declares(".cz-dialogue__choice", ...DIALOGUE_RULE.choice);
-  plastic.declares(".cz-dialogue__choice:hover:not([aria-disabled])", DIALOGUE_RULE.choiceHover);
-  plastic.declares(".cz-dialogue__choice[aria-disabled]", ...DIALOGUE_RULE.choiceDisabled);
-  plastic.declares(".cz-dialogue__key", ...DIALOGUE_RULE.key);
-  plastic.declares(".cz-dialogue__next", ...DIALOGUE_RULE.next);
-  plastic.declares(".cz-dialogue__next svg", ...DIALOGUE_RULE.nextGlyph);
-  plastic.declares(".cz-dialogue__skip.cz-button", ...DIALOGUE_RULE.skip);
-  assert.ok(css.includes("@media (max-width: 520px)") && css.includes(".cz-dialogue { gap: 12px; }"), "the narrow gap is no longer the rule's");
+test("the box, its portrait, its plate and its choices are drawn with the declarations of .gz-dialogue", () => {
+  plastic.declares(".gz-dialogue", ...DIALOGUE_RULE.root);
+  plastic.declares('.gz-dialogue[data-size="sm"]', ...DIALOGUE_RULE.sm);
+  plastic.declares('.gz-dialogue[data-size="lg"]', ...DIALOGUE_RULE.lg);
+  plastic.declares(".gz-dialogue__portrait", ...DIALOGUE_RULE.portrait);
+  plastic.declares('.gz-dialogue[data-size="sm"] .gz-dialogue__portrait', ...DIALOGUE_RULE.portraitSmall);
+  plastic.declares('.gz-dialogue[data-size="lg"] .gz-dialogue__portrait', ...DIALOGUE_RULE.portraitLarge);
+  plastic.declares(".gz-dialogue__name", ...DIALOGUE_RULE.name);
+  plastic.declares(".gz-dialogue__text", ...DIALOGUE_RULE.text);
+  plastic.declares(".gz-dialogue__main", ...DIALOGUE_RULE.main);
+  plastic.declares(".gz-dialogue__choices", ...DIALOGUE_RULE.choices);
+  plastic.declares(".gz-dialogue__choice", ...DIALOGUE_RULE.choice);
+  plastic.declares(".gz-dialogue__choice:hover:not([aria-disabled])", DIALOGUE_RULE.choiceHover);
+  plastic.declares(".gz-dialogue__choice[aria-disabled]", ...DIALOGUE_RULE.choiceDisabled);
+  plastic.declares(".gz-dialogue__key", ...DIALOGUE_RULE.key);
+  plastic.declares(".gz-dialogue__next", ...DIALOGUE_RULE.next);
+  plastic.declares(".gz-dialogue__next svg", ...DIALOGUE_RULE.nextGlyph);
+  plastic.declares(".gz-dialogue__skip.gz-button", ...DIALOGUE_RULE.skip);
+  assert.ok(css.includes("@media (max-width: 520px)") && css.includes(".gz-dialogue { gap: 12px; }"), "the narrow gap is no longer the rule's");
 });
 
 test("the glass half keeps the choices and the plate as glass, as glass.css writes them", () => {
-  glass.declares(".cz-dialogue__key", "border-width: 0");
-  glass.declares(".cz-dialogue__next", "color: var(--cz-text)");
+  glass.declares(".gz-dialogue__key", "border-width: 0");
+  glass.declares(".gz-dialogue__next", "color: var(--gz-text)");
 });
 
 test("the numbers are the rule's, in design px", () => {
@@ -113,8 +113,8 @@ test("a choice is named by its number, its plain label and its hint, as the 2D a
 });
 
 test("a tone is the kit's variable, and any other colour is taken as it is; the speaker's side is left unless right", () => {
-  assert.equal(speakerColour("success"), "var(--cz-success)");
-  assert.equal(speakerColour(undefined), "var(--cz-reward)");
+  assert.equal(speakerColour("success"), "var(--gz-success)");
+  assert.equal(speakerColour(undefined), "var(--gz-reward)");
   assert.equal(speakerColour("#123456"), "#123456");
   assert.equal(speakerSide("right"), "right");
   assert.equal(speakerSide(undefined), "left");
@@ -134,5 +134,5 @@ test("the component writes its choices and its skip through the kit's controls, 
 });
 
 test("one negative: the rule's name plate offset changed by one unit is named by the stylesheet", () => {
-  assert.throws(() => plastic.declares(".cz-dialogue__name", "padding: 3px 17px 4px"), /padding/);
+  assert.throws(() => plastic.declares(".gz-dialogue__name", "padding: 3px 17px 4px"), /padding/);
 });

@@ -1,4 +1,4 @@
-// The kit's accordion (.cz-accordion in components.css, under Liquid Glass in glass.css, drawn in 2D by
+// The kit's accordion (.gz-accordion in components.css, under Liquid Glass in glass.css, drawn in 2D by
 // src/components/ui/accordion.tsx on Radix): the stacked boards, the trigger of each with its chevron, the
 // unfolding of the open one, and the single/multiple choice of the root. Dependency-free: pnpm test.
 
@@ -6,24 +6,24 @@
 export type AccordionRow = {
   /** The value the root holds while the row is open. */
   value: string;
-  /** The words of the trigger (.cz-accordion__trigger). */
+  /** The words of the trigger (.gz-accordion__trigger). */
   title: string;
-  /** The words of the content (.cz-accordion__content). */
+  /** The words of the content (.gz-accordion__content). */
   content: string;
   /** A row whose trigger cannot be pressed or focused. */
   disabled?: boolean;
 };
 
-/** .cz-accordion__trigger: min-height 52px; its svg 18px (.cz-accordion__trigger svg); the 4px every
- * .cz-accordion__item keeps below itself; and the 4px of `--cz-surface-wall` the item stands on. */
+/** .gz-accordion__trigger: min-height 52px; its svg 18px (.gz-accordion__trigger svg); the 4px every
+ * .gz-accordion__item keeps below itself; and the 4px of `--gz-surface-wall` the item stands on. */
 export const ACCORDION = { triggerMin: 52, chevron: 18, margin: 4, drop: 4 } as const;
 
-/** .cz-accordion__item, as its rule writes it: the plain surface face, and the two 4px shadows it stands on —
- * the 4px of --cz-surface-wall under it, and the ring of --cz-outline 3px (var(--cz-border-thick)) larger
+/** .gz-accordion__item, as its rule writes it: the plain surface face, and the two 4px shadows it stands on —
+ * the 4px of --gz-surface-wall under it, and the ring of --gz-outline 3px (var(--gz-border-thick)) larger
  * behind that. */
 export const ACCORDION_ITEM = {
-  background: "var(--cz-surface)",
-  boxShadow: "0 4px 0 var(--cz-surface-wall), 0 4px 0 var(--cz-border-thick) var(--cz-outline)",
+  background: "var(--gz-surface)",
+  boxShadow: "0 4px 0 var(--gz-surface-wall), 0 4px 0 var(--gz-border-thick) var(--gz-outline)",
 } as const;
 
 /** What the glass item keeps apart from what a glass surface paints (its tint, its sheen, its rim): the two
@@ -32,38 +32,38 @@ export const ACCORDION_GLASS = {
   drop: "0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
 } as const;
 
-/** What .cz-accordion__trigger paints itself with, as its rule writes it: the satin dome over the plain surface,
- * over `--cz-secondary` 30% toward the surface while hovered, and the 2px of sunken surface the open one keeps
+/** What .gz-accordion__trigger paints itself with, as its rule writes it: the satin dome over the plain surface,
+ * over `--gz-secondary` 30% toward the surface while hovered, and the 2px of sunken surface the open one keeps
  * inside its bottom edge. Under Liquid Glass the face is transparent, and the hover is the clear fill. */
 export const ACCORDION_TRIGGER = {
-  background: "var(--cz-shadow-plastic), var(--cz-surface)",
-  hover: "var(--cz-shadow-plastic), color-mix(in srgb, var(--cz-secondary) 30%, var(--cz-surface))",
-  hoverGlass: "var(--cz-glass-fill)",
-  openInset: "inset 0 -2px 0 var(--cz-surface-sunken)",
+  background: "var(--gz-shadow-plastic), var(--gz-surface)",
+  hover: "var(--gz-shadow-plastic), color-mix(in srgb, var(--gz-secondary) 30%, var(--gz-surface))",
+  hoverGlass: "var(--gz-glass-fill)",
+  openInset: "inset 0 -2px 0 var(--gz-surface-sunken)",
 } as const;
 
-/** The animations the open and the closing content play, as their rules write them (`.cz-accordion__content[data-state]`).
+/** The animations the open and the closing content play, as their rules write them (`.gz-accordion__content[data-state]`).
  * A pose carries their opacity; the height they unfold and fold is the board's own, tweened with the same tokens. */
 export const ACCORDION_ANIMATION = {
-  open: "cz-unfold var(--cz-motion-slow) var(--cz-motion-ease-out)",
-  close: "cz-fold var(--cz-motion-base) ease-in",
+  open: "gz-unfold var(--gz-motion-slow) var(--gz-motion-ease-out)",
+  close: "gz-fold var(--gz-motion-base) ease-in",
 } as const;
 
-/** .cz-accordion__trigger svg: `rotate: 90deg` closed and -90deg open — the chevron of the kit points right, so
+/** .gz-accordion__trigger svg: `rotate: 90deg` closed and -90deg open — the chevron of the kit points right, so
  * it reads down while the row is closed and up while it is open. */
 export const CHEVRON_TURN = { closed: 90, open: -90 } as const;
 
 /** A block of text measured the way SpatialText draws it, in design px. */
 export type AccordionText = { width: number; height: number };
 
-/** How tall a trigger stands, in design px: its title and `var(--cz-space-3)` of padding above and below, but
+/** How tall a trigger stands, in design px: its title and `var(--gz-space-3)` of padding above and below, but
  * never less than the 52px the rule keeps for it. */
 export function triggerHeight(title: AccordionText, padY: number): number {
   return Math.max(ACCORDION.triggerMin, 2 * padY + title.height);
 }
 
-/** How tall a content stands at its full, in design px: its words inside `.cz-accordion__inner`, which keeps
- * `var(--cz-space-3)` above them, `var(--cz-space-4)` at the sides and below. */
+/** How tall a content stands at its full, in design px: its words inside `.gz-accordion__inner`, which keeps
+ * `var(--gz-space-3)` above them, `var(--gz-space-4)` at the sides and below. */
 export function contentHeight(content: AccordionText, padTop: number, padBottom: number): number {
   return padTop + content.height + padBottom;
 }
@@ -74,8 +74,8 @@ export function itemHeightOf(trigger: number, content: number, share: number): n
   return trigger + Math.max(0, Math.min(1, share)) * content;
 }
 
-/** How far one row reaches down its list, in design px: its board and the gap of `.cz-accordion`
- * (`var(--cz-space-3)`) plus the 4px each item keeps below itself, which the row carries under its board. */
+/** How far one row reaches down its list, in design px: its board and the gap of `.gz-accordion`
+ * (`var(--gz-space-3)`) plus the 4px each item keeps below itself, which the row carries under its board. */
 export function rowSizeOf(itemHeight: number, gap: number): number {
   return itemHeight + gap;
 }

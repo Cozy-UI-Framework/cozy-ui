@@ -11,7 +11,7 @@ export default function InputStates() {
       <div className="grid content-start gap-2">
         <Label htmlFor="in-error">Invalid</Label>
         <Input id="in-error" aria-invalid="true" defaultValue="Hay ### 1" aria-describedby="in-error-hint" />
-        <span id="in-error-hint" className="cz-hint cz-hint--error">Names can’t contain #.</span>
+        <span id="in-error-hint" className="gz-hint gz-hint--error">Names can’t contain #.</span>
       </div>
       <div className="grid content-start gap-2">
         <Label htmlFor="in-off">Disabled</Label>

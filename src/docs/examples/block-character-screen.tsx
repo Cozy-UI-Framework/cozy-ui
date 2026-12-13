@@ -46,7 +46,7 @@ export default function CharacterScreen() {
   return (
     <div className="grid w-full gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="cz-badge cz-badge--outline gap-2 px-3 py-1 text-base">Coins <span className="tabular-nums">{coins}</span></span>
+        <span className="gz-badge gz-badge--outline gap-2 px-3 py-1 text-base">Coins <span className="tabular-nums">{coins}</span></span>
         <span className="text-sm text-text-muted">Double-click an item to equip it. Drag to rearrange.</span>
       </div>
       <Tabs defaultValue="bag">

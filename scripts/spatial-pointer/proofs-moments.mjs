@@ -3,10 +3,10 @@ import { check, press, status } from "./harness.mjs";
 const scrubProofs = [
   {
     // The demo's time slider is a SpatialSlider: it has a mirror node, so the keyboard moves it as a user's would. Each
-    // ArrowRight is one hundredth of a second; forty of them move the cozy frame's time by 0.4 s, and the status line
+    // ArrowRight is one hundredth of a second; forty of them move the goozz frame's time by 0.4 s, and the status line
     // reads the new time.
-    name: "cozy-frame-scrub",
-    page: "spatial-cozy-frame",
+    name: "goozz-frame-scrub",
+    page: "spatial-goozz-frame",
     async run({ page }) {
       const before = await status(page);
       const slider = page.locator('[data-spatial-mirror][role="slider"]').first();

@@ -1,15 +1,15 @@
-// The speed lines of a game moment (.cz-speed-lines, drawn in 2D by src/components/ui/speed-lines.tsx): lines fanning
+// The speed lines of a game moment (.gz-speed-lines, drawn in 2D by src/components/ui/speed-lines.tsx): lines fanning
 // out from the centre of the view (radial) or streaks running across it, in the surface top colour at 55%. One painted
 // plane on the moment layer, its time from the moment clock (`at` starts it), repainted at the lines' step rate. Used
 // alone it stands its own layer in front of the camera; inside a SpatialMomentLayer it draws into that one.
 import * as React from "react";
 import { cssColorText } from "../css";
 import { SpatialPaint } from "../paint-plane";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { paintRadialLines, paintStreakLines } from "../speed-lines-paint";
 import { SPEED_LINES_COLOR, SPEED_LINES_DEFAULT, speedLinesRadial, speedLinesStreak, speedLinesTime } from "../speed-lines-state";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialSpeedLinesProps = {
   /** Lines fanning out from the centre, or horizontal streaks moving across. Default radial. */
@@ -23,16 +23,16 @@ export type SpatialSpeedLinesProps = {
   /** Clock time in seconds at which the lines start. Default 0. */
   at?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
 
 function SpeedLinesPiece({ kind, count, speed, color, time, material, id }: Omit<SpatialSpeedLinesProps, "at"> & { time: number }) {
   const frame = useSpatialMomentFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   const colour = cssColorText(color ?? SPEED_LINES_COLOR, read);
-  if (!colour) throw new Error(`Cozy Spatial: "${color ?? SPEED_LINES_COLOR}" cannot be read as the colour of speed lines`);
+  if (!colour) throw new Error(`Goozz Spatial: "${color ?? SPEED_LINES_COLOR}" cannot be read as the colour of speed lines`);
   const radial = kind !== "streak";
   const rays = React.useMemo(() => (radial ? speedLinesRadial(count ?? SPEED_LINES_DEFAULT.radial, time, speed) : null), [radial, count, time, speed]);
   const streaks = React.useMemo(() => (radial ? null : speedLinesStreak(count ?? SPEED_LINES_DEFAULT.streak, time, speed)), [radial, count, time, speed]);

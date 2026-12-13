@@ -248,7 +248,7 @@ export function spentPoints(ranks: Record<string, number>, nodes: SkillNode<any>
 /* ---------- internals ---------- */
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
-const BRANCH_COLORS = ["var(--cz-primary)", "var(--cz-success)", "var(--cz-info)", "var(--cz-secondary)"];
+const BRANCH_COLORS = ["var(--gz-primary)", "var(--gz-success)", "var(--gz-info)", "var(--gz-secondary)"];
 const WIDE_AT = 720;
 const MIN_FIT = 0.8;
 const MIN_ZOOM = 0.6;
@@ -593,10 +593,10 @@ function SkillTree<T = unknown>({
     const r = byId.get(id);
     const met = (ranks[id] ?? 0) >= 1;
     return (
-      <li key={id} className="cz-skill__req" data-met={met || undefined}>
-        <span className="cz-skill__req-mark" aria-hidden>{met ? "✓" : "•"}</span>
+      <li key={id} className="gz-skill__req" data-met={met || undefined}>
+        <span className="gz-skill__req-mark" aria-hidden>{met ? "✓" : "•"}</span>
         <span>{r ? r.name : id}</span>
-        <span className="cz-skill__sr"> ({met ? L.reqMet : L.reqMissing})</span>
+        <span className="gz-skill__sr"> ({met ? L.reqMet : L.reqMissing})</span>
       </li>
     );
   };
@@ -612,55 +612,55 @@ function SkillTree<T = unknown>({
     const nextText = !maxed ? n.rankText?.(st.rank + 1) : null;
     return (
       <>
-        <div className="cz-skill__head">
-          <span className="cz-skill__tile" style={{ "--sk": color } as React.CSSProperties}>{n.icon != null ? <GameIcon icon={n.icon} alt="" /> : <StarIcon />}</span>
-          <div className="cz-skill__title">
+        <div className="gz-skill__head">
+          <span className="gz-skill__tile" style={{ "--sk": color } as React.CSSProperties}>{n.icon != null ? <GameIcon icon={n.icon} alt="" /> : <StarIcon />}</span>
+          <div className="gz-skill__title">
             <h3 id={titleId}>{n.name}</h3>
             <small>{[...metaBits, statusWord(st.status)].join(" · ")}</small>
           </div>
         </div>
         {st.maxRank > 1 && (
-          <div className="cz-skill__rank" style={{ "--sk": color } as React.CSSProperties}>
-            <span className="cz-skill__pips" aria-hidden>{Array.from({ length: st.maxRank }, (_, i) => <i key={i} data-on={i < st.rank || undefined} />)}</span>
+          <div className="gz-skill__rank" style={{ "--sk": color } as React.CSSProperties}>
+            <span className="gz-skill__pips" aria-hidden>{Array.from({ length: st.maxRank }, (_, i) => <i key={i} data-on={i < st.rank || undefined} />)}</span>
             <span>{st.rank} / {st.maxRank}</span>
           </div>
         )}
-        <div className="cz-skill__actions">
+        <div className="gz-skill__actions">
           <Button variant={maxed ? "secondary" : "success"} size="sm" disabled={!st.learnable.ok} onClick={() => doLearn(n)}>
             {maxed ? L.maxed : st.rank > 0 ? L.rankUp : L.learn}
-            {!maxed && st.cost != null && <span className="cz-skill__btn-cost">{st.cost}</span>}
+            {!maxed && st.cost != null && <span className="gz-skill__btn-cost">{st.cost}</span>}
           </Button>
           {allowRefund && (
             <Button variant="outline" size="sm" disabled={!st.refundable} onClick={() => doRefund(n)}>{L.refund}</Button>
           )}
         </div>
-        {hint && <p className="cz-skill__hint">{hint}</p>}
-        {n.description != null && <div className="cz-skill__desc">{n.description}</div>}
+        {hint && <p className="gz-skill__hint">{hint}</p>}
+        {n.description != null && <div className="gz-skill__desc">{n.description}</div>}
         {(nowText != null || nextText != null) && (
-          <dl className="cz-skill__effects">
+          <dl className="gz-skill__effects">
             {nowText != null && <div><dt>{L.now}</dt><dd>{nowText}</dd></div>}
             {nextText != null && <div data-next><dt>{L.nextRank}</dt><dd>{nextText}</dd></div>}
           </dl>
         )}
         {st.cost != null && (
-          <div className="cz-skill__row"><span>{L.cost}</span><strong>{st.cost} {word(st.cost)}</strong></div>
+          <div className="gz-skill__row"><span>{L.cost}</span><strong>{st.cost} {word(st.cost)}</strong></div>
         )}
         {(n.requires?.length || n.requiresAny?.length || n.requiresLevel != null) && (
-          <div className="cz-skill__reqs">
-            <span className="cz-skill__reqs-title">{L.requires}</span>
+          <div className="gz-skill__reqs">
+            <span className="gz-skill__reqs-title">{L.requires}</span>
             <ul>
               {n.requiresLevel != null && (
-                <li className="cz-skill__req" data-met={levelMet || undefined}>
-                  <span className="cz-skill__req-mark" aria-hidden>{levelMet ? "✓" : "•"}</span>
+                <li className="gz-skill__req" data-met={levelMet || undefined}>
+                  <span className="gz-skill__req-mark" aria-hidden>{levelMet ? "✓" : "•"}</span>
                   <span>{fmt(L.level, { n: n.requiresLevel })}</span>
-                  <span className="cz-skill__sr"> ({levelMet ? L.reqMet : L.reqMissing})</span>
+                  <span className="gz-skill__sr"> ({levelMet ? L.reqMet : L.reqMissing})</span>
                 </li>
               )}
               {n.requires?.map(reqItem)}
             </ul>
             {!!n.requiresAny?.length && (
               <>
-                <span className="cz-skill__reqs-title">{L.requiresAny}</span>
+                <span className="gz-skill__reqs-title">{L.requiresAny}</span>
                 <ul>{n.requiresAny.map(reqItem)}</ul>
               </>
             )}
@@ -682,26 +682,26 @@ function SkillTree<T = unknown>({
       data-layout={wide ? "wide" : "narrow"}
       role="group"
       aria-label={label}
-      className={cn("cz-skill", className)}
+      className={cn("gz-skill", className)}
       style={{ "--sk-h": typeof height === "number" ? `${height}px` : height, ...style } as React.CSSProperties}
       onKeyDown={onRootKey}
       {...props}
     >
       {(points != null || showLegend || onReset) && (
-        <div className="cz-skill__bar">
+        <div className="gz-skill__bar">
           {points != null && (
-            <div className="cz-skill__points" data-empty={points <= 0 || undefined}>
+            <div className="gz-skill__points" data-empty={points <= 0 || undefined}>
               <span>{L.points}</span>
               <strong>{points}</strong>
             </div>
           )}
           {showLegend && (
-            <ul className="cz-skill__legend" aria-label={L.legend}>
+            <ul className="gz-skill__legend" aria-label={L.legend}>
               {branchKeys.map((k, i) => {
                 const b = branches![k];
                 return (
                   <li key={k} style={{ "--sk": b.color ?? BRANCH_COLORS[i % BRANCH_COLORS.length] } as React.CSSProperties}>
-                    <span className="cz-skill__dot" aria-hidden>{b.icon}</span>
+                    <span className="gz-skill__dot" aria-hidden>{b.icon}</span>
                     {b.label}
                   </li>
                 );
@@ -712,7 +712,7 @@ function SkillTree<T = unknown>({
             <Button
               variant="outline"
               size="sm"
-              className="cz-skill__reset"
+              className="gz-skill__reset"
               disabled={spent <= 0}
               onClick={() => {
                 if (onReset() === false) return;
@@ -724,10 +724,10 @@ function SkillTree<T = unknown>({
           )}
         </div>
       )}
-      <div className="cz-skill__body">
-        <div ref={stageRef} className="cz-skill__stage">
+      <div className="gz-skill__body">
+        <div ref={stageRef} className="gz-skill__stage">
           <div
-            className="cz-skill__viewport"
+            className="gz-skill__viewport"
             data-pannable={canPan || undefined}
             data-dragging={dragging || undefined}
             style={{ touchAction }}
@@ -736,22 +736,22 @@ function SkillTree<T = unknown>({
             onPointerUp={endPointer}
             onPointerCancel={endPointer}
             onClickCapture={(e) => { if (swallowClick.current) { e.stopPropagation(); e.preventDefault(); swallowClick.current = false; } }}
-            onClick={(e) => { const t = e.target as HTMLElement; if (t === e.currentTarget || t.classList.contains("cz-skill__world") || t.closest(".cz-skill__edges")) select(null); }}
+            onClick={(e) => { const t = e.target as HTMLElement; if (t === e.currentTarget || t.classList.contains("gz-skill__world") || t.closest(".gz-skill__edges")) select(null); }}
           >
             {empty ? (
-              <p className="cz-skill__empty">{L.empty}</p>
+              <p className="gz-skill__empty">{L.empty}</p>
             ) : (
               <div
-                className="cz-skill__world"
+                className="gz-skill__world"
                 style={{ width: W, height: H, transform: `translate(${pos.x}px, ${pos.y}px) scale(${s})`, "--s": s, "--cell": `${cell}px` } as React.CSSProperties}
               >
-                <svg className="cz-skill__edges" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden>
-                  <g className="cz-skill__edge-walls">
+                <svg className="gz-skill__edges" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden>
+                  <g className="gz-skill__edge-walls">
                     {edges.map((e) => <line key={e.key} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />)}
                   </g>
                   <g>
                     {edges.map((e) => (
-                      <line key={e.key} className="cz-skill__edge" data-on={e.on || undefined} data-any={e.any || undefined} style={{ "--sk": e.color } as React.CSSProperties} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
+                      <line key={e.key} className="gz-skill__edge" data-on={e.on || undefined} data-any={e.any || undefined} style={{ "--sk": e.color } as React.CSSProperties} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />
                     ))}
                   </g>
                 </svg>
@@ -776,21 +776,21 @@ function SkillTree<T = unknown>({
                       aria-label={`${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`}
                       aria-pressed={st.selected}
                       tabIndex={n.id === tabId ? 0 : -1}
-                      className="cz-skill__node"
+                      className="gz-skill__node"
                       style={{ left: c.x, top: c.y, "--sz": `${px}px`, "--sk": colorOf(n) } as React.CSSProperties}
                       onClick={() => select(n)}
                       onDoubleClick={() => { select(n); doLearn(n); }}
                       onKeyDown={(e) => onNodeKey(e, n)}
                       onFocus={() => { setFocusId(n.id); reveal(n.id, sheetOpen ? sheetRef.current?.offsetHeight ?? 0 : 0); }}
                     >
-                      <span className="cz-skill__face">
-                        <span className="cz-skill__icon">
+                      <span className="gz-skill__face">
+                        <span className="gz-skill__icon">
                           {renderNode ? renderNode(n, st) : n.icon != null ? <GameIcon icon={n.icon} alt="" /> : <StarIcon />}
                         </span>
                       </span>
-                      {st.maxRank > 1 && st.status !== "locked" && <span className="cz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}</span>}
-                      {st.status === "locked" && <span className="cz-skill__lock" aria-hidden><LockIcon /></span>}
-                      <span className="cz-skill__name" aria-hidden>{n.name}</span>
+                      {st.maxRank > 1 && st.status !== "locked" && <span className="gz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}</span>}
+                      {st.status === "locked" && <span className="gz-skill__lock" aria-hidden><LockIcon /></span>}
+                      <span className="gz-skill__name" aria-hidden>{n.name}</span>
                     </button>
                   );
                 })}
@@ -798,7 +798,7 @@ function SkillTree<T = unknown>({
             )}
           </div>
           {pannable && !empty && (
-            <div className="cz-skill__zoom" role="group" aria-label="Zoom">
+            <div className="gz-skill__zoom" role="group" aria-label="Zoom">
               <button type="button" aria-label={L.zoomIn} disabled={z >= MAX_ZOOM} onClick={() => setZoomAt(1.25)}><Glyph d="M12 5v14M5 12h14" /></button>
               <button type="button" aria-label={L.zoomOut} disabled={z <= MIN_ZOOM} onClick={() => setZoomAt(0.8)}><Glyph d="M5 12h14" /></button>
               <button type="button" aria-label={L.fit} disabled={zoom === 1 && pan.x === 0 && pan.y === 0} onClick={fit}><Glyph d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" size={16} /></button>
@@ -807,45 +807,45 @@ function SkillTree<T = unknown>({
           {sheetOpen && selNode && (
             <div
               ref={sheetRef}
-              className="cz-skill__panel cz-skill__sheet"
+              className="gz-skill__panel gz-skill__sheet"
               role="region"
               aria-labelledby={titleId}
               data-slot="skill-details"
               style={sheetDy ? { translate: `0 ${sheetDy}px`, transition: "none" } : undefined}
             >
               <div
-                className="cz-skill__handle"
+                className="gz-skill__handle"
                 aria-hidden
                 onPointerDown={(e) => { sheetDrag.current = { y: e.clientY, dy: 0 }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); }}
                 onPointerMove={(e) => { if (sheetDrag.current) { sheetDrag.current.dy = Math.max(0, e.clientY - sheetDrag.current.y); setSheetDy(sheetDrag.current.dy); } }}
                 onPointerUp={() => { const d = sheetDrag.current?.dy ?? 0; sheetDrag.current = null; setSheetDy(0); if (d > 70) select(null); }}
                 onPointerCancel={() => { sheetDrag.current = null; setSheetDy(0); }}
               ><span /></div>
-              <button type="button" className="cz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
+              <button type="button" className="gz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
               {detailsBody(selNode)}
             </div>
           )}
         </div>
         {stacked && selNode && (
-          <div className="cz-skill__panel cz-skill__stack" role="region" aria-labelledby={titleId} data-slot="skill-details">
-            <button type="button" className="cz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
+          <div className="gz-skill__panel gz-skill__stack" role="region" aria-labelledby={titleId} data-slot="skill-details">
+            <button type="button" className="gz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
             {detailsBody(selNode)}
           </div>
         )}
         {wide && (
-          <aside className="cz-skill__panel cz-skill__side" data-slot="skill-details" data-empty={!selNode || undefined} role="region" aria-label={selNode ? undefined : L.details} aria-labelledby={selNode ? titleId : undefined}>
+          <aside className="gz-skill__panel gz-skill__side" data-slot="skill-details" data-empty={!selNode || undefined} role="region" aria-label={selNode ? undefined : L.details} aria-labelledby={selNode ? titleId : undefined}>
             {selNode ? (
               <>
-                <button type="button" className="cz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
+                <button type="button" className="gz-skill__close" aria-label={L.close} onClick={() => select(null)}>×</button>
                 {detailsBody(selNode)}
               </>
             ) : (
-              <p className="cz-skill__placeholder">{L.selectHint}</p>
+              <p className="gz-skill__placeholder">{L.selectHint}</p>
             )}
           </aside>
         )}
       </div>
-      <div className="cz-skill__sr" role="status" aria-live="polite" aria-atomic="true">{live}</div>
+      <div className="gz-skill__sr" role="status" aria-live="polite" aria-atomic="true">{live}</div>
     </div>
   );
 }

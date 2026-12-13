@@ -31,7 +31,7 @@ export function syncThemeUrl() {
   window.history.replaceState(window.history.state, "", window.location.pathname + search + window.location.hash);
 }
 
-const KEY = "cz-palette";
+const KEY = "gz-palette";
 const listeners = new Set<() => void>();
 let current: string | null = null;
 
@@ -64,7 +64,7 @@ export function usePalette() {
 }
 
 // Material: any ready material from materials-data.ts ("plastic" = no attribute), same tiny-store pattern.
-const MKEY = "cz-material";
+const MKEY = "gz-material";
 const mListeners = new Set<() => void>();
 let material: string | null = null;
 function readMaterial() {
@@ -101,7 +101,7 @@ export function useMaterial() {
 // Paper motion (only offered while the material is Paper): "off" (default, drawn at once), "draw" (components are drawn in,
 // no pencil) or "pencil" (drawn in by a pencil). Same tiny-store pattern; PaperRuntime re-inits the painter when it changes.
 export { isPaperMotionChoice, paperOptionsFor, type PaperMotionChoice } from "./paper-motion";
-const PKEY = "cz-paper-motion";
+const PKEY = "gz-paper-motion";
 const pListeners = new Set<() => void>();
 let paperMotion: PaperMotionChoice | null = null;
 function readPaperMotion(): PaperMotionChoice {

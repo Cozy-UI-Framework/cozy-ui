@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-gauge",
   section: "Components",
   order: 40,
-  short: "3D Cozy beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
+  short: "3D Goozz beveled circular dial with oblique-readable scale ticks, threshold zones, unit readout and spring-driven 3D needle.",
   card: {
     what: "3D beveled circular dial with high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout and a spring-driven 3D needle.",
     props: "label, value, min, max, unit, zones, position, radius",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Cozy housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.",
+    "3D Goozz beveled circular dial mounted in WebGL, VR and AR scenes. Features a cylindrical Goozz housing, high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout, spring-driven 3D needle and accessible meter DOM mirror.",
   examples: [
     {
       id: "spatial-gauge-demo",
@@ -22,8 +22,8 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import type { GaugeZone } from "@0xtrou/cozy-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/cozy-ui/spatial"
+import type { GaugeZone } from "@0xtrou/goozz-ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialGauge, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
 
 const zones: GaugeZone[] = [
   { from: 0, to: 6, tone: "success" },
@@ -53,7 +53,7 @@ const zones: GaugeZone[] = [
     { name: "min / max", type: "number", default: "0 / 10", description: "Scale range mapped across the 270° dial sweep." },
     { name: "unit", type: "string", default: '"bar"', description: "Unit suffix displayed next to the label and announced in aria-valuetext." },
     { name: "zones", type: "GaugeZone[]", default: "", description: "{ from, to, tone } threshold colour arcs (`primary | success | warning | danger | info`)." },
-    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Surface material: solid Cozy housing or Liquid Glass crystal bezel with glossy cover lens over the 3D needle." },
+    { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Surface material: solid Goozz housing or Liquid Glass crystal bezel with glossy cover lens over the 3D needle." },
     { name: "position / rotation", type: "[number, number, number]", default: "[0, 0, 0]", description: "3D position and Euler rotation of the dial housing." },
     { name: "radius", type: "number", default: "0.24", description: "Outer dial radius in scene units (meters)." },
     { name: "id", type: "string", default: "auto", description: "Stable id registered with SpatialA11yMirror as a `role=\"meter\"` element." },

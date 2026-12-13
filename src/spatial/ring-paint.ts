@@ -1,4 +1,4 @@
-// What the countdown rings of the kit draw (.cz-buffs__ring, .cz-timer__ring: an <svg> of a track circle and an arc
+// What the countdown rings of the kit draw (.gz-buffs__ring, .gz-timer__ring: an <svg> of a track circle and an arc
 // circle, `pathLength="100"`, turned -90 degrees so it starts at the top and runs clockwise): painted on a canvas by
 // the same arithmetic, in the units the rule writes them in. Dependency-free painter: the colours are handed in,
 // read by the component from the rule's words through the theme. pnpm test.

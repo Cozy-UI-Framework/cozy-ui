@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialSwitch, SpatialText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function SwitchRow({ value, settling, disabled, onChange }: { value: { power: boolean; eco: boolean }; /** Eco mode is being applied: its switch breathes. */ settling: boolean; disabled: boolean; onChange: (name: "power" | "eco", on: boolean) => void }) {
   // One row across the console: a switch, and its name under it. Eco mode is invalid while the power is off.
@@ -52,7 +52,7 @@ export default function SpatialSwitchDemo() {
       target={[0, 0.5, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SwitchRow value={value} settling={settling} disabled={disabled} onChange={(name, on) => setValue((before) => ({ ...before, [name]: on }))} />
     </SpatialDemoFrame>
   );

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton, SpatialGrowthTimer } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { CURRENCIES, START_WALLET } from "@/docs/examples/economy-data";
 
@@ -31,7 +31,7 @@ export default function SpatialGrowthTimerDemo() {
   const cannot = wallet.coin === undefined || wallet.coin < cost.amount;
   return (
     <SpatialDemoFrame toggles={[{ id: "pause", label: "Pause the paddy", checked: paused, onChange: setPaused }]} status={status} camera={STAGE.camera} target={STAGE.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialGrowthTimer
         id="demo-timer-paddy"
         label="Rice paddy"

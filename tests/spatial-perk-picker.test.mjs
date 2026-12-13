@@ -1,4 +1,4 @@
-// The perk picker's state (src/spatial/perk-picker-state.ts) held against the rule that draws it (.cz-perks in
+// The perk picker's state (src/spatial/perk-picker-state.ts) held against the rule that draws it (.gz-perks in
 // components.css and glass.css) and the 2D component it copies (src/components/ui/perk-picker.tsx): the card's
 // declarations and states, the numbers of the layout, the labels, the press that chooses or confirms, the row.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-perk-picker.test.mjs
@@ -42,23 +42,23 @@ const perks = [
   { id: "e", name: "Moon Leaf", level: 3, maxLevel: 3 },
 ];
 
-test("the card is drawn with the declarations of .cz-perks__card, as the stylesheet writes them", () => {
-  plastic.declares(".cz-perks__card", ...PERK_CARD_RULE.base);
-  plastic.declares(".cz-perks__card[data-selected]", PERK_CARD_RULE.selected);
-  plastic.declares(".cz-perks__card[data-locked]", PERK_CARD_RULE.locked, PERK_CARD_RULE.lockedShadow);
-  plastic.declares(".cz-perks__card:hover:not([data-locked])", PERK_CARD_RULE.hover);
-  plastic.declares(".cz-perks__card:active:not([data-locked])", PERK_CARD_RULE.press);
-  plastic.declares(".cz-perks__card:focus-visible", PERK_CARD_RULE.focus);
-  plastic.declares(".cz-perks__check", PERK_CARD_RULE.check, PERK_CARD_RULE.checkBackground, PERK_CARD_RULE.checkColour, PERK_CARD_RULE.checkBox);
-  plastic.declares(".cz-perks__level", PERK_CARD_RULE.level);
-  plastic.declares(".cz-perks__level[data-new]", PERK_CARD_RULE.levelNew);
-  assert.ok(css.includes(PERK_CARD_RULE.wideCards), "the wide row of cards is not the one .cz-perks__cards writes");
+test("the card is drawn with the declarations of .gz-perks__card, as the stylesheet writes them", () => {
+  plastic.declares(".gz-perks__card", ...PERK_CARD_RULE.base);
+  plastic.declares(".gz-perks__card[data-selected]", PERK_CARD_RULE.selected);
+  plastic.declares(".gz-perks__card[data-locked]", PERK_CARD_RULE.locked, PERK_CARD_RULE.lockedShadow);
+  plastic.declares(".gz-perks__card:hover:not([data-locked])", PERK_CARD_RULE.hover);
+  plastic.declares(".gz-perks__card:active:not([data-locked])", PERK_CARD_RULE.press);
+  plastic.declares(".gz-perks__card:focus-visible", PERK_CARD_RULE.focus);
+  plastic.declares(".gz-perks__check", PERK_CARD_RULE.check, PERK_CARD_RULE.checkBackground, PERK_CARD_RULE.checkColour, PERK_CARD_RULE.checkBox);
+  plastic.declares(".gz-perks__level", PERK_CARD_RULE.level);
+  plastic.declares(".gz-perks__level[data-new]", PERK_CARD_RULE.levelNew);
+  assert.ok(css.includes(PERK_CARD_RULE.wideCards), "the wide row of cards is not the one .gz-perks__cards writes");
 });
 
 test("the glass half of the card keeps its rim and its sheen, as glass.css writes them", () => {
-  glass.declares(".cz-perks__card[data-selected]", "box-shadow: var(--cz-glass-rim), 0 0 0 4px color-mix(in srgb, var(--cz-reward) 75%, transparent), 0 16px 30px -12px rgb(0 0 0 / 0.35)");
-  glass.declares(".cz-perks__card[data-locked]", "border-color: color-mix(in srgb, var(--cz-outline) 35%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  assert.ok(glassCss.includes(".cz-perks__card:where(:not([data-locked]))"), "glass.css no longer draws the unlocked card by :where");
+  glass.declares(".gz-perks__card[data-selected]", "box-shadow: var(--gz-glass-rim), 0 0 0 4px color-mix(in srgb, var(--gz-reward) 75%, transparent), 0 16px 30px -12px rgb(0 0 0 / 0.35)");
+  glass.declares(".gz-perks__card[data-locked]", "border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  assert.ok(glassCss.includes(".gz-perks__card:where(:not([data-locked]))"), "glass.css no longer draws the unlocked card by :where");
 });
 
 test("the numbers of the layout are the rule's own, in design px", () => {
@@ -177,6 +177,6 @@ test("the component draws every card through the mirror as a radio of the 2D rad
 });
 
 test("one negative: a number of the rule changed by one unit is named by the stylesheet", () => {
-  assert.throws(() => plastic.declares(".cz-perks__card", "min-height: 57px"), /min-height/);
-  assert.throws(() => plastic.declares(".cz-perks__card[data-selected]", "box-shadow: 0 0 0 5px var(--cz-reward), 0 10px 0 var(--cz-outline), 0 0 18px color-mix(in srgb, var(--cz-reward) 55%, transparent)"));
+  assert.throws(() => plastic.declares(".gz-perks__card", "min-height: 57px"), /min-height/);
+  assert.throws(() => plastic.declares(".gz-perks__card[data-selected]", "box-shadow: 0 0 0 5px var(--gz-reward), 0 10px 0 var(--gz-outline), 0 0 18px color-mix(in srgb, var(--gz-reward) 55%, transparent)"));
 });

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialTable, type SpatialTableRow } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
 /** The fields of the 2D table demo, and a few more of the village's, so the body scrolls under the header. */
@@ -39,7 +39,7 @@ export default function SpatialTableDemo() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialTable
         label="Today's fields"
         caption="Today's fields."

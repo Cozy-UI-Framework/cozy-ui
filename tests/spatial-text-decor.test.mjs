@@ -1,7 +1,7 @@
 // What a rule draws round and under its letters, read and painted: the stroke of a -webkit-text-stroke and the
 // shadows of a text-shadow (css.ts: cssTextStroke, cssTextShadows; paint.ts: paintTextBlock, castTextShadows,
-// textDecorReach), held to the rules that write them (.cz-button--primary's label, .cz-slot__qty, the labels of
-// .cz-map), and SpatialText and SpatialButton, which take both as its rule writes them.
+// textDecorReach), held to the rules that write them (.gz-button--primary's label, .gz-slot__qty, the labels of
+// .gz-map), and SpatialText and SpatialButton, which take both as its rule writes them.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -34,10 +34,10 @@ function recorder() {
 }
 
 test("the stroke of a rule's letters is read as it writes it: a width and a colour, or nothing", () => {
-  // .cz-map__region-name: 4px of the map's halo, a property the map itself sets (--cz-map-halo).
-  const map = withVars(theme, { "--cz-map-halo": palette.page });
-  assert.deepEqual(cssTextStroke("4px var(--cz-map-halo)", map), { width: 4, color: palette.page.toLowerCase() });
-  // .cz-slot__qty: 3px, a colour of the rule's own.
+  // .gz-map__region-name: 4px of the map's halo, a property the map itself sets (--gz-map-halo).
+  const map = withVars(theme, { "--gz-map-halo": palette.page });
+  assert.deepEqual(cssTextStroke("4px var(--gz-map-halo)", map), { width: 4, color: palette.page.toLowerCase() });
+  // .gz-slot__qty: 3px, a colour of the rule's own.
   assert.deepEqual(cssTextStroke("3px #2a1c12", theme), { width: 3, color: "#2a1c12" });
   // Whichever way round the rule writes them.
   assert.deepEqual(cssTextStroke("#5A3A28 1.5px", theme), { width: 1.5, color: "#5a3a28" });
@@ -51,19 +51,19 @@ test("the stroke of a rule's letters is read as it writes it: a width and a colo
     if (!/-webkit-text-stroke:/.test(body)) return;
     strokes.push([selectors[0], body]);
     const written = body.match(/-webkit-text-stroke:\s*([^;]+)\s*(?:;|$)/)[1].trim();
-    assert.notEqual(cssTextStroke(written, withVars(theme, { "--cz-map-halo": palette.page })), null, `${selectors[0]}: ${written} reads`);
-    // The kit writes "paint-order: stroke" (.cz-slot__qty) or "stroke fill" (.cz-map): either way the stroke goes under.
+    assert.notEqual(cssTextStroke(written, withVars(theme, { "--gz-map-halo": palette.page })), null, `${selectors[0]}: ${written} reads`);
+    // The kit writes "paint-order: stroke" (.gz-slot__qty) or "stroke fill" (.gz-map): either way the stroke goes under.
     if (!/^0$/.test(written)) assert.match(body, /paint-order:\s*stroke\b/, `${selectors[0]} draws its stroke under its fill`);
   });
-  assert.deepEqual(strokes.map(([selector]) => selector), [".cz-slot__qty", ".cz-map__region-name", ".cz-map__region-name[data-fog]", ".cz-map__label", ".cz-map__marker:hover .cz-map__label[data-hidden]", ".cz-map__scale"]);
+  assert.deepEqual(strokes.map(([selector]) => selector), [".gz-slot__qty", ".gz-map__region-name", ".gz-map__region-name[data-fog]", ".gz-map__label", ".gz-map__marker:hover .gz-map__label[data-hidden]", ".gz-map__scale"]);
 });
 
 test("the shadows of a rule's letters are read as a box-shadow's are: never inside, never spread", () => {
-  // .cz-button--primary: the label's shade, 1px down, in the wall of the primary face.
-  assert.deepEqual(cssTextShadows("0 1px 0 var(--cz-primary-wall)", theme), [{ x: 0, y: 1, blur: 0, spread: 0, color: palette.primaryWall.toLowerCase(), alpha: 1 }]);
+  // .gz-button--primary: the label's shade, 1px down, in the wall of the primary face.
+  assert.deepEqual(cssTextShadows("0 1px 0 var(--gz-primary-wall)", theme), [{ x: 0, y: 1, blur: 0, spread: 0, color: palette.primaryWall.toLowerCase(), alpha: 1 }]);
   // A blurred one in a colour-mix() the token reader skips, and more than one of them.
   assert.deepEqual(
-    cssTextShadows("0 1px 0 #000, 0 0 4px color-mix(in srgb, var(--cz-danger) 40%, transparent)", theme).map((one) => [one.x, one.y, one.blur, one.spread, one.alpha]),
+    cssTextShadows("0 1px 0 #000, 0 0 4px color-mix(in srgb, var(--gz-danger) 40%, transparent)", theme).map((one) => [one.x, one.y, one.blur, one.spread, one.alpha]),
     [[0, 1, 0, 0, 1], [0, 0, 4, 0, 0.4]],
   );
   // "none" is none; what cannot be read is null, as is a shadow inside the letters or one with a spread, which text never has.
@@ -71,17 +71,17 @@ test("the shadows of a rule's letters are read as a box-shadow's are: never insi
   assert.deepEqual([cssTextShadows("0 1px 0 var(--nothing)", theme), cssTextShadows("inset 0 1px 0 #000", theme), cssTextShadows("0 1px 0 2px #000", theme)], [null, null, null]);
   // The kit's own: a tinted button's label in plastic, none under Liquid Glass and none on a disabled button.
   for (const [variant, wall] of [["primary", "primaryWall"], ["success", "successWall"], ["destructive", "dangerWall"]]) {
-    const written = `0 1px 0 var(--cz-${variant === "destructive" ? "danger" : variant}-wall)`;
-    plastic.declares(`.cz-button--${variant}`, `text-shadow: ${written}`);
+    const written = `0 1px 0 var(--gz-${variant === "destructive" ? "danger" : variant}-wall)`;
+    plastic.declares(`.gz-button--${variant}`, `text-shadow: ${written}`);
     assert.deepEqual(cssTextShadows(written, theme), [{ x: 0, y: 1, blur: 0, spread: 0, color: palette[wall].toLowerCase(), alpha: 1 }]);
   }
-  for (const variant of ["secondary", "reward"]) assert.ok(!/-webkit-text-stroke|text-shadow/.test(plastic.rulesOf(`.cz-button--${variant}`)[0]), `.cz-button--${variant}'s label throws no shade`);
-  const underGlass = glass.declaration('.cz-button:where(:not(.cz-button--ghost, :disabled, [aria-disabled="true"]))', "text-shadow");
+  for (const variant of ["secondary", "reward"]) assert.ok(!/-webkit-text-stroke|text-shadow/.test(plastic.rulesOf(`.gz-button--${variant}`)[0]), `.gz-button--${variant}'s label throws no shade`);
+  const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"]))', "text-shadow");
   assert.equal(underGlass, "none");
   assert.deepEqual(cssTextShadows(underGlass, theme), []);
-  plastic.declares('.cz-button:disabled:not([data-loading="true"]):not([data-pending="true"])', "text-shadow: none");
+  plastic.declares('.gz-button:disabled:not([data-loading="true"]):not([data-pending="true"])', "text-shadow: none");
   // A region name of the map has both: a stroke 4 wide, and a shade 1px down, both in the halo.
-  plastic.declares(".cz-map__region-name", "-webkit-text-stroke: 4px var(--cz-map-halo)", "text-shadow: 0 1px 0 var(--cz-map-halo)");
+  plastic.declares(".gz-map__region-name", "-webkit-text-stroke: 4px var(--gz-map-halo)", "text-shadow: 0 1px 0 var(--gz-map-halo)");
 });
 
 test("the letters are stroked under their fill, and their shadows are cast apart and laid under them", () => {
@@ -92,9 +92,9 @@ test("the letters are stroked under their fill, and their shadows are cast apart
   const shadows = [{ x: 0, y: 1, blur: 0, spread: 0, color: "#5A3A28", alpha: 1 }];
   // At 2 canvas px to a design px: each line box 40 canvas px, its middle 20 past the top of the block.
   const painted = recorder();
-  paintTextBlock(painted.ctx, block, style, "Cozy Paper", "#ffffff", box, "left", 2, { stroke, shadows });
+  paintTextBlock(painted.ctx, block, style, "Goozz Paper", "#ffffff", box, "left", 2, { stroke, shadows });
   assert.deepEqual(painted.calls, [
-    ["=font", "400 32px Cozy Paper"],
+    ["=font", "400 32px Goozz Paper"],
     ["=textBaseline", "middle"],
     ["=textAlign", "left"],
     // The stroke first: round joins, as wide as 4 design px are at this scale.
@@ -118,11 +118,11 @@ test("the letters are stroked under their fill, and their shadows are cast apart
   assert.ok(cast > 0 && laid > cast && filled > laid, "the shadows are cast, laid, and the letters filled over them");
   // With neither, nothing is stroked and nothing is cast.
   const plain = recorder();
-  paintTextBlock(plain.ctx, block, style, "Cozy Paper", "#ffffff", box, "center", 1);
-  assert.deepEqual(plain.calls, [["=font", "400 16px Cozy Paper"], ["=textBaseline", "middle"], ["=textAlign", "center"], ["=fillStyle", "#ffffff"], ["fillText", "12", 12, 13], ["fillText", "34", 12, 33]]);
+  paintTextBlock(plain.ctx, block, style, "Goozz Paper", "#ffffff", box, "center", 1);
+  assert.deepEqual(plain.calls, [["=font", "400 16px Goozz Paper"], ["=textBaseline", "middle"], ["=textAlign", "center"], ["=fillStyle", "#ffffff"], ["fillText", "12", 12, 13], ["fillText", "34", 12, 33]]);
   // A stroke of no width is no stroke.
   const hairline = recorder();
-  paintTextBlock(hairline.ctx, block, style, "Cozy Paper", "#ffffff", box, "left", 1, { stroke: { width: 0, color: "#000000" }, shadows: [] });
+  paintTextBlock(hairline.ctx, block, style, "Goozz Paper", "#ffffff", box, "left", 1, { stroke: { width: 0, color: "#000000" }, shadows: [] });
   assert.ok(!hairline.calls.some(([call]) => call === "strokeText"));
   // How far what is drawn reaches past the line boxes, in design px: half a stroke, and each shadow with its blur.
   assert.deepEqual(
@@ -136,9 +136,9 @@ test("a shadow is cast by filling the letters under it, and the letters are wipe
   const style = { size: 16, weight: 400, lineHeight: 1.25 };
   const shadow = { x: 0, y: 1, blur: 3, spread: 0, color: "#5A3A28", alpha: 0.38 };
   const { ctx, calls } = recorder();
-  castTextShadows(ctx, block, style, "Cozy Paper", "rgba(90, 58, 40, 0.78)", { x: 0, y: 0 }, "left", 2, [shadow, { ...shadow, x: -1, y: 0, blur: 0 }]);
+  castTextShadows(ctx, block, style, "Goozz Paper", "rgba(90, 58, 40, 0.78)", { x: 0, y: 0 }, "left", 2, [shadow, { ...shadow, x: -1, y: 0, blur: 0 }]);
   assert.deepEqual(calls, [
-    ["=font", "400 32px Cozy Paper"],
+    ["=font", "400 32px Goozz Paper"],
     ["=textBaseline", "middle"],
     ["=textAlign", "left"],
     // One shadow at a time: its colour with its alpha, its offset and its blur at the scale of the canvas.
@@ -177,9 +177,9 @@ test("SpatialText and SpatialButton take the stroke and the shadow as their rule
   }
   assert.ok(!/strokeStyle|shadowColor/.test(text), "SpatialText paints no stroke or shadow of its own: paint.ts does");
   // SpatialButton gives its label the shade of its variant, in plastic alone and never on a disabled button.
-  for (const [variant, written] of [["primary", "0 1px 0 var(--cz-primary-wall)"], ["success", "0 1px 0 var(--cz-success-wall)"], ["destructive", "0 1px 0 var(--cz-danger-wall)"]]) {
-    plastic.declares(`.cz-button--${variant}`, `text-shadow: ${written}`);
-    assert.ok(button.includes(`${variant}: "${written}"`), `SpatialButton keeps .cz-button--${variant}'s text-shadow as it is written`);
+  for (const [variant, written] of [["primary", "0 1px 0 var(--gz-primary-wall)"], ["success", "0 1px 0 var(--gz-success-wall)"], ["destructive", "0 1px 0 var(--gz-danger-wall)"]]) {
+    plastic.declares(`.gz-button--${variant}`, `text-shadow: ${written}`);
+    assert.ok(button.includes(`${variant}: "${written}"`), `SpatialButton keeps .gz-button--${variant}'s text-shadow as it is written`);
   }
   assert.ok(button.includes('const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");'), "the shade is thrown in plastic alone, and not by a disabled button");
   assert.ok(button.includes("<ButtonFace label={label} pending={pending} shadow={labelShadow} size={size} />"), "the label is given its shade");

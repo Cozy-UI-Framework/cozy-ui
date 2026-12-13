@@ -1,5 +1,5 @@
-// Public entry of the @0xtrou/cozy-ui package.
-// Import the styles once in your app: import "@0xtrou/cozy-ui/styles.css";
+// Public entry of the @0xtrou/goozz-ui package.
+// Import the styles once in your app: import "@0xtrou/goozz-ui/styles.css";
 export * from "./components/ui/accordion";
 export * from "./components/ui/alert";
 export * from "./components/ui/avatar";
@@ -8,7 +8,7 @@ export * from "./components/ui/breadcrumb";
 export * from "./components/ui/button";
 export * from "./components/ui/calendar";
 export * from "./components/ui/card";
-export * from "./components/ui/cozy-frame";
+export * from "./components/ui/goozz-frame";
 export * from "./components/ui/display-text";
 export * from "./components/ui/moment-core";
 export * from "./components/ui/speed-lines";
@@ -80,6 +80,6 @@ export { cn } from "./lib/utils";
 export { pushLayer, removeLayer, topLayer, popEscapeLayer, layerDepth } from "./lib/layer-stack";
 export { toggleSelection, isEntitySelected } from "./lib/selection";
 export { ease, progress, pop, pulse, lerp, keyframes, within, type Ease, type Keyframe } from "./lib/timeline";
-export { cozyColors, cozyColor, COZY_PALETTES, type CozyPaletteName, type CozyColorRole } from "./lib/palette";
+export { goozzColors, goozzColor, GOOZZ_PALETTES, type GoozzPaletteName, type GoozzColorRole } from "./lib/palette";
 export { cutInState, letterState, shakeAmount, shakeOffset, chargeState, counterScale, bumpScale, flashOpacity, type Side, type CutInTiming, type CutInState, type ChargeTiming, type ChargeState } from "./lib/moments";
 export { hash01, speedLinesRadial, speedLinesStreak, confettiBits, confettiAt, type RadialLine, type StreakLine, type ConfettiBit, type ConfettiOrigin } from "./lib/particles";

@@ -1,12 +1,12 @@
-# cozy-ui-stats: the public stats API of the Cozy UI docs (/cozy-ui/api/*). See README.md.
-name = "cozy-ui-stats"
+# goozz-ui-stats: the public stats API of the Goozz UI docs (/goozz-ui/api/*). See README.md.
+name = "goozz-ui-stats"
 main = "index.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = false
 
 # framework.solo.engineer is a proxied CNAME to Vercel in the solo.engineer zone, so this route runs before Vercel.
 routes = [
-  { pattern = "framework.solo.engineer/cozy-ui/api/*", zone_id = "04c8962c262cd2ceece2fea6271d8c69" },
+  { pattern = "framework.solo.engineer/goozz-ui/api/*", zone_id = "04c8962c262cd2ceece2fea6271d8c69" },
 ]
 
 # No [vars]: the PostHog host, project and query are pinned in scripts/site-stats-core.mjs, not configurable.

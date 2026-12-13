@@ -1,7 +1,7 @@
 import * as React from "react";
-import { SpatialIcon, SpatialPlotGrid, SpatialText, type SpatialPlotTile, useCozySpatialTheme } from "@/spatial";
+import { SpatialIcon, SpatialPlotGrid, SpatialText, type SpatialPlotTile, useGoozzSpatialTheme } from "@/spatial";
 import { SpatialSurface } from "@/spatial/surface";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { plotName } from "@/spatial/plot-grid-state";
 import type { GameItem } from "@/components/ui/game-core";
@@ -38,7 +38,7 @@ const BAG: GameItem[] = [
 
 /** An item of the bag: a press-and-drag token. It announces the drag to the plots with the window events the 2D bag uses. */
 function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number; label: string }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   const side = 56;
   const [dragging, setDragging] = React.useState(false);
   const announce = React.useCallback((type: string, e: PointerEvent) => {
@@ -60,13 +60,13 @@ function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number
         handlers={{
           onPointerDown: () => {
             setDragging(true);
-            const move = (e: PointerEvent) => announce("cz-item-drag", e);
+            const move = (e: PointerEvent) => announce("gz-item-drag", e);
             const up = (e: PointerEvent) => {
               window.removeEventListener("pointermove", move);
               window.removeEventListener("pointerup", up);
               setDragging(false);
-              announce("cz-item-drop", e);
-              announce("cz-item-dragend", e);
+              announce("gz-item-drop", e);
+              announce("gz-item-dragend", e);
             };
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", up);
@@ -91,7 +91,7 @@ export default function SpatialPlotGridDemo() {
   };
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <group position={[FRAME.position[0], FRAME.position[1] + SHIFT * PX * FRAME.scale, FRAME.position[2]]} scale={FRAME.scale}>
         <SpatialPlotGrid
           id="demo-plots"

@@ -1,4 +1,4 @@
-// The Cozy Spatial copy of the timing helpers (src/spatial/timing.ts) agrees with src/lib/timeline.ts, so the two
+// The Goozz Spatial copy of the timing helpers (src/spatial/timing.ts) agrees with src/lib/timeline.ts, so the two
 // cannot drift: the foundation cannot import the kit's own module, and the copy is what the props and the camera are drawn with.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-timing.test.mjs
 import { test } from "node:test";

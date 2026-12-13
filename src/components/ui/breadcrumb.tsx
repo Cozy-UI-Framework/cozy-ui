@@ -7,21 +7,21 @@ function Breadcrumb(props: React.ComponentProps<"nav">) {
   return <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} />;
 }
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
-  return <ol data-slot="breadcrumb-list" className={cn("cz-breadcrumb", className)} {...props} />;
+  return <ol data-slot="breadcrumb-list" className={cn("gz-breadcrumb", className)} {...props} />;
 }
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="breadcrumb-item" className={cn("cz-breadcrumb__item", className)} {...props} />;
+  return <li data-slot="breadcrumb-item" className={cn("gz-breadcrumb__item", className)} {...props} />;
 }
 function BreadcrumbLink({ asChild, className, ...props }: React.ComponentProps<"a"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "a";
-  return <Comp data-slot="breadcrumb-link" className={cn("cz-breadcrumb__link", className)} {...props} />;
+  return <Comp data-slot="breadcrumb-link" className={cn("gz-breadcrumb__link", className)} {...props} />;
 }
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" className={cn("cz-breadcrumb__page", className)} {...props} />;
+  return <span data-slot="breadcrumb-page" role="link" aria-disabled="true" aria-current="page" className={cn("gz-breadcrumb__page", className)} {...props} />;
 }
 function BreadcrumbSeparator({ children, className, ...props }: React.ComponentProps<"li">) {
   return (
-    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden className={cn("cz-breadcrumb__sep", className)} {...props}>
+    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden className={cn("gz-breadcrumb__sep", className)} {...props}>
       {children ?? <ChevronGlyph />}
     </li>
   );

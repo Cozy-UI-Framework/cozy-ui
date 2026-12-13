@@ -56,8 +56,8 @@ export function AgentPromptConfigurator({ className }: { className?: string }) {
           </fieldset>
         ))}
       </div>
-      <CodeBlock code={prompt} title="Install Cozy UI (prompt)" copyLabel="Copy prompt" prose maxHeight={260} />
-      <p className="cz-sr-only" role="status">Prompt updated: {count} options ticked</p>
+      <CodeBlock code={prompt} title="Install Goozz UI (prompt)" copyLabel="Copy prompt" prose maxHeight={260} />
+      <p className="gz-sr-only" role="status">Prompt updated: {count} options ticked</p>
       <p className="home-agent__links">
         <Link to="/docs/mcp">Connect MCP</Link>
         <span aria-hidden="true"> · </span>

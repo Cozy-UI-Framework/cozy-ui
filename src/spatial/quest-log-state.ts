@@ -1,4 +1,4 @@
-// The arithmetic of the kit's quest log (src/components/ui/quest-log.tsx, its .cz-quests and .cz-qtrack rules): which
+// The arithmetic of the kit's quest log (src/components/ui/quest-log.tsx, its .gz-quests and .gz-qtrack rules): which
 // tab holds a quest, how far a quest has got (the mean of its objectives, each clamped to 0 to 1), the words of its status
 // tag and its summary, the time left and the tracker's lines, and the strings the 2D file builds. Copied from the 2D file
 // and held to its source by tests/spatial-quest-log.test.mjs.

@@ -19,7 +19,7 @@ export function Tokens() {
               <thead><tr><th>Variable</th><th>Value</th><th>Note</th></tr></thead>
               <tbody>
                 {Object.entries(entries as Record<string, Entry>).map(([k, v]) => (
-                  <tr key={k}><td><code>--cz-{group}-{k}</code></td><td><code>{v.value}</code></td><td>{v.note ?? ""}</td></tr>
+                  <tr key={k}><td><code>--gz-{group}-{k}</code></td><td><code>{v.value}</code></td><td>{v.note ?? ""}</td></tr>
                 ))}
               </tbody>
             </table>

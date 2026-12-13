@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-time-series-chart",
   section: "Simulation & controls",
   order: 11,
-  short: "3D Cozy telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
+  short: "3D Goozz telemetry board: the 2D plot's own 560x200 viewBox painted in depth, with legend pills that select, dashed thresholds and a pointer- and keyboard-driven scrubber.",
   card: {
     what: "A card telemetry board with the 2D chart's plot painted in it: grid, thresholds, series lines and areas, scrubber and tooltip.",
     props: "series, thresholds, title, unit, min, max, height, selectedId, onSelectSeries, pending, error, emptyText",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy time-series chart, the `.cz-chart` of the kit with real depth: a card board with the title and legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — grid, dashed thresholds, series lines, areas and end dots, the scrubber and the axis labels — with the scrub tooltip at the plot's top right. Press a pill to select its series; scrub by hovering or pressing the plot or by the arrow keys of its mirror node. Pending, error and empty states stand in for the plot.",
+    "3D Goozz time-series chart, the `.gz-chart` of the kit with real depth: a card board with the title and legend pills of the 2D head, and the 2D plot's own 560 x 200 viewBox painted in its sunken well — grid, dashed thresholds, series lines, areas and end dots, the scrubber and the axis labels — with the scrub tooltip at the plot's top right. Press a pill to select its series; scrub by hovering or pressing the plot or by the arrow keys of its mirror node. Pending, error and empty states stand in for the plot.",
   examples: [
     {
       id: "spatial-time-series-chart-demo",
@@ -21,9 +21,9 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import type { TimeSeries } from "@0xtrou/cozy-ui"
-import { SelectionProvider } from "@0xtrou/cozy-ui"
-import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@0xtrou/cozy-ui/spatial"
+import type { TimeSeries } from "@0xtrou/goozz-ui"
+import { SelectionProvider } from "@0xtrou/goozz-ui"
+import { SpatialProvider, SpatialA11yMirror, SpatialTimeSeriesChart, SpatialOrbitControls } from "@0xtrou/goozz-ui/spatial"
 
 const series: TimeSeries[] = [
   { id: "V-101", label: "Valve V-101", unit: "bar", tone: "info", points: [{ t: 0, value: 3.1 }, { t: 5, value: 3.4 }] },
@@ -65,8 +65,8 @@ const series: TimeSeries[] = [
   ],
   notes: [
     "The plot is the 2D chart's own geometry, at the numbers of its rules: the 560 x 200 viewBox with its 44/16/14/26 padding, five 1px grid lines at 14% of the outline, 3px series lines (4px selected) with their areas at 16%, 4px end dots (5px selected, 5.5px under the scrubber) ringed 2px of the outline, thresholds dashed 5 4 at 1.8px, and 10px axis labels. Every colour is a rule's own word read through the theme; the painter is src/spatial/chart-paint.ts, and the arithmetic of the ranges and the scrubber is src/spatial/chart-state.ts.",
-    "The legend pills are the keys their rule draws: hovered they rise 1px (translate: 0 -1px) on the rule's own --cz-motion-fast with ease-bounce, selected they stand 3px on the outline they throw under themselves with the 3px ring round them, and the border paints --cz-outline-soft at rest and --cz-outline while used. The rule gives the pill no filter and no :active look, so the key takes none. They are controls on the mirror (buttons that select their series); the plot is a role=\"img\" node with ArrowLeft, ArrowRight and Escape, added to SpatialMirrorItem as kind: \"chart\". A dimmed series (a selection that matches another) draws at 32% of itself, as .cz-chart__series[data-dimmed] does.",
-    "The scrub tooltip is the kit's tag face standing at the plot's top right, its time and rows painted at --cz-font-size-xs; it takes no pointer, as pointer-events: none is.",
-    "Not carried yet: the head's role=\"list\"/role=\"listitem\" on the mirror (the pills are plain buttons there); the pill border's own border-color transition (the painted border switches with the repaint, where the 2D one tweens on --cz-motion-fast); the error box's role=\"alert\" (in error the plot is gone from the mirror, as the 2D chart leaves out its role=\"img\", and nothing announces the error text); a title or emptyText that is a React node rather than a string; and the board's own inset highlight bands and blurred contact shadow, which are the card finish's (the rule's differ by a per cent of white where they overlap). glass.css names no .cz-chart rule: under Liquid Glass the board is the kit's glass card and the plot well wears the tray shade, as the sunken trays do.",
+    "The legend pills are the keys their rule draws: hovered they rise 1px (translate: 0 -1px) on the rule's own --gz-motion-fast with ease-bounce, selected they stand 3px on the outline they throw under themselves with the 3px ring round them, and the border paints --gz-outline-soft at rest and --gz-outline while used. The rule gives the pill no filter and no :active look, so the key takes none. They are controls on the mirror (buttons that select their series); the plot is a role=\"img\" node with ArrowLeft, ArrowRight and Escape, added to SpatialMirrorItem as kind: \"chart\". A dimmed series (a selection that matches another) draws at 32% of itself, as .gz-chart__series[data-dimmed] does.",
+    "The scrub tooltip is the kit's tag face standing at the plot's top right, its time and rows painted at --gz-font-size-xs; it takes no pointer, as pointer-events: none is.",
+    "Not carried yet: the head's role=\"list\"/role=\"listitem\" on the mirror (the pills are plain buttons there); the pill border's own border-color transition (the painted border switches with the repaint, where the 2D one tweens on --gz-motion-fast); the error box's role=\"alert\" (in error the plot is gone from the mirror, as the 2D chart leaves out its role=\"img\", and nothing announces the error text); a title or emptyText that is a React node rather than a string; and the board's own inset highlight bands and blurred contact shadow, which are the card finish's (the rule's differ by a per cent of white where they overlap). glass.css names no .gz-chart rule: under Liquid Glass the board is the kit's glass card and the plot well wears the tray shade, as the sunken trays do.",
   ],
 };

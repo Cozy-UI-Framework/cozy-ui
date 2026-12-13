@@ -1,4 +1,4 @@
-// The kit's order board (order-board-state.ts) held against its rule (.cz-orders in components.css and glass.css), the 2D
+// The kit's order board (order-board-state.ts) held against its rule (.gz-orders in components.css and glass.css), the 2D
 // OrderBoard's own source (src/components/ui/order-board.tsx: its labels and its helpers, sliced and run) and the Spatial part
 // that draws it. Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-order-board.test.mjs
 import { test } from "node:test";
@@ -58,32 +58,32 @@ test("the status, the urgency and the time text follow the 2D board's clock", ()
 });
 
 test("the rule's numbers are the stylesheet's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-orders", "gap: var(--cz-space-3)", "container: cz-orders / inline-size");
-  plastic.declares(".cz-orders__grid", "gap: 22px 16px", "padding: 10px 4px 4px", "grid-template-columns: repeat(auto-fill, minmax(min(var(--card, 260px), 100%), 1fr))");
-  plastic.declares(".cz-orders__note", "gap: var(--cz-space-2)", "padding: var(--cz-space-4) var(--cz-space-3) var(--cz-space-3)", "margin-bottom: 4px", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-md)");
-  plastic.declares(".cz-orders__note", "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)");
-  plastic.declares(".cz-orders__note", "background: var(--cz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface-top)), color-mix(in srgb, var(--cz-reward) 6%, var(--cz-surface)))");
-  plastic.declares(".cz-orders__note[data-ready]", "border-color: color-mix(in srgb, var(--cz-success) 70%, var(--cz-outline))");
-  plastic.declares('.cz-orders__note[data-status="delivered"]', "background: var(--cz-surface-sunken)");
-  plastic.declares('.cz-orders__note[data-status="expired"]', "background: var(--cz-surface-sunken)");
-  plastic.declares(".cz-orders__pin", "width: 16px", "height: 16px", "top: -9px");
-  plastic.declares(".cz-orders__discard", "width: 44px", "height: 44px");
-  plastic.declares(".cz-orders__discard svg", "width: 16px", "height: 16px");
-  plastic.declares(".cz-orders__who", "gap: var(--cz-space-2)", "padding-right: 36px");
-  plastic.declares(".cz-orders__portrait", "width: 44px", "height: 44px", "border: var(--cz-border-thick) solid var(--cz-outline)");
-  plastic.declares(".cz-orders__who-text", "gap: 2px");
-  plastic.declares(".cz-orders__items", "gap: 6px");
-  plastic.declares(".cz-orders__item-name", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-orders__item[data-short] .cz-orders__item-count", "color: var(--cz-danger-ink)");
-  plastic.declares(".cz-orders__reward", "padding-top: var(--cz-space-2)", "border-top: 2px dashed color-mix(in srgb, var(--cz-text-muted) 45%, transparent)", "gap: 4px var(--cz-space-3)");
-  plastic.declares(".cz-orders__prizes", "gap: 4px 10px");
-  plastic.declares(".cz-orders__prize-icon", "width: 20px", "height: 20px");
-  plastic.declares(".cz-orders__deliver", "width: 100%", "min-height: 44px");
-  plastic.declares(".cz-orders__stamp > span", "padding: 4px 18px", "border: 4px solid var(--cz-success)", "rotate: -10deg");
-  plastic.declares('.cz-orders__stamp[data-status="expired"] > span', "border-color: var(--cz-danger)", "color: var(--cz-danger-ink)");
-  plastic.declares(".cz-orders__refresh", "padding: 4px 12px", "border: var(--cz-border-thin) solid var(--cz-outline)");
-  plastic.declares(".cz-orders__time[data-urgent]", "color: var(--cz-danger-ink)");
-  plastic.declares(".cz-orders__label", "letter-spacing: 0.04em", "text-transform: uppercase");
+  plastic.declares(".gz-orders", "gap: var(--gz-space-3)", "container: gz-orders / inline-size");
+  plastic.declares(".gz-orders__grid", "gap: 22px 16px", "padding: 10px 4px 4px", "grid-template-columns: repeat(auto-fill, minmax(min(var(--card, 260px), 100%), 1fr))");
+  plastic.declares(".gz-orders__note", "gap: var(--gz-space-2)", "padding: var(--gz-space-4) var(--gz-space-3) var(--gz-space-3)", "margin-bottom: 4px", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-md)");
+  plastic.declares(".gz-orders__note", "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)");
+  plastic.declares(".gz-orders__note", "background: var(--gz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--gz-reward) 16%, var(--gz-surface-top)), color-mix(in srgb, var(--gz-reward) 6%, var(--gz-surface)))");
+  plastic.declares(".gz-orders__note[data-ready]", "border-color: color-mix(in srgb, var(--gz-success) 70%, var(--gz-outline))");
+  plastic.declares('.gz-orders__note[data-status="delivered"]', "background: var(--gz-surface-sunken)");
+  plastic.declares('.gz-orders__note[data-status="expired"]', "background: var(--gz-surface-sunken)");
+  plastic.declares(".gz-orders__pin", "width: 16px", "height: 16px", "top: -9px");
+  plastic.declares(".gz-orders__discard", "width: 44px", "height: 44px");
+  plastic.declares(".gz-orders__discard svg", "width: 16px", "height: 16px");
+  plastic.declares(".gz-orders__who", "gap: var(--gz-space-2)", "padding-right: 36px");
+  plastic.declares(".gz-orders__portrait", "width: 44px", "height: 44px", "border: var(--gz-border-thick) solid var(--gz-outline)");
+  plastic.declares(".gz-orders__who-text", "gap: 2px");
+  plastic.declares(".gz-orders__items", "gap: 6px");
+  plastic.declares(".gz-orders__item-name", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-orders__item[data-short] .gz-orders__item-count", "color: var(--gz-danger-ink)");
+  plastic.declares(".gz-orders__reward", "padding-top: var(--gz-space-2)", "border-top: 2px dashed color-mix(in srgb, var(--gz-text-muted) 45%, transparent)", "gap: 4px var(--gz-space-3)");
+  plastic.declares(".gz-orders__prizes", "gap: 4px 10px");
+  plastic.declares(".gz-orders__prize-icon", "width: 20px", "height: 20px");
+  plastic.declares(".gz-orders__deliver", "width: 100%", "min-height: 44px");
+  plastic.declares(".gz-orders__stamp > span", "padding: 4px 18px", "border: 4px solid var(--gz-success)", "rotate: -10deg");
+  plastic.declares('.gz-orders__stamp[data-status="expired"] > span', "border-color: var(--gz-danger)", "color: var(--gz-danger-ink)");
+  plastic.declares(".gz-orders__refresh", "padding: 4px 12px", "border: var(--gz-border-thin) solid var(--gz-outline)");
+  plastic.declares(".gz-orders__time[data-urgent]", "color: var(--gz-danger-ink)");
+  plastic.declares(".gz-orders__label", "letter-spacing: 0.04em", "text-transform: uppercase");
   assert.deepEqual(
     [local.ORDER_RULE.gapY, local.ORDER_RULE.gapX, local.ORDER_RULE.padTop, local.ORDER_RULE.padX, local.ORDER_RULE.padBottom],
     [22, 16, 10, 4, 4],
@@ -95,22 +95,22 @@ test("the rule's numbers are the stylesheet's, in plastic and under Liquid Glass
   assert.deepEqual([local.ORDER_RULE.deliverMinHeight, local.ORDER_RULE.stampPadY, local.ORDER_RULE.stampPadX, local.ORDER_RULE.stampBorder, local.ORDER_RULE.stampRotate], [44, 4, 18, 4, -10]);
   assert.deepEqual([local.ORDER_RULE.refreshPadY, local.ORDER_RULE.refreshPadX, local.ORDER_RULE.headGap], [4, 12, 12]);
   assert.equal(local.ORDER_CLOSED_OPACITY, 0.45, "a closed note's contents are at 45%");
-  assert.equal(local.ORDER_PAINT.note, "var(--cz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--cz-reward) 16%, var(--cz-surface-top)), color-mix(in srgb, var(--cz-reward) 6%, var(--cz-surface)))");
-  assert.equal(local.ORDER_PAINT.noteShadow, "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)");
+  assert.equal(local.ORDER_PAINT.note, "var(--gz-shadow-plastic), linear-gradient(180deg, color-mix(in srgb, var(--gz-reward) 16%, var(--gz-surface-top)), color-mix(in srgb, var(--gz-reward) 6%, var(--gz-surface)))");
+  assert.equal(local.ORDER_PAINT.noteShadow, "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)");
   assert.ok(kitPlays(local.ORDER_ANIMATION.glint), "the glint of an urgent time is a shorthand the kit plays");
   assert.ok(kitPlays(local.ORDER_ANIMATION.stamp), "the stamp is a shorthand the kit plays");
-  plastic.declares(".cz-orders__time[data-urgent]", `animation: ${local.ORDER_ANIMATION.glint}`);
-  plastic.declares(".cz-orders__stamp > span", `animation: ${local.ORDER_ANIMATION.stamp}`);
+  plastic.declares(".gz-orders__time[data-urgent]", `animation: ${local.ORDER_ANIMATION.glint}`);
+  plastic.declares(".gz-orders__stamp > span", `animation: ${local.ORDER_ANIMATION.stamp}`);
 });
 
 test("under Liquid Glass a note is a glass pane, a closed one is a veil, and the stamp and the portrait keep their rim", () => {
-  glass.declares('.cz-orders__note:where(:not([data-status="delivered"], [data-status="expired"]))', "border-color: color-mix(in srgb, var(--cz-reward) 55%, transparent)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
-  glass.declares('.cz-orders__note:is([data-status="delivered"], [data-status="expired"])', "border-color: color-mix(in srgb, var(--cz-outline) 35%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-orders__pin", "box-shadow: var(--cz-glass-rim), 0 3px 6px rgb(0 0 0 / 0.3)");
-  glass.declares(".cz-orders__portrait", "box-shadow: var(--cz-glass-rim)");
-  glass.declares(".cz-orders__stamp > span", "border-color: color-mix(in srgb, var(--cz-success) 80%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  glass.declares('.cz-orders__stamp[data-status="expired"] > span', "border-color: color-mix(in srgb, var(--cz-danger) 80%, transparent)");
-  glass.declares(".cz-orders__note[data-ready]:where(:not([data-status=\"delivered\"], [data-status=\"expired\"]))", "border-color: color-mix(in srgb, var(--cz-success) 65%, transparent)");
+  glass.declares('.gz-orders__note:where(:not([data-status="delivered"], [data-status="expired"]))', "border-color: color-mix(in srgb, var(--gz-reward) 55%, transparent)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
+  glass.declares('.gz-orders__note:is([data-status="delivered"], [data-status="expired"])', "border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-orders__pin", "box-shadow: var(--gz-glass-rim), 0 3px 6px rgb(0 0 0 / 0.3)");
+  glass.declares(".gz-orders__portrait", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-orders__stamp > span", "border-color: color-mix(in srgb, var(--gz-success) 80%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares('.gz-orders__stamp[data-status="expired"] > span', "border-color: color-mix(in srgb, var(--gz-danger) 80%, transparent)");
+  glass.declares(".gz-orders__note[data-ready]:where(:not([data-status=\"delivered\"], [data-status=\"expired\"]))", "border-color: color-mix(in srgb, var(--gz-success) 65%, transparent)");
 });
 
 test("the arithmetic of the notes: columns from the card's width, the rows, and the height of a note", () => {

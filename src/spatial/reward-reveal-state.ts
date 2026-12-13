@@ -1,4 +1,4 @@
-// The reward reveal's rule words and arithmetic (.cz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The reward reveal's rule words and arithmetic (.gz-reward in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by src/components/ui/reward-reveal.tsx). Dependency-free: the labels and the sentence the rewards are read as, the rule's
 // lengths, and the delay of each reward's pop and glow: the stagger is a calc() in the stylesheet, so each piece is given its
 // own delay here (PLAYBOOK section 6), and the animation string the kit plays is built from it.
@@ -32,10 +32,10 @@ export function revealSummary(labels: RewardRevealLabels, items: readonly string
 export const REVEAL_TIMING = {
   /** The stagger of the rewards, in ms (the 2D `stagger` default). */
   stagger: 140,
-  /** cz-reward-pop: 560ms, the bounce ease, and a lead of 520ms before the first reward. */
+  /** gz-reward-pop: 560ms, the bounce ease, and a lead of 520ms before the first reward. */
   popMs: 560,
   popLeadMs: 520,
-  /** cz-reward-glow: 2.2s, ease-in-out, after the pop's own lead of 1080ms. */
+  /** gz-reward-glow: 2.2s, ease-in-out, after the pop's own lead of 1080ms. */
   glowLeadMs: 1080,
   /** The title rises after 200 ms, the subtitle after 280 ms, the actions after 400 ms. */
   titleDelayMs: 200,
@@ -53,14 +53,14 @@ export function glowDelayMs(index: number, stagger: number = REVEAL_TIMING.stagg
   return REVEAL_TIMING.glowLeadMs + index * stagger;
 }
 
-/** The pop of reward `index`: the rule's cz-reward-pop (560ms, the bounce ease) with its own delay in place of the calc(). */
+/** The pop of reward `index`: the rule's gz-reward-pop (560ms, the bounce ease) with its own delay in place of the calc(). */
 export function popAnimation(index: number, stagger: number = REVEAL_TIMING.stagger): string {
-  return `cz-reward-pop ${REVEAL_TIMING.popMs}ms var(--cz-motion-ease-bounce) ${popDelayMs(index, stagger)}ms both`;
+  return `gz-reward-pop ${REVEAL_TIMING.popMs}ms var(--gz-motion-ease-bounce) ${popDelayMs(index, stagger)}ms both`;
 }
 
-/** The glow of an epic or legendary reward (cz-reward-glow, with its own delay). The glow's box-shadow is not carried: see the notes. */
+/** The glow of an epic or legendary reward (gz-reward-glow, with its own delay). The glow's box-shadow is not carried: see the notes. */
 export function glowAnimation(index: number, stagger: number = REVEAL_TIMING.stagger): string {
-  return `cz-reward-glow 2.2s ease-in-out ${glowDelayMs(index, stagger)}ms infinite`;
+  return `gz-reward-glow 2.2s ease-in-out ${glowDelayMs(index, stagger)}ms infinite`;
 }
 
 /** Whether a rarity glows (the rule's :is([data-rarity="epic"], [data-rarity="legendary"])). */
@@ -74,43 +74,43 @@ export function revealColumns(count: number, width: number): number {
   return Math.max(1, Math.min(count, fit));
 }
 
-/** .cz-reward and its parts, the numbers the rule writes (px). */
+/** .gz-reward and its parts, the numbers the rule writes (px). */
 export const REVEAL_RULE = {
-  /** .cz-reward: max-width 520px, gap var(--cz-space-3), padding-top var(--cz-space-4). */
+  /** .gz-reward: max-width 520px, gap var(--gz-space-3), padding-top var(--gz-space-4). */
   maxWidth: 520,
-  /** .cz-reward__hero: height 168px (148px at 520px and under), margin 0 -8px. */
+  /** .gz-reward__hero: height 168px (148px at 520px and under), margin 0 -8px. */
   heroHeight: 168,
   heroHeightNarrow: 148,
   heroMarginX: 8,
-  /** .cz-reward__chest: 168 x 144. */
+  /** .gz-reward__chest: 168 x 144. */
   chestW: 168,
   chestH: 144,
-  /** .cz-reward__bigstar: 110 x 110. */
+  /** .gz-reward__bigstar: 110 x 110. */
   bigStar: 110,
-  /** .cz-reward__badge: 132 x 132, its level at 40px, weight 800, line-height 1; its arrow 44px. */
+  /** .gz-reward__badge: 132 x 132, its level at 40px, weight 800, line-height 1; its arrow 44px. */
   badge: 132,
   badgeLevelPx: 40,
   badgeArrow: 44,
-  /** .cz-reward__spark: 22px, 16px (b), 14px (c). */
+  /** .gz-reward__spark: 22px, 16px (b), 14px (c). */
   sparkA: 22,
   sparkB: 16,
   sparkC: 14,
-  /** .cz-reward__rays: 320 x 320. */
+  /** .gz-reward__rays: 320 x 320. */
   rays: 320,
-  /** .cz-reward__list: minmax(96px, 120px), gap 14px 12px, margin-top 4px. */
+  /** .gz-reward__list: minmax(96px, 120px), gap 14px 12px, margin-top 4px. */
   itemMin: 96,
   itemMax: 120,
   listGapY: 14,
   listGapX: 12,
   listMarginTop: 4,
-  /** .cz-reward__item: padding 12px 6px 8px, gap 4px, border thick, radius lg. */
+  /** .gz-reward__item: padding 12px 6px 8px, gap 4px, border thick, radius lg. */
   itemPadTop: 12,
   itemPadX: 6,
   itemPadBottom: 8,
   itemGap: 4,
-  /** .cz-reward__icon: 60 x 60. */
+  /** .gz-reward__icon: 60 x 60. */
   icon: 60,
-  /** .cz-reward__amount: top -10px, right -8px, min-width 32px, padding 1px 8px, 14px, weight 800, line-height 1.5. */
+  /** .gz-reward__amount: top -10px, right -8px, min-width 32px, padding 1px 8px, 14px, weight 800, line-height 1.5. */
   amountTop: -10,
   amountRight: -8,
   amountMinWidth: 32,
@@ -119,17 +119,17 @@ export const REVEAL_RULE = {
   amountPx: 14,
   amountWeight: 800,
   amountLineHeight: 1.5,
-  /** .cz-reward__name: size-sm, weight 700, line-height 1.25. */
+  /** .gz-reward__name: size-sm, weight 700, line-height 1.25. */
   namePx: 14,
   nameWeight: 700,
   nameLineHeight: 1.25,
-  /** .cz-reward__rarity: size-xs, line-height 1.2. */
+  /** .gz-reward__rarity: size-xs, line-height 1.2. */
   rarityPx: 12,
   rarityLineHeight: 1.2,
-  /** .cz-reward__actions: gap 12px, margin-top 4px. */
+  /** .gz-reward__actions: gap 12px, margin-top 4px. */
   actionsGap: 12,
   actionsMarginTop: 4,
-  /** .cz-reward__title: size-2xl, line-height 1.15; .cz-reward__head gap 4px. */
+  /** .gz-reward__title: size-2xl, line-height 1.15; .gz-reward__head gap 4px. */
   titleLineHeight: 1.15,
   headGap: 4,
   /** The primary button is size lg. */
@@ -138,5 +138,5 @@ export const REVEAL_RULE = {
 
 /** The rule's animations the kit plays (the pop and the glow, with their delays are built above; the rest are read by name). */
 export const REVEAL_ANIMATION = {
-  twinkle: "cz-reward-twinkle 1.8s ease-in-out infinite",
+  twinkle: "gz-reward-twinkle 1.8s ease-in-out infinite",
 } as const;

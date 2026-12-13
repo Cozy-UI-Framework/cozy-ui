@@ -6,13 +6,13 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { brightenGroup, fadeGroup } from "./group-effects";
 import type { SpatialExtent, SpatialKeyframes, SpatialPose } from "./material";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { useKitAnimation, useSpatialLoop } from "./use-motion";
 
 export type SpatialPoseGroupProps = {
   /** The pose, read on the frame loop: useSpatialPose or useSpatialLoop. */
   pose: React.RefObject<SpatialPose>;
-  /** One design px in metres at the scale of the piece: px(1) of useCozySpatialTheme. The theme's by default. */
+  /** One design px in metres at the scale of the piece: px(1) of useGoozzSpatialTheme. The theme's by default. */
   unit?: number;
   children?: React.ReactNode;
 };
@@ -23,7 +23,7 @@ export type SpatialPoseGroupProps = {
  * leaves everything as it was.
  */
 function SpatialPoseGroup({ pose, unit, children }: SpatialPoseGroupProps) {
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const each = unit ?? theme.px(1);
   const ref = React.useRef<THREE.Group>(null);
   const faded = React.useRef(1);
@@ -51,7 +51,7 @@ export { SpatialPoseGroup };
 
 export type SpatialLoopProps = {
   /**
-   * The looping animation: the `animation:` its rule plays, written as the stylesheet has it ("cz-spin 0.8s
+   * The looping animation: the `animation:` its rule plays, written as the stylesheet has it ("gz-spin 0.8s
    * linear infinite"), or what kitAnimation already made of it.
    */
   animation: string | SpatialKeyframes;

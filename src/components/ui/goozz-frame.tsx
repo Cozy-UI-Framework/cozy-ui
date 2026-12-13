@@ -2,31 +2,31 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The clock that frame-driven pieces read, in seconds. Inside a CozyFrame it is the frame's time, so a video
+ * The clock that frame-driven pieces read, in seconds. Inside a GoozzFrame it is the frame's time, so a video
  * renderer (Remotion, a canvas capture, a server render) gets the same picture for the same frame. Outside one it
  * is a live clock that starts when the component mounts.
  */
-const CozyTimeContext = React.createContext<number | null>(null);
+const GoozzTimeContext = React.createContext<number | null>(null);
 
-type CozyFrameProps = React.ComponentProps<"div"> & {
+type GoozzFrameProps = React.ComponentProps<"div"> & {
   /** The time to draw, in seconds: in Remotion, `useCurrentFrame() / fps`. */
   time: number;
-  /** Cozy palette to paint with (data-palette). */
+  /** Goozz palette to paint with (data-palette). */
   palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
 };
 
 /**
- * Draws its children at one moment. Sets the clock for useCozyTime and turns off the kit's own CSS transitions and
- * keyframe animations below it (data-cz-motion="frame"), which run on the wall clock and would differ from frame to
+ * Draws its children at one moment. Sets the clock for useGoozzTime and turns off the kit's own CSS transitions and
+ * keyframe animations below it (data-gz-motion="frame"), which run on the wall clock and would differ from frame to
  * frame of a render. Everything that moves inside it moves from `time`.
  */
-function CozyFrame({ time, palette, className, children, ...props }: CozyFrameProps) {
+function GoozzFrame({ time, palette, className, children, ...props }: GoozzFrameProps) {
   return (
-    <CozyTimeContext.Provider value={time}>
-      <div data-slot="cozy-frame" data-cz-motion="frame" data-palette={palette} className={cn("cz-frame", className)} {...props}>
+    <GoozzTimeContext.Provider value={time}>
+      <div data-slot="goozz-frame" data-gz-motion="frame" data-palette={palette} className={cn("gz-frame", className)} {...props}>
         {children}
       </div>
-    </CozyTimeContext.Provider>
+    </GoozzTimeContext.Provider>
   );
 }
 
@@ -48,19 +48,19 @@ function useLiveSeconds(running: boolean): number {
 }
 
 /**
- * The current time in seconds: the CozyFrame's time inside one, else a live clock from mount. Pass `paused` to stop
+ * The current time in seconds: the GoozzFrame's time inside one, else a live clock from mount. Pass `paused` to stop
  * the live clock (it then reads 0), for example under reduced motion.
  */
-function useCozyTime({ paused = false }: { paused?: boolean } = {}): number {
-  const frame = React.useContext(CozyTimeContext);
+function useGoozzTime({ paused = false }: { paused?: boolean } = {}): number {
+  const frame = React.useContext(GoozzTimeContext);
   const live = useLiveSeconds(frame === null && !paused);
   return frame ?? live;
 }
 
-/** Whether the caller is inside a CozyFrame, i.e. drawn one frame at a time. */
-function useIsCozyFrame(): boolean {
-  return React.useContext(CozyTimeContext) !== null;
+/** Whether the caller is inside a GoozzFrame, i.e. drawn one frame at a time. */
+function useIsGoozzFrame(): boolean {
+  return React.useContext(GoozzTimeContext) !== null;
 }
 
-export { CozyFrame, useCozyTime, useIsCozyFrame };
-export type { CozyFrameProps };
+export { GoozzFrame, useGoozzTime, useIsGoozzFrame };
+export type { GoozzFrameProps };

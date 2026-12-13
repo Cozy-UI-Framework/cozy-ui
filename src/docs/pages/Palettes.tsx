@@ -31,7 +31,7 @@ export function Palettes({ onPick }: { onPick: (p: string) => void }) {
             <Button size="sm" variant="outline" onClick={() => onPick(key)}>Use on this site</Button>
           </header>
           <p className="m-0 text-text-muted">{p.description}</p>
-          <div data-palette={key} className="grid gap-5 rounded-[var(--cz-radius-lg)] border-3 border-outline p-5" style={{ background: "linear-gradient(180deg, var(--cz-page-sky), var(--cz-page) 70%)", color: "var(--cz-text)" }}>
+          <div data-palette={key} className="grid gap-5 rounded-[var(--gz-radius-lg)] border-3 border-outline p-5" style={{ background: "linear-gradient(180deg, var(--gz-page-sky), var(--gz-page) 70%)", color: "var(--gz-text)" }}>
             <div className="flex flex-wrap items-start gap-3">
               <Button>Harvest</Button>
               <Button variant="secondary">Later</Button>
@@ -62,7 +62,7 @@ export function Palettes({ onPick }: { onPick: (p: string) => void }) {
         <code className="doc-inline">pnpm tokens</code>, or write the variables by hand. Every role must be set; walls are the face
         colour about one step darker. <code className="doc-inline">pnpm contrast</code> checks every text pair against WCAG AA (4.5:1).
       </p>
-      <CodeBlock title="my-palette.css" code={`[data-palette="tea"] {\n  color-scheme: light;\n${Object.keys(palettes.village.colors).map((k) => `  --cz-${k}: ${palettes.village.colors[k]};`).join("\n")}\n}`} maxHeight={360} />
+      <CodeBlock title="my-palette.css" code={`[data-palette="tea"] {\n  color-scheme: light;\n${Object.keys(palettes.village.colors).map((k) => `  --gz-${k}: ${palettes.village.colors[k]};`).join("\n")}\n}`} maxHeight={360} />
       <BrandCta />
     </article>
   );

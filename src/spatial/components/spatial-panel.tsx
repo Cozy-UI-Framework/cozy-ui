@@ -3,12 +3,12 @@ import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useOptionalSpatialContext, useSpatialControl } from "../input";
 import { cardPhase, cardStance, type CardPhase } from "../panel-interactive-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { fitCard, fitText, layoutCard, scaleRows, squashBox, type CardFit, type CardLayout, type LayoutBox } from "../layout";
 import { SpatialOrderContext, SpatialSurface, useSpatialFrame } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialUnlitMaterial } from "../materials";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import type { SpatialTokens } from "../tokens";
 import { SpatialButton } from "./spatial-button";
 
@@ -22,14 +22,14 @@ export type SpatialPanelProps = {
   id?: string;
   /** The card's name on the mirror when it is interactive (it is the title by default); the press lookup reads it too. */
   label?: string;
-  /** The card is a button: a press on it (or Enter on its node of the mirror) calls onPress, and it rises under the pointer and sinks when pressed (.cz-card--interactive). */
+  /** The card is a button: a press on it (or Enter on its node of the mirror) calls onPress, and it rises under the pointer and sinks when pressed (.gz-card--interactive). */
   interactive?: boolean;
   onPress?: () => void;
   title: string;
   subtitle?: string;
   metrics?: SpatialPanelMetric[];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   /** Physical size [width, height] in scene units (meters). */
@@ -55,7 +55,7 @@ const METRIC_INK: Record<MetricTone, "auto" | "success" | "reward" | "danger"> =
   danger: "danger",
 };
 
-/** Share of --cz-outline in a glass separator (.cz-separator under glass). */
+/** Share of --gz-outline in a glass separator (.gz-separator under glass). */
 const GLASS_SEPARATOR = 0.18;
 
 type PanelFaceProps = {
@@ -73,7 +73,7 @@ type PanelFaceProps = {
  */
 function PanelFace({ layout, title, subtitle, metrics, fit }: PanelFaceProps) {
   const frame = useSpatialFrame();
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const { tokens, colors } = theme;
   const order = React.useContext(SpatialOrderContext);
   if (!frame || fit.scale <= 0) return null;
@@ -102,7 +102,7 @@ function PanelFace({ layout, title, subtitle, metrics, fit }: PanelFaceProps) {
           <SpatialUnlitMaterial color={glass ? colors.outline : colors.outlineSoft} opacity={glass ? GLASS_SEPARATOR : 1} />
         </mesh>
       )}
-      {/* One sunken block for every row (.cz-iteminfo__stats): flat --cz-surface-sunken with the well shadows, each a muted label with its value at the right. */}
+      {/* One sunken block for every row (.gz-iteminfo__stats): flat --gz-surface-sunken with the well shadows, each a muted label with its value at the right. */}
       {stats && (
         <SpatialSurface
           size={[stats.width * px, stats.height * fit.scale * px]}
@@ -132,13 +132,13 @@ function PanelFace({ layout, title, subtitle, metrics, fit }: PanelFaceProps) {
   );
 }
 
-/** Height kept free at the bottom for children: one row of control-md controls under a card gap (.cz-card). */
+/** Height kept free at the bottom for children: one row of control-md controls under a card gap (.gz-card). */
 function footerHeight(tokens: SpatialTokens, children: React.ReactNode): number {
   return children ? tokens.size.controlMd + tokens.space["4"] : 0;
 }
 
 /**
- * 3D Cozy panel, the .cz-card of the kit with real depth: a title, an optional description and up to four rows
+ * 3D Goozz panel, the .gz-card of the kit with real depth: a title, an optional description and up to four rows
  * of a label with its value, set at kit sizes in tactile plastic or Liquid Glass. Children (3D controls)
  * mount on its face above the bottom padding.
  */
@@ -164,7 +164,7 @@ function PanelBody({
   const autoId = React.useId();
   const panelId = id ?? `spatial-panel-${autoId}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { tokens, px } = theme;
   const measure = useSpatialMeasure();
   const spatial = useOptionalSpatialContext();
@@ -241,7 +241,7 @@ function PanelBody({
         name={panelId}
         userData={{ spatialAnchor: anchor }}
       >
-        {/* Solid 3D Cozy housing (.cz-card) or frosted Liquid Glass slab, with real depth occlusion. */}
+        {/* Solid 3D Goozz housing (.gz-card) or frosted Liquid Glass slab, with real depth occlusion. */}
         <SpatialSurface
           size={[w, h]}
           tone="surface"
@@ -253,7 +253,7 @@ function PanelBody({
           focus={control?.focused ?? false}
         >
           <PanelFace layout={layout} title={title} subtitle={subtitle} metrics={rows} fit={fit} />
-          {/* The kit's close control: an outline icon-sm button (.cz-dialog__close) in the top right corner of the content. */}
+          {/* The kit's close control: an outline icon-sm button (.gz-dialog__close) in the top right corner of the content. */}
           {onClose && fit.scale > 0 && (
             <SpatialButton
               id={`${panelId}-close`}
@@ -284,7 +284,7 @@ function InteractivePanel(props: SpatialPanelProps) {
   return <PanelBody {...props} id={panelId} control={{ handlers: control.pointerHandlers, phase, focused: control.state.focused }} />;
 }
 
-/** The kit's card (.cz-card): a face with a title, its rows and what stands on it. Interactive, it is a button. */
+/** The kit's card (.gz-card): a face with a title, its rows and what stands on it. Interactive, it is a button. */
 function SpatialPanel(props: SpatialPanelProps) {
   if (props.interactive) return <InteractivePanel {...props} />;
   return <PanelBody {...props} control={null} />;

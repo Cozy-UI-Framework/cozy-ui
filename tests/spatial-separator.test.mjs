@@ -1,4 +1,4 @@
-// The kit's separator (separator-state.ts) held against the rule that draws it (.cz-separator in
+// The kit's separator (separator-state.ts) held against the rule that draws it (.gz-separator in
 // components.css, its Liquid Glass half in glass.css) and the 2D component that renders it
 // (src/components/ui/separator.tsx): the 2px of the groove, what each material paints it with, and the light
 // line its box-shadow throws. Run: pnpm test
@@ -14,36 +14,36 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/separator.tsx");
 const spatial = source("../src/spatial/components/spatial-separator.tsx");
 
-test("the numbers are the ones .cz-separator is drawn with", () => {
+test("the numbers are the ones .gz-separator is drawn with", () => {
   plastic.declares(
-    ".cz-separator",
+    ".gz-separator",
     "flex-shrink: 0",
     "border: 0",
-    "background: var(--cz-outline-soft)",
-    "box-shadow: 0 1px 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent)",
+    "background: var(--gz-outline-soft)",
+    "box-shadow: 0 1px 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent)",
   );
-  plastic.declares(".cz-separator[data-orientation=\"horizontal\"]", "width: 100%", "height: 2px");
-  plastic.declares(".cz-separator[data-orientation=\"vertical\"]", "width: 2px", "height: 100%", "box-shadow: 1px 0 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent)");
+  plastic.declares(".gz-separator[data-orientation=\"horizontal\"]", "width: 100%", "height: 2px");
+  plastic.declares(".gz-separator[data-orientation=\"vertical\"]", "width: 2px", "height: 100%", "box-shadow: 1px 0 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent)");
   assert.equal(SEPARATOR.thickness, cssPx("2px", theme), "the groove is 2px thick, either way it runs");
   assert.deepEqual([SEPARATOR.thickness, SEPARATOR_LENGTH], [2, 384]);
   // The words each material paints the groove with are the rule's own: the light line of a horizontal groove
   // is the base rule's (the vertical rule takes it over with a line beside it).
-  assert.equal(plastic.declaration(".cz-separator", "background"), SEPARATOR_PLASTIC.background);
-  assert.equal(plastic.declaration(".cz-separator", "box-shadow"), SEPARATOR_PLASTIC.horizontalLight);
-  assert.equal(plastic.declaration(".cz-separator[data-orientation=\"vertical\"]", "box-shadow"), SEPARATOR_PLASTIC.verticalLight);
+  assert.equal(plastic.declaration(".gz-separator", "background"), SEPARATOR_PLASTIC.background);
+  assert.equal(plastic.declaration(".gz-separator", "box-shadow"), SEPARATOR_PLASTIC.horizontalLight);
+  assert.equal(plastic.declaration(".gz-separator[data-orientation=\"vertical\"]", "box-shadow"), SEPARATOR_PLASTIC.verticalLight);
   // The 2D component takes the orientation and the decorativeness Radix does, and nothing else.
   assert.ok(twoDee.includes('orientation = "horizontal"') && twoDee.includes("decorative = true"), "the 2D separator is decorative by default");
 });
 
 test("under Liquid Glass the groove is a strip of tinted glass, and the sheet keeps one rule for both orientations", () => {
-  glass.declares(".cz-separator", "background: color-mix(in srgb, var(--cz-outline) 18%, transparent)", "box-shadow: 0 1px 0 rgb(255 255 255 / 0.45)");
-  assert.equal(glass.declaration(".cz-separator", "background"), SEPARATOR_GLASS.background);
-  assert.equal(glass.declaration(".cz-separator", "box-shadow"), SEPARATOR_GLASS.light);
+  glass.declares(".gz-separator", "background: color-mix(in srgb, var(--gz-outline) 18%, transparent)", "box-shadow: 0 1px 0 rgb(255 255 255 / 0.45)");
+  assert.equal(glass.declaration(".gz-separator", "background"), SEPARATOR_GLASS.background);
+  assert.equal(glass.declaration(".gz-separator", "box-shadow"), SEPARATOR_GLASS.light);
   // No glass rule names an orientation: the vertical groove keeps the light line under it, as it is written.
-  assert.ok(!glass.text.includes(".cz-separator[data-orientation"), "glass.css keeps one rule for the separator");
+  assert.ok(!glass.text.includes(".gz-separator[data-orientation"), "glass.css keeps one rule for the separator");
   // The line reads whole through the kit's reader, and the cast's own reader takes the resolved colour.
   assert.deepEqual(
-    parseOuterShadows(`0 1px 0 ${cssColorText("color-mix(in srgb, var(--cz-surface-top) 80%, transparent)", theme)}`).map(({ y, blur, alpha }) => [y, blur, alpha]),
+    parseOuterShadows(`0 1px 0 ${cssColorText("color-mix(in srgb, var(--gz-surface-top) 80%, transparent)", theme)}`).map(({ y, blur, alpha }) => [y, blur, alpha]),
     [[1, 0, 0.8]],
   );
   assert.deepEqual(

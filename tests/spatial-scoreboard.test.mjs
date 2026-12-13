@@ -1,4 +1,4 @@
-// The scoreboard: the rule words of .cz-scoreboard (components.css 405-428) held to the stylesheet; the sizes in the rule's
+// The scoreboard: the rule words of .gz-scoreboard (components.css 405-428) held to the stylesheet; the sizes in the rule's
 // ems; the arithmetic of the score block; the component's wiring by source. Run:
 // node --import ./tests/resolve-ts.mjs --test tests/spatial-scoreboard.test.mjs
 import { test } from "node:test";
@@ -10,20 +10,20 @@ import { SCOREBOARD, SCOREBOARD_TONE, scoreWidth } from "../src/spatial/scoreboa
 const component = readFileSync(new URL("../src/spatial/components/spatial-scoreboard.tsx", import.meta.url), "utf8");
 
 test("the card is the rule's padding, border and radius", () => {
-  plastic.declares(".cz-scoreboard", "padding: var(--cz-space-2) var(--cz-space-4)", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)");
-  plastic.declares(".cz-scoreboard", "font-weight: 900", "color: var(--cz-text)");
-  plastic.declares(".cz-scoreboard__row", "gap: var(--cz-space-3)");
+  plastic.declares(".gz-scoreboard", "padding: var(--gz-space-2) var(--gz-space-4)", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)");
+  plastic.declares(".gz-scoreboard", "font-weight: 900", "color: var(--gz-text)");
+  plastic.declares(".gz-scoreboard__row", "gap: var(--gz-space-3)");
 });
 
 test("the names and the scores are the rule's ems, the score block at least 3.2em, 0.15em apart", () => {
-  plastic.declares(".cz-scoreboard__name", "font-size: 1.1em", "text-transform: uppercase");
-  plastic.declares(".cz-scoreboard__score", "font-size: 1.5em", "min-width: 3.2em", "gap: 0.15em");
+  plastic.declares(".gz-scoreboard__name", "font-size: 1.1em", "text-transform: uppercase");
+  plastic.declares(".gz-scoreboard__score", "font-size: 1.5em", "min-width: 3.2em", "gap: 0.15em");
   assert.deepEqual({ ...SCOREBOARD }, { nameEm: 1.1, scoreEm: 1.5, scoreMinEm: 3.2, scoreGapEm: 0.15 });
 });
 
 test("the names' tones: primary for home, info for away", () => {
-  plastic.declares(".cz-scoreboard__name", "color: var(--cz-primary)");
-  plastic.declares('.cz-scoreboard__name[data-tone="info"]', "color: var(--cz-info)");
+  plastic.declares(".gz-scoreboard__name", "color: var(--gz-primary)");
+  plastic.declares('.gz-scoreboard__name[data-tone="info"]', "color: var(--gz-info)");
   assert.deepEqual({ ...SCOREBOARD_TONE }, { home: "primary", away: "info" });
 });
 

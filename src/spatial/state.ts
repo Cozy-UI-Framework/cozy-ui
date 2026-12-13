@@ -1,4 +1,4 @@
-// State of Cozy Spatial controls that are used controlled or uncontrolled, the way the 2D Radix components are.
+// State of Goozz Spatial controls that are used controlled or uncontrolled, the way the 2D Radix components are.
 import * as React from "react";
 import type { SpatialControlState } from "./control-state";
 import type { SpatialSurfaceState } from "./material";
@@ -35,6 +35,6 @@ export function spatialChoiceState(control: SpatialControlState, { disabled, hov
 
 /**
  * The share of its strength a control keeps when it is disabled, whole: 0.55 for a checkbox, a switch, a radio and
- * a slider, 0.5 for a segment of a toggle group (.cz-toggle:disabled).
+ * a slider, 0.5 for a segment of a toggle group (.gz-toggle:disabled).
  */
 export const DISABLED = { control: 0.55, toggle: 0.5 } as const;

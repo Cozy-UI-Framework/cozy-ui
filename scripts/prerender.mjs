@@ -1,4 +1,4 @@
-// Static site generation for GitHub Pages (proxied at https://framework.solo.engineer/cozy-ui/): one real HTML file per route, with its own
+// Static site generation for GitHub Pages (proxied at https://framework.solo.engineer/goozz-ui/): one real HTML file per route, with its own
 // title, description, canonical URL, Open Graph / Twitter tags and JSON-LD, plus
 // sitemap.xml, robots.txt, 404.html, llms.txt and llms-full.txt (for AI search engines), and a
 // Markdown twin of every docs page (<path>.md, linked from llms.txt and each page's head).
@@ -10,7 +10,7 @@ import { articleToMarkdown } from "./html-to-md.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const base = "/cozy-ui/"; // Vite base: GitHub Pages project path, and the path on framework.solo.engineer
+const base = "/goozz-ui/"; // Vite base: GitHub Pages project path, and the path on framework.solo.engineer
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
@@ -20,7 +20,7 @@ const agentPrompt = AGENT_PROMPT.trim();
 // The long procedure the prompt points to: it lives in llms.txt and llms-full.txt, not in the prompt.
 const agentProcedure = AGENT_PROCEDURE.trim();
 // The READMEs' count of components is written by scripts/spatial-collect.mjs: what the docs list is what it must say.
-for (const file of ["README.md", "packages/cozy-ui/README.md"]) {
+for (const file of ["README.md", "packages/goozz-ui/README.md"]) {
   const counted = readFileSync(join(root, file), "utf8").match(/<!-- spatial:count:start -->(\d+)<!-- spatial:count:end -->/);
   if (Number(counted?.[1]) !== components.length) throw new Error(`${file} counts ${counted?.[1]} components, the docs have ${components.length}. Run: pnpm spatial:collect`);
 }
@@ -42,7 +42,7 @@ template = template.replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (
 });
 // Both weights are above the fold: ExtraLight for the h1 (the LCP element), Regular for everything else.
 const fontPreload = readdirSync(join(dist, "assets"))
-  .filter((f) => /^CozyPaper-(ExtraLight|Regular).*\.woff2$/.test(f))
+  .filter((f) => /^GoozzPaper-(ExtraLight|Regular).*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join("\n    ");
 
@@ -135,7 +135,7 @@ const software = {
   license: "https://opensource.org/licenses/MIT",
   programmingLanguage: ["TypeScript", "React", "CSS"],
   runtimePlatform: "Web browser",
-  keywords: "shadcn/ui, React components, Radix UI, Tailwind CSS, 3D UI, VR UI, AR UI, WebXR, React Three Fiber, cozy UI, spatial UI, game UI, simulation UI, design system, data table",
+  keywords: "shadcn/ui, React components, Radix UI, Tailwind CSS, 3D UI, VR UI, AR UI, WebXR, React Three Fiber, goozz UI, spatial UI, game UI, simulation UI, design system, data table",
 };
 const website = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: url("/"), description: SITE.description };
 const faqLd = {
@@ -167,7 +167,7 @@ for (const p of pages) {
     isPartOf: { "@type": "WebSite", name: SITE.name, url: url("/") },
     about: p.group === "Components" ? `${p.title} React component for shadcn/ui` : p.title,
   };
-  const title = p.group === "Components" ? `${p.title}: cozy 3D React component for shadcn/ui · ${SITE.name}` : `${p.title} · ${SITE.name}`;
+  const title = p.group === "Components" ? `${p.title}: playful 3D React component for shadcn/ui · ${SITE.name}` : `${p.title} · ${SITE.name}`;
   const body = await render(p.path);
   bodies.set(p.path, body);
   write(p.path, await page(p.path, head({ path: p.path, title, description: p.description, type: "article", crumbs, extra: [json(article)], md: true }), body));
@@ -211,29 +211,29 @@ full.push(`## Installation
 
 ### npm package (React 18 or 19, no Tailwind needed — core UI, Game Kit, simulation controls, UI sound & optional 3D/VR/AR Spatial)
 
-1. \`npm install @0xtrou/cozy-ui\` (for 3D / VR / AR Spatial controls also install optional peers: \`npm install three @react-three/fiber @react-three/xr\`).
-2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): \`import "@0xtrou/cozy-ui/fonts.css";\` and \`import "@0xtrou/cozy-ui/styles.css";\`. On Tailwind CSS v4, import \`@0xtrou/cozy-ui/cozy.css\` instead of \`styles.css\`.
-3. 2D UI, Game Kit, simulation & sound: \`import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, CozySoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/cozy-ui";\` (or per component: \`@0xtrou/cozy-ui/button\`, \`@0xtrou/cozy-ui/game-shell\`).
-4. 3D / VR / AR Spatial: \`import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@0xtrou/cozy-ui/spatial";\` (zero Three.js footprint in 2D apps).
+1. \`npm install @0xtrou/goozz-ui\` (for 3D / VR / AR Spatial controls also install optional peers: \`npm install three @react-three/fiber @react-three/xr\`).
+2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): \`import "@0xtrou/goozz-ui/fonts.css";\` and \`import "@0xtrou/goozz-ui/styles.css";\`. On Tailwind CSS v4, import \`@0xtrou/goozz-ui/goozz.css\` instead of \`styles.css\`.
+3. 2D UI, Game Kit, simulation & sound: \`import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@0xtrou/goozz-ui";\` (or per component: \`@0xtrou/goozz-ui/button\`, \`@0xtrou/goozz-ui/game-shell\`).
+4. 3D / VR / AR Spatial: \`import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@0xtrou/goozz-ui/spatial";\` (zero Three.js footprint in 2D apps).
 
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. \`npx shadcn@latest init\` if there is no components.json.
-2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme\` and \`npm install @0xtrou/cozy-ui\` (for the font files).
-3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@0xtrou/cozy-ui/fonts.css"; @import "./styles/cozy.css";\` (cozy-theme writes styles/cozy.css; use the relative path to it).
+2. \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme\` and \`npm install @0xtrou/goozz-ui\` (for the font files).
+3. In the global CSS file (for example app/globals.css) after the shadcn variables: \`@import "@0xtrou/goozz-ui/fonts.css"; @import "./styles/goozz.css";\` (goozz-theme writes styles/goozz.css; use the relative path to it).
 4. Add components directly:
    - Core UI: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/button ${REGISTRY_NAMESPACE}/card\`
    - Game Kit & GameShell: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/game-shell ${REGISTRY_NAMESPACE}/inventory ${REGISTRY_NAMESPACE}/game-map\`
    - Simulation controls & sound: \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/selection-core ${REGISTRY_NAMESPACE}/knob ${REGISTRY_NAMESPACE}/gauge ${REGISTRY_NAMESPACE}/status-indicator ${REGISTRY_NAMESPACE}/time-series-chart ${REGISTRY_NAMESPACE}/sound\`
-   - Cozy Spatial (3D / VR / AR): \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/spatial-button ${REGISTRY_NAMESPACE}/spatial-gauge ${REGISTRY_NAMESPACE}/spatial-label ${REGISTRY_NAMESPACE}/spatial-panel\`
+   - Goozz Spatial (3D / VR / AR): \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/spatial-button ${REGISTRY_NAMESPACE}/spatial-gauge ${REGISTRY_NAMESPACE}/spatial-label ${REGISTRY_NAMESPACE}/spatial-panel\`
 
 ### CSS only (Vue, Svelte, plain HTML)
 
-\`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />\`, then classes such as \`<button class="cz-button cz-button--reward">\`.
+\`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />\`, then classes such as \`<button class="gz-button gz-button--reward">\`.
 
 ### Every path
 
-New project: let the kit own the page with \`body { background: var(--cz-page); color: var(--cz-text); font-family: var(--cz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Cozy UI. Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`.
+New project: let the kit own the page with \`body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`.
 
 ### Agent install prompt
 
@@ -282,21 +282,21 @@ for (const c of components) {
   ].filter((x, i, a) => a.indexOf(x) === i && !/Props$|Labels$/.test(x));
   const publicExports = exportNames.filter((x) => !/Variants$/.test(x));
   const exportsLine = exportNames.join(", ");
-  const pkgImport = isSpatial ? "@0xtrou/cozy-ui/spatial" : "@0xtrou/cozy-ui";
+  const pkgImport = isSpatial ? "@0xtrou/goozz-ui/spatial" : "@0xtrou/goozz-ui";
   const npmInstallCmd = isSpatial
-    ? "npm install @0xtrou/cozy-ui three @react-three/fiber @react-three/xr"
-    : "npm install @0xtrou/cozy-ui";
+    ? "npm install @0xtrou/goozz-ui three @react-three/fiber @react-three/xr"
+    : "npm install @0xtrou/goozz-ui";
   exportsBySlug.set(c.slug, { values: publicExports, types: typeNames });
   mcpComponents.push({
     slug: c.slug, title: c.title, file: c.file, description: c.description, section: sectionBySlug.get(c.slug) ?? "Components",
     ...(isSpatial ? { subpath: "/spatial" } : {}),
     exports: publicExports, types: typeNames,
-    markdown: parts.join("\n\n").replace(/^## /, "# ") + `\n\nnpm: \`import { ${exportsLine} } from "${pkgImport}"\` (after \`${npmInstallCmd}\`, \`import "@0xtrou/cozy-ui/fonts.css"\` and \`import "@0xtrou/cozy-ui/styles.css"\`, or \`"@0xtrou/cozy-ui/cozy.css"\` on Tailwind CSS v4).` + (typeNames.length ? `\n\nTypes: \`import type { ${typeNames.join(", ")} } from "${pkgImport}"\`` : ""),
+    markdown: parts.join("\n\n").replace(/^## /, "# ") + `\n\nnpm: \`import { ${exportsLine} } from "${pkgImport}"\` (after \`${npmInstallCmd}\`, \`import "@0xtrou/goozz-ui/fonts.css"\` and \`import "@0xtrou/goozz-ui/styles.css"\`, or \`"@0xtrou/goozz-ui/goozz.css"\` on Tailwind CSS v4).` + (typeNames.length ? `\n\nTypes: \`import type { ${typeNames.join(", ")} } from "${pkgImport}"\`` : ""),
   });
 }
 
-// ---- data for the MCP server package (packages/cozy-ui-mcp/data.json)
-const palettesMd = `# Palettes\n\nSet one with \`<html data-palette="…">\` or on any element to theme a section. With no attribute the page follows the system (Village in light mode, Lantern in dark mode).\n\n${Object.entries(ssr.tokens.palettes).map(([k, p]) => `## ${p.label} (\`${k}\`, ${p.scheme})\n\n${p.description}\n\n${Object.entries(p.colors).map(([r, v]) => `- \`--cz-${r}\`: ${v}`).join("\n")}`).join("\n\n")}\n`;
+// ---- data for the MCP server package (packages/goozz-ui-mcp/data.json)
+const palettesMd = `# Palettes\n\nSet one with \`<html data-palette="…">\` or on any element to theme a section. With no attribute the page follows the system (Village in light mode, Lantern in dark mode).\n\n${Object.entries(ssr.tokens.palettes).map(([k, p]) => `## ${p.label} (\`${k}\`, ${p.scheme})\n\n${p.description}\n\n${Object.entries(p.colors).map(([r, v]) => `- \`--gz-${r}\`: ${v}`).join("\n")}`).join("\n\n")}\n`;
 // ---- Markdown twins of every docs page (<path>.md). Components reuse the MCP / llms-full markdown;
 //      the other pages are converted from their prerendered HTML.
 const link = (href) => (href.startsWith("#") ? href : href.startsWith(base) ? `${SITE.url}/${href.slice(base.length)}` : href);
@@ -333,15 +333,15 @@ Every docs page below links to its Markdown version (\`<page>.md\`). The HTML pa
 
 Quick install:
 
-- npm (React 18 or 19, no Tailwind needed): \`npm install @0xtrou/cozy-ui\`, then in the root entry file \`import "@0xtrou/cozy-ui/fonts.css"\` and \`import "@0xtrou/cozy-ui/styles.css"\` (on Tailwind CSS v4 import \`@0xtrou/cozy-ui/cozy.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, CozySoundProvider } from "@0xtrou/cozy-ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@0xtrou/cozy-ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
-- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/cozy-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @0xtrou/cozy-ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@0xtrou/cozy-ui/fonts.css"; @import "./styles/cozy.css";\`.
-- CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/cozy-ui/dist/cozy.css" />\`, then classes such as \`cz-button cz-button--reward\`.
+- npm (React 18 or 19, no Tailwind needed): \`npm install @0xtrou/goozz-ui\`, then in the root entry file \`import "@0xtrou/goozz-ui/fonts.css"\` and \`import "@0xtrou/goozz-ui/styles.css"\` (on Tailwind CSS v4 import \`@0xtrou/goozz-ui/goozz.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@0xtrou/goozz-ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@0xtrou/goozz-ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
+- shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @0xtrou/goozz-ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@0xtrou/goozz-ui/fonts.css"; @import "./styles/goozz.css";\`.
+- CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@0xtrou/goozz-ui/dist/goozz.css" />\`, then classes such as \`gz-button gz-button--reward\`.
 - Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a section. Three materials, set with \`data-material\` on the page or a section: Plastic (the default, no attribute), Liquid Glass (\`glass\`) and Paper (\`paper\`).
-- MCP server: \`claude mcp add cozy-ui -- npx -y @0xtrou/cozy-ui-mcp\`, or \`{ "command": "npx", "args": ["-y", "@0xtrou/cozy-ui-mcp"] }\` in other clients.
+- MCP server: \`claude mcp add goozz-ui -- npx -y @0xtrou/goozz-ui-mcp\`, or \`{ "command": "npx", "args": ["-y", "@0xtrou/goozz-ui-mcp"] }\` in other clients.
 
 ## Agent install prompt
 
-Paste this into an AI coding agent to install Cozy UI in a project:
+Paste this into an AI coding agent to install Goozz UI in a project:
 
 ~~~~text
 ${agentPrompt}
@@ -375,7 +375,7 @@ ${others.map((p) => `- [${p.title} (${p.group === "Playground" ? "playground" : 
 writeFileSync(join(dist, "llms.txt"), llms);
 
 const sectionOrder = [...GAME_SECTIONS.map(([s]) => `Game kit: ${s}`), ...SPATIAL_SECTIONS.map(([s]) => `Spatial (3D / VR / AR): ${s}`), ...COMPONENT_SECTIONS.map(([s]) => s), "Components"];
-writeFileSync(join(root, "packages/cozy-ui-mcp/data.json"), JSON.stringify({
+writeFileSync(join(root, "packages/goozz-ui-mcp/data.json"), JSON.stringify({
   version: today, namespace: REGISTRY_NAMESPACE, registryUrl: REGISTRY_URL, site: SITE.url,
   overview: llms, install: full[1], palettes: palettesMd, tokens: ssr.tokens,
   // Components in sidebar order: game kit sections first, then the base components.

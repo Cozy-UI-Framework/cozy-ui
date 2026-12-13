@@ -16,20 +16,20 @@ export const SPATIAL_LAYER_DISTANCE = 1.2;
 
 /**
  * How each kind of board is cut, from the box-shadow of its 2D rule: the solid drop is the depth it stands off
- * what is behind it, in --cz-outline, and the finish is the face SpatialSurface paints. A sheet casts no solid
+ * what is behind it, in --gz-outline, and the finish is the face SpatialSurface paints. A sheet casts no solid
  * drop: it stands off by its own frame.
  */
 export const LAYER_LOOK: Record<SpatialLayerKind, { finish: "popover" | "dialog" | "sheet" | "tag" | "toast"; depth: number | "frame"; shade: "popover" | "dialog" | "sheet" | "tag" | null }> = {
-  // .cz-tooltip: box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), 0 4px 0 var(--cz-outline), 0 10px 10px -6px var(--cz-contact)
+  // .gz-tooltip: box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), 0 4px 0 var(--gz-outline), 0 10px 10px -6px var(--gz-contact)
   tooltip: { finish: "tag", depth: 4, shade: "tag" },
-  // .cz-popover, .cz-menu: box-shadow: var(--cz-shadow-rim), 0 6px 0 var(--cz-outline), 0 18px 18px -8px var(--cz-contact)
+  // .gz-popover, .gz-menu: box-shadow: var(--gz-shadow-rim), 0 6px 0 var(--gz-outline), 0 18px 18px -8px var(--gz-contact)
   popover: { finish: "popover", depth: 6, shade: "popover" },
   menu: { finish: "popover", depth: 6, shade: "popover" },
-  // .cz-dialog: box-shadow: ..., 0 10px 0 var(--cz-outline), 0 28px 42px -10px var(--cz-contact), ...
+  // .gz-dialog: box-shadow: ..., 0 10px 0 var(--gz-outline), 0 28px 42px -10px var(--gz-contact), ...
   dialog: { finish: "dialog", depth: 10, shade: "dialog" },
-  // .cz-sheet: box-shadow: inset 0 0 0 4px var(--cz-outline-soft), 0 0 30px -6px var(--cz-contact)
+  // .gz-sheet: box-shadow: inset 0 0 0 4px var(--gz-outline-soft), 0 0 30px -6px var(--gz-contact)
   sheet: { finish: "sheet", depth: "frame", shade: "sheet" },
-  // .cz-toast: box-shadow: var(--cz-shadow-rim), inset 0 -4px 0 rgb(0 0 0 / 0.07), 0 6px 0 var(--cz-outline), ...
+  // .gz-toast: box-shadow: var(--gz-shadow-rim), inset 0 -4px 0 rgb(0 0 0 / 0.07), 0 6px 0 var(--gz-outline), ...
   toast: { finish: "toast", depth: 6, shade: null },
 };
 
@@ -66,17 +66,17 @@ const PADDED: LayerMargin = { top: 24, right: 20, bottom: 20, left: 20 };
 
 /** What each kind of layer is and does, from the 2D component and rule it mirrors. */
 export const LAYER_RULE: Record<SpatialLayerKind, SpatialLayerRule> = {
-  // Tooltip: Radix's default side "top", TooltipContent's sideOffset 6 and Arrow of 14 by 7; .cz-tooltip: max-width 260px, padding var(--cz-space-2) var(--cz-space-3)
+  // Tooltip: Radix's default side "top", TooltipContent's sideOffset 6 and Arrow of 14 by 7; .gz-tooltip: max-width 260px, padding var(--gz-space-2) var(--gz-space-3)
   tooltip: { view: false, side: "top", align: "center", offset: 6, width: 260, margin: EDGE, stretch: false, arrow: [14, 7], role: "tooltip", modal: false, dismissible: false, padding: { top: 8, right: 12, bottom: 8, left: 12 }, scrolls: false },
-  // Popover: Radix's default side "bottom", PopoverContent's align "center", sideOffset 8 and Arrow of 16 by 8; .cz-popover: width 300px, padding var(--cz-space-4)
+  // Popover: Radix's default side "bottom", PopoverContent's align "center", sideOffset 8 and Arrow of 16 by 8; .gz-popover: width 300px, padding var(--gz-space-4)
   popover: { view: false, side: "bottom", align: "center", offset: 8, width: 300, margin: EDGE, stretch: false, arrow: [16, 8], role: "dialog", modal: false, dismissible: true, padding: { top: 16, right: 16, bottom: 16, left: 16 }, scrolls: false },
-  // Dropdown menu: Radix's defaults, side "bottom" and align "start", DropdownMenuContent's sideOffset 6; .cz-menu: min-width 200px, padding var(--cz-space-1), overflow-y auto
+  // Dropdown menu: Radix's defaults, side "bottom" and align "start", DropdownMenuContent's sideOffset 6; .gz-menu: min-width 200px, padding var(--gz-space-1), overflow-y auto
   menu: { view: false, side: "bottom", align: "start", offset: 6, width: 200, margin: EDGE, stretch: false, arrow: null, role: "menu", modal: false, dismissible: true, padding: { top: 4, right: 4, bottom: 4, left: 4 }, scrolls: true },
-  // Dialog: fixed, centred; .cz-dialog: width calc(100% - 32px), max-width 440px, max-height calc(100dvh - 48px), padding var(--cz-space-6) var(--cz-space-5) var(--cz-space-5), overflow-y auto
+  // Dialog: fixed, centred; .gz-dialog: width calc(100% - 32px), max-width 440px, max-height calc(100dvh - 48px), padding var(--gz-space-6) var(--gz-space-5) var(--gz-space-5), overflow-y auto
   dialog: { view: true, side: "center", align: "center", offset: 0, width: 440, margin: { top: 24, right: 16, bottom: 24, left: 16 }, stretch: false, arrow: null, role: "dialog", modal: true, dismissible: true, padding: PADDED, scrolls: true },
-  // Sheet: .cz-sheet--right: top 8px, right 8px, bottom 8px, width min(400px, calc(100vw - 16px)); the other edges the same; .cz-sheet: padding var(--cz-space-6) var(--cz-space-5) var(--cz-space-5), overflow-y auto
+  // Sheet: .gz-sheet--right: top 8px, right 8px, bottom 8px, width min(400px, calc(100vw - 16px)); the other edges the same; .gz-sheet: padding var(--gz-space-6) var(--gz-space-5) var(--gz-space-5), overflow-y auto
   sheet: { view: true, side: "right", align: "center", offset: 0, width: 400, margin: EDGE, stretch: true, arrow: null, role: "dialog", modal: true, dismissible: true, padding: PADDED, scrolls: true },
-  // Toast: .cz-toast: width min(360px, calc(100vw - 32px)), padding var(--cz-space-3) var(--cz-space-4); sonner stands it at the bottom, toward the right
+  // Toast: .gz-toast: width min(360px, calc(100vw - 32px)), padding var(--gz-space-3) var(--gz-space-4); sonner stands it at the bottom, toward the right
   toast: { view: true, side: "bottom", align: "end", offset: 0, width: 360, margin: { top: 16, right: 16, bottom: 16, left: 16 }, stretch: false, arrow: null, role: null, modal: false, dismissible: false, padding: { top: 12, right: 16, bottom: 12, left: 16 }, scrolls: false },
 };
 

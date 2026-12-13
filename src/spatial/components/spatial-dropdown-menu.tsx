@@ -1,7 +1,7 @@
-// The kit's dropdown menu (.cz-menu in components.css, drawn in 2D by src/components/ui/dropdown-menu.tsx on
+// The kit's dropdown menu (.gz-menu in components.css, drawn in 2D by src/components/ui/dropdown-menu.tsx on
 // Radix): a board of rows that opens under the control that names it and closes again when a row is chosen, when
 // the keyboard says Escape or Tab, or when something outside is pressed. The board — its look, its place under
-// the trigger, how it pops in (cz-pop) and fades out (cz-fade-out), its scrollbar and how it is read — is
+// the trigger, how it pops in (gz-pop) and fades out (gz-fade-out), its scrollbar and how it is read — is
 // SpatialLayer's, once, from the rule (LAYER_RULE.menu). This is the rest: when it opens (menu-state.ts), the
 // rows themselves, which are a SpatialList in the board's own window from the first row, and the typeahead its
 // keyboard plays (the mirror's, from the same arithmetic).
@@ -10,7 +10,7 @@
 // SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem (under a SpatialMenuRadioGroup),
 // SpatialMenuLabel, SpatialMenuSeparator and SpatialMenuSub among the children, with one control of the app
 // among them as the trigger. The parts are exported for the select, which is the same board on the same parts
-// (.cz-menu--select is .cz-menu), so it writes no row of its own.
+// (.gz-menu--select is .gz-menu), so it writes no row of its own.
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
@@ -29,7 +29,7 @@ import { useSpatialValue } from "../state";
 import { SpatialOrderContext, SpatialSurface, spatialBorderPx, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { resolveTextStyle } from "../text-style";
-import { useCozySpatialTheme, type CozySpatialMaterial } from "../theme";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 import { SpatialTriggerContext, SpatialTriggerOpensContext, useOptionalSpatialContext, useSpatialControl, useSpatialTrigger } from "../input";
 import { SUB_BOARD_SUFFIX, mirrorLayerDom, setPlace } from "../mirror-state";
 import { SpatialSetMember } from "../list-set";
@@ -39,7 +39,7 @@ import { useOpenState } from "../use-open";
 export type SpatialMenuVariant =
   /** The row's ink is the board's own. */
   | "default"
-  /** .cz-menu__item--danger: --cz-danger-ink, and its highlight in --cz-danger. */
+  /** .gz-menu__item--danger: --gz-danger-ink, and its highlight in --gz-danger. */
   | "destructive";
 
 /** Where one row of the board stands, in design px. The list that lays the rows out gives it. */
@@ -55,7 +55,7 @@ type MenuRowProps = {
   /** The group of the mirror the row is an option of, when a select's group holds it (useSpatialGroup). */
   group?: string;
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   disabled?: boolean;
   danger?: boolean;
   shortcut?: string;
@@ -73,7 +73,7 @@ type MenuRowProps = {
   open?: boolean;
 };
 
-/** Where the indicator square sits on a row, in design px from its top-left corner: .cz-menu__indicator, left 9px, 18px square. */
+/** Where the indicator square sits on a row, in design px from its top-left corner: .gz-menu__indicator, left 9px, 18px square. */
 const indicatorBox = (rowHeight: number): SpatialBox => ({
   x: MENU.indicatorAt,
   y: (rowHeight - MENU.indicatorSide) / 2,
@@ -88,20 +88,20 @@ const indicatorCentre = (box: SpatialMenuRowBox, px: (value: number) => number):
 };
 
 /**
- * One row of the board, as .cz-menu__item draws it: at rest only its label, its shortcut at the right and its
+ * One row of the board, as .gz-menu__item draws it: at rest only its label, its shortcut at the right and its
  * indicator; highlighted — the pointer over it, the keyboard on it, or its own sub-menu open — a block of
- * --cz-secondary under the kit's satin dome (MENU_PAINT.dome), lifted 2px on a 3px drop of --cz-outline. Under
+ * --gz-secondary under the kit's satin dome (MENU_PAINT.dome), lifted 2px on a 3px drop of --gz-outline. Under
  * Liquid Glass the highlight is the clear hover veil on a capsule with the glass rim, as glass.css writes it.
  */
 function MenuRow({ id, label, group, box, material, disabled = false, danger = false, shortcut, onPress, role = "menuitem", checked, indicator, chevron = false, open = false }: MenuRowProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   // A row that opens a sub-menu is Radix's sub-trigger: a menuitem that says what it opens and whether it is open.
   // A sub-menu row names the board it opens (its id is the board's), as Radix's sub-trigger names its content while open.
   const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });
   const highlighted = !disabled && (open || state.focused || state.phase === "hovered" || state.phase === "pressed");
 
-  // .cz-menu__item: transition translate var(--cz-motion-fast) var(--cz-motion-ease-bounce) — the highlight lifts the row 2px.
+  // .gz-menu__item: transition translate var(--gz-motion-fast) var(--gz-motion-ease-bounce) — the highlight lifts the row 2px.
   const rise = useSpatialTween(highlighted ? px(MENU.rowRise) : 0, tokens.motion.fast, tokens.motion.easeBounce);
   const lifted = React.useRef<THREE.Group>(null);
   useFrame(() => {
@@ -112,7 +112,7 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
 
   const glass = colors.isGlass;
   const padRight = tokens.space["3"];
-  // .cz-menu__item[data-highlighted]: background var(--cz-shadow-plastic), var(--cz-secondary) — the dome over
+  // .gz-menu__item[data-highlighted]: background var(--gz-shadow-plastic), var(--gz-secondary) — the dome over
   // the face, inside the row's thin border, as a 2D background sits inside its border.
   const dome = cssGradient(MENU_PAINT.dome, read);
   const paintDome = React.useCallback(
@@ -145,12 +145,12 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
           handlers={pointerHandlers}
           hitPadding={0}
         >
-          {/* .cz-menu__item: font-size --cz-font-size-sm, from 34px in. */}
+          {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
           <SpatialText variant="small" tone={danger ? "danger" : "auto"} box={{ x: MENU.labelLeft, y: box.height / 2 }} maxWidth={box.width - MENU.labelLeft - padRight}>
             {label}
           </SpatialText>
           {shortcut && (
-            // .cz-menu__shortcut: --cz-font-size-xs in --cz-text-muted at the right; highlighted, the row's own ink (color: inherit).
+            // .gz-menu__shortcut: --gz-font-size-xs in --gz-text-muted at the right; highlighted, the row's own ink (color: inherit).
             <SpatialText variant="tiny" tone={highlighted ? "auto" : "muted"} align="right" box={{ x: box.width - padRight, y: box.height / 2 }}>
               {shortcut}
             </SpatialText>
@@ -177,14 +177,14 @@ export type SpatialMenuItemProps = {
   onSelect?: () => void;
   disabled?: boolean;
   variant?: SpatialMenuVariant;
-  /** The key combination's name at the right of the row (.cz-menu__shortcut), as the app writes it. */
+  /** The key combination's name at the right of the row (.gz-menu__shortcut), as the app writes it. */
   shortcut?: string;
   /** Extra words the search matches, as the 2D row's keywords. */
   keywords?: string[];
   /** Where the row stands. The board sets it. */
   box?: SpatialMenuRowBox;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** One row of a SpatialDropdownMenu: what it chooses is `onSelect`, and the board closes after it. */
@@ -221,7 +221,7 @@ export type SpatialMenuCheckboxItemProps = {
   /** Extra words the search matches, as the 2D row's keywords. */
   keywords?: string[];
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * What the row is to a screen reader: a checkbox row of a menu by default (Radix's menuitemcheckbox), or an
    * option of a listbox — the select's board reads its options through this row.
@@ -230,8 +230,8 @@ export type SpatialMenuCheckboxItemProps = {
 };
 
 /**
- * A row that is marked or not, as .cz-menu__indicator draws it: while marked, the kit's check in the square at
- * the left, stamped in (cz-stamp, the animation of the indicator's svg).
+ * A row that is marked or not, as .gz-menu__indicator draws it: while marked, the kit's check in the square at
+ * the left, stamped in (gz-stamp, the animation of the indicator's svg).
  */
 function SpatialMenuCheckboxItem({ id, label, checked, defaultChecked = false, onCheckedChange, disabled = false, shortcut, box, material, role = "menuitemcheckbox", mirrorGroup }: SpatialMenuCheckboxItemProps & { mirrorGroup?: string }) {
   const board = React.useContext(MenuBoardContext);
@@ -272,7 +272,7 @@ export type SpatialMenuRadioGroupProps = {
   children: React.ReactNode;
   /** Where the set stands on its board: one row as long as its rows, each of them given its place in it. */
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
@@ -291,7 +291,7 @@ function SpatialMenuRadioGroup({ value, defaultValue = "", onValueChange, box, m
         if (!React.isValidElement<SpatialMenuRadioItemProps>(child)) return child;
         const at = top;
         top += MENU.itemHeight;
-        // .cz-menu__radio-item is a row of the rule's own min-height (.cz-menu__item), one under the other in the set.
+        // .gz-menu__radio-item is a row of the rule's own min-height (.gz-menu__item), one under the other in the set.
         const item = React.cloneElement(child, { box: box ? { ...box, y: at, height: MENU.itemHeight } : undefined, material });
         // Each radio is a member of the menu's set in its own place: the group's place, and then one on after another.
         if (!mirrorSet) return item;
@@ -312,17 +312,17 @@ export type SpatialMenuRadioItemProps = {
   /** Extra words the search matches, as the 2D row's keywords. */
   keywords?: string[];
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
  * One row of a SpatialMenuRadioGroup, as the 2D component draws it: while it is the one chosen, a 12px disc of
- * --cz-success-bright with a 2px ring of --cz-outline in the indicator square, and the board closes after it.
+ * --gz-success-bright with a 2px ring of --gz-outline in the indicator square, and the board closes after it.
  */
 function SpatialMenuRadioItem({ id, label, value, disabled = false, shortcut, box, material }: SpatialMenuRadioItemProps) {
   const board = React.useContext(MenuBoardContext);
   const group = React.useContext(MenuRadioContext);
-  const { colors, px } = useCozySpatialTheme(material);
+  const { colors, px } = useGoozzSpatialTheme(material);
   const rowId = id ?? `spatial-menu-radio-${React.useId()}`;
   const dot = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintRadioDot(ctx, k, colors.successBright, colors.outline), [colors.successBright, colors.outline]);
   return (
@@ -354,17 +354,17 @@ export type SpatialMenuLabelProps = {
   /** What the group of rows under it is called. Not a row of its own: nothing can choose it. */
   label: string;
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
-/** The name of a group of rows, as .cz-menu__label sets it: the smallest regular text of the kit, in --cz-text-muted. */
+/** The name of a group of rows, as .gz-menu__label sets it: the smallest regular text of the kit, in --gz-text-muted. */
 function SpatialMenuLabel({ label, box, material }: SpatialMenuLabelProps) {
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   if (!frame || !box) return null;
   const style = resolveTextStyle(tokens, "tiny");
   return (
-    // .cz-menu__label: padding var(--cz-space-2) var(--cz-space-3) var(--cz-space-1) 34px — from 34px in, on its line's centre.
+    // .gz-menu__label: padding var(--gz-space-2) var(--gz-space-3) var(--gz-space-1) 34px — from 34px in, on its line's centre.
     <SpatialText variant="tiny" tone="muted" box={{ x: MENU.labelLeft, y: box.y + tokens.space["2"] + (style.size * style.lineHeight) / 2 }}>
       {label}
     </SpatialText>
@@ -373,12 +373,12 @@ function SpatialMenuLabel({ label, box, material }: SpatialMenuLabelProps) {
 
 export type SpatialMenuSeparatorProps = {
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
-/** The rule between two groups of rows, as .cz-menu__separator draws it: a 2px bar of --cz-surface-sunken, --cz-space-1 of air above and below. */
+/** The rule between two groups of rows, as .gz-menu__separator draws it: a 2px bar of --gz-surface-sunken, --gz-space-1 of air above and below. */
 function SpatialMenuSeparator({ box, material }: SpatialMenuSeparatorProps) {
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   if (!frame || !box) return null;
   const width = Math.max(0, box.width - 2 * tokens.space["2"]);
@@ -407,7 +407,7 @@ export type SpatialMenuSubProps = {
   /** The rows of the sub-menu's own board, declared as the board's are. */
   children: React.ReactNode;
   box?: SpatialMenuRowBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The row's place in the board's collection. The board sets it. */
   rowId?: string;
 };
@@ -456,7 +456,7 @@ export type SpatialMenuSearchProps = {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
@@ -467,7 +467,7 @@ export type SpatialMenuSearchProps = {
  * when nothing stays, the board says `emptyText`.
  */
 function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultValue = "", onValueChange, material }: SpatialMenuSearchProps) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const room = useSpatialLayerSpace();
   const order = React.useContext(SpatialOrderContext);
@@ -477,7 +477,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
 
   const glass = colors.isGlass;
   const border = spatialBorderPx("popover", glass, tokens);
-  // .cz-menu__search-wrap: over the rule's padding, from the border's inside edge, a --cz-space-2 pad around the
+  // .gz-menu__search-wrap: over the rule's padding, from the border's inside edge, a --gz-space-2 pad around the
   // field and a 2px rule at its foot. Its side margins take the rule's padding back, so it is as wide as the room
   // inside the border, and no wider: it never covers the border.
   const wrap: SpatialBox = {
@@ -486,14 +486,14 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
     width: room.width,
     height: tokens.space["2"] + MENU_SEARCH.fieldHeight + tokens.space["2"] + MENU_SEARCH.wrapBorder,
   };
-  // .cz-menu__search: the field the wrap pads by --cz-space-2.
+  // .gz-menu__search: the field the wrap pads by --gz-space-2.
   const searchBox: SpatialBox = {
     x: wrap.x + tokens.space["2"],
     y: wrap.y + tokens.space["2"],
     width: wrap.width - 2 * tokens.space["2"],
     height: MENU_SEARCH.fieldHeight,
   };
-  // .cz-menu__search: border var(--cz-border-thin), padding 0 var(--cz-space-3); the glyph, then a --cz-space-2 gap, then the writing.
+  // .gz-menu__search: border var(--gz-border-thin), padding 0 var(--gz-space-3); the glyph, then a --gz-space-2 gap, then the writing.
   const fieldBorder = spatialBorderPx("field", glass, tokens);
   const across = fieldBorder + tokens.space["3"];
   const content: SpatialBox = {
@@ -502,7 +502,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
     width: Math.max(0, searchBox.width - 2 * across - MENU_SEARCH.glyph - tokens.space["2"]),
     height: MENU_SEARCH.fieldHeight - 2 * fieldBorder,
   };
-  // .cz-menu__search-wrap { background: inherit }: the slice of the board's own gradient that stands behind the
+  // .gz-menu__search-wrap { background: inherit }: the slice of the board's own gradient that stands behind the
   // wrap, painted in the wrap's canvas from the board's frame. Under Liquid Glass the wrap is transparent.
   const paintInherit = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
@@ -510,7 +510,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
     },
     [read, border, wrap.x, wrap.y, room.width, room.height],
   );
-  // .cz-menu__search-wrap { border-bottom: 2px solid var(--cz-surface-sunken) }.
+  // .gz-menu__search-wrap { border-bottom: 2px solid var(--gz-surface-sunken) }.
   const paintFoot = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       ctx.fillStyle = colors.surfaceSunken;
@@ -529,7 +529,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
       <group position={frame.place({ x: wrap.x, y: wrap.y + wrap.height - MENU_SEARCH.wrapBorder, width: wrap.width, height: MENU_SEARCH.wrapBorder })}>
         <SpatialPaint size={{ width: wrap.width, height: MENU_SEARCH.wrapBorder }} paint={paintFoot} renderOrder={order + 3} />
       </group>
-      {/* .cz-menu__search: a field of the kit on a thin border — the well, the primary rim with the focus (finish field), the search glyph, then the writing. */}
+      {/* .gz-menu__search: a field of the kit on a thin border — the well, the primary rim with the focus (finish field), the search glyph, then the writing. */}
       <group position={frame.place(searchBox)}>
         <SpatialSurface
           size={[searchBox.width * px(1), MENU_SEARCH.fieldHeight * px(1)]}
@@ -547,7 +547,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
           hitPadding={0}
         >
           <SpatialTextEntry value={field.value} caret={field.caret} focused={field.focused} view={field.view} box={content} multiline={false} masked={false} placeholder={placeholder} material={material} scrollTo={field.scrollTo} />
-          {/* .cz-menu__search svg: 16px, in the colour the rule gives it (--cz-text-muted, the row's ink with the focus). */}
+          {/* .gz-menu__search svg: 16px, in the colour the rule gives it (--gz-text-muted, the row's ink with the focus). */}
           <SpatialGlyph glyph="search" size={MENU_SEARCH.glyph} tone={field.focused ? "auto" : "muted"} at={{ x: across + MENU_SEARCH.glyph / 2, y: MENU_SEARCH.fieldHeight / 2 }} material={material} />
         </SpatialSurface>
       </group>
@@ -612,19 +612,19 @@ function collectMenuRows(children: React.ReactNode, prefix: string, rows: MenuRo
 
 /**
  * The rows of a board, laid out in the board's own window (SpatialList): each stands where it would, the labels
- * and separators as tall as their rules make them, the rows 40px (.cz-menu__item min-height). Nothing that
+ * and separators as tall as their rules make them, the rows 40px (.gz-menu__item min-height). Nothing that
  * cannot be chosen takes the focus, so the arrows of the keyboard pass over the labels and the separators.
  */
-function MenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: CozySpatialMaterial }) {
+function MenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   // The members of the set each row holds: the options and items (1), the items of a radio group, and none for a label or a separator.
   const weights = rows.map((row) => (row.type === SpatialMenuLabel || row.type === SpatialMenuSeparator ? 0 : row.type === SpatialMenuRadioGroup ? React.Children.count(row.props.children) : 1));
   if (!frame || rows.length === 0) return null;
   const heightOf = (row: MenuRowElement) => {
     if (row.type === SpatialMenuLabel) {
-      // .cz-menu__label: var(--cz-space-2) of air above and var(--cz-space-1) below its line.
+      // .gz-menu__label: var(--gz-space-2) of air above and var(--gz-space-1) below its line.
       return tokens.space["2"] + tokens.space["1"] + measure(row.props.label ?? "", "tiny").height;
     }
     if (row.type === SpatialMenuSeparator) return 2 * tokens.space["1"] + MENU.separatorHeight;
@@ -661,13 +661,13 @@ function useOnChange<T>(value: T, effect: (value: T) => void) {
   }, [value]);
 }
 
-/** What the board says when a query leaves it nothing (.cz-menu__empty): the smallest text of a row, in --cz-text-muted, centred. */
-function MenuEmpty({ text, material }: { text: string; material?: CozySpatialMaterial }) {
-  const { tokens } = useCozySpatialTheme(material);
+/** What the board says when a query leaves it nothing (.gz-menu__empty): the smallest text of a row, in --gz-text-muted, centred. */
+function MenuEmpty({ text, material }: { text: string; material?: GoozzSpatialMaterial }) {
+  const { tokens } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const measure = useSpatialMeasure();
   if (!frame) return null;
-  // .cz-menu__empty: padding var(--cz-space-3) var(--cz-space-2) var(--cz-space-1); the rule's --cz-space-1 top is the window's own padding.
+  // .gz-menu__empty: padding var(--gz-space-3) var(--gz-space-2) var(--gz-space-1); the rule's --gz-space-1 top is the window's own padding.
   const line = measure(text, "small").height;
   return (
     <SpatialText variant="small" tone="muted" align="center" box={{ x: frame.width / 2, y: tokens.space["3"] + line / 2 }}>
@@ -689,15 +689,15 @@ export type SpatialDropdownMenuProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** The board's width, in design px. Default: the 200px min-width of .cz-menu. */
+  /** The board's width, in design px. Default: the 200px min-width of .gz-menu. */
   width?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
- * 3D Cozy dropdown menu, the .cz-menu of the kit with real depth: a board of rows that pops in under the
- * control that names it (cz-pop), with the rows a list in the board's own window. Choose a row with the pointer
+ * 3D Goozz dropdown menu, the .gz-menu of the kit with real depth: a board of rows that pops in under the
+ * control that names it (gz-pop), with the rows a list in the board's own window. Choose a row with the pointer
  * or with Enter on its mirror item, step through them with the arrows, Home and End and the typeahead, and
  * leave with Escape or a press outside, as the 2D one does.
  */
@@ -724,7 +724,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
 
   // ---- the rows, the trigger among the children, the search row, and the sub-boards under them
 
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const { rows, triggerChild, subs, search } = React.useMemo(() => {
     const out: { rows: MenuRowElement[]; subs: MenuSubBoard[]; triggerChild: React.ReactElement | null; search: React.ReactElement<SpatialMenuSearchProps> | null } = { rows: [], subs: [], triggerChild: null, search: null };
@@ -760,7 +760,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
   const shownRows = React.useMemo(() => rows.filter(keep), [rows, keep]);
   const shownSubs = React.useMemo(() => subs.map((sub) => ({ ...sub, rows: sub.rows.filter(keep) })), [subs, keep]);
   const empty = searching && shownRows.length === 0;
-  // .cz-menu__empty is role="status" in the 2D one: the mirror says it on its live region.
+  // .gz-menu__empty is role="status" in the 2D one: the mirror says it on its live region.
   React.useEffect(() => {
     if (empty) spatial?.announce(searchProps.emptyText ?? "Nothing found");
   }, [empty, spatial, searchProps.emptyText]);
@@ -854,5 +854,5 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
 }
 
 export { SpatialDropdownMenu, SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
-/** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.cz-menu--select is .cz-menu) and writes no row of its own. */
+/** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
 export { MenuBoard };

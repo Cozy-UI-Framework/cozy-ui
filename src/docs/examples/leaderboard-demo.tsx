@@ -37,7 +37,7 @@ export default function Demo() {
         maxHeight={520}
         formatScore={(n) => `${new Intl.NumberFormat("en").format(n)} pts`}
       />
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{picked || "Scroll the list: your row stays pinned until it comes into view."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{picked || "Scroll the list: your row stays pinned until it comes into view."}</p>
     </div>
   );
 }

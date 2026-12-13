@@ -1,4 +1,4 @@
-// The arithmetic of the kit's growth timer (.cz-timer in components.css, glass.css; drawn in 2D by
+// The arithmetic of the kit's growth timer (.gz-timer in components.css, glass.css; drawn in 2D by
 // src/components/ui/growth-timer.tsx): the ring's side by its size (--ring), its ring's stroke and radius in the 44 view
 // of its <svg>, the bar's height, the chip's height, and the timer's own logic: how far it has got, the time it shows, the
 // moment it is paused, and the one-time completion (the 2D `track` ref, as a pure step: a test runs it).
@@ -7,7 +7,7 @@
 export type GrowthTimerSpatialVariant = "ring" | "bar" | "chip";
 export type GrowthTimerSpatialSize = "sm" | "md" | "lg";
 
-/** `.cz-timer { --ring: 72px }`, `[data-size="sm"] { --ring: 56px }`, `[data-size="lg"] { --ring: 104px }`. */
+/** `.gz-timer { --ring: 72px }`, `[data-size="sm"] { --ring: 56px }`, `[data-size="lg"] { --ring: 104px }`. */
 export const GROWTH_TIMER_RING: Record<GrowthTimerSpatialSize, number> = { sm: 56, md: 72, lg: 104 };
 /** The ring's <svg>: a 44 view, the circle of r 18 (pathLength 100), stroke 5, turned -90 degrees (it starts at the top). */
 export const GROWTH_TIMER_SVG = { view: 44, radius: 18, stroke: 5, pathLength: 100 } as const;
@@ -15,20 +15,20 @@ export const GROWTH_TIMER_SVG = { view: 44, radius: 18, stroke: 5, pathLength: 1
 export const GROWTH_TIMER_PAUSED_DASH: [number, number] = [4, 3.2];
 /** The centre text: the time at calc(var(--ring) * 0.2), the ready word the same; the icon at 0.26 of the ring; the centre inset 14%. */
 export const GROWTH_TIMER_DIAL = { timeShare: 0.2, iconShare: 0.26, insetShare: 0.14, timeWeight: 800, timeLineHeight: 1.1 } as const;
-/** `.cz-timer__bar`: height 14px, 10px on sm, 20px on lg. `.cz-timer__label` font-size --cz-font-size-sm, weight 800. */
+/** `.gz-timer__bar`: height 14px, 10px on sm, 20px on lg. `.gz-timer__label` font-size --gz-font-size-sm, weight 800. */
 export const GROWTH_TIMER_BAR: Record<GrowthTimerSpatialSize, number> = { sm: 10, md: 14, lg: 20 };
-/** `.cz-timer[data-variant="chip"]`: min-height 36px, 30px on sm, 44px on lg; padding 3px 10px 3px 8px; gap 8px. */
+/** `.gz-timer[data-variant="chip"]`: min-height 36px, 30px on sm, 44px on lg; padding 3px 10px 3px 8px; gap 8px. */
 export const GROWTH_TIMER_CHIP: Record<GrowthTimerSpatialSize, number> = { sm: 30, md: 36, lg: 44 };
 export const GROWTH_TIMER_CHIP_PAD = { top: 3, right: 10, bottom: 3, left: 8, gap: 8 } as const;
 /** The chip's mini ring: 22px, 28px on lg. The icon 22px. The head gap 8px. The column gap 6px. */
 export const GROWTH_TIMER_MINI: Record<GrowthTimerSpatialSize, number> = { sm: 22, md: 22, lg: 28 };
 export const GROWTH_TIMER_GAP = { column: 6, head: 8, icon: 22 } as const;
 
-/** The track and the arcs of the ring, as the rule's words: the track is --cz-text at 14%, the arc --cz-success, done --cz-reward. */
+/** The track and the arcs of the ring, as the rule's words: the track is --gz-text at 14%, the arc --gz-success, done --gz-reward. */
 export const GROWTH_TIMER_RULE = {
-  trackWords: "color-mix(in srgb, var(--cz-text) 14%, transparent)",
-  arcWords: "var(--cz-success)",
-  doneWords: "var(--cz-reward)",
+  trackWords: "color-mix(in srgb, var(--gz-text) 14%, transparent)",
+  arcWords: "var(--gz-success)",
+  doneWords: "var(--gz-reward)",
   pausedTime: 0.75,
 } as const;
 

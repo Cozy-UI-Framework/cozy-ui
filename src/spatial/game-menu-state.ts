@@ -1,4 +1,4 @@
-// The arithmetic of the kit's pause menu (.cz-gamemenu in components.css, drawn in 2D by
+// The arithmetic of the kit's pause menu (.gz-gamemenu in components.css, drawn in 2D by
 // src/components/ui/game-menu.tsx): the lengths its rule writes, the declarations its buttons and rows are drawn with
 // (held to the stylesheet by tests/spatial-game-menu.test.mjs), and the 2D helpers that decide what a press does: which
 // item opens the settings, which asks first, which is the primary one, where Escape goes, how the settings are grouped
@@ -16,36 +16,36 @@ export type GameMenuLabels = {
 export const GAME_MENU_LABELS: GameMenuLabels = { settings: "Settings", back: "Back", cancel: "Cancel", sure: "Are you sure?", menu: "Menu" };
 
 /**
- * The numbers .cz-gamemenu writes, in design px (a rem is 16px). The board is the dialog's 420px (its own rule's
+ * The numbers .gz-gamemenu writes, in design px (a rem is 16px). The board is the dialog's 420px (its own rule's
  * max-width); the settings view is 680px wide.
  */
 export const GAME_MENU = {
-  /** .cz-gamemenu { max-width: 420px; gap: var(--cz-space-4); padding-top: var(--cz-space-5) } */
+  /** .gz-gamemenu { max-width: 420px; gap: var(--gz-space-4); padding-top: var(--gz-space-5) } */
   width: 420,
   settingsWidth: 680,
   gap: 16,
   padTop: 24,
-  /** .cz-gamemenu__list { gap: 14px; padding-bottom: 6px } */
+  /** .gz-gamemenu__list { gap: 14px; padding-bottom: 6px } */
   listGap: 14,
   listPadBottom: 6,
-  /** .cz-gamemenu__item.cz-button { min-height: 56px; padding-block: 8px } */
+  /** .gz-gamemenu__item.gz-button { min-height: 56px; padding-block: 8px } */
   itemMinHeight: 56,
   itemPadY: 8,
-  /** .cz-gamemenu__icon { width: 30px; height: 30px } */
+  /** .gz-gamemenu__icon { width: 30px; height: 30px } */
   icon: 30,
-  /** .cz-gamemenu__text small { font-size: var(--cz-font-size-sm); opacity: 0.85 } */
+  /** .gz-gamemenu__text small { font-size: var(--gz-font-size-sm); opacity: 0.85 } */
   textSmallOpacity: 0.85,
-  /** .cz-gamemenu__buttons { gap: 14px }: a column under 480px, a row from there on. */
+  /** .gz-gamemenu__buttons { gap: 14px }: a column under 480px, a row from there on. */
   buttonsGap: 14,
   wideButtonsBelow: 480,
-  /** .cz-gamemenu__confirm { gap: var(--cz-space-5) } */
+  /** .gz-gamemenu__confirm { gap: var(--gz-space-5) } */
   confirmGap: 24,
-  /** .cz-gamemenu__bar { gap: 12px; padding-bottom: 4px } */
+  /** .gz-gamemenu__bar { gap: 12px; padding-bottom: 4px } */
   barGap: 12,
   barPadBottom: 4,
-  /** .cz-gamemenu__settings { gap: var(--cz-space-4) } */
+  /** .gz-gamemenu__settings { gap: var(--gz-space-4) } */
   settingsGap: 16,
-  /** .cz-gamemenu__row { gap: 8px 20px; padding: 12px 4px; border-bottom: 2px dotted }: stacked under 640px */
+  /** .gz-gamemenu__row { gap: 8px 20px; padding: 12px 4px; border-bottom: 2px dotted }: stacked under 640px */
   rowGapY: 8,
   rowGapX: 20,
   rowPadY: 12,
@@ -55,42 +55,42 @@ export const GAME_MENU = {
   wideRowBelow: 640,
   controlMin: 200,
   controlMax: 270,
-  /** .cz-gamemenu__slider { gap: 12px }; .cz-gamemenu__value { min-width: 3.2em } at the body's size. */
+  /** .gz-gamemenu__slider { gap: 12px }; .gz-gamemenu__value { min-width: 3.2em } at the body's size. */
   sliderGap: 12,
   valueMinEm: 3.2,
-  /** .cz-gamemenu__info { gap: 2px } */
+  /** .gz-gamemenu__info { gap: 2px } */
   infoGap: 2,
-  /** .cz-gamemenu__sections { gap: var(--cz-space-5); max-height: min(68dvh, 560px) } */
+  /** .gz-gamemenu__sections { gap: var(--gz-space-5); max-height: min(68dvh, 560px) } */
   sectionsGap: 24,
-  /** .cz-gamemenu__tabs .cz-gamemenu__panel { max-height: min(52dvh, 440px) } and the 2px rows of .cz-gamemenu__panel */
+  /** .gz-gamemenu__tabs .gz-gamemenu__panel { max-height: min(52dvh, 440px) } and the 2px rows of .gz-gamemenu__panel */
   panelGap: 2,
-  /** .cz-gamemenu__heading { margin: 0 0 6px } */
+  /** .gz-gamemenu__heading { margin: 0 0 6px } */
   headingGap: 6,
-  /** .cz-gamemenu__item[aria-disabled="true"] { opacity: 0.55 } */
+  /** .gz-gamemenu__item[aria-disabled="true"] { opacity: 0.55 } */
   disabledAlpha: 0.55,
 } as const;
 
-/** The declarations of .cz-gamemenu and its parts, as the stylesheet writes them (plastic). */
+/** The declarations of .gz-gamemenu and its parts, as the stylesheet writes them (plastic). */
 export const GAME_MENU_RULE = {
-  root: ["max-width: 420px", "gap: var(--cz-space-4)", "padding-top: var(--cz-space-5)"],
+  root: ["max-width: 420px", "gap: var(--gz-space-4)", "padding-top: var(--gz-space-5)"],
   rootSettings: "max-width: 680px",
   item: ["min-height: 56px", "padding-block: 8px", "text-align: left"],
   itemDisabled: ["opacity: 0.55", "cursor: not-allowed"],
   icon: ["width: 30px", "height: 30px"],
-  textSmall: ["font-size: var(--cz-font-size-sm)", "font-weight: 400", "opacity: 0.85"],
+  textSmall: ["font-size: var(--gz-font-size-sm)", "font-weight: 400", "opacity: 0.85"],
   list: ["gap: 14px", "padding-bottom: 6px"],
-  confirm: ["gap: var(--cz-space-5)"],
+  confirm: ["gap: var(--gz-space-5)"],
   buttons: ["gap: 14px"],
-  row: ["gap: 8px 20px", "padding: 12px 4px", "border-bottom: 2px dotted var(--cz-outline-soft)"],
+  row: ["gap: 8px 20px", "padding: 12px 4px", "border-bottom: 2px dotted var(--gz-outline-soft)"],
   rowWide: "grid-template-columns: minmax(0, 1fr) minmax(200px, 270px)",
   slider: ["gap: 12px"],
   value: ["min-width: 3.2em", "font-weight: 700"],
   bar: ["gap: 12px", "padding-bottom: 4px"],
-  settings: ["gap: var(--cz-space-4)"],
-  sections: ["gap: var(--cz-space-5)"],
+  settings: ["gap: var(--gz-space-4)"],
+  sections: ["gap: var(--gz-space-5)"],
   heading: ["margin: 0 0 6px", "text-transform: uppercase"],
   info: ["gap: 2px"],
-  desc: ["color: var(--cz-text-muted)"],
+  desc: ["color: var(--gz-text-muted)"],
 } as const;
 
 /** What a press on an item does (the 2D pick): nothing when it is disabled; the settings item opens the settings; an item with a question asks first; any other is an action. */

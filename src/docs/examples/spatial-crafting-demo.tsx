@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialCrafting, type SpatialCraftJob, type SpatialRecipe } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Barn, Grain, Tools, Tree } from "@/docs/art";
 import { Gem, Lantern, Teapot } from "@/docs/art/game";
@@ -28,7 +28,7 @@ export default function SpatialCraftingDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <group position={FRAME.position} scale={FRAME.scale}>
       <SpatialCrafting
         id="demo-crafting"

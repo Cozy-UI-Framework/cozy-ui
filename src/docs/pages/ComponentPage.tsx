@@ -36,7 +36,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
           <CodeBlock code={`npx shadcn@latest add ${REGISTRY_NAMESPACE}/${doc.file}`} />
           {isSpatial && (
             <p className="doc-p mt-3">
-              Or import from the npm subpath <code className="doc-inline">@0xtrou/cozy-ui/spatial</code> alongside{" "}
+              Or import from the npm subpath <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> alongside{" "}
               <code className="doc-inline">three</code>, <code className="doc-inline">@react-three/fiber</code> and{" "}
               <code className="doc-inline">@react-three/xr</code> — see <Link to="/docs/installation#spatial">Installation</Link>.
             </p>
@@ -45,7 +45,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
       ) : (
         <ol className="grid gap-3">
           {deps && <li>Install the dependencies:<CodeBlock className="mt-2" code={deps} /></li>}
-          <li>Make sure <code className="doc-inline">cozy.css</code> is imported (see <Link to="/docs/installation">Installation</Link>).</li>
+          <li>Make sure <code className="doc-inline">goozz.css</code> is imported (see <Link to="/docs/installation">Installation</Link>).</li>
           <li>
             Copy this into <code className="doc-inline">{mainTarget}</code>:
             <CodeBlock className="mt-2" code={sources[doc.file] ?? "// Loading…"} title={mainTarget} maxHeight={420} />
@@ -74,7 +74,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
           <h2 className="doc-h2" id="api">API</h2>
           <p className="doc-p">
             {isSpatial
-              ? "Colors read live from the active Cozy palette tokens (--cz-*), and motion stops automatically under prefers-reduced-motion."
+              ? "Colors read live from the active Goozz palette tokens (--gz-*), and motion stops automatically under prefers-reduced-motion."
               : "Everything else is passed through to the underlying element or Radix primitive."}
           </p>
           <PropsTable props={doc.props} />

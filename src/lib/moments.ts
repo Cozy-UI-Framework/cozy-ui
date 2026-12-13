@@ -1,6 +1,6 @@
 // Pure arithmetic for game moments: a manga cut-in, letters that pop in one by one, a shaking charge, a counter that
 // pops when it changes, a bump, a flash. Each takes a clock time in seconds and returns numbers, so a moment inside a
-// CozyFrame draws the same picture every time, and a live moment animates from the same formulas.
+// GoozzFrame draws the same picture every time, and a live moment animates from the same formulas.
 
 import { ease, pop, progress, pulse } from "./timeline";
 

@@ -1,8 +1,8 @@
-// The arithmetic of the kit's gallery (.cz-gallery in components.css, its Liquid Glass half in glass.css, drawn
+// The arithmetic of the kit's gallery (.gz-gallery in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/gallery.tsx on the shared pieces of game-core.tsx): the board is the shared game
-// board's rule — the one `.cz-inventory, .cz-character, .cz-gallery` says together, kept once in
-// inventory-state.ts and held here against the same selector — with the head of .cz-gallery__head (the title
-// and the found/total progress of .cz-gallery__progress on .cz-statbar's track and fill) and the tools row the
+// board's rule — the one `.gz-inventory, .gz-character, .gz-gallery` says together, kept once in
+// inventory-state.ts and held here against the same selector — with the head of .gz-gallery__head (the title
+// and the found/total progress of .gz-gallery__progress on .gz-statbar's track and fill) and the tools row the
 // gallery shows with the bag's (layoutInventoryTools). The grid of cards, its auto-filled columns of at least
 // --card, the card's own boxes, the viewer's stage and nav, the filter of the tabs and the search, and the
 // viewer's step through what is openable are here. Dependency-free: pnpm test.
@@ -12,113 +12,113 @@ import type { TextBlock } from "./paint";
 import { ITEMINFO } from "./item-info-state";
 import { INVENTORY_HEAD as GALLERY_HEAD_LOCAL, layoutInventoryTools, type InventoryToolsLayout, type InventoryToolsMeasure, type InventoryToolsSpec } from "./inventory-state";
 
-/** The lengths and numbers of .cz-gallery and its pieces, each the rule's own figure. */
+/** The lengths and numbers of .gz-gallery and its pieces, each the rule's own figure. */
 export const GALLERY = {
   /** The 2D cardSize default: the least width a column of the grid gives a card (--card). */
   card: 132,
-  /** .cz-gallery__art: width var(--art, 74%), a square. */
+  /** .gz-gallery__art: width var(--art, 74%), a square. */
   artFill: 0.74,
-  /** .cz-gallery__grid: gap var(--cz-space-3). */
+  /** .gz-gallery__grid: gap var(--gz-space-3). */
   gridGap: 12,
-  /** .cz-gallery__card: gap 4px, padding var(--cz-space-3) var(--cz-space-2) var(--cz-space-2). */
+  /** .gz-gallery__card: gap 4px, padding var(--gz-space-3) var(--gz-space-2) var(--gz-space-2). */
   cellGap: 4,
   padTop: 12,
   padX: 8,
   padBottom: 8,
-  /** .cz-gallery__card:hover — translate: 0 -3px; :active — translate: 0 2px; the solid drop its box-shadow
-     throws (0 4px 0 var(--cz-outline), 2px while it is held). */
+  /** .gz-gallery__card:hover — translate: 0 -3px; :active — translate: 0 2px; the solid drop its box-shadow
+     throws (0 4px 0 var(--gz-outline), 2px while it is held). */
   hoverLift: 3,
   pressSink: 2,
   drop: 4,
-  /** .cz-gallery__badge: right 6px top 6px, padding 1px 7px, at 11px. */
+  /** .gz-gallery__badge: right 6px top 6px, padding 1px 7px, at 11px. */
   badgeRight: 6,
   badgeTop: 6,
   badgePadX: 7,
   badgePadY: 1,
   badgeSize: 11,
-  /** .cz-gallery__progress: gap 4px, flex 1 1 180px, max-width 280px. */
+  /** .gz-gallery__progress: gap 4px, flex 1 1 180px, max-width 280px. */
   progressGap: 4,
   progressMin: 180,
   progressMax: 280,
-  /** .cz-statbar__track: height 14px. */
+  /** .gz-statbar__track: height 14px. */
   trackHeight: 14,
-  /** .cz-gallery__viewer: max-width 420px. */
+  /** .gz-gallery__viewer: max-width 420px. */
   viewerWidth: 420,
-  /** .cz-gallery__stage: 220px square; its art fills 78% of it. */
+  /** .gz-gallery__stage: 220px square; its art fills 78% of it. */
   stageSide: 220,
   stageArtFill: 0.78,
-  /** .cz-gallery__name: font-size sm on a 1.25 line. */
+  /** .gz-gallery__name: font-size sm on a 1.25 line. */
   nameLine: 1.25,
-  /** .cz-gallery__card[data-locked] .cz-gallery__art > *: brightness(0) at 28% of itself; the stage's: at 30%. */
+  /** .gz-gallery__card[data-locked] .gz-gallery__art > *: brightness(0) at 28% of itself; the stage's: at 30%. */
   lockedArtFilter: "brightness(0)",
   lockedArtAlpha: 0.28,
   lockedStageFilter: "brightness(0)",
   lockedStageAlpha: 0.3,
-  /** .cz-inventory__empty: the rule's --cz-space-4 round the muted line. */
+  /** .gz-inventory__empty: the rule's --gz-space-4 round the muted line. */
   emptyPad: 16,
 } as const;
 
 /** The shared game board, as its rule paints it in plastic — the words are inventory-state's own (the same
-   rule names all three boards); the tests hold them against `.cz-gallery` too. */
+   rule names all three boards); the tests hold them against `.gz-gallery` too. */
 export { INVENTORY_BOARD as GALLERY_BOARD, INVENTORY_GLASS as GALLERY_GLASS, INVENTORY_PADDING as GALLERY_PADDING, INVENTORY_GAP as GALLERY_GAP, INVENTORY_HEAD as GALLERY_HEAD } from "./inventory-state";
 
-/** .cz-statbar__track, as its rule paints it in plastic; the gallery's progress bar is one. */
+/** .gz-statbar__track, as its rule paints it in plastic; the gallery's progress bar is one. */
 export const GALLERY_TRACK = {
-  border: "var(--cz-border-thin) solid var(--cz-outline)",
-  background: "var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
+  border: "var(--gz-border-thin) solid var(--gz-outline)",
+  background: "var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
 } as const;
 
-/** .cz-statbar__track under Liquid Glass (glass.css). */
+/** .gz-statbar__track under Liquid Glass (glass.css). */
 export const GALLERY_TRACK_GLASS = {
-  borderColor: "color-mix(in srgb, var(--cz-outline) 30%, transparent)",
-  background: "color-mix(in srgb, var(--cz-surface-sunken) 46%, transparent)",
-  boxShadow: "var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)",
+  borderColor: "color-mix(in srgb, var(--gz-outline) 30%, transparent)",
+  background: "color-mix(in srgb, var(--gz-surface-sunken) 46%, transparent)",
+  boxShadow: "var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)",
 } as const;
 
-/** .cz-statbar__fill, as its rule paints it; the gallery fills its progress in --cz-reward. */
+/** .gz-statbar__fill, as its rule paints it; the gallery fills its progress in --gz-reward. */
 export const GALLERY_FILL = {
-  fill: "var(--cz-reward)",
-  background: "linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%), var(--fill, var(--cz-success))",
-  transition: "width var(--cz-motion-slow) var(--cz-motion-ease-bounce)",
+  fill: "var(--gz-reward)",
+  background: "linear-gradient(180deg, rgb(255 255 255 / 0.5) 0 25%, transparent 55%), var(--fill, var(--gz-success))",
+  transition: "width var(--gz-motion-slow) var(--gz-motion-ease-bounce)",
 } as const;
 
-/** .cz-gallery__card, as its rule paints it in plastic: the rarity wash fading into the surface, the light
+/** .gz-gallery__card, as its rule paints it in plastic: the rarity wash fading into the surface, the light
    along the top edge, the 4px drop of outline (2px while it is held, pressed 2px down). */
 export const GALLERY_CARD = {
-  border: "var(--cz-border-thick) solid color-mix(in srgb, var(--rarity, var(--cz-outline)) 65%, var(--cz-outline))",
-  background: "linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--cz-surface-top)) 16%, var(--cz-surface-top)), var(--cz-surface) 70%)",
-  boxShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)",
-  pressBoxShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 2px 0 var(--cz-outline)",
-  transition: "translate var(--cz-motion-fast) var(--cz-motion-ease-bounce)",
+  border: "var(--gz-border-thick) solid color-mix(in srgb, var(--rarity, var(--gz-outline)) 65%, var(--gz-outline))",
+  background: "linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 16%, var(--gz-surface-top)), var(--gz-surface) 70%)",
+  boxShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)",
+  pressBoxShadow: "inset 0 3px 0 rgb(255 255 255 / 0.4), 0 2px 0 var(--gz-outline)",
+  transition: "translate var(--gz-motion-fast) var(--gz-motion-ease-bounce)",
 } as const;
 
-/** .cz-gallery__card under Liquid Glass (glass.css), the rule for the cards that are not locked. */
+/** .gz-gallery__card under Liquid Glass (glass.css), the rule for the cards that are not locked. */
 export const GALLERY_CARD_GLASS = {
   border: "color-mix(in srgb, var(--rarity, rgb(255 255 255)) 50%, transparent)",
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--rarity, var(--cz-surface)) 12%, color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent))",
-  boxShadow: "var(--cz-glass-rim), var(--cz-glass-float)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--rarity, var(--gz-surface)) 12%, color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent))",
+  boxShadow: "var(--gz-glass-rim), var(--gz-glass-float)",
 } as const;
 
-/** .cz-gallery__card[data-locked] in plastic: the sunken face on the rule's own well (its dashed border-style
+/** .gz-gallery__card[data-locked] in plastic: the sunken face on the rule's own well (its dashed border-style
    is a DOM border, which a canvas stroke has no rule-given pattern of). Under glass the locked card keeps the
    base rules: glass.css says nothing of it. */
 export const GALLERY_CARD_LOCKED = {
-  background: "var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
+  background: "var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
 } as const;
 
-/** .cz-gallery__badge: the reward chip in the card's corner. */
+/** .gz-gallery__badge: the reward chip in the card's corner. */
 export const GALLERY_BADGE = {
-  border: "var(--cz-border-thin) solid var(--cz-outline)",
-  background: "var(--cz-reward)",
-  color: "var(--cz-reward-text)",
+  border: "var(--gz-border-thin) solid var(--gz-outline)",
+  background: "var(--gz-reward)",
+  color: "var(--gz-reward-text)",
 } as const;
 
-/** .cz-gallery__stage: the rarity's halo round the art, and the pop the rule plays on the art. */
+/** .gz-gallery__stage: the rarity's halo round the art, and the pop the rule plays on the art. */
 export const GALLERY_STAGE = {
-  background: "radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--rarity, var(--cz-reward)) 40%, transparent), transparent 68%)",
-  animation: "cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out)",
+  background: "radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--rarity, var(--gz-reward)) 40%, transparent), transparent 68%)",
+  animation: "gz-pop var(--gz-motion-slow) var(--gz-motion-ease-out)",
 } as const;
 
 /* ------------------------------------------------------------------ what the tools and the filter show */
@@ -228,7 +228,7 @@ export type GalleryHeadLayout = {
 };
 
 /**
- * Lays the head out across `width` design px, as .cz-gallery__head wraps: the title at its own size, the
+ * Lays the head out across `width` design px, as .gz-gallery__head wraps: the title at its own size, the
  * progress — its "Found n / total" line and the 14px track under it — at the row's right, from 180px and up to
  * 280px while the two share the row, all of its width under the title when they do not.
  */
@@ -291,7 +291,7 @@ export type GalleryCardMetrics = {
 };
 
 /** Lays a card of `width` design px out: the art at --art of the width, the name, the caption under it, and
-   the badge in its corner — the rows .cz-gallery__card's own grid lays (auto, auto, 1fr), top-aligned. */
+   the badge in its corner — the rows .gz-gallery__card's own grid lays (auto, auto, 1fr), top-aligned. */
 export function layoutGalleryCard(width: number, spec: GalleryCardSpec, m: GalleryCardMetrics, measure: GalleryMeasure): GalleryCardLayout {
   const inner = Math.max(0, width - 2 * m.padX);
   const side = inner * m.artFill;
@@ -322,11 +322,11 @@ export function layoutGalleryCard(width: number, spec: GalleryCardSpec, m: Galle
 
 /** The lengths the board lays itself out with, in design px: the shared rule's padding and gap, the grid's. */
 export type GalleryMetrics = {
-  /** --cz-space-4 of padding round the board's rows. */
+  /** --gz-space-4 of padding round the board's rows. */
   padding: number;
-  /** --cz-space-3, the gap of the shared board: between the head, the tools and the grid. */
+  /** --gz-space-3, the gap of the shared board: between the head, the tools and the grid. */
   gap: number;
-  /** .cz-gallery__grid's gap: var(--cz-space-3). */
+  /** .gz-gallery__grid's gap: var(--gz-space-3). */
   gridGap: number;
   /** --card: the least width a column gives a card. */
   card: number;
@@ -357,7 +357,7 @@ export type GalleryBoardLayout = {
   rows: number;
   /** What the rows take when all are shown: the rows and their gaps. */
   rowsHeight: number;
-  /** The empty message in the box `.cz-inventory__empty` stands in, when nothing stands in the grid. */
+  /** The empty message in the box `.gz-inventory__empty` stands in, when nothing stands in the grid. */
   empty: LayoutBox | null;
 };
 
@@ -408,18 +408,18 @@ export function galleryRowOf(index: number, columns: number): number {
 
 /** The lengths the viewer lays itself out with, in design px. */
 export type GalleryViewerMetrics = {
-  /** .cz-dialog's own grid gap between its rows (var(--cz-space-4), as SpatialBoardBody lays them). */
+  /** .gz-dialog's own grid gap between its rows (var(--gz-space-4), as SpatialBoardBody lays them). */
   gap: number;
-  /** .cz-gallery__stage: 220px square, its art at 78%. */
+  /** .gz-gallery__stage: 220px square, its art at 78%. */
   stage: number;
   stageArtFill: number;
-  /** .cz-button--sm of the nav: 36px tall, 12px of side padding — the lengths item-info's actions keep — and the room each keeps under itself. */
+  /** .gz-button--sm of the nav: 36px tall, 12px of side padding — the lengths item-info's actions keep — and the room each keeps under itself. */
   buttonHeight: number;
   buttonPadX: number;
   buttonMargin: number;
-  /** How wide a nav button's border is: --cz-border-thick in plastic, none under Liquid Glass (a capsule). */
+  /** How wide a nav button's border is: --gz-border-thick in plastic, none under Liquid Glass (a capsule). */
   buttonBorder: number;
-  /** .cz-gallery__vmeta: gap 8px. */
+  /** .gz-gallery__vmeta: gap 8px. */
   metaGap: number;
 };
 
@@ -436,7 +436,7 @@ export const GALLERY_VIEWER: GalleryViewerMetrics = {
 } as const;
 
 /** What the viewer shows of an entry, as the 2D DialogContent reads it. The name is the dialog board's own
-   title (.cz-gallery__vname at the kit's own heading size), which SpatialDialog says before the rows. */
+   title (.gz-gallery__vname at the kit's own heading size), which SpatialDialog says before the rows. */
 export type GalleryViewerSpec = {
   locked: boolean;
   rarityLabel: string | null;
@@ -464,7 +464,7 @@ export type GalleryViewerLayout = {
  * Lays the viewer's rows out across `width` design px (the room the dialog's rule keeps for its content, under
  * the board's own title): the stage — the rarity's halo with the art at 78% of it — then the rarity chip with
  * the caption, the description, and the nav of prev, count and next, all a dialog gap apart, everything
- * centred as .cz-gallery__viewer is.
+ * centred as .gz-gallery__viewer is.
  */
 export function layoutGalleryViewer(width: number, spec: GalleryViewerSpec, m: GalleryViewerMetrics, measure: GalleryMeasure): GalleryViewerLayout {
   let y = 0;
@@ -477,7 +477,7 @@ export function layoutGalleryViewer(width: number, spec: GalleryViewerSpec, m: G
   const stage: LayoutBox = { x: (width - stageSide) / 2, y: place(stageSide), width: stageSide, height: stageSide };
   const stageArt = { x: stage.x + stage.width * (1 - m.stageArtFill) / 2, y: stage.y + stage.height * (1 - m.stageArtFill) / 2, width: stage.width * m.stageArtFill, height: stage.height * m.stageArtFill };
   const rarityBlock = spec.rarityLabel ? measure(spec.rarityLabel, "meta") : null;
-  // The caption is the meta row's own text (.cz-gallery__vmeta: size-sm); the chip within it has its own size.
+  // The caption is the meta row's own text (.gz-gallery__vmeta: size-sm); the chip within it has its own size.
   const captionBlock = spec.caption ? measure(spec.caption, "small") : null;
   const metaHeight = Math.max(rarityBlock ? ITEMINFO.rarityHeight : 0, captionBlock?.height ?? 0);
   let rarity: LayoutBox | null = null;
@@ -494,7 +494,7 @@ export function layoutGalleryViewer(width: number, spec: GalleryViewerSpec, m: G
   }
   const descBlock = spec.description ? measure(spec.description, "small", width) : null;
   const description: LayoutBox | null = descBlock ? { x: 0, y: place(descBlock.height), width, height: descBlock.height } : null;
-  // The nav: the kit's small outline buttons, the count between them in the row's own size (.cz-gallery__count:
+  // The nav: the kit's small outline buttons, the count between them in the row's own size (.gz-gallery__count:
   // size-sm). Each button stands in the row as its margin box — the button, and the room the rule keeps under it.
   const prevLabelWidth = measure("‹ Prev", "button").width;
   const nextLabelWidth = measure("Next ›", "button").width;

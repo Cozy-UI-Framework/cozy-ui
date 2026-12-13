@@ -3,20 +3,20 @@ import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva("cz-badge", {
+const badgeVariants = cva("gz-badge", {
   variants: {
     variant: {
       default: "",
-      reward: "cz-badge--reward",
-      primary: "cz-badge--primary",
-      secondary: "cz-badge--secondary",
-      success: "cz-badge--success",
-      info: "cz-badge--info",
-      accent: "cz-badge--accent",
-      destructive: "cz-badge--destructive",
-      outline: "cz-badge--outline",
+      reward: "gz-badge--reward",
+      primary: "gz-badge--primary",
+      secondary: "gz-badge--secondary",
+      success: "gz-badge--success",
+      info: "gz-badge--info",
+      accent: "gz-badge--accent",
+      destructive: "gz-badge--destructive",
+      outline: "gz-badge--outline",
     },
-    bounce: { true: "cz-badge--bounce", false: "" },
+    bounce: { true: "gz-badge--bounce", false: "" },
   },
   defaultVariants: { variant: "default", bounce: false },
 });

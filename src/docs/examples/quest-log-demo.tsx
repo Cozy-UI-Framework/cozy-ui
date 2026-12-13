@@ -33,7 +33,7 @@ export default function QuestLogDemo() {
         <Button size="sm" variant="secondary" onClick={advance}>Work on Planting season</Button>
         <Button size="sm" variant="outline" onClick={() => setQuests(makeQuests())}>Reset</Button>
       </div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Select a quest, track it, claim the finished one."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Select a quest, track it, claim the finished one."}</p>
     </div>
   );
 }

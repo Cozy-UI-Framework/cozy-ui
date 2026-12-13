@@ -9,7 +9,7 @@
 
 /* Tailwind utilities for the palette roles: bg-surface, text-text-muted, border-outline, … */
 @theme inline {
-  --font-sans: var(--cz-font-family);
+  --font-sans: var(--gz-font-family);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,37 +28,37 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: var(--cz-radius-sm);
-  --radius-md: var(--cz-radius-md);
-  --radius-lg: var(--cz-radius-lg);
-  --radius-xl: var(--cz-radius-xl);
+  --radius-sm: var(--gz-radius-sm);
+  --radius-md: var(--gz-radius-md);
+  --radius-lg: var(--gz-radius-lg);
+  --radius-xl: var(--gz-radius-xl);
 
-  --color-page: var(--cz-page);
-  --color-surface: var(--cz-surface);
-  --color-surface-sunken: var(--cz-surface-sunken);
-  --color-text: var(--cz-text);
-  --color-text-muted: var(--cz-text-muted);
-  --color-outline: var(--cz-outline);
-  --color-outline-soft: var(--cz-outline-soft);
-  --color-reward: var(--cz-reward);
-  --color-success: var(--cz-success);
-  --color-danger: var(--cz-danger);
-  --color-info: var(--cz-info);
+  --color-page: var(--gz-page);
+  --color-surface: var(--gz-surface);
+  --color-surface-sunken: var(--gz-surface-sunken);
+  --color-text: var(--gz-text);
+  --color-text-muted: var(--gz-text-muted);
+  --color-outline: var(--gz-outline);
+  --color-outline-soft: var(--gz-outline-soft);
+  --color-reward: var(--gz-reward);
+  --color-success: var(--gz-success);
+  --color-danger: var(--gz-danger);
+  --color-info: var(--gz-info);
 }
 
 @layer base {
-  *, *::before, *::after { box-sizing: border-box; border-color: var(--cz-outline); }
+  *, *::before, *::after { box-sizing: border-box; border-color: var(--gz-outline); }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--cz-page);
-    color: var(--cz-text);
-    font-family: var(--cz-font-family);
-    font-weight: var(--cz-font-weight-regular);
-    font-size: var(--cz-font-size-md);
-    line-height: var(--cz-font-line-height);
+    background: var(--gz-page);
+    color: var(--gz-text);
+    font-family: var(--gz-font-family);
+    font-weight: var(--gz-font-weight-regular);
+    font-size: var(--gz-font-size-md);
+    line-height: var(--gz-font-line-height);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  :focus-visible { outline: 3px solid var(--cz-ring); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
 }

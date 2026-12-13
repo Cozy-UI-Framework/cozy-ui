@@ -21,10 +21,10 @@ export default function Demo() {
       <div><GrowthTimer variant="chip" label="Rice" {...t} speedUp={speedUp} wallet={{ gem: gems }} onSpeedUp={finish} /></div>
       <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" onClick={() => { setT(span()); setLog(""); }}>Plant again (20 s)</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]">Gems: {gems}</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">Gems: {gems}</span>
         <Button size="sm" variant="secondary" onClick={() => setGems((g) => g + 5)}>Find 5 gems</Button>
       </div>
-      <p className="m-0 text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "One end time drives all three. Speed up costs 2 gems."}</p>
+      <p className="m-0 text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "One end time drives all three. Speed up costs 2 gems."}</p>
     </div>
   );
 }

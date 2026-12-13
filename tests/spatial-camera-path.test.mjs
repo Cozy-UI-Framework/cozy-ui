@@ -1,4 +1,4 @@
-// The keyed camera of Cozy Spatial held against its foundation, its page and its demo: the component assigns the camera
+// The keyed camera of Goozz Spatial held against its foundation, its page and its demo: the component assigns the camera
 // from the pure arithmetic of camera-state and draws nothing, every prop has a row on the page, and the grove demo keeps
 // its camera at least 0.6 metres from every tree on the way between its keys. The page and the demo are read as text,
 // as the other Spatial tests read theirs, so this file stays dependency-free.

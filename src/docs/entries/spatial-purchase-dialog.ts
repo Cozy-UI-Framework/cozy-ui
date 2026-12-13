@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-purchase-dialog",
   section: "Game kit",
   order: 92,
-  short: "3D Cozy purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
+  short: "3D Goozz purchase dialog: the confirm step of a purchase, with a quantity stepper, the total, the balance before and after, and what is missing.",
   card: {
     what: "The kit's purchase dialog in depth: the item, a stepper that a held press repeats, the total as price tags, the balances, and Buy.",
     props: "item, wallet, maxQuantity, onConfirm, onGetMore, status",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy purchase dialog, the .cz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.",
+    "3D Goozz purchase dialog, the .gz-purchase of the kit on the kit's dialog: the confirm step of any purchase. It shows the item and its rarity, a quantity stepper (a press adds one, a held press adds ten and repeats), the total as price tags, the balance before and after for each currency, and what is missing with a Get more button. Buy is off while the wallet falls short. onConfirm may return a Promise: the dialog shows a busy state, then a success view, or the error with a retry. It charges nothing: your game does that in onConfirm.",
   examples: [
     {
       id: "spatial-purchase-dialog-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/cozy-ui/spatial"
+import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialog } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>
@@ -57,7 +57,7 @@ import { SpatialA11yMirror, SpatialButton, SpatialProvider, SpatialPurchaseDialo
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass." },
   ],
   notes: [
-    "Built from the numbers of the 2D `.cz-purchase`: the item, the icon, the total, the balances, the need box, the error, the success pop and the stepper's glyph, all held in `purchase-dialog-state.ts` and the stylesheet by the test.",
+    "Built from the numbers of the 2D `.gz-purchase`: the item, the icon, the total, the balances, the need box, the error, the success pop and the stepper's glyph, all held in `purchase-dialog-state.ts` and the stylesheet by the test.",
     "The stepper's hold: a press that lasts past 500 ms adds ten and repeats every 120 ms while it is held (the 2D long press adds ten once). The mirror and the pointer both press it.",
     "Each stepper button, Buy, Cancel and Get more is a control on the mirror, named as the 2D button is; the quantity is read as the stepper's own text.",
     "Not carried yet: `renderDetails` (a 3D piece lays out its own rows, and cannot measure a node the app gives), `rarities` (the kit's rarity colours: the item's rarity is shown as its word), the rarity gradient of the item and the icon's frame (the faces are the flat tones of the kit), Shift+click for ten (a 3D press has no modifier keys here), and the 2D description as a node (it is the string the dialog shows).",

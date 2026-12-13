@@ -1,4 +1,4 @@
-// The kit's character portrait (portrait-state.ts, character-state.ts) held against its rules (.cz-portrait* in
+// The kit's character portrait (portrait-state.ts, character-state.ts) held against its rules (.gz-portrait* in
 // components.css and glass.css) and the 2D component (src/components/ui/character-portrait.tsx). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -12,25 +12,25 @@ const portrait = source("../src/components/ui/character-portrait.tsx");
 const component = source("../src/spatial/components/spatial-character-portrait.tsx");
 
 test("the portrait's class table is the sheet's own declarations, each one whole", () => {
-  assert.equal(PORTRAIT_KIT, "cz-portrait");
+  assert.equal(PORTRAIT_KIT, "gz-portrait");
   for (const [name, declarations] of Object.entries(PORTRAIT_CLASSES)) {
     plastic.declares(`.${name}`, ...declarations.split(";").map((d) => d.trim()));
   }
-  assert.equal(PORTRAIT_CLASSES["cz-portrait__skin"], "fill: var(--portrait-skin); stroke: var(--cz-outline)");
+  assert.equal(PORTRAIT_CLASSES["gz-portrait__skin"], "fill: var(--portrait-skin); stroke: var(--gz-outline)");
   assert.equal(Object.keys(PORTRAIT_CLASSES).length, 12, "every class the 2D svg draws with");
   assert.deepEqual(portraitVars({ skin: "#abc" }), { "--portrait-skin": "#abc" });
   assert.deepEqual(portraitVars({}), {}, "a portrait with no colours of its own sets none");
 });
 
 test("the lengths and words are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-portrait", "display: inline-block", "aspect-ratio: 1");
-  plastic.declares(".cz-portrait", "--portrait-skin: color-mix(in oklab, var(--cz-reward) 40%, white)");
-  plastic.declares(".cz-portrait--framed", "padding: 6%", "border-radius: 50%", "background: var(--cz-surface)", "box-shadow: 0 calc(var(--cz-depth-lift) * 1.5) 0 var(--cz-primary-wall)");
+  plastic.declares(".gz-portrait", "display: inline-block", "aspect-ratio: 1");
+  plastic.declares(".gz-portrait", "--portrait-skin: color-mix(in oklab, var(--gz-reward) 40%, white)");
+  plastic.declares(".gz-portrait--framed", "padding: 6%", "border-radius: 50%", "background: var(--gz-surface)", "box-shadow: 0 calc(var(--gz-depth-lift) * 1.5) 0 var(--gz-primary-wall)");
   assert.equal(PORTRAIT_SIDE, 96);
   assert.deepEqual([PORTRAIT_FRAMED.padShare, PORTRAIT_FRAMED.borderFactor], [0.06, 1.5]);
-  assert.equal(CHARACTER_PORTRAIT.boxShadow, "0 4px 0 var(--cz-outline)");
+  assert.equal(CHARACTER_PORTRAIT.boxShadow, "0 4px 0 var(--gz-outline)");
   assert.equal(GLASS_FLOAT, "0 8px 22px -8px rgb(0 0 0 / 0.28), 0 2px 5px rgb(0 0 0 / 0.08)");
-  assert.ok(CHARACTER_PORTRAIT_GLASS.boxShadow.includes("var(--cz-glass-rim)"));
+  assert.ok(CHARACTER_PORTRAIT_GLASS.boxShadow.includes("var(--gz-glass-rim)"));
 });
 
 test("the 2D portrait's own lines this file reads", () => {
@@ -38,7 +38,7 @@ test("the 2D portrait's own lines this file reads", () => {
     "export function CharacterPortrait({",
     "  const dim = typeof size === \"number\" ? `${size}px` : size;",
     "      <svg viewBox=\"0 0 200 200\" width=\"100%\" height=\"100%\" aria-hidden=\"true\" focusable=\"false\">",
-    "        <circle cx={100} cy={110} r={82} className=\"cz-portrait__skin\" strokeWidth={7} />",
+    "        <circle cx={100} cy={110} r={82} className=\"gz-portrait__skin\" strokeWidth={7} />",
   ]) {
     assert.ok(portrait.includes(line), `the 2D source has no line: ${line}`);
   }

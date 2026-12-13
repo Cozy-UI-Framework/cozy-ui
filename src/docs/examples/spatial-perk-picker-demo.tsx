@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Gem, Hoe, Lantern } from "@/docs/art/game";
 import { SpatialPerkPicker, type SpatialPerk } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
 /** The board's width and its height, in design px: a row of three cards and the foot, as the rule stacks them. */
@@ -12,11 +12,11 @@ const STAND: [number, number, number] = [0, CAMERA.height, 0.01];
 const FRAME = fitStage(WIDTH, HEIGHT, { centre: STAND, distance: CAMERA.distance });
 
 const RARITIES = {
-  common: { label: "Common", color: "var(--cz-rarity-common)" },
-  uncommon: { label: "Uncommon", color: "var(--cz-rarity-uncommon)" },
-  rare: { label: "Rare", color: "var(--cz-rarity-rare)" },
-  epic: { label: "Epic", color: "var(--cz-rarity-epic)" },
-  legendary: { label: "Legendary", color: "var(--cz-rarity-legendary)" },
+  common: { label: "Common", color: "var(--gz-rarity-common)" },
+  uncommon: { label: "Uncommon", color: "var(--gz-rarity-uncommon)" },
+  rare: { label: "Rare", color: "var(--gz-rarity-rare)" },
+  epic: { label: "Epic", color: "var(--gz-rarity-epic)" },
+  legendary: { label: "Legendary", color: "var(--gz-rarity-legendary)" },
 };
 
 const OFFERS: SpatialPerk<null>[] = [
@@ -39,7 +39,7 @@ export default function SpatialPerkPickerDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialPerkPicker
         id="demo-perks"
         title="Pick a perk"

@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-dialogue-box",
   section: "Game kit",
   order: 71,
-  short: "3D Cozy conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
+  short: "3D Goozz conversation box: a line typed out at a time beside a speaker's portrait, with numbered choices or a Next control under it.",
   card: {
     what: "The NPC conversation box in depth: a typed line, a speaker's plate and portrait, and numbered choices.",
     props: "line, speed, onAdvance, onChoose, onSkip, size, keys",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.8], fov: 38 }}>

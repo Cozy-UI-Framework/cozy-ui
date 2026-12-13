@@ -33,7 +33,7 @@ test("the layer stands at the view-anchored distance and sizes its frame from th
   assert.match(body, /distance = SPATIAL_LAYER_DISTANCE/);
   assert.match(body, /const unit = px\(1\) \* scale;/, "one design px is the theme's px, times the layer's scale");
   assert.match(body, /\(2 \* distance\) \/ projection\[0\] \/ unit/, "the frame width is the view's width at that distance");
-  assert.match(body, /setFrame\(\{ width, height, u: width \/ 100, unit \}\)/, "--cz-moment-u is 1% of the view's width");
+  assert.match(body, /setFrame\(\{ width, height, u: width \/ 100, unit \}\)/, "--gz-moment-u is 1% of the view's width");
 });
 
 test("the layer is put down in the world once in a WebXR session, as a view-anchored layer is", () => {

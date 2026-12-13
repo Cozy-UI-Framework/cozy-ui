@@ -1,5 +1,5 @@
 // Where a floating layer stands between closed and open. Pure state, as control-state.ts: the 2D overlays are
-// on stage while they animate in and out (Radix data-state="open" | "closed"), and so is a Cozy Spatial layer.
+// on stage while they animate in and out (Radix data-state="open" | "closed"), and so is a Goozz Spatial layer.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 
 /** "enter" and "exit" are the two animations the kit plays on a layer as it opens and closes. */

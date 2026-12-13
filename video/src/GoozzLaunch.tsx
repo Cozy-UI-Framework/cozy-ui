@@ -1,10 +1,10 @@
-import "../../public/r/cozy.css";
+import "../../public/r/goozz.css";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { cursorAt, fold, sinceClick, type Way } from "./kit";
 
-/* Cozy UI launch video: 1920x1080, 30 fps, ~37 s. Every component is the real kit
-   CSS (cz-* classes from public/r/cozy.css); states and motion are driven by the
+/* Goozz UI launch video: 1920x1080, 30 fps, ~37 s. Every component is the real kit
+   CSS (gz-* classes from public/r/goozz.css); states and motion are driven by the
    frame number so the render is deterministic. */
 
 const S = { intro: 0, buttons: 90, palettes: 270, glass: 450, calendar: 600, menu: 750, end: 930 };
@@ -15,9 +15,9 @@ function useFonts() {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     const faces = [
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-Regular.woff2")})`, { weight: "400" }),
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraLight.woff2")})`, { weight: "200" }),
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraBold.woff2")})`, { weight: "800" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-Regular.woff2")})`, { weight: "400" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraLight.woff2")})`, { weight: "200" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraBold.woff2")})`, { weight: "800" }),
     ];
     Promise.all(faces.map((f) => f.load())).then((loaded) => { loaded.forEach((f) => document.fonts.add(f)); continueRender(handle); });
   }, [handle]);
@@ -34,8 +34,8 @@ function Caption({ title, sub, f }: { title: ReactNode; sub: string; f: number }
   const t = spring({ frame: f, fps, config: { damping: 16 } });
   return (
     <div style={{ position: "absolute", left: 120, top: 150, width: 760, opacity: t, translate: `0 ${(1 - t) * 30}px` }}>
-      <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.02em", color: "var(--cz-text)" }}>{title}</div>
-      <div style={{ marginTop: 22, fontSize: 34, lineHeight: 1.3, color: "var(--cz-text-muted)" }}>{sub}</div>
+      <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.02em", color: "var(--gz-text)" }}>{title}</div>
+      <div style={{ marginTop: 22, fontSize: 34, lineHeight: 1.3, color: "var(--gz-text-muted)" }}>{sub}</div>
     </div>
   );
 }
@@ -52,7 +52,7 @@ const Coin = ({ size = 40 }: { size?: number }) => (
 function SceneFade({ f, len, children, palette, material }: { f: number; len: number; children: ReactNode; palette?: string; material?: string }) {
   const o = interpolate(f, [0, 10, len - 8, len], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill className="cz-glass-backdrop" data-palette={palette} data-material={material} style={{ opacity: o, fontFamily: "\"Cozy Paper\", sans-serif", color: "var(--cz-text)" }}>
+    <AbsoluteFill className="gz-glass-backdrop" data-palette={palette} data-material={material} style={{ opacity: o, fontFamily: "\"Goozz Paper\", sans-serif", color: "var(--gz-text)" }}>
       {children}
     </AbsoluteFill>
   );
@@ -108,7 +108,7 @@ function Intro() {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const logo = spring({ frame: f - 4, fps, config: { damping: 9, mass: 0.8 } });
-  const words = ["Cozy", "components", "you", "can", "press."];
+  const words = ["Goozz", "components", "you", "can", "press."];
   return (
     <SceneFade f={f} len={90}>
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 36 }}>
@@ -119,7 +119,7 @@ function Intro() {
             return <span key={w} style={{ opacity: t, translate: `0 ${(1 - t) * 40}px`, fontWeight: i === 4 ? 800 : 200 }}>{w}</span>;
           })}
         </div>
-        <div style={{ fontSize: 34, color: "var(--cz-text-muted)", opacity: interpolate(f, [40, 55], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>Chunky 3D React components for shadcn/ui</div>
+        <div style={{ fontSize: 34, color: "var(--gz-text-muted)", opacity: interpolate(f, [40, 55], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>Chunky 3D React components for shadcn/ui</div>
       </AbsoluteFill>
     </SceneFade>
   );
@@ -143,23 +143,23 @@ function Buttons() {
   const cur = [...toasts].reverse().find((t) => local >= t.at + 3);
   const tIn = cur ? spring({ frame: local - cur.at - 3, fps, config: { damping: 11 } }) : 0;
   const btn = (cls: string, label: string, left: number, width: number, cx: number, clickAt: number) => (
-    <button className={`cz-button cz-button--lg ${cls}`} data-force={hoverState(f, cx, 616, width * 2, 112, [S.buttons + clickAt])} style={{ position: "absolute", left, top: 0, width, fontFamily: "inherit" }}>{label}</button>
+    <button className={`gz-button gz-button--lg ${cls}`} data-force={hoverState(f, cx, 616, width * 2, 112, [S.buttons + clickAt])} style={{ position: "absolute", left, top: 0, width, fontFamily: "inherit" }}>{label}</button>
   );
   return (
     <SceneFade f={local} len={180}>
       <Caption f={local} title="Buttons you can press." sub="Hover lifts. A press squashes the block into its own wall." />
       <Zoom x={560} y={560} z={2}>
         <div style={{ position: "relative", width: 540, height: 70 }}>
-          {btn("cz-button--reward", "Harvest", 0, 190, 750, 40)}
-          {btn("cz-button--primary", "Plant", 220, 150, 1150, 85)}
-          {btn("cz-button--outline", "Sell", 400, 130, 1490, 125)}
+          {btn("gz-button--reward", "Harvest", 0, 190, 750, 40)}
+          {btn("gz-button--primary", "Plant", 220, 150, 1150, 85)}
+          {btn("gz-button--outline", "Sell", 400, 130, 1490, 125)}
         </div>
       </Zoom>
       {cur && (
         <Zoom x={1180} y={140} z={1.8} style={{ opacity: tIn, translate: `0 ${(1 - tIn) * -30}px` }}>
-          <div key={cur.at} className="cz-toast cz-toast--success" style={{ position: "relative", width: 300, display: "flex", gap: 12, alignItems: "center", padding: "12px 16px", animation: "none" }}>
+          <div key={cur.at} className="gz-toast gz-toast--success" style={{ position: "relative", width: 300, display: "flex", gap: 12, alignItems: "center", padding: "12px 16px", animation: "none" }}>
             <Coin size={34} />
-            <div><div style={{ fontSize: 17 }}>{cur.title}</div><div style={{ fontSize: 14, color: "var(--cz-text-muted)" }}>{cur.desc}</div></div>
+            <div><div style={{ fontSize: 17 }}>{cur.title}</div><div style={{ fontSize: 14, color: "var(--gz-text-muted)" }}>{cur.desc}</div></div>
           </div>
         </Zoom>
       )}
@@ -171,20 +171,20 @@ function RiceCard({ f, pressAt }: { f: number; pressAt?: number }) {
   const harvest = pressAt !== undefined ? hoverState(f, 1168, 766, 280, 104, [pressAt]) : undefined;
   return (
     <Zoom x={980} y={250} z={2}>
-      <div className="cz-card" style={{ position: "relative", width: 340, height: 300, padding: 0, animation: "none" }}>
+      <div className="gz-card" style={{ position: "relative", width: 340, height: 300, padding: 0, animation: "none" }}>
         <div style={{ position: "absolute", left: 24, top: 20, display: "flex", alignItems: "center", gap: 10, fontSize: 22 }}><Coin size={30} />Rice field</div>
-        <div style={{ position: "absolute", left: 24, top: 62, fontSize: 15, color: "var(--cz-text-muted)" }}>Ready in 2 minutes</div>
-        <div className="cz-progress cz-progress--success" style={{ position: "absolute", left: 24, top: 96, width: 292 }}>
-          <div className="cz-progress__fill" style={{ transform: "translateX(-30%)" }} />
+        <div style={{ position: "absolute", left: 24, top: 62, fontSize: 15, color: "var(--gz-text-muted)" }}>Ready in 2 minutes</div>
+        <div className="gz-progress gz-progress--success" style={{ position: "absolute", left: 24, top: 96, width: 292 }}>
+          <div className="gz-progress__fill" style={{ transform: "translateX(-30%)" }} />
         </div>
         <div style={{ position: "absolute", left: 24, top: 138, display: "flex", gap: 8 }}>
-          <span className="cz-badge cz-badge--primary">Lv 4</span><span className="cz-badge">+14</span><span className="cz-badge cz-badge--info">Rain</span>
+          <span className="gz-badge gz-badge--primary">Lv 4</span><span className="gz-badge">+14</span><span className="gz-badge gz-badge--info">Rain</span>
         </div>
         <div style={{ position: "absolute", left: 24, top: 184, display: "flex", alignItems: "center", gap: 12, fontSize: 16 }}>
-          <span className="cz-switch" data-state="checked" style={{ display: "inline-flex" }}><span className="cz-switch__thumb" style={{ animation: "none" }} /></span>Auto-harvest
+          <span className="gz-switch" data-state="checked" style={{ display: "inline-flex" }}><span className="gz-switch__thumb" style={{ animation: "none" }} /></span>Auto-harvest
         </div>
-        <button className="cz-button cz-button--reward" data-force={harvest} style={{ position: "absolute", left: 24, top: 232, width: 140, fontFamily: "inherit" }}>Harvest</button>
-        <button className="cz-button cz-button--primary" style={{ position: "absolute", left: 180, top: 232, width: 110, fontFamily: "inherit" }}>Sell</button>
+        <button className="gz-button gz-button--reward" data-force={harvest} style={{ position: "absolute", left: 24, top: 232, width: 140, fontFamily: "inherit" }}>Harvest</button>
+        <button className="gz-button gz-button--primary" style={{ position: "absolute", left: 180, top: 232, width: 110, fontFamily: "inherit" }}>Sell</button>
       </div>
     </Zoom>
   );
@@ -201,9 +201,9 @@ function Palettes() {
       <Zoom x={120} y={460} z={1.4}>
         <div style={{ position: "relative", width: 230, height: 320 }}>
           {PALETTES.map(([id, label, sw], i) => (
-            <button key={id} className="cz-button cz-button--outline" data-force={pressed(local, clicks[i - 1] ?? -99) ? "active" : undefined}
-              style={{ position: "absolute", left: 0, top: i * 62, width: 210, justifyContent: "flex-start", fontFamily: "inherit", outline: i === idx ? "3px solid var(--cz-ring)" : undefined, outlineOffset: 3 }}>
-              <span style={{ width: 22, height: 22, borderRadius: 99, background: sw, border: "2px solid var(--cz-outline)" }} />{label}
+            <button key={id} className="gz-button gz-button--outline" data-force={pressed(local, clicks[i - 1] ?? -99) ? "active" : undefined}
+              style={{ position: "absolute", left: 0, top: i * 62, width: 210, justifyContent: "flex-start", fontFamily: "inherit", outline: i === idx ? "3px solid var(--gz-ring)" : undefined, outlineOffset: 3 }}>
+              <span style={{ width: 22, height: 22, borderRadius: 99, background: sw, border: "2px solid var(--gz-outline)" }} />{label}
             </button>
           ))}
         </div>
@@ -220,9 +220,9 @@ function Glass() {
     <SceneFade f={local} len={150} palette="village" material={on ? "glass" : undefined}>
       <Caption f={local} title={<>New: Liquid&nbsp;Glass.</>} sub="One attribute turns every component into clear, floating glass." />
       <Zoom x={120} y={470} z={1.6}>
-        <div className="cz-toggle-group" style={{ display: "inline-flex" }}>
-          <span className="cz-toggle" data-state={on ? "off" : "on"} style={{ width: 130, justifyContent: "center" }}>Plastic</span>
-          <span className="cz-toggle" data-state={on ? "on" : "off"} style={{ width: 130, justifyContent: "center" }}>Glass</span>
+        <div className="gz-toggle-group" style={{ display: "inline-flex" }}>
+          <span className="gz-toggle" data-state={on ? "off" : "on"} style={{ width: 130, justifyContent: "center" }}>Plastic</span>
+          <span className="gz-toggle" data-state={on ? "on" : "off"} style={{ width: 130, justifyContent: "center" }}>Glass</span>
         </div>
       </Zoom>
       <RiceCard f={local + S.glass} pressAt={S.glass + 95} />
@@ -241,22 +241,22 @@ function CalendarScene() {
     <SceneFade f={local} len={150}>
       <Caption f={local} title="Calendar." sub="One day or a range, marked days, full keyboard support. No date library." />
       <Zoom x={1000} y={170} z={1.7}>
-        <div className="cz-calendar">
-          <div className="cz-calendar__head">
-            <span className="cz-calendar__nav" style={{ rotate: "180deg" }}>›</span>
-            <div className="cz-calendar__title">December 2026</div>
-            <span className="cz-calendar__nav">›</span>
+        <div className="gz-calendar">
+          <div className="gz-calendar__head">
+            <span className="gz-calendar__nav" style={{ rotate: "180deg" }}>›</span>
+            <div className="gz-calendar__title">December 2026</div>
+            <span className="gz-calendar__nav">›</span>
           </div>
-          <div className="cz-calendar__grid">
-            <div className="cz-calendar__row">{wd.map((w) => <div key={w} className="cz-calendar__weekday">{w}</div>)}</div>
+          <div className="gz-calendar__grid">
+            <div className="gz-calendar__row">{wd.map((w) => <div key={w} className="gz-calendar__weekday">{w}</div>)}</div>
             {Array.from({ length: 6 }, (_, r) => (
-              <div key={r} className="cz-calendar__row">
+              <div key={r} className="gz-calendar__row">
                 {days.slice(r * 7, r * 7 + 7).map((d) => {
                   const dec = d.getMonth() === 11, n = d.getDate();
                   const isFrom = dec && n === from, isTo = dec && n === to;
                   return (
-                    <div key={+d} className="cz-calendar__cell" data-in-range={inRange(d) || undefined} data-range-start={(isFrom && !!to) || undefined} data-range-end={isTo || undefined}>
-                      <span className="cz-calendar__day" data-outside={!dec || undefined} data-today={dec && n === 6 || undefined} data-marked={dec && n % 5 === 0 || undefined}
+                    <div key={+d} className="gz-calendar__cell" data-in-range={inRange(d) || undefined} data-range-start={(isFrom && !!to) || undefined} data-range-end={isTo || undefined}>
+                      <span className="gz-calendar__day" data-outside={!dec || undefined} data-today={dec && n === 6 || undefined} data-marked={dec && n % 5 === 0 || undefined}
                         data-selected={((isFrom) || (isTo && local >= 88)) || undefined} style={{ animation: "none" }}>{n}</span>
                     </div>
                   );
@@ -285,17 +285,17 @@ function MenuScene() {
       <Caption f={local} title="Menus that search." sub="Type “da lat”, get Đà Lạt. Case and accents don't matter." />
       <Zoom x={1000} y={250} z={2}>
         <div style={{ position: "relative", width: 300 }}>
-          <button className="cz-button cz-button--outline" data-force={pressed(local, 24) ? "active" : undefined} style={{ width: 300, fontFamily: "inherit" }}>Market town: {chosen}</button>
+          <button className="gz-button gz-button--outline" data-force={pressed(local, 24) ? "active" : undefined} style={{ width: 300, fontFamily: "inherit" }}>Market town: {chosen}</button>
           {open && (
-            <div className="cz-menu" style={{ position: "absolute", left: 0, top: 62, width: 300, scale: 0.9 + 0.1 * m, opacity: m, transformOrigin: "top center", animation: "none" }}>
-              <div className="cz-menu__search-wrap">
-                <div className="cz-menu__search" style={{ borderColor: "var(--cz-primary)", color: "var(--cz-text)" }}>
+            <div className="gz-menu" style={{ position: "absolute", left: 0, top: 62, width: 300, scale: 0.9 + 0.1 * m, opacity: m, transformOrigin: "top center", animation: "none" }}>
+              <div className="gz-menu__search-wrap">
+                <div className="gz-menu__search" style={{ borderColor: "var(--gz-primary)", color: "var(--gz-text)" }}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /></svg>
-                  <span style={{ flex: 1, fontSize: 14 }}>{typed || <span style={{ color: "var(--cz-text-muted)" }}>Search towns…</span>}<span style={{ opacity: caret ? 1 : 0 }}>|</span></span>
+                  <span style={{ flex: 1, fontSize: 14 }}>{typed || <span style={{ color: "var(--gz-text-muted)" }}>Search towns…</span>}<span style={{ opacity: caret ? 1 : 0 }}>|</span></span>
                 </div>
               </div>
               {list.map((t, i) => (
-                <div key={t} className="cz-menu__item" data-highlighted={(i === 0 && local >= 98) || undefined} style={{ animation: "none" }}>{t}</div>
+                <div key={t} className="gz-menu__item" data-highlighted={(i === 0 && local >= 98) || undefined} style={{ animation: "none" }}>{t}</div>
               ))}
             </div>
           )}
@@ -316,14 +316,14 @@ function End() {
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 34 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 28, scale: a }}>
           <img src={staticFile("logo.svg")} width={150} height={150} />
-          <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: "-0.02em" }}>cozy <span style={{ color: "var(--cz-primary)", fontWeight: 400 }}>ui</span></div>
+          <div style={{ fontSize: 120, fontWeight: 800, letterSpacing: "-0.02em" }}>goozz <span style={{ color: "var(--gz-primary)", fontWeight: 400 }}>ui</span></div>
         </div>
-        <div style={{ opacity: b, translate: `0 ${(1 - b) * 24}px`, padding: "20px 34px", borderRadius: 22, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 44, border: "4px solid var(--cz-outline)", boxShadow: "0 8px 0 var(--cz-outline)" }}>
-          <span style={{ color: "#E2A93A" }}>npm</span> i @0xtrou/cozy-ui
+        <div style={{ opacity: b, translate: `0 ${(1 - b) * 24}px`, padding: "20px 34px", borderRadius: 22, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 44, border: "4px solid var(--gz-outline)", boxShadow: "0 8px 0 var(--gz-outline)" }}>
+          <span style={{ color: "#E2A93A" }}>npm</span> i @0xtrou/goozz-ui
         </div>
-        <div style={{ opacity: c, fontSize: 40, color: "var(--cz-text)" }}>framework.solo.engineer/cozy-ui</div>
-        <div style={{ opacity: c, fontSize: 30, color: "var(--cz-text-muted)" }}>MIT · 30 components · shadcn/ui · Liquid Glass</div>
-        <div className="cz-button cz-button--reward cz-button--lg" data-force={local >= 70 && local < 77 ? "active" : undefined} style={{ opacity: spring({ frame: local - 44, fps, config: { damping: 12 } }), scale: 0.8 + 0.2 * spring({ frame: local - 44, fps, config: { damping: 10 } }), zoom: 1.5, marginTop: 6, fontFamily: "inherit" }}>
+        <div style={{ opacity: c, fontSize: 40, color: "var(--gz-text)" }}>framework.solo.engineer/goozz-ui</div>
+        <div style={{ opacity: c, fontSize: 30, color: "var(--gz-text-muted)" }}>MIT · 30 components · shadcn/ui · Liquid Glass</div>
+        <div className="gz-button gz-button--reward gz-button--lg" data-force={local >= 70 && local < 77 ? "active" : undefined} style={{ opacity: spring({ frame: local - 44, fps, config: { damping: 12 } }), scale: 0.8 + 0.2 * spring({ frame: local - 44, fps, config: { damping: 10 } }), zoom: 1.5, marginTop: 6, fontFamily: "inherit" }}>
           Customize it for your brand · DM @_solo_engineer on X
         </div>
       </AbsoluteFill>
@@ -345,7 +345,7 @@ const CUES: [number, string, number][] = [
   [S.end + 2, "chime.wav", 0.8], [S.end + 70, "click.wav", 0.9], [S.end + 72, "coin.wav", 0.6],
 ];
 
-export function CozyLaunch() {
+export function GoozzLaunch() {
   useFonts();
   return (
     <AbsoluteFill style={{ background: "#F3E7C9" }}>

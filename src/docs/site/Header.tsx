@@ -46,11 +46,11 @@ export function Header({ onSearch, menuOpen, onMenu }: {
         <Button size="icon-sm" variant="ghost" className="site-menu-btn" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={onMenu}>
           {menuOpen ? <CloseGlyph /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><path d="M5 7h14M5 12h14M5 17h14" /></svg>}
         </Button>
-        <Link to="/" className="site-logo" aria-label="Cozy UI home">
+        <Link to="/" className="site-logo" aria-label="Goozz UI home">
           <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
           <span>{SITE.name}</span>
         </Link>
-        <a className="site-version" href={NPM_URL} rel="noopener" title={`@0xtrou/cozy-ui ${VERSION} on npm`}>v{VERSION}</a>
+        <a className="site-version" href={NPM_URL} rel="noopener" title={`@0xtrou/goozz-ui ${VERSION} on npm`}>v{VERSION}</a>
         <nav className="site-nav" aria-label="Main">
           {nav.map((n) => <Link key={n.label} to={n.to} aria-current={n.active ? "page" : undefined}>{n.label}</Link>)}
         </nav>
@@ -66,7 +66,7 @@ export function Header({ onSearch, menuOpen, onMenu }: {
           <Suspense fallback={<PaletteButton palette={palette} />}>
             <PaletteMenu palette={palette} setPalette={setPalette} />
           </Suspense>
-          <a className="site-icon-btn" href={SITE.repo} aria-label="Cozy UI on GitHub" title="GitHub" rel="noopener">
+          <a className="site-icon-btn" href={SITE.repo} aria-label="Goozz UI on GitHub" title="GitHub" rel="noopener">
             <GitHubIcon width={20} height={20} />
           </a>
         </div>

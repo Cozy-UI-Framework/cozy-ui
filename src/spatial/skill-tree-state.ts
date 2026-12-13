@@ -1,4 +1,4 @@
-// The arithmetic of the kit's skill tree (.cz-skill in components.css, drawn in 2D by src/components/ui/skill-tree.tsx):
+// The arithmetic of the kit's skill tree (.gz-skill in components.css, drawn in 2D by src/components/ui/skill-tree.tsx):
 // the lengths its rules write, the declarations its stage, nodes, edges and details are drawn with (held to the stylesheet
 // by tests/spatial-skill-tree.test.mjs), the rank rules and the reachability (copied from the 2D file, held to it line for
 // line), the layout of the grid, the edges between the nodes, the keys of a node, and the pan and zoom of the stage:
@@ -59,74 +59,74 @@ export const SKILL_TREE = {
   zoomInStep: 1.25,
   zoomOutStep: 0.8,
   wheelRate: 0.002,
-  /** .cz-skill { gap: 12px } and .cz-skill__bar { gap: 10px } */
+  /** .gz-skill { gap: 12px } and .gz-skill__bar { gap: 10px } */
   gap: 12,
   barGap: 10,
-  /** .cz-skill__stage { border: 3px solid }, .cz-skill__face { border: 3px solid } */
+  /** .gz-skill__stage { border: 3px solid }, .gz-skill__face { border: 3px solid } */
   border: 3,
-  /** .cz-skill__face { box-shadow: 0 3px 0 } */
+  /** .gz-skill__face { box-shadow: 0 3px 0 } */
   ledge: 3,
-  /** .cz-skill__node[data-state="available"] .cz-skill__face { box-shadow: ... 0 0 0 4px } */
+  /** .gz-skill__node[data-state="available"] .gz-skill__face { box-shadow: ... 0 0 0 4px } */
   ring: 4,
-  /** .cz-skill__node[data-kind="notable"] .cz-skill__face { border-radius: 28% } */
+  /** .gz-skill__node[data-kind="notable"] .gz-skill__face { border-radius: 28% } */
   notableRadius: 0.28,
-  /** .cz-skill__node[data-kind="keystone"] .cz-skill__face { inset: 14.65%; border-radius: 22%; rotate: 45deg } */
+  /** .gz-skill__node[data-kind="keystone"] .gz-skill__face { inset: 14.65%; border-radius: 22%; rotate: 45deg } */
   keystoneInset: 0.1465,
   keystoneRadius: 0.22,
-  /** .cz-skill__icon { width: 64%; height: 64% }; keystone icon 78% */
+  /** .gz-skill__icon { width: 64%; height: 64% }; keystone icon 78% */
   icon: 0.64,
   keystoneIcon: 0.78,
-  /** .cz-skill__badge { min-width: 26px; height: 20px; right: -7px; bottom: -6px; border 2px } */
+  /** .gz-skill__badge { min-width: 26px; height: 20px; right: -7px; bottom: -6px; border 2px } */
   badgeMinWidth: 26,
   badgeHeight: 20,
   badgeRight: -7,
   badgeBottom: -6,
   badgeFont: 12,
-  /** .cz-skill__lock { width: 20px; height: 20px; right: -5px; top: -5px } */
+  /** .gz-skill__lock { width: 20px; height: 20px; right: -5px; top: -5px } */
   lock: 20,
   lockRight: -5,
   lockTop: -5,
-  /** .cz-skill__name { font-size: 11.5px; top: calc(100% + 6px); line-height: 1.12; -webkit-line-clamp: 2 } */
+  /** .gz-skill__name { font-size: 11.5px; top: calc(100% + 6px); line-height: 1.12; -webkit-line-clamp: 2 } */
   nameFont: 11.5,
   nameTop: 6,
   nameLines: 2,
   nameLineHeight: 1.12,
-  /** .cz-skill__zoom { right: 10px; top: 10px; border 2.5px; } .cz-skill__zoom > button { width: 40px; height: 40px } */
+  /** .gz-skill__zoom { right: 10px; top: 10px; border 2.5px; } .gz-skill__zoom > button { width: 40px; height: 40px } */
   zoomRight: 10,
   zoomTop: 10,
   zoomButton: 40,
-  /** .cz-skill__zoom { border: 2.5px solid; border-radius: 14px } */
+  /** .gz-skill__zoom { border: 2.5px solid; border-radius: 14px } */
   zoomBorder: 2.5,
   zoomRadius: 14,
-  /** .cz-skill__close { width: 40px; height: 40px; right: 10px; top: 10px; border 2px }, .cz-skill__sheet .cz-skill__close { top: 16px } */
+  /** .gz-skill__close { width: 40px; height: 40px; right: 10px; top: 10px; border 2px }, .gz-skill__sheet .gz-skill__close { top: 16px } */
   closeSize: 40,
   closeRight: 10,
   closeTop: 10,
   closeSheetTop: 16,
-  /** .cz-skill__panel { padding: 16px; gap: 10px } */
+  /** .gz-skill__panel { padding: 16px; gap: 10px } */
   panelPad: 16,
   panelGap: 10,
-  /** .cz-skill[data-layout="wide"] .cz-skill__body: minmax(0, 1fr) minmax(240px, 300px) */
+  /** .gz-skill[data-layout="wide"] .gz-skill__body: minmax(0, 1fr) minmax(240px, 300px) */
   sideMin: 240,
   sideMax: 300,
-  /** .cz-skill__sheet { max-height: min(52%, 270px) } */
+  /** .gz-skill__sheet { max-height: min(52%, 270px) } */
   sheetMaxRatio: 0.52,
   sheetMaxPx: 270,
-  /** .cz-skill__tile { width: 52px; height: 52px; border 2.5px; radius 14px } */
+  /** .gz-skill__tile { width: 52px; height: 52px; border 2.5px; radius 14px } */
   tile: 52,
   tileRadius: 14,
-  /** .cz-skill__tile { padding: 7px; border 2.5px } */
+  /** .gz-skill__tile { padding: 7px; border 2.5px } */
   tilePad: 7,
   tileBorder: 5,
-  /** .cz-skill__pips i { width: 16px; height: 16px; border 2px } */
+  /** .gz-skill__pips i { width: 16px; height: 16px; border 2px } */
   pip: 16,
-  /** .cz-skill__actions .cz-button { min-height: 44px } */
+  /** .gz-skill__actions .gz-button { min-height: 44px } */
   actionHeight: 44,
-  /** .cz-skill__edge-walls line { stroke-width: 11 }, .cz-skill__edge { stroke-width: 6 }, .cz-skill__edge[data-any] { stroke-width: 7 } */
+  /** .gz-skill__edge-walls line { stroke-width: 11 }, .gz-skill__edge { stroke-width: 6 }, .gz-skill__edge[data-any] { stroke-width: 7 } */
   wallWidth: 11,
   edgeWidth: 6,
   anyEdgeWidth: 7,
-  /** .cz-skill__points { border 2.5px; padding 5px 14px } strong 22px */
+  /** .gz-skill__points { border 2.5px; padding 5px 14px } strong 22px */
   pointsPadY: 5,
   pointsPadX: 14,
   pointsValue: 22,
@@ -142,73 +142,73 @@ export const SKILL_TREE_ZOOM_GLYPHS = {
 
 /** The rule's declarations, whole, as components.css writes them (the test holds each to the sheet). */
 export const SKILL_TREE_RULE = {
-  root: ["display: grid", "gap: 12px", "color: var(--cz-text)"],
+  root: ["display: grid", "gap: 12px", "color: var(--gz-text)"],
   bar: ["display: flex", "flex-wrap: wrap", "align-items: center", "gap: 10px"],
   points: [
     "padding: 5px 14px",
-    "border: 2.5px solid var(--cz-outline)",
+    "border: 2.5px solid var(--gz-outline)",
     "border-radius: 99px",
-    "background: var(--cz-reward)",
-    "color: var(--cz-reward-text)",
-    "box-shadow: 0 3px 0 var(--cz-outline)",
+    "background: var(--gz-reward)",
+    "color: var(--gz-reward-text)",
+    "box-shadow: 0 3px 0 var(--gz-outline)",
     "font-size: 14px",
     "font-weight: 700",
   ],
-  pointsEmpty: ["background: var(--cz-surface-sunken)", "color: var(--cz-text)"],
+  pointsEmpty: ["background: var(--gz-surface-sunken)", "color: var(--gz-text)"],
   pointsValue: ["font-size: 22px", "line-height: 1"],
   body: ["display: grid", "grid-template-columns: minmax(0, 1fr)", "gap: 12px"],
   bodyWide: ["grid-template-columns: minmax(0, 1fr) minmax(240px, 300px)"],
   stage: [
     "height: var(--sk-h)",
     "overflow: hidden",
-    "border: 3px solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: 0 4px 0 var(--cz-outline), 0 12px 18px -10px var(--cz-contact)",
+    "border: 3px solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: 0 4px 0 var(--gz-outline), 0 12px 18px -10px var(--gz-contact)",
   ],
   viewportPannable: ["cursor: grab"],
   viewportDragging: ["cursor: grabbing"],
-  empty: ["padding: 24px", "color: var(--cz-text-muted)", "text-align: center"],
-  edgeWall: ["stroke: color-mix(in srgb, var(--cz-outline) 65%, transparent)", "stroke-width: 11", "stroke-linecap: round"],
-  edge: ["stroke: color-mix(in srgb, var(--cz-text-muted) 35%, var(--cz-surface-sunken))", "stroke-width: 6", "stroke-linecap: round"],
+  empty: ["padding: 24px", "color: var(--gz-text-muted)", "text-align: center"],
+  edgeWall: ["stroke: color-mix(in srgb, var(--gz-outline) 65%, transparent)", "stroke-width: 11", "stroke-linecap: round"],
+  edge: ["stroke: color-mix(in srgb, var(--gz-text-muted) 35%, var(--gz-surface-sunken))", "stroke-width: 6", "stroke-linecap: round"],
   edgeAny: ["stroke-dasharray: 1 12", "stroke-width: 7"],
   edgeOn: ["stroke: var(--sk)", "stroke-dasharray: none", "stroke-width: 6"],
   node: ["position: absolute", "width: var(--sz)", "height: var(--sz)", "translate: -50% -50%", "padding: 0", "border: 0", "background: none", "cursor: pointer"],
   face: [
     "position: absolute",
     "inset: 0",
-    "border: 3px solid var(--cz-outline)",
+    "border: 3px solid var(--gz-outline)",
     "border-radius: 50%",
-    "background: color-mix(in srgb, var(--cz-text-muted) 16%, var(--cz-surface))",
-    "color: var(--cz-text-muted)",
-    "box-shadow: 0 3px 0 var(--cz-outline)",
+    "background: color-mix(in srgb, var(--gz-text-muted) 16%, var(--gz-surface))",
+    "color: var(--gz-text-muted)",
+    "box-shadow: 0 3px 0 var(--gz-outline)",
   ],
   faceNotable: ["border-radius: 28%"],
   faceKeystone: ["inset: 14.65%", "border-radius: 22%", "rotate: 45deg"],
   icon: ["width: 64%", "height: 64%"],
   iconKeystone: ["rotate: -45deg", "width: 78%", "height: 78%"],
   lockedIcon: ["opacity: 0.5", "filter: grayscale(1)"],
-  available: ["background: var(--cz-surface-top)", "color: var(--cz-text)", "box-shadow: 0 3px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent)"],
+  available: ["background: var(--gz-surface-top)", "color: var(--gz-text)", "box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent)"],
   availableLearnable: [
-    "box-shadow: 0 3px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 55%, transparent), 0 0 18px 4px color-mix(in srgb, var(--sk) 55%, transparent)",
+    "box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 55%, transparent), 0 0 18px 4px color-mix(in srgb, var(--sk) 55%, transparent)",
   ],
-  learned: ["background: color-mix(in srgb, var(--sk) 72%, var(--cz-surface-top))", "color: var(--cz-text)"],
-  maxed: ["box-shadow: 0 0 0 3px var(--cz-reward), 0 0 0 5.5px var(--cz-outline), 0 3px 0 5.5px var(--cz-outline)"],
-  selected: ["outline: 3px dashed var(--cz-text)", "outline-offset: 6px"],
+  learned: ["background: color-mix(in srgb, var(--sk) 72%, var(--gz-surface-top))", "color: var(--gz-text)"],
+  maxed: ["box-shadow: 0 0 0 3px var(--gz-reward), 0 0 0 5.5px var(--gz-outline), 0 3px 0 5.5px var(--gz-outline)"],
+  selected: ["outline: 3px dashed var(--gz-text)", "outline-offset: 6px"],
   badge: [
     "right: -7px",
     "bottom: -6px",
     "min-width: 26px",
     "height: 20px",
     "padding: 0 5px",
-    "border: 2px solid var(--cz-outline)",
+    "border: 2px solid var(--gz-outline)",
     "border-radius: 99px",
     "font-size: 12px",
     "font-weight: 800",
-    "box-shadow: 0 2px 0 var(--cz-outline)",
+    "box-shadow: 0 2px 0 var(--gz-outline)",
   ],
-  badgeMaxed: ["background: var(--cz-reward)", "color: var(--cz-reward-text)"],
-  lock: ["right: -5px", "top: -5px", "width: 20px", "height: 20px", "border: 2px solid var(--cz-outline)", "border-radius: 50%", "color: var(--cz-text-muted)"],
+  badgeMaxed: ["background: var(--gz-reward)", "color: var(--gz-reward-text)"],
+  lock: ["right: -5px", "top: -5px", "width: 20px", "height: 20px", "border: 2px solid var(--gz-outline)", "border-radius: 50%", "color: var(--gz-text-muted)"],
   name: [
     "top: calc(100% + 6px)",
     "padding: 0 calc(4px / var(--s, 1))",
@@ -218,44 +218,44 @@ export const SKILL_TREE_RULE = {
     "line-height: 1.12",
     "text-align: center",
   ],
-  nameLocked: ["color: var(--cz-text-muted)"],
-  zoom: ["right: 10px", "top: 10px", "border: 2.5px solid var(--cz-outline)", "border-radius: 14px", "background: var(--cz-surface-top)", "box-shadow: 0 3px 0 var(--cz-outline), 0 6px 12px -6px var(--cz-contact)"],
-  zoomButton: ["width: 40px", "height: 40px", "border: 0", "background: none", "color: var(--cz-text)"],
+  nameLocked: ["color: var(--gz-text-muted)"],
+  zoom: ["right: 10px", "top: 10px", "border: 2.5px solid var(--gz-outline)", "border-radius: 14px", "background: var(--gz-surface-top)", "box-shadow: 0 3px 0 var(--gz-outline), 0 6px 12px -6px var(--gz-contact)"],
+  zoomButton: ["width: 40px", "height: 40px", "border: 0", "background: none", "color: var(--gz-text)"],
   zoomDisabled: ["opacity: 0.4", "cursor: not-allowed"],
-  panel: ["display: flex", "flex-direction: column", "gap: 10px", "overflow: auto", "padding: 16px", "background: var(--cz-surface-top)", "color: var(--cz-text)"],
-  side: ["height: var(--sk-h)", "border: 3px solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)", "box-shadow: 0 4px 0 var(--cz-outline), 0 12px 18px -10px var(--cz-contact)"],
-  sideEmpty: ["justify-content: center", "background: var(--cz-surface)", "border-style: dashed", "box-shadow: none"],
-  sheet: ["position: absolute", "left: 0", "right: 0", "bottom: 0", "max-height: min(52%, 270px)", "padding-top: 6px", "border-top: 3px solid var(--cz-outline)", "border-radius: 20px 20px 0 0"],
+  panel: ["display: flex", "flex-direction: column", "gap: 10px", "overflow: auto", "padding: 16px", "background: var(--gz-surface-top)", "color: var(--gz-text)"],
+  side: ["height: var(--sk-h)", "border: 3px solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)", "box-shadow: 0 4px 0 var(--gz-outline), 0 12px 18px -10px var(--gz-contact)"],
+  sideEmpty: ["justify-content: center", "background: var(--gz-surface)", "border-style: dashed", "box-shadow: none"],
+  sheet: ["position: absolute", "left: 0", "right: 0", "bottom: 0", "max-height: min(52%, 270px)", "padding-top: 6px", "border-top: 3px solid var(--gz-outline)", "border-radius: 20px 20px 0 0"],
   close: [
     "right: 10px",
     "top: 10px",
     "width: 40px",
     "height: 40px",
-    "border: 2px solid var(--cz-outline)",
+    "border: 2px solid var(--gz-outline)",
     "border-radius: 50%",
-    "background: var(--cz-surface-top)",
-    "color: var(--cz-text)",
-    "box-shadow: 0 2px 0 var(--cz-outline)",
+    "background: var(--gz-surface-top)",
+    "color: var(--gz-text)",
+    "box-shadow: 0 2px 0 var(--gz-outline)",
   ],
   closeSheet: ["top: 16px"],
-  tile: ["width: 52px", "height: 52px", "padding: 7px", "border: 2.5px solid var(--cz-outline)", "border-radius: 14px", "background: color-mix(in srgb, var(--sk) 72%, var(--cz-surface-top))", "box-shadow: 0 2.5px 0 var(--cz-outline)"],
-  pip: ["width: 16px", "height: 16px", "border: 2px solid var(--cz-outline)", "border-radius: 50%", "background: var(--cz-surface-sunken)"],
+  tile: ["width: 52px", "height: 52px", "padding: 7px", "border: 2.5px solid var(--gz-outline)", "border-radius: 14px", "background: color-mix(in srgb, var(--sk) 72%, var(--gz-surface-top))", "box-shadow: 0 2.5px 0 var(--gz-outline)"],
+  pip: ["width: 16px", "height: 16px", "border: 2px solid var(--gz-outline)", "border-radius: 50%", "background: var(--gz-surface-sunken)"],
   pipOn: ["background: var(--sk)"],
   actions: ["display: flex", "flex-wrap: wrap", "gap: 8px"],
   actionButton: ["min-height: 44px"],
-  hint: ["border-left: 4px solid var(--cz-danger)", "background: var(--cz-surface-sunken)", "color: var(--cz-text)", "font-size: 13.5px", "font-weight: 700"],
-  desc: ["padding-top: 10px", "border-top: 2px dashed color-mix(in srgb, var(--cz-outline) 25%, transparent)", "font-size: 14.5px", "line-height: 1.45"],
-  effect: ["display: grid", "gap: 1px", "padding: 7px 10px", "border-radius: 10px", "background: var(--cz-surface-sunken)"],
-  effectNext: ["border: 2px dashed color-mix(in srgb, var(--cz-outline) 40%, transparent)", "background: transparent"],
-  req: ["display: flex", "align-items: center", "gap: 8px", "color: var(--cz-text-muted)", "font-size: 14px"],
-  reqMet: ["color: var(--cz-text)"],
+  hint: ["border-left: 4px solid var(--gz-danger)", "background: var(--gz-surface-sunken)", "color: var(--gz-text)", "font-size: 13.5px", "font-weight: 700"],
+  desc: ["padding-top: 10px", "border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent)", "font-size: 14.5px", "line-height: 1.45"],
+  effect: ["display: grid", "gap: 1px", "padding: 7px 10px", "border-radius: 10px", "background: var(--gz-surface-sunken)"],
+  effectNext: ["border: 2px dashed color-mix(in srgb, var(--gz-outline) 40%, transparent)", "background: transparent"],
+  req: ["display: flex", "align-items: center", "gap: 8px", "color: var(--gz-text-muted)", "font-size: 14px"],
+  reqMet: ["color: var(--gz-text)"],
   reqMark: ["width: 18px", "height: 18px", "border-radius: 50%", "font-size: 12px", "font-weight: 800"],
-  reqMarkMet: ["background: var(--cz-success)", "color: var(--cz-success-text)"],
+  reqMarkMet: ["background: var(--gz-success)", "color: var(--gz-success-text)"],
 } as const;
 
-/** The glass declarations (glass.css: .cz-skill__stage, the panels and the sheet, and the states of a node). */
+/** The glass declarations (glass.css: .gz-skill__stage, the panels and the sheet, and the states of a node). */
 export const SKILL_TREE_GLASS = {
-  stage: ["border-color: color-mix(in srgb, var(--cz-outline) 30%, transparent)", "box-shadow: var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3)"],
+  stage: ["border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent)", "box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3)"],
 } as const;
 
 /* The 2D helpers, copied (tests/spatial-skill-tree.test.mjs holds each one to skill-tree.tsx). */

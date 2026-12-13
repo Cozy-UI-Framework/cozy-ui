@@ -2,18 +2,18 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-textarea",
   "title": "Spatial Textarea",
-  "description": "3D Cozy textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
+  "description": "3D Goozz textarea: a field of several lines that wraps its text, moves the caret by its lines with Up and Down, and scrolls with a wheel when it is full.",
   "dependencies": [
     "three",
     "@react-three/fiber"
   ],
   "registryDependencies": [
-    "Cozy-UI-Framework/cozy-ui/spatial-core"
+    "goozz-ui/goozz-ui/spatial-core"
   ],
   "files": [
     {
       "path": "src/spatial/components/spatial-textarea.tsx",
-      "content": "// SpatialTextarea: textarea.cz-input in 3D, a SpatialField that wraps its lines and is 96px tall at the least.\nimport { SpatialField, type SpatialFieldProps } from \"../field\";\n\nexport type SpatialTextareaProps = Omit<SpatialFieldProps, \"multiline\" | \"masked\">;\n\n/**\n * 3D Cozy textarea, a field of several lines: press in it and type, drag to select, double click for a word. The\n * text wraps inside the field, Up and Down move the caret by its lines, and a wheel scrolls it when it is full.\n */\nfunction SpatialTextarea(props: SpatialTextareaProps) {\n  return <SpatialField {...props} multiline />;\n}\n\nexport { SpatialTextarea };\n",
+      "content": "// SpatialTextarea: textarea.gz-input in 3D, a SpatialField that wraps its lines and is 96px tall at the least.\nimport { SpatialField, type SpatialFieldProps } from \"../field\";\n\nexport type SpatialTextareaProps = Omit<SpatialFieldProps, \"multiline\" | \"masked\">;\n\n/**\n * 3D Goozz textarea, a field of several lines: press in it and type, drag to select, double click for a word. The\n * text wraps inside the field, Up and Down move the caret by its lines, and a wheel scrolls it when it is full.\n */\nfunction SpatialTextarea(props: SpatialTextareaProps) {\n  return <SpatialField {...props} multiline />;\n}\n\nexport { SpatialTextarea };\n",
       "type": "registry:file",
       "target": "spatial/components/spatial-textarea.tsx"
     }

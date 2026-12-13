@@ -3,9 +3,9 @@ import {
   prefersReducedTransparency,
   resolveSpatialMaterial,
   SPATIAL_FALLBACK_COLORS as FALLBACK_COLORS,
-  type CozySpatialColors,
-  type CozySpatialMaterial,
-  type CozySpatialScheme,
+  type GoozzSpatialColors,
+  type GoozzSpatialMaterial,
+  type GoozzSpatialScheme,
 } from "./material";
 import { SPATIAL_DEFAULT_PALETTE, SPATIAL_DEFAULT_SCHEME, SPATIAL_PALETTE_ROLES, SPATIAL_TOKEN_DEFAULTS, type SpatialPalette } from "./tokens";
 import { cssReadFrom, withScheme, type CssRead } from "./css";
@@ -23,9 +23,9 @@ export {
   resolveSpatialMaterial,
 } from "./material";
 export type {
-  CozySpatialColors,
-  CozySpatialMaterial,
-  CozySpatialScheme,
+  GoozzSpatialColors,
+  GoozzSpatialMaterial,
+  GoozzSpatialScheme,
   SpatialGlassVariant,
   SpatialGlassSwatch,
 } from "./material";
@@ -36,7 +36,7 @@ export { makeCanvasTexture } from "./texture";
 export type { SpatialPalette, SpatialTokens };
 
 /** Optional scoped material provided by SpatialProvider (from prop or nearest [data-material] DOM ancestor). */
-export const SpatialMaterialContext = React.createContext<CozySpatialMaterial | undefined>(undefined);
+export const SpatialMaterialContext = React.createContext<GoozzSpatialMaterial | undefined>(undefined);
 
 /**
  * Design px -> metres multiplier provided by SpatialProvider: 1 by default (48 design px = 0.18 m). A dense
@@ -49,14 +49,14 @@ function readCssColor(style: CSSStyleDeclaration, name: string, fallback: string
   return v || fallback;
 }
 
-function readDomMaterial(el?: Element | null): CozySpatialMaterial {
+function readDomMaterial(el?: Element | null): GoozzSpatialMaterial {
   if (typeof document === "undefined") return "plastic";
   const scoped = el?.closest?.("[data-material]");
   const attr = (scoped ?? document.documentElement).getAttribute("data-material");
   return attr === "glass" ? "glass" : attr === "paper" ? "paper" : "plastic";
 }
 
-function readScheme(style: CSSStyleDeclaration): CozySpatialScheme {
+function readScheme(style: CSSStyleDeclaration): GoozzSpatialScheme {
   const cs = style.colorScheme?.toLowerCase() ?? "";
   if (cs.includes("dark") && !cs.includes("light")) return "dark";
   if (cs.includes("light") && !cs.includes("dark")) return "light";
@@ -70,10 +70,10 @@ const kebabCase = (role: string) => role.replace(/[A-Z]/g, (c) => `-${c.toLowerC
 
 /** The half of the theme every control in a scene shares: the palette, the scheme and the default material. */
 export type SpatialPaletteState = SpatialPalette & {
-  scheme: CozySpatialScheme;
+  scheme: GoozzSpatialScheme;
   reducedTransparency: boolean;
   /** data-material on <html>: what a control uses when neither a prop nor a provider says otherwise. */
-  domMaterial: CozySpatialMaterial;
+  domMaterial: GoozzSpatialMaterial;
 };
 
 export type SpatialThemeState = { palette: SpatialPaletteState; tokens: SpatialTokens };
@@ -89,13 +89,13 @@ function readPaletteFor(el: Element | null): SpatialPaletteState {
   if (typeof window === "undefined" || typeof document === "undefined") return SERVER_PALETTE;
   const style = window.getComputedStyle(el ?? document.documentElement);
   const colors = Object.fromEntries(
-    SPATIAL_PALETTE_ROLES.map((role) => [role, readCssColor(style, `--cz-${kebabCase(role)}`, FALLBACK_COLORS[role])]),
+    SPATIAL_PALETTE_ROLES.map((role) => [role, readCssColor(style, `--gz-${kebabCase(role)}`, FALLBACK_COLORS[role])]),
   ) as SpatialPalette;
   return { ...colors, scheme: readScheme(style), reducedTransparency: prefersReducedTransparency(), domMaterial: readDomMaterial(el) };
 }
 
 /** Every base token as the active theme defines it, read from <html> or `el`. The tokens.json defaults without a DOM. */
-export function readCozySpatialTokens(el?: Element | null): SpatialTokens {
+export function readGoozzSpatialTokens(el?: Element | null): SpatialTokens {
   if (typeof window === "undefined" || typeof document === "undefined") return SPATIAL_TOKEN_DEFAULTS;
   const style = window.getComputedStyle(el ?? document.documentElement);
   return readSpatialTokens((property) => style.getPropertyValue(property));
@@ -103,9 +103,9 @@ export function readCozySpatialTokens(el?: Element | null): SpatialTokens {
 
 function withMaterial(
   palette: SpatialPaletteState,
-  overrideMaterial?: CozySpatialMaterial,
-  contextMaterial?: CozySpatialMaterial,
-): CozySpatialColors {
+  overrideMaterial?: GoozzSpatialMaterial,
+  contextMaterial?: GoozzSpatialMaterial,
+): GoozzSpatialColors {
   const resolved = resolveSpatialMaterial({
     override: overrideMaterial,
     contextMaterial,
@@ -117,11 +117,11 @@ function withMaterial(
 }
 
 /** The palette roles, scheme and material as <html> (or `el`) defines them right now. */
-export function readCozySpatialColors(
+export function readGoozzSpatialColors(
   el?: Element | null,
-  overrideMaterial?: CozySpatialMaterial,
-  contextMaterial?: CozySpatialMaterial,
-): CozySpatialColors {
+  overrideMaterial?: GoozzSpatialMaterial,
+  contextMaterial?: GoozzSpatialMaterial,
+): GoozzSpatialColors {
   return withMaterial(readPaletteFor(el ?? null), overrideMaterial, contextMaterial);
 }
 
@@ -129,7 +129,7 @@ let theme: SpatialThemeState | null = null;
 const subscribers = new Set<() => void>();
 let stopObserving: (() => void) | null = null;
 
-const readTheme = (): SpatialThemeState => ({ palette: readPaletteFor(null), tokens: readCozySpatialTokens() });
+const readTheme = (): SpatialThemeState => ({ palette: readPaletteFor(null), tokens: readGoozzSpatialTokens() });
 const getTheme = () => (theme ??= readTheme());
 
 function refresh() {
@@ -176,15 +176,15 @@ export function subscribeSpatialTheme(subscriber: () => void): () => void {
   };
 }
 
-/** Reactive hook that keeps 3D Cozy Spatial meshes synchronized with the active --cz-* palette and Liquid Glass material. */
-export function useCozySpatialColors(overrideMaterial?: CozySpatialMaterial): CozySpatialColors {
+/** Reactive hook that keeps 3D Goozz Spatial meshes synchronized with the active --gz-* palette and Liquid Glass material. */
+export function useGoozzSpatialColors(overrideMaterial?: GoozzSpatialMaterial): GoozzSpatialColors {
   const contextMaterial = React.useContext(SpatialMaterialContext);
   const palette = React.useSyncExternalStore(subscribeSpatialTheme, () => getTheme().palette, () => SERVER_PALETTE);
   return React.useMemo(() => withMaterial(palette, overrideMaterial, contextMaterial), [palette, overrideMaterial, contextMaterial]);
 }
 
 /** Reactive hook for every base token as the active theme defines it. */
-export function useCozySpatialTokens(): SpatialTokens {
+export function useGoozzSpatialTokens(): SpatialTokens {
   return React.useSyncExternalStore(subscribeSpatialTheme, () => getTheme().tokens, () => SPATIAL_TOKEN_DEFAULTS);
 }
 
@@ -194,7 +194,7 @@ export function useSpatialScale(): number {
 }
 
 export type SpatialTheme = {
-  colors: CozySpatialColors;
+  colors: GoozzSpatialColors;
   tokens: SpatialTokens;
   scale: number;
   /** Design px -> metres, at the scale in effect. */
@@ -208,7 +208,7 @@ export type SpatialTheme = {
 
 /**
  * An unseen element that carries data-material="glass", for reading the words of the Liquid Glass rules
- * (--cz-glass-rim, --cz-glass-fill): they are defined under that attribute, and <html> wears it only when the
+ * (--gz-glass-rim, --gz-glass-fill): they are defined under that attribute, and <html> wears it only when the
  * whole site is glass. Scoped to a SpatialProvider or to a section, the material is still the material.
  */
 let glassProbe: HTMLElement | null = null;
@@ -223,7 +223,7 @@ function glassWords(): Element | null {
   return glassProbe;
 }
 
-/** What the stylesheet says of a custom property neither the palette nor the tokens hold (--cz-rarity-epic): asked of the document, where there is one — of its glass words too, whatever <html> itself is. */
+/** What the stylesheet says of a custom property neither the palette nor the tokens hold (--gz-rarity-epic): asked of the document, where there is one — of its glass words too, whatever <html> itself is. */
 function readFromDocument(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
   const ofGlass = window.getComputedStyle(glassWords() ?? document.documentElement).getPropertyValue(name).trim();
@@ -231,12 +231,12 @@ function readFromDocument(name: string): string | undefined {
 }
 
 /** One subscription for everything a surface paints with: the palette, the tokens and the scale. */
-export function useCozySpatialTheme(overrideMaterial?: CozySpatialMaterial): SpatialTheme {
-  const colors = useCozySpatialColors(overrideMaterial);
-  const tokens = useCozySpatialTokens();
+export function useGoozzSpatialTheme(overrideMaterial?: GoozzSpatialMaterial): SpatialTheme {
+  const colors = useGoozzSpatialColors(overrideMaterial);
+  const tokens = useGoozzSpatialTokens();
   const scale = useSpatialScale();
   const px = React.useCallback((value: number) => pxToMeters(value, scale), [scale]);
-  // Read in the scheme in effect: a light-dark() of the sheet (glass.css's --cz-glass-fill) is one colour in light and another in dark.
+  // Read in the scheme in effect: a light-dark() of the sheet (glass.css's --gz-glass-fill) is one colour in light and another in dark.
   const read = React.useMemo(() => withScheme(cssReadFrom(colors, tokens, {}, readFromDocument), colors.scheme), [colors, tokens]);
   return React.useMemo(() => ({ colors, tokens, scale, px, read }), [colors, tokens, scale, px, read]);
 }

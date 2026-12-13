@@ -1,27 +1,27 @@
 {
-  "$comment": "Everything the Cozy UI docs depend on, applied by scripts/deploy-docs.mjs and diffed by `check`. Deploys are manual: the Pages workflow runs only on workflow_dispatch.",
+  "$comment": "Everything the Goozz UI docs depend on, applied by scripts/deploy-docs.mjs and diffed by `check`. Deploys are manual: the Pages workflow runs only on workflow_dispatch.",
   "public_urls": [
-    "https://framework.solo.engineer/cozy-ui/"
+    "https://framework.solo.engineer/goozz-ui/"
   ],
   "github_pages": {
-    "repo": "Cozy-UI-Framework/cozy-ui",
+    "repo": "goozz-ui/goozz-ui",
     "workflow": "pages.yml",
     "triggers": [
       "workflow_dispatch"
     ],
     "branch": "gh-pages",
     "publish_dir": "dist",
-    "origin": "https://cozy-ui-framework.github.io/cozy-ui/",
+    "origin": "https://goozz-ui.github.io/goozz-ui/",
     "custom_domain": null,
     "setup": "Settings > Pages > Source: Deploy from a branch, gh-pages, / (root). The workflow pushes dist/ to gh-pages with peaceiris/actions-gh-pages.",
-    "deploy_command": "gh api -X POST repos/Cozy-UI-Framework/cozy-ui/actions/workflows/pages.yml/dispatches -f ref=main"
+    "deploy_command": "gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main"
   },
   "proxy": {
     "type": "vercel rewrite",
     "project": "solo-framework",
     "team_id": "team_8uJP6ydO0XIry6lzBuHU1VDg",
     "repo": "github.com/0xtrou/solo.engineer packages/framework/vercel.json",
-    "rule": "/cozy-ui/:path(.*) -> https://cozy-ui-framework.github.io/cozy-ui/:path(.*); /cozy-ui -> /cozy-ui/ (301); slashless paths get a trailing slash (301); /cozy-ui/r/*.json served as application/json",
+    "rule": "/goozz-ui/:path(.*) -> https://goozz-ui.github.io/goozz-ui/:path(.*); /goozz-ui -> /goozz-ui/ (301); slashless paths get a trailing slash (301); /goozz-ui/r/*.json served as application/json",
     "domains": [
       "framework.solo.engineer"
     ]
@@ -39,49 +39,49 @@
     ],
     "workers": [
       {
-        "name": "cozy-ui-stats",
+        "name": "goozz-ui-stats",
         "source": "workers/site-stats (wrangler.toml)",
-        "route": "framework.solo.engineer/cozy-ui/api/*",
+        "route": "framework.solo.engineer/goozz-ui/api/*",
         "zone_id": "04c8962c262cd2ceece2fea6271d8c69",
         "secrets": [
           "POSTHOG_PERSONAL_API_KEY (PostHog personal key, read-only scopes, project 233876)"
         ],
-        "comment": "Public stats API of the docs (one business metric per endpoint, workers/site-stats/metrics.mjs); the homepage Community Quest reads /cozy-ui/api/stats. Only /cozy-ui/api/*: it must not grow back into the retired framework.solo.engineer/cozy-ui* catch-all.",
+        "comment": "Public stats API of the docs (one business metric per endpoint, workers/site-stats/metrics.mjs); the homepage Community Quest reads /goozz-ui/api/stats. Only /goozz-ui/api/*: it must not grow back into the retired framework.solo.engineer/goozz-ui* catch-all.",
         "deploy_command": "npx wrangler deploy -c workers/site-stats/wrangler.toml"
       }
     ]
   },
   "checks": [
     {
-      "url": "https://framework.solo.engineer/cozy-ui",
+      "url": "https://framework.solo.engineer/goozz-ui",
       "status": 301,
-      "location": "https://framework.solo.engineer/cozy-ui/"
+      "location": "https://framework.solo.engineer/goozz-ui/"
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/",
+      "url": "https://framework.solo.engineer/goozz-ui/",
       "status": 200
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/r/button.json",
+      "url": "https://framework.solo.engineer/goozz-ui/r/button.json",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/nope-does-not-exist.html",
+      "url": "https://framework.solo.engineer/goozz-ui/nope-does-not-exist.html",
       "status": 404
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/api/",
+      "url": "https://framework.solo.engineer/goozz-ui/api/",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/api/stats",
+      "url": "https://framework.solo.engineer/goozz-ui/api/stats",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://framework.solo.engineer/cozy-ui/api/nope",
+      "url": "https://framework.solo.engineer/goozz-ui/api/nope",
       "status": 404
     }
   ],
@@ -89,12 +89,12 @@
     "date": "2026-12-07",
     "comment": "The Cloudflare proxy was replaced by a Vercel rewrite. Do not recreate.",
     "workers": [
-      "cozy-ui-docs"
+      "goozz-ui-docs"
     ],
     "routes": [
-      "framework.solo.engineer/cozy-ui*"
+      "framework.solo.engineer/goozz-ui*"
     ],
-    "legacy_host": "cozy-ui.solo.engineer (dropped on 2026-12-07 by owner decision: no DNS record, no redirect; do not recreate)",
+    "legacy_host": "goozz-ui.solo.engineer (dropped on 2026-12-07 by owner decision: no DNS record, no redirect; do not recreate)",
     "files": [
       "worker/index.js",
       "wrangler.jsonc",

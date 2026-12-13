@@ -1,12 +1,12 @@
-// The arithmetic of the kit's pager (.cz-pagination in components.css, drawn in 2D by
+// The arithmetic of the kit's pager (.gz-pagination in components.css, drawn in 2D by
 // src/components/ui/pagination.tsx on the kit's button): the pages the window of three shows, and the
 // lengths of the pieces of its row. Dependency-free: pnpm test.
 
-/** .cz-pagination and the pieces its row holds, as the rules write them. */
+/** .gz-pagination and the pieces its row holds, as the rules write them. */
 export const PAGINATION = {
-  /** .cz-pagination__ellipsis: a 36px square, the dots glyph centred in it. */
+  /** .gz-pagination__ellipsis: a 36px square, the dots glyph centred in it. */
   ellipsis: 36,
-  /** .cz-button svg: 1.15em — the chevron of a step button, of its label's own size (font-size-sm on .cz-button--sm). */
+  /** .gz-button svg: 1.15em — the chevron of a step button, of its label's own size (font-size-sm on .gz-button--sm). */
   glyphEm: 1.15,
   /** aria-label of the two steps, as the 2D PaginationPrevious and PaginationNext name themselves. */
   previousLabel: "Previous page",
@@ -49,13 +49,13 @@ export function paginationPages(page: number, pageCount: number): PagerWindow {
   };
 }
 
-/** .cz-button--icon .cz-button--sm: the square a page link is, --cz-size-touch each way. */
+/** .gz-button--icon .gz-button--sm: the square a page link is, --gz-size-touch each way. */
 export function pageLinkSize(tokens: { size: { touch: number } }): { width: number; height: number } {
   return { width: tokens.size.touch, height: tokens.size.touch };
 }
 
-/** The width of a step button (.cz-button--icon .cz-button--sm with `w-auto px-3`): its padding, the chevron
- * 1.15em of its small label, the --cz-space-1 gap between them, and the label — or the padding around the
+/** The width of a step button (.gz-button--icon .gz-button--sm with `w-auto px-3`): its padding, the chevron
+ * 1.15em of its small label, the --gz-space-1 gap between them, and the label — or the padding around the
  * chevron alone, where the 2D demo hides the label under 640px. */
 export function stepSize(
   labelWidth: number,

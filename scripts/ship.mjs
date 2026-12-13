@@ -4,7 +4,7 @@
 // 1. Merges each PR in order. A PR that no longer merges cleanly (generated files from an earlier PR)
 //    gets main merged into its branch, the generated files rebuilt and pushed; then it waits for CI.
 //    --skip-ci merges without waiting for CI; the pre-commit hook and the release step still run the tests.
-// 2. Opens a release PR that bumps @0xtrou/cozy-ui (--bump, default minor) and @0xtrou/cozy-ui-mcp (patch),
+// 2. Opens a release PR that bumps @0xtrou/goozz-ui (--bump, default minor) and @0xtrou/goozz-ui-mcp (patch),
 //    waits for CI and merges it.
 // 3. Deploys the docs (scripts/deploy-docs.mjs) and publishes to npm (scripts/release.mjs).
 // Needs `gh` logged in and a clean checkout. Commit trailers can be passed in COMMIT_TRAILERS.
@@ -13,8 +13,8 @@ import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const REPO = "Cozy-UI-Framework/cozy-ui";
-const GENERATED = ["registry.json", "public/r", "README.md", "packages/cozy-ui/README.md", "packages/cozy-ui-mcp/data.json", "workers/site-stats/catalogue.json", "src/spatial/index.ts"];
+const REPO = "goozz-ui/goozz-ui";
+const GENERATED = ["registry.json", "public/r", "README.md", "packages/goozz-ui/README.md", "packages/goozz-ui-mcp/data.json", "workers/site-stats/catalogue.json", "src/spatial/index.ts"];
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
 const bump = args.includes("--bump") ? args[args.indexOf("--bump") + 1] : "minor";
@@ -100,28 +100,28 @@ function bumpVersion(v, kind) {
 }
 
 async function releasePr() {
-  const ui = JSON.parse(readFileSync("packages/cozy-ui/package.json", "utf8"));
-  const mcp = JSON.parse(readFileSync("packages/cozy-ui-mcp/package.json", "utf8"));
+  const ui = JSON.parse(readFileSync("packages/goozz-ui/package.json", "utf8"));
+  const mcp = JSON.parse(readFileSync("packages/goozz-ui-mcp/package.json", "utf8"));
   const uiV = bumpVersion(ui.version, bump);
   const mcpV = bumpVersion(mcp.version, "patch");
   const branch = `release/v${uiV}`;
   run(`git checkout -q -B ${branch}`);
-  for (const [file, from, to] of [["packages/cozy-ui/package.json", ui.version, uiV], ["packages/cozy-ui-mcp/package.json", mcp.version, mcpV], ["packages/cozy-ui-mcp/server.json", mcp.version, mcpV]]) {
+  for (const [file, from, to] of [["packages/goozz-ui/package.json", ui.version, uiV], ["packages/goozz-ui-mcp/package.json", mcp.version, mcpV], ["packages/goozz-ui-mcp/server.json", mcp.version, mcpV]]) {
     const text = readFileSync(file, "utf8");
     writeFileSync(file, file.endsWith("server.json") ? text.replaceAll(`"version": "${from}"`, `"version": "${to}"`) : text.replace(`"version": "${from}"`, `"version": "${to}"`));
   }
-  run("git add packages/cozy-ui/package.json packages/cozy-ui-mcp/package.json packages/cozy-ui-mcp/server.json");
-  commit(`chore(release): bump cozy-ui to ${uiV} and cozy-ui-mcp to ${mcpV}`);
+  run("git add packages/goozz-ui/package.json packages/goozz-ui-mcp/package.json packages/goozz-ui-mcp/server.json");
+  commit(`chore(release): bump goozz-ui to ${uiV} and goozz-ui-mcp to ${mcpV}`);
   run(`git push -q -u origin ${branch}`);
   const body = [
-    "## Summary", "", `Release @0xtrou/cozy-ui ${uiV} and @0xtrou/cozy-ui-mcp ${mcpV}${prs.length ? ` with ${prs.map((n) => `#${n}`).join(", ")}` : ""}.`, "",
+    "## Summary", "", `Release @0xtrou/goozz-ui ${uiV} and @0xtrou/goozz-ui-mcp ${mcpV}${prs.length ? ` with ${prs.map((n) => `#${n}`).join(", ")}` : ""}.`, "",
     "## Type of change", "", "- [x] Tooling, CI or build", "",
     "## Checklist", "",
     "- [x] `pnpm build` passes (tokens, registry, type check, prerender)",
     "- [x] `pnpm contrast` passes (WCAG AA in every palette)", "",
     "Opened by `pnpm ship`.",
   ].join("\n");
-  const pr = gh("-X", "POST", `repos/${REPO}/pulls`, "-f", `title=chore(release): cozy-ui ${uiV}`, "-f", `head=${branch}`, "-f", "base=main", "-f", `body=${body}`);
+  const pr = gh("-X", "POST", `repos/${REPO}/pulls`, "-f", `title=chore(release): goozz-ui ${uiV}`, "-f", `head=${branch}`, "-f", "base=main", "-f", `body=${body}`);
   log(`opened release PR #${pr.number}`);
   run("git checkout -q main");
   await mergePr(pr.number);

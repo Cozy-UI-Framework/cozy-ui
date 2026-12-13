@@ -1,4 +1,4 @@
-// The arithmetic of the kit's game shell (.cz-gameshell in components.css, drawn in 2D by
+// The arithmetic of the kit's game shell (.gz-gameshell in components.css, drawn in 2D by
 // src/components/ui/game-shell.tsx): the lengths its rules write, the declarations its panels, overlays and HUD are
 // drawn with (held to the stylesheet by tests/spatial-game-shell.test.mjs), the layer stack the 2D shell keeps (LIFO,
 // copied from src/lib/layer-stack.ts and held to it by the test), what Escape does, and when focus returns to the
@@ -24,41 +24,41 @@ export type GameShellLabels = {
 export const GAME_SHELL_LABELS: GameShellLabels = { close: "Close", stageLabel: "Playable viewport" };
 
 /**
- * The numbers .cz-gameshell writes, in design px (a rem is 16px). The 2D shell is sized by its container; in the
+ * The numbers .gz-gameshell writes, in design px (a rem is 16px). The 2D shell is sized by its container; in the
  * view it is the view, so only the sizes of its layers are kept here.
  */
 export const GAME_SHELL = {
   /** The breakpoint under which a panel becomes a bottom sheet (GameShellProps.mobileBreakpoint). */
   mobileBreakpoint: 768,
-  /** .cz-gameshell { min-height: 520px }: the container layout's floor. */
+  /** .gz-gameshell { min-height: 520px }: the container layout's floor. */
   minHeight: 520,
-  /** .cz-gameshell__panel--right/--left: top, right and bottom are var(--cz-space-3) = 12px; width min(380px, 100% - 24px). */
+  /** .gz-gameshell__panel--right/--left: top, right and bottom are var(--gz-space-3) = 12px; width min(380px, 100% - 24px). */
   panelInset: 12,
   panelWidth: 380,
-  /** .cz-gameshell__panel--bottom { max-height: 82% } */
+  /** .gz-gameshell__panel--bottom { max-height: 82% } */
   bottomMaxHeightRatio: 0.82,
-  /** .cz-gameshell__grab { width: 44px; height: 5px; margin: var(--cz-space-2) auto 0 } */
+  /** .gz-gameshell__grab { width: 44px; height: 5px; margin: var(--gz-space-2) auto 0 } */
   grabWidth: 44,
   grabHeight: 5,
   grabTop: 8,
-  /** .cz-gameshell__panel-head { padding: var(--cz-space-4) var(--cz-space-4) var(--cz-space-3) } */
+  /** .gz-gameshell__panel-head { padding: var(--gz-space-4) var(--gz-space-4) var(--gz-space-3) } */
   headPadTop: 16,
   headPadX: 16,
   headPadBottom: 12,
-  /** .cz-gameshell__panel-body { padding: var(--cz-space-4) } */
+  /** .gz-gameshell__panel-body { padding: var(--gz-space-4) } */
   bodyPad: 16,
-  /** .cz-gameshell__panel-title { font-size: var(--cz-font-size-lg); line-height: 1.25 } */
+  /** .gz-gameshell__panel-title { font-size: var(--gz-font-size-lg); line-height: 1.25 } */
   titleSize: 20,
   titleLineHeight: 1.25,
-  /** .cz-gameshell__panel-desc { font-size: var(--cz-font-size-sm) } */
+  /** .gz-gameshell__panel-desc { font-size: var(--gz-font-size-sm) } */
   descSize: 14,
-  /** .cz-gameshell__overlay--sm / --md / --lg: max-width 360, 480, 660 */
+  /** .gz-gameshell__overlay--sm / --md / --lg: max-width 360, 480, 660 */
   overlayWidth: { sm: 360, md: 480, lg: 660 } as const,
-  /** .cz-gameshell__overlay-wrap { padding: var(--cz-space-4) } */
+  /** .gz-gameshell__overlay-wrap { padding: var(--gz-space-4) } */
   overlayWrapPad: 16,
-  /** .cz-gameshell__backdrop { backdrop-filter: blur(3px) } */
+  /** .gz-gameshell__backdrop { backdrop-filter: blur(3px) } */
   backdropBlur: 3,
-  /** .cz-gameshell__hud { gap: var(--cz-space-2); padding: var(--cz-space-3) } */
+  /** .gz-gameshell__hud { gap: var(--gz-space-2); padding: var(--gz-space-3) } */
   hudGap: 8,
   hudPad: 12,
 } as const;
@@ -68,47 +68,47 @@ export const GAME_SHELL = {
  * The test holds each one to the sheet; the component's numbers above are the same values.
  */
 export const GAME_SHELL_RULE = {
-  root: ["min-height: 520px", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-xl)"],
-  hud: ["gap: var(--cz-space-2)", "padding: var(--cz-space-3)", "pointer-events: none"],
-  backdrop: ["background: var(--cz-overlay)", "backdrop-filter: blur(3px)", "animation: cz-fade-in var(--cz-motion-fast) ease-out"],
+  root: ["min-height: 520px", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-xl)"],
+  hud: ["gap: var(--gz-space-2)", "padding: var(--gz-space-3)", "pointer-events: none"],
+  backdrop: ["background: var(--gz-overlay)", "backdrop-filter: blur(3px)", "animation: gz-fade-in var(--gz-motion-fast) ease-out"],
   panelRight: [
-    "top: var(--cz-space-3)",
-    "right: var(--cz-space-3)",
-    "bottom: var(--cz-space-3)",
-    "width: min(380px, calc(100% - var(--cz-space-6)))",
-    "border-radius: var(--cz-radius-xl)",
-    "animation: cz-slide-r var(--cz-motion-base) var(--cz-motion-ease-out)",
+    "top: var(--gz-space-3)",
+    "right: var(--gz-space-3)",
+    "bottom: var(--gz-space-3)",
+    "width: min(380px, calc(100% - var(--gz-space-6)))",
+    "border-radius: var(--gz-radius-xl)",
+    "animation: gz-slide-r var(--gz-motion-base) var(--gz-motion-ease-out)",
   ],
   panelLeft: [
-    "top: var(--cz-space-3)",
-    "left: var(--cz-space-3)",
-    "bottom: var(--cz-space-3)",
-    "width: min(380px, calc(100% - var(--cz-space-6)))",
-    "border-radius: var(--cz-radius-xl)",
-    "animation: cz-slide-l var(--cz-motion-base) var(--cz-motion-ease-out)",
+    "top: var(--gz-space-3)",
+    "left: var(--gz-space-3)",
+    "bottom: var(--gz-space-3)",
+    "width: min(380px, calc(100% - var(--gz-space-6)))",
+    "border-radius: var(--gz-radius-xl)",
+    "animation: gz-slide-l var(--gz-motion-base) var(--gz-motion-ease-out)",
   ],
   panelBottom: [
     "left: 0",
     "right: 0",
     "bottom: 0",
     "max-height: 82%",
-    "border-radius: var(--cz-radius-xl) var(--cz-radius-xl) 0 0",
-    "animation: cz-slide-b var(--cz-motion-base) var(--cz-motion-ease-out)",
+    "border-radius: var(--gz-radius-xl) var(--gz-radius-xl) 0 0",
+    "animation: gz-slide-b var(--gz-motion-base) var(--gz-motion-ease-out)",
   ],
-  grab: ["width: 44px", "height: 5px", "margin: var(--cz-space-2) auto 0"],
-  head: ["padding: var(--cz-space-4) var(--cz-space-4) var(--cz-space-3)", "gap: var(--cz-space-3)"],
-  title: ["font-size: var(--cz-font-size-lg)", "line-height: 1.25"],
-  desc: ["font-size: var(--cz-font-size-sm)"],
-  body: ["padding: var(--cz-space-4)"],
-  overlay: ["border: var(--cz-border-frame) solid var(--cz-outline)", "border-radius: var(--cz-radius-xl)", "animation: cz-bounce-in var(--cz-motion-base) var(--cz-motion-ease-out)"],
+  grab: ["width: 44px", "height: 5px", "margin: var(--gz-space-2) auto 0"],
+  head: ["padding: var(--gz-space-4) var(--gz-space-4) var(--gz-space-3)", "gap: var(--gz-space-3)"],
+  title: ["font-size: var(--gz-font-size-lg)", "line-height: 1.25"],
+  desc: ["font-size: var(--gz-font-size-sm)"],
+  body: ["padding: var(--gz-space-4)"],
+  overlay: ["border: var(--gz-border-frame) solid var(--gz-outline)", "border-radius: var(--gz-radius-xl)", "animation: gz-bounce-in var(--gz-motion-base) var(--gz-motion-ease-out)"],
   overlaySm: "max-width: 360px",
   overlayMd: "max-width: 480px",
   overlayLg: "max-width: 660px",
 } as const;
 
-/** The glass declarations of the shell's panels and overlays (glass.css: .cz-gameshell__panel, .cz-gameshell__overlay). */
+/** The glass declarations of the shell's panels and overlays (glass.css: .gz-gameshell__panel, .gz-gameshell__overlay). */
 export const GAME_SHELL_GLASS = {
-  board: ["border-width: 0", "box-shadow: var(--cz-glass-rim), 0 22px 44px -14px rgb(0 0 0 / 0.34)"],
+  board: ["border-width: 0", "box-shadow: var(--gz-glass-rim), 0 22px 44px -14px rgb(0 0 0 / 0.34)"],
 } as const;
 
 /* The 2D layer stack (src/lib/layer-stack.ts), copied verbatim: the test holds each function to the 2D file. */

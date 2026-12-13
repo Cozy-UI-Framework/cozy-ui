@@ -10,11 +10,11 @@ export type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary" | (st
 export type RarityConfig = { label: string; /** Any CSS colour. Defaults use palette roles. */ color: string };
 
 export const DEFAULT_RARITIES: Record<string, RarityConfig> = {
-  common: { label: "Common", color: "var(--cz-rarity-common)" },
-  uncommon: { label: "Uncommon", color: "var(--cz-rarity-uncommon)" },
-  rare: { label: "Rare", color: "var(--cz-rarity-rare)" },
-  epic: { label: "Epic", color: "var(--cz-rarity-epic)" },
-  legendary: { label: "Legendary", color: "var(--cz-rarity-legendary)" },
+  common: { label: "Common", color: "var(--gz-rarity-common)" },
+  uncommon: { label: "Uncommon", color: "var(--gz-rarity-uncommon)" },
+  rare: { label: "Rare", color: "var(--gz-rarity-rare)" },
+  epic: { label: "Epic", color: "var(--gz-rarity-epic)" },
+  legendary: { label: "Legendary", color: "var(--gz-rarity-legendary)" },
 };
 
 export type ItemStat = {
@@ -78,7 +78,7 @@ export function GameIcon({ icon, alt = "" }: { icon?: React.ReactNode; alt?: str
 function RarityBadge({ rarity, rarities, className, ...props }: { rarity?: Rarity; rarities?: Record<string, RarityConfig> } & React.ComponentProps<"span">) {
   if (!rarity) return null;
   return (
-    <span data-slot="rarity-badge" data-rarity={rarity} className={cn("cz-rarity", className)} style={rarityStyle(rarity, rarities)} {...props}>
+    <span data-slot="rarity-badge" data-rarity={rarity} className={cn("gz-rarity", className)} style={rarityStyle(rarity, rarities)} {...props}>
       {rarityLabel(rarity, rarities)}
     </span>
   );
@@ -121,21 +121,21 @@ const ItemSlot = React.forwardRef<HTMLButtonElement, ItemSlotProps>(function Ite
       data-drop-target={dropTarget || undefined}
       data-rarity={item?.rarity}
       aria-disabled={isLocked || item?.disabled || undefined}
-      className={cn("cz-slot", className)}
+      className={cn("gz-slot", className)}
       style={{ ...(size ? ({ "--slot": `${size}px` } as React.CSSProperties) : null), ...rarityStyle(item?.rarity, rarities), ...style }}
       {...props}
     >
       {isLocked ? (
-        <svg className="cz-slot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+        <svg className="gz-slot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
       ) : item ? (
         <>
-          <span className="cz-slot__icon"><GameIcon icon={item.icon} alt="" /></span>
-          {item.corner != null && <span className="cz-slot__corner">{item.corner}</span>}
-          {qty != null && !(hideSingleQuantity && qty === 1) && <span className="cz-slot__qty">{qty}</span>}
-          {item.meter != null && <span className="cz-slot__meter" style={{ "--meter": `${Math.max(0, Math.min(1, item.meter)) * 100}%` } as React.CSSProperties} />}
+          <span className="gz-slot__icon"><GameIcon icon={item.icon} alt="" /></span>
+          {item.corner != null && <span className="gz-slot__corner">{item.corner}</span>}
+          {qty != null && !(hideSingleQuantity && qty === 1) && <span className="gz-slot__qty">{qty}</span>}
+          {item.meter != null && <span className="gz-slot__meter" style={{ "--meter": `${Math.max(0, Math.min(1, item.meter)) * 100}%` } as React.CSSProperties} />}
         </>
       ) : (
-        placeholder != null && <span className="cz-slot__placeholder">{placeholder}</span>
+        placeholder != null && <span className="gz-slot__placeholder">{placeholder}</span>
       )}
     </button>
   );
@@ -157,16 +157,16 @@ const TONES = ["success", "info", "reward", "primary", "danger"];
 /** A labelled meter for health, energy, mood or experience. */
 function StatBar({ label, value, max, tone = "success", icon, valueText, className, style, ...props }: StatBarProps) {
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
-  const fill = TONES.includes(tone) ? `var(--cz-${tone === "danger" ? "danger" : tone})` : tone;
+  const fill = TONES.includes(tone) ? `var(--gz-${tone === "danger" ? "danger" : tone})` : tone;
   return (
-    <div data-slot="stat-bar" className={cn("cz-statbar", className)} style={{ "--fill": fill, ...style } as React.CSSProperties} {...props}>
-      <div className="cz-statbar__head">
-        {icon != null && <span className="cz-statbar__icon">{icon}</span>}
-        <span className="cz-statbar__label">{label}</span>
-        <span className="cz-statbar__value">{valueText ?? `${value} / ${max}`}</span>
+    <div data-slot="stat-bar" className={cn("gz-statbar", className)} style={{ "--fill": fill, ...style } as React.CSSProperties} {...props}>
+      <div className="gz-statbar__head">
+        {icon != null && <span className="gz-statbar__icon">{icon}</span>}
+        <span className="gz-statbar__label">{label}</span>
+        <span className="gz-statbar__value">{valueText ?? `${value} / ${max}`}</span>
       </div>
-      <div className="cz-statbar__track" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={typeof label === "string" ? label : undefined}>
-        <div className="cz-statbar__fill" style={{ width: `${pct}%` }} />
+      <div className="gz-statbar__track" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-label={typeof label === "string" ? label : undefined}>
+        <div className="gz-statbar__fill" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

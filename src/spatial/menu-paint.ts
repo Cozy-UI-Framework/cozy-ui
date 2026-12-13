@@ -1,6 +1,6 @@
 // The piece of the kit's menu that a component paints once: the dot of a radio row. The 2D component draws it
-// as an inline span — "block size-3 rounded-full border-2 border-[var(--cz-outline)] bg-[var(--cz-success-bright)]"
-// — a 12px disc of --cz-success-bright with a 2px ring of --cz-outline, identical in plastic and under Liquid
+// as an inline span — "block size-3 rounded-full border-2 border-[var(--gz-outline)] bg-[var(--gz-success-bright)]"
+// — a 12px disc of --gz-success-bright with a 2px ring of --gz-outline, identical in plastic and under Liquid
 // Glass (glass.css restyles no rule of it). Dependency-free: the PR workflow runs the tests without node_modules.
 
 /** The dot of a radio row of the menu, as the 2D component draws it. */

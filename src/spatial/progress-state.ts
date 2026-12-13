@@ -1,46 +1,46 @@
-// The arithmetic of the kit's progress bar (.cz-progress in components.css, drawn by src/components/ui/progress.tsx):
+// The arithmetic of the kit's progress bar (.gz-progress in components.css, drawn by src/components/ui/progress.tsx):
 // how far its fill stands, how wide it is while something is pending, and the lengths and the animations its rule
 // and its keyframes are read in. Dependency-free: pnpm test.
 
-/** --fill of .cz-progress__fill: --cz-reward, and the tone classes that take its place. An error is danger. */
+/** --fill of .gz-progress__fill: --gz-reward, and the tone classes that take its place. An error is danger. */
 export type ProgressTone = "reward" | "success" | "primary" | "danger" | "info";
 
-/** .cz-progress, as its rule and its component draw it. */
+/** .gz-progress, as its rule and its component draw it. */
 export const PROGRESS = {
-  /** 22px tall, inside a thick border; 14px (.cz-progress--sm) inside a thin one. */
+  /** 22px tall, inside a thick border; 14px (.gz-progress--sm) inside a thin one. */
   height: 22,
   smallHeight: 14,
   /** A bar on its own is as wide as the kit's own demos give one: the full width of a max-w-sm block. */
   width: 384,
-  /** .cz-progress[data-error]: a ring 3px wide of --cz-danger at 24%, round the outside of the border. */
+  /** .gz-progress[data-error]: a ring 3px wide of --gz-danger at 24%, round the outside of the border. */
   errorRing: 3,
   errorAlpha: 0.24,
   /** The stripes (repeating-linear-gradient(-45deg)): 8px clear, then 8px of white at 18%. One tile of them is 22.63px square: two periods across the diagonal of a square. */
   stripe: { clear: 8, band: 8, alpha: 0.18, angle: -45, tile: 22.63 },
-  /** .cz-progress[data-pending] .cz-progress__fill: 45% of the track's width. */
+  /** .gz-progress[data-pending] .gz-progress__fill: 45% of the track's width. */
   pendingShare: 0.45,
 } as const;
 
 /**
- * What .cz-progress__fill paints itself with, as its rule writes it: the gloss, the top layer of its background,
+ * What .gz-progress__fill paints itself with, as its rule writes it: the gloss, the top layer of its background,
  * and in plastic the edge it throws before it (box-shadow); under Liquid Glass an inner light along its top edge
  * stands in its place (GLASS_RUN_LIGHT, paint.ts). Read by cssGradient and cssOuterShadows, never retyped.
  */
 export const PROGRESS_PAINT = {
   gloss: "linear-gradient(180deg, rgb(255 255 255 / 0.55) 0 22%, rgb(255 255 255 / 0.12) 40%, transparent 60%, rgb(0 0 0 / 0.16) 100%)",
-  edge: "2px 0 0 var(--cz-outline)",
+  edge: "2px 0 0 var(--gz-outline)",
 } as const;
 
 /** The animations the fill plays, as its rules write them. */
 export const PROGRESS_ANIMATION = {
-  /** cz-stripes: the stripe layer slides one tile (22.63px) to the right, over and over. */
-  stripes: "cz-stripes 900ms linear infinite",
+  /** gz-stripes: the stripe layer slides one tile (22.63px) to the right, over and over. */
+  stripes: "gz-stripes 900ms linear infinite",
   /** The same, faster, while something is pending. */
-  stripesPending: "cz-stripes 700ms linear infinite",
-  /** cz-indeterminate: the fill's own width being 45% of the track, it crosses from 110% of itself out on the left to 240% on the right. */
-  indeterminate: "cz-indeterminate 1.4s var(--cz-motion-ease-out) infinite",
-  /** cz-glint: the fill brightens to 1.18 and back. */
-  glint: "cz-glint 1.4s ease-in-out infinite",
+  stripesPending: "gz-stripes 700ms linear infinite",
+  /** gz-indeterminate: the fill's own width being 45% of the track, it crosses from 110% of itself out on the left to 240% on the right. */
+  indeterminate: "gz-indeterminate 1.4s var(--gz-motion-ease-out) infinite",
+  /** gz-glint: the fill brightens to 1.18 and back. */
+  glint: "gz-glint 1.4s ease-in-out infinite",
 } as const;
 
 /** The `animation:` of the fill for a state, as its three rules cascade: the stripes always, and what the state adds. */

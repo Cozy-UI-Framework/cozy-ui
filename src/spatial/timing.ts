@@ -1,4 +1,4 @@
-// The time arithmetic the props and camera of Cozy Spatial are drawn with: easing, progress, pop, pulse and
+// The time arithmetic the props and camera of Goozz Spatial are drawn with: easing, progress, pop, pulse and
 // keyframes over a time in seconds. It is the same arithmetic as src/lib/timeline.ts, kept inside the foundation
 // because the registry installs spatial-core on its own and a foundation file cannot import @/lib or ../lib;
 // tests/spatial-timing.test.mjs holds the two together. Dependency-free: pnpm test runs without node_modules.
@@ -13,7 +13,7 @@ export function lerp3(a: Vec3, b: Vec3, u: number): [number, number, number] {
   return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
 }
 
-/** The kit's easing curves. `back` overshoots a little and settles, like --cz-motion-ease-bounce. */
+/** The kit's easing curves. `back` overshoots a little and settles, like --gz-motion-ease-bounce. */
 export const ease = {
   linear: ((x) => x) as Ease,
   in: ((x) => x * x) as Ease,

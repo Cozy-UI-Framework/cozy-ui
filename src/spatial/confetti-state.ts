@@ -1,5 +1,5 @@
 // The confetti of the victory banner: the pure part of src/lib/particles.ts (its bits, their launch values and where
-// each is `since` seconds after the burst), and the 2D rule's words (.cz-confetti__bit in components.css). Pure: the
+// each is `since` seconds after the burst), and the 2D rule's words (.gz-confetti__bit in components.css). Pure: the
 // same time always draws the same pieces. Dependency-free: the tests run without node_modules.
 
 export type ConfettiOrigin = "corners" | "bottom";
@@ -7,19 +7,19 @@ export type ConfettiBit = { side: 1 | -1; color: number; w: number; h: number; s
 
 /** The six palette colours the bits cycle through, as the 2D component's defaults. */
 export const CONFETTI_COLOURS: readonly string[] = [
-  "var(--cz-primary)",
-  "var(--cz-reward)",
-  "var(--cz-info)",
-  "var(--cz-success-bright)",
-  "var(--cz-surface-top)",
-  "var(--cz-secondary)",
+  "var(--gz-primary)",
+  "var(--gz-reward)",
+  "var(--gz-info)",
+  "var(--gz-success-bright)",
+  "var(--gz-surface-top)",
+  "var(--gz-secondary)",
 ];
 
 /** The 2D component's default count. */
 export const CONFETTI_COUNT = 90;
 
-/** .cz-confetti__bit: a 1px-or-0.15u outline in the outline colour, corners of 0.25u. */
-export const CONFETTI_BIT = { outlineU: 0.15, outlinePx: 1, radiusU: 0.25, outline: "var(--cz-outline)" } as const;
+/** .gz-confetti__bit: a 1px-or-0.15u outline in the outline colour, corners of 0.25u. */
+export const CONFETTI_BIT = { outlineU: 0.15, outlinePx: 1, radiusU: 0.25, outline: "var(--gz-outline)" } as const;
 
 /** Copy of hash01 in src/lib/particles.ts. */
 export function hash01(i: number, salt = 0): number {

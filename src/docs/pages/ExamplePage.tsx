@@ -10,7 +10,7 @@ export function ExamplePage({ path }: { path: string }) {
         <h1 className="doc-h1">{demo.title}</h1>
         <p className="doc-lead">{demo.description}</p>
         <Preview key={demo.slug} ex={example(demo.example)} stageClassName={demo.slug === "pump-station" ? "doc-stage--flush" : undefined} />
-        <p className="doc-note mt-6">Every piece of this game is a Cozy UI component plus a few lines of state. Open the Code tab to copy it.</p>
+        <p className="doc-note mt-6">Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.</p>
       </>
     );
   }

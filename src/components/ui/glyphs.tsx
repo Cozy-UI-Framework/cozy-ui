@@ -45,7 +45,7 @@ export const InfoGlyph = (p: P) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" strokeWidth={2.6} /><path d="M12 11v5.5M12 7.6v.1" /></svg>
 );
 export const SpinnerGlyph = (p: P) => (
-  <svg {...base} {...p} style={{ animation: "cz-spin 0.9s linear infinite", ...(p.style ?? {}) }}>
+  <svg {...base} {...p} style={{ animation: "gz-spin 0.9s linear infinite", ...(p.style ?? {}) }}>
     <path d="M12 4a8 8 0 1 1-8 8" />
   </svg>
 );

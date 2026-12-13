@@ -1,4 +1,4 @@
-// The kit's shop (shop-state.ts) held against its rules (.cz-shop* in components.css, glass.css) and the 2D component
+// The kit's shop (shop-state.ts) held against its rules (.gz-shop* in components.css, glass.css) and the 2D component
 // (src/components/ui/shop.tsx): the copied lines are the 2D file's, the grid and the card are the rule's numbers.
 // Run: pnpm test
 import { test } from "node:test";
@@ -14,13 +14,13 @@ const shop = source("../src/components/ui/shop.tsx");
 const component = source("../src/spatial/components/spatial-shop.tsx");
 
 test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-shop__grid", "gap: 18px 12px", "grid-template-columns: repeat(auto-fill, minmax(min(var(--card, 168px), 100%), 1fr))");
-  plastic.declares(".cz-shop__art", "width: 62%", "max-width: 120px", "aspect-ratio: 1");
-  plastic.declares('.cz-shop__item[data-kind="pack"] .cz-shop__art', "width: 70%", "max-width: 132px");
-  plastic.declares(".cz-shop__text", "gap: 4px");
-  plastic.declares(".cz-shop__foot", "gap: 6px");
-  plastic.declares(".cz-shop__name", "font-size: var(--cz-font-size-sm)", "line-height: 1.25");
-  plastic.declares('.cz-shop__item[data-sold-out] .cz-shop__art', "filter: grayscale(0.85)", "opacity: 0.55");
+  plastic.declares(".gz-shop__grid", "gap: 18px 12px", "grid-template-columns: repeat(auto-fill, minmax(min(var(--card, 168px), 100%), 1fr))");
+  plastic.declares(".gz-shop__art", "width: 62%", "max-width: 120px", "aspect-ratio: 1");
+  plastic.declares('.gz-shop__item[data-kind="pack"] .gz-shop__art', "width: 70%", "max-width: 132px");
+  plastic.declares(".gz-shop__text", "gap: 4px");
+  plastic.declares(".gz-shop__foot", "gap: 6px");
+  plastic.declares(".gz-shop__name", "font-size: var(--gz-font-size-sm)", "line-height: 1.25");
+  plastic.declares('.gz-shop__item[data-sold-out] .gz-shop__art', "filter: grayscale(0.85)", "opacity: 0.55");
   assert.deepEqual([SHOP_GRID.cardSize, SHOP_GRID.rowGap, SHOP_GRID.colGap], [168, 18, 12]);
   assert.deepEqual([SHOP_ART.share, SHOP_ART.max, SHOP_ART.packShare, SHOP_ART.packMax], [0.62, 120, 0.7, 132]);
   assert.deepEqual([SHOP_GAP.text, SHOP_GAP.foot], [4, 6]);

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton, SpatialRewardReveal, type SpatialRevealReward } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
@@ -20,7 +20,7 @@ export default function SpatialRewardRevealDemo() {
   const [status, setStatus] = React.useState("Open the chest on the console.");
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialButton id="demo-reveal-open" label="Open the chest" width={OPEN.width} position={[OPEN.x, OPEN.y, 0.02]} onPress={() => setOpen(true)} />
       <SpatialRewardReveal
         open={open}

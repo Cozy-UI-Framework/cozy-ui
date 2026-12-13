@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialDataTable } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { plots } from "./data-table-plots";
 import { BOARD, columns } from "./spatial-data-table-demo";
@@ -24,7 +24,7 @@ export default function SpatialDataTableStates() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDataTable
         label="Plots (states)"
         width={720}

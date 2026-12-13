@@ -35,7 +35,7 @@ export function GameUi() {
   const bySlug = new Map(components.map((c) => [c.slug, c]));
   return (
     <article>
-      <h1 className="doc-h1">Cozy Game Kit</h1>
+      <h1 className="doc-h1">Goozz Game Kit</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">Game Kit</Badge>
         <Badge variant="outline">{kit.length} 2D components · {blocks.length} full screens · 3D / VR / AR Spatial ready</Badge>
@@ -44,7 +44,7 @@ export function GameUi() {
         Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives.
         Start with <Link to="/docs/components/game-shell">Game Shell</Link> for desktop and mobile layers, drop in
         inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with{" "}
-        <Link to="/docs/spatial">Cozy Spatial</Link>.
+        <Link to="/docs/spatial">Goozz Spatial</Link>.
         Plain data in, events out, so they fit React state, a store, a server or an ECS.
       </p>
 
@@ -52,7 +52,7 @@ export function GameUi() {
       <div className="grid gap-6">
         {GAME_SECTIONS.map(([section, slugs]) => (
           <section key={section} className="grid gap-3">
-            <h3 className="m-0 text-base font-semibold text-[var(--cz-text)]">{section}</h3>
+            <h3 className="m-0 text-base font-semibold text-[var(--gz-text)]">{section}</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               {slugs.map((slug) => {
                 const doc = bySlug.get(slug);
@@ -62,14 +62,14 @@ export function GameUi() {
                   <Link
                     key={slug}
                     to={`/docs/components/${slug}`}
-                    className="cz-card cz-card--interactive"
-                    style={{ gap: "var(--cz-space-2)", padding: "var(--cz-space-4)", textDecoration: "none" }}
+                    className="gz-card gz-card--interactive"
+                    style={{ gap: "var(--gz-space-2)", padding: "var(--gz-space-4)", textDecoration: "none" }}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[var(--cz-text)]">{doc.title}</span>
+                      <span className="font-semibold text-[var(--gz-text)]">{doc.title}</span>
                       {isNew && <Badge variant="default">New</Badge>}
                     </div>
-                    <p className="m-0 text-xs leading-relaxed text-[var(--cz-text-muted)]">{doc.description}</p>
+                    <p className="m-0 text-xs leading-relaxed text-[var(--gz-text-muted)]">{doc.description}</p>
                   </Link>
                 );
               })}
@@ -78,17 +78,17 @@ export function GameUi() {
         ))}
 
         <section className="grid gap-3">
-          <h3 className="m-0 text-base font-semibold text-[var(--cz-text)]">Full-screen blocks</h3>
+          <h3 className="m-0 text-base font-semibold text-[var(--gz-text)]">Full-screen blocks</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             {blocks.map((b) => (
               <Link
                 key={b.slug}
                 to={`/blocks/${b.slug}`}
-                className="cz-card cz-card--interactive"
-                style={{ gap: "var(--cz-space-2)", padding: "var(--cz-space-4)", textDecoration: "none" }}
+                className="gz-card gz-card--interactive"
+                style={{ gap: "var(--gz-space-2)", padding: "var(--gz-space-4)", textDecoration: "none" }}
               >
-                <span className="font-semibold text-[var(--cz-text)]">{b.title}</span>
-                <p className="m-0 text-xs leading-relaxed text-[var(--cz-text-muted)]">{b.description}</p>
+                <span className="font-semibold text-[var(--gz-text)]">{b.title}</span>
+                <p className="m-0 text-xs leading-relaxed text-[var(--gz-text-muted)]">{b.description}</p>
               </Link>
             ))}
           </div>
@@ -112,10 +112,10 @@ export function GameUi() {
         With npm, the entire Game Kit, simulation controls and UI sound ship in one package (see the full{" "}
         <Link to="/docs/installation">Installation guide</Link> for 3D / VR / AR Spatial setup, styles and palettes):
       </p>
-      <CodeBlock title="Terminal" code={`npm install @0xtrou/cozy-ui`} />
-      <CodeBlock title="main.tsx" code={`import "@0xtrou/cozy-ui/fonts.css"\nimport "@0xtrou/cozy-ui/styles.css"\nimport { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/cozy-ui"`} />
+      <CodeBlock title="Terminal" code={`npm install @0xtrou/goozz-ui`} />
+      <CodeBlock title="main.tsx" code={`import "@0xtrou/goozz-ui/fonts.css"\nimport "@0xtrou/goozz-ui/styles.css"\nimport { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@0xtrou/goozz-ui"`} />
       <p className="doc-p mt-4">Or copy the source directly from the shadcn GitHub Registry and customise anything:</p>
-      <CodeBlock title="Terminal" code={`npx shadcn@latest add ${["cozy-theme", "game-shell", "inventory", "item-info", "character-info", "gallery", "item-card", "game-map", "currency-bar", "shop", "purchase-dialog", "perk-picker", "skill-tree", "buff-bar", "crafting", "order-board", "leaderboard", "dialogue-box", "reward-reveal", "game-menu", "plot-grid", "growth-timer", "day-clock", "quest-log", "achievements", "daily-reward"].map((n) => `${REGISTRY_NAMESPACE}/${n}`).join(" ")}`} />
+      <CodeBlock title="Terminal" code={`npx shadcn@latest add ${["goozz-theme", "game-shell", "inventory", "item-info", "character-info", "gallery", "item-card", "game-map", "currency-bar", "shop", "purchase-dialog", "perk-picker", "skill-tree", "buff-bar", "crafting", "order-board", "leaderboard", "dialogue-box", "reward-reveal", "game-menu", "plot-grid", "growth-timer", "day-clock", "quest-log", "achievements", "daily-reward"].map((n) => `${REGISTRY_NAMESPACE}/${n}`).join(" ")}`} />
 
       <h2 className="doc-h2" id="data">Data in, events out</h2>
       <p className="doc-p">
@@ -123,7 +123,7 @@ export function GameUi() {
         hand the components a view of it. Each item, card, entry and marker has a <code className="doc-inline">data</code> field
         typed by you, so your own object comes back in every event.
       </p>
-      <CodeBlock title="Backpack.tsx" code={`import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/cozy-ui"
+      <CodeBlock title="Backpack.tsx" code={`import { Inventory, ItemInfo, type GameItem, type InventorySlots } from "@0xtrou/goozz-ui"
 
 // Your game state: a store, a server snapshot or ECS components.
 const bag: InventorySlots = useGame((s) => s.bag)
@@ -145,7 +145,7 @@ const [selected, setSelected] = useState<number | null>(null)
 
       <h2 className="doc-h2" id="cards">Cards from your items</h2>
       <p className="doc-p">A card is one object. Art can be a React node (SVG, sprite, canvas) or an image URL; elements and rarities are your own sets.</p>
-      <CodeBlock title="Deck.tsx" code={`import { ItemCard, CardHand, type CardData } from "@0xtrou/cozy-ui"
+      <CodeBlock title="Deck.tsx" code={`import { ItemCard, CardHand, type CardData } from "@0xtrou/goozz-ui"
 
 const toCard = (c: MyCard): CardData<MyCard> => ({
   id: c.id, name: c.name, art: c.imageUrl, rarity: c.rarity, element: c.element,
@@ -162,7 +162,7 @@ const toCard = (c: MyCard): CardData<MyCard> => ({
         Use your game's own coordinates. Both components take the same object, so the minimap and the full map never disagree.
         Mark a region <code className="doc-inline">discovered: false</code> to keep it under clouds until the player gets there.
       </p>
-      <CodeBlock title="WorldMap.tsx" code={`import { GameMap, MiniMap, useRegionChange } from "@0xtrou/cozy-ui"
+      <CodeBlock title="WorldMap.tsx" code={`import { GameMap, MiniMap, useRegionChange } from "@0xtrou/goozz-ui"
 
 const world = {
   mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",
@@ -180,12 +180,12 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
 
       <h2 className="doc-h2" id="shop">Shop and payments</h2>
       <p className="doc-p">
-        Cozy UI draws the store; it never charges anyone. In-game prices use your currencies (<code className="doc-inline">{"{ currency: \"coin\", amount: 120 }"}</code>);
+        Goozz UI draws the store; it never charges anyone. In-game prices use your currencies (<code className="doc-inline">{"{ currency: \"coin\", amount: 120 }"}</code>);
         real-money prices are strings your store SDK already formatted (<code className="doc-inline">{"{ real: \"$4.99\" }"}</code>). Call the App Store or
         Google Play in-app purchase API (required for digital goods in mobile apps) or Stripe on the web from <code className="doc-inline">onConfirm</code>, and return its Promise:
         the dialog shows busy, then success or the error with a retry.
       </p>
-      <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/cozy-ui"
+      <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@0xtrou/goozz-ui"
 
 <Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
@@ -205,7 +205,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         The game keeps the rules: which perks are offered, how many points the player has, when a buff ends. The components show them and report choices.
         Skill points are yours to count; <code className="doc-inline">spentPoints(ranks, nodes)</code> and <code className="doc-inline">canLearn(...)</code> help on the server too.
       </p>
-      <CodeBlock title="LevelUp.tsx" code={`import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/cozy-ui"
+      <CodeBlock title="LevelUp.tsx" code={`import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@0xtrou/goozz-ui"
 
 <PerkPicker perks={offer} rerolls={rerolls} onReroll={reroll} onConfirm={(perk) => game.takePerk(perk.id)} />
 
@@ -217,7 +217,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
 
       <h2 className="doc-h2" id="theming">Rarities, elements and look</h2>
       <ul className="doc-p list-disc pl-5">
-        <li>Rarity colours come from the palette (<code className="doc-inline">--cz-rarity-common</code> … <code className="doc-inline">--cz-rarity-legendary</code>). Pass <code className="doc-inline">rarities</code> to use your own names and colours.</li>
+        <li>Rarity colours come from the palette (<code className="doc-inline">--gz-rarity-common</code> … <code className="doc-inline">--gz-rarity-legendary</code>). Pass <code className="doc-inline">rarities</code> to use your own names and colours.</li>
         <li>Card elements come from <code className="doc-inline">DEFAULT_ELEMENTS</code>; pass <code className="doc-inline">elements</code> with your own set.</li>
         <li>Every <code className="doc-inline">render*</code> prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.</li>
         <li>All five <Link to="/docs/palettes">palettes</Link> and the <Link to="/docs/materials">glass material</Link> apply to the game components too.</li>
@@ -235,7 +235,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         For 2D web games (React, Phaser or PixiJS with a React overlay) mount Game Kit components inside{" "}
         <Link to="/docs/components/game-shell">GameShell</Link> over your canvas. For 3D, VR and AR worlds (Three.js,
         React Three Fiber and WebXR), pair your 2D HUD with in-world 3D controls from{" "}
-        <Link to="/docs/spatial">Cozy Spatial</Link> (<code className="doc-inline">@0xtrou/cozy-ui/spatial</code>) — see them running together in the{" "}
+        <Link to="/docs/spatial">Goozz Spatial</Link> (<code className="doc-inline">@0xtrou/goozz-ui/spatial</code>) — see them running together in the{" "}
         <Link to="/demos/pump-station">Pump Station (3D / VR / AR)</Link> playground.
         For Unity, the same tokens and class names map to UI Toolkit: see the <Link to="/docs/unity">Unity guide</Link>.
       </p>

@@ -1,4 +1,4 @@
-// The Cozy Spatial copy of the moment arithmetic (src/spatial/moment-state.ts) agrees with src/lib/moments.ts, so the
+// The Goozz Spatial copy of the moment arithmetic (src/spatial/moment-state.ts) agrees with src/lib/moments.ts, so the
 // 2D and 3D moments draw the same picture at the same clock time. The copy only changes its import (./timing for
 // ./timeline), so every function is compared over a table of times and options.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-moment-state.test.mjs

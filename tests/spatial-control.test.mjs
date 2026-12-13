@@ -1,4 +1,4 @@
-// Pure unit tests for Cozy Spatial unified input state machine (Desktop 3D / VR ray / AR / Keyboard)
+// Pure unit tests for Goozz Spatial unified input state machine (Desktop 3D / VR ray / AR / Keyboard)
 // and AR placement flow (preview -> place -> reposition).
 // Run: pnpm test
 import { test } from "node:test";

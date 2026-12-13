@@ -165,7 +165,7 @@ export function makeMotion(parentOf: (el: PaperEl) => PaperEl | null, ctx: Motio
   const start = (el: PaperEl, h: PaintHandle, now: number) => {
     pending.delete(el); held.delete(el); el.__ppPending = false;
     const cs = getComputedStyle(el), style = ctx.motionOf(el, cs);
-    const speed = (parseFloat(cs.getPropertyValue("--pp-speed")) || 1) * kitMotionScale(cs.getPropertyValue("--cz-motion-base"));   // --pp-speed: 2 = twice as slow (for reviewing motion)
+    const speed = (parseFloat(cs.getPropertyValue("--pp-speed")) || 1) * kitMotionScale(cs.getPropertyValue("--gz-motion-base"));   // --pp-speed: 2 = twice as slow (for reviewing motion)
     const old = h.mode === "redraw" ? /url\("?([^")]+)"?\)/.exec(el.__ppArt ?? el.style.getPropertyValue("--pp-art")) : null;   // the old drawing stays under the new one
     const dur = durationFor(h.area, h.mode) * speed;
     const url = motionSVG(h, dur, old ? old[1] : null, style === "cartoon", style === "cartoon" && ctx.pencilOf(el, cs));

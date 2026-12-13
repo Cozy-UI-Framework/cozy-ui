@@ -25,7 +25,7 @@ export const doc: ComponentDoc = {
     "The stage icon follows progress between `plantedAt` and `endsAt`: with 3 `stageIcons`, each shows for a third of the time. Without `stageIcons` the crop icon grows from 45% to full size.",
     "A growing plot past `endsAt` is drawn as ready even before your state changes, and `onTileReady` fires so you can update it. Harvesting plays when a ready plot changes to another state.",
     "Keyboard: arrow keys move focus (Home and End go to the row ends, with Ctrl to the first and last plot), Enter and Space use the tool. Plot names say state, crop, progress and time left to screen readers.",
-    "Inventory announces dragged items on window (`cz-item-drag`, `cz-item-drop` released outside the bag, `cz-item-dragend`, each with detail { item, x, y }); PlotGrid listens for them, so no wiring is needed between the two.",
+    "Inventory announces dragged items on window (`gz-item-drag`, `gz-item-drop` released outside the bag, `gz-item-dragend`, each with detail { item, x, y }); PlotGrid listens for them, so no wiring is needed between the two.",
     "Reduced motion stops the bounce, sparkle and pop.",
   ],
 };

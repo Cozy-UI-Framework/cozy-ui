@@ -173,7 +173,7 @@ function DialogueBox<T = unknown>({
   if (!line) return null;
   const sp = line.speaker;
   const tone = sp?.tone ?? "reward";
-  const toneColor = TONES.includes(tone) ? `var(--cz-${tone})` : tone;
+  const toneColor = TONES.includes(tone) ? `var(--gz-${tone})` : tone;
 
   return (
     <div
@@ -188,7 +188,7 @@ function DialogueBox<T = unknown>({
       aria-label={sp ? `${L.box}: ${sp.name}` : L.box}
       tabIndex={0}
       style={{ "--speaker": toneColor, ...style } as React.CSSProperties}
-      className={cn("cz-dialogue", className)}
+      className={cn("gz-dialogue", className)}
       onClick={(e) => {
         onClick?.(e);
         if (e.defaultPrevented || (e.target as HTMLElement).closest("button")) return;
@@ -203,31 +203,31 @@ function DialogueBox<T = unknown>({
       {...props}
     >
       {sp?.portrait != null && (
-        <div className="cz-dialogue__portrait" aria-hidden>
+        <div className="gz-dialogue__portrait" aria-hidden>
           <GameIcon icon={sp.portrait} alt="" />
         </div>
       )}
-      <div className="cz-dialogue__main">
-        {sp && <div className="cz-dialogue__name">{sp.name}</div>}
+      <div className="gz-dialogue__main">
+        {sp && <div className="gz-dialogue__name">{sp.name}</div>}
         {/* Screen readers get the whole line at once; the typed text is visual only. */}
-        <p className="cz-dialogue__sr" aria-live="polite" aria-atomic="true">{sp ? `${sp.name}: ${text}` : text}</p>
-        <p className="cz-dialogue__text" aria-hidden>
+        <p className="gz-dialogue__sr" aria-live="polite" aria-atomic="true">{sp ? `${sp.name}: ${text}` : text}</p>
+        <p className="gz-dialogue__text" aria-hidden>
           <span>{shown}</span>
-          <span className="cz-dialogue__rest">{rest}</span>
+          <span className="gz-dialogue__rest">{rest}</span>
         </p>
         {choices && done && (
-          <ol className="cz-dialogue__choices" aria-label={L.choices}>
+          <ol className="gz-dialogue__choices" aria-label={L.choices}>
             {choices.map((c, i) => (
               <li key={c.id}>
                 <button
                   type="button"
-                  className="cz-dialogue__choice"
+                  className="gz-dialogue__choice"
                   aria-disabled={c.disabled || undefined}
                   aria-label={`${i < 9 ? `${i + 1}. ` : ""}${plain(c)}${c.hint != null && typeof c.hint === "string" ? `, ${c.hint}` : ""}`}
                   onClick={() => { if (!c.disabled) onChoose?.(c, line); }}
                 >
-                  <span className="cz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
-                  <span className="cz-dialogue__label" aria-hidden>
+                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
+                  <span className="gz-dialogue__label" aria-hidden>
                     {c.label}
                     {c.hint != null && <small>{c.hint}</small>}
                   </span>
@@ -238,10 +238,10 @@ function DialogueBox<T = unknown>({
         )}
       </div>
       {onSkip && (
-        <Button type="button" variant="ghost" size="sm" className="cz-dialogue__skip" onClick={(e) => { e.stopPropagation(); onSkip(); }}>{L.skip}</Button>
+        <Button type="button" variant="ghost" size="sm" className="gz-dialogue__skip" onClick={(e) => { e.stopPropagation(); onSkip(); }}>{L.skip}</Button>
       )}
       {done && !choices && (
-        <button type="button" className="cz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
+        <button type="button" className="gz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
           <svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 7 6-7z" fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /></svg>
         </button>
       )}

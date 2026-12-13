@@ -14,14 +14,14 @@ export default function QuestLogTracker() {
   }));
   return (
     <div className="grid w-full gap-3">
-      <div className="relative h-[300px] w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-[3px] border-[var(--cz-outline)]">
+      <div className="relative h-[300px] w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-[3px] border-[var(--gz-outline)]">
         <Scene className="absolute inset-0 h-full w-full" />
         <QuestTracker quests={quests} title="Quests" className="absolute right-3 top-3" onSelect={(q) => setLog(`Open the log on ${q.title}`)} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={bump}>Do something useful</Button>
         <Button size="sm" variant="outline" onClick={() => setQuests(makeQuests())}>Reset</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log}</span>
+        <span className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log}</span>
       </div>
     </div>
   );

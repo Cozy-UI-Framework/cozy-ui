@@ -6,7 +6,7 @@ export default function InputWithLabel() {
     <div className="grid w-full max-w-sm gap-2">
       <Label htmlFor="village">Village name</Label>
       <Input id="village" defaultValue="Cloudvale" aria-describedby="village-hint" />
-      <span id="village-hint" className="cz-hint">Up to 20 letters. Accented characters are supported: É, Ü, Ñ, Ô.</span>
+      <span id="village-hint" className="gz-hint">Up to 20 letters. Accented characters are supported: É, Ü, Ñ, Ô.</span>
     </div>
   );
 }

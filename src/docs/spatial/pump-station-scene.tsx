@@ -11,8 +11,8 @@ import {
   SpatialOrbitControls,
   SpatialSessionOrigin,
   SpatialPanel,
-  useCozySpatialColors,
-  useCozyXR,
+  useGoozzSpatialColors,
+  useGoozzXR,
   useSpatialContext,
   XR,
 } from "@/spatial";
@@ -69,7 +69,7 @@ function ValveWheel({
   selected: boolean;
   onSelect: () => void;
 }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const wheelColor = selected
     ? colors.reward
     : valve.status === "error"
@@ -85,7 +85,7 @@ function ValveWheel({
         <cylinderGeometry args={[0.045, 0.055, 0.28, 16]} />
         <meshStandardMaterial color={colors.outline} roughness={0.45} metalness={0.18} />
       </mesh>
-      {/* Tactile Cozy handwheel */}
+      {/* Tactile Goozz handwheel */}
       <group
         position={[0, 0.3, 0]}
         onClick={(e) => {
@@ -151,7 +151,7 @@ function PumpStationAssembly({
   spatialPanelOpen,
   onSpatialPanelClose,
 }: Omit<PumpStationSceneProps, "cameraPreset" | "onXrApi">) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const spatial = useSpatialContext();
   const activeValve = valves.find((v) => v.id === selectedId) ?? valves[1];
 
@@ -164,7 +164,7 @@ function PumpStationAssembly({
           <meshStandardMaterial color={colors.surfaceWall} roughness={0.7} />
         </mesh>
 
-        {/* Central Cozy 3D Pump Housing — real geometric occluder when orbiting behind */}
+        {/* Central chunky 3D Pump Housing — real geometric occluder when orbiting behind */}
         <mesh position={[0, 0.72, 0]} castShadow receiveShadow userData={{ spatialOccluder: true }}>
           <boxGeometry args={[1.18, 1.04, 0.88]} />
           <meshStandardMaterial color={colors.secondary} roughness={0.42} metalness={0.08} />
@@ -304,11 +304,11 @@ function PumpStationAssembly({
 }
 
 export default function PumpStationScene(props: PumpStationSceneProps) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
 
-  const { store, xrState, enterVR, enterAR, exitXR } = useCozyXR();
+  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR();
 
   React.useEffect(() => {
     props.onXrApi?.({
@@ -339,7 +339,7 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
         <SpatialSessionOrigin session={xrState.sessionMode} />
         {/* Paper re-skins the station when the material is paper; otherwise it renders its children as they are */}
         <SpatialPaper motion={paperMotion}>
-        {/* Cozy workshop floor */}
+        {/* Goozz workshop floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
           <circleGeometry args={[6, 48]} />
           <meshStandardMaterial color={colors.surfaceSunken} roughness={0.92} />

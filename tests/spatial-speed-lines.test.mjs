@@ -1,4 +1,4 @@
-// The speed lines: the rule words of .cz-speed-lines (components.css 336-337) held to the stylesheet; the line geometry
+// The speed lines: the rule words of .gz-speed-lines (components.css 336-337) held to the stylesheet; the line geometry
 // and the 2D defaults held to src/lib/particles.ts and src/components/ui/speed-lines.tsx; the component's wiring by source.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-speed-lines.test.mjs
 import { test } from "node:test";
@@ -12,10 +12,10 @@ const component = readFileSync(new URL("../src/spatial/components/spatial-speed-
 const twoD = readFileSync(new URL("../src/components/ui/speed-lines.tsx", import.meta.url), "utf8");
 
 test("the rule is the stylesheet's: the colour, and the fill of its polygons and rects", () => {
-  plastic.declares(".cz-speed-lines", "color: color-mix(in srgb, var(--cz-surface-top) 55%, transparent)");
-  plastic.declares(".cz-speed-lines polygon", "fill: currentColor");
-  plastic.declares(".cz-speed-lines rect", "fill: currentColor");
-  assert.equal(local.SPEED_LINES_COLOR, "color-mix(in srgb, var(--cz-surface-top) 55%, transparent)");
+  plastic.declares(".gz-speed-lines", "color: color-mix(in srgb, var(--gz-surface-top) 55%, transparent)");
+  plastic.declares(".gz-speed-lines polygon", "fill: currentColor");
+  plastic.declares(".gz-speed-lines rect", "fill: currentColor");
+  assert.equal(local.SPEED_LINES_COLOR, "color-mix(in srgb, var(--gz-surface-top) 55%, transparent)");
   assert.equal(local.SPEED_LINES_VIEW, 100, "the 2D viewBox");
 });
 

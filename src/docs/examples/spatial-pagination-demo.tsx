@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialPagination } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The pager of the demo, inside the scene: ten pages, as the 2D demo's run is. */
 function Pager({ onGo }: { onGo: (page: number) => void }) {
@@ -22,7 +22,7 @@ export default function SpatialPaginationDemo() {
       target={[0, 0.42, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Pager onGo={setPage} />
     </SpatialDemoFrame>
   );

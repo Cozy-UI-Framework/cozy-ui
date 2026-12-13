@@ -1,4 +1,4 @@
-// The kit's character portrait with real depth (.cz-portrait in components.css, glass.css, drawn in 2D by
+// The kit's character portrait with real depth (.gz-portrait in components.css, glass.css, drawn in 2D by
 // src/components/ui/character-portrait.tsx): the toy face with its big round head, its cheeks and eyes, its four moods and
 // five toppers, drawn by the 2D component's own svg through SpatialIcon. Framed, it sits in a round plastic badge with
 // the rule's padding. It is static: no press, no clock. Labelled, it is an image on the mirror; unlabelled, it is hidden,
@@ -7,10 +7,10 @@ import * as React from "react";
 import { CharacterPortrait, type CharacterPortraitProps } from "@/components/ui/character-portrait";
 import { useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { PORTRAIT_CLASSES, PORTRAIT_KIT, PORTRAIT_SIDE, portraitArtSide, portraitVars } from "../portrait-state";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialCharacterPortraitProps = {
   /** Stable id for SpatialA11yMirror, used when the portrait is labelled. Automatic when omitted. */
@@ -32,7 +32,7 @@ export type SpatialCharacterPortraitProps = {
   /** Accessible name. Without it the portrait is decorative and not on the mirror. */
   label?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -60,7 +60,7 @@ function PortraitNote({ id, label }: { id: string; label: string }) {
 }
 
 /**
- * 3D Cozy character portrait: the kit's toy face with its moods and toppers, framed or bare.
+ * 3D Goozz character portrait: the kit's toy face with its moods and toppers, framed or bare.
  */
 function SpatialCharacterPortrait({
   id,
@@ -79,7 +79,7 @@ function SpatialCharacterPortrait({
   box,
   lift = 0,
 }: SpatialCharacterPortraitProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const generated = React.useId();
   const portraitId = id ?? `spatial-portrait-${generated}`;
   const placed = useSpatialPlacement(box, lift, position, px(1));

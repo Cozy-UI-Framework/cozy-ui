@@ -1,19 +1,19 @@
-// The kit's price tag (.cz-price in components.css, drawn in 2D by PriceTag in src/components/ui/economy-core.tsx): the
+// The kit's price tag (.gz-price in components.css, drawn in 2D by PriceTag in src/components/ui/economy-core.tsx): the
 // lengths its rule writes in em of its own font size, what it shows for a price (a currency's icon, an old price struck
 // out, the amount; or a real price; or "Free"), and how wide and tall it is. Dependency-free: pnpm test.
 import { formatAmount, isCurrencyPrice, isRealPrice, type Price } from "./economy-state";
 
 export type PriceTagSize = "sm" | "md" | "lg";
 
-/** .cz-price: font-size 15px, 13px at sm, 19px at lg. */
+/** .gz-price: font-size 15px, 13px at sm, 19px at lg. */
 export const PRICE_FONT: Record<PriceTagSize, number> = { sm: 13, md: 15, lg: 19 };
 
-/** .cz-price and its parts, as the rule writes them (em of the tag's font size unless it says px). */
+/** .gz-price and its parts, as the rule writes them (em of the tag's font size unless it says px). */
 export const PRICE_RULE = {
   gapEm: 0.3,
   iconEm: 1.35,
   wasEm: 0.82,
-  /** .cz-price__was: text-decoration-thickness 2px, in --cz-text-muted. */
+  /** .gz-price__was: text-decoration-thickness 2px, in --gz-text-muted. */
   strike: 2,
   lineHeight: 1,
 } as const;

@@ -1,9 +1,9 @@
-// The kit's pager with real depth (.cz-pagination in components.css, drawn in 2D by
+// The kit's pager with real depth (.gz-pagination in components.css, drawn in 2D by
 // src/components/ui/pagination.tsx on the kit's button): a row of page links that are SpatialButton pieces —
-// the square .cz-button--icon .cz-button--sm of the 2D one, outline until it is the page the user is on and
+// the square .gz-button--icon .gz-button--sm of the 2D one, outline until it is the page the user is on and
 // then the primary face — the kit's chevron and dots between them, and a step to the page before and after.
-// The row is laid out on the --cz-space-2 gap of .cz-pagination__list, from the window of pages the state
-// module shows. A step is a button with a glyph, built the way .cz-calendar__nav is (SpatialButton's face
+// The row is laid out on the --gz-space-2 gap of .gz-pagination__list, from the window of pages the state
+// module shows. A step is a button with a glyph, built the way .gz-calendar__nav is (SpatialButton's face
 // carries a label alone), with the states of the button it is; the dots of an ellipsis are aria-hidden, as
 // the 2D one is. The pager is a flat piece: it stands on the face it is laid on and casts no board of its own.
 import * as React from "react";
@@ -15,7 +15,7 @@ import type { SpatialSurfaceState } from "../material";
 import { PAGINATION, pageLinkSize, paginationPages, stepSize } from "../pagination-state";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox, type SpatialSurfaceFrame } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme, type CozySpatialMaterial } from "../theme";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 
 export type SpatialPaginationProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
@@ -29,7 +29,7 @@ export type SpatialPaginationProps = {
   /** Called with the page the user went to. */
   onPageChange?: (page: number) => void;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -39,10 +39,10 @@ export type SpatialPaginationProps = {
   lift?: number;
 };
 
-/** One step of the pager (Previous, Next), as PaginationPrevious draws it: a --cz-button--outline
- * .cz-button--icon .cz-button--sm as wide as its chevron and its label, the chevron turned about its centre
+/** One step of the pager (Previous, Next), as PaginationPrevious draws it: a --gz-button--outline
+ * .gz-button--icon .gz-button--sm as wide as its chevron and its label, the chevron turned about its centre
  * to point back on the step to the page before. It is a button with a glyph, built the way the kit's
- * .cz-calendar__nav is: the face and the states of a button, and the glyph on it. */
+ * .gz-calendar__nav is: the face and the states of a button, and the glyph on it. */
 function PagerStep({
   id,
   label,
@@ -61,10 +61,10 @@ function PagerStep({
   back: boolean;
   disabled: boolean;
   box?: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress?: () => void;
 }) {
-  const { px, tokens, colors } = useCozySpatialTheme(material);
+  const { px, tokens, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled, onPress });
   if (!frame || !box) return null;
@@ -83,7 +83,7 @@ function PagerStep({
         tone="surface"
         state={surfaceState}
         material={material}
-        // .cz-button: the satin dome, pressed into its wall (.cz-button:active); under Liquid Glass a
+        // .gz-button: the satin dome, pressed into its wall (.gz-button:active); under Liquid Glass a
         // capsule that swells.
         finish="button"
         radius={glass ? tokens.radius.full : tokens.radius.sm}
@@ -92,7 +92,7 @@ function PagerStep({
         handlers={pointerHandlers}
         hitPadding={tokens.space["2"]}
       >
-        {/* .cz-button svg: 1.15em, the label at font-size-sm beside it on the --cz-space-1 gap, both centred;
+        {/* .gz-button svg: 1.15em, the label at font-size-sm beside it on the --gz-space-1 gap, both centred;
             the chevron of the step back is turned about its centre, as the 2D one is rotated 180deg. */}
         <StepFace label={text} back={back} material={material} />
       </SpatialSurface>
@@ -101,9 +101,9 @@ function PagerStep({
 }
 
 /** The content of a step's face, as the 2D anchor lays it out: the chevron, the gap, then the label. */
-function StepFace({ label, back, material }: { label: string; back: boolean; material?: CozySpatialMaterial }) {
+function StepFace({ label, back, material }: { label: string; back: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const glyph = PAGINATION.glyphEm * tokens.font.sizeSm;
@@ -126,15 +126,15 @@ function StepFace({ label, back, material }: { label: string; back: boolean; mat
   );
 }
 
-/** The dots of an ellipsis (.cz-pagination__ellipsis): the kit's dots glyph centred in its 36px square,
+/** The dots of an ellipsis (.gz-pagination__ellipsis): the kit's dots glyph centred in its 36px square,
  * aria-hidden in the 2D one, so it takes no place on the mirror. */
-function PagerEllipsis({ box, material }: { box: SpatialBox; material?: CozySpatialMaterial }) {
-  const { tokens } = useCozySpatialTheme(material);
+function PagerEllipsis({ box, material }: { box: SpatialBox; material?: GoozzSpatialMaterial }) {
+  const { tokens } = useGoozzSpatialTheme(material);
   return <SpatialGlyph glyph="dots" size={PAGINATION.glyphEm * tokens.font.sizeSm} tone="muted" at={{ x: box.x + box.width / 2, y: box.y + box.height / 2 }} material={material} />;
 }
 
 /**
- * 3D Cozy pagination, the .cz-pagination of the kit with real depth: the pages around the one the user is
+ * 3D Goozz pagination, the .gz-pagination of the kit with real depth: the pages around the one the user is
  * on, a step to the page before and after, the kit's chevron and dots between them.
  */
 function SpatialPagination({
@@ -151,13 +151,13 @@ function SpatialPagination({
   lift = 0,
 }: SpatialPaginationProps) {
   const pagerId = id ?? `spatial-pagination-${React.useId()}`;
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   // The pager reads as one set under its name (the 2D nav's aria-label).
   const group = useSpatialGroup(pagerId, label, "navigation");
   const windowOf = paginationPages(page, pageCount);
 
-  // The row, laid out on the --cz-space-2 gap of .cz-pagination__list: the step back, the ellipses and the
+  // The row, laid out on the --gz-space-2 gap of .gz-pagination__list: the step back, the ellipses and the
   // pages the window shows, the step forward.
   const link = pageLinkSize(tokens);
   const previousText = measure(PAGINATION.previousText, "small");

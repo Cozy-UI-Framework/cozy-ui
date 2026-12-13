@@ -1,4 +1,4 @@
-// The arithmetic of the kit's wallet bar (.cz-currency-bar and .cz-currency in components.css, their Liquid Glass half
+// The arithmetic of the kit's wallet bar (.gz-currency-bar and .gz-currency in components.css, their Liquid Glass half
 // in glass.css, drawn in 2D by src/components/ui/currency-bar.tsx on the money of economy-core.tsx): the lengths the
 // rule writes in em of the bar's own font size (--cb-fs), resolved to design px; where each piece of a chip stands
 // (the icon, the amount, the cap and its bar, the "+" button) and how big the chip is; how the bar lays its chips
@@ -9,71 +9,71 @@ import { formatAmount } from "./economy-state";
 export type CurrencyBarSize = "sm" | "md" | "lg";
 export type CurrencyBarOrientation = "horizontal" | "vertical";
 
-/** --cb-fs of .cz-currency-bar and of its [data-size]: the font size every em of the chip is measured in. */
+/** --cb-fs of .gz-currency-bar and of its [data-size]: the font size every em of the chip is measured in. */
 export const CURRENCY_FONT: Record<CurrencyBarSize, number> = { sm: 14, md: 16, lg: 20 };
-/** The gap between chips, a token of the rule: .cz-currency-bar gap var(--cz-space-3); sm space-2; lg space-4. */
+/** The gap between chips, a token of the rule: .gz-currency-bar gap var(--gz-space-3); sm space-2; lg space-4. */
 export const CURRENCY_GAP_TOKEN: Record<CurrencyBarSize, "2" | "3" | "4"> = { sm: "2", md: "3", lg: "4" };
 
 /** The words of the rules that decide how a chip is built, each as it is written, held to the stylesheet by the test. */
 export const CURRENCY_RULE = {
-  /** .cz-currency: min-height 2.75em; the small bar's chip 2.5em. */
+  /** .gz-currency: min-height 2.75em; the small bar's chip 2.5em. */
   minHeightEm: { sm: 2.5, md: 2.75, lg: 2.75 },
-  /** .cz-currency: gap 2px between the main part and the "+" button; margin-bottom 3px, where its 3px drop stands. */
+  /** .gz-currency: gap 2px between the main part and the "+" button; margin-bottom 3px, where its 3px drop stands. */
   addGap: 2,
   drop: 3,
-  /** .cz-currency: padding 0 0.4em 0 0 (only the right). */
+  /** .gz-currency: padding 0 0.4em 0 0 (only the right). */
   padRightEm: 0.4,
-  /** .cz-currency__main: gap 0.45em; padding 0.25em 0.4em 0.25em 0.3em. */
+  /** .gz-currency__main: gap 0.45em; padding 0.25em 0.4em 0.25em 0.3em. */
   mainGapEm: 0.45,
   mainPadYEm: 0.25,
   mainPadLeftEm: 0.3,
   mainPadRightEm: 0.4,
-  /** .cz-currency__icon: 1.7em square. */
+  /** .gz-currency__icon: 1.7em square. */
   iconEm: 1.7,
-  /** .cz-currency__text: gap 0.2em between the line and the cap; min-width 3ch. */
+  /** .gz-currency__text: gap 0.2em between the line and the cap; min-width 3ch. */
   textGapEm: 0.2,
   minChars: 3,
-  /** .cz-currency__line: gap 0.3em between the amount and its "/ max". .cz-currency__max: 0.82em. */
+  /** .gz-currency__line: gap 0.3em between the amount and its "/ max". .gz-currency__max: 0.82em. */
   lineGapEm: 0.3,
   maxEm: 0.82,
-  /** .cz-currency: line-height 1.2. */
+  /** .gz-currency: line-height 1.2. */
   lineHeight: 1.2,
-  /** .cz-currency__value: font-weight 800. .cz-currency__max: font-weight 700. */
+  /** .gz-currency__value: font-weight 800. .gz-currency__max: font-weight 700. */
   valueWeight: 800,
   maxWeight: 700,
-  /** .cz-currency__cap: height 0.4em, min-width 5em, border 1.5px; its fill takes --cur, or --cz-success-bright when full. */
+  /** .gz-currency__cap: height 0.4em, min-width 5em, border 1.5px; its fill takes --cur, or --gz-success-bright when full. */
   capHeightEm: 0.4,
   capMinEm: 5,
   capBorder: 1.5,
-  /** .cz-currency__add: 1.8em round, margin-right 0.15em, border 2px, its drop 0 2px 0 var(--cz-outline); the + glyph 0.85em. */
+  /** .gz-currency__add: 1.8em round, margin-right 0.15em, border 2px, its drop 0 2px 0 var(--gz-outline); the + glyph 0.85em. */
   addEm: 1.8,
   addMarginRightEm: 0.15,
   addBorder: 2,
   addDrop: 2,
   addGlyphEm: 0.85,
-  /** .cz-currency__delta: font-size 0.85em, padding 1px 0.55em, border 2px, line-height 1.3, weight 800. */
+  /** .gz-currency__delta: font-size 0.85em, padding 1px 0.55em, border 2px, line-height 1.3, weight 800. */
   deltaEm: 0.85,
   deltaPadY: 1,
   deltaPadXEm: 0.55,
   deltaBorder: 2,
   deltaLineHeight: 1.3,
-  /** button.cz-currency__main:hover / :active: a wash of the ink over the chip's main part. */
-  hoverWash: "color-mix(in srgb, var(--cz-text) 7%, transparent)",
-  pressWash: "color-mix(in srgb, var(--cz-text) 12%, transparent)",
-  /** .cz-currency__add: the drop at rest, hovered (0 3px 0, lifted 1px) and pressed (0 0 0, sunk 2px). */
+  /** button.gz-currency__main:hover / :active: a wash of the ink over the chip's main part. */
+  hoverWash: "color-mix(in srgb, var(--gz-text) 7%, transparent)",
+  pressWash: "color-mix(in srgb, var(--gz-text) 12%, transparent)",
+  /** .gz-currency__add: the drop at rest, hovered (0 3px 0, lifted 1px) and pressed (0 0 0, sunk 2px). */
   addDropHover: 3,
   addDropPress: 0,
-  /** .cz-currency[data-alert]: the bevel under the drop, and the glass rule that spares an alert chip. */
-  alertShadow: "var(--cz-shadow-bevel)",
-  wellShadow: "var(--cz-shadow-well)",
+  /** .gz-currency[data-alert]: the bevel under the drop, and the glass rule that spares an alert chip. */
+  alertShadow: "var(--gz-shadow-bevel)",
+  wellShadow: "var(--gz-shadow-well)",
 } as const;
 
 /** The animations the rules play, as they write them. */
 export const CURRENCY_ANIMATION = {
-  /** .cz-currency__delta: a pill rises off the chip and fades. */
-  rise: "cz-currency-rise 1.2s var(--cz-motion-ease-out) forwards",
-  /** .cz-currency[data-alert="0"] / ["1"]: the shake, in two copies so the same chip can be hit twice running. */
-  shake: ["cz-currency-shake-a 0.55s ease-in-out", "cz-currency-shake-b 0.55s ease-in-out"],
+  /** .gz-currency__delta: a pill rises off the chip and fades. */
+  rise: "gz-currency-rise 1.2s var(--gz-motion-ease-out) forwards",
+  /** .gz-currency[data-alert="0"] / ["1"]: the shake, in two copies so the same chip can be hit twice running. */
+  shake: ["gz-currency-shake-a 0.55s ease-in-out", "gz-currency-shake-b 0.55s ease-in-out"],
 } as const;
 
 /** The timing of the component (currency-bar.tsx), as written there: counting, delta life, the announcement's settle, the alert's length. */
@@ -148,7 +148,7 @@ export type ChipInput = {
   cap: boolean;
   /** Whether the chip carries a "+" button. */
   add: boolean;
-  /** The border of the chip in design px: --cz-border-thin in plastic, 0 under Liquid Glass (transparent). */
+  /** The border of the chip in design px: --gz-border-thin in plastic, 0 under Liquid Glass (transparent). */
   border: number;
   /** A vertical bar stretches every chip to the widest: the width this one is given when it is wider than its content. */
   stretch?: number;

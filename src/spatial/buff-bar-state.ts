@@ -1,4 +1,4 @@
-// The arithmetic of the kit's buff bar (.cz-buffs and its parts in components.css, glass.css, drawn in 2D by
+// The arithmetic of the kit's buff bar (.gz-buffs and its parts in components.css, glass.css, drawn in 2D by
 // src/components/ui/buff-bar.tsx): the lengths its rule writes (the rem ones resolved against the 16px root), what a
 // buff shows for the time it has left, the order the bar keeps them in, which buffs have ended, what a screen reader and
 // a tooltip say, and where the chips stand. A copy of the 2D component's pure parts, held to its source by
@@ -11,44 +11,44 @@ export type BuffBarSize = "sm" | "md" | "lg";
 /** The kit's root font size, in px: the rem the rule's text sizes are written in. */
 export const REM = 16;
 
-/** The words of .cz-buffs, as the rule writes them. Lengths in design px. */
+/** The words of .gz-buffs, as the rule writes them. Lengths in design px. */
 export const BUFF_RULE = {
   /** --buff: 52px, 40px at sm, 64px at lg. */
   size: { sm: 40, md: 52, lg: 64 } as Record<BuffBarSize, number>,
-  /** .cz-buffs: gap 8px; padding-bottom 8px (the room the time pill hangs in). */
+  /** .gz-buffs: gap 8px; padding-bottom 8px (the room the time pill hangs in). */
   gap: 8,
   padBottom: 8,
-  /** .cz-buffs__buff: box-shadow 0 3px 0 var(--cz-outline); hovered 0 5px 0 and up 2px; pressed 0 1px 0 and down 2px. */
+  /** .gz-buffs__buff: box-shadow 0 3px 0 var(--gz-outline); hovered 0 5px 0 and up 2px; pressed 0 1px 0 and down 2px. */
   drop: 3,
   dropHover: 5,
   dropPress: 1,
-  /** .cz-buffs__icon: 64% of the buff. .cz-buffs__letter: 0.36 of --buff, weight 800. */
+  /** .gz-buffs__icon: 64% of the buff. .gz-buffs__letter: 0.36 of --buff, weight 800. */
   iconShare: 0.64,
   letterShare: 0.36,
   letterWeight: 800,
-  /** .cz-buffs__time: bottom -9px, min-width 2.4em, padding 0 5px, border 2px, 0.68rem, weight 800, line-height 1.35. */
+  /** .gz-buffs__time: bottom -9px, min-width 2.4em, padding 0 5px, border 2px, 0.68rem, weight 800, line-height 1.35. */
   time: { bottom: 9, minEm: 2.4, padX: 5, border: 2, rem: 0.68, weight: 800, lineHeight: 1.35 },
-  /** .cz-buffs__stacks: right -6px, top -6px, min-width 1.6em, padding 0 4px, border 2px, 0.68rem, weight 800, line-height 1.35. */
+  /** .gz-buffs__stacks: right -6px, top -6px, min-width 1.6em, padding 0 4px, border 2px, 0.68rem, weight 800, line-height 1.35. */
   stacks: { right: 6, top: 6, minEm: 1.6, padX: 4, border: 2, rem: 0.68, weight: 800, lineHeight: 1.35 },
-  /** .cz-buffs__mark: left -5px, top -5px, 16px round, border 2px, 0.8rem, weight 900. */
+  /** .gz-buffs__mark: left -5px, top -5px, 16px round, border 2px, 0.8rem, weight 900. */
   mark: { left: 5, top: 5, size: 16, border: 2, rem: 0.8, weight: 900 },
-  /** .cz-buffs__chip (the "+3"): 0.85rem, weight 800. */
+  /** .gz-buffs__chip (the "+3"): 0.85rem, weight 800. */
   chipRem: 0.85,
   chipWeight: 800,
   /** A buff with under 10 s left blinks (data-urgent). */
   urgentMs: 10_000,
-  /** The tooltip: TooltipProvider delayDuration 150; .cz-buffs__tip max-width 280px; .cz-buffs__tipbody 0.85rem on a 1.35 line, rows 3px apart. */
+  /** The tooltip: TooltipProvider delayDuration 150; .gz-buffs__tip max-width 280px; .gz-buffs__tipbody 0.85rem on a 1.35 line, rows 3px apart. */
   tip: { delay: 150, maxWidth: 280, rem: 0.85, lineHeight: 1.35, rowGap: 3, headGap: 6, metaRem: 0.8, metaDim: 0.85, debuffRem: 0.72, debuffWeight: 800, headWeight: 700 },
-  /** The ring: stroke #1 of the track in --cz-text at 14%, its arc in --tone. */
-  trackWords: "color-mix(in srgb, var(--cz-text) 14%, transparent)",
-  /** .cz-buffs__buff[data-kind="debuff"]: a face of 18% danger over --cz-surface-top. */
-  debuffFace: "color-mix(in srgb, var(--cz-danger) 18%, var(--cz-surface-top))",
+  /** The ring: stroke #1 of the track in --gz-text at 14%, its arc in --tone. */
+  trackWords: "color-mix(in srgb, var(--gz-text) 14%, transparent)",
+  /** .gz-buffs__buff[data-kind="debuff"]: a face of 18% danger over --gz-surface-top. */
+  debuffFace: "color-mix(in srgb, var(--gz-danger) 18%, var(--gz-surface-top))",
 } as const;
 
 /** The animation of an urgent buff, as its rule writes it. */
-export const BUFF_ANIMATION = { blink: "cz-buff-blink 1s ease-in-out infinite" } as const;
+export const BUFF_ANIMATION = { blink: "gz-buff-blink 1s ease-in-out infinite" } as const;
 
-/** What the ring's arc is drawn with, by kind: --tone is --cz-success, and --cz-danger on a debuff. */
+/** What the ring's arc is drawn with, by kind: --tone is --gz-success, and --gz-danger on a debuff. */
 export const BUFF_TONE: Record<BuffKind, "success" | "danger"> = { buff: "success", debuff: "danger" };
 /** The ring's own numbers: viewBox 40, r 17, stroke 4.5; a permanent buff's arc is dashed "3 4.5". */
 export const BUFF_RING = { view: 40, radius: 17, stroke: 4.5, permanentDash: [3, 4.5] as [number, number] } as const;

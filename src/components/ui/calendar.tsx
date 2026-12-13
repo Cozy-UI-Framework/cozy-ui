@@ -120,24 +120,24 @@ function Calendar(props: CalendarProps) {
   };
 
   return (
-    <div className={cn("cz-calendar", className)} data-mode={props.mode ?? "single"}>
-      <div className="cz-calendar__head">
-        <button type="button" className="cz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
+    <div className={cn("gz-calendar", className)} data-mode={props.mode ?? "single"}>
+      <div className="gz-calendar__head">
+        <button type="button" className="gz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
           <ChevronGlyph style={{ rotate: "180deg" }} />
         </button>
-        <div id={titleId} className="cz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>
-        <button type="button" className="cz-calendar__nav" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>
+        <div id={titleId} className="gz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>
+        <button type="button" className="gz-calendar__nav" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>
           <ChevronGlyph />
         </button>
       </div>
-      <div ref={grid} role="grid" aria-labelledby={props["aria-label"] ? undefined : titleId} aria-label={props["aria-label"]} className="cz-calendar__grid" onKeyDown={onKeyDown} onMouseLeave={() => setHover(undefined)}>
-        <div role="row" className="cz-calendar__row">
+      <div ref={grid} role="grid" aria-labelledby={props["aria-label"] ? undefined : titleId} aria-label={props["aria-label"]} className="gz-calendar__grid" onKeyDown={onKeyDown} onMouseLeave={() => setHover(undefined)}>
+        <div role="row" className="gz-calendar__row">
           {weekdays.map((d) => (
-            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="cz-calendar__weekday">{fmtWeekday.format(d).slice(0, 2)}</div>
+            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="gz-calendar__weekday">{fmtWeekday.format(d).slice(0, 2)}</div>
           ))}
         </div>
         {weeks.map((w, i) => (
-          <div key={i} role="row" className="cz-calendar__row">
+          <div key={i} role="row" className="gz-calendar__row">
             {w.map((d) => {
               const outside = d.getMonth() !== month.getMonth();
               const isDisabled = disabled?.(d) ?? false;
@@ -145,11 +145,11 @@ function Calendar(props: CalendarProps) {
               const isEnd = range ? same(d, range.to ?? previewTo) : false;
               const selected = range ? isStart || same(d, range.to) : same(d, props.selected as Date | undefined);
               return (
-                <div key={key(d)} role="gridcell" aria-selected={selected || inRange(d) || undefined} className="cz-calendar__cell" data-in-range={inRange(d) || undefined} data-range-start={(isStart && !!(range?.to ?? previewTo)) || undefined} data-range-end={(isEnd && !!range?.from && !same(range.from, range.to ?? previewTo)) || undefined}>
+                <div key={key(d)} role="gridcell" aria-selected={selected || inRange(d) || undefined} className="gz-calendar__cell" data-in-range={inRange(d) || undefined} data-range-start={(isStart && !!(range?.to ?? previewTo)) || undefined} data-range-end={(isEnd && !!range?.from && !same(range.from, range.to ?? previewTo)) || undefined}>
                   <button
                     type="button"
                     data-day={key(d)}
-                    className="cz-calendar__day"
+                    className="gz-calendar__day"
                     tabIndex={same(d, tabDay) ? 0 : -1}
                     disabled={isDisabled}
                     data-selected={selected || undefined}

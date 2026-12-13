@@ -53,11 +53,11 @@ const PANELS: Panel[] = [
   {
     id: "plastic", name: "Plastic", badge: "Default", attr: "plastic", essence: "Toys you can press. Every control is a small, soft object with a face, a wall and a weight.",
     principles: [
-      ["An object, not a picture", <>Every control is a face standing on a solid wall. The wall's height (<code className="doc-inline">--cz-depth-lift</code>, 7px) says how far the piece can travel when you press it.</>],
-      ["The press is physical", <>Hover lifts the face (<code className="doc-inline">--cz-depth-lift-hover</code>). A press pushes it down into its wall until only <code className="doc-inline">--cz-depth-press</code> is left, with a slight squash, like soft plastic under a thumb.</>],
-      ["Soft light from above", <>A satin dome on the face, a rim light and a bevel lip (<code className="doc-inline">--cz-shadow-plastic</code>, <code className="doc-inline">--cz-shadow-specular</code>, <code className="doc-inline">--cz-shadow-rim</code>, <code className="doc-inline">--cz-shadow-bevel</code>). Light always comes from the top.</>],
-      ["Chunky and rounded", <>Thick outlines in the palette's own ink (<code className="doc-inline">--cz-outline</code>, never black), generous radii and big hit areas. Nothing is thin or sharp.</>],
-      ["Springy motion", <>Things arrive with a little overshoot (<code className="doc-inline">--cz-motion-ease-bounce</code>): popovers pop, dialogs bounce in, toasts land.</>],
+      ["An object, not a picture", <>Every control is a face standing on a solid wall. The wall's height (<code className="doc-inline">--gz-depth-lift</code>, 7px) says how far the piece can travel when you press it.</>],
+      ["The press is physical", <>Hover lifts the face (<code className="doc-inline">--gz-depth-lift-hover</code>). A press pushes it down into its wall until only <code className="doc-inline">--gz-depth-press</code> is left, with a slight squash, like soft plastic under a thumb.</>],
+      ["Soft light from above", <>A satin dome on the face, a rim light and a bevel lip (<code className="doc-inline">--gz-shadow-plastic</code>, <code className="doc-inline">--gz-shadow-specular</code>, <code className="doc-inline">--gz-shadow-rim</code>, <code className="doc-inline">--gz-shadow-bevel</code>). Light always comes from the top.</>],
+      ["Chunky and rounded", <>Thick outlines in the palette's own ink (<code className="doc-inline">--gz-outline</code>, never black), generous radii and big hit areas. Nothing is thin or sharp.</>],
+      ["Springy motion", <>Things arrive with a little overshoot (<code className="doc-inline">--gz-motion-ease-bounce</code>): popovers pop, dialogs bounce in, toasts land.</>],
     ],
     anatomy: [
       ["Face", "Solid palette colour with a satin dome"],
@@ -68,16 +68,16 @@ const PANELS: Panel[] = [
       ["Motion", "Pop, bounce and wiggle, on an overshooting ease"],
     ],
     useFor: ["Games and game HUDs", "Consumer and kids' apps", "Dashboards that should feel friendly", "Anywhere a press should feel satisfying"],
-    avoid: ["Very dense screens where every row would get a wall: use the flat variants (ghost, outline) or lower --cz-depth-lift"],
+    avoid: ["Very dense screens where every row would get a wall: use the flat variants (ghost, outline) or lower --gz-depth-lift"],
   },
   {
-    id: "glass", name: "Liquid Glass", badge: "data-material=\"glass\"", attr: "glass", stageClass: "cz-glass-backdrop", essence: "Clear glass that floats above your content, after Apple's Liquid Glass. The colour comes from what is behind it.",
+    id: "glass", name: "Liquid Glass", badge: "data-material=\"glass\"", attr: "glass", stageClass: "gz-glass-backdrop", essence: "Clear glass that floats above your content, after Apple's Liquid Glass. The colour comes from what is behind it.",
     principles: [
       ["Content first", <>Glass floats above the content and lets it show through. Controls are clear capsules; nothing covers more than it has to.</>],
-      ["Two kinds of glass", <>Controls are clear glass with a light blur (<code className="doc-inline">--cz-glass-control-filter</code>). Panels, dialogs, menus and toasts are regular glass: a stronger blur and more of the surface colour (<code className="doc-inline">--cz-glass-board</code>, 72%), so text on them reads.</>],
-      ["Colour from behind", <>Only prominent actions are tinted (<code className="doc-inline">--cz-glass-tint</code>, 82% of their colour). Everything else takes its colour from the page under it, so glass needs colour or a picture behind it: <code className="doc-inline">cz-glass-backdrop</code> paints soft pools of the palette's light.</>],
-      ["Edges of light, not ink", <>No outlines: a thin bright rim (<code className="doc-inline">--cz-glass-rim</code>), a sheen at the top and a soft floating shadow (<code className="doc-inline">--cz-glass-float</code>).</>],
-      ["The press is a drop", <>Pressed glass swells (<code className="doc-inline">--cz-glass-press-scale</code>, 1.06) and brightens, like a drop of water, instead of sinking.</>],
+      ["Two kinds of glass", <>Controls are clear glass with a light blur (<code className="doc-inline">--gz-glass-control-filter</code>). Panels, dialogs, menus and toasts are regular glass: a stronger blur and more of the surface colour (<code className="doc-inline">--gz-glass-board</code>, 72%), so text on them reads.</>],
+      ["Colour from behind", <>Only prominent actions are tinted (<code className="doc-inline">--gz-glass-tint</code>, 82% of their colour). Everything else takes its colour from the page under it, so glass needs colour or a picture behind it: <code className="doc-inline">gz-glass-backdrop</code> paints soft pools of the palette's light.</>],
+      ["Edges of light, not ink", <>No outlines: a thin bright rim (<code className="doc-inline">--gz-glass-rim</code>), a sheen at the top and a soft floating shadow (<code className="doc-inline">--gz-glass-float</code>).</>],
+      ["The press is a drop", <>Pressed glass swells (<code className="doc-inline">--gz-glass-press-scale</code>, 1.06) and brightens, like a drop of water, instead of sinking.</>],
     ],
     anatomy: [
       ["Face", "Clear or tinted glass, blurred and saturated"],
@@ -88,7 +88,7 @@ const PANELS: Panel[] = [
       ["Motion", "The kit's motion, on glass"],
     ],
     useFor: ["Over photos, video, maps or a 3D scene", "Heroes and landing pages", "HUDs over a game world, AR"],
-    avoid: ["Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add cz-glass-backdrop or an image"],
+    avoid: ["Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add gz-glass-backdrop or an image"],
   },
   {
     id: "paper", name: "Paper", badge: "data-material=\"paper\"", attr: "paper", essence: "Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.",
@@ -108,7 +108,7 @@ const PANELS: Panel[] = [
       ["Press", "The drawn block presses to its wall"],
       ["Motion", "Optional: sketched outline, then the colouring, then the label, on twos"],
     ],
-    useFor: ["Cozy and story games", "Education and children's apps", "Journals, onboarding and marketing pages", "Anywhere warmth matters more than precision"],
+    useFor: ["Goozz and story games", "Education and children's apps", "Journals, onboarding and marketing pages", "Anywhere warmth matters more than precision"],
     avoid: ["Pieces that change size many times a second: a drawing is redrawn once its size settles, so a constantly resizing area keeps the painter busy"],
   },
 ];
@@ -196,21 +196,21 @@ export function Materials() {
 
       <MaterialPanel panel={plastic}>
         <h3 className="doc-h3" id="plastic-tune">Tune it</h3>
-        <CodeBlock title="CSS" code={`:root {\n  --cz-depth-lift: 7px;        /* wall height of a raised piece */\n  --cz-depth-lift-hover: 9px;  /* how far it rises on hover */\n  --cz-depth-press: 1px;       /* what is left of the wall when pressed */\n}`} />
+        <CodeBlock title="CSS" code={`:root {\n  --gz-depth-lift: 7px;        /* wall height of a raised piece */\n  --gz-depth-lift-hover: 9px;  /* how far it rises on hover */\n  --gz-depth-press: 1px;       /* what is left of the wall when pressed */\n}`} />
       </MaterialPanel>
 
       <MaterialPanel panel={glass}>
         <h3 className="doc-h3" id="glass-use">Turn it on</h3>
-      <CodeBlock code={`<html data-material="glass" data-palette="lotus">\n\n<!-- or one section, with a warm backdrop so the glass has something to show -->\n<section data-material="glass" class="cz-glass-backdrop">…</section>`} />
+      <CodeBlock code={`<html data-material="glass" data-palette="lotus">\n\n<!-- or one section, with a warm backdrop so the glass has something to show -->\n<section data-material="glass" class="gz-glass-backdrop">…</section>`} />
       <p className="doc-p mt-4">Inside a glass page, <code className="doc-inline">data-material="plastic"</code> turns one area back to plastic.</p>
-      <p className="doc-p">Glass reads best over colour or a picture. <code className="doc-inline">cz-glass-backdrop</code> paints soft palette-coloured light; any image or scene behind works too.</p>
+      <p className="doc-p">Glass reads best over colour or a picture. <code className="doc-inline">gz-glass-backdrop</code> paints soft palette-coloured light; any image or scene behind works too.</p>
 
         <h3 className="doc-h3" id="tune">Tune it</h3>
-      <CodeBlock title="CSS" code={`[data-material="glass"] {\n  --cz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));\n  --cz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */\n  --cz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */\n  --cz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);\n  --cz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);\n}`} />
+      <CodeBlock title="CSS" code={`[data-material="glass"] {\n  --gz-glass-fill: light-dark(rgb(255 255 255 / 0.2), rgb(12 10 20 / 0.28));\n  --gz-glass-tint: 82%;   /* colour kept on tinted (prominent) glass */\n  --gz-glass-board: 72%;  /* surface colour kept on dialogs, menus, sheets */\n  --gz-glass-control-filter: blur(3px) saturate(1.8) brightness(1.06);\n  --gz-glass-board-filter: blur(22px) saturate(1.8) brightness(1.04);\n}`} />
       <p className="doc-p mt-4">Lower values make the glass clearer but can drop text contrast; run your colours through a contrast check if you change them.</p>
-        <h3 className="doc-h3" id="spatial-glass">3D, VR &amp; AR (Cozy Spatial)</h3>
+        <h3 className="doc-h3" id="spatial-glass">3D, VR &amp; AR (Goozz Spatial)</h3>
       <p className="doc-p">
-        <Link to="/docs/spatial">Cozy Spatial</Link> reads <code className="doc-inline">data-material="glass"</code> automatically (or accepts a{" "}
+        <Link to="/docs/spatial">Goozz Spatial</Link> reads <code className="doc-inline">data-material="glass"</code> automatically (or accepts a{" "}
         <code className="doc-inline">material="glass"</code> prop on <code className="doc-inline">SpatialProvider</code> or any individual{" "}
         <code className="doc-inline">SpatialButton</code>, <code className="doc-inline">SpatialLabel</code>, <code className="doc-inline">SpatialPanel</code> or{" "}
         <code className="doc-inline">SpatialGauge</code>). 3D buttons shift into translucent capsules that swell on press, panels become frosted slabs with real depth occlusion,
@@ -224,13 +224,13 @@ export function Materials() {
         <h3 className="doc-h3" id="paper-use">Turn it on</h3>
         <p className="doc-p">
           On its own Paper is a CSS skin: <code className="doc-inline">data-material="paper"</code> gives the look with gradient stand-ins.
-          Add the painter (<code className="doc-inline">@0xtrou/cozy-ui/paper</code>) and each component is drawn for real, at once by default.
+          Add the painter (<code className="doc-inline">@0xtrou/goozz-ui/paper</code>) and each component is drawn for real, at once by default.
         </p>
       <CodeBlock title="CSS only" code={`<html data-material="paper" data-palette="village">`} />
       <p className="doc-p mt-4">With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:</p>
-      <CodeBlock title="React" code={`import "@0xtrou/cozy-ui/paper.css"; // with styles.css (cozy.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
-      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@0xtrou/cozy-ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
+      <CodeBlock title="React" code={`import "@0xtrou/goozz-ui/paper.css"; // with styles.css (goozz.css already includes Paper)
+import { PAPER_BOOT, usePaperPencil } from "@0xtrou/goozz-ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
+      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@0xtrou/goozz-ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
       <p className="doc-p mt-4">The painter only paints components whose nearest <code className="doc-inline">data-material</code> is <code className="doc-inline">paper</code>, so it can stay mounted while the page switches material.</p>
 
       <h3 className="doc-h3" id="paper-motion">Motion</h3>
@@ -255,16 +255,16 @@ import { PAPER_BOOT, usePaperPencil } from "@0xtrou/cozy-ui/paper";\n\n// in a c
       </div>
       <CodeBlock title="Opt in" code={`initPaperPencil(document, { motion: "draw" });                   // drawn on, no pencil sprite\ninitPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil\n\n<!-- or one area, whatever the page default is -->\n<section data-material="paper" data-pp-motion="cartoon">…</section>`} />
       <p className="doc-p mt-4">
-        The motion is always off under <code className="doc-inline">prefers-reduced-motion: reduce</code>, and when the kit's own motion is switched off with <code className="doc-inline">--cz-motion-base: 0ms</code>.
+        The motion is always off under <code className="doc-inline">prefers-reduced-motion: reduce</code>, and when the kit's own motion is switched off with <code className="doc-inline">--gz-motion-base: 0ms</code>.
         The kit's motion speed also scales the drawing.
       </p>
 
       <h3 className="doc-h3" id="spatial-paper">3D, VR &amp; AR (Spatial Paper)</h3>
       <p className="doc-p">
-        <code className="doc-inline">SpatialPaper</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@0xtrou/cozy-ui/spatial</code>. It reads{" "}
+        <code className="doc-inline">SpatialPaper</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@0xtrou/goozz-ui/spatial</code>. It reads{" "}
         <code className="doc-inline">data-material="paper"</code> on its own, so the same scene switches material without changes. Put it inside <code className="doc-inline">&lt;Canvas&gt;</code>:
       </p>
-      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPaper } from "@0xtrou/cozy-ui/spatial";\n\n<Canvas>\n  <SpatialPaper motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPaper>\n</Canvas>`} />
+      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPaper } from "@0xtrou/goozz-ui/spatial";\n\n<Canvas>\n  <SpatialPaper motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPaper>\n</Canvas>`} />
       <p className="doc-p mt-4">
         <code className="doc-inline">motion</code> takes the same values as above, and a single object can opt out with <code className="doc-inline">userData.ppMotion = "none"</code>.
         Reduced motion turns it off. <code className="doc-inline">active</code> follows the material by default, so toggling back to plastic or glass restores the solid look.

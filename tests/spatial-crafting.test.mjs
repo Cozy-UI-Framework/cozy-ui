@@ -1,4 +1,4 @@
-// The crafting workbench's state (src/spatial/crafting-state.ts) held against the rule that draws it (.cz-craft in
+// The crafting workbench's state (src/spatial/crafting-state.ts) held against the rule that draws it (.gz-craft in
 // components.css) and the 2D component it copies (src/components/ui/crafting.tsx): the declarations of the book, the
 // tabs, the recipes, the bench, the ingredient slots and the queue, the labels, the helpers that decide what can be made,
 // the keys, and the arithmetic of the columns, the rows and the queue.
@@ -44,41 +44,41 @@ function bodyOf(text, header) {
   return text.slice(open, end + 2);
 }
 
-test("the book, the tabs and the recipe rows are drawn with the declarations of .cz-craft, as the stylesheet writes them", () => {
-  plastic.declares(".cz-craft", ...CRAFT_RULE.root);
-  plastic.declares(".cz-craft__main", ...CRAFT_RULE.main);
-  plastic.declares(".cz-craft__book", ...CRAFT_RULE.book);
-  plastic.declares(".cz-craft__search", ...CRAFT_RULE.search);
-  plastic.declares(".cz-craft__tabs", ...CRAFT_RULE.tabs);
-  plastic.declares(".cz-craft__tab", ...CRAFT_RULE.tab);
-  plastic.declares('.cz-craft__tab[aria-selected="true"]', ...CRAFT_RULE.tabSelected);
-  plastic.declares(".cz-craft__list", ...CRAFT_RULE.list);
-  plastic.declares(".cz-craft__recipe", ...CRAFT_RULE.recipe);
-  plastic.declares('.cz-craft__recipe[data-state="locked"]', ...CRAFT_RULE.recipeLocked);
-  plastic.declares(".cz-craft__recipe-icon", ...CRAFT_RULE.recipeIcon);
-  plastic.declares(".cz-craft__ready", ...CRAFT_RULE.ready);
+test("the book, the tabs and the recipe rows are drawn with the declarations of .gz-craft, as the stylesheet writes them", () => {
+  plastic.declares(".gz-craft", ...CRAFT_RULE.root);
+  plastic.declares(".gz-craft__main", ...CRAFT_RULE.main);
+  plastic.declares(".gz-craft__book", ...CRAFT_RULE.book);
+  plastic.declares(".gz-craft__search", ...CRAFT_RULE.search);
+  plastic.declares(".gz-craft__tabs", ...CRAFT_RULE.tabs);
+  plastic.declares(".gz-craft__tab", ...CRAFT_RULE.tab);
+  plastic.declares('.gz-craft__tab[aria-selected="true"]', ...CRAFT_RULE.tabSelected);
+  plastic.declares(".gz-craft__list", ...CRAFT_RULE.list);
+  plastic.declares(".gz-craft__recipe", ...CRAFT_RULE.recipe);
+  plastic.declares('.gz-craft__recipe[data-state="locked"]', ...CRAFT_RULE.recipeLocked);
+  plastic.declares(".gz-craft__recipe-icon", ...CRAFT_RULE.recipeIcon);
+  plastic.declares(".gz-craft__ready", ...CRAFT_RULE.ready);
 });
 
-test("the bench, the ingredient slots, the stepper and the queue are drawn with the declarations of .cz-craft", () => {
-  plastic.declares(".cz-craft__bench", ...CRAFT_RULE.bench);
-  plastic.declares(".cz-craft__title-icon", ...CRAFT_RULE.titleIcon);
-  plastic.declares(".cz-craft__name", ...CRAFT_RULE.name);
-  plastic.declares(".cz-craft__section", ...CRAFT_RULE.section);
-  plastic.declares(".cz-craft__heading", ...CRAFT_RULE.heading);
-  plastic.declares(".cz-craft__ings", ...CRAFT_RULE.ings);
-  plastic.declares(".cz-craft__stepper .cz-button", ...CRAFT_RULE.stepperButton);
-  plastic.declares(".cz-craft__qty", ...CRAFT_RULE.qty);
-  plastic.declares(".cz-craft__go", ...CRAFT_RULE.go);
-  plastic.declares(".cz-craft__hint", ...CRAFT_RULE.hint);
-  plastic.declares(".cz-craft__queue", ...CRAFT_RULE.queue);
-  plastic.declares(".cz-craft__jobs", ...CRAFT_RULE.jobs);
-  plastic.declares(".cz-craft__job", ...CRAFT_RULE.job);
-  plastic.declares(".cz-craft__job-body", ...CRAFT_RULE.jobBody);
-  plastic.declares(".cz-craft__job-bar", ...CRAFT_RULE.jobBar);
-  plastic.declares(".cz-craft__job-fill", ...CRAFT_RULE.jobFill);
-  plastic.declares('.cz-craft__job[data-done] .cz-craft__job-fill', ...CRAFT_RULE.jobFillDone);
-  plastic.declares(".cz-craft__job-time", ...CRAFT_RULE.jobTime);
-  plastic.declares(".cz-craft__job-btn", ...CRAFT_RULE.jobBtn);
+test("the bench, the ingredient slots, the stepper and the queue are drawn with the declarations of .gz-craft", () => {
+  plastic.declares(".gz-craft__bench", ...CRAFT_RULE.bench);
+  plastic.declares(".gz-craft__title-icon", ...CRAFT_RULE.titleIcon);
+  plastic.declares(".gz-craft__name", ...CRAFT_RULE.name);
+  plastic.declares(".gz-craft__section", ...CRAFT_RULE.section);
+  plastic.declares(".gz-craft__heading", ...CRAFT_RULE.heading);
+  plastic.declares(".gz-craft__ings", ...CRAFT_RULE.ings);
+  plastic.declares(".gz-craft__stepper .gz-button", ...CRAFT_RULE.stepperButton);
+  plastic.declares(".gz-craft__qty", ...CRAFT_RULE.qty);
+  plastic.declares(".gz-craft__go", ...CRAFT_RULE.go);
+  plastic.declares(".gz-craft__hint", ...CRAFT_RULE.hint);
+  plastic.declares(".gz-craft__queue", ...CRAFT_RULE.queue);
+  plastic.declares(".gz-craft__jobs", ...CRAFT_RULE.jobs);
+  plastic.declares(".gz-craft__job", ...CRAFT_RULE.job);
+  plastic.declares(".gz-craft__job-body", ...CRAFT_RULE.jobBody);
+  plastic.declares(".gz-craft__job-bar", ...CRAFT_RULE.jobBar);
+  plastic.declares(".gz-craft__job-fill", ...CRAFT_RULE.jobFill);
+  plastic.declares('.gz-craft__job[data-done] .gz-craft__job-fill', ...CRAFT_RULE.jobFillDone);
+  plastic.declares(".gz-craft__job-time", ...CRAFT_RULE.jobTime);
+  plastic.declares(".gz-craft__job-btn", ...CRAFT_RULE.jobBtn);
 });
 
 test("the numbers are the rule's own, in design px", () => {
@@ -105,12 +105,12 @@ test("the numbers are the rule's own, in design px", () => {
 
 test("the stylesheet holds the numbers the state keeps, in the same words", () => {
   assert.ok(css.includes("grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);"));
-  assert.ok(css.includes("@container cz-craft (max-width: 519px) { .cz-craft__main { grid-template-columns: minmax(0, 1fr); } }"));
+  assert.ok(css.includes("@container gz-craft (max-width: 519px) { .gz-craft__main { grid-template-columns: minmax(0, 1fr); } }"));
   assert.ok(css.includes("max-height: 440px; overflow: auto;"));
   assert.ok(css.includes("grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px;"));
   assert.ok(css.includes("grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 8px;"));
   assert.ok(css.includes("min-width: 140px; min-height: 44px;"));
-  assert.ok(css.includes(".cz-craft__qty { min-width: 2.2ch;"));
+  assert.ok(css.includes(".gz-craft__qty { min-width: 2.2ch;"));
   assert.ok(css.includes("transition: width 500ms linear;"));
 });
 
@@ -218,7 +218,7 @@ test("the list is as tall as its rows and their gaps, and never taller than the 
 test("one negative: a number of the rule changed by one unit is named by the test", () => {
   // The stylesheet writes the bench's border at 3px; the state keeps the same words, so a change to one of them
   // must be caught by the declaration check above. This asserts the words are the ones held there.
-  assert.ok(CRAFT_RULE.bench.includes("border: var(--cz-border-thick) solid var(--cz-outline)"));
+  assert.ok(CRAFT_RULE.bench.includes("border: var(--gz-border-thick) solid var(--gz-outline)"));
   assert.ok(stateSource.includes("benchBorder: 3"));
 });
 
@@ -235,9 +235,9 @@ test("the component puts each control on the mirror with the 2D role, and writes
 test("a category's tab draws the icon the app gives it, before its label, as the 2D tab does", () => {
   const component = readFileSync(new URL("../src/spatial/components/spatial-crafting.tsx", import.meta.url), "utf8");
   const twoD = readFileSync(new URL("../src/components/ui/crafting.tsx", import.meta.url), "utf8");
-  assert.ok(twoD.includes('{"icon" in t && t.icon != null && <span className="cz-craft__tab-icon">'), "the 2D tab draws its icon");
+  assert.ok(twoD.includes('{"icon" in t && t.icon != null && <span className="gz-craft__tab-icon">'), "the 2D tab draws its icon");
   assert.ok(component.includes("const iconOf = (id: string) => categories?.find((c) => c.id === id)?.icon;"), "a tab takes the icon of its category");
   assert.ok(component.includes("<SpatialIcon icon={icon} size={TAB_ICON}"), "the tab draws the icon");
-  assert.ok(component.includes("const TAB_ICON = 20;"), "the 2D icon is 20px (.cz-craft__tab-icon)");
+  assert.ok(component.includes("const TAB_ICON = 20;"), "the 2D icon is 20px (.gz-craft__tab-icon)");
 });
 

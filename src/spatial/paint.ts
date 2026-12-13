@@ -1,4 +1,4 @@
-// Canvas painting for Cozy Spatial faces: the kit's gradients and inset shadows, glyphs and text. Dependency-free
+// Canvas painting for Goozz Spatial faces: the kit's gradients and inset shadows, glyphs and text. Dependency-free
 // (a canvas is asked for when something is painted, three and react are never imported): the PR workflow runs the
 // tests without node_modules. A canvas becomes a texture in texture.ts, and a web font is waited for in fonts.ts.
 import { fontShorthand, lineHeightPx, wrapLines, type SpatialTextStyle } from "./text-style";
@@ -65,7 +65,7 @@ export function canvasGradient(
 /**
  * Fills `box` with a CSS repeating-linear-gradient(), the way the kit writes one for a stripe or a hatch:
  * `stops` is one round of it, each a colour and where it stands from the start of the round in px
- * (.cz-progress__fill: transparent 0 8px, rgb(255 255 255 / 0.18) 8px 16px), and the round comes round every
+ * (.gz-progress__fill: transparent 0 8px, rgb(255 255 255 / 0.18) 8px 16px), and the round comes round every
  * so many px as its last stop stands at. As in CSS, the first round starts where the gradient line of `box`
  * starts and the rounds run on from there, both ways. A colour that holds from one stop to the next is written
  * as two stops (transparent at 0 and at 8), which is what the double position of the shorthand means.
@@ -101,7 +101,7 @@ export function paintRepeatingGradient(
 
 /**
  * Strokes an arc of `radius` about (`cx`, `cy`), from `fromDeg` round to `toDeg`, clockwise, with 0 at the top:
- * the ring of a knob (.cz-knob__track, .cz-knob__arc: 7 wide, its ends round), the run of a gauge.
+ * the ring of a knob (.gz-knob__track, .gz-knob__arc: 7 wide, its ends round), the run of a gauge.
  */
 export function paintArc(ctx: CanvasRenderingContext2D, cx: number, cy: number, radius: number, fromDeg: number, toDeg: number, width: number, color: string, cap: CanvasLineCap = "round") {
   if (!(toDeg > fromDeg)) return false;
@@ -114,7 +114,7 @@ export function paintArc(ctx: CanvasRenderingContext2D, cx: number, cy: number, 
   return true;
 }
 
-/** Strokes the line from one point to another: a tick of a dial (.cz-knob__tick: 2 wide, its ends round), a divider. */
+/** Strokes the line from one point to another: a tick of a dial (.gz-knob__tick: 2 wide, its ends round), a divider. */
 export function paintSegment(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, width: number, color: string, cap: CanvasLineCap = "round") {
   ctx.beginPath();
   ctx.moveTo(x0, y0);
@@ -147,7 +147,7 @@ export function paintPolyline(ctx: CanvasRenderingContext2D, points: readonly { 
   return true;
 }
 
-/** Fills the current path with a --cz-shadow-* style gradient token. */
+/** Fills the current path with a --gz-shadow-* style gradient token. */
 export function fillGradientToken(ctx: CanvasRenderingContext2D, token: string | null | undefined, box: { x: number; y: number; w: number; h: number }) {
   const gradient = parseLinearGradient(token);
   if (!gradient) return false;
@@ -166,7 +166,7 @@ export type InsetFrame = { x: number; y: number; spread: number; color: string; 
 /**
  * An inset box shadow that has no blur, the way the browser draws it: everything of the face its own shape
  * leaves when shrunk by `spread` and moved by the offset (x, y; y down, as in CSS). The kit's frames are of
- * this kind: .cz-dialog and .cz-sheet carry `inset 0 0 0 4px var(--cz-outline-soft)` and a light and a shade
+ * this kind: .gz-dialog and .gz-sheet carry `inset 0 0 0 4px var(--gz-outline-soft)` and a light and a shade
  * band under their top and bottom edges. `box` and `radius` are canvas px; the shadow is design px at `scale`.
  */
 export function paintInsetFrame(
@@ -191,11 +191,11 @@ export function paintInsetFrame(
 
 /* ------------------------------------------------------------------ text */
 
-/** .cz-status__lamp: the catchlight runs out to 18% of its gradient and the lamp colour starts at 55%; its glow is 8px at 65% of the lamp. */
+/** .gz-status__lamp: the catchlight runs out to 18% of its gradient and the lamp colour starts at 55%; its glow is 8px at 65% of the lamp. */
 const LAMP = { highlight: 0.18, lit: 0.55, glow: 8, glowAlpha: 0.65 } as const;
 
 /**
- * The jewel lamp of a status (.cz-status__lamp), `size` design px wide at (x, y) design px: its glow first
+ * The jewel lamp of a status (.gz-status__lamp), `size` design px wide at (x, y) design px: its glow first
  * (box-shadow 0 0 8px), then radial-gradient(circle at 35% 30%, #fff 0 18%, var(--lamp) 55%), then its ring.
  */
 export function paintLamp(
@@ -237,7 +237,7 @@ export function paintLamp(
 /* ------------------------------------------------------------------ round pieces and shades */
 
 /**
- * A round piece of the kit as its radial gradient (.cz-switch__thumb, .cz-slider__thumb, .cz-radio__dot):
+ * A round piece of the kit as its radial gradient (.gz-switch__thumb, .gz-slider__thumb, .gz-radio__dot):
  * a circle `radius` canvas px wide centred at (x, y) canvas px, the light at `jewel.at` of the piece and the
  * gradient running to its farthest corner, as `radial-gradient(circle at x% y%, …)` does. `adjust` is the
  * surface's feedback filter.
@@ -268,7 +268,7 @@ export function paintShade(ctx: CanvasRenderingContext2D, shade: { stops: readon
   ctx.fillRect(box.x, box.y, box.w, box.h);
 }
 
-/** glass.css, .cz-slider__range and .cz-progress__fill: an inner light 1px down from the top edge of a filled run, 60% white. */
+/** glass.css, .gz-slider__range and .gz-progress__fill: an inner light 1px down from the top edge of a filled run, 60% white. */
 export const GLASS_RUN_LIGHT = "inset 0 1px 0 rgb(255 255 255 / 0.6)";
 
 /**
@@ -281,10 +281,10 @@ export function paintInsetLight(ctx: CanvasRenderingContext2D, box: { x: number;
 }
 
 /**
- * .cz-slider__range: the filled run of a slider track, from the track's left inner edge as far as the thumb.
+ * .gz-slider__range: the filled run of a slider track, from the track's left inner edge as far as the thumb.
  * The track clips what it holds inside its border (overflow: hidden), so the run is painted last, over the well
  * and inside the outline: `box` is the whole track face in canvas px, `inset` its border, `radius` its corner,
- * `width` the run, `colour` --cz-reward (or --cz-danger on its own when the slider is invalid). `light` is the
+ * `width` the run, `colour` --gz-reward (or --gz-danger on its own when the slider is invalid). `light` is the
  * inner light glass.css gives the run (GLASS_RUN_LIGHT), and nothing in plastic.
  */
 export function paintSliderRange(
@@ -312,9 +312,9 @@ export function paintSliderRange(
 }
 
 /**
- * One tile of the stripes of .cz-progress__fill (repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 255 255
+ * One tile of the stripes of .gz-progress__fill (repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 255 255
  * / 0.18) 8px 16px)), 22.63px square in design px at `k` canvas px to a design px: what a SpatialFlow tiles over the
- * fill and slides (cz-stripes). Clear where the stripe is clear, so the fill's colour and its gloss show through.
+ * fill and slides (gz-stripes). Clear where the stripe is clear, so the fill's colour and its gloss show through.
  */
 export function paintProgressStripes(ctx: CanvasRenderingContext2D, k: number) {
   const { clear, band, alpha, angle, tile } = PROGRESS.stripe;
@@ -325,8 +325,8 @@ export function paintProgressStripes(ctx: CanvasRenderingContext2D, k: number) {
 }
 
 /**
- * What shows of the box-shadow a pill throws straight to its right (.cz-progress__fill: box-shadow: 2px 0 0
- * var(--cz-outline), read by cssOuterShadows): the pill moved by the shadow's offset, less the pill itself, which
+ * What shows of the box-shadow a pill throws straight to its right (.gz-progress__fill: box-shadow: 2px 0 0
+ * var(--gz-outline), read by cssOuterShadows): the pill moved by the shadow's offset, less the pill itself, which
  * is the band as deep as the offset along its straight part and the crescent its rounded right end uncovers.
  * `box` is the canvas, whose right edge is the offset past the pill's and whose left edge is `radius` (the
  * pill's own, the half of its height) back from the pill's right edge. A shadow that is blurred, or thrown any
@@ -403,7 +403,7 @@ const GLYPH_TABLE = {
   },
   /** InfoGlyph */
   info: { width: 3.2, shapes: [{ circle: [12, 12, 8.5], width: 2.6 }, { path: "M12 11v5.5M12 7.6v.1" }] },
-  /** SpinnerGlyph: three quarters of a ring, turned by cz-spin */
+  /** SpinnerGlyph: three quarters of a ring, turned by gz-spin */
   spinner: { width: 3.2, shapes: [{ path: "M12 4a8 8 0 1 1-8 8" }] },
   /** ArrowUpGlyph */
   "arrow-up": { width: 3.2, shapes: [{ path: "M12 19V5.5M6 11l6-6 6 6" }] },

@@ -1,4 +1,4 @@
-// The keyframed camera of Cozy Spatial: keys of position, target and field of view, eased in time, with a portrait
+// The keyframed camera of Goozz Spatial: keys of position, target and field of view, eased in time, with a portrait
 // pull-back and shake impulses. It takes its time from t, else the nearest SpatialClock, else the live clock, and
 // assigns the canvas camera on every render; it renders nothing. So it needs the orbit controls off while it is
 // enabled (SpatialOrbitControls enabled={false}), or the two fight over the camera. enabled={false} leaves the camera

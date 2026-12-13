@@ -1,4 +1,4 @@
-// The skill tree's state (src/spatial/skill-tree-state.ts) held against the rule that draws it (.cz-skill in components.css,
+// The skill tree's state (src/spatial/skill-tree-state.ts) held against the rule that draws it (.gz-skill in components.css,
 // glass.css) and the 2D component it copies (src/components/ui/skill-tree.tsx): the declarations of the stage, the nodes,
 // the edges, the details and the zoom, the rank rules and the reachability (the 2D functions, word for word), the layout,
 // the edges, the keys, and the pan and zoom arithmetic: the point under the pointer stays fixed, the pan never leaves the box.
@@ -47,65 +47,65 @@ function bodyOf(text, name) {
   return text.slice(open, end + 2);
 }
 
-test("the stage, the nodes, the edges and the details are drawn with the declarations of .cz-skill, as the stylesheet writes them", () => {
-  plastic.declares(".cz-skill", ...SKILL_TREE_RULE.root);
-  plastic.declares(".cz-skill__bar", ...SKILL_TREE_RULE.bar);
-  plastic.declares(".cz-skill__points", ...SKILL_TREE_RULE.points);
-  plastic.declares('.cz-skill__points[data-empty]', ...SKILL_TREE_RULE.pointsEmpty);
-  plastic.declares(".cz-skill__points strong", ...SKILL_TREE_RULE.pointsValue);
-  plastic.declares(".cz-skill__body", ...SKILL_TREE_RULE.body);
-  plastic.declares('.cz-skill[data-layout="wide"] .cz-skill__body', ...SKILL_TREE_RULE.bodyWide);
-  plastic.declares(".cz-skill__stage", ...SKILL_TREE_RULE.stage);
-  plastic.declares('.cz-skill__viewport[data-pannable]', ...SKILL_TREE_RULE.viewportPannable);
-  plastic.declares('.cz-skill__viewport[data-dragging]', ...SKILL_TREE_RULE.viewportDragging);
-  plastic.declares(".cz-skill__empty", ...SKILL_TREE_RULE.empty);
-  plastic.declares(".cz-skill__edge-walls line", ...SKILL_TREE_RULE.edgeWall);
-  plastic.declares(".cz-skill__edge", ...SKILL_TREE_RULE.edge);
-  plastic.declares('.cz-skill__edge[data-any]', ...SKILL_TREE_RULE.edgeAny);
-  plastic.declares('.cz-skill__edge[data-on]', ...SKILL_TREE_RULE.edgeOn);
-  plastic.declares(".cz-skill__node", ...SKILL_TREE_RULE.node);
-  plastic.declares(".cz-skill__face", ...SKILL_TREE_RULE.face);
-  plastic.declares('.cz-skill__node[data-kind="notable"] .cz-skill__face', ...SKILL_TREE_RULE.faceNotable);
-  plastic.declares('.cz-skill__node[data-kind="keystone"] .cz-skill__face', ...SKILL_TREE_RULE.faceKeystone);
-  plastic.declares(".cz-skill__icon", ...SKILL_TREE_RULE.icon);
-  plastic.declares('.cz-skill__node[data-kind="keystone"] .cz-skill__icon', ...SKILL_TREE_RULE.iconKeystone);
-  plastic.declares('.cz-skill__node[data-state="locked"] .cz-skill__icon', ...SKILL_TREE_RULE.lockedIcon);
-  plastic.declares('.cz-skill__node[data-state="available"] .cz-skill__face', ...SKILL_TREE_RULE.available);
-  plastic.declares('.cz-skill__node[data-state="available"][data-learnable] .cz-skill__face', ...SKILL_TREE_RULE.availableLearnable);
-  plastic.declares('.cz-skill__node[data-state="learned"] .cz-skill__face', ...SKILL_TREE_RULE.learned);
-  plastic.declares('.cz-skill__node[data-state="maxed"] .cz-skill__face', ...SKILL_TREE_RULE.maxed);
-  plastic.declares('.cz-skill__node[data-selected] .cz-skill__face', ...SKILL_TREE_RULE.selected);
-  plastic.declares(".cz-skill__badge", ...SKILL_TREE_RULE.badge);
-  plastic.declares('.cz-skill__node[data-state="maxed"] .cz-skill__badge', ...SKILL_TREE_RULE.badgeMaxed);
-  plastic.declares(".cz-skill__lock", ...SKILL_TREE_RULE.lock);
-  plastic.declares(".cz-skill__name", ...SKILL_TREE_RULE.name);
-  plastic.declares('.cz-skill__node[data-state="locked"] .cz-skill__name', ...SKILL_TREE_RULE.nameLocked);
-  plastic.declares(".cz-skill__zoom", ...SKILL_TREE_RULE.zoom);
-  plastic.declares(".cz-skill__zoom > button", ...SKILL_TREE_RULE.zoomButton);
-  plastic.declares(".cz-skill__zoom > button:disabled", ...SKILL_TREE_RULE.zoomDisabled);
-  plastic.declares(".cz-skill__panel", ...SKILL_TREE_RULE.panel);
-  plastic.declares(".cz-skill__side", ...SKILL_TREE_RULE.side);
-  plastic.declares('.cz-skill__side[data-empty]', ...SKILL_TREE_RULE.sideEmpty);
-  plastic.declares(".cz-skill__sheet", ...SKILL_TREE_RULE.sheet);
-  plastic.declares(".cz-skill__close", ...SKILL_TREE_RULE.close);
-  plastic.declares(".cz-skill__sheet .cz-skill__close", ...SKILL_TREE_RULE.closeSheet);
-  plastic.declares(".cz-skill__tile", ...SKILL_TREE_RULE.tile);
-  plastic.declares(".cz-skill__pips i", ...SKILL_TREE_RULE.pip);
-  plastic.declares('.cz-skill__pips i[data-on]', ...SKILL_TREE_RULE.pipOn);
-  plastic.declares(".cz-skill__actions", ...SKILL_TREE_RULE.actions);
-  plastic.declares(".cz-skill__actions .cz-button", ...SKILL_TREE_RULE.actionButton);
-  plastic.declares(".cz-skill__hint", ...SKILL_TREE_RULE.hint);
-  plastic.declares(".cz-skill__desc", ...SKILL_TREE_RULE.desc);
-  plastic.declares(".cz-skill__effects > div", ...SKILL_TREE_RULE.effect);
-  plastic.declares('.cz-skill__effects > div[data-next]', ...SKILL_TREE_RULE.effectNext);
-  plastic.declares(".cz-skill .cz-skill__req", ...SKILL_TREE_RULE.req);
-  plastic.declares('.cz-skill__req[data-met]', ...SKILL_TREE_RULE.reqMet);
-  plastic.declares(".cz-skill__req-mark", ...SKILL_TREE_RULE.reqMark);
-  plastic.declares('.cz-skill__req[data-met] .cz-skill__req-mark', ...SKILL_TREE_RULE.reqMarkMet);
+test("the stage, the nodes, the edges and the details are drawn with the declarations of .gz-skill, as the stylesheet writes them", () => {
+  plastic.declares(".gz-skill", ...SKILL_TREE_RULE.root);
+  plastic.declares(".gz-skill__bar", ...SKILL_TREE_RULE.bar);
+  plastic.declares(".gz-skill__points", ...SKILL_TREE_RULE.points);
+  plastic.declares('.gz-skill__points[data-empty]', ...SKILL_TREE_RULE.pointsEmpty);
+  plastic.declares(".gz-skill__points strong", ...SKILL_TREE_RULE.pointsValue);
+  plastic.declares(".gz-skill__body", ...SKILL_TREE_RULE.body);
+  plastic.declares('.gz-skill[data-layout="wide"] .gz-skill__body', ...SKILL_TREE_RULE.bodyWide);
+  plastic.declares(".gz-skill__stage", ...SKILL_TREE_RULE.stage);
+  plastic.declares('.gz-skill__viewport[data-pannable]', ...SKILL_TREE_RULE.viewportPannable);
+  plastic.declares('.gz-skill__viewport[data-dragging]', ...SKILL_TREE_RULE.viewportDragging);
+  plastic.declares(".gz-skill__empty", ...SKILL_TREE_RULE.empty);
+  plastic.declares(".gz-skill__edge-walls line", ...SKILL_TREE_RULE.edgeWall);
+  plastic.declares(".gz-skill__edge", ...SKILL_TREE_RULE.edge);
+  plastic.declares('.gz-skill__edge[data-any]', ...SKILL_TREE_RULE.edgeAny);
+  plastic.declares('.gz-skill__edge[data-on]', ...SKILL_TREE_RULE.edgeOn);
+  plastic.declares(".gz-skill__node", ...SKILL_TREE_RULE.node);
+  plastic.declares(".gz-skill__face", ...SKILL_TREE_RULE.face);
+  plastic.declares('.gz-skill__node[data-kind="notable"] .gz-skill__face', ...SKILL_TREE_RULE.faceNotable);
+  plastic.declares('.gz-skill__node[data-kind="keystone"] .gz-skill__face', ...SKILL_TREE_RULE.faceKeystone);
+  plastic.declares(".gz-skill__icon", ...SKILL_TREE_RULE.icon);
+  plastic.declares('.gz-skill__node[data-kind="keystone"] .gz-skill__icon', ...SKILL_TREE_RULE.iconKeystone);
+  plastic.declares('.gz-skill__node[data-state="locked"] .gz-skill__icon', ...SKILL_TREE_RULE.lockedIcon);
+  plastic.declares('.gz-skill__node[data-state="available"] .gz-skill__face', ...SKILL_TREE_RULE.available);
+  plastic.declares('.gz-skill__node[data-state="available"][data-learnable] .gz-skill__face', ...SKILL_TREE_RULE.availableLearnable);
+  plastic.declares('.gz-skill__node[data-state="learned"] .gz-skill__face', ...SKILL_TREE_RULE.learned);
+  plastic.declares('.gz-skill__node[data-state="maxed"] .gz-skill__face', ...SKILL_TREE_RULE.maxed);
+  plastic.declares('.gz-skill__node[data-selected] .gz-skill__face', ...SKILL_TREE_RULE.selected);
+  plastic.declares(".gz-skill__badge", ...SKILL_TREE_RULE.badge);
+  plastic.declares('.gz-skill__node[data-state="maxed"] .gz-skill__badge', ...SKILL_TREE_RULE.badgeMaxed);
+  plastic.declares(".gz-skill__lock", ...SKILL_TREE_RULE.lock);
+  plastic.declares(".gz-skill__name", ...SKILL_TREE_RULE.name);
+  plastic.declares('.gz-skill__node[data-state="locked"] .gz-skill__name', ...SKILL_TREE_RULE.nameLocked);
+  plastic.declares(".gz-skill__zoom", ...SKILL_TREE_RULE.zoom);
+  plastic.declares(".gz-skill__zoom > button", ...SKILL_TREE_RULE.zoomButton);
+  plastic.declares(".gz-skill__zoom > button:disabled", ...SKILL_TREE_RULE.zoomDisabled);
+  plastic.declares(".gz-skill__panel", ...SKILL_TREE_RULE.panel);
+  plastic.declares(".gz-skill__side", ...SKILL_TREE_RULE.side);
+  plastic.declares('.gz-skill__side[data-empty]', ...SKILL_TREE_RULE.sideEmpty);
+  plastic.declares(".gz-skill__sheet", ...SKILL_TREE_RULE.sheet);
+  plastic.declares(".gz-skill__close", ...SKILL_TREE_RULE.close);
+  plastic.declares(".gz-skill__sheet .gz-skill__close", ...SKILL_TREE_RULE.closeSheet);
+  plastic.declares(".gz-skill__tile", ...SKILL_TREE_RULE.tile);
+  plastic.declares(".gz-skill__pips i", ...SKILL_TREE_RULE.pip);
+  plastic.declares('.gz-skill__pips i[data-on]', ...SKILL_TREE_RULE.pipOn);
+  plastic.declares(".gz-skill__actions", ...SKILL_TREE_RULE.actions);
+  plastic.declares(".gz-skill__actions .gz-button", ...SKILL_TREE_RULE.actionButton);
+  plastic.declares(".gz-skill__hint", ...SKILL_TREE_RULE.hint);
+  plastic.declares(".gz-skill__desc", ...SKILL_TREE_RULE.desc);
+  plastic.declares(".gz-skill__effects > div", ...SKILL_TREE_RULE.effect);
+  plastic.declares('.gz-skill__effects > div[data-next]', ...SKILL_TREE_RULE.effectNext);
+  plastic.declares(".gz-skill .gz-skill__req", ...SKILL_TREE_RULE.req);
+  plastic.declares('.gz-skill__req[data-met]', ...SKILL_TREE_RULE.reqMet);
+  plastic.declares(".gz-skill__req-mark", ...SKILL_TREE_RULE.reqMark);
+  plastic.declares('.gz-skill__req[data-met] .gz-skill__req-mark', ...SKILL_TREE_RULE.reqMarkMet);
 });
 
 test("under Liquid Glass the stage takes the glass rim and a softer edge", () => {
-  glass.declares(".cz-skill__stage", ...SKILL_TREE_GLASS.stage);
+  glass.declares(".gz-skill__stage", ...SKILL_TREE_GLASS.stage);
 });
 
 test("the numbers are the rule's own, in design px", () => {
@@ -141,15 +141,15 @@ test("the numbers are the rule's own, in design px", () => {
 });
 
 test("the stylesheet holds the numbers the state keeps, in the same words", () => {
-  assert.ok(css.includes(".cz-skill__node[data-kind=\"keystone\"] .cz-skill__face { inset: 14.65%; border-radius: 22%; rotate: 45deg; }"));
-  assert.ok(css.includes(".cz-skill__node[data-kind=\"notable\"] .cz-skill__face { border-radius: 28%; }"));
-  assert.ok(css.includes(".cz-skill__icon { display: grid; place-items: center; width: 64%; height: 64%;"));
-  assert.ok(css.includes(".cz-skill__zoom > button { display: grid; place-items: center; width: 40px; height: 40px;"));
+  assert.ok(css.includes(".gz-skill__node[data-kind=\"keystone\"] .gz-skill__face { inset: 14.65%; border-radius: 22%; rotate: 45deg; }"));
+  assert.ok(css.includes(".gz-skill__node[data-kind=\"notable\"] .gz-skill__face { border-radius: 28%; }"));
+  assert.ok(css.includes(".gz-skill__icon { display: grid; place-items: center; width: 64%; height: 64%;"));
+  assert.ok(css.includes(".gz-skill__zoom > button { display: grid; place-items: center; width: 40px; height: 40px;"));
   assert.ok(css.includes("max-height: min(52%, 270px);"));
-  assert.ok(css.includes(".cz-skill[data-layout=\"wide\"] .cz-skill__body { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }"));
-  assert.ok(css.includes(".cz-skill__edge-walls line { stroke: color-mix(in srgb, var(--cz-outline) 65%, transparent); stroke-width: 11;"));
+  assert.ok(css.includes(".gz-skill[data-layout=\"wide\"] .gz-skill__body { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }"));
+  assert.ok(css.includes(".gz-skill__edge-walls line { stroke: color-mix(in srgb, var(--gz-outline) 65%, transparent); stroke-width: 11;"));
   assert.ok(css.includes("stroke-width: 6; stroke-linecap: round; }"));
-  assert.ok(css.includes(".cz-skill__edge[data-any] { stroke-dasharray: 1 12; stroke-width: 7; }"));
+  assert.ok(css.includes(".gz-skill__edge[data-any] { stroke-dasharray: 1 12; stroke-width: 7; }"));
 });
 
 test("the rank rules are the 2D ones, word for word", () => {
@@ -288,7 +288,7 @@ test("the zoom is held between MIN_ZOOM and MAX_ZOOM, and a zoom at a limit does
 test("the node's label on the mirror is the 2D aria-label, and its ring is the rule's own", () => {
   assert.ok(twoD.includes('`${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`'));
   assert.ok(stateSource.includes("export function nodeLabel("));
-  assert.ok(css.includes("box-shadow: 0 3px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent); }"));
+  assert.ok(css.includes("box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent); }"));
   assert.equal(SKILL_TREE.ring, 4);
 });
 

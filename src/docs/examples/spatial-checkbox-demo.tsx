@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialCheckbox, SpatialText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ALERTS = ["Mail", "Push", "Sync"] as const;
 type Alert = (typeof ALERTS)[number];
@@ -41,7 +41,7 @@ export default function SpatialCheckboxDemo() {
       target={[0, 0.5, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <CheckboxRow value={value} disabled={disabled} onChange={(name, on) => setValue((before) => ({ ...before, [name]: on }))} />
     </SpatialDemoFrame>
   );

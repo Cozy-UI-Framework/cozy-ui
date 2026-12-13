@@ -2,18 +2,18 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-game-moments",
   "title": "Spatial Game Moments",
-  "description": "3D Cozy game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
+  "description": "3D Goozz game moments: the moment pieces of a game on one clock and one layer, drawn at the time you give.",
   "dependencies": [
     "three",
     "@react-three/fiber"
   ],
   "registryDependencies": [
-    "Cozy-UI-Framework/cozy-ui/spatial-core"
+    "goozz-ui/goozz-ui/spatial-core"
   ],
   "files": [
     {
       "path": "src/spatial/components/spatial-game-moments.tsx",
-      "content": "// The game moments of the 2D overview (moments-combo) on one clock: a moment layer in front of the camera, inside a\n// SpatialClock at `time`. Every moment piece in it (cut-ins, a skill charge, a flash, a victory banner, the combo and\n// the scoreboard) draws at that time, so the same time always draws the same combo, scrubbed or played.\nimport type { ReactNode } from \"react\";\nimport { SpatialClock } from \"../clock\";\nimport type { CozySpatialMaterial } from \"../material\";\nimport { SpatialMomentLayer } from \"../moment\";\n\nexport type SpatialGameMomentsProps = {\n  /** The time in seconds every piece in the layer draws at. */\n  time: number;\n  /** The moment pieces. */\n  children?: ReactNode;\n  /** How far in front of the camera the layer stands, in metres. Default as the view-anchored layers. */\n  distance?: number;\n  /** Multiplies the layer's size. Default 1. */\n  scale?: number;\n  /** Override surface material (\"plastic\" | \"glass\"). Inherits data-material / SpatialProvider by default. */\n  material?: CozySpatialMaterial;\n};\n\nfunction SpatialGameMoments({ time, children, distance, scale, material }: SpatialGameMomentsProps) {\n  return (\n    <SpatialClock time={time}>\n      <SpatialMomentLayer distance={distance} scale={scale} material={material}>\n        {children}\n      </SpatialMomentLayer>\n    </SpatialClock>\n  );\n}\n\nexport { SpatialGameMoments };\n",
+      "content": "// The game moments of the 2D overview (moments-combo) on one clock: a moment layer in front of the camera, inside a\n// SpatialClock at `time`. Every moment piece in it (cut-ins, a skill charge, a flash, a victory banner, the combo and\n// the scoreboard) draws at that time, so the same time always draws the same combo, scrubbed or played.\nimport type { ReactNode } from \"react\";\nimport { SpatialClock } from \"../clock\";\nimport type { GoozzSpatialMaterial } from \"../material\";\nimport { SpatialMomentLayer } from \"../moment\";\n\nexport type SpatialGameMomentsProps = {\n  /** The time in seconds every piece in the layer draws at. */\n  time: number;\n  /** The moment pieces. */\n  children?: ReactNode;\n  /** How far in front of the camera the layer stands, in metres. Default as the view-anchored layers. */\n  distance?: number;\n  /** Multiplies the layer's size. Default 1. */\n  scale?: number;\n  /** Override surface material (\"plastic\" | \"glass\"). Inherits data-material / SpatialProvider by default. */\n  material?: GoozzSpatialMaterial;\n};\n\nfunction SpatialGameMoments({ time, children, distance, scale, material }: SpatialGameMomentsProps) {\n  return (\n    <SpatialClock time={time}>\n      <SpatialMomentLayer distance={distance} scale={scale} material={material}>\n        {children}\n      </SpatialMomentLayer>\n    </SpatialClock>\n  );\n}\n\nexport { SpatialGameMoments };\n",
       "type": "registry:file",
       "target": "spatial/components/spatial-game-moments.tsx"
     }

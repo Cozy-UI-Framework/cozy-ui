@@ -9,7 +9,7 @@ export type ComboTone = NonNullable<React.ComponentProps<typeof Badge>["variant"
 export type ComboCounterProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The combo count. */
   count: number;
-  /** Clock time in seconds the count last changed. Pass it in a CozyFrame; live it is noticed on its own. */
+  /** Clock time in seconds the count last changed. Pass it in a GoozzFrame; live it is noticed on its own. */
   changedAt?: number;
   /** The word before the count. Default "COMBO". */
   label?: string;
@@ -23,7 +23,7 @@ export type ComboCounterProps = Omit<React.ComponentProps<"div">, "children"> & 
 
 /**
  * A badge that pops each time the count rises: it swells from 40% to full size over a third of a second. Inside a
- * CozyFrame it is a pure function of the frame time and `changedAt`; live it notices the change itself.
+ * GoozzFrame it is a pure function of the frame time and `changedAt`; live it notices the change itself.
  */
 export function ComboCounter({
   count,
@@ -46,12 +46,12 @@ export function ComboCounter({
       data-count={count}
       role={announce ? "status" : undefined}
       aria-live={announce ? "polite" : undefined}
-      className={cn("cz-combo", className)}
+      className={cn("gz-combo", className)}
       {...props}
     >
       {(count > 0 || showZero) && (
-        <span className="cz-combo__pop" style={{ scale }}>
-          <Badge variant={variant} className="cz-combo__badge">
+        <span className="gz-combo__pop" style={{ scale }}>
+          <Badge variant={variant} className="gz-combo__badge">
             {label} ×{count}
           </Badge>
         </span>

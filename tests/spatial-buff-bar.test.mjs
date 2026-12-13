@@ -1,4 +1,4 @@
-// The kit's buff bar (buff-bar-state.ts) held against its rules (.cz-buffs* in components.css and glass.css) and the 2D
+// The kit's buff bar (buff-bar-state.ts) held against its rules (.gz-buffs* in components.css and glass.css) and the 2D
 // component (src/components/ui/buff-bar.tsx), whose compactTime is run from its own source. Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -16,26 +16,26 @@ const bar = source("../src/components/ui/buff-bar.tsx");
 const near = (a, b, what) => assert.ok(Math.abs(a - b) < 1e-9, `${what}: ${a} is not ${b}`);
 
 test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-buffs", "--buff: 52px", "gap: 8px 8px", "padding-bottom: 8px");
-  plastic.declares('.cz-buffs[data-size="sm"]', "--buff: 40px");
-  plastic.declares('.cz-buffs[data-size="lg"]', "--buff: 64px");
-  plastic.declares(".cz-buffs__buff", "width: var(--buff)", "height: var(--buff)", "border: var(--cz-border-thin) solid var(--cz-outline)", "border-radius: 50%", "background: var(--cz-surface-top)", "box-shadow: 0 3px 0 var(--cz-outline)");
-  plastic.declares("button.cz-buffs__buff:hover", "translate: 0 -2px", "box-shadow: 0 5px 0 var(--cz-outline)");
-  plastic.declares("button.cz-buffs__buff:active", "translate: 0 2px", "box-shadow: 0 1px 0 var(--cz-outline)");
-  plastic.declares('.cz-buffs__buff[data-kind="debuff"]', "--tone: var(--cz-danger)", `background: ${BUFF_RULE.debuffFace}`);
-  plastic.declares(".cz-buffs__track", `stroke: ${BUFF_RULE.trackWords}`);
-  plastic.declares(".cz-buffs__icon", "width: 64%", "height: 64%");
-  plastic.declares(".cz-buffs__letter", "font-weight: 800", "font-size: calc(var(--buff) * 0.36)");
-  plastic.declares(".cz-buffs__time", "left: 50%", "bottom: -9px", "min-width: 2.4em", "padding: 0 5px", "border: 2px solid var(--cz-outline)", "border-radius: 99px", "background: var(--cz-surface)", "font-size: 0.68rem", "font-weight: 800", "line-height: 1.35");
-  plastic.declares(".cz-buffs__stacks", "right: -6px", "top: -6px", "min-width: 1.6em", "padding: 0 4px", "border: 2px solid var(--cz-outline)", "background: var(--cz-reward)", "color: var(--cz-reward-text)", "font-size: 0.68rem", "font-weight: 800", "line-height: 1.35");
-  plastic.declares(".cz-buffs__mark", "left: -5px", "top: -5px", "width: 16px", "height: 16px", "border: 2px solid var(--cz-outline)", "background: var(--cz-danger)", "font-size: 0.8rem", "font-weight: 900");
-  plastic.declares(".cz-buffs__chip", "background: var(--cz-surface-sunken)", "font-weight: 800", "font-size: 0.85rem");
-  plastic.declares(".cz-buffs__tip", "max-width: min(280px, calc(100vw - 24px))");
-  plastic.declares(".cz-buffs__tipbody", "font-size: 0.85rem", "line-height: 1.35", "gap: 3px");
-  plastic.declares(".cz-buffs__tiphead", "gap: 6px");
-  plastic.declares(".cz-buffs__tiphead em", "font-size: 0.72rem", "font-weight: 800");
-  plastic.declares(".cz-buffs__tipmeta", "opacity: 0.85", "font-size: 0.8rem");
-  glass.declares(".cz-buffs__buff", "border-color: color-mix(in srgb, var(--tone, var(--cz-outline)) 45%, transparent)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  plastic.declares(".gz-buffs", "--buff: 52px", "gap: 8px 8px", "padding-bottom: 8px");
+  plastic.declares('.gz-buffs[data-size="sm"]', "--buff: 40px");
+  plastic.declares('.gz-buffs[data-size="lg"]', "--buff: 64px");
+  plastic.declares(".gz-buffs__buff", "width: var(--buff)", "height: var(--buff)", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: 50%", "background: var(--gz-surface-top)", "box-shadow: 0 3px 0 var(--gz-outline)");
+  plastic.declares("button.gz-buffs__buff:hover", "translate: 0 -2px", "box-shadow: 0 5px 0 var(--gz-outline)");
+  plastic.declares("button.gz-buffs__buff:active", "translate: 0 2px", "box-shadow: 0 1px 0 var(--gz-outline)");
+  plastic.declares('.gz-buffs__buff[data-kind="debuff"]', "--tone: var(--gz-danger)", `background: ${BUFF_RULE.debuffFace}`);
+  plastic.declares(".gz-buffs__track", `stroke: ${BUFF_RULE.trackWords}`);
+  plastic.declares(".gz-buffs__icon", "width: 64%", "height: 64%");
+  plastic.declares(".gz-buffs__letter", "font-weight: 800", "font-size: calc(var(--buff) * 0.36)");
+  plastic.declares(".gz-buffs__time", "left: 50%", "bottom: -9px", "min-width: 2.4em", "padding: 0 5px", "border: 2px solid var(--gz-outline)", "border-radius: 99px", "background: var(--gz-surface)", "font-size: 0.68rem", "font-weight: 800", "line-height: 1.35");
+  plastic.declares(".gz-buffs__stacks", "right: -6px", "top: -6px", "min-width: 1.6em", "padding: 0 4px", "border: 2px solid var(--gz-outline)", "background: var(--gz-reward)", "color: var(--gz-reward-text)", "font-size: 0.68rem", "font-weight: 800", "line-height: 1.35");
+  plastic.declares(".gz-buffs__mark", "left: -5px", "top: -5px", "width: 16px", "height: 16px", "border: 2px solid var(--gz-outline)", "background: var(--gz-danger)", "font-size: 0.8rem", "font-weight: 900");
+  plastic.declares(".gz-buffs__chip", "background: var(--gz-surface-sunken)", "font-weight: 800", "font-size: 0.85rem");
+  plastic.declares(".gz-buffs__tip", "max-width: min(280px, calc(100vw - 24px))");
+  plastic.declares(".gz-buffs__tipbody", "font-size: 0.85rem", "line-height: 1.35", "gap: 3px");
+  plastic.declares(".gz-buffs__tiphead", "gap: 6px");
+  plastic.declares(".gz-buffs__tiphead em", "font-size: 0.72rem", "font-weight: 800");
+  plastic.declares(".gz-buffs__tipmeta", "opacity: 0.85", "font-size: 0.8rem");
+  glass.declares(".gz-buffs__buff", "border-color: color-mix(in srgb, var(--tone, var(--gz-outline)) 45%, transparent)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
   const r = BUFF_RULE;
   assert.deepEqual([r.size.sm, r.size.md, r.size.lg, r.gap, r.padBottom, r.drop, r.dropHover, r.dropPress, r.iconShare, r.letterShare, r.letterWeight], [40, 52, 64, 8, 8, 3, 5, 1, 0.64, 0.36, 800]);
   assert.deepEqual(r.time, { bottom: 9, minEm: 2.4, padX: 5, border: 2, rem: 0.68, weight: 800, lineHeight: 1.35 });
@@ -50,7 +50,7 @@ test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
 });
 
 test("the blink is the rule's own shorthand and the kit plays it", () => {
-  plastic.declares('.cz-buffs__buff[data-urgent]', `animation: ${BUFF_ANIMATION.blink}`);
+  plastic.declares('.gz-buffs__buff[data-urgent]', `animation: ${BUFF_ANIMATION.blink}`);
   const blink = kitPlays(BUFF_ANIMATION.blink);
   assert.deepEqual(blink.keys.map((k) => k.opacity), [1, 0.45, 1]);
 });

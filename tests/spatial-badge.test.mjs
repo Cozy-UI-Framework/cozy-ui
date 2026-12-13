@@ -1,4 +1,4 @@
-// The kit's badge (badge-state.ts) held against the rule that draws it (.cz-badge in components.css, its
+// The kit's badge (badge-state.ts) held against the rule that draws it (.gz-badge in components.css, its
 // Liquid Glass half in glass.css) and the 2D component that renders it (src/components/ui/badge.tsx): its
 // variants, what it paints itself with in each material, the size a label gives it, and the animation a
 // bouncing chip plays. Run: pnpm test
@@ -16,35 +16,35 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/badge.tsx");
 const spatial = source("../src/spatial/components/spatial-badge.tsx");
 
-test("the numbers are the ones .cz-badge is drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones .gz-badge is drawn with, in plastic and under Liquid Glass", () => {
   plastic.declares(
-    ".cz-badge",
-    "padding: 2px var(--cz-space-3)",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-sm)",
-    "font-size: var(--cz-font-size-sm)",
+    ".gz-badge",
+    "padding: 2px var(--gz-space-3)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-sm)",
+    "font-size: var(--gz-font-size-sm)",
     "line-height: 1.4",
-    "gap: var(--cz-space-1)",
+    "gap: var(--gz-space-1)",
   );
   // The chip's whole box-shadow, as the rule writes it, and what the state module keeps of it.
-  assert.equal(plastic.declaration(".cz-badge", "background"), BADGE_PLASTIC.background);
-  assert.equal(plastic.declaration(".cz-badge", "box-shadow"), BADGE_PLASTIC.boxShadow);
+  assert.equal(plastic.declaration(".gz-badge", "background"), BADGE_PLASTIC.background);
+  assert.equal(plastic.declaration(".gz-badge", "box-shadow"), BADGE_PLASTIC.boxShadow);
   // The outline chip: the plain face, and no shadow at all.
-  plastic.declares(".cz-badge--outline", "background: var(--face)", "box-shadow: none", "--face: var(--cz-surface)", "--fg: var(--cz-text)");
-  assert.equal(plastic.declaration(".cz-badge--outline", "background"), BADGE_OUTLINE.background);
-  assert.equal(plastic.declaration(".cz-badge--outline", "box-shadow"), BADGE_OUTLINE.boxShadow);
+  plastic.declares(".gz-badge--outline", "background: var(--face)", "box-shadow: none", "--face: var(--gz-surface)", "--fg: var(--gz-text)");
+  assert.equal(plastic.declaration(".gz-badge--outline", "background"), BADGE_OUTLINE.background);
+  assert.equal(plastic.declaration(".gz-badge--outline", "box-shadow"), BADGE_OUTLINE.boxShadow);
   // The chip's own numbers: the 2px of vertical padding, the 3px of drop.
   assert.deepEqual([BADGE.padY, BADGE.drop], [2, 3]);
-  assert.ok(BADGE_PLASTIC.boxShadow.includes("0 3px 0 var(--cz-outline)"), "the rule throws 3px of outline under the chip");
+  assert.ok(BADGE_PLASTIC.boxShadow.includes("0 3px 0 var(--gz-outline)"), "the rule throws 3px of outline under the chip");
   // Under Liquid Glass the chip loses its border, rounds off, and keeps one soft drop of its own.
-  glass.declares(".cz-badge:where(:not(.cz-badge--outline))", "border-width: 0", "border-radius: var(--cz-radius-full)");
-  glass.declares(".cz-badge--outline", "border-width: 0", "border-radius: var(--cz-radius-full)", "background: var(--cz-glass-fill)", "box-shadow: var(--cz-glass-rim)");
+  glass.declares(".gz-badge:where(:not(.gz-badge--outline))", "border-width: 0", "border-radius: var(--gz-radius-full)");
+  glass.declares(".gz-badge--outline", "border-width: 0", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill)", "box-shadow: var(--gz-glass-rim)");
 
   // So the outline chip is the fill veil under Liquid Glass, not the tinted board, and casts no drop.
   const chip = source("../src/spatial/components/spatial-badge.tsx");
-  assert.ok(chip.includes('veil={glass && variant === "outline" ? "fill" : undefined}'), "the outline chip is cut from --cz-glass-fill");
+  assert.ok(chip.includes('veil={glass && variant === "outline" ? "fill" : undefined}'), "the outline chip is cut from --gz-glass-fill");
   assert.ok(chip.includes('{glass && variant !== "outline" && ('), "and the rule gives it no drop to cast");
-  assert.equal(glass.declaration(".cz-badge:where(:not(.cz-badge--outline))", "box-shadow"), `var(--cz-glass-rim), ${BADGE_GLASS.drop}`);
+  assert.equal(glass.declaration(".gz-badge:where(:not(.gz-badge--outline))", "box-shadow"), `var(--gz-glass-rim), ${BADGE_GLASS.drop}`);
   assert.deepEqual([tokens.radius.sm, tokens.radius.full], [8, 999]);
   assert.deepEqual([tokens.border.thin, tokens.space["3"]], [2, 12]);
 });
@@ -59,14 +59,14 @@ test("every variant is the rule's own --face and --fg, cut from the tone that fa
   assert.deepEqual(BADGE_VARIANTS, offered);
   // Each face is the one its rule sets, and the fg with it.
   for (const variant of BADGE_VARIANTS) {
-    const selector = variant === "default" ? ".cz-badge" : `.cz-badge--${variant}`;
+    const selector = variant === "default" ? ".gz-badge" : `.gz-badge--${variant}`;
     assert.equal(plastic.declaration(selector, "--face"), BADGE_FACE[variant], `${variant} face`);
     assert.equal(plastic.declaration(selector, "--fg"), BADGE_FG[variant], `${variant} fg`);
   }
   // And the tone the chip is cut from is the role that face names, so the surface's own look — its wall, its
   // glass tint, its label ink — is that variant's.
   const roleOf = { default: "reward", reward: "reward", primary: "primary", secondary: "secondary", success: "success", info: "info", accent: "accent", destructive: "danger", outline: "surface" };
-  // reward is the default's face, named on its own: .cz-badge--reward sets the same --face and --fg as .cz-badge.
+  // reward is the default's face, named on its own: .gz-badge--reward sets the same --face and --fg as .gz-badge.
   assert.deepEqual([BADGE_FACE.reward, BADGE_FG.reward], [BADGE_FACE.default, BADGE_FG.default]);
   for (const variant of BADGE_VARIANTS) assert.equal(BADGE_TONE[variant], roleOf[variant], `${variant} tone`);
 });
@@ -77,7 +77,7 @@ test("the face of the chip is the rule's own background, painted from its words"
   const layers = cssBackground(BADGE_PLASTIC.background, reads);
   assert.equal(layers.length, 2);
   assert.equal(layers[0].gradient.shape, "linear");
-  assert.equal(layers[1].color, cssColorString(cssColor("var(--cz-reward)", theme)));
+  assert.equal(layers[1].color, cssColorString(cssColor("var(--gz-reward)", theme)));
   // The rule's two inset lines read whole, and the drop and the contact shadow after them.
   assert.deepEqual(
     parseInsetShadows(BADGE_PLASTIC.boxShadow).map(({ y, color, alpha }) => [y, color, alpha]),
@@ -103,29 +103,29 @@ test("under Liquid Glass each variant is cut as its rule cuts it", () => {
   const glassPalette = { ...palette, material: "glass", scheme: "light", reducedTransparency: false, isGlass: true };
   // The tone a chip is cut from, as the glass variant the foundation names for it.
   const variantOf = { reward: "reward", primary: "primary", secondary: "secondary", success: "success", info: "info", accent: "accent", danger: "destructive", surface: "surface" };
-  // The deepened set (glass.css:186): primary, success and destructive keep --cz-glass-tint, the face deepened
-  // toward --cz-text first.
+  // The deepened set (glass.css:186): primary, success and destructive keep --gz-glass-tint, the face deepened
+  // toward --gz-text first.
   for (const variant of ["primary", "success", "destructive"]) {
     const fill = spatialGlassFill(glassPalette, variantOf[BADGE_TONE[variant]]);
     const face = variant === "destructive" ? palette.danger : palette[variant];
-    assert.equal(fill.alpha, tokens.glass.tint, `${variant} keeps --cz-glass-tint`);
-    assert.equal(fill.tintHex, mixHexColors(face, palette.text, tokens.glass.deepen), `${variant} is deepened by --cz-glass-deepen`);
+    assert.equal(fill.alpha, tokens.glass.tint, `${variant} keeps --gz-glass-tint`);
+    assert.equal(fill.tintHex, mixHexColors(face, palette.text, tokens.glass.deepen), `${variant} is deepened by --gz-glass-deepen`);
   }
-  // The soft set: the reward face (default and reward), secondary and accent keep --cz-glass-tint-soft.
+  // The soft set: the reward face (default and reward), secondary and accent keep --gz-glass-tint-soft.
   for (const variant of ["default", "reward", "secondary", "accent"]) {
     const fill = spatialGlassFill(glassPalette, variantOf[BADGE_TONE[variant]]);
-    assert.equal(fill.alpha, tokens.glass.tintSoft, `${variant} keeps --cz-glass-tint-soft`);
+    assert.equal(fill.alpha, tokens.glass.tintSoft, `${variant} keeps --gz-glass-tint-soft`);
     assert.equal(fill.tintHex, palette[variant === "default" ? "reward" : variant]);
   }
-  // Info needs more colour to keep AA (glass.css:189): it keeps --cz-glass-tint-info.
-  assert.equal(glass.declaration(".cz-badge--info", "--cz-glass-tint"), "var(--cz-glass-tint-info)");
+  // Info needs more colour to keep AA (glass.css:189): it keeps --gz-glass-tint-info.
+  assert.equal(glass.declaration(".gz-badge--info", "--gz-glass-tint"), "var(--gz-glass-tint-info)");
   assert.deepEqual([tokens.glass.tint, tokens.glass.tintSoft, tokens.glass.tintInfo, tokens.glass.deepen], [0.82, 0.62, 0.92, 0.7]);
-  assert.equal(spatialGlassFill(glassPalette, "info").alpha, tokens.glass.tintInfo, "info keeps --cz-glass-tint-info");
+  assert.equal(spatialGlassFill(glassPalette, "info").alpha, tokens.glass.tintInfo, "info keeps --gz-glass-tint-info");
 });
 
-test("a bouncing chip plays cz-bob, the rule's own shorthand", () => {
-  plastic.declares(".cz-badge--bounce", "animation: cz-bob 1.6s ease-in-out infinite");
-  assert.equal(plastic.declaration(".cz-badge--bounce", "animation"), BADGE_ANIMATION.bounce);
+test("a bouncing chip plays gz-bob, the rule's own shorthand", () => {
+  plastic.declares(".gz-badge--bounce", "animation: gz-bob 1.6s ease-in-out infinite");
+  assert.equal(plastic.declaration(".gz-badge--bounce", "animation"), BADGE_ANIMATION.bounce);
   for (const material of ["plastic", "glass"]) kitPlays(BADGE_ANIMATION.bounce, { material });
   // At half the round the chip is 5px up, and it rests at both ends.
   const bob = kitPlays(BADGE_ANIMATION.bounce);
@@ -136,7 +136,7 @@ test("a bouncing chip plays cz-bob, the rule's own shorthand", () => {
 });
 
 test("a label sizes the chip as the 2D rule lays it out", () => {
-  // The label (sm on a 1.4 line), the side padding of --cz-space-3, the 2px of vertical padding, and the thin
+  // The label (sm on a 1.4 line), the side padding of --gz-space-3, the 2px of vertical padding, and the thin
   // border round them — 4px less of it under Liquid Glass, as border-width: 0 leaves the box.
   const label = { width: 40, height: 19.6 };
   assert.deepEqual(badgeSize(label, tokens.space["3"], BADGE.padY, tokens.border.thin), { width: 68, height: 27.6 });

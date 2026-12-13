@@ -20,8 +20,8 @@ for (const [name, p] of Object.entries(palettes)) {
 }
 // Liquid Glass (src/styles/glass.css), checked over the page and over each colour pool of the
 // backdrop (reward, primary, success 40%, info 36%). Every share comes from tokens.json (base.glass), the
-// same numbers the stylesheet and Cozy Spatial read. Clear controls: white fill-alpha (dark palettes: ink
-// fill-alpha-dark). Tinted controls: primary/success/danger deepened toward --cz-text and kept at tint;
+// same numbers the stylesheet and Goozz Spatial read. Clear controls: white fill-alpha (dark palettes: ink
+// fill-alpha-dark). Tinted controls: primary/success/danger deepened toward --gz-text and kept at tint;
 // reward/secondary tint-soft. Boards and panels (dialog, sheet, menu, popover, toast, card, alert, table,
 // calendar): board. Badges follow the same tint rules as buttons.
 const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, "0")).join("");
@@ -30,7 +30,7 @@ const g = Object.fromEntries(Object.entries(base.glass).map(([k, { value }]) => 
 for (const [name, p] of Object.entries(palettes)) {
   const c = p.colors;
   const backs = { page: c.page, reward: mix(c.reward, c.page, 0.4), primary: mix(c.primary, c.page, 0.4), success: mix(c.success, c.page, 0.4), info: mix(c.info, c.page, 0.36) };
-  // clear glass carries only --cz-text labels; dark palettes dim (ink) instead of lighten
+  // clear glass carries only --gz-text labels; dark palettes dim (ink) instead of lighten
   const clear = (b) => (p.scheme === "dark" ? mix("#0c0a14", b, g.fillAlphaDark) : mix("#ffffff", b, g.fillAlpha));
   const checks = [
     ["text on clear glass", c.text, clear],
@@ -47,7 +47,7 @@ for (const [name, p] of Object.entries(palettes)) {
   });
   console.log(`\n${name} (glass)\n${rows.join("\n")}`);
 }
-// Game rarity badges: --cz-text on a 24% rarity tint of the surface (src/styles/components.css).
+// Game rarity badges: --gz-text on a 24% rarity tint of the surface (src/styles/components.css).
 for (const [name, p] of Object.entries(palettes)) {
   const c = p.colors;
   const rar = { common: mix(c["text-muted"], c.surface, 0.55), uncommon: c.success, rare: c.info, epic: "#8e5bd0", legendary: c.reward };
@@ -57,12 +57,12 @@ for (const [name, p] of Object.entries(palettes)) {
   });
   console.log(`\n${name} (rarity)\n${rows.join("\n")}`);
 }
-// Danger as text (--cz-danger-ink: errors, "not enough" prices, stat drops) on cards (surface, surface-top, surface-sunken).
+// Danger as text (--gz-danger-ink: errors, "not enough" prices, stat drops) on cards (surface, surface-top, surface-sunken).
 for (const [name, p] of Object.entries(palettes)) {
   const c = p.colors;
   const rows = ["surface", "surface-top", "surface-sunken"].map((k) => {
     const r = ratio(mix(c.danger, c.text, 0.78), c[k]); if (r < 4.5) bad++;
-    return `${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  danger text (--cz-danger-ink) on ${k}`;
+    return `${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  danger text (--gz-danger-ink) on ${k}`;
   });
   console.log(`\n${name} (economy)\n${rows.join("\n")}`);
 }

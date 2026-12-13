@@ -1,4 +1,4 @@
-// The only place Cozy Spatial creates materials. Components assemble surfaces and parts; the look of every
+// The only place Goozz Spatial creates materials. Components assemble surfaces and parts; the look of every
 // material is decided here once, so no component can drift into its own idea of plastic, glass or ink.
 import * as React from "react";
 import * as THREE from "three";
@@ -49,7 +49,7 @@ export function createSpatialGlassMaterial(): THREE.MeshPhysicalMaterial {
 
 /**
  * Share of its strength everything under it keeps: 1, or less under a control that is disabled as a whole
- * (.cz-checkbox:disabled) or a label faded behind scene geometry. Every material folds it into its own opacity,
+ * (.gz-checkbox:disabled) or a label faded behind scene geometry. Every material folds it into its own opacity,
  * so a dimmed piece cannot be un-dimmed by the surface it sits on and nothing dimmed writes depth.
  */
 export const SpatialDimContext = React.createContext(1);

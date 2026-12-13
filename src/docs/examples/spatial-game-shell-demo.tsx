@@ -1,6 +1,6 @@
 import * as React from "react";
-import { SpatialButton, SpatialGameShell, SpatialText, useCozySpatialTheme, useSpatialDialogFlow, type SpatialGameShellPanel, type SpatialGameShellOverlay } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialGameShell, SpatialText, useGoozzSpatialTheme, useSpatialDialogFlow, type SpatialGameShellPanel, type SpatialGameShellOverlay } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The HUD's buttons: a column left of centre, in the shell's space (metres), so the three stay in a phone's frame too. */
 const HUD = {
@@ -12,7 +12,7 @@ const HUD = {
 /** The rows of the side panel: one button the room of the board gives it, under the title. */
 function PanelRows({ onUse }: { onUse: () => void }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!flow) return null;
   return <SpatialButton id="demo-shell-use" label="Use potion" variant="secondary" box={{ x: 0, y: flow.at, width: flow.width, height: tokens.size.controlMd }} onPress={onUse} />;
 }
@@ -20,7 +20,7 @@ function PanelRows({ onUse }: { onUse: () => void }) {
 /** The rows of the overlay: Resume, which closes it. */
 function OverlayRows({ onResume }: { onResume: () => void }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!flow) return null;
   return <SpatialButton id="demo-shell-resume" label="Resume" variant="primary" box={{ x: 0, y: flow.at, width: flow.width, height: tokens.size.controlMd }} onPress={onResume} />;
 }
@@ -80,7 +80,7 @@ export default function SpatialGameShellDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={{ position: [0.1, 0.5, 1.55], fov: 38 }} target={[0, 0.3, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialGameShell
         id="demo-game-shell"
         panels={panels}

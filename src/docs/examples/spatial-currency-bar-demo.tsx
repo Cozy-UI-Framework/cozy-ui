@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton, SpatialCurrencyBar } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { CURRENCIES, START_WALLET } from "./economy-data";
 
@@ -31,7 +31,7 @@ export default function SpatialCurrencyBarDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialCurrencyBar
         id="demo-wallet"
         wallet={wallet}

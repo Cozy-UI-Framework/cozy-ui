@@ -20,7 +20,7 @@ export default function CardInteractive() {
           tabIndex={0}
           onClick={() => setPicked(c.name)}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setPicked(c.name)}
-          className={cn("cz-card--interactive gap-1 p-4", picked === c.name && "outline-3 outline-offset-4 outline-ring")}
+          className={cn("gz-card--interactive gap-1 p-4", picked === c.name && "outline-3 outline-offset-4 outline-ring")}
         >
           <CardTitle>{c.name}</CardTitle>
           <CardDescription>{c.time} · {c.yield}</CardDescription>

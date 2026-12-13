@@ -5,7 +5,7 @@
 import { drawRoundedRect, paintArc, paintLamp, premultipliedStops } from "./paint";
 import { colorWithAlpha } from "./material";
 
-/** The shape of a lamp: a circle, a square whose corners are 3px round (.cz-status--error), or the same square turned 45 degrees (.cz-status--warning). */
+/** The shape of a lamp: a circle, a square whose corners are 3px round (.gz-status--error), or the same square turned 45 degrees (.gz-status--warning). */
 export type StatusLampShape = "circle" | "diamond" | "square";
 
 /**
@@ -14,7 +14,7 @@ export type StatusLampShape = "circle" | "diamond" | "square";
  * diamond draws the same three in its own shape: the glow (the box-shadow 0 0 8px, `glow`), the jewel gradient
  * read from the rule (`stops`, fractions of the gradient's radius from its light), and the ring. An offline
  * lamp is flat: no glow and no gradient, `flat`'s colour in the ring's place
- * (.cz-status--offline .cz-status__lamp). Where `stops` is null a square reads as its plain `lamp` colour:
+ * (.gz-status--offline .gz-status__lamp). Where `stops` is null a square reads as its plain `lamp` colour:
  * what cannot be read is not guessed.
  */
 export function paintStatusLamp(
@@ -28,15 +28,15 @@ export function paintStatusLamp(
     lamp: string;
     /** The jewel gradient's stops, read from the rule; null where the rule cannot be read. */
     stops: readonly { at: number; color: string }[] | null;
-    /** The glow (box-shadow 0 0 blur), read from the rule; null where there is none (.cz-status--offline). */
+    /** The glow (box-shadow 0 0 blur), read from the rule; null where there is none (.gz-status--offline). */
     glow: { blur: number; alpha: number } | null;
     /** An offline lamp: no glow, no gradient, `flat` in the ring's place. */
     flat: string | null;
     ring: { width: number; colour: string };
-    /** The square's corner, in design px (.cz-status--warning and --error: 3px). */
+    /** The square's corner, in design px (.gz-status--warning and --error: 3px). */
     corner: number;
-    /** How far a diamond is turned, in degrees (.cz-status--warning: 45). A square stands upright: the rule
-     * gives .cz-status--error's lamp no rotate, whatever it is handed. */
+    /** How far a diamond is turned, in degrees (.gz-status--warning: 45). A square stands upright: the rule
+     * gives .gz-status--error's lamp no rotate, whatever it is handed. */
     turn: number;
   },
 ) {
@@ -94,7 +94,7 @@ export function paintStatusLamp(
     trace();
     ctx.fill();
   }
-  // The ring, 2px of --cz-outline, over the edge as a border is.
+  // The ring, 2px of --gz-outline, over the edge as a border is.
   trace();
   ctx.lineWidth = spec.ring.width * k;
   ctx.strokeStyle = spec.ring.colour;
@@ -103,7 +103,7 @@ export function paintStatusLamp(
 }
 
 /**
- * The pulse ring of a lamp (.cz-status[data-pulse="true"] .cz-status__lamp::after), the box `outer` design px
+ * The pulse ring of a lamp (.gz-status[data-pulse="true"] .gz-status__lamp::after), the box `outer` design px
  * wide centred at `centre` (STATUS_RING_SIDE), `ring` design px of `colour` inside its edge, as a border lies
  * inside its box. Its corners are the lamp's own (border-radius: inherit): round for a circle, `corner`-px for a
  * square, and the whole ring is turned `turn` degrees with a diamond's. A scale or a fade is its animation's to
@@ -140,9 +140,9 @@ export function paintStatusRing(
 }
 
 /**
- * The spinner of a pending status (.cz-status__spin), `size` design px wide, its ring `width` design px of
+ * The spinner of a pending status (.gz-status__spin), `size` design px wide, its ring `width` design px of
  * `colour`, its right quarter clear as the border-right the rule leaves out: an arc from half past three round
- * to quarter past eleven. Its turn is cz-spin's to carry, not painted here.
+ * to quarter past eleven. Its turn is gz-spin's to carry, not painted here.
  */
 export function paintStatusSpin(ctx: CanvasRenderingContext2D, k: number, size: number, width: number, colour: string) {
   const half = (size / 2) * k;

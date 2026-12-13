@@ -1,34 +1,34 @@
-/* The docs home: materials stage and the use blocks. Only --cz-* variables and kit classes. */
+/* The docs home: materials stage and the use blocks. Only --gz-* variables and kit classes. */
 .home-section { margin: 0 0 72px; }
 .home-section__head { max-width: 760px; margin-bottom: 24px; }
 
 /* materials */
-.home-mat__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cz-space-3) var(--cz-space-4); margin-bottom: var(--cz-space-4); }
+.home-mat__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gz-space-3) var(--gz-space-4); margin-bottom: var(--gz-space-4); }
 .home-mat__switch { max-width: 100%; }
 .home-mat__stage { align-items: stretch; padding: clamp(16px, 3vw, 36px); }
-.home-mat__scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cz-space-5); width: min(100%, 820px); }
-.home-mat__note { max-width: 70ch; margin: var(--cz-space-4) 0 var(--cz-space-4); color: var(--cz-text-muted); }
-.home-mat__note strong { color: var(--cz-text); font-weight: 400; }
-.home-mat__note a { color: var(--cz-text); }
+.home-mat__scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gz-space-5); width: min(100%, 820px); }
+.home-mat__note { max-width: 70ch; margin: var(--gz-space-4) 0 var(--gz-space-4); color: var(--gz-text-muted); }
+.home-mat__note strong { color: var(--gz-text); font-weight: 400; }
+.home-mat__note a { color: var(--gz-text); }
 
 /* uses */
 .home-uses { display: grid; gap: 64px; }
 .home-use { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 4vw, 56px); }
 .home-use[data-flip] .home-use__copy { order: 2; }
-.home-use__copy { display: grid; justify-items: start; gap: var(--cz-space-3); min-width: 0; }
+.home-use__copy { display: grid; justify-items: start; gap: var(--gz-space-3); min-width: 0; }
 .home-use__copy > * { margin: 0; }
 .home-use__title { font-size: clamp(24px, 3.4vw, 34px); font-weight: 200; line-height: 1.1; letter-spacing: -0.015em; }
 .home-use__demo { min-width: 0; }
 .home-use__stage { min-height: 0; padding: clamp(16px, 3vw, 28px); align-items: stretch; }
-.home-use__stack { display: grid; gap: var(--cz-space-4); width: 100%; min-width: 0; }
-.home-use__links { display: flex; flex-wrap: wrap; gap: var(--cz-space-1) var(--cz-space-4); }
-.home-use__links a { color: var(--cz-text); }
-.home-lazy { display: grid; justify-items: center; align-content: center; gap: var(--cz-space-4); width: 100%; min-height: 260px; }
-.home-lazy__art { display: flex; gap: var(--cz-space-4); }
+.home-use__stack { display: grid; gap: var(--gz-space-4); width: 100%; min-width: 0; }
+.home-use__links { display: flex; flex-wrap: wrap; gap: var(--gz-space-1) var(--gz-space-4); }
+.home-use__links a { color: var(--gz-text); }
+.home-lazy { display: grid; justify-items: center; align-content: center; gap: var(--gz-space-4); width: 100%; min-height: 260px; }
+.home-lazy__art { display: flex; gap: var(--gz-space-4); }
 .home-lazy__art svg { width: 88px; height: 88px; }
-.home-xr { display: grid; gap: var(--cz-space-3); width: 100%; margin: 0; padding: 0; list-style: none; }
-.home-xr__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cz-space-2) var(--cz-space-4); padding: var(--cz-space-3) var(--cz-space-4); border: var(--cz-border-thick) solid var(--cz-outline); border-radius: var(--cz-radius-lg); background: var(--cz-surface); color: var(--cz-text); }
-.home-xr__text { margin: 0; color: var(--cz-text-muted); font-size: 14px; }
+.home-xr { display: grid; gap: var(--gz-space-3); width: 100%; margin: 0; padding: 0; list-style: none; }
+.home-xr__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-2) var(--gz-space-4); padding: var(--gz-space-3) var(--gz-space-4); border: var(--gz-border-thick) solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); color: var(--gz-text); }
+.home-xr__text { margin: 0; color: var(--gz-text-muted); font-size: 14px; }
 
 @media (max-width: 900px) {
   .home-use { grid-template-columns: minmax(0, 1fr); }

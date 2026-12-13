@@ -1,4 +1,4 @@
-// The arithmetic of the kit's achievements (.cz-ach in components.css, glass.css; drawn in 2D by
+// The arithmetic of the kit's achievements (.gz-ach in components.css, glass.css; drawn in 2D by
 // src/components/ui/achievements.tsx): what is unlocked, the points, the filter, the progress fraction of a locked badge,
 // the words of a badge's state and its details line, and the 2D strings. The 2D pure parts are copied and held to the 2D
 // source by tests/spatial-achievements.test.mjs.

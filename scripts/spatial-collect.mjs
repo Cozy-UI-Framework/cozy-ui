@@ -16,8 +16,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const at = (path) => join(ROOT, path);
 const read = (path) => readFileSync(at(path), "utf8");
 const list = (path) => readdirSync(at(path)).sort();
-const REGISTRY = "Cozy-UI-Framework/cozy-ui";
-const DOCS = "https://framework.solo.engineer/cozy-ui/docs";
+const REGISTRY = "goozz-ui/goozz-ui";
+const DOCS = "https://framework.solo.engineer/goozz-ui/docs";
 const problems = [];
 const complain = (message) => problems.push(message);
 
@@ -166,13 +166,13 @@ nextReadme = between(
   nextReadme,
   readmePath,
   html("links"),
-  [`[Cozy Spatial](${DOCS}/spatial/)`, ...docs.slice(0, SHOWN).map((doc) => `[${doc.title}](${DOCS}/components/${doc.slug}/)`)]
+  [`[Goozz Spatial](${DOCS}/spatial/)`, ...docs.slice(0, SHOWN).map((doc) => `[${doc.title}](${DOCS}/components/${doc.slug}/)`)]
     .concat(docs.length > SHOWN ? [`[${docs.length - SHOWN} more](${DOCS}/spatial/)`] : [])
     .join(" · "),
 );
 nextReadme = between(nextReadme, readmePath, html("count"), String(pages));
 
-const packageReadmePath = "packages/cozy-ui/README.md";
+const packageReadmePath = "packages/goozz-ui/README.md";
 let nextPackageReadme = between(read(packageReadmePath), packageReadmePath, html("count"), String(pages));
 nextPackageReadme = between(nextPackageReadme, packageReadmePath, html("names"), firstNames(exportName));
 

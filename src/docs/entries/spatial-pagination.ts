@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-pagination",
   section: "Navigation",
   order: 20,
-  short: "3D Cozy pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
+  short: "3D Goozz pagination: a row of the kit's own buttons — the pages around the one the user is on, a step back and forth on the chevron, the dots where pages hide — tactile plastic or Liquid Glass.",
   card: {
     what: "The pages around the current one as the kit's own square buttons, a step back and forth, the dots where pages hide.",
     props: "page, pageCount, onPageChange",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy pagination, the .cz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .cz-button--icon .cz-button--sm, outline until it is the page the user is on and then the primary face — on the --cz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.",
+    "3D Goozz pagination, the .gz-pagination of the kit with real depth: page links that are SpatialButton pieces — the 44px square of .gz-button--icon .gz-button--sm, outline until it is the page the user is on and then the primary face — on the --gz-space-2 gap of the list, with a step to the page before and after and the kit's dots where hidden pages stand. It shows the window of pages the 2D pager's own demo shows: the page and its neighbours, held to the count.",
   examples: [
     {
       id: "spatial-pagination-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialPagination, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialPagination, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -39,7 +39,7 @@ import { SpatialPagination, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
     { name: "lift", type: "number", default: "0", description: "How far the pager stands off the face it is on, in design px, when `box` places it." },
   ],
   notes: [
-    "Built from the same numbers as the 2D `.cz-pagination` and the button it is built on: 44px squares (--cz-size-touch, .cz-button--icon .cz-button--sm), 36px for the dots, the row on the --cz-space-2 gap, the steps' chevron at 1.15em of their small label.",
+    "Built from the same numbers as the 2D `.gz-pagination` and the button it is built on: 44px squares (--gz-size-touch, .gz-button--icon .gz-button--sm), 36px for the dots, the row on the --gz-space-2 gap, the steps' chevron at 1.15em of their small label.",
     "The steps (Previous, Next) are buttons with their chevron and their word — the step back with its chevron before the word, the step forward with it after, as the 2D anchor lays them out from sm up — built on SpatialButton, with the button's own states: hovered it rises, held it sinks into its wall, at either end of the run it is disabled and dims.",
     "The pager shows the window of pages the 2D pager's own demo shows; the 2D component itself is piecewise (PaginationLink, PaginationPrevious, …), and the 3D one takes the whole row.",
     "On the mirror the page the user is on is marked as the 2D link is, with `aria-current=\"page\"`.",

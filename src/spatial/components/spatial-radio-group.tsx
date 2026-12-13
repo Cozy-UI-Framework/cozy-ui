@@ -1,7 +1,7 @@
 import * as React from "react";
-import { resolveSpatialKeyframes, type CozySpatialMaterial } from "../material";
+import { resolveSpatialKeyframes, type GoozzSpatialMaterial } from "../material";
 import { useSpatialGroup, useSpatialToggle } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface, useSpatialFrame } from "../surface";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
 import { useSpatialPose } from "../use-motion";
@@ -18,11 +18,11 @@ export type SpatialRadioGroupProps = {
   /** "row" lines the items up to the right, "column" stacks them downwards. */
   orientation?: "row" | "column";
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  /** Space between two items in scene units (meters). Default: the --cz-space-3 gap of .cz-radio-group. */
+  /** Space between two items in scene units (meters). Default: the --gz-space-3 gap of .gz-radio-group. */
   gap?: number;
   /** SpatialRadioGroupItem elements. */
   children: React.ReactNode;
@@ -34,22 +34,22 @@ export type SpatialRadioGroupItemProps = {
   label: string;
   disabled?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Offset from the place the group gives the item, in scene units. */
   position?: [number, number, number];
-  /** Physical side in scene units (meters). Default: the 28px of .cz-radio. */
+  /** Physical side in scene units (meters). Default: the 28px of .gz-radio. */
   size?: number;
   sound?: boolean;
 };
 
-/** .cz-radio: a 28px circle; .cz-radio__dot: 16px, lifted 1px, on a 2px drop; the group is a grid with a 12px gap. */
+/** .gz-radio: a 28px circle; .gz-radio__dot: 16px, lifted 1px, on a 2px drop; the group is a grid with a 12px gap. */
 const RADIO = { side: 28, dot: 16, dotLift: 1, dotWall: 2, gap: 12 } as const;
 
-type Group = { id: string; selected: string | undefined; select: (value: string) => void; disabled: boolean; material: CozySpatialMaterial | undefined };
+type Group = { id: string; selected: string | undefined; select: (value: string) => void; disabled: boolean; material: GoozzSpatialMaterial | undefined };
 const RadioGroupContext = React.createContext<Group | null>(null);
 
 /**
- * 3D Cozy radio group, the .cz-radio-group of the kit: round wells laid out in a row or a column, one of which
+ * 3D Goozz radio group, the .gz-radio-group of the kit: round wells laid out in a row or a column, one of which
  * holds the success jewel. Items are SpatialRadioGroupItem children; the group places them.
  */
 function SpatialRadioGroup({
@@ -67,7 +67,7 @@ function SpatialRadioGroup({
   gap,
   children,
 }: SpatialRadioGroupProps) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const [selected, select] = useSpatialValue(value, defaultValue, onValueChange);
   const groupId = id ?? `spatial-radio-group-${React.useId()}`;
   const step = px(RADIO.side) + (gap ?? px(RADIO.gap));
@@ -91,13 +91,13 @@ function SpatialRadioGroup({
 }
 
 /**
- * One option of a SpatialRadioGroup, the .cz-radio of the kit with real depth: a round well that takes the jewel
+ * One option of a SpatialRadioGroup, the .gz-radio of the kit with real depth: a round well that takes the jewel
  * dot when it is the one selected. Press it with the pointer, a touch, a controller ray, or Enter and Space.
  */
 function SpatialRadioGroupItem({ value, label, disabled = false, material, position = [0, 0, 0], size, sound = true }: SpatialRadioGroupItemProps) {
   const group = React.useContext(RadioGroupContext);
   const frame = useSpatialFrame();
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const on = group?.selected === value;
   const off = disabled || Boolean(group?.disabled);
   const { state, pointerHandlers } = useSpatialToggle({
@@ -116,7 +116,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const dot = px(RADIO.dot);
   const glass = colors.isGlass && !off;
   const dotAt: [number, number, number] = frame ? frame.place({ x: (RADIO.side - RADIO.dot) / 2, y: (RADIO.side - RADIO.dot) / 2 - RADIO.dotLift, width: RADIO.dot, height: RADIO.dot }) : [0, 0, 0];
-  // cz-jelly carries the dot from the moment it is chosen.
+  // gz-jelly carries the dot from the moment it is chosen.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), true);
 
   return (

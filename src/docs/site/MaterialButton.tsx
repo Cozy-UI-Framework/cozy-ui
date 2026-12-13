@@ -7,23 +7,23 @@ export function MaterialGlyph({ attr, size = 22 }: { attr: HomeMaterial["attr"];
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden focusable="false">
       {attr === "plastic" && (
         <>
-          <rect x="3.5" y="9" width="17" height="11" rx="4.5" fill="var(--cz-primary-wall)" stroke="var(--cz-outline)" strokeWidth="2" />
-          <rect x="3.5" y="5.5" width="17" height="11" rx="4.5" fill="var(--cz-primary)" stroke="var(--cz-outline)" strokeWidth="2" />
+          <rect x="3.5" y="9" width="17" height="11" rx="4.5" fill="var(--gz-primary-wall)" stroke="var(--gz-outline)" strokeWidth="2" />
+          <rect x="3.5" y="5.5" width="17" height="11" rx="4.5" fill="var(--gz-primary)" stroke="var(--gz-outline)" strokeWidth="2" />
           <path d="M7.5 9c.5-1 1.4-1.4 2.6-1.4H13" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
         </>
       )}
       {attr === "glass" && (
         <>
-          <rect x="3" y="6" width="18" height="12" rx="6" fill="color-mix(in srgb, var(--cz-info) 38%, transparent)" stroke="var(--cz-outline)" strokeWidth="2" />
+          <rect x="3" y="6" width="18" height="12" rx="6" fill="color-mix(in srgb, var(--gz-info) 38%, transparent)" stroke="var(--gz-outline)" strokeWidth="2" />
           <path d="M7.5 10c.6-1.3 1.7-1.9 3.2-1.9H14" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
           <circle cx="17" cy="14.5" r="1.1" fill="#fff" opacity=".8" />
         </>
       )}
       {attr === "paper" && (
         <>
-          <path d="M5 4.5h10l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6A1.5 1.5 0 0 1 5.5 4.5Z" fill="var(--cz-surface)" stroke="var(--cz-outline)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M15 4.5v4h4" fill="var(--cz-surface-sunken)" stroke="var(--cz-outline)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M7.5 13c1.2-1 2.2 1 3.4 0s2.2 1 3.4 0M7.5 16.5h5" fill="none" stroke="var(--cz-outline)" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M5 4.5h10l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6A1.5 1.5 0 0 1 5.5 4.5Z" fill="var(--gz-surface)" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M15 4.5v4h4" fill="var(--gz-surface-sunken)" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M7.5 13c1.2-1 2.2 1 3.4 0s2.2 1 3.4 0M7.5 16.5h5" fill="none" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinecap="round" />
         </>
       )}
     </svg>
