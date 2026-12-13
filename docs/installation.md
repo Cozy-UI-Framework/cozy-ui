@@ -139,7 +139,7 @@ Then copy component files from each page's **Manual** tab. They need `radix-ui`,
 
 ## 3D, VR & AR: Cozy Spatial
 
-Cozy Spatial ships inside `@0xtrou/cozy-ui` under the `@0xtrou/cozy-ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. Install the optional peer dependencies alongside Cozy UI (or copy the source via the GitHub Registry command above):
+Cozy Spatial ships inside `@0xtrou/cozy-ui` under the `@0xtrou/cozy-ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Cozy UI (or copy the source via the GitHub Registry command above):
 
 Terminal:
 

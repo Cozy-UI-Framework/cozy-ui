@@ -1030,9 +1030,11 @@ Docs: https://framework.solo.engineer/cozy-ui/docs/sound/
 
 ## Cozy Spatial (3D / VR / AR)
 
-@0xtrou/cozy-ui/spatialReact Three Fiber + WebXR · Shared system versionPlastic & Liquid Glass
+@0xtrou/cozy-ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
 
 3D Cozy UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@0xtrou/cozy-ui/spatial` with shared system versioning, automatic [Liquid Glass](https://framework.solo.engineer/cozy-ui/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+
+**Works with three.js.** Cozy Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
 Interactive Pump Station Playground
 
@@ -1670,7 +1672,7 @@ Cozy UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations
 
 ### Does Cozy UI support 3D, VR, and AR?
 
-Yes. Cozy Spatial ships inside @0xtrou/cozy-ui/spatial with the exact same system version and design tokens — zero Three.js code is bundled into 2D apps. Mount SpatialButton, SpatialGauge, SpatialLabel and SpatialPanel directly onto 3D objects in React Three Fiber + WebXR scenes with shared Desktop 3D, VR controller ray and AR placement input, real geometric occlusion and synchronized keyboard/screen-reader DOM mirrors.
+Yes. Cozy Spatial ships inside @0xtrou/cozy-ui/spatial with the exact same system version and design tokens — zero Three.js code is bundled into 2D apps. It is compatible with three.js r159+ through React Three Fiber v9 and @react-three/xr v6. Mount SpatialButton, SpatialGauge, SpatialLabel and SpatialPanel directly onto 3D objects in React Three Fiber + WebXR scenes with shared Desktop 3D, VR controller ray and AR placement input, real geometric occlusion and synchronized keyboard/screen-reader DOM mirrors.
 
 ### How do I install Cozy UI?
 
