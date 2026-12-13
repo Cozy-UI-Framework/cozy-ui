@@ -214,7 +214,7 @@ pnpm -s build               # before a pull request
 ```
 
 The pre-commit hook runs the contrast check and the tests; it is never bypassed. No dependency is added. A demo
-is checked on its docs page in plastic and under Liquid Glass (the "Liquid Glass" switch of the frame) before it
+is checked on its docs page in plastic and under Liquid Glass (the "Material" choice of the frame) before it
 is called done; what was not checked is said so in the report.
 
 **How a demo frames what it shows.** A board (a bag, a table, a sheet) is framed by `fitStage(width, height)`
