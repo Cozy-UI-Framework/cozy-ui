@@ -2,18 +2,58 @@ import { CodeBlock } from "../site/CodeBlock";
 import { Preview } from "../site/Preview";
 import { example } from "../content";
 
+const SOUNDS: [cue: string, plastic: string, glass: string, paper: string][] = [
+  ["press", "A round thock, the pitch dropping a little as it squashes", "A drop: a rising bubble and a faint glass ting", "A fingertip tap on paper over the desk"],
+  ["release", "A light tock, springing back up", "A smaller, higher drop", "A paper flick"],
+  ["hover", "A tiny soft tick", "A tiny crystal glint", "A pencil grazing the paper"],
+  ["tick", "A plastic detent click", "A crystal tick", "A pencil tick"],
+  ["panelOpen", "Air, then a springy pop as the board lifts", "A breath of air and two glass notes", "A page turning"],
+  ["panelClose", "Air, then the board landing on its wall", "Air falling and a lower glass note", "A sheet laid down"],
+  ["drag", "A small pop up", "A small drop", "A short rustle"],
+  ["drop", "A thud and a little bounce", "Glass set down: a muted knock and a ting", "A soft paper thump"],
+  ["success", "Three toy marimba bars, C E G", "Three glass bells, G C E", "A pencil tick mark, then the pencil set down"],
+  ["error", "Two dull, falling bonks", "Two muted, low glass knocks", "An eraser rubbing back and forth"],
+];
+
 export function Sound() {
   return (
     <article>
       <h1 className="doc-h1">UI Sound &amp; Theme Packs</h1>
       <p className="doc-lead">
-        Optional procedural Web Audio cues that extend Cozy’s press feel: soft plastic clicks, panel whooshes,
-        rotary detent ticks and drag/drop thuds. Zero audio files to bundle, completely opt-in, with mute,
-        volume and per-cue overrides.
+        Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass,
+        Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files,
+        no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
       </p>
 
       <h2 className="doc-h2" id="playground">Try every cue</h2>
       <Preview ex={example("sound-demo")} />
+
+      <h2 className="doc-h2" id="language">Sound design language</h2>
+      <p className="doc-p">
+        A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a
+        small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air),
+        then kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed,
+        so pressing the same button twice never sounds identical.
+      </p>
+      <div className="doc-table-wrap">
+        <table className="doc-table">
+          <thead><tr><th>Cue</th><th>Plastic: toys you can press</th><th>Glass: drops and glass</th><th>Paper: pencil on paper</th></tr></thead>
+          <tbody>
+            {SOUNDS.map(([cue, a, b, c]) => <tr key={cue}><td><code className="doc-inline whitespace-nowrap [overflow-wrap:normal]">{cue}</code></td><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <ul className="doc-p list-disc pl-5">
+        <li><strong>Plastic</strong> is low and round: a thick shell that thocks as its face sinks into the wall, pops when a board springs up and bounces once when something lands. Nothing is sharp.</li>
+        <li><strong>Glass</strong> is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.</li>
+        <li><strong>Paper</strong> is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.</li>
+      </ul>
+      <p className="doc-p">
+        The default pack, <code className="doc-inline">cozy</code>, follows the material of the piece that made the sound (the nearest{" "}
+        <code className="doc-inline">data-material</code>), so one page can mix all three. To fix one, pass{" "}
+        <code className="doc-inline">preset="plastic"</code>, <code className="doc-inline">"glass"</code> or <code className="doc-inline">"paper"</code>. When you play a cue
+        yourself, pass the element: <code className="doc-inline">play("success", buttonRef.current)</code>.
+      </p>
 
       <h2 className="doc-h2" id="setup">Add sound to your app</h2>
       <p className="doc-p">
@@ -75,10 +115,13 @@ export function App() {
   {children}
 </CozySoundProvider>
 
-// Reusable pack for a custom theme pack
+// Reusable pack for a custom theme pack (target: the element that made the sound, when known)
 registerSoundPreset("custom", {
-  press: (ctx, vol) => { /* Web Audio nodes */ },
-})`}
+  press: (ctx, vol, target) => { /* Web Audio nodes */ },
+})
+
+// Or fix one material for the whole app
+<CozySoundProvider preset="paper">{children}</CozySoundProvider>`}
       />
 
       <h2 className="doc-h2" id="theme-packs">Theme pack extension hook</h2>

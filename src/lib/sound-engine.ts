@@ -1,5 +1,6 @@
 // Procedural Web Audio sound engine for Cozy UI tactile feedback.
-// Zero external audio assets required; runs offline and silently no-ops under SSR or when muted.
+// Every cue is synthesised in code from small physical models (no audio files, no MIDI, no oscillator beeps);
+// runs offline and silently no-ops under SSR or when muted.
 
 export type CozySoundCue =
   | "press"
@@ -13,7 +14,8 @@ export type CozySoundCue =
   | "success"
   | "error";
 
-export type SoundSynthFn = (ctx: AudioContext, volume: number) => void;
+/** A cue as code. `target` is the element that made the sound, when known (used to pick its material). */
+export type SoundSynthFn = (ctx: AudioContext, volume: number, target?: Element | null) => void;
 export type SoundCueSource = SoundSynthFn | string; // synth patch or URL to an audio file
 export type SoundPreset = Record<CozySoundCue, SoundCueSource>;
 
@@ -29,93 +31,346 @@ export const COZY_THEME_PACK: CozyThemePack = {
   soundPreset: "cozy",
 };
 
-function tone(
-  ctx: AudioContext,
-  opts: {
-    type?: OscillatorType;
-    from: number;
-    to: number;
-    duration: number;
-    gain: number;
-    delay?: number;
-  },
-) {
-  const now = ctx.currentTime + (opts.delay ?? 0);
-  const osc = ctx.createOscillator();
-  const amp = ctx.createGain();
-  osc.type = opts.type ?? "triangle";
-  osc.frequency.setValueAtTime(Math.max(20, opts.from), now);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.to), now + opts.duration);
-  amp.gain.setValueAtTime(0.0001, now);
-  amp.gain.linearRampToValueAtTime(Math.max(0.0001, opts.gain), now + Math.min(0.008, opts.duration * 0.25));
-  amp.gain.exponentialRampToValueAtTime(0.0001, now + opts.duration);
-  osc.connect(amp);
-  amp.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + opts.duration + 0.01);
+// ---------------------------------------------------------------------------------------------
+// Sound design language. No oscillator beeps and no notes from a synth patch: every cue is a small
+// physical model, rendered sample by sample into a buffer (resonant modes that ring and die away,
+// filtered noise for contact, friction and air). Each material sounds like what it looks like:
+//   Plastic: toys you can press. A short, round "thock" of a face sinking into its wall, a springy
+//            pop when a board lifts, a little bounce when something lands. Warm, low, never sharp.
+//   Glass:   clear glass and water. The press is a drop (a bubble's pitch rises, like the swell on
+//            screen), edges are light: thin, high, slightly inharmonic glass partials, a breath of air.
+//   Paper:   pencil on paper, matte. Taps, pencil grazes, page turns and an eraser; no ringing tone
+//            except the soft wooden knock of the pencil itself.
+// Each cue is rendered in a few takes with small differences, so repeated presses never sound
+// identical (a hand is never twice the same).
+// ---------------------------------------------------------------------------------------------
+
+export type CozySoundMaterial = "plastic" | "glass" | "paper";
+export const COZY_SOUND_MATERIALS: readonly CozySoundMaterial[] = ["plastic", "glass", "paper"];
+
+type Rng = () => number;
+function seeded(seed: number): Rng {
+  let s = (seed * 2654435761) >>> 0 || 1;
+  const next = () => {
+    s ^= s << 13; s >>>= 0;
+    s ^= s >>> 17;
+    s ^= s << 5; s >>>= 0;
+    return s / 4294967296;
+  };
+  for (let i = 0; i < 12; i++) next(); // xorshift's first values follow the seed closely
+  return next;
 }
 
-function noiseClick(ctx: AudioContext, duration: number, freq: number, gain: number) {
-  const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
-  const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < sampleCount; i++) {
-    data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+type Env = (x: number) => number; // x: 0..1 through the event
+const ENV = {
+  click: (x: number) => Math.exp(-x * 6),
+  swell: (x: number) => Math.sin(Math.PI * Math.min(1, x)) ** 1.5,
+  rise: (x: number) => (x < 0.8 ? x / 0.8 : (1 - x) / 0.2) ** 1.4,
+  stroke: (x: number) => Math.min(1, x / 0.12) * Math.min(1, (1 - x) / 0.25),
+} satisfies Record<string, Env>;
+
+type FilterKind = "lp" | "hp" | "bp";
+/** RBJ biquad, with its centre allowed to glide (coefficients refreshed every 16 samples). */
+function biquad(kind: FilterKind, sr: number) {
+  let b0 = 0, b1 = 0, b2 = 0, a1 = 0, a2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  return {
+    set(f: number, q: number) {
+      const w = (2 * Math.PI * Math.min(f, sr * 0.45)) / sr, c = Math.cos(w), al = Math.sin(w) / (2 * q), n = 1 + al;
+      if (kind === "lp") { b0 = (1 - c) / 2 / n; b1 = (1 - c) / n; b2 = b0; }
+      else if (kind === "hp") { b0 = (1 + c) / 2 / n; b1 = -(1 + c) / n; b2 = b0; }
+      else { b0 = al / n; b1 = 0; b2 = -al / n; }
+      a1 = (-2 * c) / n; a2 = (1 - al) / n;
+    },
+    run(x: number) {
+      const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+      x2 = x1; x1 = x; y2 = y1; y1 = y;
+      return y;
+    },
+  };
+}
+
+class Take {
+  readonly out: Float32Array;
+  readonly sr: number;
+  readonly r: Rng;
+  constructor(sr: number, seconds: number, r: Rng) {
+    this.sr = sr;
+    this.r = r;
+    this.out = new Float32Array(Math.max(1, Math.ceil(sr * seconds)));
   }
+  /** Small variation: 1 ± amount. */
+  vary(amount: number) { return 1 + (this.r() * 2 - 1) * amount; }
+
+  /** One resonant mode: a damped sine, with an optional exponential pitch glide (squash, bubble, spring). */
+  mode(at: number, f: number, decay: number, amp: number, glide?: { to: number; time: number }, attack = 0.0015) {
+    const { sr, out } = this, start = Math.floor(at * sr), len = Math.min(out.length - start, Math.ceil(decay * 7 * sr));
+    let ph = this.r() * 0.2;
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const freq = glide ? f * (glide.to / f) ** Math.min(1, t / glide.time) : f;
+      ph += (2 * Math.PI * freq) / sr;
+      out[start + i] += Math.sin(ph) * amp * Math.exp(-t / decay) * Math.min(1, t / attack);
+    }
+  }
+
+  /** A struck body: several modes at the given ratios, decays and levels. */
+  body(at: number, f: number, ratios: number[], decays: number[], amps: number[], amp: number, glide?: number, glideTime = 0.05) {
+    ratios.forEach((ratio, i) => this.mode(at, f * ratio, decays[i], amps[i] * amp, glide ? { to: f * ratio * glide, time: glideTime } : undefined));
+  }
+
+  /** Filtered noise: contact, air, graphite, paper. `grain` breaks it into rough little bursts (pencil, crinkle). */
+  noise(at: number, dur: number, amp: number, kind: FilterKind, f: number, q: number, env: Env, fTo = f, grain = 0) {
+    const { sr, out, r } = this, start = Math.floor(at * sr), len = Math.min(out.length - start, Math.ceil(dur * sr));
+    const flt = biquad(kind, sr);
+    let g = 1, gNext = 1;
+    const grainLen = Math.max(1, Math.floor(sr * 0.0035));
+    for (let i = 0; i < len; i++) {
+      const x = i / len;
+      if (i % 16 === 0) flt.set(f * (fTo / f) ** x, q);
+      if (grain && i % grainLen === 0) { g = gNext; gNext = 1 - grain + grain * r() ** 2 * 1.6; }
+      const gg = grain ? g + (gNext - g) * ((i % grainLen) / grainLen) : 1;
+      out[start + i] += flt.run(r() * 2 - 1) * amp * env(x) * gg;
+    }
+  }
+
+  /** Finish: gentle saturation, a short fade-out, then scale the peak to `level`. */
+  done(level: number): Float32Array {
+    const { out, sr } = this;
+    let peak = 0;
+    for (let i = 0; i < out.length; i++) { out[i] = Math.tanh(out[i] * 1.2); peak = Math.max(peak, Math.abs(out[i])); }
+    const fade = Math.min(out.length, Math.floor(sr * 0.004));
+    for (let i = 0; i < fade; i++) out[out.length - 1 - i] *= i / fade;
+    const k = peak > 0 ? level / peak : 0;
+    for (let i = 0; i < out.length; i++) out[i] *= k;
+    return out;
+  }
+}
+
+type Recipe = { seconds: number; level: number; draw: (t: Take, p: number) => void };
+
+// Plastic: a soft toy body. The ratios of a short, thick plastic shell; the first mode carries the weight.
+const SHELL = [1, 2.71, 5.2];
+const plasticThock = (t: Take, at: number, f: number, amp: number, squash: number) => {
+  t.noise(at, 0.008, 0.5 * amp, "bp", 2600 * t.vary(0.1), 1.2, ENV.click);
+  t.body(at, f, SHELL, [0.045, 0.018, 0.008], [1, 0.35, 0.14], amp, squash);
+  t.noise(at + 0.01, 0.02, 0.22 * amp, "lp", 900, 0.7, ENV.click);
+};
+// Toy marimba bar: the ratios of a tuned bar, with a soft mallet.
+const bar = (t: Take, at: number, f: number, amp: number, ring: number) => {
+  t.noise(at, 0.006, 0.25 * amp, "bp", 3000, 1, ENV.click);
+  t.body(at, f, [1, 3.93, 9.2], [ring, 0.07, 0.02], [1, 0.22, 0.06], amp);
+};
+// Glass: a bubble (the pitch of a drop rises as it closes) and thin, slightly inharmonic glass partials.
+const bloop = (t: Take, at: number, f: number, amp: number, decay = 0.05) => t.mode(at, f, decay, amp, { to: f * 2.15, time: decay * 0.9 }, 0.003);
+const GLASS = [1, 2.32, 4.25, 6.63];
+const ting = (t: Take, at: number, f: number, amp: number, ring: number) => {
+  t.body(at, f, GLASS, [ring, ring * 0.5, ring * 0.25, ring * 0.12], [1, 0.45, 0.25, 0.12], amp);
+  t.mode(at, f * 1.004, ring * 0.9, amp * 0.35); // a second, slightly detuned partial: the shimmer of glass
+};
+// Paper: graphite and fibre. Rough noise, a dull thump, and the pencil's own small wooden knock.
+const thump = (t: Take, at: number, f: number, amp: number, decay = 0.035) => {
+  t.mode(at, f, decay, amp, { to: f * 0.8, time: decay });
+  t.noise(at, decay * 1.5, 0.4 * amp, "lp", 500, 0.7, ENV.click);
+};
+const scratch = (t: Take, at: number, dur: number, f: number, fTo: number, amp: number) => t.noise(at, dur, amp, "bp", f, 1.4, ENV.stroke, fTo, 0.75);
+const rustle = (t: Take, at: number, dur: number, f: number, fTo: number, amp: number) => {
+  t.noise(at, dur, amp, "bp", f, 0.6, ENV.swell, fTo, 0.55);
+  t.noise(at, dur, amp * 0.18, "hp", 4500, 0.7, ENV.swell, 4500, 0.95); // the crinkle on top
+};
+
+const C6 = 1046.5, E6 = 1318.5, G6 = 1568, C7 = 2093, E7 = 2637;
+
+const RECIPES: Record<CozySoundMaterial, Record<CozySoundCue, Recipe>> = {
+  plastic: {
+    press: { seconds: 0.2, level: 0.9, draw: (t, p) => plasticThock(t, 0, 190 * p, 1, 0.84) },
+    release: { seconds: 0.15, level: 0.5, draw: (t, p) => {
+      t.noise(0, 0.005, 0.3, "bp", 3200, 1.2, ENV.click);
+      t.body(0, 260 * p, SHELL, [0.03, 0.012, 0.006], [0.7, 0.25, 0.1], 1, 1.15, 0.03);
+    } },
+    hover: { seconds: 0.06, level: 0.16, draw: (t, p) => {
+      t.noise(0, 0.003, 0.2, "bp", 4000, 1, ENV.click);
+      t.mode(0, 1150 * p, 0.012, 0.5);
+    } },
+    tick: { seconds: 0.06, level: 0.38, draw: (t, p) => {
+      t.noise(0, 0.004, 0.6, "bp", 2200 * p, 1.4, ENV.click);
+      t.body(0, 900 * p, [1, 2.55], [0.01, 0.005], [0.5, 0.2], 1);
+    } },
+    panelOpen: { seconds: 0.32, level: 0.6, draw: (t, p) => {
+      t.noise(0, 0.14, 0.35, "bp", 500, 0.8, ENV.rise, 1400);
+      t.noise(0.12, 0.006, 0.4, "bp", 2800, 1.2, ENV.click);
+      t.body(0.12, 280 * p, SHELL, [0.06, 0.02, 0.008], [0.8, 0.25, 0.1], 1, 1.2, 0.025); // the springy pop
+    } },
+    panelClose: { seconds: 0.3, level: 0.6, draw: (t, p) => {
+      t.noise(0, 0.12, 0.3, "bp", 1300, 0.8, ENV.rise, 450);
+      plasticThock(t, 0.1, 170 * p, 1, 0.88);
+    } },
+    drag: { seconds: 0.14, level: 0.45, draw: (t, p) => {
+      t.noise(0, 0.005, 0.3, "bp", 3000, 1.2, ENV.click);
+      t.body(0, 300 * p, SHELL, [0.04, 0.015, 0.006], [0.8, 0.25, 0.1], 1, 1.4, 0.04);
+    } },
+    drop: { seconds: 0.3, level: 0.8, draw: (t, p) => {
+      plasticThock(t, 0, 140 * p, 1, 0.86);
+      plasticThock(t, 0.075 * t.vary(0.1), 147 * p, 0.3, 0.9); // a little bounce
+    } },
+    success: { seconds: 0.75, level: 0.7, draw: (t, p) => {
+      bar(t, 0, C6 * p, 0.8, 0.18);
+      bar(t, 0.07, E6 * p, 0.85, 0.2);
+      bar(t, 0.14, G6 * p, 1, 0.32);
+    } },
+    error: { seconds: 0.4, level: 0.55, draw: (t, p) => {
+      t.body(0, 220 * p, SHELL, [0.09, 0.03, 0.01], [1, 0.2, 0.06], 1, 0.82, 0.08);
+      t.body(0.12, 175 * p, SHELL, [0.11, 0.03, 0.01], [1, 0.2, 0.06], 0.9, 0.8, 0.1);
+    } },
+  },
+  glass: {
+    press: { seconds: 0.4, level: 0.7, draw: (t, p) => {
+      bloop(t, 0, 520 * p, 1, 0.06);
+      ting(t, 0.012, 2350 * p, 0.16, 0.25);
+      t.noise(0, 0.02, 0.08, "hp", 6000, 0.7, ENV.click);
+    } },
+    release: { seconds: 0.2, level: 0.42, draw: (t, p) => bloop(t, 0, 760 * p, 1, 0.04) },
+    hover: { seconds: 0.25, level: 0.13, draw: (t, p) => ting(t, 0, 3600 * p, 0.5, 0.08) },
+    tick: { seconds: 0.2, level: 0.33, draw: (t, p) => {
+      t.noise(0, 0.003, 0.4, "hp", 5000, 0.7, ENV.click);
+      ting(t, 0, 2900 * p, 0.6, 0.05);
+    } },
+    panelOpen: { seconds: 0.9, level: 0.55, draw: (t, p) => {
+      t.noise(0, 0.18, 0.3, "bp", 2500, 0.7, ENV.swell, 5500);
+      ting(t, 0.05, G6 * p, 0.35, 0.35);
+      ting(t, 0.09, C7 * p, 0.25, 0.35);
+    } },
+    panelClose: { seconds: 0.7, level: 0.5, draw: (t, p) => {
+      t.noise(0, 0.15, 0.3, "bp", 5000, 0.7, ENV.swell, 2000);
+      ting(t, 0.06, E6 * p, 0.3, 0.3);
+    } },
+    drag: { seconds: 0.2, level: 0.42, draw: (t, p) => bloop(t, 0, 600 * p, 1, 0.045) },
+    drop: { seconds: 0.6, level: 0.6, draw: (t, p) => {
+      t.noise(0, 0.004, 0.5, "bp", 3500, 1.2, ENV.click);
+      t.mode(0, 420 * p, 0.02, 0.6);
+      ting(t, 0.002, 1975 * p, 0.45, 0.3);
+    } },
+    success: { seconds: 1.4, level: 0.55, draw: (t, p) => {
+      ting(t, 0, G6 * p, 0.8, 0.7);
+      ting(t, 0.08, C7 * p, 0.85, 0.75);
+      ting(t, 0.16, E7 * p, 1, 0.9);
+    } },
+    error: { seconds: 0.5, level: 0.5, draw: (t, p) => {
+      ting(t, 0, 600 * p, 1, 0.1);
+      t.mode(0, 300 * p, 0.04, 0.5);
+      ting(t, 0.12, 470 * p, 1, 0.12);
+      t.mode(0.12, 235 * p, 0.05, 0.5);
+    } },
+  },
+  paper: {
+    press: { seconds: 0.16, level: 0.75, draw: (t, p) => {
+      t.noise(0, 0.02, 0.6, "lp", 1800 * p, 0.7, ENV.click);
+      t.noise(0, 0.03, 0.4, "bp", 900 * p, 0.9, ENV.click);
+      thump(t, 0, 110 * p, 0.7, 0.03);
+    } },
+    release: { seconds: 0.08, level: 0.38, draw: (t, p) => {
+      t.noise(0, 0.014, 0.5, "bp", 3500 * p, 0.9, ENV.click, 3500, 0.5);
+      thump(t, 0, 150 * p, 0.3, 0.015);
+    } },
+    hover: { seconds: 0.05, level: 0.12, draw: (t, p) => scratch(t, 0, 0.025, 4500 * p, 4200 * p, 0.4) },
+    tick: { seconds: 0.05, level: 0.34, draw: (t, p) => {
+      scratch(t, 0, 0.008, 3000 * p, 3000 * p, 0.8);
+      t.noise(0, 0.006, 0.4, "lp", 1500, 0.7, ENV.click);
+    } },
+    panelOpen: { seconds: 0.3, level: 0.5, draw: (t, p) => rustle(t, 0, 0.24 * t.vary(0.1), 800 * p, 3200 * p, 1) },
+    panelClose: { seconds: 0.3, level: 0.55, draw: (t, p) => {
+      rustle(t, 0, 0.16, 3000 * p, 700 * p, 1);
+      thump(t, 0.14, 95 * p, 0.8, 0.04);
+    } },
+    drag: { seconds: 0.12, level: 0.4, draw: (t, p) => rustle(t, 0, 0.08, 1500 * p, 2800 * p, 1) },
+    drop: { seconds: 0.16, level: 0.7, draw: (t, p) => {
+      thump(t, 0, 95 * p, 1, 0.05);
+      rustle(t, 0.008, 0.07, 1200 * p, 900 * p, 0.6);
+    } },
+    success: { seconds: 0.4, level: 0.6, draw: (t, p) => {
+      // a pencil tick mark: a short stroke down, a long stroke up, then the pencil set down on the desk
+      scratch(t, 0, 0.05, 2600 * p, 2200 * p, 0.9);
+      scratch(t, 0.07, 0.13, 2400 * p, 4200 * p, 1);
+      t.body(0.24, 1200 * p, [1, 2.9], [0.035, 0.012], [0.5, 0.2], 1);
+    } },
+    error: { seconds: 0.32, level: 0.5, draw: (t, p) => {
+      // an eraser rubbing back and forth
+      [0, 0.09, 0.18].forEach((at, i) => t.noise(at, 0.07, 1, "bp", (i % 2 ? 900 : 650) * p, 0.8, ENV.stroke, (i % 2 ? 650 : 900) * p, 0.4));
+    } },
+  },
+};
+
+/**
+ * Render one take of a cue in a material, as mono samples at `sampleRate`. Pure and deterministic for a given seed;
+ * the engine renders a few takes per cue and plays them in turn, so repeats are never identical.
+ */
+export function renderCozySound(material: CozySoundMaterial, cue: CozySoundCue, sampleRate: number, seed = 1): Float32Array {
+  const recipe = RECIPES[material][cue];
+  const t = new Take(sampleRate, recipe.seconds, seeded(seed + cue.length * 101 + material.length * 7));
+  recipe.draw(t, t.vary(0.05));
+  return t.done(recipe.level);
+}
+
+const TAKES = 4;
+type Bank = { takes: AudioBuffer[]; last: number };
+const banks = new WeakMap<object, Map<string, Bank>>();
+
+function playMaterial(ctx: AudioContext, material: CozySoundMaterial, cue: CozySoundCue, volume: number) {
+  let byCtx = banks.get(ctx);
+  if (!byCtx) banks.set(ctx, (byCtx = new Map()));
+  const key = `${material}:${cue}`;
+  let bank = byCtx.get(key);
+  if (!bank) {
+    const takes = Array.from({ length: TAKES }, (_, i) => {
+      const data = renderCozySound(material, cue, ctx.sampleRate, i + 1);
+      const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
+      buf.getChannelData(0).set(data);
+      return buf;
+    });
+    byCtx.set(key, (bank = { takes, last: -1 }));
+  }
+  let i = Math.floor(Math.random() * TAKES);
+  if (i === bank.last) i = (i + 1) % TAKES;
+  bank.last = i;
   const src = ctx.createBufferSource();
-  src.buffer = buffer;
-  const filter = ctx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.value = freq;
-  filter.Q.value = 1.6;
+  src.buffer = bank.takes[i];
+  if (src.playbackRate) src.playbackRate.value = 0.98 + Math.random() * 0.04;
   const amp = ctx.createGain();
-  amp.gain.value = Math.max(0.0001, gain);
-  src.connect(filter);
-  filter.connect(amp);
+  amp.gain.value = Math.max(0.0001, volume);
+  src.connect(amp);
   amp.connect(ctx.destination);
   src.start();
 }
 
-/** Default Cozy tactile plastic sound preset. */
-export const COZY_SOUND_PRESET: SoundPreset = {
-  press: (ctx, vol) => {
-    tone(ctx, { type: "triangle", from: 280, to: 118, duration: 0.055, gain: 0.22 * vol });
-    noiseClick(ctx, 0.018, 1800, 0.14 * vol);
-  },
-  release: (ctx, vol) => {
-    tone(ctx, { type: "sine", from: 210, to: 330, duration: 0.04, gain: 0.12 * vol });
-  },
-  hover: (ctx, vol) => {
-    tone(ctx, { type: "sine", from: 660, to: 720, duration: 0.018, gain: 0.04 * vol });
-  },
-  panelOpen: (ctx, vol) => {
-    tone(ctx, { type: "sine", from: 240, to: 480, duration: 0.12, gain: 0.12 * vol });
-    noiseClick(ctx, 0.07, 900, 0.05 * vol);
-  },
-  panelClose: (ctx, vol) => {
-    tone(ctx, { type: "sine", from: 420, to: 210, duration: 0.11, gain: 0.11 * vol });
-  },
-  drag: (ctx, vol) => {
-    tone(ctx, { type: "triangle", from: 320, to: 470, duration: 0.05, gain: 0.14 * vol });
-  },
-  drop: (ctx, vol) => {
-    tone(ctx, { type: "triangle", from: 250, to: 135, duration: 0.07, gain: 0.2 * vol });
-    noiseClick(ctx, 0.02, 1200, 0.09 * vol);
-  },
-  tick: (ctx, vol) => {
-    tone(ctx, { type: "triangle", from: 540, to: 360, duration: 0.02, gain: 0.1 * vol });
-  },
-  success: (ctx, vol) => {
-    tone(ctx, { type: "triangle", from: 523.25, to: 523.25, duration: 0.11, gain: 0.18 * vol });
-    tone(ctx, { type: "triangle", from: 783.99, to: 783.99, duration: 0.18, gain: 0.2 * vol, delay: 0.075 });
-  },
-  error: (ctx, vol) => {
-    tone(ctx, { type: "sawtooth", from: 195, to: 150, duration: 0.08, gain: 0.11 * vol });
-    tone(ctx, { type: "sawtooth", from: 160, to: 120, duration: 0.1, gain: 0.11 * vol, delay: 0.085 });
-  },
-};
+/** The material a cue belongs to: the nearest `data-material` around the element that made it, else the page's. */
+export function soundMaterialFor(target?: Element | null): CozySoundMaterial {
+  const doc = typeof document === "undefined" ? null : document;
+  const from = target ?? (doc?.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null);
+  const value = from?.closest?.("[data-material]")?.getAttribute("data-material") ?? doc?.documentElement.getAttribute("data-material");
+  return value === "glass" || value === "paper" ? value : "plastic";
+}
 
-const presetRegistry = new Map<string, SoundPreset>([["cozy", COZY_SOUND_PRESET]]);
+const CUES: CozySoundCue[] = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];
+function presetFor(material: CozySoundMaterial | "auto"): SoundPreset {
+  return Object.fromEntries(
+    CUES.map((cue) => [cue, ((ctx, vol, target) => playMaterial(ctx, material === "auto" ? soundMaterialFor(target) : material, cue, vol)) as SoundSynthFn]),
+  ) as SoundPreset;
+}
+
+/** Plastic: toys you can press. */
+export const PLASTIC_SOUND_PRESET: SoundPreset = presetFor("plastic");
+/** Liquid Glass: drops and glass. */
+export const GLASS_SOUND_PRESET: SoundPreset = presetFor("glass");
+/** Paper: pencil on paper. */
+export const PAPER_SOUND_PRESET: SoundPreset = presetFor("paper");
+/** The default pack: each cue sounds like the material of the piece that made it (plastic, glass or paper). */
+export const COZY_SOUND_PRESET: SoundPreset = presetFor("auto");
+
+const presetRegistry = new Map<string, SoundPreset>([
+  ["cozy", COZY_SOUND_PRESET],
+  ["plastic", PLASTIC_SOUND_PRESET],
+  ["glass", GLASS_SOUND_PRESET],
+  ["paper", PAPER_SOUND_PRESET],
+]);
 
 export function registerSoundPreset(name: string, preset: Partial<SoundPreset>): void {
   presetRegistry.set(name, { ...COZY_SOUND_PRESET, ...preset });
@@ -137,7 +392,8 @@ export type SoundEngineOptions = {
 };
 
 export type SoundEngine = {
-  play: (cue: CozySoundCue) => boolean;
+  /** Play a cue. Pass the element that made it so the default pack can match its material. */
+  play: (cue: CozySoundCue, target?: Element | null) => boolean;
   isMuted: () => boolean;
   setMuted: (muted: boolean) => void;
   getVolume: () => number;
@@ -197,14 +453,14 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
   };
 
   return {
-    play(cue: CozySoundCue): boolean {
+    play(cue: CozySoundCue, target?: Element | null): boolean {
       if (muted || volume <= 0) return false;
       const source = overrides?.[cue] ?? getSoundPreset(preset)[cue];
       if (!source) return false;
       const ctx = ensureContext();
       if (!ctx) return false;
       try {
-        if (typeof source === "function") source(ctx, volume);
+        if (typeof source === "function") source(ctx, volume, target);
         else void playUrl(ctx, source, volume);
         options.onCuePlayed?.(cue, volume);
         return true;

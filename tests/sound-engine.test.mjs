@@ -8,6 +8,9 @@ import {
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
+  renderCozySound,
+  COZY_SOUND_MATERIALS,
+  soundMaterialFor,
 } from "../src/lib/sound-engine.ts";
 
 function fakeAudioContext() {
@@ -81,4 +84,40 @@ test("sound engine supports per-cue overrides and custom presets", () => {
   engine.play("press");
   assert.equal(overrideHits, 1);
   assert.equal(presetHits, 1);
+});
+
+const ALL_CUES = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];
+
+test("every material renders every cue as clean, finite audio with a fade-out", () => {
+  for (const material of COZY_SOUND_MATERIALS) {
+    for (const cue of ALL_CUES) {
+      const data = renderCozySound(material, cue, 48000, 1);
+      assert.ok(data.length > 48000 * 0.04 && data.length < 48000 * 1.5, `${material}/${cue} length`);
+      let peak = 0;
+      for (const v of data) { assert.ok(Number.isFinite(v), `${material}/${cue} finite`); peak = Math.max(peak, Math.abs(v)); }
+      assert.ok(peak > 0.05 && peak <= 0.91, `${material}/${cue} peak ${peak}`);
+      assert.ok(Math.abs(data.at(-1)) < 1e-3, `${material}/${cue} ends silent`);
+    }
+  }
+});
+
+test("renders are deterministic per take, and takes differ", () => {
+  const a = renderCozySound("paper", "tick", 44100, 1), b = renderCozySound("paper", "tick", 44100, 1), c = renderCozySound("paper", "tick", 44100, 2);
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, c);
+});
+
+test("the materials sound different: glass is brighter than plastic, paper has no long ring", () => {
+  const bright = (d) => { let e = 0, de = 0; for (let i = 1; i < d.length; i++) { e += d[i] ** 2; de += (d[i] - d[i - 1]) ** 2; } return de / e; };
+  assert.ok(bright(renderCozySound("glass", "press", 48000)) > bright(renderCozySound("plastic", "press", 48000)) * 4);
+  assert.ok(renderCozySound("paper", "press", 48000).length < renderCozySound("glass", "press", 48000).length);
+});
+
+test("the default pack picks the material around the element, else the page's, else plastic", () => {
+  const el = (value) => ({ closest: () => (value ? { getAttribute: () => value } : null) });
+  assert.equal(soundMaterialFor(el("glass")), "glass");
+  assert.equal(soundMaterialFor(el("paper")), "paper");
+  assert.equal(soundMaterialFor(el("plastic")), "plastic");
+  assert.equal(soundMaterialFor(el(null)), "plastic"); // no document under node: plastic
+  assert.equal(getSoundPreset("glass").press === getSoundPreset("paper").press, false);
 });

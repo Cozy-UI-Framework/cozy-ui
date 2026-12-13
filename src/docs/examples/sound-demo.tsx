@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CozySoundProvider, useCozySound, type CozySoundCue } from "@/components/ui/sound";
+import { CozySoundProvider, useCozySound, type CozySoundCue, type CozySoundMaterial } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
@@ -18,15 +18,23 @@ const CUES: { cue: CozySoundCue; label: string }[] = [
   { cue: "error", label: "Error" },
 ];
 
+const MATERIALS: { id: CozySoundMaterial; label: string; hint: string }[] = [
+  { id: "plastic", label: "Plastic", hint: "a soft toy: thock, pop, bounce" },
+  { id: "glass", label: "Glass", hint: "drops and thin glass" },
+  { id: "paper", label: "Paper", hint: "pencil, paper and an eraser" },
+];
+
 function SoundPlaygroundInner() {
+  const [material, setMaterial] = React.useState<CozySoundMaterial>("plastic");
+  const stage = React.useRef<HTMLDivElement>(null);
   const { muted, setMuted, volume, setVolume, play } = useCozySound();
   const [testing, setTesting] = React.useState(false);
   const [dial, setDial] = React.useState(55);
-  const [log, setLog] = React.useState("Press any cue or control to hear Cozy's procedural Web Audio feedback.");
+  const [log, setLog] = React.useState("Pick a material, then press any cue or control. Every sound is synthesised in code.");
 
-  const fire = (cue: CozySoundCue) => {
-    const played = play(cue);
-    setLog(played ? `Played "${cue}" at ${Math.round(volume * 100)}% volume` : `Muted — skipped "${cue}"`);
+  const fire = (cue: CozySoundCue, from: Element) => {
+    const played = play(cue, from);
+    setLog(played ? `Played "${cue}" in ${material} at ${Math.round(volume * 100)}% volume` : `Muted — skipped "${cue}"`);
   };
 
   const runAsyncAction = () => {
@@ -34,13 +42,22 @@ function SoundPlaygroundInner() {
     setLog("Pending… app waits for real result before playing success cue.");
     window.setTimeout(() => {
       setTesting(false);
-      play("success");
+      play("success", stage.current);
       setLog('Result ready -> app called play("success")');
     }, 600);
   };
 
   return (
     <div className="grid w-full gap-4">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Material">
+        {MATERIALS.map((m) => (
+          <Button key={m.id} size="sm" variant={material === m.id ? "default" : "outline"} aria-pressed={material === m.id} sound={false} onClick={() => setMaterial(m.id)}>
+            {m.label}
+          </Button>
+        ))}
+        <span className="text-sm text-[var(--cz-text-muted)]">{MATERIALS.find((m) => m.id === material)?.hint}</span>
+      </div>
+      <div ref={stage} data-material={material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "cz-glass-backdrop" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-4">
         <div className="flex items-center gap-3">
           <Switch checked={!muted} onCheckedChange={(on) => setMuted(!on)} aria-label="Sound enabled" />
@@ -61,7 +78,7 @@ function SoundPlaygroundInner() {
 
       <div className="flex flex-wrap gap-2">
         {CUES.map(({ cue, label }) => (
-          <Button key={cue} size="sm" variant="outline" sound={false} onClick={() => fire(cue)}>
+          <Button key={cue} size="sm" variant="outline" sound={false} onClick={(e) => fire(cue, e.currentTarget)}>
             {label}
           </Button>
         ))}
@@ -74,6 +91,7 @@ function SoundPlaygroundInner() {
         </Button>
       </div>
 
+      </div>
       <p className="text-xs text-[var(--cz-text-muted)]" aria-live="polite">{log}</p>
     </div>
   );
