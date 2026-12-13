@@ -165,7 +165,7 @@ test("initPaperPencil: motion is off by default, nothing is held hidden and the 
 });
 
 test("the docs' Paper motion choice maps to painter options, off by default", async () => {
-  const { paperOptionsFor, isPaperMotionChoice } = await import("../src/docs/site/palette.ts");
+  const { paperOptionsFor, isPaperMotionChoice } = await import("../src/docs/site/paper-motion.ts");
   assert.deepEqual(paperOptionsFor("off"), { motion: "none", pencil: false });
   assert.deepEqual(paperOptionsFor("draw"), { motion: "draw", pencil: false });
   assert.deepEqual(paperOptionsFor("pencil"), { motion: "cartoon", pencil: true });
