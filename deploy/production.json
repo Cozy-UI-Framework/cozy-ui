@@ -1,7 +1,7 @@
 {
   "$comment": "Everything the Goozz UI docs depend on, applied by scripts/deploy-docs.mjs and diffed by `check`. Deploys are manual: the Pages workflow runs only on workflow_dispatch.",
   "public_urls": [
-    "https://goozz.io/"
+    "https://www.goozz.io/"
   ],
   "github_pages": {
     "repo": "goozz-ui/goozz-ui",
@@ -12,8 +12,8 @@
     "branch": "gh-pages",
     "publish_dir": "dist",
     "origin": "https://goozz-ui.github.io/ (serves the custom domain)",
-    "custom_domain": "goozz.io",
-    "setup": "Settings > Pages > Source: Deploy from a branch, gh-pages, / (root); custom domain goozz.io (set by the CNAME file the workflow publishes: public/CNAME and peaceiris `cname`). The workflow pushes dist/ to gh-pages with peaceiris/actions-gh-pages.",
+    "custom_domain": "www.goozz.io",
+    "setup": "Settings > Pages > Source: Deploy from a branch, gh-pages, / (root); custom domain www.goozz.io (set by the CNAME file the workflow publishes: public/CNAME and peaceiris `cname`). The workflow pushes dist/ to gh-pages with peaceiris/actions-gh-pages.",
     "deploy_command": "gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main"
   },
   "cloudflare": {
@@ -39,7 +39,7 @@
       {
         "name": "solo-engineer-stats",
         "source": "0xtrou/solo.engineer packages/stats (src/products/goozz-ui.ts); deployed and checked there, not from this repo",
-        "route": "goozz.io/api/*",
+        "route": "www.goozz.io/api/*",
         "zone_id": "dc3aabd7076b17563f504aa2f04657d8",
         "comment": "Public stats API of the docs; the homepage Community Quest reads /api/stats on its own origin. One product of the single solo.engineer stats Worker (since 2026-12-13); the goozz-ui-stats Worker (workers/site-stats) is retired, only workers/site-stats/catalogue.json stays here. Do not deploy a separate stats Worker. Only /api/*."
       }
@@ -47,39 +47,52 @@
     "zone_settings": {
       "zone": "goozz.io",
       "ssl": "full",
-      "always_use_https": "on"
+      "always_use_https": "on",
+      "page_rules": [
+        "goozz.io/* -> 301 https://www.goozz.io/$1 (forwarding_url): the bare domain redirects to www"
+      ]
     }
   },
   "checks": [
     {
-      "url": "https://goozz.io/",
+      "url": "https://www.goozz.io/",
       "status": 200
     },
     {
       "url": "https://goozz.io/docs/components/button/",
+      "status": 301,
+      "location": "https://www.goozz.io/docs/components/button/"
+    },
+    {
+      "url": "http://goozz.io/",
+      "status": 301,
+      "location": "https://www.goozz.io/"
+    },
+    {
+      "url": "https://www.goozz.io/docs/components/button/",
       "status": 200
     },
     {
-      "url": "https://goozz.io/r/button.json",
+      "url": "https://www.goozz.io/r/button.json",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://goozz.io/nope-does-not-exist.html",
+      "url": "https://www.goozz.io/nope-does-not-exist.html",
       "status": 404
     },
     {
-      "url": "https://goozz.io/api/",
+      "url": "https://www.goozz.io/api/",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://goozz.io/api/stats",
+      "url": "https://www.goozz.io/api/stats",
       "status": 200,
       "content_type": "application/json"
     },
     {
-      "url": "https://goozz.io/api/nope",
+      "url": "https://www.goozz.io/api/nope",
       "status": 404
     },
     {
@@ -95,7 +108,8 @@
     ],
     "routes": [
       "framework.solo.engineer/goozz-ui*",
-      "framework.solo.engineer/goozz-ui/api/*"
+      "framework.solo.engineer/goozz-ui/api/*",
+      "goozz.io/api/*"
     ],
     "legacy_host": "cozy-ui.solo.engineer (dropped on 2026-12-07 by owner decision: no DNS record, no redirect; do not recreate)",
     "files": [
@@ -103,6 +117,6 @@
       "wrangler.jsonc",
       "push trigger of pages.yml"
     ],
-    "moved": "2026-12-13: the docs moved from framework.solo.engineer/goozz-ui (Vercel rewrite in solo-framework, stats route framework.solo.engineer/goozz-ui/api/*) to goozz.io. Owner decision: no redirects, the old paths are 404. Do not recreate."
+    "moved": "2026-12-13: the docs moved from framework.solo.engineer/goozz-ui (Vercel rewrite in solo-framework, stats route framework.solo.engineer/goozz-ui/api/*) to goozz.io. Owner decision: no redirects, the old paths are 404. Do not recreate. Later that day www.goozz.io became the canonical host; goozz.io redirects to it."
   }
 }

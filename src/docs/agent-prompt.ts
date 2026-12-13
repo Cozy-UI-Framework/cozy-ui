@@ -51,7 +51,7 @@ function group<T extends keyof typeof AGENT_LABELS>(title: string, all: readonly
 export function buildAgentPrompt(selection: Partial<AgentSelection> = {}): string {
   const s: AgentSelection = { ...DEFAULT_AGENT_SELECTION, ...selection };
   return [
-    "Install Goozz UI in this project, then start working with it. Read https://goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.",
+    "Install Goozz UI in this project, then start working with it. Read https://www.goozz.io/llms.txt first: it has the install procedure, the components, the materials and the palettes.",
     "",
     "What I chose:",
     "- " + group("Surfaces", AGENT_SURFACES, s.surfaces, "Do not use", "none chosen. Install the core only and ask me which surface to build."),

@@ -55,7 +55,7 @@ export function Mcp() {
           <tbody>{tools.map(([n, i, r]) => <tr key={n}><td><code>{n}</code></td><td><code>{i}</code></td><td>{r}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="doc-note mt-6">Prefer plain text? The same content is at <a href="https://goozz.io/llms.txt">llms.txt</a> and <a href="https://goozz.io/llms-full.txt">llms-full.txt</a>.</p>
+      <p className="doc-note mt-6">Prefer plain text? The same content is at <a href="https://www.goozz.io/llms.txt">llms.txt</a> and <a href="https://www.goozz.io/llms-full.txt">llms-full.txt</a>.</p>
     </article>
   );
 }

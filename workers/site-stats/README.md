@@ -1,13 +1,13 @@
 # Goozz UI stats API (moved)
 
 The public stats API of the Goozz UI docs, at
-[`goozz.io/api/`](https://goozz.io/api/), runs in
+[`www.goozz.io/api/`](https://www.goozz.io/api/), runs in
 `solo-engineer-stats`, the one stats Worker of every solo.engineer property:
 [`0xtrou/solo.engineer`](https://github.com/0xtrou/solo.engineer), `packages/stats/src/products/goozz-ui.ts`
 (since 2026-12-13). The `goozz-ui-stats` Worker of this folder was never kept live and is retired: do not deploy a
 separate stats Worker again.
 
-Endpoints: `goozz.io/api/` (index), `stats` (homepage Community Quest), `popular`, `components`, `activity`,
+Endpoints: `www.goozz.io/api/` (index), `stats` (homepage Community Quest), `popular`, `components`, `activity`,
 `sources`. Same rules as before: fixed HogQL queries scoped to the docs pageviews, no request parameters, fixed
 outputs, aggregates only, 10-minute edge cache with a 7-day last-good copy.
 

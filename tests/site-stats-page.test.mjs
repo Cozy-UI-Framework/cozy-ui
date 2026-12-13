@@ -1,4 +1,4 @@
-// The page-side check of the Community Quest payload (goozz.io/api/stats). The API itself runs in
+// The page-side check of the Community Quest payload (www.goozz.io/api/stats). The API itself runs in
 // solo-engineer-stats (0xtrou/solo.engineer, packages/stats/src/products/goozz-ui.ts), which has its own tests.
 // Run: pnpm test
 import { test } from "node:test";

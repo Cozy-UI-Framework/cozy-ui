@@ -8,7 +8,7 @@ import { siteStats } from "../site-stats";
 import { countryFlag, hasStats, nextMilestone, questBadges, toSiteStats, VISITOR_MILESTONES, type SiteStats } from "./quest";
 import { withBase } from "./router";
 
-const SITE_URL = "https://goozz.io/";
+const SITE_URL = "https://www.goozz.io/";
 const BADGE_ICONS: Record<string, string> = {
   "first-steps": "🌱", village: "🏡", town: "🏘️", city: "🏙️", passport: "🛂", "world-tour": "🌍", regulars: "☕", "page-turner": "📖", collector: "🧺",
 };

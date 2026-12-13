@@ -1,8 +1,8 @@
 name: Deploy docs to GitHub Pages
 
 # Builds the docs (prerendered pages + shadcn registry, Vite base /) and publishes dist/ to the gh-pages branch.
-# GitHub Pages serves it on the custom domain https://goozz.io/ (the cname below and public/CNAME); goozz.io is a
-# proxied CNAME to goozz-ui.github.io in Cloudflare. Manual only:
+# GitHub Pages serves it on the custom domain https://www.goozz.io/ (the cname below and public/CNAME); www.goozz.io and
+# goozz.io are proxied CNAMEs to goozz-ui.github.io in Cloudflare, and goozz.io redirects to www. Manual only:
 #   gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main
 on:
   workflow_dispatch:
@@ -36,5 +36,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          cname: goozz.io
+          cname: www.goozz.io
           commit_message: "docs: deploy ${{ github.sha }}"

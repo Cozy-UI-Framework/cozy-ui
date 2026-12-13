@@ -15,7 +15,7 @@ frame is reproducible. Sound comes from the **marketing-audio** skill. The repo'
   credit line. No real person's likeness or voice.
 - Show a **10 s demo** (both formats) and get the user's OK on look, voice and sound before the full render.
 - Brand: end on the Goozz end card (below). Text "Created with" + **Goozz UI**, URL
-  `goozz.io`. Mark: `governance/marketing/brand/goozz/mark.svg` in `0xtrou/solo-engineer-hq` (ink `#3a2e28`,
+  `www.goozz.io`. Mark: `governance/marketing/brand/goozz/mark.svg` in `0xtrou/solo-engineer-hq` (ink `#3a2e28`,
   cream `#f6ead2`, beak `#f08a5d`). Never recolour, stretch or animate the beak (no honk); a fade/scale-in of the
   whole lockup is fine. Wordmark and all video text in **Goozz Paper** (`GoozzPaper-*.woff2`, Bold 700 for the wordmark).
 - Credit everything on the end card: voice source and licence, art model, "music and sound made in code".
