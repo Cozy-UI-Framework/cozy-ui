@@ -1,1 +1,0 @@
-import{Ct as e,bt as t}from"./index-C705Uvit.js";var n=e(t(),1),r=globalThis?.document?n.useLayoutEffect:()=>{};export{r as t};
