@@ -5,7 +5,7 @@ import posthog from "posthog-js";
 
 // Public project token: safe in client code.
 const POSTHOG_PROJECT_TOKEN = "phc_qarLA7mS2V1swYcrdT57IjOK7ZZEYOlQO8mfxMreUFh";
-export const ANALYTICS_HOST = "framework.solo.engineer";
+export const ANALYTICS_HOST = "goozz.io";
 
 export function initAnalytics() {
   if (typeof window === "undefined" || window.location.hostname !== ANALYTICS_HOST) return;

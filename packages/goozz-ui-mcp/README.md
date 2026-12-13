@@ -2,7 +2,7 @@
 
 [![goozz-ui/goozz-ui MCP server](https://glama.ai/mcp/servers/goozz-ui/goozz-ui/badges/score.svg)](https://glama.ai/mcp/servers/goozz-ui/goozz-ui)
 
-An [MCP](https://modelcontextprotocol.io) server for **[Goozz UI](https://framework.solo.engineer/goozz-ui/)**. It gives AI assistants the
+An [MCP](https://modelcontextprotocol.io) server for **[Goozz UI](https://goozz.io/)**. It gives AI assistants the
 component docs, install commands, design tokens and palettes, offline and matched to the published version.
 
 ## What it serves

@@ -5,7 +5,7 @@ description: Install and use Goozz UI (@goozz-ui/ui), the MIT React UI kit with 
 
 # Goozz UI
 
-Docs: https://framework.solo.engineer/goozz-ui/ (plain text: https://framework.solo.engineer/goozz-ui/llms.txt).
+Docs: https://goozz.io/ (plain text: https://goozz.io/llms.txt).
 Source: https://github.com/goozz-ui/goozz-ui.
 
 ## The one rule
@@ -23,7 +23,7 @@ Use only documented components, props, tokens and commands. Look them up before 
 - MCP server: `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients:
   `"goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`).
   Tools: `list_components`, `get_component`, `get_guide`, `search_docs`, `get_install_command`. Resource: `tokens.json`.
-- Without MCP: `llms.txt` above, or `https://framework.solo.engineer/goozz-ui/docs/components/<slug>.md`.
+- Without MCP: `llms.txt` above, or `https://goozz.io/docs/components/<slug>.md`.
 
 ## Install (summary)
 

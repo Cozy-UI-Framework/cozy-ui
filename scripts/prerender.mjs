@@ -1,4 +1,4 @@
-// Static site generation for GitHub Pages (proxied at https://framework.solo.engineer/goozz-ui/): one real HTML file per route, with its own
+// Static site generation for GitHub Pages (custom domain https://goozz.io/): one real HTML file per route, with its own
 // title, description, canonical URL, Open Graph / Twitter tags and JSON-LD, plus
 // sitemap.xml, robots.txt, 404.html, llms.txt and llms-full.txt (for AI search engines), and a
 // Markdown twin of every docs page (<path>.md, linked from llms.txt and each page's head).
@@ -10,7 +10,7 @@ import { articleToMarkdown } from "./html-to-md.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const base = "/goozz-ui/"; // Vite base: GitHub Pages project path, and the path on framework.solo.engineer
+const base = "/"; // Vite base: the site is served at the root of goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));

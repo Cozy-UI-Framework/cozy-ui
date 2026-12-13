@@ -54,7 +54,7 @@ function lantern(x, y) {
   <ellipse cx="0" cy="0" rx="20" ry="22" fill="#d8452e"/><ellipse cx="-6" cy="-8" rx="5" ry="7" fill="#f08a5d" stroke="none"/>
   <rect x="-9" y="20" width="18" height="7" rx="2" fill="#e0a83a"/><line x1="0" y1="27" x2="0" y2="38"/></g>`;
 }
-const frame = (inner, url = "framework.solo.engineer/goozz-ui") =>
+const frame = (inner, url = "goozz.io") =>
   `<div class="frame"><div class="bar"><span class="dot" style="background:#e06a4f"></span><span class="dot" style="background:#e8b94a"></span><span class="dot" style="background:#86b25a"></span><div class="url">${url}</div></div><div class="view">${inner}</div></div>`;
 const card = (n, x = 1000, y = 250, r = 7) => `<img class="card" src="${img("card-" + n)}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)">`;
 const head = (h, sub) => `<h1>${h}</h1><div class="sub">${sub}</div>`;

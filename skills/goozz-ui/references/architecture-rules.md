@@ -1,6 +1,6 @@
 # Architecture rules
 
-Source: https://framework.solo.engineer/goozz-ui/docs/game-ui/ ("Data in, events out") and /docs/spatial/.
+Source: https://goozz.io/docs/game-ui/ ("Data in, events out") and /docs/spatial/.
 
 1. UI layer only. Goozz UI does not own game logic, game state or art direction. It draws what you give it.
 2. Data in, events out. Components take plain objects and call you back. Keep the real state in your store, server

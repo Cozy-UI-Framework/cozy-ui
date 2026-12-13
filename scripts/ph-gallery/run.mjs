@@ -1,6 +1,6 @@
 // Product Hunt gallery generator: 9 slides (2540x1520 PNG) and a 480x480 thumbnail, from the REAL components.
 //   pnpm build && node scripts/ph-gallery/run.mjs [outDir]      (default: ph-gallery-out/)
-// 1. serves dist/ at /goozz-ui/, 2. capture.mjs screenshots the components (Paper material, XR emulator for VR/AR),
+// 1. serves dist/ at /, 2. capture.mjs screenshots the components (Paper material, XR emulator for VR/AR),
 // 3. compose.mjs lays out each slide (headline, backdrop, browser frame, floating item card) in Goozz Paper.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -21,8 +21,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 const server = createServer(async (req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  if (!url.startsWith("/goozz-ui/")) { res.writeHead(404).end(); return; }
-  let file = join(dist, url.slice("/goozz-ui/".length));
+  let file = join(dist, url.slice(1));
   try { if ((await stat(file)).isDirectory()) file = join(file, "index.html"); } catch { file = join(dist, "404.html"); }
   try { res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(await readFile(file)); }
   catch { res.writeHead(404).end(); }

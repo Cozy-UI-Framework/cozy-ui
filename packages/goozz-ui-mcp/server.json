@@ -7,13 +7,13 @@
     "source": "github",
     "subfolder": "packages/goozz-ui-mcp"
   },
-  "websiteUrl": "https://framework.solo.engineer/goozz-ui/docs/mcp/",
-  "version": "0.2.0",
+  "websiteUrl": "https://goozz.io/docs/mcp/",
+  "version": "0.2.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@goozz-ui/mcp",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "transport": {
         "type": "stdio"
       }

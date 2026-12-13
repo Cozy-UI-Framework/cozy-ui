@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Playful 2D, 3D, VR & AR components for React and shadcn/ui: tactile toy-like UI, built-in Game Kit, simulation controls, procedural Web Audio UI sound, Goozz Spatial on React Three Fiber + WebXR, five palettes and three materials (Plastic, Liquid Glass, Paper).",
   "license": "MIT",
-  "homepage": "https://framework.solo.engineer/goozz-ui/",
+  "homepage": "https://goozz.io/",
   "repository": {
     "type": "git",
     "url": "https://github.com/goozz-ui/goozz-ui.git"

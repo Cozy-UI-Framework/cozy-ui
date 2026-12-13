@@ -1,6 +1,6 @@
 # Materials and palettes
 
-Source: https://framework.solo.engineer/goozz-ui/docs/materials/ and /docs/palettes/, and `src/styles` in the repo.
+Source: https://goozz.io/docs/materials/ and /docs/palettes/, and `src/styles` in the repo.
 
 ## Materials
 
