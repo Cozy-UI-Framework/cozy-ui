@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Canvas } from "@react-three/fiber";
 import { SpatialPaper } from "@/paper/spatial-paper";
+import { paperOptionsFor, usePaperMotion } from "../site/palette";
 import type { GaugeZone } from "@/components/ui/gauge";
 import {
   SpatialArPlacementRig,
@@ -304,6 +305,9 @@ function PumpStationAssembly({
 
 export default function PumpStationScene(props: PumpStationSceneProps) {
   const colors = useCozySpatialColors();
+  // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
+  const paperMotion = paperOptionsFor(usePaperMotion()).motion;
+
   const { store, xrState, enterVR, enterAR, exitXR } = useCozyXR();
 
   React.useEffect(() => {
@@ -334,7 +338,7 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
       <XR store={store}>
         <SpatialSessionOrigin session={xrState.sessionMode} />
         {/* Paper re-skins the station when the material is paper; otherwise it renders its children as they are */}
-        <SpatialPaper>
+        <SpatialPaper motion={paperMotion}>
         {/* Cozy workshop floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
           <circleGeometry args={[6, 48]} />

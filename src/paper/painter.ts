@@ -53,11 +53,12 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   // ---- fields, trays and tracks: sunken, no wall
   [sel(".cz-input", ".cz-textarea"), { ...FIELD, bg: true }],
   [sel(".cz-select", ".cz-menu__search", ".cz-map__search", ".cz-toggle-group", ".cz-tabs__list", ".cz-ranks__tabs", ".cz-shop__tabs", ".cz-inventory__tabs", ".cz-gamemenu__tabs", ".cz-craft__tabs",
-    ".cz-switch", ".cz-slider__track", ".cz-progress", ".cz-statbar__track", ".cz-timer__bar", ".cz-ach__meter", ".cz-qtrack", ".cz-tooltip", ".cz-tcard__head",
+    ".cz-switch", ".cz-slider__track", ".cz-progress", ".cz-statbar__track", ".cz-timer__bar", ".cz-ach__meter", ".cz-qtrack", ".cz-tcard__head",
     ".cz-tcard__body", ".cz-tcard__art", ".cz-tcard__type", ".cz-iteminfo__stats", ".cz-slot__meter", ".cz-chart__plot", ".cz-currency__cap", ".cz-gauge__bar", ".cz-quests__row-bar"), FIELD],
   [sel(".cz-skeleton", ".cz-ranks__skeleton"), SKEL],
   // ---- colour
-  [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name", STRONG],
+  // the tooltip keeps its own dark face: its text is --cz-tooltip-text, light on light palettes
+  [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name, .cz-tooltip", STRONG],
   [sel(".cz-slider__thumb", ".cz-radio__dot", ".cz-chart__swatch", ".cz-status__lamp", ".cz-knob__pointer", ".cz-gauge__bar-marker", ".cz-skill__dot"), MARK],
   [sel(".cz-tabs__indicator", ".cz-knob__cap", ".cz-tcard__badge", ".cz-tcard__cost", ".cz-tcard__element", ".cz-map__cluster", ".cz-plot__tile", ".cz-ach__medal",
     ".cz-ach-toast__medal", ".cz-orders__pin", ".cz-orders__stamp", ".cz-ranks__crown", ".cz-ranks__pin", ".cz-ranks__you", ".cz-shop__badge", ".cz-shop__ribbon", ".cz-quests__tag", ".cz-daily__pill",

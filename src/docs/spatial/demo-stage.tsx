@@ -21,6 +21,7 @@ import {
   type CozySpatialMaterial,
 } from "@/spatial";
 import { SpatialPaper } from "@/paper/spatial-paper";
+import { paperOptionsFor, usePaperMotion } from "../site/palette";
 import { StageLens } from "./stage-lens";
 import { EmulatedQuestSwitch, useXrEmulation, type XrEmulation } from "../xr-emulation";
 
@@ -229,6 +230,8 @@ const AR_SCALE = 0.6;
  */
 export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: SpatialDemoCanvasProps) {
   const { store, xrState, enterVR, enterAR, exitXR } = useCozyXR();
+  // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
+  const paperMotion = paperOptionsFor(usePaperMotion()).motion;
   const { mode } = useSpatialContext();
   const table = mode === "ar";
   const cluster = React.useRef<THREE.Group>(null);
@@ -284,7 +287,7 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
         {/* In a real session a floating board is put down in the world when it opens; on a screen it follows the camera. */}
         <SpatialSessionContext.Provider value={xrState.sessionMode !== "none"}>
           <SpatialArPlacementRig>
-          <SpatialPaper>
+          <SpatialPaper motion={paperMotion}>
           <group ref={cluster} scale={table ? AR_SCALE : 1} position={[0, table ? foot : 0, 0]}>
             {children}
           </group>

@@ -17,7 +17,7 @@ import { useFrame } from "@react-three/fiber";
 import { PAPER } from "./color";
 import { paintWaxTile } from "./grain";
 import type { PaperMotion, RGB } from "./types";
-import { land, lineColor, resolveStyle } from "./spatial-paper-math";
+import { land, lineColor, pieceStart, resolveStyle } from "./spatial-paper-math";
 import { bakeTextMask, MASK_FAR_MAX } from "./spatial-paper-mask";
 import { prefersReducedMotion } from "../spatial/material";
 import { useCozySpatialColors } from "../spatial/theme";
@@ -50,7 +50,7 @@ export type SpatialPaperProps = {
   /** the secondary colour a pale surface takes; a CSS colour, default --cz-secondary */
   tint?: string;
   tintAmount?: number;
-  /** how a piece is drawn in when it first appears: "cartoon" (default), "draw" or "none" (true = cartoon, false = none) */
+  /** how a piece is drawn in when it first appears: "none" (default, drawn at once), "draw" or "cartoon" (true = cartoon, false = none) */
   motion?: PaperMotion | boolean;
   /** seconds of drawing per piece */
   duration?: number;
@@ -262,7 +262,7 @@ function lineLinear(outline: RGB | null): THREE.Vector3 {
 
 /** motion: each piece is drawn in front of you when it first appears (not when Spatial swaps its material on hover/press).
  *  Containers first, what sits on them after (by depth under <SpatialPaper>), left to right; duration in seconds. */
-export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "cartoon", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPaperProps) {
+export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "none", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPaperProps) {
   const colors = useCozySpatialColors();
   const active = activeProp ?? Boolean(colors.isPaper);
   const live = React.useRef<LiveDraw[]>([]);
@@ -272,12 +272,13 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
   const group = React.useRef<THREE.Group>(null);
   const pieces = React.useRef(new WeakMap<THREE.Object3D, Piece>());
   const landing = React.useRef(new WeakSet<THREE.Object3D>());
+  const doneAt = React.useRef(new WeakMap<THREE.Object3D, number>());   // when each component's first drawing ends
   const base = React.useRef(new WeakMap<THREE.Object3D, THREE.Vector3>());   // each component's own scale, before landing
   const baseOf = (o: THREE.Object3D): THREE.Vector3 => { let b = base.current.get(o); if (!b) { b = o.scale.clone(); base.current.set(o, b); } return b; };
   // the wax tile is painted once, and only when something is re-skinned
   const wax = React.useMemo(() => (active ? waxTexture(tile as Record<string, number | number[]> | undefined) : null), [active]);
-  const n = React.useRef(0);
-  // Spatial re-creates materials when palette / state changes, so re-scan a few times a second
+  // Spatial re-creates materials and adds pieces (a check mark) when palette / state changes: re-scan every frame, so a new
+  // piece is never shown in plastic first. Pieces already re-skinned are skipped on a flag, so a scan is a cheap walk.
   useFrame(({ clock }) => {
     if (!active || !wax) return;
     const now = clock.elapsedTime, dur = duration * speed;
@@ -296,7 +297,7 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
       const root: THREE.Object3D | null = cartoon && p.lander && p.root ? p.root : null; if (root) { const k = land(raw), b0 = baseOf(root); root.scale.set(b0.x * k[0], b0.y * k[1], b0.z); }
       return raw < 1.1;
     });
-    if (!group.current || (n.current++ % 15)) return;
+    if (!group.current) return;
     const wp = new THREE.Vector3();
     group.current.traverse((o) => {
       if (!(o as THREE.Mesh).isMesh) return;
@@ -316,9 +317,13 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
           piece = { start: 0, style: st };
           let depth = 0, root: THREE.Object3D = o;
           for (let q = o.parent; q && q !== group.current; q = q.parent) { depth++; root = q; }
+          o.getWorldPosition(wp);
+          const start = pieceStart(doneAt.current.get(root), now, now + Math.min(depth, 8) * 0.12 * speed + Math.max(0, wp.x + 3) * 0.08 * speed);
+          if (start < 0) { pieces.current.set(o, { start }); return; }   // the component is drawn: a new piece shows at once
           piece.root = root;   // the component this piece belongs to (direct child of <SpatialPaper>): it lands as a whole,
           if (!landing.current.has(root)) { landing.current.add(root); piece.lander = true; }   // timed by its first piece
-          o.getWorldPosition(wp); piece.start = now + Math.min(depth, 8) * 0.12 * speed + Math.max(0, wp.x + 3) * 0.08 * speed;
+          piece.start = start;
+          doneAt.current.set(root, Math.max(doneAt.current.get(root) ?? 0, start + dur * 1.1));
           pieces.current.set(o, piece);
         }
         if (progress === undefined && now - piece.start < dur * 1.1) { u.ppReveal.value = Math.max(0, (now - piece.start) / dur); live.current.push({ u, o, p: piece }); }

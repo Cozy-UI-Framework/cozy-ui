@@ -141,3 +141,18 @@ test("spatial-paper: the mask is sampled once and the module is SSR-safe", () =>
   assert.match(src, /quality\?: PaperQuality/);
   assert.match(src, /onBeforeRender/);
 });
+
+test("a piece that appears after its component is drawn (a check mark on tick) shows at once, not drawn in again", async () => {
+  const { pieceStart } = await import("../src/paper/spatial-paper-math.ts");
+  assert.equal(pieceStart(undefined, 5, 5.3), 5.3, "the first pieces keep their stagger");
+  assert.equal(pieceStart(7, 5, 5.3), 5.3, "pieces found while the component is still drawing join it");
+  assert.equal(pieceStart(4, 5, 5.3), -1e9, "a piece added after the drawing ended shows at once");
+});
+
+test("SpatialPaper re-skins new pieces every frame and draws nothing in by default", () => {
+  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /% 15\)/, "the re-scan must not skip frames: a new piece would show in plastic first");
+  assert.match(src, /motion = "none"/, "motion is off by default, like the 2D painter");
+  for (const f of ["../src/docs/spatial/demo-stage.tsx", "../src/docs/spatial/pump-station-scene.tsx"])
+    assert.match(readFileSync(new URL(f, import.meta.url), "utf8"), /<SpatialPaper motion=\{paperMotion\}>/, `${f} follows the Paper motion choice`);
+});
