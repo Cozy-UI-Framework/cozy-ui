@@ -32,13 +32,15 @@ export function Header({ onSearch, menuOpen, onMenu }: {
   const isGameKit = path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && GAME_COMPONENTS.includes(compSlug));
   const isCoreComp = compSlug !== "" && !GAME_COMPONENTS.includes(compSlug) && !compSlug.startsWith("spatial-");
   const isPlayground = path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks");
+  const isFonts = path === "/docs/fonts" || path.startsWith("/docs/fonts/");
   const nav = [
-    { to: "/docs", label: "Docs", active: path === "/docs" || (path.startsWith("/docs/") && !path.startsWith("/docs/components") && path !== "/docs/game-ui" && path !== "/docs/spatial" && path !== "/docs/unity" && path !== "/docs/palettes") },
+    { to: "/docs", label: "Docs", active: path === "/docs" || (path.startsWith("/docs/") && !path.startsWith("/docs/components") && path !== "/docs/game-ui" && path !== "/docs/spatial" && path !== "/docs/unity" && path !== "/docs/palettes" && !isFonts) },
     { to: "/docs/components/button", label: "Components", active: isCoreComp },
     { to: "/docs/game-ui", label: "Game Kit", active: isGameKit },
     { to: "/docs/spatial", label: "Spatial", active: isSpatial },
     { to: "/playground", label: "Playground", active: isPlayground },
     { to: "/docs/palettes", label: "Palettes", active: path === "/docs/palettes" },
+    { to: "/docs/fonts", label: "Fonts", active: isFonts },
   ];
   return (
     <header className="site-header">
