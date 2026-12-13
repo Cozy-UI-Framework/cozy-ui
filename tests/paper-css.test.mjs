@@ -267,12 +267,36 @@ test("the painter takes data-paper-raw off in the same statement that puts it on
 test("the painter hands canvas memory back and does not redraw a resizing piece every frame", () => {
   const painter = read("../src/paper/painter.ts"), grain = read("../src/paper/grain.ts"), motion = read("../src/paper/motion.ts");
   // iOS Safari caps the memory all canvases may hold: a canvas per paint left pieces blank once it was reached
-  assert.match(painter, /canvas\.width = canvas\.height = 0;/, "the output canvas is released after toDataURL");
+  assert.match(painter, /res\.canvas\.width = res\.canvas\.height = 0;/, "the output canvas is released after toDataURL");
   assert.match(motion, /c\.width = c\.height = 0;/, "motion's frames release their canvas");
   assert.match(grain, /const g = scratch2d\(this\.W, this\.H\);/, "shape masks share one scratch canvas");
   assert.doesNotMatch(grain.slice(grain.indexOf("mask(fn"), grain.indexOf("coverage(")), /createElement\("canvas"\)/);
   // an accordion opening resized its item on every frame, and each resize was a full repaint
   assert.match(painter, /RESIZE_SETTLE_MS = \d+/);
-  assert.match(painter, /if \(!el\.hasAttribute\("data-paper-art"\)\) \{ schedule\(el\); return; \}/, "a piece not drawn yet is drawn at once");
+  assert.match(painter, /e\.target\.hasAttribute\("data-paper-art"\) \? settleThen\(e\.target\) : schedule\(e\.target\)/, "a piece not drawn yet is drawn at once");
+  assert.match(painter, /pe\.__ppSize !== `\$\{pe\.offsetWidth\}x\$\{pe\.offsetHeight\}` && animating\(pe\)\) \{ settleThen\(pe\); continue; \}/, "a drawn piece resizing in an animation is drawn once, at the end");
   assert.match(painter, /settling\.forEach\(\(t\) => clearTimeout\(t\)\)/, "dispose clears the pending redraws");
+});
+
+test("the pencil is cheaper: stamps every 2.5 device px, a bounds-free path inside the sheet, and a cache of finished drawings", () => {
+  const painter = read("../src/paper/painter.ts"), grain = read("../src/paper/grain.ts");
+  assert.match(grain, /ri = Math\.ceil\(r\), step = 2\.5;/, "the stamp step (the wax per stamp scales with it, so a pass lays the same colour)");
+  assert.match(grain, /const rate = this\.wax \* step \/ \(2 \* r\)/);
+  assert.match(grain, /wholly inside: the fast path, same arithmetic/);
+  assert.match(painter, /const cacheKey = mode \? "" : artKey\(w, h, opts\);/, "a drawing played back (motion) is never taken from the cache");
+  assert.match(painter, /if \(artCache\.size > ART_CACHE_MAX\) artCache\.delete/, "the cache is bounded");
+  assert.doesNotMatch(painter, /uid\+\+/, "the seed is stable, so the same piece draws the same and can be reused");
+});
+
+test("a piece is never left see-through: a failed or empty drawing keeps the CSS look and is tried again", () => {
+  const painter = read("../src/paper/painter.ts");
+  assert.match(painter, /if \(url\.length < 64\) \{ clearArt\(el, motionCtl\); setTimeout\(\(\) => el\.__ppSchedule\?\.\(el\), 1500\); return; \}/);
+  assert.match(painter, /const res = paintPencil\(w, h, opts\);[^]*?\} catch \{ url = ""; \}/, "a throwing paint (no canvas memory) is caught");
+  assert.match(painter, /const BIG_SHEET = 150000;/, "big sheets (the Pump Station inspector) are drawn at 1x");
+});
+
+test("a drawn piece resizing in an animation (an accordion item opening) is drawn once, at the end", () => {
+  const painter = read("../src/paper/painter.ts");
+  assert.ok(painter.includes("pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); continue; }"));
+  assert.match(painter, /if \(el\.isConnected && animating\(el\)\) \{ settling\.set\(el, setTimeout\(settle, RESIZE_SETTLE_MS\)\); return; \}/);
 });

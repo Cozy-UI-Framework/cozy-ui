@@ -124,6 +124,11 @@ export class Pencil {
   wax: number;
   private _k: Float32Array | null = null;
   private _kr = 0;
+  private _kj: Int32Array | null = null;
+  private _kx: Int32Array | null = null;
+  private _ky: Int32Array | null = null;
+  private _kf: Float32Array | null = null;
+  private _kw = 0;
 
   /** tip: radius in CSS px; pressure 0..1; wax: how much one pass lays down; color may be set later */
   constructor({ color = null, tip = 1.6, pressure = 0.6, wax = 0.55 }: { color?: RGB | null; tip?: number; pressure?: number; wax?: number } = {}) {
@@ -131,12 +136,19 @@ export class Pencil {
   }
   /** draw along pts ([x,y] CSS px). pressureAt(t 0..1) modulates pressure; clip: mask the wax is allowed on */
   draw(paper: Paper, pts: Pt[], { pressureAt = null, clip = null }: { pressureAt?: ((t: number, x: number, y: number) => number) | null; clip?: Float32Array | null } = {}): void {
-    const { dpr, W, H, origin, grain, gx, gy, wrap } = paper, A = paper.waxOf(this), r = this.tip * dpr, ri = Math.ceil(r), step = 1.5;
+    const { dpr, W, H, origin, grain, gx, gy, wrap } = paper, A = paper.waxOf(this), r = this.tip * dpr, ri = Math.ceil(r), step = 2.5;
     let K = this._k;
     if (!K || this._kr !== r) {   // the tip, once: pixel offsets and how firmly each touches (rounded: softer at the rim)
       const k: number[] = []; for (let y = -ri; y <= ri; y++) for (let x = -ri; x <= ri; x++) { const d2 = (x * x + y * y) / (r * r); if (d2 < 1) k.push(x, y, 1 - d2 * 0.85); }
-      K = Float32Array.from(k); this._k = K; this._kr = r;
+      K = Float32Array.from(k); this._k = K; this._kr = r; this._kj = null;
     }
+    // the same tip as flat offsets into this sheet, for stamps that lie wholly inside it (nearly all of them): no bounds tests
+    if (!this._kj || this._kw !== W) {
+      const n = K.length / 3, kj = new Int32Array(n), kx = new Int32Array(n), ky = new Int32Array(n), kf = new Float32Array(n);
+      for (let q = 0, i = 0; q < K.length; q += 3, i++) { kx[i] = K[q]; ky[i] = K[q + 1]; kf[i] = K[q + 2]; kj[i] = K[q + 1] * W + K[q]; }
+      this._kj = kj; this._kx = kx; this._ky = ky; this._kf = kf; this._kw = W;
+    }
+    const kj = this._kj, kx = this._kx as Int32Array, ky = this._ky as Int32Array, kf = this._kf as Float32Array, kn = kj.length;
     const rate = this.wax * step / (2 * r), C = paper.timed ? paper.clockOf(this) : null;   // a pixel is under the tip for ~2r/step stamps per pass
     let total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) * dpr;
     if (!total) return;
@@ -147,6 +159,15 @@ export class Pencil {
         const now = paper.tick++, t = s / n, cx = Math.round((ax + (bx - ax) * t + origin[0]) * dpr), cy = Math.round((ay + (by - ay) * t + origin[1]) * dpr);
         if (!wrap && (cx < -ri || cy < -ri || cx > W + ri || cy > H + ri)) continue;
         const p = this.pressure * (pressureAt ? pressureAt((done + L * t) / total, ax + (bx - ax) * t, ay + (by - ay) * t) : 1);
+        if (!wrap && cx >= ri && cy >= ri && cx + ri < W && cy + ri < H) {   // wholly inside: the fast path, same arithmetic
+          const c0 = cy * W + cx, gxc = cx + gx, gyc = cy + gy, pm1 = -1;
+          for (let q = 0; q < kn; q++) {
+            const j = c0 + kj[q], m = clip ? clip[j] : 1; if (m <= 0) continue;
+            const bite = (p * kf[q] + pm1 + grain[(((gyc + ky[q]) & 511) << 9) | ((gxc + kx[q]) & 511)]) * 3;
+            if (bite > 0) { const a = A[j]; A[j] = a + (1 - a) * (bite > 1 ? 1 : bite) * rate * m; if (C && A[j] > 0.12 && C[j] > now) C[j] = now; }
+          }
+          continue;
+        }
         for (let q = 0; q < K.length; q += 3) {
           let x = cx + K[q], y = cy + K[q + 1];
           if (wrap) { x = ((x % W) + W) % W; y = ((y % H) + H) % H; } else if (x < 0 || y < 0 || x >= W || y >= H) continue;   // a tiling sheet wraps around

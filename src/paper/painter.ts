@@ -2,7 +2,7 @@
 // module on the server is safe (prerender): nothing is painted until initPaperPencil runs in the browser.
 import { clamp, jitterColor, mix, rng, shade, toRGB } from "./color";
 import { CTA_CONTRAST, labelSafe, relL, sheetFor } from "./contrast";
-import { paintPencil } from "./grain";
+import { paintPencil, type PaperMotionData } from "./grain";
 import { detectFeatures, kitMotionScale, resolveMotionMode, resolvePencilShown } from "./modes";
 import { makeMotion, type MotionController, type PaperEl } from "./motion";
 import type { FeatureEnv, PaperFeatures, PaperMotion, PaperOptions, RGB, RGBA } from "./types";
@@ -68,7 +68,13 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   [sel(".cz-timer__fill", ".cz-gauge__bar-fill", ".cz-progress__fill", ".cz-statbar__fill", ".cz-slider__range", ".cz-craft__job-bar", ".cz-quests__bar", ".cz-quests__bar-fill", ".cz-currency__cap-fill", ".cz-gauge__zone-bar", ".cz-ach__prog", ".cz-clock__sky"), BAR],
 ];
 export const ALL = TARGETS.map((t) => t[0]).join(",");
-let uid = 1;
+/** Finished drawings, most recently used last. A drawing is a PNG data URL (tens of kB): a few hundred stay in memory. */
+const ART_CACHE_MAX = 240;
+const artCache = new Map<string, { pad: number; lift: number; art: string }>();
+const r1 = (v: number) => Math.round(v * 10) / 10;
+function artKey(w: number, h: number, o: Record<string, unknown>): string {
+  return `${w}x${h}|` + JSON.stringify(o, (_k, v) => (typeof v === "number" ? r1(v) : v));
+}
 
 function optionsFor(el: Element): Readonly<TargetOptions> | null {
   for (const [sel, o] of TARGETS) if (el.matches(sel)) return o;
@@ -121,7 +127,9 @@ function paint(el: PaperEl, ctx: InitState): void {
   const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
   const wallVar = resolveVar(el, strong ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3));
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
-  const dpr = w * h > 250000 ? 1 : Math.min(2, window.devicePixelRatio || 1);   // a big sheet (a table, a board) is drawn at 1x: four times the pixels cost four times the freeze
+  // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large
+  // canvas is what a phone's browser fails to encode (the sheet then came out blank)
+  const dpr = w * h > BIG_SHEET ? 1 : Math.min(2, window.devicePixelRatio || 1);
   // randomness: CSS hands each element a position in four co-prime cycles (2,3,5,7 -> 210 combinations, see paper.css);
   // that picks its own pencil out of the box: a slightly different hue/chroma/lightness, hand pressure and stroke angle.
   const num = (n: string) => parseFloat(cs.getPropertyValue(n)) || 0;
@@ -132,7 +140,9 @@ function paint(el: PaperEl, ctx: InitState): void {
   fill = jitterColor(fill, sg() * 7 * amt, sg() * 0.12 * amt, sg() * 0.025 * amt);
   const ink = clamp(cs.getPropertyValue("--pp-ink").trim() ? num("--pp-ink") : (o.ink ?? 1), 0.1, 1);
   const hatch = 145 + sg() * 5 * amt, pressure = clamp((o.pressure ?? (o.pale ? 1.5 : 1.7)) + sg() * 0.08 * amt, 0.3, 2);
-  const seed = Number(el.dataset.paperSeed || (el.dataset.paperSeed = String(uid++ * 7919 + c1 * 13 + c2 * 101 + c3 * 1009 + c4 * 10007)));
+  // the drawing's seed comes from the element's place in the four cycles (and --pp-seed), not from a running count: the same
+  // piece at the same size and colour draws the same, so it can come from the cache (a page visited again, a list re-rendered)
+  const seed = Number(el.dataset.paperSeed || (el.dataset.paperSeed = String(1 + c1 * 13 + c2 * 101 + c3 * 1009 + c4 * 10007 + (num("--pp-seed") | 0) * 7919)));
   const key = `${w}x${h}|${fill.map((x) => x | 0)}|${o.kind}|${o.solid}|${o.pale}|${ink}`, size = `${w}x${h}`;
   if (el.dataset.paperKey === key && (el.hasAttribute("data-paper-art") || el.__ppPending)) return;
   // motion: the first time a component shows up it is drawn in front of you; a new colour at the same size is drawn over the old one
@@ -145,9 +155,26 @@ function paint(el: PaperEl, ctx: InitState): void {
   }
   // the label's contrast target: the CSS token, or the 6:1 default
   const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
-  const { canvas, pad, lift, motion } = paintPencil(w, h, { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode });
-  const art = `url(${canvas.toDataURL("image/png")})`;
-  canvas.width = canvas.height = 0;   // hand its memory back now (iOS Safari caps what all canvases may hold), see scratch2d in grain.ts
+  const opts = { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: !!mode };
+  // A drawing that is not played back is the same for the same options: take it from the cache (an accordion closing back to
+  // its old size, a page visited again) instead of drawing it once more.
+  const cacheKey = mode ? "" : artKey(w, h, opts);
+  const hit = cacheKey ? artCache.get(cacheKey) : undefined;
+  let pad = 0, lift = 0, motion: PaperMotionData | null = null, art: string;
+  if (hit) { artCache.delete(cacheKey); artCache.set(cacheKey, hit); ({ pad, lift, art } = hit); }   // (re-inserted: most recently used last)
+  else {
+    let url = "";
+    try {
+      const res = paintPencil(w, h, opts); pad = res.pad; lift = res.lift; motion = res.motion;
+      url = res.canvas.toDataURL("image/png");
+      res.canvas.width = res.canvas.height = 0;   // hand its memory back now (iOS Safari caps what all canvases may hold), see scratch2d in grain.ts
+    } catch { url = ""; }
+    // A browser out of canvas memory hands back no image ("data:,") or throws: keep the piece's own CSS look (a plain sheet,
+    // never a see-through one) and try again a little later.
+    if (url.length < 64) { clearArt(el, motionCtl); setTimeout(() => el.__ppSchedule?.(el), 1500); return; }
+    art = `url(${url})`;
+    if (cacheKey) { artCache.set(cacheKey, { pad, lift, art }); if (artCache.size > ART_CACHE_MAX) artCache.delete(artCache.keys().next().value as string); }
+  }
   if (motionCtl) motionCtl.cancel(el);
   el.style.setProperty("--pp-pad", pad + "px"); el.style.setProperty("--pp-lift", lift + "px");
   if (!o.bg && getComputedStyle(el).position === "static") el.style.position = "relative";   // (an input stays as it is: positioned, it would paint over its icon)
@@ -213,6 +240,12 @@ function normalizeMotion(m: PaperOptions["motion"]): PaperMotion {
  * Paints every component under `root` (default: the document) that sits in a data-material="paper" scope, and keeps
  * painting as they change. Returns dispose(). No-op on the server.
  */
+/** CSS px² above which a piece is drawn at 1x (a panel, a table, a board). */
+const BIG_SHEET = 150000;
+/** Whether the piece or anything in it is in a running animation or transition (sizes are moving). */
+function animating(el: Element): boolean {
+  try { return (el.getAnimations?.({ subtree: true }) ?? []).some((a) => a.playState === "running"); } catch { return false; }
+}
 /** How long a drawn piece must keep its size before it is drawn again (ms). */
 export const RESIZE_SETTLE_MS = 140;
 export function initPaperPencil(root?: Document | Element, options: PaperOptions = {}): () => void {
@@ -236,7 +269,11 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
     raf = 0; const t0 = performance.now();
     for (const el of queue) {
       queue.delete(el);
-      if (el.isConnected) { if (inPaper(el)) paint(el as PaperEl, state); else { el.removeAttribute("data-paper-art"); (el as HTMLElement).style.removeProperty("--pp-art"); } }
+      if (el.isConnected) {
+        const pe = el as PaperEl;
+        // drawn, mid-animation and at a new size (an accordion item opening): draw it once, at the end, not at every step
+        if (pe.__ppSize && pe.hasAttribute("data-paper-art") && pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); continue; }
+        if (inPaper(el)) paint(pe, state); else { el.removeAttribute("data-paper-art"); (el as HTMLElement).style.removeProperty("--pp-art"); } }
       else if (watched.delete(el as PaperEl)) ro.unobserve(el);   // gone from the page: let go of it
       if (performance.now() - t0 > 24) break;
     }
@@ -246,12 +283,15 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
   // A drawn piece that is resizing (an accordion opening, a panel sliding) keeps its drawing, stretched, and is drawn again
   // once its size has settled: drawing it on every frame of the animation made the page lag.
   const settling = new Map<Element, ReturnType<typeof setTimeout>>();
-  const ro = new ResizeObserver((es) => es.forEach((e) => {
-    const el = e.target;
-    if (!el.hasAttribute("data-paper-art")) { schedule(el); return; }
+  const settleThen = (el: Element) => {
     clearTimeout(settling.get(el));
-    settling.set(el, setTimeout(() => { settling.delete(el); schedule(el); }, RESIZE_SETTLE_MS));
-  }));
+    settling.set(el, setTimeout(function settle() {
+      // still animating (an accordion's content growing)? wait for the end: a slow frame must not pass for a settled size
+      if (el.isConnected && animating(el)) { settling.set(el, setTimeout(settle, RESIZE_SETTLE_MS)); return; }
+      settling.delete(el); schedule(el);
+    }, RESIZE_SETTLE_MS));
+  };
+  const ro = new ResizeObserver((es) => es.forEach((e) => (e.target.hasAttribute("data-paper-art") ? settleThen(e.target) : schedule(e.target))));
   const watch = (node: Element) => {
     const el = node as PaperEl;
     if (!watched.has(el)) { watched.add(el); el.__ppInit = state; ro.observe(el); el.__ppSchedule = schedule; if (inPaper(el)) motionCtl.hold(el); }
