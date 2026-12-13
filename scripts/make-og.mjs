@@ -23,7 +23,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:var(--gz-font-family)
 background:radial-gradient(circle,color-mix(in srgb,var(--gz-outline) 12%,transparent) 1.4px,transparent 1.8px) 0 0/22px 22px,linear-gradient(180deg,var(--gz-page-sky),var(--gz-page) 70%)}
 .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;height:100%;padding:64px 64px 56px}
 .wm svg{height:64px;width:auto}
-h1{margin:34px 0 18px;font-weight:100;font-size:72px;line-height:1.02;letter-spacing:-.02em}
+h1{margin:34px 0 18px;font-weight:400;font-size:72px;line-height:1.02;letter-spacing:-.02em}
 p{margin:0;font-size:24px;white-space:nowrap;color:var(--gz-text-muted)}
 .right{display:grid;align-content:center;gap:26px}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}

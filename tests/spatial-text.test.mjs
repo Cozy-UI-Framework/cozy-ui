@@ -18,7 +18,7 @@ test("each role takes size, weight and line height from the tokens its 2D counte
   assert.deepEqual(resolveTextStyle(t, "strong"), { size: 16, weight: 700, lineHeight: 1.2 });
   // .gz-status__label { font-weight: 600 } on the line .gz-status sets: the rule's own numbers, the kit has no token for either.
   assert.deepEqual(resolveTextStyle(t, "status"), { size: 14, weight: 600, lineHeight: 1.25 });
-  assert.deepEqual(resolveTextStyle(t, "display"), { size: 44, weight: 200, lineHeight: 1.3 });
+  assert.deepEqual(resolveTextStyle(t, "display"), { size: 44, weight: 400, lineHeight: 1.3 });
   for (const variant of ["title", "label", "value", "strong", "body", "small", "status", "caption", "display"]) {
     assert.ok(resolveTextStyle(t, variant).size >= t.font.sizeXs, `${variant} stays at or above the kit minimum`);
   }
