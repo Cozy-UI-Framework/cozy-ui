@@ -70,6 +70,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@iwer/devui": "1.1.2",
     "@react-three/fiber": "9.8.2",
     "@react-three/xr": "6.6.32",
     "@tailwindcss/vite": "^4.3.5",

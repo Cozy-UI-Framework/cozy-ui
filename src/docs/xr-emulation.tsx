@@ -71,6 +71,7 @@ export function installEmulator(): Promise<void> {
       await detectNative();
       const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
       handle = installXREmulator();
+      await installDevUI(handle);
       set({ installed: true });
     } catch (e) {
       set({ error: e instanceof Error ? e.message : "The emulator could not be loaded." });
@@ -94,7 +95,18 @@ export function uninstallEmulator(): void {
 export async function installDocsEmulatorFromFlag(): Promise<void> {
   await detectNative();
   const { installXREmulator } = await import("@0xtrou/cozy-ui-xr-emulator");
-  adoptInstalled(installXREmulator());
+  const h = installXREmulator();
+  await installDevUI(h);
+  adoptInstalled(h);
+}
+
+/** IWER's DevUI over an emulated session: the controller / hand mode button, the keyboard and mouse to move the
+ * headset and the controllers, and the controller buttons to press. Its own chunk, loaded with the emulator. */
+async function installDevUI(h: XREmulatorHandle): Promise<void> {
+  // The screenshot harness (shots.html) turns it off with <html data-xr-devui="off">, for clean gallery shots.
+  if (h.device.devui || document.documentElement.dataset.xrDevui === "off") return;
+  const { DevUI } = await import("@iwer/devui");
+  h.device.installDevUI(DevUI);
 }
 
 const subscribe = (l: () => void) => {
@@ -179,7 +191,7 @@ export function EmulatedQuestSwitch({ emulation, sessionMode, onExit }: { emulat
 
 /**
  * IWER presents an emulated session in a fixed layer over the whole page (z-index 999), so the stage's own buttons
- * cannot be reached while it runs. This bar sits above that layer: it says the session is emulated and ends it.
+ * cannot be reached while it runs. This bar sits above that layer, at the bottom between the DevUI controller panels and clear of its mode buttons at the top: it says the session is emulated and ends it.
  * Escape ends it too.
  */
 function EmulatedSessionBar({ mode, onExit }: { mode: XrMode; onExit: () => Promise<void> | void }) {
@@ -198,7 +210,7 @@ function EmulatedSessionBar({ mode, onExit }: { mode: XrMode; onExit: () => Prom
     <div
       data-slot="xr-emulated-bar"
       role="status"
-      className="fixed left-1/2 top-3 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 text-[var(--cz-text)] shadow-md"
+      className="fixed bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 text-[var(--cz-text)] shadow-md"
     >
       <Badge variant="info" data-slot="xr-emulated-badge">Emulated Quest 3 {label} session</Badge>
       <Button size="sm" variant="destructive" autoFocus onClick={() => void exit.current()}>
