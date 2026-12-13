@@ -1,11 +1,11 @@
-// Pure timing helpers for anything driven by a clock in seconds: a video frame, a game tick, a CozyFrame. They
+// Pure timing helpers for anything driven by a clock in seconds: a video frame, a game tick, a GoozzFrame. They
 // take a time and return a number, so the same moment always draws the same picture.
 
 export type Ease = (x: number) => number;
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 
-/** The kit's easing curves. `back` overshoots a little and settles, like --cz-motion-ease-bounce. */
+/** The kit's easing curves. `back` overshoots a little and settles, like --gz-motion-ease-bounce. */
 export const ease = {
   linear: ((x) => x) as Ease,
   in: ((x) => x * x) as Ease,

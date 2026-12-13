@@ -1,11 +1,11 @@
-import "../../../public/r/cozy.css";
+import "../../../public/r/goozz.css";
 import React from "react";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { cursorAt, sinceClick, type Way } from "../kit";
 import { DrawScope, type Phase } from "./draw";
 
-/* Cozy UI · Paper: 960x540 (rendered at 2x: 1920x1080), 30 fps, 38 s. Every piece is the real kit CSS in data-material="paper",
+/* Goozz UI · Paper: 960x540 (rendered at 2x: 1920x1080), 30 fps, 38 s. Every piece is the real kit CSS in data-material="paper",
    drawn by the kit's own painter and played back frame by frame (draw.tsx), so the render is the same every time. */
 
 export const P = { intro: 0, draw: 150, material: 450, palettes: 630, press: 840, end: 1020 };
@@ -17,9 +17,9 @@ function useFonts() {
   const [ok, setOk] = useState(false);
   useEffect(() => {
     const faces = [
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-Regular.woff2")})`, { weight: "400" }),
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraLight.woff2")})`, { weight: "200" }),
-      new FontFace("Cozy Paper", `url(${staticFile("CozyPaper-ExtraBold.woff2")})`, { weight: "800" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-Regular.woff2")})`, { weight: "400" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraLight.woff2")})`, { weight: "200" }),
+      new FontFace("Goozz Paper", `url(${staticFile("GoozzPaper-ExtraBold.woff2")})`, { weight: "800" }),
     ];
     Promise.all(faces.map((f) => f.load())).then((loaded) => { loaded.forEach((f) => document.fonts.add(f)); setOk(true); continueRender(handle); });
   }, [handle]);
@@ -29,7 +29,7 @@ function useFonts() {
 /** The sheet of paper everything sits on: warm, with a soft grain and a vignette. */
 function Sheet({ children, palette = "village" }: { children: ReactNode; palette?: string }) {
   return (
-    <AbsoluteFill data-palette={palette} style={{ background: "var(--cz-page)", fontFamily: "\"Cozy Paper\", sans-serif", color: "var(--cz-text)" }}>
+    <AbsoluteFill data-palette={palette} style={{ background: "var(--gz-page)", fontFamily: "\"Goozz Paper\", sans-serif", color: "var(--gz-text)" }}>
       <AbsoluteFill style={{ opacity: 0.5, mixBlendMode: "multiply", backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(120 80 50 / .16))" }} />
       {children}
@@ -58,13 +58,13 @@ function Caption({ title, sub, x = 56, y = 70, w = 380 }: { title: string; sub: 
         })}
       </div>
       <Scribble f={f - 10 - words.length * 3} width={Math.min(w, words.join(" ").length * 19)} />
-      <div style={{ marginTop: 12, fontSize: 17, lineHeight: 1.4, color: "var(--cz-text-muted)", opacity: subIn, translate: `0 ${(1 - subIn) * 10}px` }}>{sub}</div>
+      <div style={{ marginTop: 12, fontSize: 17, lineHeight: 1.4, color: "var(--gz-text-muted)", opacity: subIn, translate: `0 ${(1 - subIn) * 10}px` }}>{sub}</div>
     </div>
   );
 }
 
 /** A pencil underline that draws itself. */
-function Scribble({ f, width, color = "var(--cz-primary)" }: { f: number; width: number; color?: string }) {
+function Scribble({ f, width, color = "var(--gz-primary)" }: { f: number; width: number; color?: string }) {
   const t = interpolate(f, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const d = `M2 7 C ${width * 0.3} 2, ${width * 0.6} 11, ${width - 2} 4 M${width * 0.12} 10 C ${width * 0.4} 6, ${width * 0.7} 12, ${width * 0.9} 8`;
   return (
@@ -128,20 +128,20 @@ const pressed = (f: number, at: number) => f >= at && f < at + 7;
 // ---------- the rice field card ----------
 function RiceCard({ x, y, press }: { x: number; y: number; press?: boolean }) {
   return (
-    <div className="cz-card" style={{ position: "absolute", left: x, top: y, width: 340, height: 300, padding: 0, animation: "none" }}>
+    <div className="gz-card" style={{ position: "absolute", left: x, top: y, width: 340, height: 300, padding: 0, animation: "none" }}>
       <div style={{ position: "absolute", left: 24, top: 20, display: "flex", alignItems: "center", gap: 10, fontSize: 22, fontWeight: 800 }}><Sprout size={30} />Rice field</div>
-      <div style={{ position: "absolute", left: 24, top: 62, fontSize: 15, color: "var(--cz-text-muted)" }}>Ready in 2 minutes</div>
-      <div className="cz-progress cz-progress--success" style={{ position: "absolute", left: 24, top: 96, width: 292 }}>
-        <div className="cz-progress__fill" style={{ transform: "translateX(-30%)" }} />
+      <div style={{ position: "absolute", left: 24, top: 62, fontSize: 15, color: "var(--gz-text-muted)" }}>Ready in 2 minutes</div>
+      <div className="gz-progress gz-progress--success" style={{ position: "absolute", left: 24, top: 96, width: 292 }}>
+        <div className="gz-progress__fill" style={{ transform: "translateX(-30%)" }} />
       </div>
       <div style={{ position: "absolute", left: 24, top: 138, display: "flex", gap: 8 }}>
-        <span className="cz-badge cz-badge--primary">Lv 4</span><span className="cz-badge">+14</span><span className="cz-badge cz-badge--info">Rain</span>
+        <span className="gz-badge gz-badge--primary">Lv 4</span><span className="gz-badge">+14</span><span className="gz-badge gz-badge--info">Rain</span>
       </div>
       <div style={{ position: "absolute", left: 24, top: 184, display: "flex", alignItems: "center", gap: 12, fontSize: 16 }}>
-        <span className="cz-switch" data-state="checked" style={{ display: "inline-flex" }}><span className="cz-switch__thumb" style={{ animation: "none" }} /></span>Auto-harvest
+        <span className="gz-switch" data-state="checked" style={{ display: "inline-flex" }}><span className="gz-switch__thumb" style={{ animation: "none" }} /></span>Auto-harvest
       </div>
-      <button className="cz-button cz-button--reward" data-force={press ? "active" : undefined} style={{ position: "absolute", left: 24, top: 232, width: 140, fontFamily: "inherit" }}>Harvest</button>
-      <button className="cz-button cz-button--primary" style={{ position: "absolute", left: 180, top: 232, width: 110, fontFamily: "inherit" }}>Sell</button>
+      <button className="gz-button gz-button--reward" data-force={press ? "active" : undefined} style={{ position: "absolute", left: 24, top: 232, width: 140, fontFamily: "inherit" }}>Harvest</button>
+      <button className="gz-button gz-button--primary" style={{ position: "absolute", left: 180, top: 232, width: 110, fontFamily: "inherit" }}>Sell</button>
     </div>
   );
 }
@@ -157,7 +157,7 @@ function Intro() {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 128 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, scale: logo, rotate: `${(1 - logo) * -14}deg` }}>
           <img src={staticFile("logo.svg")} width={62} height={62} />
-          <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: "-0.02em" }}>cozy <span style={{ color: "var(--cz-primary)", fontWeight: 400 }}>ui</span></div>
+          <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: "-0.02em" }}>goozz <span style={{ color: "var(--gz-primary)", fontWeight: 400 }}>ui</span></div>
         </div>
         <div style={{ display: "flex", gap: 12, marginTop: 26, fontSize: 44, fontWeight: 200, letterSpacing: "-0.02em" }}>
           {words.map((w, i) => {
@@ -168,9 +168,9 @@ function Intro() {
       </AbsoluteFill>
       <DrawScope phases={[{ at: 46 }]} speed={1.1}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 334, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}>
-          <span className="cz-badge cz-badge--reward" style={{ fontSize: 16, padding: "6px 14px" }}>New · Paper</span>
-          <button className="cz-button cz-button--primary cz-button--lg" style={{ fontFamily: "inherit" }}>Get started</button>
-          <button className="cz-button cz-button--outline cz-button--lg" style={{ fontFamily: "inherit" }}>Read the docs</button>
+          <span className="gz-badge gz-badge--reward" style={{ fontSize: 16, padding: "6px 14px" }}>New · Paper</span>
+          <button className="gz-button gz-button--primary gz-button--lg" style={{ fontFamily: "inherit" }}>Get started</button>
+          <button className="gz-button gz-button--outline gz-button--lg" style={{ fontFamily: "inherit" }}>Read the docs</button>
         </div>
       </DrawScope>
     </SceneFade>
@@ -180,16 +180,16 @@ function Intro() {
 /** A small farm card, the same in each of the three columns. */
 function MiniCard() {
   return (
-    <div className="cz-card" style={{ position: "relative", width: 270, height: 206, padding: 0, animation: "none" }}>
+    <div className="gz-card" style={{ position: "relative", width: 270, height: 206, padding: 0, animation: "none" }}>
       <div style={{ position: "absolute", left: 20, top: 16, display: "flex", alignItems: "center", gap: 8, fontSize: 19, fontWeight: 800 }}><Sprout size={24} />Rice field</div>
-      <div style={{ position: "absolute", left: 20, top: 50, fontSize: 13, color: "var(--cz-text-muted)" }}>Ready in 2 minutes</div>
-      <div className="cz-progress cz-progress--success" style={{ position: "absolute", left: 20, top: 78, width: 230 }}>
-        <div className="cz-progress__fill" style={{ transform: "translateX(-30%)" }} />
+      <div style={{ position: "absolute", left: 20, top: 50, fontSize: 13, color: "var(--gz-text-muted)" }}>Ready in 2 minutes</div>
+      <div className="gz-progress gz-progress--success" style={{ position: "absolute", left: 20, top: 78, width: 230 }}>
+        <div className="gz-progress__fill" style={{ transform: "translateX(-30%)" }} />
       </div>
       <div style={{ position: "absolute", left: 20, top: 112, display: "flex", gap: 8 }}>
-        <span className="cz-badge cz-badge--primary">Lv 4</span><span className="cz-badge">+14</span>
+        <span className="gz-badge gz-badge--primary">Lv 4</span><span className="gz-badge">+14</span>
       </div>
-      <button className="cz-button cz-button--reward" style={{ position: "absolute", left: 20, top: 148, width: 130, fontFamily: "inherit" }}>Harvest</button>
+      <button className="gz-button gz-button--reward" style={{ position: "absolute", left: 20, top: 148, width: 130, fontFamily: "inherit" }}>Harvest</button>
     </div>
   );
 }
@@ -217,11 +217,11 @@ function ThreeWays() {
               <MiniCard />
             </DrawScope>
             <div style={{ position: "absolute", left: x, top: 404, width: 270, opacity: lab, translate: `0 ${(1 - lab) * 10}px` }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 20, fontWeight: 800, color: on ? "var(--cz-text)" : "var(--cz-text-muted)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 20, fontWeight: 800, color: on ? "var(--gz-text)" : "var(--gz-text-muted)" }}>
                 <span style={{ display: "inline-grid", placeItems: "center", width: 26, height: 26, borderRadius: 99, border: "2.5px solid currentColor", fontSize: 14 }}>{i + 1}</span>{w.title}
               </div>
               <Scribble f={f - w.at} width={150} />
-              <div style={{ marginTop: 6, fontSize: 14, color: "var(--cz-text-muted)" }}>{w.sub}</div>
+              <div style={{ marginTop: 6, fontSize: 14, color: "var(--gz-text-muted)" }}>{w.sub}</div>
               <div style={{ marginTop: 8, display: "inline-block", padding: "4px 10px", borderRadius: 8, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13, boxShadow: "0 3px 0 #1a1424" }}>{w.code}</div>
             </div>
           </div>
@@ -242,12 +242,12 @@ function Materials() {
       <div style={{ position: "absolute", left: 56, top: 330, padding: "10px 16px", borderRadius: 12, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 17, boxShadow: "0 4px 0 #1a1424" }}>
         &lt;html <span style={{ color: "#9fd3a8" }}>data-material</span>=<span style={{ color: "#E2A93A" }}>"{MATS[k]}"</span>&gt;
       </div>
-      <DrawScope phases={phases} className={k === 1 ? "cz-glass-backdrop" : undefined} style={{ inset: undefined, left: 470, top: 40, width: 440, height: 460, borderRadius: 28 }}>
+      <DrawScope phases={phases} className={k === 1 ? "gz-glass-backdrop" : undefined} style={{ inset: undefined, left: 470, top: 40, width: 440, height: 460, borderRadius: 28 }}>
         <RiceCard x={50} y={70} />
       </DrawScope>
       <DrawScope phases={[{ at: 0, instant: true }]} style={{ inset: undefined, left: 56, top: 236, width: 330, height: 60 }}>
-        <div className="cz-toggle-group" style={{ display: "inline-flex" }}>
-          {MATS.map((m, i) => <span key={m} className="cz-toggle" data-state={k === i ? "on" : "off"} style={{ width: 90, justifyContent: "center", textTransform: "capitalize" }}>{m === "glass" ? "Glass" : m}</span>)}
+        <div className="gz-toggle-group" style={{ display: "inline-flex" }}>
+          {MATS.map((m, i) => <span key={m} className="gz-toggle" data-state={k === i ? "on" : "off"} style={{ width: 90, justifyContent: "center", textTransform: "capitalize" }}>{m === "glass" ? "Glass" : m}</span>)}
         </div>
       </DrawScope>
     </SceneFade>
@@ -266,9 +266,9 @@ function Palettes() {
         <Caption title="Five palettes, re-drawn." sub={<>A new colour is drawn right over the old one. Every pair still passes WCAG AA.</>} y={70} w={500} />
         <DrawScope phases={phases.map((p) => ({ ...p, instant: true }))} style={{ inset: undefined, left: 56, top: 236, width: 260, height: 260 }}>
           {PALETTES.map(([id, label, sw], i) => (
-            <button key={id} className="cz-button cz-button--outline cz-button--sm" data-force={pressed(f, PAL_CLICKS[i - 1] ?? -99) ? "active" : undefined}
-              style={{ position: "absolute", left: 0, top: i * 44, width: 160, justifyContent: "flex-start", fontFamily: "inherit", outline: i === idx ? "3px solid var(--cz-ring)" : undefined, outlineOffset: 3 }}>
-              <span style={{ width: 16, height: 16, borderRadius: 99, background: sw, border: "2px solid var(--cz-outline)" }} />{label}
+            <button key={id} className="gz-button gz-button--outline gz-button--sm" data-force={pressed(f, PAL_CLICKS[i - 1] ?? -99) ? "active" : undefined}
+              style={{ position: "absolute", left: 0, top: i * 44, width: 160, justifyContent: "flex-start", fontFamily: "inherit", outline: i === idx ? "3px solid var(--gz-ring)" : undefined, outlineOffset: 3 }}>
+              <span style={{ width: 16, height: 16, borderRadius: 99, background: sw, border: "2px solid var(--gz-outline)" }} />{label}
             </button>
           ))}
         </DrawScope>
@@ -292,24 +292,24 @@ function Press() {
   const btn = (cls: string, label: string, left: number, width: number, cx: number, at: number) => {
     const p = cursorAt(WAYS, f + P.press);
     const hover = Math.abs(p.x - cx) < width / 2 && Math.abs(p.y - 300) < 26;
-    return <button className={`cz-button cz-button--lg ${cls}`} data-force={pressed(f, at) ? "active" : hover ? "hover" : undefined} style={{ position: "absolute", left, top: 0, width, fontFamily: "inherit" }}>{label}</button>;
+    return <button className={`gz-button gz-button--lg ${cls}`} data-force={pressed(f, at) ? "active" : hover ? "hover" : undefined} style={{ position: "absolute", left, top: 0, width, fontFamily: "inherit" }}>{label}</button>;
   };
   return (
     <SceneFade len={180}>
       <Caption title="Still a toy you can press." sub={<>Hover lifts the sheet, a press squashes it into its wall. Toasts are drawn as they pop in.</>} y={70} w={420} />
       <DrawScope phases={[{ at: 0, instant: true }]} style={{ inset: undefined, left: 56, top: 274, width: 420, height: 90 }}>
-        {btn("cz-button--reward", "Harvest", 0, 140, 128, 30)}
-        {btn("cz-button--primary", "Plant", 158, 110, 252, 74)}
-        {btn("cz-button--outline", "Sell", 286, 100, 358, 118)}
+        {btn("gz-button--reward", "Harvest", 0, 140, 128, 30)}
+        {btn("gz-button--primary", "Plant", 158, 110, 252, 74)}
+        {btn("gz-button--outline", "Sell", 286, 100, 358, 118)}
       </DrawScope>
       <DrawScope phases={[{ at: 0 }]} style={{ inset: undefined, left: 560, top: 60, width: 360, height: 420 }}>
         {shown.map((t, i) => {
           const pop = spring({ frame: f - t.at, fps, config: { damping: 12 } });
           const slot = shown.length - 1 - i;
           return (
-            <div key={t.at} data-draw-at={t.at} className="cz-toast cz-toast--success" style={{ position: "absolute", left: 20, top: 20 + slot * 92, width: 300, display: "flex", gap: 12, alignItems: "center", padding: "12px 16px", animation: "none", opacity: Math.min(1, pop * 1.5), translate: `0 ${(1 - pop) * -16}px` }}>
+            <div key={t.at} data-draw-at={t.at} className="gz-toast gz-toast--success" style={{ position: "absolute", left: 20, top: 20 + slot * 92, width: 300, display: "flex", gap: 12, alignItems: "center", padding: "12px 16px", animation: "none", opacity: Math.min(1, pop * 1.5), translate: `0 ${(1 - pop) * -16}px` }}>
               {t.icon}
-              <div><div style={{ fontSize: 16, fontWeight: 800 }}>{t.title}</div><div style={{ fontSize: 13, color: "var(--cz-text-muted)" }}>{t.desc}</div></div>
+              <div><div style={{ fontSize: 16, fontWeight: 800 }}>{t.title}</div><div style={{ fontSize: 13, color: "var(--gz-text-muted)" }}>{t.desc}</div></div>
             </div>
           );
         })}
@@ -329,17 +329,17 @@ function End() {
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 64 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, scale: a }}>
           <img src={staticFile("logo.svg")} width={74} height={74} />
-          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: "-0.02em" }}>cozy <span style={{ color: "var(--cz-primary)", fontWeight: 400 }}>ui</span></div>
+          <div style={{ fontSize: 60, fontWeight: 800, letterSpacing: "-0.02em" }}>goozz <span style={{ color: "var(--gz-primary)", fontWeight: 400 }}>ui</span></div>
         </div>
         <div style={{ marginTop: 22, opacity: b, translate: `0 ${(1 - b) * 12}px`, padding: "10px 18px", borderRadius: 12, background: "#2A2238", color: "#F3E7C9", fontFamily: "ui-monospace, Menlo, monospace", fontSize: 22, boxShadow: "0 4px 0 #1a1424" }}>
-          <span style={{ color: "#E2A93A" }}>npm</span> i @0xtrou/cozy-ui
+          <span style={{ color: "#E2A93A" }}>npm</span> i @0xtrou/goozz-ui
         </div>
-        <div style={{ marginTop: 16, opacity: c, fontSize: 21 }}>framework.solo.engineer/cozy-ui</div>
-        <div style={{ marginTop: 6, opacity: c, fontSize: 15, color: "var(--cz-text-muted)" }}>Free &amp; MIT · Plastic · Liquid Glass · Paper · 3D, VR &amp; AR</div>
+        <div style={{ marginTop: 16, opacity: c, fontSize: 21 }}>framework.solo.engineer/goozz-ui</div>
+        <div style={{ marginTop: 6, opacity: c, fontSize: 15, color: "var(--gz-text-muted)" }}>Free &amp; MIT · Plastic · Liquid Glass · Paper · 3D, VR &amp; AR</div>
       </AbsoluteFill>
       <DrawScope phases={[{ at: 40 }]}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", justifyContent: "center", gap: 18 }}>
-          <button className="cz-button cz-button--reward cz-button--lg" data-force={pressed(f, 118) ? "active" : undefined} style={{ fontFamily: "inherit" }}>Try Paper on the site</button>
+          <button className="gz-button gz-button--reward gz-button--lg" data-force={pressed(f, 118) ? "active" : undefined} style={{ fontFamily: "inherit" }}>Try Paper on the site</button>
         </div>
       </DrawScope>
     </SceneFade>

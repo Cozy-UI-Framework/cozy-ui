@@ -1,5 +1,5 @@
 // The kit's toast and toaster (toast-state.ts, components/spatial-toaster.tsx) held against the 2D one
-// (src/components/ui/sonner.tsx: an unstyled sonner wearing the .cz-toast skin) and the rule that draws the
+// (src/components/ui/sonner.tsx: an unstyled sonner wearing the .gz-toast skin) and the rule that draws the
 // board: the four faces --tone is set to, the room and the lip of the board, the entrance of the rule, the
 // stacking and the timers sonner keeps (the kit's rule styles only the board itself), and the way a board is
 // let go here, where a swipe has no drag.
@@ -30,25 +30,25 @@ const sonner = existsSync(sonnerPath) ? readFileSync(sonnerPath, "utf8") : null;
 const add = (title, over = {}) => ({ type: "add", id: "t1", title, variant: "default", ...over });
 const awake = (over = {}) => ({ ...TOAST_EMPTY_STACK, toasts: [{ id: "t1", title: "Ripe", description: null, variant: "default", duration: TOAST.lifetime, remaining: TOAST.lifetime, leaving: false, left: 0 }], ...over });
 
-test("the numbers are the ones the 2D toaster and .cz-toast are drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones the 2D toaster and .gz-toast are drawn with, in plastic and under Liquid Glass", () => {
   // The 2D toaster hangs the stack at the top centre, a gap between its boards, in the four skins.
   assert.ok(twoD.includes('position="top-center"'), "the stack hangs at the top centre");
   assert.ok(twoD.includes("gap={10}"), "the boards stand a gap of 10px apart");
-  assert.ok(twoD.includes("toast: \"cz-toast\"") && twoD.includes("success: \"cz-toast--success\""), "the boards wear the kit's classes");
+  assert.ok(twoD.includes("toast: \"gz-toast\"") && twoD.includes("success: \"gz-toast--success\""), "the boards wear the kit's classes");
   // The board: the rule's room, its thick outline, its radius, the satin dome over --tone, and its shadow with the dark lip and the drop.
   plastic.declares(
-    ".cz-toast",
+    ".gz-toast",
     "display: flex",
     "align-items: center",
-    "gap: var(--cz-space-3)",
+    "gap: var(--gz-space-3)",
     "width: min(360px, calc(100vw - 32px))",
-    "padding: var(--cz-space-3) var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "background: var(--cz-shadow-plastic), var(--tone, var(--cz-surface))",
-    "color: var(--cz-text)",
-    "font-size: var(--cz-font-size-sm)",
-    "box-shadow: var(--cz-shadow-rim), inset 0 -4px 0 rgb(0 0 0 / 0.07), 0 6px 0 var(--cz-outline), 0 16px 16px -8px var(--cz-contact)",
+    "padding: var(--gz-space-3) var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "background: var(--gz-shadow-plastic), var(--tone, var(--gz-surface))",
+    "color: var(--gz-text)",
+    "font-size: var(--gz-font-size-sm)",
+    "box-shadow: var(--gz-shadow-rim), inset 0 -4px 0 rgb(0 0 0 / 0.07), 0 6px 0 var(--gz-outline), 0 16px 16px -8px var(--gz-contact)",
   );
   // What the floating layer makes of it: the room round the content, the edges kept free, and the drop.
   assert.deepEqual(
@@ -56,24 +56,24 @@ test("the numbers are the ones the 2D toaster and .cz-toast are drawn with, in p
     [tokens.space["3"], tokens.space["4"], tokens.space["3"], tokens.space["4"]],
   );
   assert.deepEqual([LAYER_RULE.toast.width, LAYER_RULE.toast.margin.top, LAYER_RULE.toast.margin.left], [360, 16, 16]);
-  assert.deepEqual([LAYER_LOOK.toast.finish, LAYER_LOOK.toast.depth, LAYER_LOOK.toast.shade], ["toast", 6, null], "the solid drop is 6px of --cz-outline, and the face keeps the shade to itself");
+  assert.deepEqual([LAYER_LOOK.toast.finish, LAYER_LOOK.toast.depth, LAYER_LOOK.toast.shade], ["toast", 6, null], "the solid drop is 6px of --gz-outline, and the face keeps the shade to itself");
   // The words, the second line and the glyph's box, as the rule sets them.
-  plastic.declares(".cz-toast [data-title]", "font-size: var(--cz-font-size-md)");
-  plastic.declares(".cz-toast [data-description]", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-toast [data-icon]", "width: 32px", "height: 32px");
+  plastic.declares(".gz-toast [data-title]", "font-size: var(--gz-font-size-md)");
+  plastic.declares(".gz-toast [data-description]", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-toast [data-icon]", "width: 32px", "height: 32px");
   assert.deepEqual(resolveTextStyle(tokens, "body"), { size: tokens.font.sizeMd, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight }, "the title is size-md on the toast's own line");
   assert.deepEqual(resolveTextStyle(tokens, "small").size, tokens.font.sizeSm, "the description is size-sm");
   assert.ok(spatial.includes("const ICON_PX = 32;"), "the glyph's box is the rule's 32px");
   // The four faces --tone is set to, and the plain board that sets none.
-  plastic.declares(".cz-toast--success", "--tone: var(--cz-tint-success)");
-  plastic.declares(".cz-toast--warning", "--tone: var(--cz-tint-info)");
-  plastic.declares(".cz-toast--error", "--tone: var(--cz-tint-danger)");
-  assert.ok(spatial.includes('success: "tint-success"') && spatial.includes('info: "tint-info"') && spatial.includes('warning: "tint-info"') && spatial.includes('error: "tint-danger"') && spatial.includes('default: "surface"'), "the kinds are cut from the tints the classes set, the plain board from --cz-surface");
+  plastic.declares(".gz-toast--success", "--tone: var(--gz-tint-success)");
+  plastic.declares(".gz-toast--warning", "--tone: var(--gz-tint-info)");
+  plastic.declares(".gz-toast--error", "--tone: var(--gz-tint-danger)");
+  assert.ok(spatial.includes('success: "tint-success"') && spatial.includes('info: "tint-info"') && spatial.includes('warning: "tint-info"') && spatial.includes('error: "tint-danger"') && spatial.includes('default: "surface"'), "the kinds are cut from the tints the classes set, the plain board from --gz-surface");
   const skin = resolveSpatialSurface({ ...palette, isGlass: false, material: "plastic", scheme: "light", reducedTransparency: false }, "tint-success", "rest");
   assert.equal(skin.face, palette.tintSuccess, "a tint tone is the pale face --tone names, not the status colour itself");
-  assert.equal(skin.fg, palette.text, "and the words stay --cz-text on it");
-  // Under Liquid Glass the board is glass that keeps --tone at --cz-glass-board.
-  glass.declares(".cz-toast", "border-width: 0", "background: var(--cz-glass-sheen), color-mix(in srgb, var(--tone, var(--cz-surface)) var(--cz-glass-board), transparent)");
+  assert.equal(skin.fg, palette.text, "and the words stay --gz-text on it");
+  // Under Liquid Glass the board is glass that keeps --tone at --gz-glass-board.
+  glass.declares(".gz-toast", "border-width: 0", "background: var(--gz-glass-sheen), color-mix(in srgb, var(--tone, var(--gz-surface)) var(--gz-glass-board), transparent)");
   const tinted = resolveSpatialSurface({ ...palette, isGlass: true, material: "glass", scheme: "light", reducedTransparency: false }, "tint-info", "rest");
   assert.equal(tinted.face, palette.tintInfo, "glass keeps the tint itself");
   assert.equal(tinted.fillAlpha, tokens.glass.board, "at the share the glass board keeps");
@@ -101,17 +101,17 @@ test("the boards of the stack stand where sonner stands them, and show themselve
 
 test("the boards come in on the rule's timing, and the layer plays it: the toaster names no animation but the spinner's", () => {
   // 2D squashes only the width (sonner measures a toast as it mounts); the 3D board has no such measure and pops whole.
-  plastic.declares('[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-toast-in var(--cz-motion-slow) var(--cz-motion-ease-out)");
-  const in_ = kitPlays("cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out)");
-  assert.equal(in_.durationMs, tokens.motion.slow, "the toast's entrance is timed on --cz-motion-slow, where a popover's is on --cz-motion-base");
+  plastic.declares('[data-sonner-toast][data-mounted="true"].gz-toast', "animation: gz-toast-in var(--gz-motion-slow) var(--gz-motion-ease-out)");
+  const in_ = kitPlays("gz-pop var(--gz-motion-slow) var(--gz-motion-ease-out)");
+  assert.equal(in_.durationMs, tokens.motion.slow, "the toast's entrance is timed on --gz-motion-slow, where a popover's is on --gz-motion-base");
   assert.equal(resolveSpatialLayerMotion("toast").enter.durationMs, tokens.motion.slow);
   // sonner closes a toast its own way; the kit styles no exit for it, and the layer plays the kit's fade-out.
   assert.equal(resolveSpatialLayerMotion("toast").exit.fill, "forwards");
   // The only animation the component names itself is the loading glyph's, as the 2D SpinnerGlyph spins it.
-  assert.match(glyphs2D, /animation: "cz-spin 0\.9s linear infinite"/, "the 2D glyph spins itself");
-  assert.equal(kitPlays("cz-spin 0.9s linear infinite").durationMs, 900);
-  assert.deepEqual(code(spatial).match(/cz-[a-z-]+/g), ["cz-spin"], "cz-spin 0.9s linear infinite is the one shorthand the toaster names; the entrance is the layer's");
-  assert.ok(code(spatial).includes('useSpatialLoop(kitAnimation("cz-spin 0.9s linear infinite"), undefined, item.variant === "loading")'), "only the loading glyph turns");
+  assert.match(glyphs2D, /animation: "gz-spin 0\.9s linear infinite"/, "the 2D glyph spins itself");
+  assert.equal(kitPlays("gz-spin 0.9s linear infinite").durationMs, 900);
+  assert.deepEqual(code(spatial).match(/gz-[a-z-]+/g), ["gz-spin"], "gz-spin 0.9s linear infinite is the one shorthand the toaster names; the entrance is the layer's");
+  assert.ok(code(spatial).includes('useSpatialLoop(kitAnimation("gz-spin 0.9s linear infinite"), undefined, item.variant === "loading")'), "only the loading glyph turns");
 });
 
 test("a toast is made at the front with its full run, ages only while its timer runs, and closes itself when the run is over", () => {
@@ -185,9 +185,9 @@ test("the board is the floating layer's, hung where the 2D Toaster hangs the sta
     assert.ok(spatial.includes(`${kind}: { glyph: "${glyph}"`), `${kind} is the ${glyph} glyph`);
   }
   assert.ok(spatial.includes('glyph={glyph.glyph} tone={glyph.tone} size={ICON_PX}'), "the glyph is drawn in the rule's 32px box");
-  // The words are SpatialText's, in the rule's type: the title size-md, the second line --cz-text-muted.
+  // The words are SpatialText's, in the rule's type: the title size-md, the second line --gz-text-muted.
   assert.ok(spatial.includes('<SpatialText variant="body"'), "the title is the size-md line");
-  assert.ok(spatial.includes('<SpatialText variant="small" tone="muted"'), "the description is size-sm in --cz-text-muted");
+  assert.ok(spatial.includes('<SpatialText variant="small" tone="muted"'), "the description is size-sm in --gz-text-muted");
   // The one stack the app's toasts share, as sonner keeps one: toast() says a thing, the toaster mounted once says it.
   assert.ok(code(spatial).includes("Object.assign((title: string, options?: SpatialToastOptions) => show(\"default\", title, options)"), "toast() itself, and a kind for each");
   for (const kind of ["success", "info", "warning", "error", "loading"]) {
@@ -204,10 +204,10 @@ test("the board is the floating layer's, hung where the 2D Toaster hangs the sta
   assert.ok(code(spatial).includes("dispatch({ type: \"add\", id, title, description: options?.description, variant, duration: options?.duration })"), "what toast() is given is what the stack is told");
 });
 
-test("a board is laid out on the row the layer really cuts, as wide as .cz-toast is on the view it stands in", () => {
-  // .cz-toast: width min(360px, calc(100vw - 32px)). On a view narrower than its 360px the board is what the view
+test("a board is laid out on the row the layer really cuts, as wide as .gz-toast is on the view it stands in", () => {
+  // .gz-toast: width min(360px, calc(100vw - 32px)). On a view narrower than its 360px the board is what the view
   // has left inside its own margins, and the words wrap in what is left of that.
-  plastic.declares(".cz-toast", "width: min(360px, calc(100vw - 32px))");
+  plastic.declares(".gz-toast", "width: min(360px, calc(100vw - 32px))");
   assert.equal(LAYER_RULE.toast.margin.left + LAYER_RULE.toast.margin.right, 32, "the 32px the rule keeps is the view's two margins of 16px");
   const face = spatial.slice(spatial.indexOf("function Face("), spatial.indexOf("/** One board of the stack"));
   const lay = code(spatial.slice(spatial.indexOf("function layOut("), spatial.indexOf("/** The board a row makes")));
@@ -218,9 +218,9 @@ test("a board is laid out on the row the layer really cuts, as wide as .cz-toast
   assert.ok(face.includes("const frame = useSpatialFrame();"), "the face reads the row the layer gives it");
   assert.ok(face.includes("layOut(frame.width, item, glyph, tokens, measure)"), "and lays its words out on that width");
   assert.ok(!code(face).includes("rule.width"), "never on the rule's own width, which the board does not always have");
-  assert.ok(lay.includes('const wordsX = glyph ? ICON_PX + tokens.space["3"] : 0;'), "the words begin a glyph and the rule's gap in from the row's edge (.cz-toast: display flex, gap var(--cz-space-3))");
+  assert.ok(lay.includes('const wordsX = glyph ? ICON_PX + tokens.space["3"] : 0;'), "the words begin a glyph and the rule's gap in from the row's edge (.gz-toast: display flex, gap var(--gz-space-3))");
   assert.ok(lay.includes("const wordsWidth = Math.max(0, width - wordsX);"), "and have the rest of the row to wrap in");
-  assert.ok(lay.includes("const row = Math.max(glyph ? ICON_PX : 0, title.height + (description?.height ?? 0));"), "the row is the taller of its glyph and its words (.cz-toast: align-items: center)");
+  assert.ok(lay.includes("const row = Math.max(glyph ? ICON_PX : 0, title.height + (description?.height ?? 0));"), "the row is the taller of its glyph and its words (.gz-toast: align-items: center)");
   assert.ok(face.includes("boardHeight(laid.row, spatialBorderPx(\"toast\", colors.isGlass, tokens))"), "the board is the row, the rule's room round it and its border");
   // The face is placed by the row's frame, whole, as every other piece the window holds is: a scroller's frame counts
   // from the top-left corner of what it holds, so a bare surface on it stands on that corner, off the board.

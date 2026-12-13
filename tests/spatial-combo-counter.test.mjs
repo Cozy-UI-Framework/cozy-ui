@@ -1,4 +1,4 @@
-// The combo counter: the rule words of .cz-combo (components.css 400-402) held to the stylesheet; the badge's font as the
+// The combo counter: the rule words of .gz-combo (components.css 400-402) held to the stylesheet; the badge's font as the
 // rule's 1.1em of the root; the default tone by count; the component's wiring. Run:
 // node --import ./tests/resolve-ts.mjs --test tests/spatial-combo-counter.test.mjs
 import { test } from "node:test";
@@ -10,8 +10,8 @@ import { COMBO_BADGE, comboFontScale, comboTone } from "../src/spatial/scoreboar
 const component = readFileSync(new URL("../src/spatial/components/spatial-combo-counter.tsx", import.meta.url), "utf8");
 
 test("the combo is inline-flex, and its badge is 1.1em of the root with the rule's padding and weight", () => {
-  plastic.declares(".cz-combo", "display: inline-flex");
-  plastic.declares(".cz-combo__badge", "font-size: 1.1em", "padding: 0.15em 0.8em", "font-weight: 900");
+  plastic.declares(".gz-combo", "display: inline-flex");
+  plastic.declares(".gz-combo__badge", "font-size: 1.1em", "padding: 0.15em 0.8em", "font-weight: 900");
   assert.equal(COMBO_BADGE.em, 1.1);
 });
 

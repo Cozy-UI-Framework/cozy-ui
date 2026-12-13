@@ -1,4 +1,4 @@
-// The painter of the accordion's trigger strip (.cz-accordion__trigger): what the row's board paints over its
+// The painter of the accordion's trigger strip (.gz-accordion__trigger): what the row's board paints over its
 // own plain face, on the strip the trigger stands on — the satin dome of the rule, the clear fill the glass rule
 // hovers with, and the 2px of sunken surface the open trigger keeps inside its bottom edge. Dependency-free:
 // pnpm test.
@@ -17,9 +17,9 @@ export type StripBox = { x: number; y: number; w: number; h: number };
 
 /**
  * Paints the trigger strip of a row's board: the rule's dome over the plain surface, over
- * `color-mix(in srgb, var(--cz-secondary) 30%, var(--cz-surface))` while hovered — under Liquid Glass the
- * transparent face and `var(--cz-glass-fill)` on a hover instead — and, while the row is open, the
- * `inset 0 -2px 0 var(--cz-surface-sunken)` inside the strip's bottom edge. `rect` is the strip in canvas px.
+ * `color-mix(in srgb, var(--gz-secondary) 30%, var(--gz-surface))` while hovered — under Liquid Glass the
+ * transparent face and `var(--gz-glass-fill)` on a hover instead — and, while the row is open, the
+ * `inset 0 -2px 0 var(--gz-surface-sunken)` inside the strip's bottom edge. `rect` is the strip in canvas px.
  */
 export function paintTriggerStrip(
   ctx: CanvasRenderingContext2D,
@@ -33,7 +33,7 @@ export function paintTriggerStrip(
 ): void {
   if (glass) {
     if (hovered && veil) {
-      // glass.css: .cz-accordion__trigger:hover { background: var(--cz-glass-fill) }
+      // glass.css: .gz-accordion__trigger:hover { background: var(--gz-glass-fill) }
       ctx.fillStyle = colorWithAlpha(veil.tint, veil.alpha);
       ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
     }
@@ -41,9 +41,9 @@ export function paintTriggerStrip(
     paintBackground(ctx, hovered ? ACCORDION_TRIGGER.hover : ACCORDION_TRIGGER.background, read, rect, k);
   }
   if (open) {
-    // .cz-accordion__trigger[data-state="open"]: inset 0 -2px 0 var(--cz-surface-sunken).
+    // .gz-accordion__trigger[data-state="open"]: inset 0 -2px 0 var(--gz-surface-sunken).
     const inset = cssInsetShadows(ACCORDION_TRIGGER.openInset, read);
-    if (!inset) throw new Error(`Cozy Spatial: "${ACCORDION_TRIGGER.openInset}" cannot be read as an inset shadow`);
+    if (!inset) throw new Error(`Goozz Spatial: "${ACCORDION_TRIGGER.openInset}" cannot be read as an inset shadow`);
     paintInsetShadows(ctx, inset, rect, k, 0);
   }
 }

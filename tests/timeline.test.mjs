@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ease, keyframes, lerp, pop, progress, pulse, within } from "../src/lib/timeline.ts";
-import { COZY_PALETTES, cozyColor, cozyColors } from "../src/lib/palette.ts";
+import { GOOZZ_PALETTES, goozzColor, goozzColors } from "../src/lib/palette.ts";
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} ≉ ${b}`);
 
@@ -54,8 +54,8 @@ test("keyframes hold at the ends and blend numbers and tuples between keys", () 
 
 test("palette colours are the tokens.json colours, for every palette", () => {
   const tokens = JSON.parse(readFileSync(new URL("../src/tokens/tokens.json", import.meta.url), "utf8"));
-  assert.deepEqual(COZY_PALETTES, Object.keys(tokens.palettes));
-  for (const name of COZY_PALETTES) assert.deepEqual(cozyColors(name), tokens.palettes[name].colors);
-  assert.equal(cozyColor("primary"), tokens.palettes.village.colors.primary);
-  assert.throws(() => cozyColors("nope"));
+  assert.deepEqual(GOOZZ_PALETTES, Object.keys(tokens.palettes));
+  for (const name of GOOZZ_PALETTES) assert.deepEqual(goozzColors(name), tokens.palettes[name].colors);
+  assert.equal(goozzColor("primary"), tokens.palettes.village.colors.primary);
+  assert.throws(() => goozzColors("nope"));
 });

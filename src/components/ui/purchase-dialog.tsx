@@ -273,30 +273,30 @@ function PurchaseDialog<T = unknown>({
         data-slot="purchase-dialog"
         data-status={status}
         showCloseButton={!busy}
-        className={cn("cz-purchase", className)}
+        className={cn("gz-purchase", className)}
         onInteractOutside={(e) => { if (busy) e.preventDefault(); }}
         onEscapeKeyDown={(e) => { if (busy) e.preventDefault(); }}
       >
-        <div className="cz-purchase__head">
+        <div className="gz-purchase__head">
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription className={cn(!item.description && "cz-sr-only")}>{item.description ?? labels.description}</DialogDescription>
+          <DialogDescription className={cn(!item.description && "gz-sr-only")}>{item.description ?? labels.description}</DialogDescription>
         </div>
 
-        <div className="cz-purchase__live" aria-live="polite" aria-atomic="true">
+        <div className="gz-purchase__live" aria-live="polite" aria-atomic="true">
           {done && (
-            <div className="cz-purchase__success">
-              <span className="cz-purchase__pop" style={rarityStyle(item.rarity, rarities)}><GameIcon icon={item.icon} alt="" /></span>
-              <p className="cz-purchase__success-text">{successText}</p>
+            <div className="gz-purchase__success">
+              <span className="gz-purchase__pop" style={rarityStyle(item.rarity, rarities)}><GameIcon icon={item.icon} alt="" /></span>
+              <p className="gz-purchase__success-text">{successText}</p>
             </div>
           )}
         </div>
 
         {!done && (
           <>
-            <div className="cz-purchase__item" style={rarityStyle(item.rarity, rarities)} data-rarity={item.rarity}>
-              <span className="cz-purchase__icon"><GameIcon icon={item.icon} alt="" /></span>
-              <span className="cz-purchase__info">
-                <span className="cz-purchase__name">{item.name}{units && <span className="cz-purchase__units">{fill(labels.units, { units })}</span>}</span>
+            <div className="gz-purchase__item" style={rarityStyle(item.rarity, rarities)} data-rarity={item.rarity}>
+              <span className="gz-purchase__icon"><GameIcon icon={item.icon} alt="" /></span>
+              <span className="gz-purchase__info">
+                <span className="gz-purchase__name">{item.name}{units && <span className="gz-purchase__units">{fill(labels.units, { units })}</span>}</span>
                 {item.rarity && <RarityBadge rarity={item.rarity} rarities={rarities} />}
               </span>
             </div>
@@ -304,13 +304,13 @@ function PurchaseDialog<T = unknown>({
             {renderDetails?.(item)}
 
             {max > 1 && (
-              <div className="cz-purchase__row" role="group" aria-label={labels.quantity}>
-                <span className="cz-purchase__row-label" aria-hidden>{labels.quantity}</span>
-                <span className="cz-purchase__stepper">
+              <div className="gz-purchase__row" role="group" aria-label={labels.quantity}>
+                <span className="gz-purchase__row-label" aria-hidden>{labels.quantity}</span>
+                <span className="gz-purchase__stepper">
                   <Button variant="outline" size="icon-sm" aria-label={labels.decrease} disabled={busy || quantity <= 1} onClick={(e) => step(-1, e)} {...longPress(-1)}>
                     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
                   </Button>
-                  <output className="cz-purchase__qty" aria-live="polite">{quantity}</output>
+                  <output className="gz-purchase__qty" aria-live="polite">{quantity}</output>
                   <Button variant="outline" size="icon-sm" aria-label={labels.increase} disabled={busy || quantity >= max} onClick={(e) => step(1, e)} {...longPress(1)}>
                     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
                   </Button>
@@ -318,34 +318,34 @@ function PurchaseDialog<T = unknown>({
               </div>
             )}
 
-            <div className="cz-purchase__row cz-purchase__total" data-free={free || undefined}>
-              <span className="cz-purchase__row-label">{labels.total}</span>
-              <span className="cz-purchase__prices">
-                {free ? <span className="cz-purchase__free">{labels.free}</span> : totals.filter((p) => p !== "free").map((p, i) => (
+            <div className="gz-purchase__row gz-purchase__total" data-free={free || undefined}>
+              <span className="gz-purchase__row-label">{labels.total}</span>
+              <span className="gz-purchase__prices">
+                {free ? <span className="gz-purchase__free">{labels.free}</span> : totals.filter((p) => p !== "free").map((p, i) => (
                   <PriceTag key={i} price={p} currencies={currencies} wallet={wallet} size="lg" />
                 ))}
               </span>
             </div>
-            {hasReal && realMoneyNote != null && <p className="cz-purchase__note">{realMoneyNote}</p>}
+            {hasReal && realMoneyNote != null && <p className="gz-purchase__note">{realMoneyNote}</p>}
 
             {wallet && currencyIds.length > 0 && (
-              <ul className="cz-purchase__balances">
+              <ul className="gz-purchase__balances">
                 {currencyIds.map((id) => {
                   const cur = currencies[id] ?? { label: id };
                   const have = wallet[id] ?? 0;
                   const lacking = need[id] - have;
                   return (
-                    <li key={id} className="cz-purchase__balance" data-short={lacking > 0 || undefined}>
-                      <span className="cz-purchase__cur">
-                        <span className="cz-purchase__cur-icon" aria-hidden><GameIcon icon={cur.icon} alt="" /></span>
+                    <li key={id} className="gz-purchase__balance" data-short={lacking > 0 || undefined}>
+                      <span className="gz-purchase__cur">
+                        <span className="gz-purchase__cur-icon" aria-hidden><GameIcon icon={cur.icon} alt="" /></span>
                         {cur.label}
                       </span>
-                      <span className="cz-purchase__amounts">
+                      <span className="gz-purchase__amounts">
                         {labels.balance} <b>{formatAmount(have)}</b>
-                        {lacking <= 0 && <> <span aria-hidden>{"→"}</span><span className="cz-sr-only"> to </span> <b data-after>{formatAmount(have - need[id])}</b></>}
+                        {lacking <= 0 && <> <span aria-hidden>{"→"}</span><span className="gz-sr-only"> to </span> <b data-after>{formatAmount(have - need[id])}</b></>}
                       </span>
                       {lacking > 0 && (
-                        <span className="cz-purchase__need">
+                        <span className="gz-purchase__need">
                           <span role="status">{fill(labels.need, { amount: formatAmount(lacking), currency: cur.label })}</span>
                           {onGetMore && (
                             <Button variant="reward" size="sm" aria-label={`${labels.getMore} ${cur.label}`} onClick={() => onGetMore(id, lacking)}>{labels.getMore}</Button>
@@ -359,12 +359,12 @@ function PurchaseDialog<T = unknown>({
             )}
 
             {status === "error" && (
-              <p className="cz-purchase__error" role="alert">{errorNode ?? labels.error}</p>
+              <p className="gz-purchase__error" role="alert">{errorNode ?? labels.error}</p>
             )}
           </>
         )}
 
-        <div className="cz-purchase__actions">
+        <div className="gz-purchase__actions">
           {done ? (
             <Button variant="success" onClick={() => handleOpenChange(false)}>{labels.close}</Button>
           ) : (
@@ -372,7 +372,7 @@ function PurchaseDialog<T = unknown>({
               <Button variant="outline" disabled={busy} onClick={() => handleOpenChange(false)}>{labels.cancel}</Button>
               <Button variant={free ? "reward" : "success"} loading={busy} disabled={!covered} onClick={confirm}>
                 {confirmLabel}
-                {busy && <span className="cz-sr-only"> {labels.pending}</span>}
+                {busy && <span className="gz-sr-only"> {labels.pending}</span>}
               </Button>
             </>
           )}

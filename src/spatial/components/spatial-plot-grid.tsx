@@ -1,8 +1,8 @@
-// The kit's plot grid with real depth (.cz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D by
+// The kit's plot grid with real depth (.gz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D by
 // src/components/ui/plot-grid.tsx): a sunken tray of tiles, each tile a face in its state's own colour (tilled, planted,
 // growing, ready, withered, locked), a crop standing in it at its growth stage, and a ring of progress on a growing one.
 // A press on a tile is a click; a drag across tiles paints them and reports once on release; a drag from an item bag
-// (the window's cz-item-drag, cz-item-drop and cz-item-dragend, as the 2D grid listens for them) drops the item on the
+// (the window's gz-item-drag, gz-item-drop and gz-item-dragend, as the 2D grid listens for them) drops the item on the
 // tile under the pointer. The arithmetic is plot-grid-state.ts; every plot is a control on the DOM mirror, in a group
 // named as the 2D grid is.
 import * as React from "react";
@@ -11,10 +11,10 @@ import { useThree } from "@react-three/fiber";
 import { cssColorText, withVars } from "../css";
 import { SpatialIcon } from "../icon";
 import { useSpatialControl, useSpatialGroup } from "../input";
-import { prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { paintBackground } from "../gradient";
 import { drawRoundedRect } from "../paint";
@@ -68,14 +68,14 @@ export type SpatialPlotGridProps<T = unknown> = {
   selectedId?: string | null;
   paint?: boolean;
   labels?: Partial<PlotGridLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
   box?: SpatialBox;
 };
 
-const DROP_EVENTS = ["cz-item-drag", "cz-item-drop", "cz-item-dragend"] as const;
+const DROP_EVENTS = ["gz-item-drag", "gz-item-drop", "gz-item-dragend"] as const;
 
 /** The tile's face and wall, as its state draws them (the rule's words, read through the theme). */
 function tileWords(state: PlotState, watered: boolean | undefined): { face: string; wall: string } {
@@ -96,7 +96,7 @@ type TileProps<T> = {
   groupId: string;
   selected: boolean;
   dropOver: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress: (tile: SpatialPlotTile<T>) => void;
   onEnter: (tile: SpatialPlotTile<T>) => void;
   onDown: (tile: SpatialPlotTile<T>) => void;
@@ -105,7 +105,7 @@ type TileProps<T> = {
 
 /** One plot: a control on the mirror, a tile whose face is its state's, and what stands in it. */
 function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, selected, dropOver, material, onPress, onEnter, onDown, register }: TileProps<T>) {
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const controlId = `${groupId}-plot-${tile.id}`;
   const { state: control, pointerHandlers } = useSpatialControl({
@@ -191,7 +191,7 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
 }
 
 /**
- * 3D Cozy plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
+ * 3D plot grid: the 2D farm plots on a tray. Presses act on a plot, a drag paints the plots it crosses, and an
  * item dropped on a plot is handed to onDropItem.
  */
 function SpatialPlotGrid<T = unknown>({
@@ -215,7 +215,7 @@ function SpatialPlotGrid<T = unknown>({
 }: SpatialPlotGridProps<T>) {
   const groupId = id ?? `spatial-plot-grid-${React.useId()}`;
   const L: PlotGridLabels = { ...PLOT_GRID_LABELS, ...labelsProp };
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const growing = tiles.some((t) => t.state === "growing" && t.endsAt != null);
   const reduced = prefersReducedMotion();
   const now = useSpatialNow(500, growing && !reduced);
@@ -349,13 +349,13 @@ function SpatialPlotGrid<T = unknown>({
   React.useEffect(() => {
     const handler = (e: Event) => {
       const { item, x, y } = (e as CustomEvent<{ item: GameItem; x: number; y: number }>).detail;
-      if (e.type === "cz-item-dragend") {
+      if (e.type === "gz-item-dragend") {
         setDropOver(null);
         return;
       }
       const tile = tileAt(x, y);
       const ok = !!tile && !!live.current.onDropItem;
-      if (e.type === "cz-item-drag") {
+      if (e.type === "gz-item-drag") {
         setDropOver(ok && tile ? tile.id : null);
         return;
       }

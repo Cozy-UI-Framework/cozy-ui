@@ -1,24 +1,24 @@
 import * as React from "react";
 import {
-  COZY_SOUND_MATERIALS,
-  COZY_SOUND_PRESET,
-  COZY_THEME_PACK,
+  GOOZZ_SOUND_MATERIALS,
+  GOOZZ_SOUND_PRESET,
+  GOOZZ_THEME_PACK,
   GLASS_SOUND_PRESET,
   PAPER_SOUND_PRESET,
   PLASTIC_SOUND_PRESET,
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
-  renderCozySound,
+  renderGoozzSound,
   soundMaterialFor,
-  type CozySoundCue,
-  type CozySoundMaterial,
-  type CozyThemePack,
+  type GoozzSoundCue,
+  type GoozzSoundMaterial,
+  type GoozzThemePack,
   type SoundCueSource,
   type SoundPreset,
 } from "@/lib/sound-engine";
 
-export type CozySoundContextValue = {
+export type GoozzSoundContextValue = {
   muted: boolean;
   setMuted: (muted: boolean) => void;
   toggleMuted: () => void;
@@ -27,37 +27,37 @@ export type CozySoundContextValue = {
   preset: string;
   setPreset: (preset: string) => void;
   /** Play a cue. Pass the element that made it so the default pack can match its material. */
-  play: (cue: CozySoundCue, target?: Element | null) => boolean;
+  play: (cue: GoozzSoundCue, target?: Element | null) => boolean;
 };
 
-const CozySoundContext = React.createContext<CozySoundContextValue | null>(null);
+const GoozzSoundContext = React.createContext<GoozzSoundContextValue | null>(null);
 
-export type CozySoundProviderProps = {
+export type GoozzSoundProviderProps = {
   muted?: boolean;
   defaultMuted?: boolean;
   onMutedChange?: (muted: boolean) => void;
   volume?: number;
   defaultVolume?: number;
   onVolumeChange?: (volume: number) => void;
-  /** Sound pack: "cozy" (default: each cue follows the material of the piece that made it), "plastic", "glass", "paper", or one added with registerSoundPreset. */
+  /** Sound pack: "goozz" (default: each cue follows the material of the piece that made it), "plastic", "glass", "paper", or one added with registerSoundPreset. */
   preset?: string;
   /** Override individual cues with custom Web Audio synth functions or audio file URLs. */
-  overrides?: Partial<Record<CozySoundCue, SoundCueSource>>;
+  overrides?: Partial<Record<GoozzSoundCue, SoundCueSource>>;
   children: React.ReactNode;
 };
 
-/** Optional Web Audio sound provider for Cozy UI controls and app-triggered outcome cues. */
-function CozySoundProvider({
+/** Optional Web Audio sound provider for Goozz UI controls and app-triggered outcome cues. */
+function GoozzSoundProvider({
   muted: controlledMuted,
   defaultMuted = false,
   onMutedChange,
   volume: controlledVolume,
   defaultVolume = 0.7,
   onVolumeChange,
-  preset: presetProp = "cozy",
+  preset: presetProp = "goozz",
   overrides,
   children,
-}: CozySoundProviderProps) {
+}: GoozzSoundProviderProps) {
   const [innerMuted, setInnerMuted] = React.useState(defaultMuted);
   const [innerVolume, setInnerVolume] = React.useState(defaultVolume);
   const [innerPreset, setInnerPreset] = React.useState(presetProp);
@@ -105,9 +105,9 @@ function CozySoundProvider({
     [controlledVolume, onVolumeChange],
   );
 
-  const play = React.useCallback((cue: CozySoundCue, target?: Element | null) => engineRef.current?.play(cue, target) ?? false, []);
+  const play = React.useCallback((cue: GoozzSoundCue, target?: Element | null) => engineRef.current?.play(cue, target) ?? false, []);
 
-  const value = React.useMemo<CozySoundContextValue>(
+  const value = React.useMemo<GoozzSoundContextValue>(
     () => ({
       muted,
       setMuted,
@@ -121,31 +121,31 @@ function CozySoundProvider({
     [muted, setMuted, toggleMuted, volume, setVolume, preset, play],
   );
 
-  return <CozySoundContext.Provider value={value}>{children}</CozySoundContext.Provider>;
+  return <GoozzSoundContext.Provider value={value}>{children}</GoozzSoundContext.Provider>;
 }
 
-export function useCozySound(): CozySoundContextValue {
-  const ctx = React.useContext(CozySoundContext);
-  if (!ctx) throw new Error("useCozySound must be used inside <CozySoundProvider>");
+export function useGoozzSound(): GoozzSoundContextValue {
+  const ctx = React.useContext(GoozzSoundContext);
+  if (!ctx) throw new Error("useGoozzSound must be used inside <GoozzSoundProvider>");
   return ctx;
 }
 
-export function useOptionalCozySound(): CozySoundContextValue | null {
-  return React.useContext(CozySoundContext);
+export function useOptionalGoozzSound(): GoozzSoundContextValue | null {
+  return React.useContext(GoozzSoundContext);
 }
 
 export {
-  CozySoundProvider,
-  COZY_SOUND_MATERIALS,
-  COZY_SOUND_PRESET,
-  COZY_THEME_PACK,
+  GoozzSoundProvider,
+  GOOZZ_SOUND_MATERIALS,
+  GOOZZ_SOUND_PRESET,
+  GOOZZ_THEME_PACK,
   GLASS_SOUND_PRESET,
   PAPER_SOUND_PRESET,
   PLASTIC_SOUND_PRESET,
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
-  renderCozySound,
+  renderGoozzSound,
   soundMaterialFor,
 };
-export type { CozySoundCue, CozySoundMaterial, CozyThemePack, SoundCueSource, SoundPreset };
+export type { GoozzSoundCue, GoozzSoundMaterial, GoozzThemePack, SoundCueSource, SoundPreset };

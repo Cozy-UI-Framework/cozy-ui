@@ -5,14 +5,14 @@ import { CodeBlock } from "../site/CodeBlock";
 import { Coin } from "@/docs/art";
 
 const utilities = [
-  { cls: "cz-motion-pop", use: "Rewards and toasts appearing" },
-  { cls: "cz-motion-bounce-in", use: "Cards dealt onto the table" },
-  { cls: "cz-motion-rise", use: "Content fading up into place" },
-  { cls: "cz-motion-jelly", use: "Something just got filled or ticked" },
-  { cls: "cz-motion-wiggle", use: "Nudge: “tap me”" },
-  { cls: "cz-motion-shake", use: "Not allowed / wrong input" },
-  { cls: "cz-motion-swing", use: "Hanging tags and signs" },
-  { cls: "cz-motion-float", use: "Idle bubbles over the world (loops)" },
+  { cls: "gz-motion-pop", use: "Rewards and toasts appearing" },
+  { cls: "gz-motion-bounce-in", use: "Cards dealt onto the table" },
+  { cls: "gz-motion-rise", use: "Content fading up into place" },
+  { cls: "gz-motion-jelly", use: "Something just got filled or ticked" },
+  { cls: "gz-motion-wiggle", use: "Nudge: “tap me”" },
+  { cls: "gz-motion-shake", use: "Not allowed / wrong input" },
+  { cls: "gz-motion-swing", use: "Hanging tags and signs" },
+  { cls: "gz-motion-float", use: "Idle bubbles over the world (loops)" },
 ];
 
 const interactions = [
@@ -43,7 +43,7 @@ export function Motion() {
       <p className="doc-p">Add a class to any element. Click a tile to replay it.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {utilities.map((u) => (
-          <button key={u.cls} type="button" onClick={() => replay(u.cls)} className="cz-card cz-card--interactive items-center gap-2 p-4 text-center" style={{ font: "inherit" }}>
+          <button key={u.cls} type="button" onClick={() => replay(u.cls)} className="gz-card gz-card--interactive items-center gap-2 p-4 text-center" style={{ font: "inherit" }}>
             <span className="grid h-20 place-items-center">
               <Coin key={runs[u.cls] ?? 0} className={`h-14 w-14 ${u.cls}`} />
             </span>
@@ -62,7 +62,7 @@ export function Motion() {
       </div>
       <div className="mt-6 flex flex-wrap items-start gap-3">
         <Button>Try a press</Button>
-        <Button variant="reward" className="cz-motion-wiggle" key={runs.w ?? 0} onClick={() => replay("w")}>Wiggle me</Button>
+        <Button variant="reward" className="gz-motion-wiggle" key={runs.w ?? 0} onClick={() => replay("w")}>Wiggle me</Button>
       </div>
 
       <h2 className="doc-h2">Tokens</h2>
@@ -71,13 +71,13 @@ export function Motion() {
           <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
           <tbody>
             {Object.entries(m).map(([k, v]) => (
-              <tr key={k}><td><code>--cz-motion-{k}</code></td><td><code>{v.value}</code></td><td>{"note" in v ? (v as { note: string }).note : ""}</td></tr>
+              <tr key={k}><td><code>--gz-motion-{k}</code></td><td><code>{v.value}</code></td><td>{"note" in v ? (v as { note: string }).note : ""}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
       <p className="doc-p mt-4">Keyframes animate the individual <code className="doc-inline">translate</code>, <code className="doc-inline">scale</code> and <code className="doc-inline">rotate</code> properties, so they never fight the <code className="doc-inline">transform</code> that Radix and sonner use for positioning.</p>
-      <CodeBlock code={`.my-coin-burst {\n  animation: cz-pop var(--cz-motion-slow) var(--cz-motion-ease-out) both;\n}`} />
+      <CodeBlock code={`.my-coin-burst {\n  animation: gz-pop var(--gz-motion-slow) var(--gz-motion-ease-out) both;\n}`} />
     </article>
   );
 }

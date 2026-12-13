@@ -1,10 +1,10 @@
 import * as React from "react";
-import { SpatialGallery, useCozySpatialTheme, type SpatialGalleryEntry } from "@/spatial";
+import { SpatialGallery, useGoozzSpatialTheme, type SpatialGalleryEntry } from "@/spatial";
 import { galleryMeasureOf } from "@/spatial/components/spatial-gallery";
 import { GALLERY, GALLERY_VIEWER, galleryPlain, galleryUnlocked, layoutGalleryViewer } from "@/spatial/gallery-state";
 import { rarityLabel } from "@/spatial/item-info-state";
 import { LAYER_RULE } from "@/spatial/layer-rule";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage, stageDistance } from "@/docs/spatial/stage-fit";
 import { MeasuredBoard, MEASURED_STAND } from "@/docs/spatial/stage-measure";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -54,7 +54,7 @@ const FRAME = fitStage(760, 420, { centre: MEASURED_STAND, distance: CAMERA.dist
  * How tall the viewer's board is for an entry, in design px, as the rules make it: the dialog's border and its
  * padding round the name on the heading line, a grid gap, and the viewer's own rows (gallery-state.ts).
  */
-function viewerBoardHeight(entry: SpatialGalleryEntry, count: string, tokens: ReturnType<typeof useCozySpatialTheme>["tokens"]): number {
+function viewerBoardHeight(entry: SpatialGalleryEntry, count: string, tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"]): number {
   const measure = galleryMeasureOf(tokens, tokens.font.family);
   const dialog = LAYER_RULE.dialog;
   const border = 2 * tokens.border.frame;
@@ -83,7 +83,7 @@ function viewerBoardHeight(entry: SpatialGalleryEntry, count: string, tokens: Re
  * standing anywhere else.
  */
 function OnDesk({ children }: { children: (viewerDistance: number) => React.ReactNode }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   /**
    * How far the viewer stands in front of the camera for its board to be seen whole: the distance at which the
    * tallest board the two collections make, with the dialog rule's margins, fills the stage (stageDistance). At
@@ -131,7 +131,7 @@ export default function SpatialGalleryDemo() {
       target={FRAME.target}
       orbit={FRAME.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The collection of the 2D demo, head and tools and all: the title and the found/total bar filling in
          the reward, the tabs of Crops through Treasure in their tray and the search field — the bag's own
          tools row — over the grid of cards. A card rises 3px under the pointer; the locked ones are the

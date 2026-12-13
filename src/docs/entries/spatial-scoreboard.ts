@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-scoreboard",
   section: "Game kit",
   order: 85,
-  short: "3D Cozy scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
+  short: "3D scoreboard: a compact card with two names and two scores, the scores bumping as they change.",
   card: {
     what: "A score card for a game: two names in capitals and two scores between a separator, each score bumping when it changes.",
     props: "home, away, separator, live",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy scoreboard, the .cz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.",
+    "3D scoreboard, the .gz-scoreboard of the kit: a raised card with two names in capitals (home in primary, away in info) and two scores between a separator, the scores at 1.5em of the root size. Each score swells when it changes, as bumpScale says from its change time. The card is a raised card face, and the texts sit on it at their measured places. A world piece: place it with position, or in a box of a surface.",
   examples: [
     {
       id: "spatial-scoreboard-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -40,8 +40,8 @@ import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@0xtrou/cozy-u
     { name: "id", type: "string", default: "", description: "The name of the piece in the scene." },
   ],
   notes: [
-    "Carried from `.cz-scoreboard`: the names in capitals at 1.1em and the scores at 1.5em of the root size, weight 900, the score block of at least 3.2em with 0.15em between its parts, the row's gap of --cz-space-3, the padding of --cz-space-2 by --cz-space-4, and the border of --cz-border-thick. The bump is bumpScale of each score's own change time.",
-    "The card is the kit's raised card face (`finish=\"card\"`) with the rule's radius (--cz-radius-lg), not the scoreboard rule's own box-shadow stack: the stack's insets and drops are the card's. The face's gradient is the card's.",
+    "Carried from `.gz-scoreboard`: the names in capitals at 1.1em and the scores at 1.5em of the root size, weight 900, the score block of at least 3.2em with 0.15em between its parts, the row's gap of --gz-space-3, the padding of --gz-space-2 by --gz-space-4, and the border of --gz-border-thick. The bump is bumpScale of each score's own change time.",
+    "The card is the kit's raised card face (`finish=\"card\"`) with the rule's radius (--gz-radius-lg), not the scoreboard rule's own box-shadow stack: the stack's insets and drops are the card's. The face's gradient is the card's.",
     "Not carried: the screen-reader line of the 2D (its sr-only text is the mirror's note instead). Names use the kit's accent inks, which keep 4.5:1 contrast on the face, where the 2D uses the colour itself.",
   ],
 };

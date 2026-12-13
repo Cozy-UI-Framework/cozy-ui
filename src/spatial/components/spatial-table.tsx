@@ -1,11 +1,11 @@
-// The kit's plain table (.cz-table__* in components.css, under Liquid Glass in glass.css, drawn in 2D by
-// src/components/ui/table.tsx): a board (.cz-table-wrap) with a head strip 44px tall and the rows a window
-// scrolls — the header sticks where the 2D one sticks, at the top of the scrolling body (.cz-table--data
-// .cz-table__head) — while a SpatialList mounts only the rows the window shows. A column that sorts carries
-// the 2D sort button (.cz-table__sort): pressing it runs the column ascending, descending, then back to its
+// The kit's plain table (.gz-table__* in components.css, under Liquid Glass in glass.css, drawn in 2D by
+// src/components/ui/table.tsx): a board (.gz-table-wrap) with a head strip 44px tall and the rows a window
+// scrolls — the header sticks where the 2D one sticks, at the top of the scrolling body (.gz-table--data
+// .gz-table__head) — while a SpatialList mounts only the rows the window shows. A column that sorts carries
+// the 2D sort button (.gz-table__sort): pressing it runs the column ascending, descending, then back to its
 // own order, its arrow-up swinging about its centre on the rule's own rotate transition. A row is a control
 // when the app opens rows, as the 2D data table's is-clickable rows take their tab stop then: it takes its
-// place on the mirror, and the tints of the rule — the hovered --cz-secondary, the chosen --cz-reward — lie
+// place on the mirror, and the tints of the rule — the hovered --gz-secondary, the chosen --gz-reward — lie
 // over the board. The app gives plain columns and rows: no TanStack Table, no dependency beyond the kit.
 import * as React from "react";
 import { useFrame } from "@react-three/fiber";
@@ -27,21 +27,21 @@ import {
 import { SpatialGlyph } from "../glyph";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialList } from "../list";
-import { SPATIAL_REST, type CozySpatialMaterial, type SpatialAccent, type SpatialPose } from "../material";
+import { SPATIAL_REST, type GoozzSpatialMaterial, type SpatialAccent, type SpatialPose } from "../material";
 import { SpatialPaint } from "../paint-plane";
 import { SPATIAL_SCROLLBAR_PX } from "../scroll-state";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, spatialBorderPx, useSpatialFrame, type SpatialBox } from "../surface";
 import { useSpatialValue } from "../state";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 
 /** How a cell of the kit's table sits (.is-num right-aligns numbers and dates). */
 export type SpatialTableAlign = "start" | "end";
 
 export type SpatialTableColumn = {
-  /** The words of the head cell (.cz-table__head). */
+  /** The words of the head cell (.gz-table__head). */
   title: string;
   /** How wide the column stands, in design px; "fill" shares what is left of the board equally. Default "fill". */
   width?: number | "fill";
@@ -88,11 +88,11 @@ function rowFace(last: boolean, hovered: boolean, selected: boolean, words: { ho
 }
 
 /**
- * The 2D TableSortButton (.cz-table__sort): the head's words and the kit's arrow-up on nothing at all, inside
+ * The 2D TableSortButton (.gz-table__sort): the head's words and the kit's arrow-up on nothing at all, inside
  * its 4px of padding, the button swung out over the head's own padding (margin-left -6px; an is-num head swings
  * it the other way). Hovered, the surface face lies behind it and the words take the table's own ink; pressed,
  * the column's sort cycles. The arrow swings about its centre on the rule's rotate transition
- * (var(--cz-motion-base) var(--cz-motion-ease-bounce)); a column at rest shows no arrow at all.
+ * (var(--gz-motion-base) var(--gz-motion-ease-bounce)); a column at rest shows no arrow at all.
  */
 function SpatialTableSortButton({
   box,
@@ -108,10 +108,10 @@ function SpatialTableSortButton({
   direction?: SortDirection;
   align?: SpatialTableAlign;
   onToggle?: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, read } = useCozySpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const { state, pointerHandlers } = useSpatialControl({
     id: `spatial-table-sort-${React.useId()}`,
@@ -119,7 +119,7 @@ function SpatialTableSortButton({
     label: `Sort by ${title}${direction === "none" ? "" : direction === "asc" ? ", ascending" : ", descending"}`,
     onPress: onToggle,
   });
-  // .cz-table__sort svg: transition rotate var(--cz-motion-base) var(--cz-motion-ease-bounce).
+  // .gz-table__sort svg: transition rotate var(--gz-motion-base) var(--gz-motion-ease-bounce).
   const turn = useSpatialTween(sortGlyphTurn(direction), tokens.motion.base, tokens.motion.easeBounce);
   const pose = React.useRef<SpatialPose>({ ...SPATIAL_REST });
   useFrame(() => {
@@ -129,11 +129,11 @@ function SpatialTableSortButton({
   if (!frame || !box) return null;
   const hovered = state.phase === "hovered";
   const words = measure(title, "tiny");
-  // .cz-table__sort[data-dir="none"] svg { display: none }: a column at rest carries no arrow.
+  // .gz-table__sort[data-dir="none"] svg { display: none }: a column at rest carries no arrow.
   const arrow = direction === "none" ? 0 : TABLE.sortGlyph;
   const width = 2 * TABLE.sortPadX + words.width + (arrow ? TABLE.sortGap + arrow : 0);
   const height = 2 * TABLE.sortPadY + words.height;
-  // .cz-table__sort: margin-left -6px; .cz-table__head.is-num .cz-table__sort: margin-left 0, margin-right -6px.
+  // .gz-table__sort: margin-left -6px; .gz-table__head.is-num .gz-table__sort: margin-left 0, margin-right -6px.
   const pad = tokens.space["3"];
   const at: SpatialBox = {
     x: align === "end" ? box.x + box.width - pad + TABLE.sortPadX - width : box.x + pad - TABLE.sortPadX,
@@ -141,7 +141,7 @@ function SpatialTableSortButton({
     width,
     height,
   };
-  // .cz-table__sort:hover: background var(--cz-surface), the surface face lying behind the words.
+  // .gz-table__sort:hover: background var(--gz-surface), the surface face lying behind the words.
   const paintHover = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       const colour = cssColor(TABLE_PAINT.sortHover, read);
@@ -180,7 +180,7 @@ function SpatialTableSortButton({
 }
 
 /**
- * 3D Cozy table, the .cz-table of the kit with real depth: the board of the rule, the grey sentence-case heads
+ * 3D table, the .gz-table of the kit with real depth: the board of the rule, the grey sentence-case heads
  * on their 2px outline rule, and the rows a window scrolls with the header standing at its top — where the 2D
  * sticky header stands. Rows show one line of the table's small text each; the hover and chosen tints of the
  * rule lie over the board behind them.
@@ -207,9 +207,9 @@ function SpatialTable({
   label: string;
   columns: SpatialTableColumn[];
   rows: SpatialTableRow[];
-  /** The caption of the table (.cz-table__caption, caption-side: bottom). */
+  /** The caption of the table (.gz-table__caption, caption-side: bottom). */
   caption?: string;
-  /** The cells of the footer strip (.cz-table__footer). */
+  /** The cells of the footer strip (.gz-table__footer). */
   footer?: SpatialTableFooterCell[];
   /** The column that sorts and the way it runs; leave it out and the table keeps its own. */
   sort?: SpatialTableSort | null;
@@ -224,7 +224,7 @@ function SpatialTable({
   /** How wide the board stands, in design px. */
   width: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -232,7 +232,7 @@ function SpatialTable({
   const tableId = `spatial-table-${React.useId()}`;
   // The table reads as one set under its name (the 2D <table>'s aria-label), its rows stepping by the list's arrows.
   const grid = useSpatialGroup(tableId, label, "grid");
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const glass = colors.isGlass;
   const border = spatialBorderPx("plain", glass, tokens);
@@ -266,7 +266,7 @@ function SpatialTable({
 
   return (
     <group position={position} rotation={rotation} scale={scale} name={tableId} userData={{ spatialLabel: label }}>
-      {/* .cz-table-wrap: the board on its wall of --cz-surface-wall and the outline band, --cz-depth-lift-sm of it; under Liquid Glass the clear board of the panels, still cut radius-lg. */}
+      {/* .gz-table-wrap: the board on its wall of --gz-surface-wall and the outline band, --gz-depth-lift-sm of it; under Liquid Glass the clear board of the panels, still cut radius-lg. */}
       <SpatialSurface
         size={[width * px(1), boardHeight * px(1)]}
         tone="surface"
@@ -281,7 +281,7 @@ function SpatialTable({
       >
         {/* The grid stands round what the board holds on the mirror: its sort buttons and its rows are read inside it. */}
         <SpatialGroupContext.Provider value={grid}>
-          {/* .cz-table__head: the strip of heads, and the 2px outline rule under it (glass.css takes a quarter of the outline there). */}
+          {/* .gz-table__head: the strip of heads, and the 2px outline rule under it (glass.css takes a quarter of the outline there). */}
           <TableHeads columns={columns} widths={widths} starts={starts} sort={sort} toggleOf={toggleOf} border={border} contentWidth={contentWidth} material={material} />
           {/* The rows: a window that scrolls, the header standing at its top where the 2D sticky header stands,
               and the rows a list that mounts only the ones the window shows. */}
@@ -326,7 +326,7 @@ function SpatialTable({
           </SpatialScroller>
           {footer && <TableFooter cells={footer} widths={widths} starts={starts} cellPad={cellPad} at={{ x: border, y: border + TABLE.headHeight + bodyHeight, width: contentWidth, height: footerLine }} material={material} />}
           {caption && (
-            // .cz-table__caption: the small muted words of the rule, centred under the body.
+            // .gz-table__caption: the small muted words of the rule, centred under the body.
             <SpatialText variant="small" tone="muted" align="center" box={{ x: contentWidth / 2, y: border + TABLE.headHeight + bodyHeight + footerLine + cellPad + captionLine / 2 }}>
               {caption}
             </SpatialText>
@@ -355,13 +355,13 @@ function TableHeads({
   toggleOf: (at: number) => () => void;
   border: number;
   contentWidth: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { colors, read } = useCozySpatialTheme(material);
+  const { colors, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const glass = colors.isGlass;
-  // .cz-table__head: border-bottom 2px solid var(--cz-outline); under Liquid Glass a quarter of it (glass.css).
+  // .gz-table__head: border-bottom 2px solid var(--gz-outline); under Liquid Glass a quarter of it (glass.css).
   const rule = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       const colour = cssColor(glass ? TABLE_GLASS_PAINT.headBorder : TABLE_PAINT.headBorder, read);
@@ -382,16 +382,16 @@ function TableHeads({
         if (column.sortable) {
           return <SpatialTableSortButton key={column.title} box={box} title={column.title} direction={direction} align={column.align} onToggle={toggleOf(at)} material={material} />;
         }
-        // .cz-table__head: the words of a column that does not sort, in --cz-text-muted.
+        // .gz-table__head: the words of a column that does not sort, in --gz-text-muted.
         return <HeadWords key={column.title} box={box} title={column.title} align={column.align} material={material} />;
       })}
     </group>
   );
 }
 
-/** The words of a head that does not sort (.cz-table__head, on its cell's --cz-space-3 of padding). */
-function HeadWords({ box, title, align, material }: { box: SpatialBox; title: string; align?: SpatialTableAlign; material?: CozySpatialMaterial }) {
-  const { tokens } = useCozySpatialTheme(material);
+/** The words of a head that does not sort (.gz-table__head, on its cell's --gz-space-3 of padding). */
+function HeadWords({ box, title, align, material }: { box: SpatialBox; title: string; align?: SpatialTableAlign; material?: GoozzSpatialMaterial }) {
+  const { tokens } = useGoozzSpatialTheme(material);
   const pad = tokens.space["3"];
   return (
     <SpatialText variant="tiny" tone="muted" align={align === "end" ? "right" : "left"} box={align === "end" ? { x: box.x + box.width - pad, y: box.y + TABLE.headHeight / 2 } : { x: box.x + pad, y: box.y + TABLE.headHeight / 2 }}>
@@ -400,7 +400,7 @@ function HeadWords({ box, title, align, material }: { box: SpatialBox; title: st
   );
 }
 
-/** The cells of one row, as its face lays them out: one line of the table's small text each, on the cell's --cz-space-3 of padding, at the right where the column is an .is-num one. */
+/** The cells of one row, as its face lays them out: one line of the table's small text each, on the cell's --gz-space-3 of padding, at the right where the column is an .is-num one. */
 function RowCells({ row, aligns, widths, starts, cellPad, line }: { row: SpatialTableRow; aligns: (SpatialTableAlign | undefined)[]; widths: number[]; starts: number[]; cellPad: number; line: number }) {
   return (
     <>
@@ -438,10 +438,10 @@ function StaticRow({
   line: number;
   last: boolean;
   selected: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px, read } = useCozySpatialTheme(material);
+  const { px, read } = useGoozzSpatialTheme(material);
   const face = React.useMemo(() => rowFace(last, false, selected, { hover: TABLE_PAINT.rowHover, chosen: TABLE_PAINT.rowSelected, border: TABLE_PAINT.rowBorder }), [last, selected]);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
@@ -454,7 +454,7 @@ function StaticRow({
   );
 }
 
-/** A row the app opens (.cz-table--data .is-clickable): a control of the mirror under the row's own words, the cursor of the rule over it, the hovered and chosen tints over the board, and the kit's focus ring inside the row. */
+/** A row the app opens (.gz-table--data .is-clickable): a control of the mirror under the row's own words, the cursor of the rule over it, the hovered and chosen tints over the board, and the kit's focus ring inside the row. */
 function LiveRow({
   box,
   row,
@@ -479,11 +479,11 @@ function LiveRow({
   last: boolean;
   selected: boolean;
   label: string;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress?: () => void;
 }) {
   const frame = useSpatialFrame();
-  const { px, read } = useCozySpatialTheme(material);
+  const { px, read } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({
     id: `spatial-table-row-${React.useId()}`,
     label,
@@ -519,10 +519,10 @@ function LiveRow({
   );
 }
 
-/** .cz-table--data .cz-table__row.is-clickable:focus-visible: outline 3px solid var(--cz-ring), offset -3px in. */
-const RING_WORDS = "var(--cz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
+const RING_WORDS = "var(--gz-ring)";
 
-/** The footer strip (.cz-table__footer): the sunken face with the rule's light line along its top, and its cells. */
+/** The footer strip (.gz-table__footer): the sunken face with the rule's light line along its top, and its cells. */
 function TableFooter({
   cells,
   widths,
@@ -536,10 +536,10 @@ function TableFooter({
   starts: number[];
   cellPad: number;
   at: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px, read } = useCozySpatialTheme(material);
+  const { px, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
@@ -549,7 +549,7 @@ function TableFooter({
         ctx.fillStyle = cssColorString(face);
         ctx.fillRect(0, 0, at.width * k, at.height * k);
       }
-      // .cz-table__footer: box-shadow inset 0 2px 0 var(--cz-outline), the light line along its top edge.
+      // .gz-table__footer: box-shadow inset 0 2px 0 var(--gz-outline), the light line along its top edge.
       if (light) {
         ctx.fillStyle = cssColorString(light);
         ctx.fillRect(0, 0, at.width * k, TABLE.rowBorder * k);

@@ -1,4 +1,4 @@
-// Shapes for Cozy Spatial faces, in metres: everything a surface extrudes starts here. These need three, so
+// Shapes for Goozz Spatial faces, in metres: everything a surface extrudes starts here. These need three, so
 // they live apart from the canvas paths of the same outlines (geometry.ts), which the tests load without
 // node_modules.
 import * as THREE from "three";

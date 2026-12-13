@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialDataTable, type SpatialDataTableColumn } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { plots, type Plot } from "./data-table-plots";
 import { DT, dataTableLines } from "@/spatial/data-table-state";
@@ -19,7 +19,7 @@ export const columns: SpatialDataTableColumn<Plot>[] = [
 ];
 
 /** The table in design px: 720 wide, and as tall as the rule makes it once rows are chosen — its toolbar, its board
- * with the 260px body and the 48px bar of the bulk actions, and its pager (dataTableLines: the numbers of .cz-dt). */
+ * with the 260px body and the 48px bar of the bulk actions, and its pager (dataTableLines: the numbers of .gz-dt). */
 const LINES = dataTableLines(SPATIAL_TOKEN_DEFAULTS, { border: SPATIAL_TOKEN_DEFAULTS.border.thick, selectBar: DT.selectBarHeight, headHeight: TABLE.headHeight, bodyHeight: 260 });
 export const BOARD = { width: 720, height: LINES.height };
 
@@ -34,7 +34,7 @@ export default function SpatialDataTableDemo() {
       target={stage.target}
       orbit={stage.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDataTable<Plot>
         label="Plots"
         width={720}

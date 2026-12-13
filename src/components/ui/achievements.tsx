@@ -71,8 +71,8 @@ const fmtDate = (ms: number) => new Date(ms).toLocaleDateString(undefined, { yea
 
 function Medal({ a, mystery }: { a: Achievement<any>; mystery: boolean }) {
   return (
-    <span className="cz-ach__medal" aria-hidden>
-      {mystery ? <span className="cz-ach__q">?</span> : a.icon != null ? <GameIcon icon={a.icon} alt="" /> : <span className="cz-ach__q">{a.name.charAt(0).toUpperCase()}</span>}
+    <span className="gz-ach__medal" aria-hidden>
+      {mystery ? <span className="gz-ach__q">?</span> : a.icon != null ? <GameIcon icon={a.icon} alt="" /> : <span className="gz-ach__q">{a.name.charAt(0).toUpperCase()}</span>}
     </span>
   );
 }
@@ -125,16 +125,16 @@ function Achievements<T = unknown>({
     const open = isUnlocked(a);
     const mystery = !!a.hidden && !open;
     return (
-      <div className="cz-ach__detail-body" key={a.id} style={rarityStyle(a.rarity, rarities)} data-unlocked={open || undefined}>
+      <div className="gz-ach__detail-body" key={a.id} style={rarityStyle(a.rarity, rarities)} data-unlocked={open || undefined}>
         <Medal a={a} mystery={mystery} />
-        <div className="cz-ach__detail-text">
-          <div className="cz-ach__detail-head">
+        <div className="gz-ach__detail-text">
+          <div className="gz-ach__detail-head">
             <strong>{mystery ? L.hiddenName : a.name}</strong>
             {!mystery && <RarityBadge rarity={a.rarity} rarities={rarities} />}
-            {a.points != null && <span className="cz-ach__pts">{fill(L.pts, { points: a.points })}</span>}
+            {a.points != null && <span className="gz-ach__pts">{fill(L.pts, { points: a.points })}</span>}
           </div>
           <p>{mystery ? L.hiddenDescription : a.description}</p>
-          <p className="cz-ach__when">
+          <p className="gz-ach__when">
             {open ? fill(L.unlockedOn, { date: fmtDate(a.unlockedAt!) }) : L.locked}
             {!open && a.progress && !mystery && <> · {fill(L.progress, { current: Math.min(a.progress.current, a.progress.target), target: a.progress.target })}</>}
           </p>
@@ -144,14 +144,14 @@ function Achievements<T = unknown>({
   };
 
   return (
-    <div data-slot="achievements" className={cn("cz-ach", className)} {...props}>
+    <div data-slot="achievements" className={cn("gz-ach", className)} {...props}>
       {!hideHeader && (
-        <div className="cz-ach__header">
-          <div className="cz-ach__stats">
-            <strong className="cz-ach__count">{fill(L.unlocked, { unlocked: unlocked.length, total: achievements.length })}</strong>
-            {totalPoints > 0 && <span className="cz-ach__score">{fill(L.points, { points })}</span>}
+        <div className="gz-ach__header">
+          <div className="gz-ach__stats">
+            <strong className="gz-ach__count">{fill(L.unlocked, { unlocked: unlocked.length, total: achievements.length })}</strong>
+            {totalPoints > 0 && <span className="gz-ach__score">{fill(L.points, { points })}</span>}
             <span
-              className="cz-ach__meter"
+              className="gz-ach__meter"
               role="progressbar"
               aria-label={fill(L.unlocked, { unlocked: unlocked.length, total: achievements.length })}
               aria-valuemin={0}
@@ -165,7 +165,7 @@ function Achievements<T = unknown>({
             type="single"
             value={filter}
             aria-label={L.filter}
-            className="cz-ach__filter"
+            className="gz-ach__filter"
             onValueChange={(v) => {
               if (!v) return;
               if (filterProp === undefined) setFilterState(v as typeof filter);
@@ -179,7 +179,7 @@ function Achievements<T = unknown>({
         </div>
       )}
       {shown.length ? (
-        <ul className="cz-ach__grid" aria-label={L.grid}>
+        <ul className="gz-ach__grid" aria-label={L.grid}>
           {shown.map((a) => {
             const open = isUnlocked(a);
             const mystery = !!a.hidden && !open;
@@ -190,7 +190,7 @@ function Achievements<T = unknown>({
               <li key={a.id}>
                 <button
                   type="button"
-                  className="cz-ach__badge"
+                  className="gz-ach__badge"
                   data-state={open ? "unlocked" : "locked"}
                   data-mystery={mystery || undefined}
                   data-selected={selected?.id === a.id || undefined}
@@ -200,9 +200,9 @@ function Achievements<T = unknown>({
                   onClick={() => pick(a)}
                 >
                   <Medal a={a} mystery={mystery} />
-                  <span className="cz-ach__name">{name}</span>
+                  <span className="gz-ach__name">{name}</span>
                   {!open && a.progress && !mystery && (
-                    <span className="cz-ach__prog" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
+                    <span className="gz-ach__prog" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
                   )}
                 </button>
               </li>
@@ -210,10 +210,10 @@ function Achievements<T = unknown>({
           })}
         </ul>
       ) : (
-        <p className="cz-ach__empty">{L.empty}</p>
+        <p className="gz-ach__empty">{L.empty}</p>
       )}
-      <div className="cz-ach__detail" data-empty={!selected || undefined} aria-live="polite">
-        {selected ? detail(selected) : <p className="cz-ach__hint">{L.hint}</p>}
+      <div className="gz-ach__detail" data-empty={!selected || undefined} aria-live="polite">
+        {selected ? detail(selected) : <p className="gz-ach__hint">{L.hint}</p>}
       </div>
     </div>
   );
@@ -241,15 +241,15 @@ function achievementToast(achievement: Achievement<any>, labels?: Partial<Achiev
     id: options.id ?? `achievement-${achievement.id}`,
     duration: options.duration ?? 6000,
     position: options.position,
-    className: "cz-toast--achievement",
+    className: "gz-toast--achievement",
     description: (
-      <span className="cz-ach-toast">
-        <span className="cz-ach-toast__kicker">{L.unlocked}{achievement.points ? ` · ${fill(L.points, { points: achievement.points })}` : ""}</span>
+      <span className="gz-ach-toast">
+        <span className="gz-ach-toast__kicker">{L.unlocked}{achievement.points ? ` · ${fill(L.points, { points: achievement.points })}` : ""}</span>
         <span>{achievement.description}</span>
       </span>
     ),
     icon: (
-      <span className="cz-ach-toast__medal" style={rarityStyle(achievement.rarity)} aria-hidden>
+      <span className="gz-ach-toast__medal" style={rarityStyle(achievement.rarity)} aria-hidden>
         {achievement.icon != null ? <GameIcon icon={achievement.icon} alt="" /> : <span>{achievement.name.charAt(0).toUpperCase()}</span>}
       </span>
     ),

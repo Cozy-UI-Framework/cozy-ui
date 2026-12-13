@@ -22,7 +22,7 @@ export const doc: ComponentDoc = {
     { name: "labels", type: "Partial<GameMenuLabels>", default: "English", description: "settings, back, cancel, sure, menu." },
   ],
   notes: [
-    "Built on Cozy Dialog, Slider, Switch, Select, Tabs and Toggle Group, so every control keeps its keyboard support.",
+    "Built on Goozz Dialog, Slider, Switch, Select, Tabs and Toggle Group, so every control keeps its keyboard support.",
     "Focus goes to the first button on open, to Cancel in a confirm step and to Back in settings; the menu always reopens on the main view.",
     "The settings item is not reported to `onAction`: it only switches the view. Every other item is.",
     "Sections appear in the order of first use in `settings`.",

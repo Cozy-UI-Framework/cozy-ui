@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialShop, type SpatialShopItem } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain } from "@/docs/art";
 import { Lantern, Teapot } from "@/docs/art/game";
@@ -21,7 +21,7 @@ export default function SpatialShopDemo() {
   const [status, setStatus] = React.useState("Choose a tab, then buy something");
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialShop
         id="demo-shop"
         title="Village shop"

@@ -1,16 +1,16 @@
-// The skill charge of a game moment (.cz-charge in components.css, drawn in 2D by src/components/ui/skill-charge.tsx):
+// The skill charge of a game moment (.gz-charge in components.css, drawn in 2D by src/components/ui/skill-charge.tsx):
 // a full-panel special move. An iris opens over a radial wash, with speed lines; a portrait, the move's name and a
 // power bar fill to 100% while the panel shakes harder as it nears full. The motion is chargeState and shakeOffset
 // (moment-state.ts). One wash plane, the speed lines and the stage on a moment layer; used alone it stands its own.
 import * as React from "react";
 import * as THREE from "three";
 import { chargeState, shakeOffset } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useInSpatialMomentLayer, useSpatialMoment, useSpatialMomentFrame, SpatialMomentLayer } from "../moment";
 import { SpatialPaint } from "../paint-plane";
 import { SPATIAL_PLANE_GAP } from "../surface";
 import { useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { CHARGE_BAR_PX, CHARGE_LAYOUT, CHARGE_LINE_TONE, CHARGE_WASH, chargeIrisRadius, chargeShakePx } from "../charge-state";
 import { paintChargeWash } from "../charge-paint";
 import { SpatialBadge } from "./spatial-badge";
@@ -38,7 +38,7 @@ export type SpatialSkillChargeProps = {
   /** Multiplies the size unit u. Default 1. */
   scale?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
 };
@@ -47,7 +47,7 @@ type Motion = ReturnType<typeof chargeState>;
 
 function ChargePiece({ s, t, at, name, portrait, label = "POWER", scale = 1, reduced, material, id }: Omit<SpatialSkillChargeProps, "from" | "to" | "until" | "nameAt" | "at"> & { s: Motion; t: number; at: number; reduced: boolean }) {
   const frame = useSpatialMomentFrame();
-  const { read, px, tokens } = useCozySpatialTheme(material);
+  const { read, px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const u = frame.u * scale;
   const unit = frame.unit;

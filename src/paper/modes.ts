@@ -15,7 +15,7 @@ export function detectFeatures(env: FeatureEnv = {}): PaperFeatures {
   return { draw, sweep, land };
 }
 
-/** The kit's own motion speed: --cz-motion-base (220ms by default). 0 switches the drawing off; 2 doubles its length. */
+/** The kit's own motion speed: --gz-motion-base (220ms by default). 0 switches the drawing off; 2 doubles its length. */
 export function kitMotionScale(raw: string): number {
   const v = raw.trim();
   if (!v) return 1;

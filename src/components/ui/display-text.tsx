@@ -3,15 +3,15 @@ import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const displayTextVariants = cva("cz-display", {
+const displayTextVariants = cva("gz-display", {
   variants: {
-    size: { md: "cz-display--md", lg: "cz-display--lg", xl: "cz-display--xl", hero: "cz-display--hero" },
+    size: { md: "gz-display--md", lg: "gz-display--lg", xl: "gz-display--xl", hero: "gz-display--hero" },
     tone: {
       surface: "",
-      reward: "cz-display--reward",
-      primary: "cz-display--primary",
-      success: "cz-display--success",
-      info: "cz-display--info",
+      reward: "gz-display--reward",
+      primary: "gz-display--primary",
+      success: "gz-display--success",
+      info: "gz-display--info",
     },
   },
   defaultVariants: { size: "lg", tone: "surface" },

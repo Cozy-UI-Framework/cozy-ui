@@ -1,4 +1,4 @@
-// The arithmetic of the kit's time-series chart (.cz-chart in components.css, drawn in 2D by
+// The arithmetic of the kit's time-series chart (.gz-chart in components.css, drawn in 2D by
 // src/components/ui/time-series-chart.tsx): the y range the series and the thresholds set, where a time and a
 // value land in the 560 x 200 viewBox of the 2D plot, the d strings of a line and its area, where a pointer or
 // a key puts the scrubber, and the rows the legend wraps into. Dependency-free: pnpm test.
@@ -28,7 +28,7 @@ export function chartToneOf(tone: ChartSeriesTone | undefined, index: number): C
   return tone ?? CHART_TONE_ROUND[((index % CHART_TONE_ROUND.length) + CHART_TONE_ROUND.length) % CHART_TONE_ROUND.length];
 }
 
-/** A threshold draws with the chart's reward, as its warning tone reads (--cz-chart__tone--warning). */
+/** A threshold draws with the chart's reward, as its warning tone reads (--gz-chart__tone--warning). */
 export function chartThresholdToneOf(tone: ChartThresholdTone | undefined): ChartSeriesTone {
   return tone === "danger" ? "danger" : tone === "info" ? "info" : tone === "success" ? "success" : "reward";
 }
@@ -164,7 +164,7 @@ export function reduceChartScrub(hover: number | null, event: ChartScrubEvent): 
 }
 
 /**
- * The rows the legend wraps into, as .cz-chart__head and .cz-chart__legend lay them out: while there are titles
+ * The rows the legend wraps into, as .gz-chart__head and .gz-chart__legend lay them out: while there are titles
  * beside it, the legend stands at the right edge of the head (justify-content: space-between) as long as all of
  * it fits in the room that is left, and below the titles, as wide as the whole head and starting at the left,
  * when it does not; its pills wrap greedily, 6px apart, 6px between their rows. `x` runs from the left edge of

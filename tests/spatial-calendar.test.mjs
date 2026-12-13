@@ -1,5 +1,5 @@
 // The kit's calendar (calendar-state.ts, calendar-paint.ts, components/spatial-calendar.tsx) held against the
-// 2D one (src/components/ui/calendar.tsx) and the rules that draw it (.cz-calendar and its days, in
+// 2D one (src/components/ui/calendar.tsx) and the rules that draw it (.gz-calendar and its days, in
 // components.css and glass.css): the lengths the board and its days are cut by, the month grid, the choice of
 // a day in single and range modes, the states one day stands in, the keyboard step of the 2D grid, and the
 // jelly a chosen day plays. Run: pnpm test
@@ -38,42 +38,42 @@ const day = (text) => {
 };
 
 test("the lengths the board and its days are cut by are the ones the rules write, in plastic and under Liquid Glass", () => {
-  // .cz-calendar: --cz-space-4 of padding, --cz-space-3 between the head and the grid; the head keeps
-  // --cz-space-2 between the two nav buttons and the title.
-  plastic.declares(".cz-calendar", "gap: var(--cz-space-3)", "padding: var(--cz-space-4)");
-  plastic.declares(".cz-calendar__head", "gap: var(--cz-space-2)");
+  // .gz-calendar: --gz-space-4 of padding, --gz-space-3 between the head and the grid; the head keeps
+  // --gz-space-2 between the two nav buttons and the title.
+  plastic.declares(".gz-calendar", "gap: var(--gz-space-3)", "padding: var(--gz-space-4)");
+  plastic.declares(".gz-calendar__head", "gap: var(--gz-space-2)");
   assert.equal(cssPx(CALENDAR_PADDING, theme), tokens.space["4"]);
   assert.equal(cssPx(CALENDAR_HEAD_GAP, theme), tokens.space["3"]);
   assert.equal(cssPx(CALENDAR_HEAD_ITEM_GAP, theme), tokens.space["2"]);
   // The grid: 4px between its rows, seven columns of 40px, a header row 28px tall, cells 44px tall.
-  plastic.declares(".cz-calendar__grid", "gap: 4px");
-  plastic.declares(".cz-calendar__row", "grid-template-columns: repeat(7, 40px)");
-  plastic.declares(".cz-calendar__weekday", "height: 28px");
-  plastic.declares(".cz-calendar__cell", "height: 44px");
+  plastic.declares(".gz-calendar__grid", "gap: 4px");
+  plastic.declares(".gz-calendar__row", "grid-template-columns: repeat(7, 40px)");
+  plastic.declares(".gz-calendar__weekday", "height: 28px");
+  plastic.declares(".gz-calendar__cell", "height: 44px");
   assert.equal(cssPx(CALENDAR.gridGap, theme), 4);
   assert.equal(cssPx(CALENDAR.column, theme), 40);
   assert.equal(cssPx(CALENDAR.weekdayHeight, theme), 28);
   assert.equal(cssPx(CALENDAR.cellHeight, theme), tokens.size.touch);
-  // The nav buttons: a --cz-size-control-sm square, a 16px chevron, 3px kept below for the drop it stands on
+  // The nav buttons: a --gz-size-control-sm square, a 16px chevron, 3px kept below for the drop it stands on
   // (glass.css stands it flush: margin-bottom 0).
-  plastic.declares(".cz-calendar__nav", "width: 36px", "height: 36px", "margin-bottom: 3px");
-  plastic.declares(".cz-calendar__nav svg", "width: 16px", "height: 16px");
-  glass.declares(".cz-calendar__nav", "margin-bottom: 0");
+  plastic.declares(".gz-calendar__nav", "width: 36px", "height: 36px", "margin-bottom: 3px");
+  plastic.declares(".gz-calendar__nav svg", "width: 16px", "height: 16px");
+  glass.declares(".gz-calendar__nav", "margin-bottom: 0");
   assert.equal(cssPx(CALENDAR.navSize, theme), tokens.size.controlSm);
   assert.equal(cssPx(CALENDAR.navMargin, theme), 3);
   assert.equal(cssPx(CALENDAR.navGlyph, theme), 16);
-  // The days: a --cz-size-control-sm square on a 10px radius (a number the kit has no token for: the rule's own).
-  plastic.declares(".cz-calendar__day", "width: 36px", "height: 36px", "border-radius: 10px", "font-size: var(--cz-font-size-sm)", "font-variant-numeric: tabular-nums");
+  // The days: a --gz-size-control-sm square on a 10px radius (a number the kit has no token for: the rule's own).
+  plastic.declares(".gz-calendar__day", "width: 36px", "height: 36px", "border-radius: 10px", "font-size: var(--gz-font-size-sm)", "font-variant-numeric: tabular-nums");
   assert.equal(cssPx(CALENDAR.daySize, theme), tokens.size.controlSm);
   assert.equal(cssPx(CALENDAR.dayRadius, theme), 10);
-  // The cells of a range round their ends by --cz-radius-md.
-  plastic.declares(".cz-calendar__cell[data-range-start]", "border-radius: 12px 0 0 12px");
-  plastic.declares(".cz-calendar__cell[data-range-end]", "border-radius: 0 12px 12px 0");
+  // The cells of a range round their ends by --gz-radius-md.
+  plastic.declares(".gz-calendar__cell[data-range-start]", "border-radius: 12px 0 0 12px");
+  plastic.declares(".gz-calendar__cell[data-range-end]", "border-radius: 0 12px 12px 0");
   assert.equal(cssPx(CALENDAR.cellRadius, theme), tokens.radius.md);
-  // The dot of a marked day: 6px, 3px up from the bottom edge, in --cz-success on a 1.5px ring of the face it
-  // sits on; chosen, the ring is --cz-reward.
-  plastic.declares(".cz-calendar__day[data-marked]::after", "width: 6px", "height: 6px", "bottom: 3px", "background: var(--cz-success)", "box-shadow: 0 0 0 1.5px var(--cz-surface)");
-  plastic.declares(".cz-calendar__day[data-selected][data-marked]::after", "box-shadow: 0 0 0 1.5px var(--cz-reward)");
+  // The dot of a marked day: 6px, 3px up from the bottom edge, in --gz-success on a 1.5px ring of the face it
+  // sits on; chosen, the ring is --gz-reward.
+  plastic.declares(".gz-calendar__day[data-marked]::after", "width: 6px", "height: 6px", "bottom: 3px", "background: var(--gz-success)", "box-shadow: 0 0 0 1.5px var(--gz-surface)");
+  plastic.declares(".gz-calendar__day[data-selected][data-marked]::after", "box-shadow: 0 0 0 1.5px var(--gz-reward)");
   assert.equal(cssPx(CALENDAR.markDot, theme), 6);
   assert.equal(cssPx(CALENDAR.markBottom, theme), 3);
   assert.equal(cssPx(CALENDAR.markRing, theme), 1.5);
@@ -83,70 +83,70 @@ test("the lengths the board and its days are cut by are the ones the rules write
 });
 
 test("the board paints itself from the rule's own words, read whole", () => {
-  // .cz-calendar in plastic: the surface gradient, the light along its top edge, and the drops of a block
+  // .gz-calendar in plastic: the surface gradient, the light along its top edge, and the drops of a block
   // standing on its wall inside a thick outline band.
   plastic.declares(
-    ".cz-calendar",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "background: linear-gradient(180deg, var(--cz-surface-top) 0%, var(--cz-surface) 40%, var(--cz-surface-bottom) 100%)",
-    "box-shadow: inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent), 0 var(--cz-depth-lift) 0 var(--cz-surface-wall), 0 var(--cz-depth-lift) 0 var(--cz-border-thick) var(--cz-outline)",
+    ".gz-calendar",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "background: linear-gradient(180deg, var(--gz-surface-top) 0%, var(--gz-surface) 40%, var(--gz-surface-bottom) 100%)",
+    "box-shadow: inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent), 0 var(--gz-depth-lift) 0 var(--gz-surface-wall), 0 var(--gz-depth-lift) 0 var(--gz-border-thick) var(--gz-outline)",
   );
-  assert.equal(CALENDAR_BOARD.background, plastic.declaration(".cz-calendar", "background"));
+  assert.equal(CALENDAR_BOARD.background, plastic.declaration(".gz-calendar", "background"));
   assert.equal(
-    `${CALENDAR_BOARD.topLight}, 0 var(--cz-depth-lift) 0 var(--cz-surface-wall), 0 var(--cz-depth-lift) 0 var(--cz-border-thick) var(--cz-outline)`,
-    plastic.declaration(".cz-calendar", "box-shadow"),
+    `${CALENDAR_BOARD.topLight}, 0 var(--gz-depth-lift) 0 var(--gz-surface-wall), 0 var(--gz-depth-lift) 0 var(--gz-border-thick) var(--gz-outline)`,
+    plastic.declaration(".gz-calendar", "box-shadow"),
   );
   // Under Liquid Glass the board is a clear slab of the surface, and no plastic gradient is painted over it.
   glass.declares(
-    ".cz-calendar",
+    ".gz-calendar",
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--tone, var(--cz-surface)) var(--cz-glass-board), transparent)",
-    "box-shadow: var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--tone, var(--gz-surface)) var(--gz-glass-board), transparent)",
+    "box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
   );
   // The states of a day: the hover lifts it 2px on a 3px drop, active sinks it a press and squashes it, and a
   // chosen day stands lifted too, on its own wall.
   plastic.declares(
-    ".cz-calendar__day:hover:not(:disabled)",
-    "border-color: var(--cz-outline)",
-    "background: var(--cz-shadow-plastic), var(--cz-surface-top)",
-    "box-shadow: var(--cz-shadow-rim), 0 3px 0 var(--cz-outline)",
+    ".gz-calendar__day:hover:not(:disabled)",
+    "border-color: var(--gz-outline)",
+    "background: var(--gz-shadow-plastic), var(--gz-surface-top)",
+    "box-shadow: var(--gz-shadow-rim), 0 3px 0 var(--gz-outline)",
     "translate: 0 -2px",
   );
-  plastic.declares(".cz-calendar__day:active:not(:disabled)", "translate: 0 1px", "scale: 1.04 0.94", "box-shadow: var(--cz-shadow-well)", "transition-duration: var(--cz-motion-instant)");
+  plastic.declares(".gz-calendar__day:active:not(:disabled)", "translate: 0 1px", "scale: 1.04 0.94", "box-shadow: var(--gz-shadow-well)", "transition-duration: var(--gz-motion-instant)");
   plastic.declares(
-    ".cz-calendar__day[data-selected]",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "background: var(--cz-shadow-plastic), var(--cz-reward)",
-    "color: var(--cz-reward-text)",
-    "box-shadow: var(--cz-shadow-rim), var(--cz-shadow-bevel), 0 3px 0 var(--cz-reward-wall), 0 3px 0 var(--cz-border-thin) var(--cz-outline)",
+    ".gz-calendar__day[data-selected]",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "background: var(--gz-shadow-plastic), var(--gz-reward)",
+    "color: var(--gz-reward-text)",
+    "box-shadow: var(--gz-shadow-rim), var(--gz-shadow-bevel), 0 3px 0 var(--gz-reward-wall), 0 3px 0 var(--gz-border-thin) var(--gz-outline)",
     "translate: 0 -2px",
   );
-  plastic.declares(".cz-calendar__day[data-today]", "border-color: var(--cz-outline)", "box-shadow: inset 0 0 0 2px var(--cz-surface-top)");
-  plastic.declares(".cz-calendar__day[data-outside]", "color: color-mix(in srgb, var(--cz-text-muted) 70%, transparent)");
-  plastic.declares(".cz-calendar__day:disabled", "color: color-mix(in srgb, var(--cz-text-muted) 55%, transparent)", "text-decoration: line-through");
+  plastic.declares(".gz-calendar__day[data-today]", "border-color: var(--gz-outline)", "box-shadow: inset 0 0 0 2px var(--gz-surface-top)");
+  plastic.declares(".gz-calendar__day[data-outside]", "color: color-mix(in srgb, var(--gz-text-muted) 70%, transparent)");
+  plastic.declares(".gz-calendar__day:disabled", "color: color-mix(in srgb, var(--gz-text-muted) 55%, transparent)", "text-decoration: line-through");
   assert.equal(CALENDAR.dayHoverRise, 2);
   assert.deepEqual(CALENDAR.dayPressScale, { x: 1.04, y: 0.94 });
   // The drops and the well are the rule's own words, read through the theme: the hovered day stands 3px on its
   // outline, and active wears the well where the rim stood.
-  const drop = plastic.declaration(".cz-calendar__day:hover:not(:disabled)", "box-shadow").split(", ")[1];
+  const drop = plastic.declaration(".gz-calendar__day:hover:not(:disabled)", "box-shadow").split(", ")[1];
   assert.equal(drop, CALENDAR.dayDrop);
-  assert.equal(CALENDAR.dayWell, plastic.declaration(".cz-calendar__day:active:not(:disabled)", "box-shadow"));
-  // The cells of a range: --cz-reward at 28% in plastic, 22% under Liquid Glass.
-  plastic.declares(".cz-calendar__cell[data-in-range]", "background: color-mix(in srgb, var(--cz-reward) 28%, transparent)");
-  glass.declares(".cz-calendar__cell[data-in-range]", "background: color-mix(in srgb, var(--cz-reward) 22%, transparent)");
-  assert.equal(CALENDAR.cellInRange, plastic.declaration(".cz-calendar__cell[data-in-range]", "background"));
+  assert.equal(CALENDAR.dayWell, plastic.declaration(".gz-calendar__day:active:not(:disabled)", "box-shadow"));
+  // The cells of a range: --gz-reward at 28% in plastic, 22% under Liquid Glass.
+  plastic.declares(".gz-calendar__cell[data-in-range]", "background: color-mix(in srgb, var(--gz-reward) 28%, transparent)");
+  glass.declares(".gz-calendar__cell[data-in-range]", "background: color-mix(in srgb, var(--gz-reward) 22%, transparent)");
+  assert.equal(CALENDAR.cellInRange, plastic.declaration(".gz-calendar__cell[data-in-range]", "background"));
   // Under Liquid Glass a day hovers as a clear pill, a chosen one is a clear drop of reward at 62% with a soft
   // shadow under it, and today keeps only a half-washed border.
-  glass.declares(".cz-calendar__day:hover:not(:disabled)", "border-radius: var(--cz-radius-full)", "background: var(--cz-glass-fill-hover)", "box-shadow: var(--cz-glass-rim)", "translate: 0 0");
+  glass.declares(".gz-calendar__day:hover:not(:disabled)", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill-hover)", "box-shadow: var(--gz-glass-rim)", "translate: 0 0");
   glass.declares(
-    ".cz-calendar__day[data-selected]",
+    ".gz-calendar__day[data-selected]",
     "border-width: 0",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-reward) 62%, transparent)",
-    "box-shadow: var(--cz-glass-rim), 0 4px 10px -3px color-mix(in srgb, var(--cz-reward) 60%, transparent)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-reward) 62%, transparent)",
+    "box-shadow: var(--gz-glass-rim), 0 4px 10px -3px color-mix(in srgb, var(--gz-reward) 60%, transparent)",
   );
-  glass.declares(".cz-calendar__day[data-today]", "border-color: color-mix(in srgb, var(--cz-outline) 45%, transparent)", "box-shadow: none");
+  glass.declares(".gz-calendar__day[data-today]", "border-color: color-mix(in srgb, var(--gz-outline) 45%, transparent)", "box-shadow: none");
   assert.equal(CALENDAR.dayGlassSelectedAlpha, 0.62);
   assert.ok(cssColor(CALENDAR.dayGlassTodayBorder, theme), "today's glass border reads through the theme");
   // The 2D grid answers the keys its own way; the map is written once, in the state module.
@@ -270,8 +270,8 @@ test("the keyboard step is the 2D grid's own map", () => {
 });
 
 test("a chosen day is carried by the rule's own jelly, whichever material the kit is drawn in", () => {
-  plastic.declares(".cz-calendar__day[data-selected]", "animation: cz-jelly 420ms var(--cz-motion-ease-out)");
-  assert.equal(CALENDAR_ANIMATION.select, plastic.declaration(".cz-calendar__day[data-selected]", "animation"));
+  plastic.declares(".gz-calendar__day[data-selected]", "animation: gz-jelly 420ms var(--gz-motion-ease-out)");
+  assert.equal(CALENDAR_ANIMATION.select, plastic.declaration(".gz-calendar__day[data-selected]", "animation"));
   for (const material of ["plastic", "glass"]) {
     const jelly = kitPlays(CALENDAR_ANIMATION.select, { material });
     assert.equal(jelly.durationMs, 420);
@@ -332,7 +332,7 @@ test("the board and its days stand where the 2D rules lay them out", () => {
   assert.ok(look.includes("paintPressedFace"), "held, the tile wears the well");
   // The dot of a marked day rides on the face of the tile, whatever state it stands in.
   assert.ok(spatial.includes("look.paint?.(ctx, k);") && spatial.includes("if (marked) paintMark(ctx, k);"), "the mark paints with the face");
-  // The ink of a chosen tile is the one its rule writes: --cz-reward-text, from the surface's own ink.
+  // The ink of a chosen tile is the one its rule writes: --gz-reward-text, from the surface's own ink.
   assert.ok(spatial.includes('tone={disabled || flags.outside ? "muted" : "auto"}'), "the day's number is the ink of its face, muted where the rule mutes it");
   // The band of a range rounds its cells where the rule does, and a chosen tile is carried by the jelly.
   assert.ok(spatial.includes("flags.rangeEnd ? [0, 1, 1, 0] : flags.rangeStart ? [1, 0, 0, 1]"), "the cells round where an end stands, the end after the start");
@@ -341,8 +341,8 @@ test("the board and its days stand where the 2D rules lay them out", () => {
   // disabled controls keep (state.ts), read here from its own words.
   assert.equal(CALENDAR.outsideAlpha, 0.7);
   assert.ok(source("../src/spatial/state.ts").includes("control: 0.55"), "the disabled share is the kit's own");
-  plastic.declares(".cz-calendar__day[data-outside]", "color: color-mix(in srgb, var(--cz-text-muted) 70%, transparent)");
-  plastic.declares(".cz-calendar__day:disabled", "color: color-mix(in srgb, var(--cz-text-muted) 55%, transparent)");
+  plastic.declares(".gz-calendar__day[data-outside]", "color: color-mix(in srgb, var(--gz-text-muted) 70%, transparent)");
+  plastic.declares(".gz-calendar__day:disabled", "color: color-mix(in srgb, var(--gz-text-muted) 55%, transparent)");
 });
 
 test("the days speak to the mirror as the 2D grid does, as far as the mirror carries them", () => {
@@ -375,16 +375,16 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   const spatial = source("../src/spatial/components/spatial-calendar.tsx");
   const style = source("../src/spatial/text-style.ts");
 
-  // The title: --cz-font-size-md, every word capitalised, the month and year the locale names. The kit's
+  // The title: --gz-font-size-md, every word capitalised, the month and year the locale names. The kit's
   // label variant is exactly that size, and the board capitalises the words itself.
-  plastic.declares(".cz-calendar__title", "font-size: var(--cz-font-size-md)", "text-transform: capitalize");
+  plastic.declares(".gz-calendar__title", "font-size: var(--gz-font-size-md)", "text-transform: capitalize");
   assert.ok(spatial.includes("const title = capitalized(fmtMonth.format(shown));"), "the title is the month and year, capitalised");
   assert.ok(spatial.includes('<SpatialText variant="label" align="center"'), "the title is set at the kit's size-md variant");
-  assert.ok(style.includes("case \"label\":\n      return { size: f.sizeMd,"), "the label variant is --cz-font-size-md");
-  assert.ok(twoD.includes('<div id={titleId} className="cz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>'), "the 2D title is the same words, announced live");
-  // The title sits between the two navs, centred on the line the head keeps for them: --cz-space-2 between,
-  // a --cz-size-control-sm square either end, and the 3px the drop stands on below it.
-  plastic.declares(".cz-calendar__head", "align-items: center", "justify-content: space-between");
+  assert.ok(style.includes("case \"label\":\n      return { size: f.sizeMd,"), "the label variant is --gz-font-size-md");
+  assert.ok(twoD.includes('<div id={titleId} className="gz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>'), "the 2D title is the same words, announced live");
+  // The title sits between the two navs, centred on the line the head keeps for them: --gz-space-2 between,
+  // a --gz-size-control-sm square either end, and the 3px the drop stands on below it.
+  plastic.declares(".gz-calendar__head", "align-items: center", "justify-content: space-between");
   assert.ok(spatial.includes("const headHeight = navSize + navMargin;"), "the head is as tall as a nav and its drop room");
   assert.ok(spatial.includes('box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}'), "the title is centred between the navs");
   assert.ok(spatial.includes('box={{ x: 0, y: padding, width: navSize, height: navSize }}') && spatial.includes('box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }}'), "a nav at each end of the head");
@@ -393,24 +393,24 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   // while hovered, the well and 3px down while held; under Liquid Glass a clear pill of the hover fill on the
   // rule's own soft shadow, no border. Neither state writes a filter, so the button neither brightens nor swells.
   plastic.declares(
-    ".cz-calendar__nav",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-sm)",
-    "box-shadow: var(--cz-shadow-rim), 0 3px 0 var(--cz-outline)",
+    ".gz-calendar__nav",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-sm)",
+    "box-shadow: var(--gz-shadow-rim), 0 3px 0 var(--gz-outline)",
   );
-  plastic.declares(".cz-calendar__nav:hover", "translate: 0 -1px", "box-shadow: var(--cz-shadow-rim), 0 4px 0 var(--cz-outline)");
-  plastic.declares(".cz-calendar__nav:active", "translate: 0 3px", "box-shadow: var(--cz-shadow-well), 0 0 0 var(--cz-outline)");
+  plastic.declares(".gz-calendar__nav:hover", "translate: 0 -1px", "box-shadow: var(--gz-shadow-rim), 0 4px 0 var(--gz-outline)");
+  plastic.declares(".gz-calendar__nav:active", "translate: 0 3px", "box-shadow: var(--gz-shadow-well), 0 0 0 var(--gz-outline)");
   glass.declares(
-    ".cz-calendar__nav",
+    ".gz-calendar__nav",
     "border-width: 0",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-glass-sheen), var(--cz-glass-fill-hover)",
-    "box-shadow: var(--cz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-glass-sheen), var(--gz-glass-fill-hover)",
+    "box-shadow: var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
     "margin-bottom: 0",
   );
   assert.equal(CALENDAR.navHoverRise, 1);
   assert.equal(CALENDAR.navPressSink, 3);
-  assert.equal(CALENDAR.navGlassShadow, glass.declaration(".cz-calendar__nav", "box-shadow").split(", ")[1]);
+  assert.equal(CALENDAR.navGlassShadow, glass.declaration(".gz-calendar__nav", "box-shadow").split(", ")[1]);
   assert.ok(spatial.includes("finish={glass ? \"plain\" : pressed ? \"well\" : \"plastic\"}"), "the dome over the face, in its well while held");
   assert.ok(spatial.includes("relief={glass ? \"raised\" : pressed ? \"flat\" : \"raised\"}"), "held, the button stands flush, as translate 0 3px is");
   assert.ok(spatial.includes("depth={glass || pressed ? undefined : hovered ? hoverDrop.y + CALENDAR.navHoverRise : restDrop.y}"), "it stands 3px on its outline, 4px and a rise while hovered");
@@ -431,7 +431,7 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
 
   // The row of weekdays: the first two letters of the short name, capitalised, muted at size-sm, over the
   // month's first week — the long name said to assistive technology by the 2D one.
-  plastic.declares(".cz-calendar__weekday", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)", "text-transform: capitalize");
+  plastic.declares(".gz-calendar__weekday", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)", "text-transform: capitalize");
   assert.ok(spatial.includes("{capitalized(fmtWeekday.format(d).slice(0, 2))}"), "the first two letters of the short name, capitalised");
   assert.ok(twoD.includes("{fmtWeekday.format(d).slice(0, 2)}"), "as the 2D header shows it");
   assert.ok(spatial.includes('variant="small" tone="muted"'), "muted at size-sm");

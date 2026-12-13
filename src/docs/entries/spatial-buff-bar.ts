@@ -6,17 +6,17 @@ export const doc: ComponentDoc = {
   file: "spatial-buff-bar",
   section: "Game kit",
   order: 33,
-  short: "3D Cozy buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
+  short: "3D buff bar: round chips for the effects on the player, each with its icon, a countdown ring, the time left, a count, and a tag that opens when the pointer rests on it.",
   card: {
     what: "The kit's buff bar in depth: round chips on a 3px drop with a ring that runs down, a time pill, a count and a tag.",
     props: "buffs, onExpire, onSelect, max, size, orientation, sort, emptyText, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy buff bar, the .cz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.",
+    "3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.",
   examples: [{ id: "spatial-buff-bar-demo", description: "Four effects run down: one blinks near its end and wears off. Rest the pointer on a chip for its tag, press one, add a tea break, refresh all, and fold the bar after two chips." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

@@ -1,5 +1,5 @@
 <!--
-Thanks for helping Cozy UI! Fill in every section that applies and delete the ones that don't
+Thanks for helping Goozz UI! Fill in every section that applies and delete the ones that don't
 (a bug fix can delete "Feature details", a feature can delete "Bug details").
 The PR check reads this description: it needs a summary, at least one ticked type,
 the details for each ticked type, and the required checklist items ticked.
@@ -57,4 +57,4 @@ PR title: Conventional Commits, e.g. "fix(slider): thumb jumps on touch" or "fea
 - [ ] Checked at 390 px and 1280 px, in a light palette and in Lantern (dark)
 - [ ] Keyboard and screen reader work; motion stops under `prefers-reduced-motion`
 - [ ] `registry.json` and the docs (`src/docs/content.ts`, examples) are updated, if a component changed
-- [ ] Styles use only `--cz-*` variables and `cz-*` classes; animations use `translate` / `scale` / `rotate`
+- [ ] Styles use only `--gz-*` variables and `gz-*` classes; animations use `translate` / `scale` / `rotate`

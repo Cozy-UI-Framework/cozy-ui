@@ -1,4 +1,4 @@
-# Handoff: Cozy Spatial on `feat/enhancement`
+# Handoff: Goozz Spatial on `feat/enhancement`
 
 A note for whoever picks this branch up. It belongs to this branch: delete it, with `.claude/work/`, when the branch
 is merged. Rewritten 2026-12-12 (evening) after the cloud session that finished the previous note's list and took the
@@ -6,12 +6,12 @@ kit to parity. Everything below was read from the tree, the tests or the browser
 
 ## Where it stands
 
-- **Draft PR #38** (`feat/enhancement` → `main`): https://github.com/Cozy-UI-Framework/cozy-ui/pull/38. It replaces
+- **Draft PR #38** (`feat/enhancement` → `main`): https://github.com/goozz-ui/goozz-ui/pull/38. It replaces
   draft #37, whose content (`.claude/settings.json` turning on the `conviction-workflow` plugin, the WebXR emulator plan
   in `.claude/work/xr-emulator/`) was merged into this branch. Nothing is merged into `main`; the owner merges.
 - **72 spatial twins**, every docs page of `COMPONENT_SECTIONS` and `GAME_SECTIONS` in `src/docs/content.ts` (card is
   `SpatialPanel` with `interactive`, toast is `SpatialToaster`). New in this session: the 19 Game kit pieces, the nine
-  Moments pages, display-text and cozy-frame (section "Motion & video"), the interactive card, and the game map's view,
+  Moments pages, display-text and goozz-frame (section "Motion & video"), the interactive card, and the game map's view,
   zoom, wheel, drag pan, locate, search, legend, marker actions and cluster zoom.
 - The recipe is still `src/spatial/PLAYBOOK.md`. The plans, reviews and decisions of this session are in
   `.claude/work/feat-enhancement-handoff/` and `.claude/work/spatial-kit-parity/` (each `conviction.md` has the
@@ -30,14 +30,14 @@ kit to parity. Everything below was read from the tree, the tests or the browser
    without end on the map; a place without a second line blanked the page.
 2. **`__dbgScenes`: never pushed.** `git grep -nI "DBG\|__dbg"` matches only this note's history and `.claude/work`.
 3. **Gates:** `pnpm build` (it was failing: `workers/site-stats/catalogue.json` lacked the spatial pages; regenerated),
-   `packages/cozy-ui-mcp/data.json` committed, `pnpm contrast`, `pnpm typecheck`, `pnpm test`, the suite with no
+   `packages/goozz-ui-mcp/data.json` committed, `pnpm contrast`, `pnpm typecheck`, `pnpm test`, the suite with no
    `node_modules`. See "Verified" for the last numbers.
 4. **PR A: opened as draft #38**, body per `scripts/check-pr.mjs`, screenshots in `.github/readme/spatial-mirror-*.jpg`.
    The body asks the owner to name the test pins changed on his behalf and the workflow-fixer commits that were kept:
    this session could not identify them from the history.
 5. **Cleanup on the owner's Mac: not reachable from a cloud session.** Still to do by the owner: the dev servers on
-   ports 4183 and 4184, `/private/tmp/cozy-ui-wt-spatial-components` and `/private/tmp/cozy-ui-wt-look`, the scratch
-   folders (`.tmp/cozy-ui-qa-shots/`, `/tmp/cozy-ui-mut/`, `/tmp/cozy-ui-commit-group.sh`), and the in-app browser tab.
+   ports 4183 and 4184, `/private/tmp/goozz-ui-wt-spatial-components` and `/private/tmp/goozz-ui-wt-look`, the scratch
+   folders (`.tmp/goozz-ui-qa-shots/`, `/tmp/goozz-ui-mut/`, `/tmp/goozz-ui-commit-group.sh`), and the in-app browser tab.
 6. **The twins of the rest of the kit: done** (above), in four parallel streams, then one review and one fix pass.
 
 ## Mirror gaps of the previous note: closed

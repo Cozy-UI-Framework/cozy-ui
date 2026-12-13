@@ -40,7 +40,7 @@ function DropdownMenuSearch({ className, placeholder = "Search…", emptyText = 
   const wrap = React.useRef<HTMLDivElement>(null);
   const [empty, setEmpty] = React.useState(false);
   React.useLayoutEffect(() => {
-    const menu = wrap.current?.closest(".cz-menu");
+    const menu = wrap.current?.closest(".gz-menu");
     setEmpty(!!ctx?.query.trim() && !menu?.querySelector('[role^="menuitem"]'));
   });
   // Radix focuses the menu when it opens; take focus right after so people can type at once.
@@ -51,7 +51,7 @@ function DropdownMenuSearch({ className, placeholder = "Search…", emptyText = 
   if (!ctx) return null;
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown" || e.key === "Enter") {
-      const first = wrap.current?.closest(".cz-menu")?.querySelector<HTMLElement>('[role^="menuitem"]:not([data-disabled])');
+      const first = wrap.current?.closest(".gz-menu")?.querySelector<HTMLElement>('[role^="menuitem"]:not([data-disabled])');
       if (first) {
         e.preventDefault();
         if (e.key === "Enter") first.click();
@@ -63,8 +63,8 @@ function DropdownMenuSearch({ className, placeholder = "Search…", emptyText = 
     e.stopPropagation(); // keep letters out of the menu's typeahead
   };
   return (
-    <div ref={wrap} className="cz-menu__search-wrap">
-      <label className="cz-menu__search">
+    <div ref={wrap} className="gz-menu__search-wrap">
+      <label className="gz-menu__search">
         <SearchGlyph aria-hidden />
         <input
           ref={ctx.inputRef}
@@ -73,14 +73,14 @@ function DropdownMenuSearch({ className, placeholder = "Search…", emptyText = 
           spellCheck={false}
           placeholder={placeholder}
           aria-label={props["aria-label"] ?? placeholder}
-          className={cn("cz-menu__search-input", className)}
+          className={cn("gz-menu__search-input", className)}
           value={ctx.query}
           onChange={(e) => ctx.setQuery(e.target.value)}
           onKeyDown={onKeyDown}
           {...props}
         />
       </label>
-      {empty && <div className="cz-menu__empty" role="status">{emptyText}</div>}
+      {empty && <div className="gz-menu__empty" role="status">{emptyText}</div>}
     </div>
   );
 }
@@ -107,7 +107,7 @@ function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.Comp
         <DropdownMenuPrimitive.Content
           data-slot="dropdown-menu-content"
           sideOffset={sideOffset}
-          className={cn("cz-menu", className)}
+          className={cn("gz-menu", className)}
           {...props}
         />
       </MenuSearchContext.Provider>
@@ -126,7 +126,7 @@ function DropdownMenuItem({
   return (
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      className={cn("cz-menu__item", variant === "destructive" && "cz-menu__item--danger", className)}
+      className={cn("gz-menu__item", variant === "destructive" && "gz-menu__item--danger", className)}
       {...props}
     />
   );
@@ -134,8 +134,8 @@ function DropdownMenuItem({
 function DropdownMenuCheckboxItem({ className, children, keywords, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem> & Searchable) {
   if (!useMenuMatch(children, props.textValue, keywords)) return null;
   return (
-    <DropdownMenuPrimitive.CheckboxItem data-slot="dropdown-menu-checkbox-item" className={cn("cz-menu__item", className)} {...props}>
-      <span className="cz-menu__indicator">
+    <DropdownMenuPrimitive.CheckboxItem data-slot="dropdown-menu-checkbox-item" className={cn("gz-menu__item", className)} {...props}>
+      <span className="gz-menu__indicator">
         <DropdownMenuPrimitive.ItemIndicator><CheckGlyph /></DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -145,10 +145,10 @@ function DropdownMenuCheckboxItem({ className, children, keywords, ...props }: R
 function DropdownMenuRadioItem({ className, children, keywords, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & Searchable) {
   if (!useMenuMatch(children, props.textValue, keywords)) return null;
   return (
-    <DropdownMenuPrimitive.RadioItem data-slot="dropdown-menu-radio-item" className={cn("cz-menu__item", className)} {...props}>
-      <span className="cz-menu__indicator">
+    <DropdownMenuPrimitive.RadioItem data-slot="dropdown-menu-radio-item" className={cn("gz-menu__item", className)} {...props}>
+      <span className="gz-menu__indicator">
         <DropdownMenuPrimitive.ItemIndicator>
-          <span className="block size-3 rounded-full border-2 border-[var(--cz-outline)] bg-[var(--cz-success-bright)]" />
+          <span className="block size-3 rounded-full border-2 border-[var(--gz-outline)] bg-[var(--gz-success-bright)]" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -157,14 +157,14 @@ function DropdownMenuRadioItem({ className, children, keywords, ...props }: Reac
 }
 function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
   if (useSearching()) return null;
-  return <DropdownMenuPrimitive.Label data-slot="dropdown-menu-label" className={cn("cz-menu__label", className)} {...props} />;
+  return <DropdownMenuPrimitive.Label data-slot="dropdown-menu-label" className={cn("gz-menu__label", className)} {...props} />;
 }
 function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
   if (useSearching()) return null;
-  return <DropdownMenuPrimitive.Separator data-slot="dropdown-menu-separator" className={cn("cz-menu__separator", className)} {...props} />;
+  return <DropdownMenuPrimitive.Separator data-slot="dropdown-menu-separator" className={cn("gz-menu__separator", className)} {...props} />;
 }
 function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="dropdown-menu-shortcut" className={cn("cz-menu__shortcut", className)} {...props} />;
+  return <span data-slot="dropdown-menu-shortcut" className={cn("gz-menu__shortcut", className)} {...props} />;
 }
 
 export {

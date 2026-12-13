@@ -1,4 +1,4 @@
-// The kit's growth timer (growth-timer-state.ts) held against its rules (.cz-timer* in components.css, glass.css), the 2D
+// The kit's growth timer (growth-timer-state.ts) held against its rules (.gz-timer* in components.css, glass.css), the 2D
 // component (src/components/ui/growth-timer.tsx) and its clock text (game-time.ts, the copy of formatDuration). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -15,31 +15,31 @@ const timer = source("../src/components/ui/growth-timer.tsx");
 const component = source("../src/spatial/components/spatial-growth-timer.tsx");
 
 test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-timer", "--ring: 72px", "gap: 6px");
-  plastic.declares('.cz-timer[data-size="sm"]', "--ring: 56px");
-  plastic.declares('.cz-timer[data-size="lg"]', "--ring: 104px");
-  plastic.declares(".cz-timer__time", "font-weight: 800", "line-height: 1.1");
-  plastic.declares(".cz-timer__label", "font-size: var(--cz-font-size-sm)", "font-weight: 800");
-  plastic.declares(".cz-timer__ring circle", "stroke-width: 5");
-  plastic.declares(".cz-timer__track", "stroke: color-mix(in srgb, var(--cz-text) 14%, transparent)");
-  plastic.declares(".cz-timer__arc", "stroke: var(--cz-success)", "stroke-linecap: round");
-  plastic.declares(".cz-timer[data-done] .cz-timer__arc", "stroke: var(--cz-reward)");
-  plastic.declares(".cz-timer[data-paused] .cz-timer__arc", "stroke-dasharray: 4 3.2");
-  plastic.declares(".cz-timer__bar", "height: 14px", "border-radius: var(--cz-radius-full)");
-  plastic.declares('.cz-timer[data-size="sm"] .cz-timer__bar', "height: 10px");
-  plastic.declares('.cz-timer[data-size="lg"] .cz-timer__bar', "height: 20px");
-  plastic.declares('.cz-timer[data-variant="chip"]', "min-height: 36px", "padding: 3px 10px 3px 8px", "gap: 8px");
-  plastic.declares('.cz-timer[data-variant="chip"][data-size="sm"]', "min-height: 30px");
-  plastic.declares('.cz-timer[data-variant="chip"][data-size="lg"]', "min-height: 44px");
-  plastic.declares(".cz-timer__icon", "width: 22px", "height: 22px");
-  glass.declares(".cz-timer__fill", "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-success) var(--cz-glass-tint), transparent)");
+  plastic.declares(".gz-timer", "--ring: 72px", "gap: 6px");
+  plastic.declares('.gz-timer[data-size="sm"]', "--ring: 56px");
+  plastic.declares('.gz-timer[data-size="lg"]', "--ring: 104px");
+  plastic.declares(".gz-timer__time", "font-weight: 800", "line-height: 1.1");
+  plastic.declares(".gz-timer__label", "font-size: var(--gz-font-size-sm)", "font-weight: 800");
+  plastic.declares(".gz-timer__ring circle", "stroke-width: 5");
+  plastic.declares(".gz-timer__track", "stroke: color-mix(in srgb, var(--gz-text) 14%, transparent)");
+  plastic.declares(".gz-timer__arc", "stroke: var(--gz-success)", "stroke-linecap: round");
+  plastic.declares(".gz-timer[data-done] .gz-timer__arc", "stroke: var(--gz-reward)");
+  plastic.declares(".gz-timer[data-paused] .gz-timer__arc", "stroke-dasharray: 4 3.2");
+  plastic.declares(".gz-timer__bar", "height: 14px", "border-radius: var(--gz-radius-full)");
+  plastic.declares('.gz-timer[data-size="sm"] .gz-timer__bar', "height: 10px");
+  plastic.declares('.gz-timer[data-size="lg"] .gz-timer__bar', "height: 20px");
+  plastic.declares('.gz-timer[data-variant="chip"]', "min-height: 36px", "padding: 3px 10px 3px 8px", "gap: 8px");
+  plastic.declares('.gz-timer[data-variant="chip"][data-size="sm"]', "min-height: 30px");
+  plastic.declares('.gz-timer[data-variant="chip"][data-size="lg"]', "min-height: 44px");
+  plastic.declares(".gz-timer__icon", "width: 22px", "height: 22px");
+  glass.declares(".gz-timer__fill", "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-success) var(--gz-glass-tint), transparent)");
   assert.deepEqual([GROWTH_TIMER_RING.sm, GROWTH_TIMER_RING.md, GROWTH_TIMER_RING.lg], [56, 72, 104]);
   assert.deepEqual([GROWTH_TIMER_SVG.view, GROWTH_TIMER_SVG.radius, GROWTH_TIMER_SVG.stroke, GROWTH_TIMER_SVG.pathLength], [44, 18, 5, 100]);
   assert.deepEqual(GROWTH_TIMER_PAUSED_DASH, [4, 3.2]);
   assert.deepEqual([GROWTH_TIMER_BAR.sm, GROWTH_TIMER_BAR.md, GROWTH_TIMER_BAR.lg], [10, 14, 20]);
   assert.deepEqual([GROWTH_TIMER_CHIP.sm, GROWTH_TIMER_CHIP.md, GROWTH_TIMER_CHIP.lg], [30, 36, 44]);
   assert.deepEqual([GROWTH_TIMER_DIAL.timeShare, GROWTH_TIMER_DIAL.iconShare, GROWTH_TIMER_DIAL.insetShare], [0.2, 0.26, 0.14]);
-  assert.equal(GROWTH_TIMER_RULE.arcWords, "var(--cz-success)");
+  assert.equal(GROWTH_TIMER_RULE.arcWords, "var(--gz-success)");
   assert.equal(growthTimerRingPx("md"), 72);
   assert.equal(growthTimerChipPx("lg"), 44);
 });
@@ -51,7 +51,7 @@ test("the 2D component runs the same arithmetic: progress, time left, the paused
     "  const done = left <= 0;",
     "  const progress = Math.max(0, Math.min(1, (now - startedAt) / total));",
     "  const now = paused && pausedAt != null ? pausedAt : live;",
-    "      <circle className=\"cz-timer__arc\" cx=\"22\" cy=\"22\" r=\"18\" pathLength=\"100\" strokeDasharray=\"100\" strokeDashoffset={100 - 100 * p} />",
+    "      <circle className=\"gz-timer__arc\" cx=\"22\" cy=\"22\" r=\"18\" pathLength=\"100\" strokeDasharray=\"100\" strokeDashoffset={100 - 100 * p} />",
     "    if (t && done && !t.wasDone && !t.fired) { t.fired = true; setPopped(endsAt); onCompleteRef.current?.(); }",
     "  const timeText = done ? L.ready : format ? format(left) : formatDuration(left, \"clock\");",
     "  ready: \"Ready!\", timeLeft: \"{time} left\", paused: \"{time} left, paused\", speedUp: \"Speed up\", announce: \"{label} is ready\",",

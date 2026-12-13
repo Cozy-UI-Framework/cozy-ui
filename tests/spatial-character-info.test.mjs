@@ -1,5 +1,5 @@
-// The kit's character sheet (character-state.ts) held against the rules that draw it (.cz-character and the
-// shared game board, .cz-statbar and .cz-slot in components.css, their Liquid Glass halves in glass.css) and
+// The kit's character sheet (character-state.ts) held against the rules that draw it (.gz-character and the
+// shared game board, .gz-statbar and .gz-slot in components.css, their Liquid Glass halves in glass.css) and
 // the 2D component that renders it (src/components/ui/character-info.tsx on game-core.tsx and item-info.tsx):
 // its two variants, what its portrait, level chip, attribute tiles and slots paint themselves with, the bars
 // and chips it builds from the kit's own progress bars and badges, and the layout the board is laid out by.
@@ -43,10 +43,10 @@ const spatial = source("../src/spatial/components/spatial-character-info.tsx");
 const progress = source("../src/spatial/components/spatial-progress.tsx");
 const ROOT = ":where(:root, [data-palette], [data-theme])";
 const rarityColours = Object.fromEntries(
-  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--cz-rarity-${rarity}`, plastic.declaration(ROOT, `--cz-rarity-${rarity}`)]),
+  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--gz-rarity-${rarity}`, plastic.declaration(ROOT, `--gz-rarity-${rarity}`)]),
 );
-const withRoot = withVars(theme, { ...rarityColours, "--cz-danger-ink": plastic.declaration(ROOT, "--cz-danger-ink") });
-const withRim = withVars(withRoot, { "--cz-glass-rim": glass.declaration('[data-material="glass"]', "--cz-glass-rim") });
+const withRoot = withVars(theme, { ...rarityColours, "--gz-danger-ink": plastic.declaration(ROOT, "--gz-danger-ink") });
+const withRim = withVars(withRoot, { "--gz-glass-rim": glass.declaration('[data-material="glass"]', "--gz-glass-rim") });
 
 /** A measure that stands in for the canvas: every character 10px wide, each role its own line height. */
 const LINE_H = { name: LINE.name, title: LINE.title, meta: LINE.meta, badge: LINE.badge, label: 14 * 1.2 };
@@ -72,90 +72,90 @@ const SHEET = {
   equip: [{ id: "head", label: "Head" }, { id: "tool", label: "Tool" }, { id: "back", label: "Back" }],
 };
 
-test("the numbers are the ones .cz-character is drawn with, in plastic and under Liquid Glass", () => {
-  // The board is the shared game board's rule (.cz-inventory, .cz-character, .cz-gallery), kept whole.
+test("the numbers are the ones .gz-character is drawn with, in plastic and under Liquid Glass", () => {
+  // The board is the shared game board's rule (.gz-inventory, .gz-character, .gz-gallery), kept whole.
   plastic.declares(
-    ".cz-character",
-    "gap: var(--cz-space-3)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
+    ".gz-character",
+    "gap: var(--gz-space-3)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
   );
-  assert.equal(plastic.declaration(".cz-character", "background"), CHARACTER_BOARD.background);
-  assert.equal(plastic.declaration(".cz-character", "box-shadow"), CHARACTER_BOARD.boxShadow);
-  plastic.declares(".cz-character", "max-width: 460px");
-  plastic.declares('.cz-character[data-variant="compact"]', "max-width: 300px", "padding: var(--cz-space-3)", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-character__top", "gap: var(--cz-space-4)");
+  assert.equal(plastic.declaration(".gz-character", "background"), CHARACTER_BOARD.background);
+  assert.equal(plastic.declaration(".gz-character", "box-shadow"), CHARACTER_BOARD.boxShadow);
+  plastic.declares(".gz-character", "max-width: 460px");
+  plastic.declares('.gz-character[data-variant="compact"]', "max-width: 300px", "padding: var(--gz-space-3)", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-character__top", "gap: var(--gz-space-4)");
   plastic.declares(
-    ".cz-character__portrait",
+    ".gz-character__portrait",
     "width: 96px",
     "height: 96px",
-    "border: var(--cz-border-thick) solid color-mix(in srgb, var(--rarity, var(--cz-outline)) 70%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-lg)",
-    "background: radial-gradient(circle at 50% 35%, var(--cz-surface-top), var(--cz-page-sky, var(--cz-surface-sunken)))",
-    "box-shadow: 0 4px 0 var(--cz-outline)",
+    "border: var(--gz-border-thick) solid color-mix(in srgb, var(--rarity, var(--gz-outline)) 70%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-lg)",
+    "background: radial-gradient(circle at 50% 35%, var(--gz-surface-top), var(--gz-page-sky, var(--gz-surface-sunken)))",
+    "box-shadow: 0 4px 0 var(--gz-outline)",
   );
-  plastic.declares('.cz-character[data-variant="compact"] .cz-character__portrait', "width: 64px", "height: 64px");
-  plastic.declares(".cz-character__portrait > :not(.cz-character__level)", "width: 84%", "height: 84%", "object-fit: contain");
+  plastic.declares('.gz-character[data-variant="compact"] .gz-character__portrait', "width: 64px", "height: 64px");
+  plastic.declares(".gz-character__portrait > :not(.gz-character__level)", "width: 84%", "height: 84%", "object-fit: contain");
   plastic.declares(
-    ".cz-character__level",
+    ".gz-character__level",
     "right: -10px",
     "bottom: -10px",
     "min-width: 32px",
     "height: 32px",
     "padding: 0 6px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-shadow-plastic), var(--cz-reward)",
-    "color: var(--cz-reward-text)",
-    "font-size: var(--cz-font-size-sm)",
-    "box-shadow: 0 2px 0 var(--cz-outline)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-shadow-plastic), var(--gz-reward)",
+    "color: var(--gz-reward-text)",
+    "font-size: var(--gz-font-size-sm)",
+    "box-shadow: 0 2px 0 var(--gz-outline)",
   );
-  plastic.declares(".cz-character__id", "gap: 6px");
-  plastic.declares(".cz-character__name", "font-size: var(--cz-font-size-xl, 22px)", "line-height: 1.15");
-  plastic.declares(".cz-character__title", "gap: 6px", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-character__bars", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-character__status", "gap: 6px");
-  plastic.declares(".cz-character__desc", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)", "line-height: 1.45");
-  plastic.declares(".cz-character__attrs", "grid-template-columns: repeat(auto-fill, minmax(118px, 1fr))", "gap: 6px");
+  plastic.declares(".gz-character__id", "gap: 6px");
+  plastic.declares(".gz-character__name", "font-size: var(--gz-font-size-xl, 22px)", "line-height: 1.15");
+  plastic.declares(".gz-character__title", "gap: 6px", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-character__bars", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-character__status", "gap: 6px");
+  plastic.declares(".gz-character__desc", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)", "line-height: 1.45");
+  plastic.declares(".gz-character__attrs", "grid-template-columns: repeat(auto-fill, minmax(118px, 1fr))", "gap: 6px");
   plastic.declares(
-    ".cz-character__attr",
+    ".gz-character__attr",
     "gap: 6px",
     "padding: 6px 10px",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
-    "font-size: var(--cz-font-size-sm)",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
+    "font-size: var(--gz-font-size-sm)",
   );
-  plastic.declares(".cz-character__attr dt", "gap: 6px", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-character__attr dt > svg", "width: 16px", "height: 16px");
-  plastic.declares(".cz-character__bonus", "margin-left: 4px", "color: var(--cz-danger-ink)", "font-size: var(--cz-font-size-xs)");
-  plastic.declares(".cz-character__bonus[data-good]", "color: var(--cz-success)");
-  plastic.declares(".cz-character__equip", "grid-template-columns: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr))", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-character__equip-slot", "gap: 4px");
-  plastic.declares(".cz-character__equip-label", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
+  plastic.declares(".gz-character__attr dt", "gap: 6px", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-character__attr dt > svg", "width: 16px", "height: 16px");
+  plastic.declares(".gz-character__bonus", "margin-left: 4px", "color: var(--gz-danger-ink)", "font-size: var(--gz-font-size-xs)");
+  plastic.declares(".gz-character__bonus[data-good]", "color: var(--gz-success)");
+  plastic.declares(".gz-character__equip", "grid-template-columns: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr))", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-character__equip-slot", "gap: 4px");
+  plastic.declares(".gz-character__equip-label", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   // What the words the state keeps are: the board's own, the portrait's, the chip's, the tile's, the bonus's.
-  assert.equal(glass.declaration(".cz-character", "background"), CHARACTER_GLASS.background);
-  assert.equal(glass.declaration(".cz-character", "box-shadow"), CHARACTER_GLASS.boxShadow);
-  assert.equal(CHARACTER_PORTRAIT.background, plastic.declaration(".cz-character__portrait", "background"));
-  assert.equal(CHARACTER_PORTRAIT.boxShadow, plastic.declaration(".cz-character__portrait", "box-shadow"));
+  assert.equal(glass.declaration(".gz-character", "background"), CHARACTER_GLASS.background);
+  assert.equal(glass.declaration(".gz-character", "box-shadow"), CHARACTER_GLASS.boxShadow);
+  assert.equal(CHARACTER_PORTRAIT.background, plastic.declaration(".gz-character__portrait", "background"));
+  assert.equal(CHARACTER_PORTRAIT.boxShadow, plastic.declaration(".gz-character__portrait", "box-shadow"));
   assert.equal(
     CHARACTER_PORTRAIT.border,
-    plastic.declaration(".cz-character__portrait", "border").match(/^var\(--cz-border-thick\) solid (.*)$/)[1],
+    plastic.declaration(".gz-character__portrait", "border").match(/^var\(--gz-border-thick\) solid (.*)$/)[1],
   );
-  assert.equal(CHARACTER_PORTRAIT_GLASS.border, glass.declaration(".cz-character__portrait", "border-color").match(/^color-mix\(in srgb, var\(--rarity, (rgb\(255 255 255\))\) 60%, transparent\)$/)[0]);
-  assert.equal(CHARACTER_LEVEL.background, plastic.declaration(".cz-character__level", "background"));
-  assert.equal(CHARACTER_LEVEL.boxShadow, plastic.declaration(".cz-character__level", "box-shadow"));
-  assert.equal(CHARACTER_LEVEL.ink, plastic.declaration(".cz-character__level", "color"));
-  assert.equal(CHARACTER_LEVEL.border, plastic.declaration(".cz-character__level", "border").match(/^var\(--cz-border-thin\) solid (.*)$/)[1]);
-  assert.equal(CHARACTER_ATTR.background, plastic.declaration(".cz-character__attr", "background"));
-  assert.equal(CHARACTER_ATTR.boxShadow, plastic.declaration(".cz-character__attr", "box-shadow"));
-  assert.equal(CHARACTER_ATTR_GLASS.background, glass.declaration(".cz-character__attr", "background"));
-  assert.equal(CHARACTER_ATTR_GLASS.boxShadow, glass.declaration(".cz-character__attr", "box-shadow"));
-  assert.equal(CHARACTER_BONUS.ink, plastic.declaration(".cz-character__bonus", "color"));
-  assert.equal(CHARACTER_BONUS.good, plastic.declaration(".cz-character__bonus[data-good]", "color"));
+  assert.equal(CHARACTER_PORTRAIT_GLASS.border, glass.declaration(".gz-character__portrait", "border-color").match(/^color-mix\(in srgb, var\(--rarity, (rgb\(255 255 255\))\) 60%, transparent\)$/)[0]);
+  assert.equal(CHARACTER_LEVEL.background, plastic.declaration(".gz-character__level", "background"));
+  assert.equal(CHARACTER_LEVEL.boxShadow, plastic.declaration(".gz-character__level", "box-shadow"));
+  assert.equal(CHARACTER_LEVEL.ink, plastic.declaration(".gz-character__level", "color"));
+  assert.equal(CHARACTER_LEVEL.border, plastic.declaration(".gz-character__level", "border").match(/^var\(--gz-border-thin\) solid (.*)$/)[1]);
+  assert.equal(CHARACTER_ATTR.background, plastic.declaration(".gz-character__attr", "background"));
+  assert.equal(CHARACTER_ATTR.boxShadow, plastic.declaration(".gz-character__attr", "box-shadow"));
+  assert.equal(CHARACTER_ATTR_GLASS.background, glass.declaration(".gz-character__attr", "background"));
+  assert.equal(CHARACTER_ATTR_GLASS.boxShadow, glass.declaration(".gz-character__attr", "box-shadow"));
+  assert.equal(CHARACTER_BONUS.ink, plastic.declaration(".gz-character__bonus", "color"));
+  assert.equal(CHARACTER_BONUS.good, plastic.declaration(".gz-character__bonus[data-good]", "color"));
   // The float of glass.css, which the portrait's glass rule names, kept as the token writes it.
-  assert.equal(GLASS_FLOAT, glass.declaration('[data-material="glass"]', "--cz-glass-float"));
+  assert.equal(GLASS_FLOAT, glass.declaration('[data-material="glass"]', "--gz-glass-float"));
   // The board's own numbers, and the tokens they are the values of.
   assert.deepEqual([CHARACTER.full.width, CHARACTER.compact.width], [460, 300]);
   assert.deepEqual([CHARACTER.full.padding, CHARACTER.full.gap, CHARACTER.compact.padding, CHARACTER.compact.gap], [tokens.space["4"], tokens.space["3"], tokens.space["3"], tokens.space["2"]]);
@@ -178,17 +178,17 @@ test("the numbers are the ones .cz-character is drawn with, in plastic and under
   assert.equal(m.compact, false);
   assert.equal(characterMetrics("compact", 56, 0).compact, true);
   assert.equal(characterMetrics("compact", 56, 0).portraitSide, 64);
-  // The actions under the sheet are the kit's small buttons (.cz-button--sm): the lengths button-state keeps.
-  plastic.declares(".cz-character__actions", "display: flex", "flex-wrap: wrap", "gap: var(--cz-space-2)");
+  // The actions under the sheet are the kit's small buttons (.gz-button--sm): the lengths button-state keeps.
+  plastic.declares(".gz-character__actions", "display: flex", "flex-wrap: wrap", "gap: var(--gz-space-2)");
   assert.equal(CHARACTER.actionsGap, tokens.space["2"]);
   assert.deepEqual([m.actionHeight, m.actionMargin, m.actionBorder], [tokens.size.controlSm, tokens.depth.liftSm + 3, tokens.border.thick]);
   assert.equal(characterMetrics("full", 56, 0, 0).actionBorder, 0, "a capsule under Liquid Glass has no border");
 });
 
-test("the actions are the kit's own small buttons, in a row that wraps as .cz-character__actions does", () => {
-  // The 2D sheet renders what the app gives it under its last block, in .cz-character__actions; the 2D demo
+test("the actions are the kit's own small buttons, in a row that wraps as .gz-character__actions does", () => {
+  // The 2D sheet renders what the app gives it under its last block, in .gz-character__actions; the 2D demo
   // gives it two small buttons. The 3D sheet had none of them: the demo's CTAs were missing.
-  assert.ok(twoDee.includes('{actions != null && <div className="cz-character__actions">{actions}</div>}'), "the 2D sheet renders its actions in .cz-character__actions");
+  assert.ok(twoDee.includes('{actions != null && <div className="gz-character__actions">{actions}</div>}'), "the 2D sheet renders its actions in .gz-character__actions");
   const demo = source("../src/docs/examples/character-info-demo.tsx");
   assert.ok(
     demo.includes('<Button size="sm" variant="reward">Visit farm</Button><Button size="sm" variant="secondary">Send gift</Button>'),
@@ -232,22 +232,22 @@ test("the actions are the kit's own small buttons, in a row that wraps as .cz-ch
   assert.equal(underGlass.actions[0].y, layoutCharacter(460, SHEET, glassM, measure).height - glassM.padding + glassM.gap);
 });
 
-test("the bars are the kit's own progress bars, and the head around them is .cz-statbar's", () => {
-  plastic.declares(".cz-statbar", "gap: 4px");
-  plastic.declares(".cz-statbar__head", "gap: 6px", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-statbar__icon", "width: 18px", "height: 18px");
-  plastic.declares(".cz-statbar__label", "color: var(--cz-text)");
-  plastic.declares(".cz-statbar__value", "margin-left: auto", "color: var(--cz-text-muted)", "font-variant-numeric: tabular-nums");
+test("the bars are the kit's own progress bars, and the head around them is .gz-statbar's", () => {
+  plastic.declares(".gz-statbar", "gap: 4px");
+  plastic.declares(".gz-statbar__head", "gap: 6px", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-statbar__icon", "width: 18px", "height: 18px");
+  plastic.declares(".gz-statbar__label", "color: var(--gz-text)");
+  plastic.declares(".gz-statbar__value", "margin-left: auto", "color: var(--gz-text-muted)", "font-variant-numeric: tabular-nums");
   plastic.declares(
-    ".cz-statbar__track",
+    ".gz-statbar__track",
     "height: 14px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
-  // The track of .cz-statbar stands exactly where .cz-progress--sm stands (the fill the kit's own bar draws).
-  plastic.declares(".cz-progress--sm", "height: 14px", "border-width: var(--cz-border-thin)");
+  // The track of .gz-statbar stands exactly where .gz-progress--sm stands (the fill the kit's own bar draws).
+  plastic.declares(".gz-progress--sm", "height: 14px", "border-width: var(--gz-border-thin)");
   assert.deepEqual([tokens.size.controlSm, 14], [36, 14]);
   // The tones of --fill are the ones spatialAccent names, info included — ProgressTone's own set now.
   const TONES = gameCore.slice(gameCore.indexOf("const TONES = [") + "const TONES = [".length, gameCore.indexOf('];', gameCore.indexOf("const TONES = ["))).split(",").map((tone) => tone.trim().replace(/"/g, ""));
@@ -256,13 +256,13 @@ test("the bars are the kit's own progress bars, and the head around them is .cz-
     assert.equal(progressState(50, 100, false, false, tone).tone, tone, `${tone} fills as its own`);
   }
   assert.equal(spatialAccent(palette, "info"), palette.info, "info is the palette's own");
-  assert.equal(spatialAccent(palette, "success"), palette.successBright, "success fills with the bright one, as --cz-progress--success does");
+  assert.equal(spatialAccent(palette, "success"), palette.successBright, "success fills with the bright one, as --gz-progress--success does");
   // The xp bar of the id block is the 2D component's own: a StatBar labelled XP, filled in the reward tone.
   assert.equal(XP_BAR.label, "XP");
   assert.equal(XP_BAR.tone, "reward");
   assert.ok(twoDee.includes('label="XP"'), 'the 2D xp bar is the StatBar labelled "XP"');
   assert.ok(twoDee.includes('tone="reward"'), "the 2D xp bar fills in the reward tone");
-  // The bars stand --cz-space-2 apart, each the head's line, 4px, and the 14px track.
+  // The bars stand --gz-space-2 apart, each the head's line, 4px, and the 14px track.
   const m = characterMetrics("full", 56, 2);
   assert.equal(barHeight(m), LINE.title + 4 + 14);
   // One bar of the sheet: the head's label at the left (after an 18px icon when there is one), the value at
@@ -277,7 +277,7 @@ test("the bars are the kit's own progress bars, and the head around them is .cz-
 
 test("the status chips are the kit's own badges, and the row the layout makes is the row they draw", () => {
   // The 2D component renders a chip per status, its tone the badge variant of the same name.
-  assert.ok(twoDee.includes('cn("cz-badge", s.tone && s.tone !== "default" && `cz-badge--${s.tone}`)'), "the 2D status is a badge of its tone");
+  assert.ok(twoDee.includes('cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone}`)'), "the 2D status is a badge of its tone");
   const m = characterMetrics("full", 56, 2);
   const layout = layoutCharacter(460, SHEET, m, measure);
   const labels = SHEET.status.map((chip) => measure(chip.label, "badge"));
@@ -290,52 +290,52 @@ test("the status chips are the kit's own badges, and the row the layout makes is
   assert.ok(twoDee.includes("!compact && c.status?.length"), "the compact sheet renders no status");
 });
 
-test("the equipment slots are the 2D .cz-slot tiles, composed from the rule's own words", () => {
+test("the equipment slots are the 2D .gz-slot tiles, composed from the rule's own words", () => {
   plastic.declares(
-    ".cz-slot",
+    ".gz-slot",
     "--slot: 64px",
-    "--edge: var(--rarity, var(--cz-outline-soft))",
-    "border: var(--cz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-md)",
-    "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "--edge: var(--rarity, var(--gz-outline-soft))",
+    "border: var(--gz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-md)",
+    "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
-  plastic.declares(".cz-slot[data-selected]", "border-color: var(--cz-reward)", "box-shadow: var(--cz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent)");
-  plastic.declares(".cz-slot__icon", "width: 72%", "height: 72%");
-  plastic.declares(".cz-slot__qty", "right: 4px", "bottom: 2px", "color: #fff", "font-size: 14px", "-webkit-text-stroke: 3px #2a1c12");
-  plastic.declares(".cz-slot__corner", "left: 3px", "top: 3px", "min-width: 16px", "height: 16px", "padding: 0 4px", "border-radius: 6px", "background: var(--cz-outline)", "color: #fff", "font-size: 11px");
-  plastic.declares(".cz-slot__meter", "left: 5px", "right: 5px", "bottom: 4px", "height: 4px", "border-radius: 99px", "background: color-mix(in srgb, var(--cz-outline) 25%, transparent)");
-  plastic.declares(".cz-slot__meter::after", "background: var(--cz-success)");
+  plastic.declares(".gz-slot[data-selected]", "border-color: var(--gz-reward)", "box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent)");
+  plastic.declares(".gz-slot__icon", "width: 72%", "height: 72%");
+  plastic.declares(".gz-slot__qty", "right: 4px", "bottom: 2px", "color: #fff", "font-size: 14px", "-webkit-text-stroke: 3px #2a1c12");
+  plastic.declares(".gz-slot__corner", "left: 3px", "top: 3px", "min-width: 16px", "height: 16px", "padding: 0 4px", "border-radius: 6px", "background: var(--gz-outline)", "color: #fff", "font-size: 11px");
+  plastic.declares(".gz-slot__meter", "left: 5px", "right: 5px", "bottom: 4px", "height: 4px", "border-radius: 99px", "background: color-mix(in srgb, var(--gz-outline) 25%, transparent)");
+  plastic.declares(".gz-slot__meter::after", "background: var(--gz-success)");
   plastic.declares(
-    ".cz-slot[data-locked]",
-    "background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--cz-outline) 8%, transparent) 6px 12px), var(--cz-surface-sunken)",
-    "color: color-mix(in srgb, var(--cz-text-muted) 70%, transparent)",
+    ".gz-slot[data-locked]",
+    "background: repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--gz-outline) 8%, transparent) 6px 12px), var(--gz-surface-sunken)",
+    "color: color-mix(in srgb, var(--gz-text-muted) 70%, transparent)",
   );
-  glass.declares(".cz-slot", "border-color: color-mix(in srgb, var(--rarity, rgb(255 255 255)) 55%, transparent)", "border-radius: calc(var(--cz-radius-md) + 4px)");
-  glass.declares(".cz-slot", "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--cz-glass-fill)");
-  glass.declares(".cz-slot", "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)");
-  glass.declares(".cz-slot[data-selected]", "box-shadow: var(--cz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent), var(--cz-glass-float)");
+  glass.declares(".gz-slot", "border-color: color-mix(in srgb, var(--rarity, rgb(255 255 255)) 55%, transparent)", "border-radius: calc(var(--gz-radius-md) + 4px)");
+  glass.declares(".gz-slot", "background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--gz-glass-fill)");
+  glass.declares(".gz-slot", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)");
+  glass.declares(".gz-slot[data-selected]", "box-shadow: var(--gz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent), var(--gz-glass-float)");
   // What the state keeps is the rule's own: the wash, the edge, the ring of a chosen tile, the meter, the count.
-  assert.equal(CHARACTER_SLOT.background, plastic.declaration(".cz-slot", "background"));
-  assert.equal(CHARACTER_SLOT.boxShadow, plastic.declaration(".cz-slot", "box-shadow"));
+  assert.equal(CHARACTER_SLOT.background, plastic.declaration(".gz-slot", "background"));
+  assert.equal(CHARACTER_SLOT.boxShadow, plastic.declaration(".gz-slot", "box-shadow"));
   assert.equal(
     CHARACTER_SLOT.border,
-    plastic.declaration(".cz-slot", "border").match(/^var\(--cz-border-thick\) solid (.*)$/)[1],
+    plastic.declaration(".gz-slot", "border").match(/^var\(--gz-border-thick\) solid (.*)$/)[1],
   );
-  assert.equal(CHARACTER_SLOT.selectedRing, plastic.declaration(".cz-slot[data-selected]", "box-shadow").split(", ").slice(1).join(", "));
-  assert.equal(CHARACTER_SLOT.meterTrack, plastic.declaration(".cz-slot__meter", "background"));
-  assert.equal(CHARACTER_SLOT.meterFill, plastic.declaration(".cz-slot__meter::after", "background"));
-  assert.equal(CHARACTER_SLOT.cornerBackground, plastic.declaration(".cz-slot__corner", "background"));
-  assert.equal(CHARACTER_SLOT.cornerInk, plastic.declaration(".cz-slot__corner", "color"));
-  assert.equal(CHARACTER_SLOT.qtyInk, plastic.declaration(".cz-slot__qty", "color"));
-  assert.equal(`${CHARACTER_SLOT.qtyStrokeWidth}px ${CHARACTER_SLOT.qtyStrokeColour}`, plastic.declaration(".cz-slot__qty", "-webkit-text-stroke"));
-  assert.equal(CHARACTER_SLOT.lockedBackground, plastic.declaration(".cz-slot[data-locked]", "background"));
-  assert.equal(CHARACTER_SLOT.lockedInk, plastic.declaration(".cz-slot[data-locked]", "color"));
-  assert.equal(CHARACTER_SLOT_GLASS.border, glass.declaration(".cz-slot", "border-color"));
-  assert.equal(CHARACTER_SLOT_GLASS.background, glass.declaration(".cz-slot", "background"));
-  assert.equal(CHARACTER_SLOT_GLASS.boxShadow, glass.declaration(".cz-slot", "box-shadow"));
-  assert.equal(`${tokens.radius.md} + ${CHARACTER_SLOT_GLASS.radiusExtra}`, glass.declaration(".cz-slot", "border-radius").match(/^calc\(var\(--cz-radius-md\) \+ (\d+)px\)$/)[1] === "4" ? `${tokens.radius.md} + ${CHARACTER_SLOT_GLASS.radiusExtra}` : "");
-  // The grid the sheet lays its slots out on: minmax(calc(var(--slot) + 8px), 1fr), --cz-space-2 apart.
+  assert.equal(CHARACTER_SLOT.selectedRing, plastic.declaration(".gz-slot[data-selected]", "box-shadow").split(", ").slice(1).join(", "));
+  assert.equal(CHARACTER_SLOT.meterTrack, plastic.declaration(".gz-slot__meter", "background"));
+  assert.equal(CHARACTER_SLOT.meterFill, plastic.declaration(".gz-slot__meter::after", "background"));
+  assert.equal(CHARACTER_SLOT.cornerBackground, plastic.declaration(".gz-slot__corner", "background"));
+  assert.equal(CHARACTER_SLOT.cornerInk, plastic.declaration(".gz-slot__corner", "color"));
+  assert.equal(CHARACTER_SLOT.qtyInk, plastic.declaration(".gz-slot__qty", "color"));
+  assert.equal(`${CHARACTER_SLOT.qtyStrokeWidth}px ${CHARACTER_SLOT.qtyStrokeColour}`, plastic.declaration(".gz-slot__qty", "-webkit-text-stroke"));
+  assert.equal(CHARACTER_SLOT.lockedBackground, plastic.declaration(".gz-slot[data-locked]", "background"));
+  assert.equal(CHARACTER_SLOT.lockedInk, plastic.declaration(".gz-slot[data-locked]", "color"));
+  assert.equal(CHARACTER_SLOT_GLASS.border, glass.declaration(".gz-slot", "border-color"));
+  assert.equal(CHARACTER_SLOT_GLASS.background, glass.declaration(".gz-slot", "background"));
+  assert.equal(CHARACTER_SLOT_GLASS.boxShadow, glass.declaration(".gz-slot", "box-shadow"));
+  assert.equal(`${tokens.radius.md} + ${CHARACTER_SLOT_GLASS.radiusExtra}`, glass.declaration(".gz-slot", "border-radius").match(/^calc\(var\(--gz-radius-md\) \+ (\d+)px\)$/)[1] === "4" ? `${tokens.radius.md} + ${CHARACTER_SLOT_GLASS.radiusExtra}` : "");
+  // The grid the sheet lays its slots out on: minmax(calc(var(--slot) + 8px), 1fr), --gz-space-2 apart.
   const m = characterMetrics("full", 56, 2);
   const layout = layoutCharacter(460, SHEET, m, measure);
   assert.deepEqual([layout.equip[0].slot.width, layout.equip[0].slot.height], [56, 56]);
@@ -346,7 +346,7 @@ test("the equipment slots are the 2D .cz-slot tiles, composed from the rule's ow
   assert.equal(layout.equip[0].label.y, layout.equip[0].slot.y + 56 + 4);
 });
 
-test("the board is laid out as .cz-character lays its grid out, full and compact", () => {
+test("the board is laid out as .gz-character lays its grid out, full and compact", () => {
   const m = characterMetrics("full", 56, 2);
   const layout = layoutCharacter(460, SHEET, m, measure);
   const inner = 460 - 2 * m.padding;
@@ -391,9 +391,9 @@ test("the gear's +/- is the 2D component's own, in the inks the rule names", () 
   assert.deepEqual(characterBonus(-1), { text: "-1", good: false });
   assert.deepEqual(characterBonus(0), { text: "0", good: false });
   // The inks are the rule's: danger pulled to the text, and the plain success of a good one.
-  assert.equal(CHARACTER_BONUS.ink, "var(--cz-danger-ink)");
-  assert.equal(CHARACTER_BONUS.good, "var(--cz-success)");
-  assert.equal(cssColorText(CHARACTER_BONUS.ink, withRoot), cssColorText(plastic.declaration(ROOT, "--cz-danger-ink"), theme));
+  assert.equal(CHARACTER_BONUS.ink, "var(--gz-danger-ink)");
+  assert.equal(CHARACTER_BONUS.good, "var(--gz-success)");
+  assert.equal(cssColorText(CHARACTER_BONUS.ink, withRoot), cssColorText(plastic.declaration(ROOT, "--gz-danger-ink"), theme));
   assert.equal(cssColorText(CHARACTER_BONUS.good, theme), palette.success.toLowerCase());
   assert.equal(cssColorText(CHARACTER_LEVEL.ink, theme), palette.rewardText.toLowerCase());
 });
@@ -402,24 +402,24 @@ test("the sheet is the rules composed: painted from their words, built from the 
   // The board paints the shared game board's own background and light; the drop is the wall of the block.
   assert.ok(spatial.includes("paintBackground(ctx, CHARACTER_BOARD.background, read, face, k)"), "the board is the rule's own background");
   assert.ok(spatial.includes("cssInsetShadows(CHARACTER_BOARD.boxShadow, read)"), "the light along the top edge is the rule's own box-shadow");
-  assert.ok(spatial.includes("depth={glass ? undefined : tokens.depth.lift}"), "the drop stands at --cz-depth-lift");
-  assert.ok(spatial.includes("wall={colors.surfaceWall}"), "the wall is the board's own --cz-surface-wall");
-  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --cz-glass-board");
+  assert.ok(spatial.includes("depth={glass ? undefined : tokens.depth.lift}"), "the drop stands at --gz-depth-lift");
+  assert.ok(spatial.includes("wall={colors.surfaceWall}"), "the wall is the board's own --gz-surface-wall");
+  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --gz-glass-board");
   assert.ok(spatial.includes("shadow={CHARACTER_GLASS.boxShadow}"), "the soft drops are the glass rule's own");
   // The portrait, the chip and the tiles paint the rules' own words, never a colour of their own.
   assert.ok(spatial.includes("paintBackground(ctx, CHARACTER_PORTRAIT.background, reads,"), "the portrait's stage is the rule's own radial");
   assert.ok(spatial.includes("inkOf(glass ? CHARACTER_PORTRAIT_GLASS.border : CHARACTER_PORTRAIT.border)"), "the ring is the rule's own mix of the rarity");
   assert.ok(spatial.includes("shadow={glass ? GLASS_FLOAT : `0 4px 0 ${colors.outline}`}"), "the portrait's drop is the rule's own, resolved for the cast");
-  assert.ok(spatial.includes('inkOf("var(--cz-reward)")'), "the chip's face is --cz-reward");
-  assert.ok(spatial.includes('paintGradient(ctx, "var(--cz-shadow-plastic)", read,'), "the chip wears the dome of the kit, the rule's own first layer");
-  assert.ok(spatial.includes("inkOf(CHARACTER_LEVEL.ink)"), "the level is in --cz-reward-text");
+  assert.ok(spatial.includes('inkOf("var(--gz-reward)")'), "the chip's face is --gz-reward");
+  assert.ok(spatial.includes('paintGradient(ctx, "var(--gz-shadow-plastic)", read,'), "the chip wears the dome of the kit, the rule's own first layer");
+  assert.ok(spatial.includes("inkOf(CHARACTER_LEVEL.ink)"), "the level is in --gz-reward-text");
   assert.ok(spatial.includes("paintBackground(ctx, CHARACTER_ATTR_GLASS.background, read,"), "a glass tile lies at half its sunken tone, the rule's own");
   assert.ok(spatial.includes("paintBackground(ctx, locked ? CHARACTER_SLOT.lockedBackground : look.background, reads,"), "a slot tile paints the wash of the rule, or the stripes of a locked one");
-  assert.ok(spatial.includes('inkOf("color-mix(in srgb, var(--cz-reward) 55%, transparent)")'), "the chosen tile's ring is the rule's own");
+  assert.ok(spatial.includes('inkOf("color-mix(in srgb, var(--gz-reward) 55%, transparent)")'), "the chosen tile's ring is the rule's own");
   assert.ok(spatial.includes("{ stroke: { width: CHARACTER_SLOT.qtyStrokeWidth, color: CHARACTER_SLOT.qtyStrokeColour } }"), "the stack count wears the rule's own stroke");
   // The bars and the chips are the kit's own parts, on the board.
   assert.ok(spatial.includes("<SpatialProgress"), "the bars are the kit's own progress bars");
-  assert.ok(spatial.includes('size="sm"'), "the bars stand at the sm track .cz-statbar stands at");
+  assert.ok(spatial.includes('size="sm"'), "the bars stand at the sm track .gz-statbar stands at");
   assert.ok(spatial.includes("<SpatialBadge"), "the status chips are the kit's own badges");
   assert.ok(spatial.includes("variant={chip.tone ?? \"default\"}"), "a chip is the badge variant of its tone");
   // A slot is a control on the mirror, chosen in the ring, pressing back the slot as the 2D onClick does.
@@ -431,7 +431,7 @@ test("the sheet is the rules composed: painted from their words, built from the 
   // stand a gap apart — the chip over the portrait's face and art, its label over the chip's own face. The dome
   // painted to the corners of the square face showed as a light square round the chip; on one plane with the
   // chip's face, the label fought it for depth and showed in fragments.
-  const dome = spatial.slice(spatial.indexOf('paintGradient(ctx, "var(--cz-shadow-plastic)') - 420, spatial.indexOf('paintGradient(ctx, "var(--cz-shadow-plastic)'));
+  const dome = spatial.slice(spatial.indexOf('paintGradient(ctx, "var(--gz-shadow-plastic)') - 420, spatial.indexOf('paintGradient(ctx, "var(--gz-shadow-plastic)'));
   assert.ok(/drawRoundedRect\(ctx, inner\.x, inner\.y, inner\.w, inner\.h, inner\.h \/ 2\);\n\s*ctx\.clip\(\);\n/.test(dome), "the chip's dome is painted inside its rounded edge");
   assert.ok(spatial.includes("const LEVEL_Z = { over: 3 * SPATIAL_PLANE_GAP, label: 2 * SPATIAL_PLANE_GAP };"), "the chip stands a gap above the portrait, and its label a gap above the chip");
   assert.ok(spatial.includes("<group position={[levelAt![0], levelAt![1], LEVEL_Z.over]}>") && spatial.includes("z={LEVEL_Z.label}"), "and each of its planes is placed where that says");
@@ -442,10 +442,10 @@ test("the sheet is the rules composed: painted from their words, built from the 
     spatial.includes("<SpatialOrderContext.Provider value={order + LEVEL_ORDER.over}>") && spatial.includes("renderOrder={order + LEVEL_ORDER.over + LEVEL_ORDER.label}"),
     "and are drawn in that order",
   );
-  // The level stands in the middle of its chip (.cz-character__level: place-items center). A block is painted from
+  // The level stands in the middle of its chip (.gz-character__level: place-items center). A block is painted from
   // the top of its first line box: it starts half its own size up and left of the middle. (It started at the
   // middle, and the level stood low and to the right.)
-  plastic.declares(".cz-character__level", "display: grid", "place-items: center");
+  plastic.declares(".gz-character__level", "display: grid", "place-items: center");
   assert.ok(
     spatial.includes("const at = { x: 1 + (side.width - levelBlock.width) / 2, y: 1 + (side.height - levelBlock.height) / 2 };"),
     "the level is centred in the chip",
@@ -465,8 +465,8 @@ test("the sheet is the rules composed: painted from their words, built from the 
   const code = spatial.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   assert.ok(!/["'][#][0-9a-fA-F]{3,8}["']/.test(code) && !/\brgba?\(/.test(code), "no colour literal in the component");
   // The rarity colour comes from the same table the item card reads, and --edge always has its fallback.
-  assert.ok(spatial.includes('"--edge": colour ?? "var(--cz-outline-soft)"'), "--edge is set with --rarity, on the rule's own fallback");
-  assert.equal(rarityColour("rare"), "var(--cz-rarity-rare)");
+  assert.ok(spatial.includes('"--edge": colour ?? "var(--gz-outline-soft)"'), "--edge is set with --rarity, on the rule's own fallback");
+  assert.equal(rarityColour("rare"), "var(--gz-rarity-rare)");
 });
 
 test("the page stands in the Game kit and shows the demo", () => {

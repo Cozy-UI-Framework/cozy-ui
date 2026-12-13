@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import type { GaugeZone } from "@/components/ui/gauge";
 import { useOptionalSpatialContext } from "../input";
-import { colorWithAlpha, spatialAccent, type CozySpatialMaterial, type SpatialAccent } from "../material";
+import { colorWithAlpha, spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { createPointerShape, extrudeShape } from "../shapes";
 import { fitDialMarks, fitDialRows, type LayoutBox } from "../layout";
 import {
@@ -16,7 +16,7 @@ import {
 } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SPATIAL_MATERIAL, SpatialGlassMaterial, SpatialLitMaterial } from "../materials";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 
 export type SpatialGaugeProps = {
@@ -28,7 +28,7 @@ export type SpatialGaugeProps = {
   unit?: string;
   zones?: GaugeZone[];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   radius?: number;
@@ -81,7 +81,7 @@ type GaugeTextProps = {
  */
 function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps) {
   const frame = useSpatialFrame();
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const { tokens } = theme;
   const measure = useSpatialMeasure();
   if (!frame) return null;
@@ -149,7 +149,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
 }
 
 /**
- * 3D Cozy circular gauge, the 2D .cz-gauge as a shallow drum: the dial painted from the same geometry,
+ * 3D circular gauge, the 2D .gz-gauge as a shallow drum: the dial painted from the same geometry,
  * a real needle turning on a hub with the kit's slow bounce, and a watch crystal over it in Liquid Glass.
  */
 function SpatialGauge({
@@ -167,7 +167,7 @@ function SpatialGauge({
 }: SpatialGaugeProps) {
   const autoId = React.useId();
   const gaugeId = id ?? `spatial-gauge-${autoId}`;
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px } = theme;
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;

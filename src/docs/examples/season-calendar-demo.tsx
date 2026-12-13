@@ -27,7 +27,7 @@ export default function Demo() {
         events={EVENTS}
         onSelectDay={(d, list) => setPicked(`Day ${d}: ${list.length ? list.map((e) => e.label).join(", ") : "nothing planned"}`)}
       />
-      <p className="m-0 text-sm text-[var(--cz-text-muted)]">{picked || "Click a day, or use the arrow keys."}</p>
+      <p className="m-0 text-sm text-[var(--gz-text-muted)]">{picked || "Click a day, or use the arrow keys."}</p>
     </div>
   );
 }

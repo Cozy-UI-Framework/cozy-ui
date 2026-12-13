@@ -1,4 +1,4 @@
-// Text entry in Cozy Spatial (SpatialField, which SpatialInput and SpatialTextarea are built on): how the value
+// Text entry in Goozz Spatial (SpatialField, which SpatialInput and SpatialTextarea are built on): how the value
 // of a field is laid out on its lines, where the caret and a selection stand, what a point on the field means for
 // the caret, and how the keyboard takes the caret by lines. Pure and dependency-free: the PR workflow runs the
 // tests without node_modules. `measure` gives the advance of a string in design px. Places are in design px from
@@ -11,7 +11,7 @@ import { scrollToShow } from "./scroll-state";
  */
 export const SPATIAL_CARET_BLINK_MS = 500;
 
-/** How wide the caret is drawn, in design px: --cz-border-thin, the kit's own hairline. The browser draws its caret about a CSS px wide; there is no token for it. */
+/** How wide the caret is drawn, in design px: --gz-border-thin, the kit's own hairline. The browser draws its caret about a CSS px wide; there is no token for it. */
 export const SPATIAL_CARET_PX = "thin";
 
 /** tab-size, the user agent's default for a field: a tab is as wide as this many spaces. */

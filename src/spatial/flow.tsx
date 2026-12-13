@@ -1,5 +1,5 @@
-// A background layer that the keyframes of the kit move: the stripes of a progress (.cz-progress__fill), the sheen
-// of a skeleton (.cz-skeleton), the foil of a card (.cz-tcard__foil). It is one image of the layer, a tile or a band,
+// A background layer that the keyframes of the kit move: the stripes of a progress (.gz-progress__fill), the sheen
+// of a skeleton (.gz-skeleton), the foil of a card (.gz-tcard__foil). It is one image of the layer, a tile or a band,
 // painted once and laid over the outline of the piece; a pose's flow slides it as background-position slides the
 // layer of a 2D background. What stands under it and above it (the fill's colour, its gloss) is the piece's own.
 import * as React from "react";
@@ -12,7 +12,7 @@ import { SpatialUnlitMaterial } from "./materials";
 import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SPATIAL_PLANE_GAP } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { SPATIAL_FINE_PX_PER_METER, SPATIAL_TEXTURE_MAX_PX } from "./units";
 
 export type SpatialFlowProps = {
@@ -23,7 +23,7 @@ export type SpatialFlowProps = {
   radius?: number;
   /**
    * One image of the layer, in design px: a tile of a repeating gradient, which tiles over the box
-   * (.cz-progress__fill: 22.63px square), or the image a position in % moves inside the box (.cz-skeleton: 300% of
+   * (.gz-progress__fill: 22.63px square), or the image a position in % moves inside the box (.gz-skeleton: 300% of
    * its width). It is what a position in % of the keyframes is taken of, so it is the pose's extent too.
    */
   image: { width: number; height: number };
@@ -43,12 +43,12 @@ export type SpatialFlowProps = {
 
 /**
  * One moving layer of a background, centred on the origin of its group: the image `paint` paints, tiled or spread
- * over the outline of `size` as its background-size says, and slid every frame by the flow of `pose` (cz-stripes,
- * cz-sheen, cz-foil). A piece gives its hook `size` and `image` as the extent, so a position in px and one in %
+ * over the outline of `size` as its background-size says, and slid every frame by the flow of `pose` (gz-stripes,
+ * gz-sheen, gz-foil). A piece gives its hook `size` and `image` as the extent, so a position in px and one in %
  * land where the stylesheet puts them.
  */
 function SpatialFlow({ pose, size, radius = 0, image, paint, unit, z = SPATIAL_PLANE_GAP, renderOrder = 0 }: SpatialFlowProps) {
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const each = unit ?? theme.px(1);
   const geometry = React.useMemo(() => createFaceGeometry("rect", size.width * each, size.height * each, radius * each), [size.width, size.height, radius, each]);
   React.useEffect(() => () => disposeGpu(geometry), [geometry]);

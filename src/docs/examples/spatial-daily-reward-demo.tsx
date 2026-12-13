@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialDailyReward, type SpatialDailyRewardDay } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { Coin } from "@/docs/art";
 import { Gem, Hoe } from "@/docs/art/game";
 import { fitStage } from "@/docs/spatial/stage-fit";
@@ -34,7 +34,7 @@ export default function SpatialDailyRewardDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDailyReward
         id="demo-daily"
         days={DAYS}

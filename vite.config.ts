@@ -3,15 +3,15 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
-// GitHub Pages serves dist/ at https://cozy-ui-framework.github.io/cozy-ui/; a Vercel rewrite in the solo-framework
-// project proxies it at https://framework.solo.engineer/cozy-ui/. Both paths start with /cozy-ui/, the base.
+// GitHub Pages serves dist/ at https://goozz-ui.github.io/goozz-ui/; a Vercel rewrite in the solo-framework
+// project proxies it at https://framework.solo.engineer/goozz-ui/. Both paths start with /goozz-ui/, the base.
 export default defineConfig(({ mode }) => ({
-  base: mode === "single" ? "./" : "/cozy-ui/",
+  base: mode === "single" ? "./" : "/goozz-ui/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
-      "@0xtrou/cozy-ui-xr-emulator": path.resolve(import.meta.dirname, "./packages/cozy-ui-xr-emulator/src/index.ts"),
+      "@0xtrou/goozz-ui-xr-emulator": path.resolve(import.meta.dirname, "./packages/goozz-ui-xr-emulator/src/index.ts"),
     },
   },
   build:

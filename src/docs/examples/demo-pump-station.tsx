@@ -7,7 +7,7 @@ import {
   GameShellStage,
 } from "@/components/ui/game-shell";
 import { SelectionProvider, useSelection } from "@/components/ui/selection-core";
-import { CozySoundProvider, useCozySound } from "@/components/ui/sound";
+import { GoozzSoundProvider, useGoozzSound } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -16,10 +16,10 @@ import { Gauge, type GaugeZone } from "@/components/ui/gauge";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { TimeSeriesChart, type TimeSeries } from "@/components/ui/time-series-chart";
 import { SpatialA11yMirror, SpatialProvider, useSpatialContext } from "@/spatial/input";
-import { useCozySpatialColors, type CozySpatialMaterial } from "@/spatial/theme";
+import { useGoozzSpatialColors, type GoozzSpatialMaterial } from "@/spatial/theme";
 import { EmulatedQuestSwitch, useXrEmulation } from "../xr-emulation";
 
-const MATERIAL_NAME: Record<CozySpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
+const MATERIAL_NAME: Record<GoozzSpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
 import type { PumpValve } from "../spatial/pump-station-scene";
 
 // Client-only dynamic import so Node SSR prerendering never touches WebGL or Three.js.
@@ -80,13 +80,13 @@ function PumpStationInner({
   material,
   onMaterialChange,
 }: {
-  material: CozySpatialMaterial | undefined;
-  onMaterialChange: (next: CozySpatialMaterial) => void;
+  material: GoozzSpatialMaterial | undefined;
+  onMaterialChange: (next: GoozzSpatialMaterial) => void;
 }) {
   const { selectedId, select } = useSelection();
   const { mode, setMode, arPlacement, dispatchAr } = useSpatialContext();
-  const { muted, toggleMuted, play } = useCozySound();
-  const theme = useCozySpatialColors(material);
+  const { muted, toggleMuted, play } = useGoozzSound();
+  const theme = useGoozzSpatialColors(material);
 
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
@@ -184,7 +184,7 @@ function PumpStationInner({
   return (
     <div className="flex h-full w-full flex-col gap-3">
       {/* Control strip above GameShell so mode/camera/sound buttons never collide with the docked Inspector */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] px-3 py-2 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 shadow-sm">
         <div className="flex flex-wrap items-center gap-1.5">
           {(["desktop", "vr", "ar"] as const).map((m) => (
             <Button
@@ -311,7 +311,7 @@ function PumpStationInner({
             aria-label={`Material: ${MATERIAL_NAME[theme.material ?? "plastic"]}. Press for the next one.`}
             onClick={() => {
               // Plastic -> Liquid Glass -> Paper -> Plastic, on the 2D page and the 3D station together
-              const next: CozySpatialMaterial = theme.material === "glass" ? "paper" : theme.material === "paper" ? "plastic" : "glass";
+              const next: GoozzSpatialMaterial = theme.material === "glass" ? "paper" : theme.material === "paper" ? "plastic" : "glass";
               onMaterialChange(next);
               pushLog(`Switched 2D + 3D material to ${MATERIAL_NAME[next]}`);
             }}
@@ -336,7 +336,7 @@ function PumpStationInner({
           {mounted ? (
             <React.Suspense
               fallback={
-                <div className="grid h-full min-h-[600px] place-items-center bg-[var(--cz-page)] text-sm text-[var(--cz-text-muted)]">
+                <div className="grid h-full min-h-[600px] place-items-center bg-[var(--gz-page)] text-sm text-[var(--gz-text-muted)]">
                   Loading 3D Pump Station…
                 </div>
               }
@@ -360,7 +360,7 @@ function PumpStationInner({
               </div>
             </React.Suspense>
           ) : (
-            <div className="grid h-[600px] place-items-center bg-[var(--cz-page)] text-sm text-[var(--cz-text-muted)]">
+            <div className="grid h-[600px] place-items-center bg-[var(--gz-page)] text-sm text-[var(--gz-text-muted)]">
               Interactive 3D Pump Station (WebGL / R3F)
             </div>
           )}
@@ -369,8 +369,8 @@ function PumpStationInner({
 
         {/* Bottom-left HUD: 2D Schematic synced on selectedId */}
         <GameShellHud position="bottom-left">
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--cz-outline)] bg-[var(--cz-surface)] p-2 shadow-md">
-            <span className="px-1 text-xs font-bold text-[var(--cz-text-muted)]">2D Schematic</span>
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] p-2 shadow-md">
+            <span className="px-1 text-xs font-bold text-[var(--gz-text-muted)]">2D Schematic</span>
             {valves.map((v) => (
               <Button
                 key={v.id}
@@ -472,9 +472,9 @@ function PumpStationInner({
           description="Press Escape to close this overlay and return focus to the Inspector."
           size="sm"
         >
-          <div className="grid gap-2 text-xs text-[var(--cz-text-muted)]" aria-live="polite">
+          <div className="grid gap-2 text-xs text-[var(--gz-text-muted)]" aria-live="polite">
             {events.map((line, i) => (
-              <div key={i} className="rounded-lg bg-[var(--cz-surface-sunken)] px-3 py-2 text-[var(--cz-text)]">
+              <div key={i} className="rounded-lg bg-[var(--gz-surface-sunken)] px-3 py-2 text-[var(--gz-text)]">
                 {line}
               </div>
             ))}
@@ -486,14 +486,14 @@ function PumpStationInner({
 }
 
 export default function Demo() {
-  const [material, setMaterial] = React.useState<CozySpatialMaterial | undefined>(undefined);
+  const [material, setMaterial] = React.useState<GoozzSpatialMaterial | undefined>(undefined);
   return (
-    <CozySoundProvider defaultVolume={0.65}>
+    <GoozzSoundProvider defaultVolume={0.65}>
       <SelectionProvider defaultSelectedId="V-102">
         <SpatialProvider defaultMode="desktop" material={material}>
           <PumpStationInner material={material} onMaterialChange={setMaterial} />
         </SpatialProvider>
       </SelectionProvider>
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   );
 }

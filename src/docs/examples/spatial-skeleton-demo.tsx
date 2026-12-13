@@ -1,5 +1,5 @@
 import { SpatialSkeleton, SpatialText } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The block of the 2D demo (max-w-sm) and the disc of its left column, in metres. */
 const BLOCK = 1.44;
@@ -15,7 +15,7 @@ export default function SpatialSkeletonDemo() {
       target={[0, 0.26, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The shape the 2D demo lays out: a round placeholder and two lines, sized like the content they hold. */}
       <SpatialSkeleton width={DISC} height={DISC} radius={FULL} position={[-BLOCK / 2 + DISC / 2, 0.34, 0.02]} />
       <SpatialSkeleton width={0.72} height={0.075} position={[-BLOCK / 2 + DISC + 0.04 + 0.36, 0.375, 0.02]} />

@@ -1,8 +1,8 @@
-// A cozy village map for the GameMap examples (MIT), 1200 × 800 map units.
+// A snug village map for the GameMap examples (MIT), 1200 × 800 map units.
 // Original art: river, rice paddies, lanes, houses, bamboo and a hill.
 import type { SVGProps } from "react";
 
-const O = "var(--cz-outline)";
+const O = "var(--gz-outline)";
 
 const house = (x: number, y: number, roof = "#C65A3A", s = 1) => (
   <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">

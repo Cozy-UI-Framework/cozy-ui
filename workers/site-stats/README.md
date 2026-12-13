@@ -1,17 +1,17 @@
-# cozy-ui-stats
+# goozz-ui-stats
 
-The public stats API of the Cozy UI docs, at
-[`framework.solo.engineer/cozy-ui/api/`](https://framework.solo.engineer/cozy-ui/api/). One endpoint per business
+The public stats API of the Goozz UI docs, at
+[`framework.solo.engineer/goozz-ui/api/`](https://framework.solo.engineer/goozz-ui/api/). One endpoint per business
 metric:
 
 | Endpoint | Metric | Shape |
 |---|---|---|
-| `/cozy-ui/api/` | The list of endpoints | `{ endpoints: [{ path, title, description, refreshSeconds }] }` |
-| `/cozy-ui/api/stats` | Community totals (homepage Community Quest) | `{ visitors, sessions, pageviews, countries, componentsExplored, since, updatedAt, live }` |
-| `/cozy-ui/api/popular` | Most explored pages | `{ pages: [{ path, title, group, explorers }], updatedAt, live }` |
-| `/cozy-ui/api/components` | Most explored components | `{ components: [{ path, title, group, explorers }], updatedAt, live }` |
-| `/cozy-ui/api/activity` | Village growth: 30 UTC days, this week against the week before | `{ days: [{ date, explorers, pageviews }], thisWeek, lastWeek, updatedAt, live }` |
-| `/cozy-ui/api/sources` | How explorers find Cozy UI, by channel | `{ channels: [{ id, label, explorers }], updatedAt, live }` |
+| `/goozz-ui/api/` | The list of endpoints | `{ endpoints: [{ path, title, description, refreshSeconds }] }` |
+| `/goozz-ui/api/stats` | Community totals (homepage Community Quest) | `{ visitors, sessions, pageviews, countries, componentsExplored, since, updatedAt, live }` |
+| `/goozz-ui/api/popular` | Most explored pages | `{ pages: [{ path, title, group, explorers }], updatedAt, live }` |
+| `/goozz-ui/api/components` | Most explored components | `{ components: [{ path, title, group, explorers }], updatedAt, live }` |
+| `/goozz-ui/api/activity` | Village growth: 30 UTC days, this week against the week before | `{ days: [{ date, explorers, pageviews }], thisWeek, lastWeek, updatedAt, live }` |
+| `/goozz-ui/api/sources` | How explorers find Goozz UI, by channel | `{ channels: [{ id, label, explorers }], updatedAt, live }` |
 
 ## What may be shown
 
@@ -20,8 +20,8 @@ sites (solo.engineer, publication, gumpbox, snapfzz, ...). What is published is 
 [`metrics.mjs`](metrics.mjs), one metric at a time:
 
 - **Fixed queries.** Each metric declares its HogQL queries as constants. Every one is scoped by `DOCS_PAGEVIEWS`
-  (`scripts/site-stats-core.mjs`): pageviews tagged `app = cozy-ui`, host `framework.solo.engineer`, path under
-  `/cozy-ui/`, bots excluded.
+  (`scripts/site-stats-core.mjs`): pageviews tagged `app = goozz-ui`, host `framework.solo.engineer`, path under
+  `/goozz-ui/`, bots excluded.
 - **No parameters.** The request only picks a metric by name. Its query string, body and headers are never read, and
   the Worker has no vars: the PostHog host and project are constants.
 - **Fixed outputs.** Each metric builds its answer field by field. Extra columns PostHog returns are dropped.
@@ -44,7 +44,7 @@ the endpoint answers 503 and the homepage keeps the snapshot it was built with.
 
 - `POSTHOG_PERSONAL_API_KEY`: a PostHog personal API key with read-only scopes, limited to project 233876. Never a
   key with write scopes: this Worker answers the public internet.
-- Route `framework.solo.engineer/cozy-ui/api/*` in the `solo.engineer` zone. The hostname is a proxied CNAME to
+- Route `framework.solo.engineer/goozz-ui/api/*` in the `solo.engineer` zone. The hostname is a proxied CNAME to
   Vercel, so the route runs on Cloudflare before the Vercel rewrite to GitHub Pages. The route and the Worker are
   listed in `deploy/production.json` here and in the solo.engineer deploy manifest.
 
@@ -55,6 +55,6 @@ Needs `CLOUDFLARE_API_TOKEN` (Workers scripts and routes for the solo.engineer z
 ```bash
 npx wrangler deploy -c workers/site-stats/wrangler.toml
 npx wrangler secret put POSTHOG_PERSONAL_API_KEY -c workers/site-stats/wrangler.toml
-curl -s https://framework.solo.engineer/cozy-ui/api/                          # the endpoint list
-curl -sI https://framework.solo.engineer/cozy-ui/api/stats                    # 200, X-Stats-Cache: miss, then hit
+curl -s https://framework.solo.engineer/goozz-ui/api/                          # the endpoint list
+curl -sI https://framework.solo.engineer/goozz-ui/api/stats                    # 200, X-Stats-Cache: miss, then hit
 ```

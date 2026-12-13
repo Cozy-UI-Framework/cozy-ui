@@ -15,7 +15,7 @@ export default function SkillTreeDemo() {
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="reward" size="sm" onClick={() => setTotal((t) => t + 1)}>+1 point</Button>
         <Button variant="secondary" size="sm" onClick={() => setLevel((l) => l + 1)}>Level up</Button>
-        <span className="text-sm" style={{ color: "var(--cz-text-muted)" }}>Farmer level {level}</span>
+        <span className="text-sm" style={{ color: "var(--gz-text-muted)" }}>Farmer level {level}</span>
       </div>
       <SkillTree
         nodes={FARMER_NODES}

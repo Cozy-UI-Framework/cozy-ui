@@ -8,7 +8,7 @@ export type ScoreSide = {
   name: string;
   /** The score. */
   score: number;
-  /** Clock time in seconds the score last changed. Pass it in a CozyFrame; live it is noticed on its own. */
+  /** Clock time in seconds the score last changed. Pass it in a GoozzFrame; live it is noticed on its own. */
   changedAt?: number;
   /** Colour of the name. Default: `primary` for home, `info` for away. */
   tone?: "primary" | "info" | "success" | "reward";
@@ -24,7 +24,7 @@ export type ScoreboardProps = Omit<React.ComponentProps<"div">, "children"> & {
 };
 
 /**
- * A compact score card: two names and two scores, the scores bump when they change. Inside a CozyFrame it is a pure
+ * A compact score card: two names and two scores, the scores bump when they change. Inside a GoozzFrame it is a pure
  * function of the frame time and each side's `changedAt`; live it notices the change itself.
  */
 export function Scoreboard({ home, away, separator = "–", live = false, className, ...props }: ScoreboardProps) {
@@ -40,20 +40,20 @@ export function Scoreboard({ home, away, separator = "–", live = false, classN
       role={announce ? "status" : undefined}
       aria-live={announce ? "polite" : undefined}
       aria-atomic={live ? true : undefined}
-      className={cn("cz-scoreboard", className)}
+      className={cn("gz-scoreboard", className)}
       {...props}
     >
-      <span className="cz-sr-only">{`${home.name} ${home.score}, ${away.name} ${away.score}`}</span>
-      <div className="cz-scoreboard__row" aria-hidden="true">
-        <span className="cz-scoreboard__name" data-tone={home.tone ?? "primary"}>
+      <span className="gz-sr-only">{`${home.name} ${home.score}, ${away.name} ${away.score}`}</span>
+      <div className="gz-scoreboard__row" aria-hidden="true">
+        <span className="gz-scoreboard__name" data-tone={home.tone ?? "primary"}>
           {home.name}
         </span>
-        <span className="cz-scoreboard__score">
+        <span className="gz-scoreboard__score">
           <span style={{ scale: homeScale }}>{home.score}</span>
-          <span className="cz-scoreboard__sep">{separator}</span>
+          <span className="gz-scoreboard__sep">{separator}</span>
           <span style={{ scale: awayScale }}>{away.score}</span>
         </span>
-        <span className="cz-scoreboard__name" data-tone={away.tone ?? "info"}>
+        <span className="gz-scoreboard__name" data-tone={away.tone ?? "info"}>
           {away.name}
         </span>
       </div>

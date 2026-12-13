@@ -1,5 +1,5 @@
 // The kit's tooltip (tooltip-state.ts, components/spatial-tooltip.tsx) held against the 2D one (src/components/ui/
-// tooltip.tsx on Radix) and the rule that draws it (.cz-tooltip): its two numbers, when it opens and when it
+// tooltip.tsx on Radix) and the rule that draws it (.gz-tooltip): its two numbers, when it opens and when it
 // closes, the tag it is cut from (already the floating layer's, LAYER_RULE.tooltip), and the way the control it
 // explains tells it what it is doing without knowing what wraps it.
 // Run: pnpm test
@@ -20,47 +20,47 @@ const entry = source("../src/docs/entries/spatial-tooltip.ts");
 /** A component's source without its comments: what it says is what it does. */
 const code = (text) => text.replace(/\/\/.*$/gm, "").replace(/\/\*[^]*?\*\//g, "");
 
-test("the numbers are the ones the 2D tooltip and .cz-tooltip are drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones the 2D tooltip and .gz-tooltip are drawn with, in plastic and under Liquid Glass", () => {
   // TooltipProvider's delayDuration, and the width the tag may not pass.
   assert.ok(twoD.includes("delayDuration = 120"), "the 2D provider waits 120ms");
   assert.equal(TOOLTIP.delay, 120);
-  plastic.declares(".cz-tooltip", "max-width: 260px");
+  plastic.declares(".gz-tooltip", "max-width: 260px");
   assert.equal(TOOLTIP.maxWidth, 260);
   // The rule the tag is cut from: its padding, its thin outline, its radius, its type and its ink.
   plastic.declares(
-    ".cz-tooltip",
-    "padding: var(--cz-space-2) var(--cz-space-3)",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-sm)",
-    "color: var(--cz-tooltip-text)",
-    "font-size: var(--cz-font-size-sm)",
+    ".gz-tooltip",
+    "padding: var(--gz-space-2) var(--gz-space-3)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-sm)",
+    "color: var(--gz-tooltip-text)",
+    "font-size: var(--gz-font-size-sm)",
     "line-height: 1.4",
-    "box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), 0 4px 0 var(--cz-outline), 0 10px 10px -6px var(--cz-contact)",
+    "box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), 0 4px 0 var(--gz-outline), 0 10px 10px -6px var(--gz-contact)",
   );
   // What the floating layer makes of it, and what the tooltip asks of it: the room round the text, and the border.
   assert.deepEqual([LAYER_RULE.tooltip.padding.top, LAYER_RULE.tooltip.padding.right, LAYER_RULE.tooltip.padding.bottom, LAYER_RULE.tooltip.padding.left], [tokens.space["2"], tokens.space["3"], tokens.space["2"], tokens.space["3"]]);
   assert.deepEqual([LAYER_LOOK.tooltip.depth, LAYER_RULE.tooltip.offset, LAYER_RULE.tooltip.arrow, LAYER_RULE.tooltip.role], [4, 6, [14, 7], "tooltip"]);
-  assert.ok(twoD.includes("sideOffset = 6") && twoD.includes('className="cz-tooltip__arrow" width={14} height={7}'), "as TooltipContent writes them");
+  assert.ok(twoD.includes("sideOffset = 6") && twoD.includes('className="gz-tooltip__arrow" width={14} height={7}'), "as TooltipContent writes them");
   assert.ok(spatial.includes('spatialBorderPx("tag", colors.isGlass, tokens)'), "the room is taken inside the tag's border, as the finish makes it");
   // The text is size-sm on a line 1.4 times its size: the kit has no token for 1.4, so the variant keeps it.
   assert.deepEqual(resolveTextStyle(tokens, "tooltip"), { size: tokens.font.sizeSm, weight: tokens.font.weightRegular, lineHeight: 1.4 });
   assert.ok(spatial.includes('<SpatialText variant="tooltip"'), "the tag's text is set in it");
   // Under Liquid Glass the tag is a clear pill with no border and no arrow.
-  glass.declares(".cz-tooltip", "border-width: 0", "border-radius: var(--cz-radius-full)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
-  glass.declares(".cz-tooltip__arrow", "opacity: 0");
+  glass.declares(".gz-tooltip", "border-width: 0", "border-radius: var(--gz-radius-full)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
+  glass.declares(".gz-tooltip__arrow", "opacity: 0");
 });
 
 test("it swings in and it fades out with the rule's own animations, in both materials", () => {
-  plastic.declares(".cz-tooltip", "animation: cz-swing var(--cz-motion-slow) var(--cz-motion-ease-out)");
-  plastic.declares('.cz-tooltip[data-state="closed"]', "animation: cz-fade-out var(--cz-motion-fast) ease-in forwards");
+  plastic.declares(".gz-tooltip", "animation: gz-swing var(--gz-motion-slow) var(--gz-motion-ease-out)");
+  plastic.declares('.gz-tooltip[data-state="closed"]', "animation: gz-fade-out var(--gz-motion-fast) ease-in forwards");
   for (const material of ["plastic", "glass"]) {
-    const in_ = kitPlays("cz-swing var(--cz-motion-slow) var(--cz-motion-ease-out)", { material });
-    const out = kitPlays("cz-fade-out var(--cz-motion-fast) ease-in forwards", { material });
+    const in_ = kitPlays("gz-swing var(--gz-motion-slow) var(--gz-motion-ease-out)", { material });
+    const out = kitPlays("gz-fade-out var(--gz-motion-fast) ease-in forwards", { material });
     assert.equal(in_.durationMs, tokens.motion.slow);
     assert.equal(out.durationMs, tokens.motion.fast);
   }
   // The layer plays them: the tooltip hands no animation of its own.
-  assert.ok(!/kitAnimation\(|useSpatialLoop\(|cz-[a-z-]+ /.test(code(spatial)), "SpatialTooltip names no animation: SpatialLayer does");
+  assert.ok(!/kitAnimation\(|useSpatialLoop\(|gz-[a-z-]+ /.test(code(spatial)), "SpatialTooltip names no animation: SpatialLayer does");
 });
 
 test("a pointer that rests opens the tag after the delay, the keyboard opens it at once, and a press or a pointer that leaves closes it", () => {
@@ -107,7 +107,7 @@ test("the tag is the floating layer's, stood beside the control, as wide as what
   assert.ok(spatial.includes('size={{ width, height: "auto" }}'), "as tall as what it says");
   assert.ok(spatial.includes("anchor={control}"), "stood beside the control it explains");
   assert.ok(spatial.includes("label={label}"), "and read by its words");
-  // .cz-tooltip: as wide as its line, up to 260px; a longer line wraps inside the full width.
+  // .gz-tooltip: as wide as its line, up to 260px; a longer line wraps inside the full width.
   assert.ok(spatial.includes("const width = rich ? rich.width + round : fits ? line.width + round : maxWidth;"), "as wide as what it says, up to the max-width");
   assert.ok(spatial.includes("(fits ? line : measure(content, \"tooltip\", room))"), "a longer line wraps inside the room");
   // The side the 2D one stands on, and the open state in both hands: the app's, or the pointer's and the keyboard's.

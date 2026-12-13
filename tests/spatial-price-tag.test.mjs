@@ -1,4 +1,4 @@
-// The kit's price tag (price-tag-state.ts) held against its rule (.cz-price in components.css), the 2D PriceTag
+// The kit's price tag (price-tag-state.ts) held against its rule (.gz-price in components.css), the 2D PriceTag
 // (src/components/ui/economy-core.tsx) and the Spatial part that draws it. Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,12 +10,12 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const near = (a, b, what) => assert.ok(Math.abs(a - b) < 1e-9, `${what}: ${a} is not ${b}`);
 
 test("the numbers are the rule's", () => {
-  plastic.declares(".cz-price", "gap: 0.3em", "font-size: 15px", "line-height: 1");
-  plastic.declares('.cz-price[data-size="sm"]', "font-size: 13px");
-  plastic.declares('.cz-price[data-size="lg"]', "font-size: 19px");
-  plastic.declares(".cz-price__icon", "width: 1.35em", "height: 1.35em");
-  plastic.declares(".cz-price__was", "color: var(--cz-text-muted)", "font-size: 0.82em", "text-decoration-thickness: 2px");
-  plastic.declares(".cz-price[data-short] .cz-price__amount", "color: var(--cz-danger-ink)");
+  plastic.declares(".gz-price", "gap: 0.3em", "font-size: 15px", "line-height: 1");
+  plastic.declares('.gz-price[data-size="sm"]', "font-size: 13px");
+  plastic.declares('.gz-price[data-size="lg"]', "font-size: 19px");
+  plastic.declares(".gz-price__icon", "width: 1.35em", "height: 1.35em");
+  plastic.declares(".gz-price__was", "color: var(--gz-text-muted)", "font-size: 0.82em", "text-decoration-thickness: 2px");
+  plastic.declares(".gz-price[data-short] .gz-price__amount", "color: var(--gz-danger-ink)");
   assert.deepEqual(PRICE_FONT, { sm: 13, md: 15, lg: 19 });
   assert.deepEqual([PRICE_RULE.gapEm, PRICE_RULE.iconEm, PRICE_RULE.wasEm, PRICE_RULE.strike, PRICE_RULE.lineHeight], [0.3, 1.35, 0.82, 2, 1]);
 });

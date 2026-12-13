@@ -1,5 +1,5 @@
 // The interactive card (panel-interactive-state.ts, spatial-panel.tsx) held against the rule that makes a card a button
-// (.cz-card--interactive in components.css). Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-panel-interactive.test.mjs
+// (.gz-card--interactive in components.css). Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-panel-interactive.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -9,11 +9,11 @@ import * as local from "../src/spatial/panel-interactive-state.ts";
 const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 test("the rule's rise, its deeper shadow and its sink are the stylesheet's", () => {
-  plastic.declares(".cz-card--interactive", "cursor: pointer");
-  plastic.declares(".cz-card--interactive:hover", "translate: 0 -4px");
-  plastic.declares(".cz-card--interactive:active", "translate: 0 3px", "transition-duration: var(--cz-motion-instant)");
-  // The hover's shadow stands 2 px further down than the rest (calc(var(--cz-depth-lift) + 2px)): held by the rule's own text.
-  assert.ok(plastic.rulesOf(".cz-card--interactive:hover")[0].includes("0 calc(var(--cz-depth-lift) + 2px) 0 var(--cz-surface-wall)"), "the hover's wall is 2 px deeper");
+  plastic.declares(".gz-card--interactive", "cursor: pointer");
+  plastic.declares(".gz-card--interactive:hover", "translate: 0 -4px");
+  plastic.declares(".gz-card--interactive:active", "translate: 0 3px", "transition-duration: var(--gz-motion-instant)");
+  // The hover's shadow stands 2 px further down than the rest (calc(var(--gz-depth-lift) + 2px)): held by the rule's own text.
+  assert.ok(plastic.rulesOf(".gz-card--interactive:hover")[0].includes("0 calc(var(--gz-depth-lift) + 2px) 0 var(--gz-surface-wall)"), "the hover's wall is 2 px deeper");
   assert.equal(local.CARD_HOVER.riseY, 4, "the rise is 4 px");
   assert.equal(local.CARD_HOVER.depthAdd, 2, "the shadow goes 2 px deeper");
   assert.equal(local.CARD_ACTIVE.sinkY, 3, "the sink is 3 px");

@@ -28,7 +28,7 @@ export function check(condition, message) {
 
 /**
  * Starts the vite dev server of the repo on PORT (strict: a taken port is an error, never another port). SPATIAL_POINTER_URL=
- * http://localhost:4184/cozy-ui/ reuses a running one instead. The server does not watch the tree and sends no hot updates: a
+ * http://localhost:4184/goozz-ui/ reuses a running one instead. The server does not watch the tree and sends no hot updates: a
  * hook or another session rewriting a file (tokens.ts, tokens.css) would otherwise reload the page under a proof. Its
  * dependency cache is its own, so it does not rewrite the one the owner's server on 4184 reads.
  */
@@ -42,8 +42,8 @@ export async function startServer() {
     server: { port: PORT, strictPort: true, watch: null, hmr: false },
   });
   await server.listen();
-  console.log(`spatial-pointer: dev server on http://localhost:${PORT}/cozy-ui/ (no file watching, no hot updates)`);
-  return { base: `http://localhost:${PORT}/cozy-ui/`, close: () => server.close() };
+  console.log(`spatial-pointer: dev server on http://localhost:${PORT}/goozz-ui/ (no file watching, no hot updates)`);
+  return { base: `http://localhost:${PORT}/goozz-ui/`, close: () => server.close() };
 }
 
 export function launchBrowser() {

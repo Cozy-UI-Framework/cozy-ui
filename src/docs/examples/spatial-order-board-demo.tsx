@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialOrderBoard } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Coin, Grain, Sprout } from "@/docs/art";
 import { BuffaloFace, CatFace, Gem, Hoe, RabbitFace } from "@/docs/art/game";
@@ -58,7 +58,7 @@ export default function SpatialOrderBoardDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={STAGE.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       {/* The board on the console's wall, framed by fitStage as a board is: it fills the stage, its notes at the size the row allows. */}
       <SpatialOrderBoard
         id="demo-orders"

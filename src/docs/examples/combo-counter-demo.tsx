@@ -15,7 +15,7 @@ export default function ComboCounterDemo() {
           Reset
         </Button>
       </div>
-      <p className="text-center text-sm text-[var(--cz-text-muted)]">Press Hit: the badge pops on each increase.</p>
+      <p className="text-center text-sm text-[var(--gz-text-muted)]">Press Hit: the badge pops on each increase.</p>
     </div>
   );
 }

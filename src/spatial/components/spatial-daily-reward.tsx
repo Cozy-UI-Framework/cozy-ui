@@ -1,4 +1,4 @@
-// The kit's daily reward calendar with real depth (.cz-daily in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The kit's daily reward calendar with real depth (.gz-daily in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by DailyReward in src/components/ui/daily-reward.tsx): N days of rewards as tiles that are claimed, today, missed or upcoming,
 // a streak, a countdown to the next reward and the Claim button for today. The game owns the clock and the claim rules: this
 // draws the board and reports the tap. The arithmetic and the rule's words are in daily-reward-state.ts.
@@ -13,10 +13,10 @@ import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type Spati
 import { centredFrame } from "../frame";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { SpatialButton } from "./spatial-button";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import {
   DAILY_RULE,
   DEFAULT_DAILY_LABELS,
@@ -72,7 +72,7 @@ export type SpatialDailyRewardProps<T = unknown> = {
   bare?: boolean;
   /** Override built-in text for translation. */
   labels?: Partial<DailyRewardLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** Where the calendar stands in the frame around it, in design px. Default: the whole frame. */
   box?: SpatialBox;
   /** How far it stands off the face it is on, in design px, when `box` places it. */
@@ -106,12 +106,12 @@ type DayFaceProps<T> = {
   pressed: boolean;
   focused: boolean;
   handlers?: ReturnType<typeof useSpatialControl>["pointerHandlers"];
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 function DayFace<T>({ day, state, big, reward, currencies, rightLabels, box, claimable, hovered, pressed, focused, handlers, material }: DayFaceProps<T>) {
   const frame = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const pad = DAILY_RULE.tilePadY;
@@ -214,7 +214,7 @@ function SpatialDailyReward<T = unknown>({
   currencies = {}, columns, bare = false, labels: labelsProp, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
 }: SpatialDailyRewardProps<T>) {
   const parent = useSpatialFrame();
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: DailyRewardLabels = { ...DEFAULT_DAILY_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-daily-reward-${React.useId()}`;
@@ -364,7 +364,7 @@ function SpatialDailyGrid<T>({
   canClaim: boolean;
   currencies: Record<string, Currency>;
   labels: DailyRewardLabels;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onClaim: (day: SpatialDailyRewardDay<T>) => void;
 }) {
   return (
@@ -402,9 +402,9 @@ function BarLine({ id, y, height, width, pad, claimable, claimLabel, onClaim, st
   onClaim: () => void;
   statusText: string;
   timer: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   useSpatialNote(`${id}-bar`, timer ? "timer" : "status", statusText);
   const statusStyle = style(DAILY_RULE.statusPx, DAILY_RULE.statusWeight, tokens.font.lineHeight);
   return (

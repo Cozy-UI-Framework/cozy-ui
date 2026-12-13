@@ -1,4 +1,4 @@
-// The kit's separator with real depth (.cz-separator in components.css, drawn in 2D by
+// The kit's separator with real depth (.gz-separator in components.css, drawn in 2D by
 // src/components/ui/separator.tsx): a carved groove 2px thick, as long as it is given, painted with the words
 // of its rule — the soft outline of the groove, or a strip of tinted glass — and the light line its box-shadow
 // throws beside it, drawn on a plane behind the piece (SpatialCast). It is a flat piece: it stands on the face
@@ -11,16 +11,16 @@ import { SEPARATOR, SEPARATOR_GLASS, SEPARATOR_LENGTH, SEPARATOR_PLASTIC, type S
 import { SpatialCast } from "../cast";
 import { colorWithAlpha } from "../material";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
-import type { CozySpatialMaterial } from "../material";
+import { useGoozzSpatialTheme } from "../theme";
+import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialSeparatorProps = {
-  /** .cz-separator[data-orientation]: the groove runs across, or down. */
+  /** .gz-separator[data-orientation]: the groove runs across, or down. */
   orientation?: SeparatorOrientation;
   /** How long the groove is, in scene units (meters): across for a horizontal one, down for a vertical one. Default: the max-w-sm (384px) the 2D demos give their block. `box` is then read instead when it is given. */
   length?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -31,7 +31,7 @@ export type SpatialSeparatorProps = {
 };
 
 /**
- * 3D Cozy separator, the .cz-separator of the kit with real depth: a groove of --cz-outline-soft with the light
+ * 3D separator, the .gz-separator of the kit with real depth: a groove of --gz-outline-soft with the light
  * line of its box-shadow, or a strip of tinted glass under Liquid Glass.
  */
 function SpatialSeparator({
@@ -44,7 +44,7 @@ function SpatialSeparator({
   box,
   lift = 0,
 }: SpatialSeparatorProps) {
-  const { px, colors, read } = useCozySpatialTheme(material);
+  const { px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const each = px(1);
   // On a board the groove is as long as its box runs along its orientation; on its own, its length.

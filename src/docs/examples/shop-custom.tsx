@@ -25,10 +25,10 @@ export default function Demo() {
       labels={{ buy: "Acheter", soldOut: "Épuisé", owned: "Possédé", all: "Tout", left: (n) => `${n} restants`, endsIn: (t) => `Fin dans ${t}`, notEnough: "solde insuffisant" }}
       renderItem={(item, state) => (
         <>
-          <span className="cz-shop__art">{item.icon}</span>
-          <span className="cz-shop__name">{item.name}</span>
-          {item.data?.growMin != null && <span className="cz-shop__limit">Prêt en {item.data.growMin} min</span>}
-          {state.lowStock && <span className="cz-shop__stock">{item.stock} restants</span>}
+          <span className="gz-shop__art">{item.icon}</span>
+          <span className="gz-shop__name">{item.name}</span>
+          {item.data?.growMin != null && <span className="gz-shop__limit">Prêt en {item.data.growMin} min</span>}
+          {state.lowStock && <span className="gz-shop__stock">{item.stock} restants</span>}
         </>
       )}
     />

@@ -1,4 +1,4 @@
-// The kit's item card (item-info-state.ts) held against the rule that draws it (.cz-iteminfo in
+// The kit's item card (item-info-state.ts) held against the rule that draws it (.gz-iteminfo in
 // components.css, its Liquid Glass half in glass.css, the rarity colours at the sheet's root) and the 2D
 // component that renders it (src/components/ui/item-info.tsx on game-core.tsx): its three variants, what it
 // and its icon tile, stats block, rarity chip and compare deltas paint themselves with, the rarities, the
@@ -36,9 +36,9 @@ const button = source("../src/components/ui/button.tsx");
 const spatial = source("../src/spatial/components/spatial-item-info.tsx");
 const ROOT = ":where(:root, [data-palette], [data-theme])";
 const rarityColours = Object.fromEntries(
-  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--cz-rarity-${rarity}`, plastic.declaration(ROOT, `--cz-rarity-${rarity}`)]),
+  ["common", "uncommon", "rare", "epic", "legendary"].map((rarity) => [`--gz-rarity-${rarity}`, plastic.declaration(ROOT, `--gz-rarity-${rarity}`)]),
 );
-const withRoot = withVars(theme, { ...rarityColours, "--cz-danger-ink": plastic.declaration(ROOT, "--cz-danger-ink") });
+const withRoot = withVars(theme, { ...rarityColours, "--gz-danger-ink": plastic.declaration(ROOT, "--gz-danger-ink") });
 
 /** A measure that stands in for the canvas: every character 10px wide, each role its own line height. */
 const LINE = { name: 20, small: 20.3, meta: 17.4, button: 19.2 };
@@ -47,105 +47,105 @@ const measure = (text, role, maxWidth) => ({ width: Math.min(text.length * 10, m
 const wrapping = (text, role, maxWidth) =>
   maxWidth != null && text.length * 10 > maxWidth ? { width: maxWidth, height: LINE[role] * 2 } : measure(text, role);
 
-test("the numbers are the ones .cz-iteminfo is drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones .gz-iteminfo is drawn with, in plastic and under Liquid Glass", () => {
   plastic.declares(
-    ".cz-iteminfo",
-    "gap: var(--cz-space-3)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "font-size: var(--cz-font-size-sm)",
+    ".gz-iteminfo",
+    "gap: var(--gz-space-3)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "font-size: var(--gz-font-size-sm)",
     "margin-bottom: 4px",
   );
   // The board's background and box-shadow are the rule's own words, kept once and read by the painters.
-  assert.equal(plastic.declaration(".cz-iteminfo", "background"), ITEMINFO_LOOK.background);
-  assert.equal(plastic.declaration(".cz-iteminfo", "box-shadow"), ITEMINFO_LOOK.boxShadow);
-  plastic.declares('.cz-iteminfo[data-variant="card"]', "max-width: 340px");
-  plastic.declares('.cz-iteminfo[data-variant="compact"]', "gap: var(--cz-space-2)", "width: 260px", "padding: var(--cz-space-3)");
-  plastic.declares(".cz-iteminfo__head", "gap: var(--cz-space-3)");
+  assert.equal(plastic.declaration(".gz-iteminfo", "background"), ITEMINFO_LOOK.background);
+  assert.equal(plastic.declaration(".gz-iteminfo", "box-shadow"), ITEMINFO_LOOK.boxShadow);
+  plastic.declares('.gz-iteminfo[data-variant="card"]', "max-width: 340px");
+  plastic.declares('.gz-iteminfo[data-variant="compact"]', "gap: var(--gz-space-2)", "width: 260px", "padding: var(--gz-space-3)");
+  plastic.declares(".gz-iteminfo__head", "gap: var(--gz-space-3)");
   plastic.declares(
-    ".cz-iteminfo__icon",
+    ".gz-iteminfo__icon",
     "width: 56px",
     "height: 56px",
-    "border: var(--cz-border-thin) solid color-mix(in srgb, var(--rarity, var(--cz-outline-soft)) 80%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "border: var(--gz-border-thin) solid color-mix(in srgb, var(--rarity, var(--gz-outline-soft)) 80%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
-  plastic.declares('.cz-iteminfo[data-variant="compact"] .cz-iteminfo__icon', "width: 44px", "height: 44px");
-  plastic.declares(".cz-iteminfo__icon > *", "width: 76%", "height: 76%", "object-fit: contain");
-  plastic.declares(".cz-iteminfo__titles", "gap: 4px");
-  plastic.declares(".cz-iteminfo__name", "font-size: var(--cz-font-size-md)", "line-height: 1.25");
-  plastic.declares(".cz-iteminfo__qty", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-iteminfo__meta", "gap: 6px 8px", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
-  plastic.declares(".cz-iteminfo__desc", "color: var(--cz-text-muted)", "line-height: 1.45");
+  plastic.declares('.gz-iteminfo[data-variant="compact"] .gz-iteminfo__icon', "width: 44px", "height: 44px");
+  plastic.declares(".gz-iteminfo__icon > *", "width: 76%", "height: 76%", "object-fit: contain");
+  plastic.declares(".gz-iteminfo__titles", "gap: 4px");
+  plastic.declares(".gz-iteminfo__name", "font-size: var(--gz-font-size-md)", "line-height: 1.25");
+  plastic.declares(".gz-iteminfo__qty", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-iteminfo__meta", "gap: 6px 8px", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
+  plastic.declares(".gz-iteminfo__desc", "color: var(--gz-text-muted)", "line-height: 1.45");
   plastic.declares(
-    ".cz-iteminfo__stats",
+    ".gz-iteminfo__stats",
     "gap: 4px",
-    "padding: var(--cz-space-2) var(--cz-space-3)",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-surface-sunken)",
+    "padding: var(--gz-space-2) var(--gz-space-3)",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-surface-sunken)",
   );
-  plastic.declares(".cz-iteminfo__stat", "gap: var(--cz-space-3)");
-  plastic.declares(".cz-iteminfo__stat dt", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-iteminfo__stat dd", "font-variant-numeric: tabular-nums");
-  plastic.declares(".cz-iteminfo__delta", "margin-left: 6px", "color: var(--cz-danger-ink)");
-  plastic.declares(".cz-iteminfo__delta[data-good]", "color: var(--cz-success-text-on-surface, var(--cz-success))");
-  plastic.declares(".cz-iteminfo__foot", "gap: var(--cz-space-2)");
-  plastic.declares(".cz-iteminfo__value", "color: var(--cz-text)", "font-variant-numeric: tabular-nums");
-  plastic.declares(".cz-iteminfo__actions", "gap: var(--cz-space-2)", "margin-left: auto");
-  // The actions are the kit's own sm buttons: min-height var(--cz-size-control-sm), padding 0 var(--cz-space-3),
+  plastic.declares(".gz-iteminfo__stat", "gap: var(--gz-space-3)");
+  plastic.declares(".gz-iteminfo__stat dt", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-iteminfo__stat dd", "font-variant-numeric: tabular-nums");
+  plastic.declares(".gz-iteminfo__delta", "margin-left: 6px", "color: var(--gz-danger-ink)");
+  plastic.declares(".gz-iteminfo__delta[data-good]", "color: var(--gz-success-text-on-surface, var(--gz-success))");
+  plastic.declares(".gz-iteminfo__foot", "gap: var(--gz-space-2)");
+  plastic.declares(".gz-iteminfo__value", "color: var(--gz-text)", "font-variant-numeric: tabular-nums");
+  plastic.declares(".gz-iteminfo__actions", "gap: var(--gz-space-2)", "margin-left: auto");
+  // The actions are the kit's own sm buttons: min-height var(--gz-size-control-sm), padding 0 var(--gz-space-3),
   // and the room each keeps under itself (margin-bottom), which makes the foot as tall as it is.
   plastic.declares(
-    ".cz-button--sm",
-    "--lift: var(--cz-depth-lift-sm)",
-    "min-height: var(--cz-size-control-sm)",
-    "margin-bottom: calc(var(--cz-depth-lift-sm) + 3px)",
-    "padding: 0 var(--cz-space-3)",
-    "font-size: var(--cz-font-size-sm)",
+    ".gz-button--sm",
+    "--lift: var(--gz-depth-lift-sm)",
+    "min-height: var(--gz-size-control-sm)",
+    "margin-bottom: calc(var(--gz-depth-lift-sm) + 3px)",
+    "padding: 0 var(--gz-space-3)",
+    "font-size: var(--gz-font-size-sm)",
   );
   assert.equal(ITEMINFO.buttonMargin, tokens.depth.liftSm + 3);
-  plastic.declares(".cz-button--sm", "min-height: var(--cz-size-control-sm)", "padding: 0 var(--cz-space-3)");
-  // The chip in the meta line is .cz-rarity, the rarity washed over the surface in a thin border of it.
+  plastic.declares(".gz-button--sm", "min-height: var(--gz-size-control-sm)", "padding: 0 var(--gz-space-3)");
+  // The chip in the meta line is .gz-rarity, the rarity washed over the surface in a thin border of it.
   plastic.declares(
-    ".cz-rarity",
+    ".gz-rarity",
     "height: 22px",
     "padding: 0 8px",
-    "border: var(--cz-border-thin) solid color-mix(in srgb, var(--rarity, var(--cz-outline)) 75%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-full)",
-    "background: color-mix(in srgb, var(--rarity, var(--cz-surface)) 24%, var(--cz-surface))",
-    "color: var(--cz-text)",
-    "font-size: var(--cz-font-size-xs)",
+    "border: var(--gz-border-thin) solid color-mix(in srgb, var(--rarity, var(--gz-outline)) 75%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-full)",
+    "background: color-mix(in srgb, var(--rarity, var(--gz-surface)) 24%, var(--gz-surface))",
+    "color: var(--gz-text)",
+    "font-size: var(--gz-font-size-xs)",
   );
   // Under Liquid Glass every variant loses its border and takes the glass board; the card and the panel take
   // the shared board's shadow, the compact its own, which keeps the 4px band of rarity.
   glass.declares(
-    '.cz-iteminfo:not([data-variant="compact"])',
+    '.gz-iteminfo:not([data-variant="compact"])',
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-    "-webkit-backdrop-filter: var(--cz-glass-board-filter)",
-    "backdrop-filter: var(--cz-glass-board-filter)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+    "-webkit-backdrop-filter: var(--gz-glass-board-filter)",
+    "backdrop-filter: var(--gz-glass-board-filter)",
   );
   glass.declares(
-    '.cz-iteminfo[data-variant="compact"]',
+    '.gz-iteminfo[data-variant="compact"]',
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
   );
-  glass.declares(".cz-iteminfo__stats", "background: color-mix(in srgb, var(--cz-surface-sunken) 50%, transparent)", "box-shadow: var(--cz-glass-rim)");
-  assert.equal(glass.declaration('.cz-iteminfo:not([data-variant="compact"])', "box-shadow"), ITEMINFO_GLASS.boardBoxShadow);
-  assert.equal(glass.declaration(".cz-iteminfo", "box-shadow"), ITEMINFO_GLASS.compactBoxShadow);
-  assert.equal(ITEMINFO_GLASS.background, glass.declaration('.cz-iteminfo:not([data-variant="compact"])', "background"));
-  assert.equal(ITEMINFO_GLASS.background, glass.declaration('.cz-iteminfo[data-variant="compact"]', "background"));
-  assert.equal(ITEMINFO_ICON.background, plastic.declaration(".cz-iteminfo__icon", "background"));
-  assert.equal(ITEMINFO_ICON.boxShadow, plastic.declaration(".cz-iteminfo__icon", "box-shadow"));
-  assert.equal(ITEMINFO_ICON.border, plastic.declaration(".cz-iteminfo__icon", "border").match(/^var\(--cz-border-thin\) solid (.*)$/)[1]);
-  assert.equal(ITEMINFO_STATS.background, plastic.declaration(".cz-iteminfo__stats", "background"));
-  assert.equal(ITEMINFO_STATS_GLASS.background, glass.declaration(".cz-iteminfo__stats", "background"));
-  assert.equal(ITEMINFO_STATS_GLASS.boxShadow, glass.declaration(".cz-iteminfo__stats", "box-shadow"));
-  assert.equal(ITEMINFO_RARITY_CHIP.background, plastic.declaration(".cz-rarity", "background"));
-  assert.equal(ITEMINFO_RARITY_CHIP.border, plastic.declaration(".cz-rarity", "border").match(/^var\(--cz-border-thin\) solid (.*)$/)[1]);
-  assert.equal(ITEMINFO_DELTA.ink, plastic.declaration(".cz-iteminfo__delta", "color"));
-  assert.equal(ITEMINFO_DELTA.good, plastic.declaration(".cz-iteminfo__delta[data-good]", "color"));
+  glass.declares(".gz-iteminfo__stats", "background: color-mix(in srgb, var(--gz-surface-sunken) 50%, transparent)", "box-shadow: var(--gz-glass-rim)");
+  assert.equal(glass.declaration('.gz-iteminfo:not([data-variant="compact"])', "box-shadow"), ITEMINFO_GLASS.boardBoxShadow);
+  assert.equal(glass.declaration(".gz-iteminfo", "box-shadow"), ITEMINFO_GLASS.compactBoxShadow);
+  assert.equal(ITEMINFO_GLASS.background, glass.declaration('.gz-iteminfo:not([data-variant="compact"])', "background"));
+  assert.equal(ITEMINFO_GLASS.background, glass.declaration('.gz-iteminfo[data-variant="compact"]', "background"));
+  assert.equal(ITEMINFO_ICON.background, plastic.declaration(".gz-iteminfo__icon", "background"));
+  assert.equal(ITEMINFO_ICON.boxShadow, plastic.declaration(".gz-iteminfo__icon", "box-shadow"));
+  assert.equal(ITEMINFO_ICON.border, plastic.declaration(".gz-iteminfo__icon", "border").match(/^var\(--gz-border-thin\) solid (.*)$/)[1]);
+  assert.equal(ITEMINFO_STATS.background, plastic.declaration(".gz-iteminfo__stats", "background"));
+  assert.equal(ITEMINFO_STATS_GLASS.background, glass.declaration(".gz-iteminfo__stats", "background"));
+  assert.equal(ITEMINFO_STATS_GLASS.boxShadow, glass.declaration(".gz-iteminfo__stats", "box-shadow"));
+  assert.equal(ITEMINFO_RARITY_CHIP.background, plastic.declaration(".gz-rarity", "background"));
+  assert.equal(ITEMINFO_RARITY_CHIP.border, plastic.declaration(".gz-rarity", "border").match(/^var\(--gz-border-thin\) solid (.*)$/)[1]);
+  assert.equal(ITEMINFO_DELTA.ink, plastic.declaration(".gz-iteminfo__delta", "color"));
+  assert.equal(ITEMINFO_DELTA.good, plastic.declaration(".gz-iteminfo__delta[data-good]", "color"));
   // The board's own numbers, and the tokens they are the values of.
   assert.deepEqual([ITEMINFO.card.width, ITEMINFO.compact.width], [340, 260]);
   assert.deepEqual([ITEMINFO.card.icon, ITEMINFO.compact.icon, ITEMINFO.iconFill], [tokens.size.controlLg, tokens.size.touch, 0.76]);
@@ -198,7 +198,7 @@ test("the numbers are the ones .cz-iteminfo is drawn with, in plastic and under 
 test("the five rarities are the colours the sheet defines at its root, and game-core's labels", () => {
   // Each rarity's word resolves to the very colour the :root rule mixes.
   for (const [rarity, words] of Object.entries(ITEMINFO_RARITY_COLOUR)) {
-    assert.equal(cssColorText(words, withRoot), cssColorText(rarityColours[`--cz-rarity-${rarity}`], theme), `${rarity} colour`);
+    assert.equal(cssColorText(words, withRoot), cssColorText(rarityColours[`--gz-rarity-${rarity}`], theme), `${rarity} colour`);
   }
   // The labels are game-core's DEFAULT_RARITIES, kept once here.
   const offered = gameCore.slice(gameCore.indexOf("export const DEFAULT_RARITIES"), gameCore.indexOf("export type ItemStat"));
@@ -229,10 +229,10 @@ test("the rule's own words read whole: the board's wash, its band of rarity and 
   );
   // The icon tile's well, read whole with its three entries.
   assert.equal((cssInsetShadows(ITEMINFO_ICON.boxShadow, theme) ?? []).length, 3);
-  // Under Liquid Glass the rim comes from glass.css's own --cz-glass-rim, which the document defines where the
+  // Under Liquid Glass the rim comes from glass.css's own --gz-glass-rim, which the document defines where the
   // reader finds it. The shared board keeps no band of rarity, only the rim's four lines; the compact keeps the
   // rim and the 4px band at 60%.
-  const withRim = withVars(withRoot, { "--cz-glass-rim": glass.declaration('[data-material="glass"]', "--cz-glass-rim") });
+  const withRim = withVars(withRoot, { "--gz-glass-rim": glass.declaration('[data-material="glass"]', "--gz-glass-rim") });
   assert.equal((cssInsetShadows(ITEMINFO_GLASS.boardBoxShadow, withRim) ?? []).length, 4);
   const compactInsets = cssInsetShadows(ITEMINFO_GLASS.compactBoxShadow, withVars(withRim, { "--rarity": ITEMINFO_RARITY_COLOUR.rare })) ?? [];
   assert.equal(compactInsets.length, 5, "the rim's four lines and the band of rarity");
@@ -247,7 +247,7 @@ test("a delta is what the 2D component's delta() computes", () => {
     "const d = stat.amount - other;",
     "if (d === 0) return null;",
     'const good = stat.better === "lower" ? d < 0 : d > 0;',
-    'return <span className="cz-iteminfo__delta" data-good={good || undefined}>{d > 0 ? `+${d}` : d}</span>;',
+    'return <span className="gz-iteminfo__delta" data-good={good || undefined}>{d > 0 ? `+${d}` : d}</span>;',
   ]) {
     assert.ok(twoDee.includes(line), `the 2D delta() no longer says "${line}"`);
   }
@@ -272,7 +272,7 @@ test("a delta is what the 2D component's delta() computes", () => {
   assert.deepEqual(itemInfoDelta({ label: "Charm", amount: 3 }), null);
 });
 
-test("the board is laid out as .cz-iteminfo lays its grid out", () => {
+test("the board is laid out as .gz-iteminfo lays its grid out", () => {
   const m = itemInfoMetrics("card");
   const spec = {
     name: "Lotus hat",
@@ -325,7 +325,7 @@ test("the board is laid out as .cz-iteminfo lays its grid out", () => {
   assert.equal(second.good, true);
   // The foot: the value at the left, the actions from the right in the order they are given.
   assert.deepEqual([layout.value.x, layout.value.width], [m.padding, measure("180 coins", "small").width]);
-  // Each action stands in the foot as its margin box (.cz-button--sm): the button, and the room the rule keeps
+  // Each action stands in the foot as its margin box (.gz-button--sm): the button, and the room the rule keeps
   // under it — which makes the foot as tall as it is.
   const boxHeight = m.buttonHeight + m.buttonMargin;
   assert.equal(layout.foot.height, boxHeight);
@@ -385,7 +385,7 @@ test("the board is the rule composed: painted from the rule's words, and its act
   );
   assert.ok(spatial.includes('relief={glass ? "flat" : "raised"}'), "the board is a raised block in plastic, a flat board under glass");
   assert.ok(spatial.includes("depth={glass ? undefined : ITEMINFO_LOOK.drop}"), "the drop of outline is the wall the block stands on");
-  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --cz-glass-board");
+  assert.ok(spatial.includes("fillAlpha={glass ? tokens.glass.board : undefined}"), "under glass the board is the surface at --gz-glass-board");
   // The icon tile, the stats block and the chip paint the rule's own words, never a colour of their own.
   assert.ok(spatial.includes("cssInsetShadows(ITEMINFO_ICON.boxShadow, read)"), "the tile's well is the rule's own box-shadow");
   assert.ok(spatial.includes("inkOf(ITEMINFO_ICON.border)"), "the tile's border is the rule's own mix of the rarity");
@@ -399,7 +399,7 @@ test("the board is the rule composed: painted from the rule's words, and its act
   assert.ok(spatial.includes('ITEMINFO_ACTION_VARIANT[action.variant ?? "secondary"]'), "an action is the variant the 2D action asks for, secondary by default");
   assert.ok(spatial.includes("disabled={action.disabled || item.disabled}"), "an action is disabled with the item");
   assert.ok(spatial.includes("box={action.box}"), "the buttons stand where the foot laid them out");
-  // They are the kit's small ones, as the 2D actions are (.cz-button--sm), their labels read at size-sm.
+  // They are the kit's small ones, as the 2D actions are (.gz-button--sm), their labels read at size-sm.
   assert.ok(twoDee.includes('<Button key={a.id} size="sm"'), "the 2D actions are small buttons");
   assert.ok(spatial.includes('box={action.box}\n          size="sm"'), "a spatial action is the small button");
   assert.ok(spatial.includes('role === "meta" ? "tiny" : "label-sm"'), "an action's label is read as the small button sets it");
@@ -418,7 +418,7 @@ test("the board is the rule composed: painted from the rule's words, and its act
   const variants = button.slice(button.indexOf("variant: {"), button.indexOf("size: {"));
   for (const [from, to] of Object.entries(ITEMINFO_ACTION_VARIANT)) {
     if (from === "ghost") continue;
-    assert.ok(variants.includes(`${from}: "cz-button--${to}"`), `the 2D Button maps ${from} to ${to}`);
+    assert.ok(variants.includes(`${from}: "gz-button--${to}"`), `the 2D Button maps ${from} to ${to}`);
   }
 });
 
@@ -433,7 +433,7 @@ test("the card registers on the mirror as the board it is, and the page stands i
   const code = spatial.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   assert.ok(!/["'][#][0-9a-fA-F]{3,8}["']/.test(code) && !/\brgba?\(/.test(code), "no colour literal in the component");
   // A colour of the kit comes from the palette, as the sheet's root mixes it: epic is the sheet's own purple.
-  assert.equal(cssColorText("var(--cz-rarity-epic)", withRoot), "#8e5bd0");
-  assert.equal(cssColorText(ITEMINFO_DELTA.ink, withRoot), cssColorText(plastic.declaration(ROOT, "--cz-danger-ink"), theme));
+  assert.equal(cssColorText("var(--gz-rarity-epic)", withRoot), "#8e5bd0");
+  assert.equal(cssColorText(ITEMINFO_DELTA.ink, withRoot), cssColorText(plastic.declaration(ROOT, "--gz-danger-ink"), theme));
   assert.equal(palette.dangerInk, undefined, "the ink is the root rule's mix, not a palette role");
 });

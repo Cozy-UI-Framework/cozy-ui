@@ -1,6 +1,6 @@
-// Canvas painting for the kit's time-series chart (.cz-chart): its grid, its thresholds, its series and the
+// Canvas painting for the kit's time-series chart (.gz-chart): its grid, its thresholds, its series and the
 // scrubber, its axis and threshold labels, and the row of a legend pill and of the scrub tooltip, exactly as
-// .cz-chart__plot draws them inside the 560 x 200 viewBox of the 2D svg. Every colour is the rule's own word,
+// .gz-chart__plot draws them inside the 560 x 200 viewBox of the 2D svg. Every colour is the rule's own word,
 // read through the theme's read (cssColor); every width, dash and size is the rule's own, kept once in
 // CHART_LOOK. Dependency-free: pnpm test.
 import {
@@ -20,56 +20,56 @@ import { cssColor, cssColorString, cssPx, type CssRead } from "./css";
 import { colorWithAlpha } from "./material";
 import { measureCanvasText } from "./paint";
 
-/** The line-height the pill and the tooltip words are set on: neither rule says one, so the kit's --cz-font-line-height is theirs. */
+/** The line-height the pill and the tooltip words are set on: neither rule says one, so the kit's --gz-font-line-height is theirs. */
 const LINE = 1.45;
 
 /**
- * What the rules of .cz-chart paint with, as they write it: the tones' --line, the strokes of the grid and the
+ * What the rules of .gz-chart paint with, as they write it: the tones' --line, the strokes of the grid and the
  * cursor, the widths and dashes of every line, the alphas of an area and of a dimmed series, and the sizes of
  * the two 10px labels. Nothing here is designed in 3D; tests/spatial-time-series-chart.test.mjs holds each
  * entry against the sheet.
  */
 export const CHART_LOOK = {
-  /** .cz-chart__grid: stroke: color-mix(in srgb, var(--cz-outline) 14%, transparent); stroke-width: 1. */
-  grid: { line: "color-mix(in srgb, var(--cz-outline) 14%, transparent)", width: 1 },
-  /** .cz-chart__threshold-line: stroke: var(--line); stroke-width: 1.8; stroke-dasharray: 5 4. */
+  /** .gz-chart__grid: stroke: color-mix(in srgb, var(--gz-outline) 14%, transparent); stroke-width: 1. */
+  grid: { line: "color-mix(in srgb, var(--gz-outline) 14%, transparent)", width: 1 },
+  /** .gz-chart__threshold-line: stroke: var(--line); stroke-width: 1.8; stroke-dasharray: 5 4. */
   threshold: { width: 1.8, dash: [5, 4] as const },
-  /** .cz-chart__threshold-label: fill: var(--cz-text); font-size: 10px; font-weight: 700. */
-  thresholdLabel: { ink: "var(--cz-text)", size: 10, weight: 700 },
-  /** .cz-chart__line: stroke-width: 3 (4 selected), round cap and join. */
+  /** .gz-chart__threshold-label: fill: var(--gz-text); font-size: 10px; font-weight: 700. */
+  thresholdLabel: { ink: "var(--gz-text)", size: 10, weight: 700 },
+  /** .gz-chart__line: stroke-width: 3 (4 selected), round cap and join. */
   line: { width: 3, widthSelected: 4 },
-  /** .cz-chart__area: fill: var(--line); opacity: 0.16. */
+  /** .gz-chart__area: fill: var(--line); opacity: 0.16. */
   areaAlpha: 0.16,
-  /** .cz-chart__dot: r 4 (5 selected) from the 2D component, stroke: var(--cz-outline); stroke-width: 2. The scrubber's active dot is r 5.5. */
-  dot: { radius: 4, radiusSelected: 5, radiusActive: 5.5, ring: "var(--cz-outline)", ringWidth: 2 },
-  /** .cz-chart__cursor-line: stroke: var(--cz-outline); stroke-width: 1.5; stroke-dasharray: 3 3. */
-  cursor: { line: "var(--cz-outline)", width: 1.5, dash: [3, 3] as const },
-  /** .cz-chart__series[data-dimmed="true"]: opacity: 0.32. */
+  /** .gz-chart__dot: r 4 (5 selected) from the 2D component, stroke: var(--gz-outline); stroke-width: 2. The scrubber's active dot is r 5.5. */
+  dot: { radius: 4, radiusSelected: 5, radiusActive: 5.5, ring: "var(--gz-outline)", ringWidth: 2 },
+  /** .gz-chart__cursor-line: stroke: var(--gz-outline); stroke-width: 1.5; stroke-dasharray: 3 3. */
+  cursor: { line: "var(--gz-outline)", width: 1.5, dash: [3, 3] as const },
+  /** .gz-chart__series[data-dimmed="true"]: opacity: 0.32. */
   dimmedAlpha: 0.32,
-  /** .cz-chart__axis: fill: var(--cz-text-muted); font-size: 10px (weight 400, what the svg text inherits). */
-  axis: { ink: "var(--cz-text-muted)", size: 10, weight: 400 },
-  /** --line of every .cz-chart__tone--*, as each rule sets it. */
+  /** .gz-chart__axis: fill: var(--gz-text-muted); font-size: 10px (weight 400, what the svg text inherits). */
+  axis: { ink: "var(--gz-text-muted)", size: 10, weight: 400 },
+  /** --line of every .gz-chart__tone--*, as each rule sets it. */
   tones: {
-    primary: "var(--cz-primary)",
-    success: "var(--cz-success-bright)",
-    reward: "var(--cz-reward)",
-    warning: "var(--cz-reward)",
-    danger: "var(--cz-danger)",
-    info: "var(--cz-info)",
+    primary: "var(--gz-primary)",
+    success: "var(--gz-success-bright)",
+    reward: "var(--gz-reward)",
+    warning: "var(--gz-reward)",
+    danger: "var(--gz-danger)",
+    info: "var(--gz-info)",
   } as Record<ChartSeriesTone | "warning", string>,
 } as const;
 
-/** The background of .cz-chart, as its rule writes it: painted over the face of the board by paintBackground. */
+/** The background of .gz-chart, as its rule writes it: painted over the face of the board by paintBackground. */
 export const CHART_PAINT = {
-  background: "linear-gradient(180deg, var(--cz-surface-top) 0%, var(--cz-surface) 45%, var(--cz-surface-bottom) 100%)",
-  /** .cz-chart__pill: background var(--cz-surface-top) — the colour alone: the rule puts no satin dome and no rim on the pill. */
-  pillFace: "var(--cz-surface-top)",
+  background: "linear-gradient(180deg, var(--gz-surface-top) 0%, var(--gz-surface) 45%, var(--gz-surface-bottom) 100%)",
+  /** .gz-chart__pill: background var(--gz-surface-top) — the colour alone: the rule puts no satin dome and no rim on the pill. */
+  pillFace: "var(--gz-surface-top)",
 } as const;
 
-/** .cz-chart__pill: 32px tall at least, 10px of side padding, its 10px swatch 6px from the words; --cz-font-size-xs; hovered it rises 1px (translate: 0 -1px). */
+/** .gz-chart__pill: 32px tall at least, 10px of side padding, its 10px swatch 6px from the words; --gz-font-size-xs; hovered it rises 1px (translate: 0 -1px). */
 export const CHART_PILL = { height: 32, padX: 10, gap: 6, swatch: 10, swatchRing: 1.5, size: 12, hoverRise: 1 } as const;
 
-/** .cz-chart__tooltip: 6px 10px of padding, 3px between its rows, its swatch 6px from the words; --cz-font-size-xs. */
+/** .gz-chart__tooltip: 6px 10px of padding, 3px between its rows, its swatch 6px from the words; --gz-font-size-xs. */
 export const CHART_TOOLTIP = { padX: 10, padY: 6, gap: 3, swatchGap: 6, size: 12 } as const;
 
 /** The colour the canvas reads a rule's word as, or null when it cannot be read (never a guess). */
@@ -127,8 +127,8 @@ export function paintChartGrid(ctx: CanvasRenderingContext2D, ticks: readonly { 
 }
 
 /**
- * One label of the plot, anchored as the 2D <text> is: the axis labels (.cz-chart__axis, 10px of
- * --cz-text-muted) and the threshold labels (.cz-chart__threshold-label, 10px strong of --cz-text). False when
+ * One label of the plot, anchored as the 2D <text> is: the axis labels (.gz-chart__axis, 10px of
+ * --gz-text-muted) and the threshold labels (.gz-chart__threshold-label, 10px strong of --gz-text). False when
  * the ink cannot be read.
  */
 export function paintChartLabel(
@@ -152,7 +152,7 @@ export function paintChartLabel(
   return true;
 }
 
-/** One dot of a series, `radius` wide, filled with `tone` and ringed 2px of the outline (.cz-chart__dot). */
+/** One dot of a series, `radius` wide, filled with `tone` and ringed 2px of the outline (.gz-chart__dot). */
 export function paintChartDot(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, tone: string, read: CssRead): boolean {
   const fill = paintColour(read, tone);
   const ring = paintColour(read, CHART_LOOK.dot.ring);
@@ -170,7 +170,7 @@ export function paintChartDot(ctx: CanvasRenderingContext2D, x: number, y: numbe
 /**
  * The series, in the order the 2D svg draws them: each its area first (the tone at 16%), its 3px line over it
  * (4px selected), and its dot on the last point. A dimmed series draws at 32% of itself
- * (.cz-chart__series[data-dimmed]).
+ * (.gz-chart__series[data-dimmed]).
  */
 export function paintChartSeries(ctx: CanvasRenderingContext2D, series: readonly ChartSeriesPaint[], bounds: ChartBounds, read: CssRead): boolean {
   let painted = false;
@@ -252,12 +252,12 @@ export function chartPillSize(label: string, value: string | null, family: strin
 /**
  * A pill's row, centred in the face the surface gives (w, h in canvas px, k canvas px to a design px): the
  * 10px swatch of --line ringed 1.5px of the outline, then 6px, the label, then 6px and the value in the strong
- * weight, at --cz-font-size-xs, as .cz-chart__pill lays them out. False when a colour cannot be read.
+ * weight, at --gz-font-size-xs, as .gz-chart__pill lays them out. False when a colour cannot be read.
  */
 export function paintChartPill(ctx: CanvasRenderingContext2D, k: number, w: number, h: number, label: string, value: string | null, tone: ChartSeriesTone, read: CssRead, family: string): boolean {
   const line = chartLineColor(read, tone);
-  const ink = paintColour(read, "var(--cz-text)");
-  const ring = paintColour(read, "var(--cz-outline)");
+  const ink = paintColour(read, "var(--gz-text)");
+  const ring = paintColour(read, "var(--gz-outline)");
   if (!line || !ink || !ring) return false;
   const size = CHART_PILL.size * k;
   const regular = `400 ${size}px ${family}`;
@@ -267,7 +267,7 @@ export function paintChartPill(ctx: CanvasRenderingContext2D, k: number, w: numb
   const rowWidth = swatch + CHART_PILL.gap * k + labelWidth + (value ? CHART_PILL.gap * k + measureCanvasText(strong, value) : 0);
   let x = (w - rowWidth) / 2;
   const y = h / 2;
-  // The swatch: a 10px disc of --line, ringed 1.5px of the outline (.cz-chart__swatch).
+  // The swatch: a 10px disc of --line, ringed 1.5px of the outline (.gz-chart__swatch).
   const path = new Path2D();
   path.arc(x + swatch / 2, y, swatch / 2, 0, Math.PI * 2);
   ctx.fillStyle = line;
@@ -288,21 +288,21 @@ export function paintChartPill(ctx: CanvasRenderingContext2D, k: number, w: numb
   return true;
 }
 
-/** .cz-chart__state: 150px tall at least, --cz-space-4 of padding round one line of --cz-font-size-sm. */
+/** .gz-chart__state: 150px tall at least, --gz-space-4 of padding round one line of --gz-font-size-sm. */
 export const CHART_STATE = { minHeight: 150, pad: 16 } as const;
 
 /** How a CSS dashed border is dashed on the canvas, as the surface dashes a disabled block's: 1.8 of the width, then 1.2 of it clear. */
 const DASHED = { dash: 1.8, gap: 1.2 } as const;
 
 /**
- * The dashed border of a state box (.cz-chart__state): a rounded rectangle of --cz-radius-md, ringed
- * --cz-border-thin of --cz-outline-soft (of --cz-danger with its error class), dashed as a CSS border is.
+ * The dashed border of a state box (.gz-chart__state): a rounded rectangle of --gz-radius-md, ringed
+ * --gz-border-thin of --gz-outline-soft (of --gz-danger with its error class), dashed as a CSS border is.
  * False when a colour or a length cannot be read.
  */
 export function paintChartStateBorder(ctx: CanvasRenderingContext2D, k: number, w: number, h: number, read: CssRead, error: boolean): boolean {
-  const ink = paintColour(read, error ? "var(--cz-danger)" : "var(--cz-outline-soft)");
-  const border = cssPx("var(--cz-border-thin)", read);
-  const radius = cssPx("var(--cz-radius-md)", read);
+  const ink = paintColour(read, error ? "var(--gz-danger)" : "var(--gz-outline-soft)");
+  const border = cssPx("var(--gz-border-thin)", read);
+  const radius = cssPx("var(--gz-radius-md)", read);
   if (!ink || border === null || radius === null) return false;
   ctx.lineWidth = border * k;
   ctx.setLineDash([DASHED.dash * border * k, DASHED.gap * border * k]);
@@ -316,10 +316,10 @@ export function paintChartStateBorder(ctx: CanvasRenderingContext2D, k: number, 
 }
 
 /**
- * The face of a legend pill (.cz-chart__pill: background var(--cz-surface-top)): the colour alone, on a flat
+ * The face of a legend pill (.gz-chart__pill: background var(--gz-surface-top)): the colour alone, on a flat
  * capsule. The rule puts no satin dome and no rim on the pill, where a button's finish wears both, so in plastic
  * the surface paints nothing and this paints the face, before its border and its row (w, h in canvas px). A
- * capsule (--cz-radius-full): its corners are as round as half the face is. False when the colour cannot be read.
+ * capsule (--gz-radius-full): its corners are as round as half the face is. False when the colour cannot be read.
  */
 export function paintChartPillFace(ctx: CanvasRenderingContext2D, w: number, h: number, read: CssRead): boolean {
   const face = paintColour(read, CHART_PAINT.pillFace);
@@ -332,16 +332,16 @@ export function paintChartPillFace(ctx: CanvasRenderingContext2D, w: number, h: 
 }
 
 /**
- * The border of a legend pill (.cz-chart__pill: border: var(--cz-border-thin) solid var(--cz-outline-soft)),
- * stroked over the face's own border in the rule's colours: --cz-outline-soft at rest, --cz-outline while
- * hovered or selected (:hover and [data-selected] set border-color: var(--cz-outline)). A capsule
- * (--cz-radius-full): its corners are as round as half the face is. False when a colour or a length cannot be
+ * The border of a legend pill (.gz-chart__pill: border: var(--gz-border-thin) solid var(--gz-outline-soft)),
+ * stroked over the face's own border in the rule's colours: --gz-outline-soft at rest, --gz-outline while
+ * hovered or selected (:hover and [data-selected] set border-color: var(--gz-outline)). A capsule
+ * (--gz-radius-full): its corners are as round as half the face is. False when a colour or a length cannot be
  * read.
  */
 export function paintChartPillBorder(ctx: CanvasRenderingContext2D, k: number, w: number, h: number, read: CssRead, strong: boolean): boolean {
-  const ink = paintColour(read, strong ? "var(--cz-outline)" : "var(--cz-outline-soft)");
-  const border = cssPx("var(--cz-border-thin)", read);
-  const radius = cssPx("var(--cz-radius-full)", read);
+  const ink = paintColour(read, strong ? "var(--gz-outline)" : "var(--gz-outline-soft)");
+  const border = cssPx("var(--gz-border-thin)", read);
+  const radius = cssPx("var(--gz-radius-full)", read);
   if (!ink || border === null || radius === null) return false;
   ctx.lineWidth = border * k;
   ctx.strokeStyle = ink;
@@ -364,15 +364,15 @@ function traceRoundedRectPath(path: Path2D, x: number, y: number, w: number, h: 
 }
 
 /**
- * The board's border when it is in error (.cz-chart[data-error="true"]: border-color: var(--cz-danger)): the
+ * The board's border when it is in error (.gz-chart[data-error="true"]: border-color: var(--gz-danger)): the
  * border band of the face, stroked over the card border the surface painted. False when a colour or a length
  * cannot be read.
  */
 export function paintChartBoardBorder(ctx: CanvasRenderingContext2D, k: number, w: number, h: number, read: CssRead, error: boolean): boolean {
   if (!error) return false;
-  const ink = paintColour(read, "var(--cz-danger)");
-  const border = cssPx("var(--cz-border-thick)", read);
-  const radius = cssPx("var(--cz-radius-lg)", read);
+  const ink = paintColour(read, "var(--gz-danger)");
+  const border = cssPx("var(--gz-border-thick)", read);
+  const radius = cssPx("var(--gz-radius-lg)", read);
   if (!ink || border === null || radius === null) return false;
   ctx.lineWidth = border * k;
   ctx.strokeStyle = ink;
@@ -397,13 +397,13 @@ export function chartTooltipSize(time: string, rows: readonly { label: string; v
 }
 
 /**
- * The scrub tooltip's content, in the face the surface gives: the time in --cz-text-muted, then one row per
- * series, its 10px swatch of --line 6px from the words, the label and the strong value, at --cz-font-size-xs,
- * 3px between rows, as .cz-chart__tooltip lays them out. False when a colour cannot be read.
+ * The scrub tooltip's content, in the face the surface gives: the time in --gz-text-muted, then one row per
+ * series, its 10px swatch of --line 6px from the words, the label and the strong value, at --gz-font-size-xs,
+ * 3px between rows, as .gz-chart__tooltip lays them out. False when a colour cannot be read.
  */
 export function paintChartTooltip(ctx: CanvasRenderingContext2D, k: number, w: number, h: number, time: string, rows: readonly { label: string; value: string; tone: ChartSeriesTone }[], read: CssRead, family: string): boolean {
   const muted = paintColour(read, CHART_LOOK.axis.ink);
-  const ink = paintColour(read, "var(--cz-text)");
+  const ink = paintColour(read, "var(--gz-text)");
   if (!muted || !ink) return false;
   const size = CHART_TOOLTIP.size * k;
   const regular = `400 ${size}px ${family}`;

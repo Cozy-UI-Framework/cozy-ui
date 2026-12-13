@@ -7,7 +7,7 @@ import { Hoe, WateringCan } from "@/docs/art/game";
 /* Crops, stage icons and a tool hotbar shared by the Plot Grid examples. */
 
 type P = SVGProps<SVGSVGElement>;
-const O = "var(--cz-outline)";
+const O = "var(--gz-outline)";
 const common = { strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 /** A tiny two-leaf seedling. */

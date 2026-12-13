@@ -1,7 +1,7 @@
 // Liquid Glass has no wall: when plastic draws one in a hover, press or forced state (box-shadow), the glass rule for
 // that same state must say its own box-shadow, or the plastic wall and outline show under the glass face.
 // (Bug: a glass CTA showed a coloured slab under it on hover and after a click, because glass.css restyled
-// .cz-button:hover without box-shadow.)
+// .gz-button:hover without box-shadow.)
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { glass, plastic } from "./kit-css.mjs";
@@ -18,5 +18,5 @@ test("every interaction or data-state rule plastic draws with a box-shadow and g
 });
 
 test("the glass CTA hover keeps only the glass rim and float", () => {
-  glass.declares(".cz-button:hover:not(:disabled)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  glass.declares(".gz-button:hover:not(:disabled)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
 });

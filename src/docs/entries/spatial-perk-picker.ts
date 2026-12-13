@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-perk-picker",
   section: "Game kit",
   order: 31,
-  short: "3D Cozy perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
+  short: "3D perk picker: a row of rarity-edged perk cards, one chosen and raised, with Skip, Reroll and Take it under them.",
   card: {
     what: "The level-up choice in depth: perk cards with rarity edges, one chosen and confirmed.",
     props: "perks, value, onValueChange, onConfirm, rerolls, onReroll, onSkip, variant, labels",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialPerkPicker } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialPerkPicker } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 1.6], fov: 38 }}>
@@ -62,11 +62,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialPerkPicker } from "@0xtrou/c
     { name: "id", type: "string", default: "auto", description: "Stable id for SpatialA11yMirror." },
   ],
   notes: [
-    "Carried from `.cz-perks`: the head and its gap, the padded row of cards with its 12px gap (16px in the wide row), the card's padding, its minimum height, its 4px rule and 3px border edge, its rarity edge, the 4px reward ring of the chosen card, its travel (6px up when chosen, 3px up when hovered, 2px down when pressed), the foot's 10px gap and the three buttons. Every number is held to the stylesheet by tests/spatial-perk-picker.test.mjs.",
+    "Carried from `.gz-perks`: the head and its gap, the padded row of cards with its 12px gap (16px in the wide row), the card's padding, its minimum height, its 4px rule and 3px border edge, its rarity edge, the 4px reward ring of the chosen card, its travel (6px up when chosen, 3px up when hovered, 2px down when pressed), the foot's 10px gap and the three buttons. Every number is held to the stylesheet by tests/spatial-perk-picker.test.mjs.",
     "The rarity badge chip is carried as the first line of a card's text (\"Rare · New\"), not as a chip; the level line sits in that line. The stats and tags are lines of text, in the order the 2D card lists them.",
     "A press chooses an unchosen card. A press on the chosen card confirms it, so a double press chooses and confirms as a double click does in 2D; Enter on the chosen card confirms it. The 2D click on the chosen card does nothing: that is the one departure, and it is how the keyboard confirms without a second key.",
     "The 2D foot reorders its buttons in a narrow container (Take it first); the 3D foot keeps one order: Skip, Reroll, Take it.",
-    "Not carried yet: the 2D reveal's stagger and pop (`cz-perk-pop`) are not played; the cards are set in place. A card's icon is one svg as the 2D card takes it; an image URL is not drawn. The wide row's four-card wrap (two by two between 560 and 720px) is computed, not measured by a container query.",
+    "Not carried yet: the 2D reveal's stagger and pop (`gz-perk-pop`) are not played; the cards are set in place. A card's icon is one svg as the 2D card takes it; an image URL is not drawn. The wide row's four-card wrap (two by two between 560 and 720px) is computed, not measured by a container query.",
     "Not a `SpatialList` in a `SpatialScroller`: the picker is the few perks offered at one choice (a fixed set of three cards in the 2D demo), laid in rows of the rule's width and never scrolled. A choice of a handful of perks is a fixed set, not a list.",
   ],
 };

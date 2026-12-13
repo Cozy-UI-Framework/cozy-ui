@@ -1,9 +1,9 @@
-import { SpatialAlert, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialAlert, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { ALERT, alertHeight } from "@/spatial/alert-state";
 
-/** How wide an alert is (.cz-alert: 448px). */
+/** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
 
 /** The four alerts of the 2D demo, each with its own glyph. */
@@ -28,7 +28,7 @@ const FRAME = fitStage(WIDTH, 320, { centre: STAND, distance: CAMERA.distance })
  * under it.
  */
 function AlertStack() {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const rows = ALERTS.map((alert) => ({
     ...alert,
@@ -60,7 +60,7 @@ export default function SpatialAlertDemo() {
       target={FRAME.target}
       orbit={FRAME.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <AlertStack />
     </SpatialDemoFrame>
   );

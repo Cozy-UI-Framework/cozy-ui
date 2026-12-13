@@ -4,7 +4,7 @@ import { PERK_POOL } from "./perks-data";
 
 export default function Demo() {
   return (
-    <div className="mx-auto w-full max-w-[340px] rounded-[var(--cz-radius-lg)] border-[3px] border-[var(--cz-outline)] bg-[var(--cz-surface-sunken)] p-4">
+    <div className="mx-auto w-full max-w-[340px] rounded-[var(--gz-radius-lg)] border-[3px] border-[var(--gz-outline)] bg-[var(--gz-surface-sunken)] p-4">
       <PerkPicker
         variant="list"
         title="Pick a tool perk"

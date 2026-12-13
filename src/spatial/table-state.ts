@@ -1,76 +1,76 @@
-// The arithmetic of the kit's table (.cz-table__* in components.css and glass.css, drawn in 2D by
+// The arithmetic of the kit's table (.gz-table__* in components.css and glass.css, drawn in 2D by
 // src/components/ui/table.tsx): the lengths its rules write, how a head's sort button cycles, and how the
 // columns share the width of the board. Dependency-free: the PR workflow runs the tests without node_modules.
 
-/** The direction of a sortable column, as .cz-table__sort's data-dir writes it. */
+/** The direction of a sortable column, as .gz-table__sort's data-dir writes it. */
 export type SortDirection = "asc" | "desc" | "none";
 
 /** The lengths and faces of the table's rules, in design px, as components.css writes them. */
 export const TABLE = {
-  /** .cz-table__head: height 44px, with the 2px rule of --cz-outline under the strip, inside the 44px (measured on the 2D docs page). */
+  /** .gz-table__head: height 44px, with the 2px rule of --gz-outline under the strip, inside the 44px (measured on the 2D docs page). */
   headHeight: 44,
   headBorder: 2,
   /**
-   * .cz-table--data .cz-table__cell: height 52px, its own 2px rule under the row. Every kit element is border-box
-   * (:where([class*="cz-"])), so the 6px of padding above and below and that rule are inside the 52px. A row whose
+   * .gz-table--data .gz-table__cell: height 52px, its own 2px rule under the row. Every kit element is border-box
+   * (:where([class*="gz-"])), so the 6px of padding above and below and that rule are inside the 52px. A row whose
    * content stands taller grows in 2D (the docs demo's rows, with two stacked actions: 58px); the rows here hold one
    * line and keep the 52px.
    */
   dataCellHeight: 52,
-  /** .cz-table__row: border-bottom 2px; .cz-table--data .cz-table__cell: border-bottom 2px. */
+  /** .gz-table__row: border-bottom 2px; .gz-table--data .gz-table__cell: border-bottom 2px. */
   rowBorder: 2,
   dataCellBorder: 2,
-  /** .cz-table__cell: padding var(--cz-space-3); the plain row stands one line of the table's small text tall. */
-  /** .cz-table__sort: gap 4px, padding 4px 6px, margin-left -6px; svg 14px square. */
+  /** .gz-table__cell: padding var(--gz-space-3); the plain row stands one line of the table's small text tall. */
+  /** .gz-table__sort: gap 4px, padding 4px 6px, margin-left -6px; svg 14px square. */
   sortGap: 4,
   sortPadY: 4,
   sortPadX: 6,
   sortMargin: -6,
   sortGlyph: 14,
-  /** .cz-table--data .cz-checkbox: 24px square; .cz-table--data .cz-checkbox svg: 15px. */
+  /** .gz-table--data .gz-checkbox: 24px square; .gz-table--data .gz-checkbox svg: 15px. */
   checkbox: 24,
   /** The loading bar of a selection cell (data-table.tsx draws Skeleton with width 22px there). */
   loadingSelect: 22,
-  /** .cz-table--data .cz-table__row.is-clickable:focus-visible: outline 3px solid var(--cz-ring), offset -3px in. */
+  /** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
   focusOutline: 3,
   focusOffset: 3,
-  /** .cz-table__head.is-num .cz-table__sort: margin-left 0, margin-right -6px — the button swings the other way. */
+  /** .gz-table__head.is-num .gz-table__sort: margin-left 0, margin-right -6px — the button swings the other way. */
   sortMarginNum: 6,
 } as const;
 
-/** What the table's rows paint themselves with in plastic, as .cz-table__row writes it, and the strip of head under it. */
+/** What the table's rows paint themselves with in plastic, as .gz-table__row writes it, and the strip of head under it. */
 export const TABLE_PAINT = {
-  /** .cz-table__body .cz-table__row:hover: background color-mix(in srgb, var(--cz-secondary) 22%, transparent). */
-  rowHover: "color-mix(in srgb, var(--cz-secondary) 22%, transparent)",
-  /** .cz-table__row[data-state="selected"]: background color-mix(in srgb, var(--cz-reward) 26%, transparent). */
-  rowSelected: "color-mix(in srgb, var(--cz-reward) 26%, transparent)",
-  /** .cz-table__row: border-bottom 2px solid color-mix(in srgb, var(--cz-surface-sunken) 80%, transparent). */
-  rowBorder: "color-mix(in srgb, var(--cz-surface-sunken) 80%, transparent)",
-  /** .cz-table__head: border-bottom 2px solid var(--cz-outline). */
-  headBorder: "var(--cz-outline)",
-  /** .cz-table__sort:hover: background var(--cz-surface). */
-  sortHover: "var(--cz-surface)",
-  /** .cz-table__footer: background var(--cz-surface-sunken). */
-  footer: "var(--cz-surface-sunken)",
-  /** .cz-table__footer: box-shadow inset 0 2px 0 var(--cz-outline) — the light line along its top edge. */
-  footerLight: "inset 0 2px 0 var(--cz-outline)",
+  /** .gz-table__body .gz-table__row:hover: background color-mix(in srgb, var(--gz-secondary) 22%, transparent). */
+  rowHover: "color-mix(in srgb, var(--gz-secondary) 22%, transparent)",
+  /** .gz-table__row[data-state="selected"]: background color-mix(in srgb, var(--gz-reward) 26%, transparent). */
+  rowSelected: "color-mix(in srgb, var(--gz-reward) 26%, transparent)",
+  /** .gz-table__row: border-bottom 2px solid color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent). */
+  rowBorder: "color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent)",
+  /** .gz-table__head: border-bottom 2px solid var(--gz-outline). */
+  headBorder: "var(--gz-outline)",
+  /** .gz-table__sort:hover: background var(--gz-surface). */
+  sortHover: "var(--gz-surface)",
+  /** .gz-table__footer: background var(--gz-surface-sunken). */
+  footer: "var(--gz-surface-sunken)",
+  /** .gz-table__footer: box-shadow inset 0 2px 0 var(--gz-outline) — the light line along its top edge. */
+  footerLight: "inset 0 2px 0 var(--gz-outline)",
 } as const;
 
-/** What the data table's cells paint themselves with (.cz-table--data), where each cell carries its own face. */
+/** What the data table's cells paint themselves with (.gz-table--data), where each cell carries its own face. */
 export const TABLE_DATA_PAINT = {
-  /** .cz-table--data .cz-table__cell: background var(--cz-surface). */
-  cell: "var(--cz-surface)",
-  /** .cz-table--data .cz-table__body .cz-table__row:hover .cz-table__cell. */
-  cellHover: "color-mix(in srgb, var(--cz-secondary) 22%, var(--cz-surface))",
-  /** .cz-table--data .cz-table__row[data-state="selected"] .cz-table__cell. */
-  cellSelected: "color-mix(in srgb, var(--cz-reward) 24%, var(--cz-surface))",
-  /** .cz-table--data .cz-table__cell: border-bottom 2px solid color-mix(in srgb, var(--cz-surface-sunken) 80%, transparent). */
-  cellBorder: "color-mix(in srgb, var(--cz-surface-sunken) 80%, transparent)",
+  /** .gz-table--data .gz-table__cell: background var(--gz-surface). */
+  cell: "var(--gz-surface)",
+  /** .gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell. */
+  cellHover: "color-mix(in srgb, var(--gz-secondary) 22%, var(--gz-surface))",
+  /** .gz-table--data .gz-table__row[data-state="selected"] .gz-table__cell. */
+  cellSelected: "color-mix(in srgb, var(--gz-reward) 24%, var(--gz-surface))",
+  /** .gz-table--data .gz-table__cell: border-bottom 2px solid color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent). */
+  cellBorder: "color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent)",
 } as const;
 
-/** What the head's rule under the strip is under Liquid Glass (glass.css: .cz-table__head). */
+/** What the head's rule under the strip is under Liquid Glass (glass.css: .gz-table__head). */
 export const TABLE_GLASS_PAINT = {
-  headBorder: "color-mix(in srgb, var(--cz-outline) 25%, transparent)",
+  headBorder: "color-mix(in srgb, var(--gz-outline) 25%, transparent)",
 } as const;
 
 /** How a head's sort button cycles (data-table.tsx: click cycles ascending → descending → off). */
@@ -78,7 +78,7 @@ export function cycleSort(direction: SortDirection): SortDirection {
   return direction === "none" ? "asc" : direction === "asc" ? "desc" : "none";
 }
 
-/** How far the sort glyph is turned about its centre, in degrees (.cz-table__sort[data-dir="desc"] svg: rotate 180deg). */
+/** How far the sort glyph is turned about its centre, in degrees (.gz-table__sort[data-dir="desc"] svg: rotate 180deg). */
 export function sortGlyphTurn(direction: SortDirection): number {
   return direction === "desc" ? 180 : 0;
 }
@@ -118,7 +118,7 @@ export type TableColumnBox = {
 
 /**
  * The column at `at` among a board's columns (`columnStarts`, `columnWidths`), with the room the words of its cells
- * have: .cz-table__cell and .cz-table__head are padded `pad` (--cz-space-3), and a cell that ends its words
+ * have: .gz-table__cell and .gz-table__head are padded `pad` (--gz-space-3), and a cell that ends its words
  * (.is-num) ends them a padding in from where the column ends. A column that is not there stands nowhere and has
  * nothing — never NaN, which would carry into every place worked out from it.
  */
@@ -128,7 +128,7 @@ export function tableColumnBox(starts: readonly number[], widths: readonly numbe
   return { x, width, start: x + pad, end: x + width - pad };
 }
 
-/** How tall a row of the plain table stands: the cell's --cz-space-3 above and below one line of the table's small text (.cz-table__cell, .cz-table). */
+/** How tall a row of the plain table stands: the cell's --gz-space-3 above and below one line of the table's small text (.gz-table__cell, .gz-table). */
 export function tableRowHeight(tokens: { space: { "3": number }; font: { sizeSm: number; lineHeight: number } }): number {
   return 2 * tokens.space["3"] + tokens.font.sizeSm * tokens.font.lineHeight;
 }

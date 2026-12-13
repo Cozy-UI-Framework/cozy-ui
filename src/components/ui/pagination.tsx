@@ -4,10 +4,10 @@ import { buttonVariants } from "./button";
 import { ChevronGlyph, DotsGlyph } from "./glyphs";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
-  return <nav role="navigation" aria-label="Pagination" data-slot="pagination" className={cn("cz-pagination", className)} {...props} />;
+  return <nav role="navigation" aria-label="Pagination" data-slot="pagination" className={cn("gz-pagination", className)} {...props} />;
 }
 function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="pagination-content" className={cn("cz-pagination__list", className)} {...props} />;
+  return <ul data-slot="pagination-content" className={cn("gz-pagination__list", className)} {...props} />;
 }
 function PaginationItem(props: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
@@ -44,7 +44,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<typeof Pag
 }
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <span aria-hidden data-slot="pagination-ellipsis" className={cn("cz-pagination__ellipsis", className)} {...props}>
+    <span aria-hidden data-slot="pagination-ellipsis" className={cn("gz-pagination__ellipsis", className)} {...props}>
       <DotsGlyph />
     </span>
   );

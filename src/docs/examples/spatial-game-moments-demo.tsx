@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialBadge, SpatialComboCounter, SpatialCutIn, SpatialGameMoments, SpatialButton, SpatialScoreboard, SpatialScreenFlash, SpatialSkillCharge, SpatialSlider, SpatialVictoryBanner } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** The combo of the 2D overview: 7.5 s, with two cut-ins, a counter that climbs, a charge, a flash and a banner. */
 const DURATION = 7.5;
@@ -34,7 +34,7 @@ export default function SpatialGameMomentsDemo() {
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSlider id="demo-moments-time" label="Time" value={Math.round(time * 100)} min={0} max={HUNDREDTHS} step={1} onValueChange={(value) => setTime(value / 100)} width={1} position={[0, 0.62, 0.02]} />
       <SpatialButton id="demo-moments-play" label={playing ? "Pause" : "Play"} variant="primary" onPress={() => setPlaying((on) => !on)} position={[0.72, 0.62, 0.02]} />
       <SpatialGameMoments time={time}>

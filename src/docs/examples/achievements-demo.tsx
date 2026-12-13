@@ -21,7 +21,7 @@ export default function AchievementsDemo() {
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="reward" onClick={unlockNext}>Unlock the next one</Button>
         <Button size="sm" variant="outline" onClick={() => setList(makeAchievements())}>Reset</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log}</span>
+        <span className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log}</span>
       </div>
     </div>
   );

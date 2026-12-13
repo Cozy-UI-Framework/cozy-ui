@@ -37,8 +37,8 @@ test("index.html applies the link's look (else the saved one) before the first p
     return attrs;
   };
   assert.deepEqual(run("?palette=lantern&material=paper"), { "data-palette": "lantern", "data-material": "paper" });
-  assert.deepEqual(run("?palette=auto&material=plastic", { "cz-palette": "river", "cz-material": "glass" }), {}, "an explicit default in the link wins over the saved look");
-  assert.deepEqual(run("", { "cz-palette": "river", "cz-material": "glass" }), { "data-palette": "river", "data-material": "glass" });
+  assert.deepEqual(run("?palette=auto&material=plastic", { "gz-palette": "river", "gz-material": "glass" }), {}, "an explicit default in the link wins over the saved look");
+  assert.deepEqual(run("", { "gz-palette": "river", "gz-material": "glass" }), { "data-palette": "river", "data-material": "glass" });
   assert.deepEqual(run("?palette=%22%3E&material=evil"), {}, "unknown values set nothing");
 });
 

@@ -35,37 +35,37 @@ const MARK: Readonly<TargetOptions> = { lift: 2, ink: 0.75, under: 0.55, solid: 
 const SKEL: Readonly<TargetOptions> = { lift: 0, pale: true, ink: 0.45, pad: 2 };   // a loading placeholder: sunken, quiet
 const BAR: Readonly<TargetOptions> = { lift: 0, pad: 2 };
 export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> = [
-  [".cz-button:not(.cz-button--ghost)", { lift: 6, kind: "button", ink: 0.9, pressure: 1.9, under: 0.55 }],
+  [".gz-button:not(.gz-button--ghost)", { lift: 6, kind: "button", ink: 0.9, pressure: 1.9, under: 0.55 }],
   // ---- states: the colour the kit gives them is the colour they are drawn in
-  [sel(".cz-toggle[data-state=\"on\"]", ".cz-checkbox[data-state=\"checked\"]", ".cz-switch[data-state=\"checked\"]", ".cz-calendar__day[data-selected]", ".cz-calendar__day[data-today]",
-    ".cz-inventory__tab[aria-selected=\"true\"]", ".cz-shop__tab[aria-selected=\"true\"]", ".cz-craft__tab[aria-selected=\"true\"]", ".cz-ranks__tab[aria-selected=\"true\"]", ".cz-radio-card:has([data-state=\"checked\"])"), STRONG],
-  [sel(".cz-menu__item[data-highlighted]", ".cz-accordion__trigger[data-state=\"open\"]"), { lift: 0, pale: true, tint: 0.4, ink: 0.6, pad: 2 }],
+  [sel(".gz-toggle[data-state=\"on\"]", ".gz-checkbox[data-state=\"checked\"]", ".gz-switch[data-state=\"checked\"]", ".gz-calendar__day[data-selected]", ".gz-calendar__day[data-today]",
+    ".gz-inventory__tab[aria-selected=\"true\"]", ".gz-shop__tab[aria-selected=\"true\"]", ".gz-craft__tab[aria-selected=\"true\"]", ".gz-ranks__tab[aria-selected=\"true\"]", ".gz-radio-card:has([data-state=\"checked\"])"), STRONG],
+  [sel(".gz-menu__item[data-highlighted]", ".gz-accordion__trigger[data-state=\"open\"]"), { lift: 0, pale: true, tint: 0.4, ink: 0.6, pad: 2 }],
   // ---- sheets and containers
-  [".cz-card, .cz-dialog, .cz-popover, .cz-toast, .cz-iteminfo, .cz-daily, .cz-menu, .cz-sheet, .cz-alert, .cz-gauge", SHEET],
-  [sel(".cz-accordion__item", ".cz-table-wrap", ".cz-inventory", ".cz-character", ".cz-gallery", ".cz-calendar", ".cz-cal", ".cz-dialogue", ".cz-gamemenu__panel", ".cz-map__panel",
-    ".cz-skill__panel", ".cz-skill__sheet", ".cz-skill__stage", ".cz-dt__board", ".cz-craft__bench", ".cz-quests__detail", ".cz-rwd", ".cz-clock", ".cz-ranks__spot", ".cz-chart", ".cz-scoreboard", ".cz-gameshell__panel", ".cz-tcard__front", ".cz-tcard__back"), { ...SHEET, lift: 5 }],
-  [sel(".cz-craft__recipe", ".cz-quests__row", ".cz-ach__badge", ".cz-daily__tile", ".cz-dialogue__choice", ".cz-orders__note", ".cz-reward__item", ".cz-gallery__card", ".cz-perks__card", ".cz-shop__item",
-    ".cz-buffs__buff", ".cz-gamemenu__row", ".cz-radio-card", ".cz-cal__item", ".cz-character__attr", ".cz-purchase__item", ".cz-purchase__need", ".cz-purchase__total", ".cz-ranks__step",
-    ".cz-ranks__row", ".cz-map__chip", ".cz-map__fab", ".cz-map__results", ".cz-map__panel-close", ".cz-map__zoom", ".cz-minimap__zoom", ".cz-craft__job", ".cz-dialogue__next",
-    ".cz-dialogue__portrait", ".cz-orders__portrait", ".cz-orders__refresh", ".cz-quests__back", ".cz-calendar__nav", ".cz-inventory__sort", ".cz-clock__tag", ".cz-dt__facet",
-    ".cz-dt__select-bar", ".cz-character__portrait", ".cz-ach__detail", ".cz-chart__tooltip", ".cz-skill__node", ".cz-skill__face", ".cz-skill__points", ".cz-skill__zoom", ".cz-skill__name", ".cz-cal__day", ".cz-craft__recipe-icon", ".cz-craft__title-icon", ".cz-perks__icon", ".cz-currency__add", ".cz-shop__refresh", ".cz-ranks__avatar", ".cz-timer", ".cz-timer__dial", ".cz-iteminfo__icon", ".cz-portrait--framed", ".cz-minimap__view", ".cz-iteminfo__kbd", ".cz-toggle", ".cz-avatar", ".cz-switch__thumb", ".cz-radio", ".cz-checkbox"), TILE],
-  [".cz-slot, .cz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
+  [".gz-card, .gz-dialog, .gz-popover, .gz-toast, .gz-iteminfo, .gz-daily, .gz-menu, .gz-sheet, .gz-alert, .gz-gauge", SHEET],
+  [sel(".gz-accordion__item", ".gz-table-wrap", ".gz-inventory", ".gz-character", ".gz-gallery", ".gz-calendar", ".gz-cal", ".gz-dialogue", ".gz-gamemenu__panel", ".gz-map__panel",
+    ".gz-skill__panel", ".gz-skill__sheet", ".gz-skill__stage", ".gz-dt__board", ".gz-craft__bench", ".gz-quests__detail", ".gz-rwd", ".gz-clock", ".gz-ranks__spot", ".gz-chart", ".gz-scoreboard", ".gz-gameshell__panel", ".gz-tcard__front", ".gz-tcard__back"), { ...SHEET, lift: 5 }],
+  [sel(".gz-craft__recipe", ".gz-quests__row", ".gz-ach__badge", ".gz-daily__tile", ".gz-dialogue__choice", ".gz-orders__note", ".gz-reward__item", ".gz-gallery__card", ".gz-perks__card", ".gz-shop__item",
+    ".gz-buffs__buff", ".gz-gamemenu__row", ".gz-radio-card", ".gz-cal__item", ".gz-character__attr", ".gz-purchase__item", ".gz-purchase__need", ".gz-purchase__total", ".gz-ranks__step",
+    ".gz-ranks__row", ".gz-map__chip", ".gz-map__fab", ".gz-map__results", ".gz-map__panel-close", ".gz-map__zoom", ".gz-minimap__zoom", ".gz-craft__job", ".gz-dialogue__next",
+    ".gz-dialogue__portrait", ".gz-orders__portrait", ".gz-orders__refresh", ".gz-quests__back", ".gz-calendar__nav", ".gz-inventory__sort", ".gz-clock__tag", ".gz-dt__facet",
+    ".gz-dt__select-bar", ".gz-character__portrait", ".gz-ach__detail", ".gz-chart__tooltip", ".gz-skill__node", ".gz-skill__face", ".gz-skill__points", ".gz-skill__zoom", ".gz-skill__name", ".gz-cal__day", ".gz-craft__recipe-icon", ".gz-craft__title-icon", ".gz-perks__icon", ".gz-currency__add", ".gz-shop__refresh", ".gz-ranks__avatar", ".gz-timer", ".gz-timer__dial", ".gz-iteminfo__icon", ".gz-portrait--framed", ".gz-minimap__view", ".gz-iteminfo__kbd", ".gz-toggle", ".gz-avatar", ".gz-switch__thumb", ".gz-radio", ".gz-checkbox"), TILE],
+  [".gz-slot, .gz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
   // ---- fields, trays and tracks: sunken, no wall
-  [sel(".cz-input", ".cz-textarea"), { ...FIELD, bg: true }],
-  [sel(".cz-select", ".cz-menu__search", ".cz-map__search", ".cz-toggle-group", ".cz-tabs__list", ".cz-ranks__tabs", ".cz-shop__tabs", ".cz-inventory__tabs", ".cz-gamemenu__tabs", ".cz-craft__tabs",
-    ".cz-switch", ".cz-slider__track", ".cz-progress", ".cz-statbar__track", ".cz-timer__bar", ".cz-ach__meter", ".cz-qtrack", ".cz-tcard__head",
-    ".cz-tcard__body", ".cz-tcard__art", ".cz-tcard__type", ".cz-iteminfo__stats", ".cz-slot__meter", ".cz-chart__plot", ".cz-currency__cap", ".cz-gauge__bar", ".cz-quests__row-bar"), FIELD],
-  [sel(".cz-skeleton", ".cz-ranks__skeleton"), SKEL],
+  [sel(".gz-input", ".gz-textarea"), { ...FIELD, bg: true }],
+  [sel(".gz-select", ".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
+    ".gz-switch", ".gz-slider__track", ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
+    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar"), FIELD],
+  [sel(".gz-skeleton", ".gz-ranks__skeleton"), SKEL],
   // ---- colour
-  // the tooltip keeps its own dark face: its text is --cz-tooltip-text, light on light palettes
-  [".cz-badge, .cz-status--pill, .cz-character__level, .cz-dialogue__name, .cz-tooltip", STRONG],
-  [sel(".cz-slider__thumb", ".cz-radio__dot", ".cz-chart__swatch", ".cz-status__lamp", ".cz-knob__pointer", ".cz-gauge__bar-marker", ".cz-skill__dot"), MARK],
-  [sel(".cz-tabs__indicator", ".cz-knob__cap", ".cz-tcard__badge", ".cz-tcard__cost", ".cz-tcard__element", ".cz-map__cluster", ".cz-plot__tile", ".cz-ach__medal",
-    ".cz-ach-toast__medal", ".cz-orders__pin", ".cz-orders__stamp", ".cz-ranks__crown", ".cz-ranks__pin", ".cz-ranks__you", ".cz-shop__badge", ".cz-shop__ribbon", ".cz-quests__tag", ".cz-daily__pill",
-    ".cz-daily__streak", ".cz-daily__done", ".cz-craft__ready", ".cz-qtrack__ready", ".cz-gallery__badge", ".cz-quests__check", ".cz-rarity", ".cz-slot__corner", ".cz-inventory__cap", ".cz-buffs__mark", ".cz-buffs__stacks", ".cz-buffs__time", ".cz-cal__mark", ".cz-chart__pill", ".cz-craft__time", ".cz-dialogue__key",
-    ".cz-orders__time", ".cz-perks__check", ".cz-perks__level", ".cz-perks__tag", ".cz-quests__count-pill", ".cz-quests__giver", ".cz-shop__bonus", ".cz-shop__deal", ".cz-shop__discount", ".cz-shop__state",
-    ".cz-skill__badge", ".cz-skill__lock"), STRONG],
-  [sel(".cz-timer__fill", ".cz-gauge__bar-fill", ".cz-progress__fill", ".cz-statbar__fill", ".cz-slider__range", ".cz-craft__job-bar", ".cz-quests__bar", ".cz-quests__bar-fill", ".cz-currency__cap-fill", ".cz-gauge__zone-bar", ".cz-ach__prog", ".cz-clock__sky"), BAR],
+  // the tooltip keeps its own dark face: its text is --gz-tooltip-text, light on light palettes
+  [".gz-badge, .gz-status--pill, .gz-character__level, .gz-dialogue__name, .gz-tooltip", STRONG],
+  [sel(".gz-slider__thumb", ".gz-radio__dot", ".gz-chart__swatch", ".gz-status__lamp", ".gz-knob__pointer", ".gz-gauge__bar-marker", ".gz-skill__dot"), MARK],
+  [sel(".gz-tabs__indicator", ".gz-knob__cap", ".gz-tcard__badge", ".gz-tcard__cost", ".gz-tcard__element", ".gz-map__cluster", ".gz-plot__tile", ".gz-ach__medal",
+    ".gz-ach-toast__medal", ".gz-orders__pin", ".gz-orders__stamp", ".gz-ranks__crown", ".gz-ranks__pin", ".gz-ranks__you", ".gz-shop__badge", ".gz-shop__ribbon", ".gz-quests__tag", ".gz-daily__pill",
+    ".gz-daily__streak", ".gz-daily__done", ".gz-craft__ready", ".gz-qtrack__ready", ".gz-gallery__badge", ".gz-quests__check", ".gz-rarity", ".gz-slot__corner", ".gz-inventory__cap", ".gz-buffs__mark", ".gz-buffs__stacks", ".gz-buffs__time", ".gz-cal__mark", ".gz-chart__pill", ".gz-craft__time", ".gz-dialogue__key",
+    ".gz-orders__time", ".gz-perks__check", ".gz-perks__level", ".gz-perks__tag", ".gz-quests__count-pill", ".gz-quests__giver", ".gz-shop__bonus", ".gz-shop__deal", ".gz-shop__discount", ".gz-shop__state",
+    ".gz-skill__badge", ".gz-skill__lock"), STRONG],
+  [sel(".gz-timer__fill", ".gz-gauge__bar-fill", ".gz-progress__fill", ".gz-statbar__fill", ".gz-slider__range", ".gz-craft__job-bar", ".gz-quests__bar", ".gz-quests__bar-fill", ".gz-currency__cap-fill", ".gz-gauge__zone-bar", ".gz-ach__prog", ".gz-clock__sky"), BAR],
 ];
 export const ALL = TARGETS.map((t) => t[0]).join(",");
 /** Finished drawings, most recently used last. A drawing is a PNG data URL (tens of kB): a few hundred stay in memory. */
@@ -193,15 +193,15 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
   el.setAttribute("data-paper-raw", "");
   try {
   const cs = getComputedStyle(el); const bg = faceColor(cs); const rr = cs.borderTopLeftRadius.endsWith("%") ? (parseFloat(cs.borderTopLeftRadius) / 100) * Math.min(w, h) : parseFloat(cs.borderTopLeftRadius) || 12;
-  const surface = resolveVar(el, "--cz-surface", [250, 240, 232], cs);
+  const surface = resolveVar(el, "--gz-surface", [250, 240, 232], cs);
   let fill: RGB = bg[3] > 0.2 ? mix(surface, rgb3(bg), Math.min(1, bg[3] * 1.15)) : surface;   // a translucent patch (a highlighted row) is that colour over the sheet
-  if (o.tint) { const tone = resolveVar(el, "--cz-secondary", [244, 195, 207], cs); fill = mix(fill, tone, o.tint); }
+  if (o.tint) { const tone = resolveVar(el, "--gz-secondary", [244, 195, 207], cs); fill = mix(fill, tone, o.tint); }
   const strong = o.kind === "button" || !!o.solid;
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
   if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
-  const pencil = resolveVar(el, "--cz-outline", [140, 90, 104], cs);
+  const pencil = resolveVar(el, "--gz-outline", [140, 90, 104], cs);
   const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
-  const wallVar = resolveVar(el, strong ? "--wall" : "--cz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
+  const wallVar = resolveVar(el, strong ? "--wall" : "--gz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large
   // canvas is what a phone's browser fails to encode (the sheet then came out blank)
@@ -227,7 +227,7 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
     if (cr.width > 2 && cr.height > 2) focus = { x: (cr.left - r.left) * (w / r.width), y: (cr.top - r.top) * (h / r.height), w: cr.width * (w / r.width), h: cr.height * (h / r.height) };
   }
   // the label's contrast target: the CSS token, or the 6:1 default
-  const ctaTarget = parseFloat(cs.getPropertyValue("--cz-paper-cta-contrast")) || CTA_CONTRAST;
+  const ctaTarget = parseFloat(cs.getPropertyValue("--gz-paper-cta-contrast")) || CTA_CONTRAST;
   const opts = { fill, line, wall, radius: Math.min(rr, h / 2), lift: o.bg ? 0 : o.lift ?? 0, pale: !!o.pale, dpr, seed, pad: o.bg ? 0 : o.pad ?? 5, hatch, pressure, ink, under: o.under, paper: sheetFor(fill, surface), focus, focusFill: focus ? labelSafe(fill, rgb3(toRGB(cs.color)), ctaTarget) : null, timed: false };
   const motion = motionOf(el, cs, motionDefault), position = cs.position;
   // The piece is drawn again when anything its drawing is made from changes, not only its size and fill: a label that moves
@@ -321,13 +321,13 @@ function can(): PaperFeatures {
  *  'draw' (the same drawing order, smooth, no pencil, no landing) or 'none'.
  *  Opt in / out, most specific wins: data-pp-motion on the element or an ancestor > --pp-motion in CSS (inherited)
  *  > initPaperPencil(root, { motion }) (the default for the page).
- *  Always off with prefers-reduced-motion, and off when the kit's own motion is switched off (--cz-motion-base: 0ms). */
+ *  Always off with prefers-reduced-motion, and off when the kit's own motion is switched off (--gz-motion-base: 0ms). */
 function motionOf(el: Element, cs: CSSStyleDeclaration, pageDefault: PaperMotion): PaperMotion {
   const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   return resolveMotionMode({
     canDraw: can().draw,
     reduced,
-    kitScale: kitMotionScale(cs.getPropertyValue("--cz-motion-base")),
+    kitScale: kitMotionScale(cs.getPropertyValue("--gz-motion-base")),
     attr: el.closest("[data-pp-motion]")?.getAttribute("data-pp-motion"),
     cssVar: cs.getPropertyValue("--pp-motion").trim(),
     pageDefault,

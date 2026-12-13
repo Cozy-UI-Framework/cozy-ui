@@ -4,7 +4,7 @@
 //   (a) the old tile: a background-image from crayon-* / paper-tex
 //   (b) plastic leaking: a plastic rim / bevel / specular / well / wall box-shadow, a brightness() filter from plastic
 //       hover or press, or a ::before / ::after gloss on a component the painter does not draw
-//   (c) a .cz-* component with a visible border, background or shadow that is neither painter-drawn ([data-paper-art])
+//   (c) a .gz-* component with a visible border, background or shadow that is neither painter-drawn ([data-paper-art])
 //       nor on the plain-paper allowlist below
 // Prints a per-page count and exits non-zero when anything is found.
 // Needs the built site (pnpm build). With no argument it serves dist with vite preview on PAPER_PORT (default 4443).
@@ -19,38 +19,38 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 /** Plain paper: parts that are not components. A group is a surface the painter draws around them (its cells, rows and
  *  tracks sit flat on it); the rest has no surface of its own. */
 export const PLAIN = {
-  "cz-separator": "hairline rule", "cz-menu__separator": "hairline rule",
-  "cz-table__cell": "cell on the drawn table sheet", "cz-table__row": "row on the drawn table sheet",
-  "cz-table__head": "header cell on the drawn table sheet", "cz-table__header": "header group on the drawn table sheet",
-  "cz-table__body": "body group on the drawn table sheet", "cz-table__footer": "footer cell on the drawn table sheet",
-  "cz-table": "the table inside its drawn wrap", "cz-table__sort": "text button inside a header cell",
-  "cz-accordion__trigger": "closed header: flat hover patch on plain paper (the open state is drawn)",
-  "cz-calendar__cell": "cell on the drawn calendar", "cz-cal__list": "list on a drawn calendar",
-  "cz-ranks__row": "row on the drawn leaderboard", "cz-menu__search-wrap": "sticky strip around the drawn search field", "cz-tcard": "wrapper of a card: its two faces are drawn",
-  "cz-map__pin": "map symbol: a pin is a glyph on the map's own art", "cz-map__alert": "map symbol", "cz-map__player-ring": "map symbol",
-  "cz-minimap__arrow-icon": "map symbol", "cz-minimap__region": "map region outline on the map's own art",
-  "cz-tcard__flavor": "dashed rule above the flavour text on a drawn card", "cz-tcard__ability": "dashed rule between abilities on a drawn card", "cz-tcard__gem": "rarity gem, a glyph",
-  "cz-cutin__bg": "the game moment's own scenery (a band of colour)", "cz-charge__bg": "the game moment's own scenery",
-  "cz-frame": "a CozyFrame stage: the picture it holds is the content",
-  "cz-map": "the map's own art", "cz-map__chip-icon": "icon on a drawn chip", "cz-map__player-icon": "map symbol", "cz-map__region-name": "label written on the map", "cz-map__scale-bar": "map symbol",
-  "cz-plot__grid": "the soil bed: scenery under the drawn plot tiles", "cz-plot__furrows": "soil lines, scenery", "cz-plot__crop": "a crop on a plot: an illustration",
-  "cz-skill__viewport": "the pannable canvas the skill nodes sit on", "cz-confetti__bit": "a particle of the confetti effect",
-  "cz-gameshell": "the game shell is the stage a game draws in; its panels and HUD are drawn", "cz-gameshell__panel-head": "ruled head of a drawn panel", "cz-orders__reward": "dashed rule above the reward on a drawn note",
-  "cz-status__spin": "the spinner's ring, a glyph",
+  "gz-separator": "hairline rule", "gz-menu__separator": "hairline rule",
+  "gz-table__cell": "cell on the drawn table sheet", "gz-table__row": "row on the drawn table sheet",
+  "gz-table__head": "header cell on the drawn table sheet", "gz-table__header": "header group on the drawn table sheet",
+  "gz-table__body": "body group on the drawn table sheet", "gz-table__footer": "footer cell on the drawn table sheet",
+  "gz-table": "the table inside its drawn wrap", "gz-table__sort": "text button inside a header cell",
+  "gz-accordion__trigger": "closed header: flat hover patch on plain paper (the open state is drawn)",
+  "gz-calendar__cell": "cell on the drawn calendar", "gz-cal__list": "list on a drawn calendar",
+  "gz-ranks__row": "row on the drawn leaderboard", "gz-menu__search-wrap": "sticky strip around the drawn search field", "gz-tcard": "wrapper of a card: its two faces are drawn",
+  "gz-map__pin": "map symbol: a pin is a glyph on the map's own art", "gz-map__alert": "map symbol", "gz-map__player-ring": "map symbol",
+  "gz-minimap__arrow-icon": "map symbol", "gz-minimap__region": "map region outline on the map's own art",
+  "gz-tcard__flavor": "dashed rule above the flavour text on a drawn card", "gz-tcard__ability": "dashed rule between abilities on a drawn card", "gz-tcard__gem": "rarity gem, a glyph",
+  "gz-cutin__bg": "the game moment's own scenery (a band of colour)", "gz-charge__bg": "the game moment's own scenery",
+  "gz-frame": "a GoozzFrame stage: the picture it holds is the content",
+  "gz-map": "the map's own art", "gz-map__chip-icon": "icon on a drawn chip", "gz-map__player-icon": "map symbol", "gz-map__region-name": "label written on the map", "gz-map__scale-bar": "map symbol",
+  "gz-plot__grid": "the soil bed: scenery under the drawn plot tiles", "gz-plot__furrows": "soil lines, scenery", "gz-plot__crop": "a crop on a plot: an illustration",
+  "gz-skill__viewport": "the pannable canvas the skill nodes sit on", "gz-confetti__bit": "a particle of the confetti effect",
+  "gz-gameshell": "the game shell is the stage a game draws in; its panels and HUD are drawn", "gz-gameshell__panel-head": "ruled head of a drawn panel", "gz-orders__reward": "dashed rule above the reward on a drawn note",
+  "gz-status__spin": "the spinner's ring, a glyph",
 };
 
 let server = null, base = process.argv[2];
 if (!base) {
   const port = Number(process.env.PAPER_PORT || 4443), { preview } = await import("vite");
   server = await preview({ root: new URL("..", import.meta.url).pathname, preview: { port, strictPort: true, host: "127.0.0.1" }, logLevel: "error" });
-  base = `http://127.0.0.1:${port}/cozy-ui`;
+  base = `http://127.0.0.1:${port}/goozz-ui`;
 }
 base = base.replace(/\/$/, "");
 
 function pagesToCheck() {
   if (process.env.PAPER_PAGES) return process.env.PAPER_PAGES.split(",");
   const xml = readFileSync(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
-  return [...xml.matchAll(/<loc>[^<]*\/cozy-ui\/([^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => !/spatial|xr|unity|mcp/.test(p));
+  return [...xml.matchAll(/<loc>[^<]*\/goozz-ui\/([^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => !/spatial|xr|unity|mcp/.test(p));
 }
 
 /** Runs in the page: what is still wrong now. */
@@ -63,7 +63,7 @@ function scan(plain) {
     if (el.closest('[data-material="plastic"],[data-material="glass"],svg,canvas,[data-radix-focus-guard]')) continue;
     const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
     const cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || cs.opacity === "0") continue;
-    const cls = typeof el.className === "string" ? el.className.split(/\s+/).filter((c) => c.startsWith("cz-")) : [];
+    const cls = typeof el.className === "string" ? el.className.split(/\s+/).filter((c) => c.startsWith("gz-")) : [];
     const painted = el.hasAttribute("data-paper-art");
     if (/crayon-|paper-tex/.test(cs.backgroundImage)) found.push(["a", name(el)]);
     if (!painted && (/brightness/.test(cs.filter) || PLASTIC_SHADOW.test(cs.boxShadow) || (cls.length && wall(cs.boxShadow)))) found.push(["b", name(el)]);
@@ -82,7 +82,7 @@ function scan(plain) {
 
 /** Click what opens: selects, menus, accordions, inactive tabs, toggles. Each click is tried once; failures are ignored. */
 async function openStates(pg) {
-  const sels = ['.cz-select', '[aria-haspopup="menu"]', '.cz-accordion__trigger', '.cz-tabs__trigger[data-state="inactive"]', '.cz-toggle', '[role="combobox"]'];
+  const sels = ['.gz-select', '[aria-haspopup="menu"]', '.gz-accordion__trigger', '.gz-tabs__trigger[data-state="inactive"]', '.gz-toggle', '[role="combobox"]'];
   const found = [];
   for (const sel of sels) {
     const el = pg.locator(sel).first();
@@ -103,7 +103,7 @@ const browser = await chromium.launch();
 const total = new Map(), perPage = [];
 for (const page of pagesToCheck()) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
-  await ctx.addInitScript(() => { try { localStorage.setItem("cz-paper-motion", "off"); } catch { /* */ } document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; document.documentElement.dataset.theme = "light"; }); });
+  await ctx.addInitScript(() => { try { localStorage.setItem("gz-paper-motion", "off"); } catch { /* */ } document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; document.documentElement.dataset.theme = "light"; }); });
   const pg = await ctx.newPage();
   try {
     await pg.goto(`${base}/${page}`, { waitUntil: "networkidle", timeout: 45000 });

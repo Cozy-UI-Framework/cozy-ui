@@ -47,8 +47,8 @@ const find = (n, pred) => {
   }
   return null;
 };
-const skip = (n) => n.text === undefined && ((SKIP_TAGS.has(n.tag) && !has(n, "cz-card")) || n.attrs["aria-hidden"] === "true" || "data-palette" in n.attrs || SKIP_CLASSES.some((c) => has(n, c)));
-const isBlock = (n) => n.text === undefined && (BLOCK.has(n.tag) || has(n, "doc-code") || has(n, "cz-card"));
+const skip = (n) => n.text === undefined && ((SKIP_TAGS.has(n.tag) && !has(n, "gz-card")) || n.attrs["aria-hidden"] === "true" || "data-palette" in n.attrs || SKIP_CLASSES.some((c) => has(n, c)));
+const isBlock = (n) => n.text === undefined && (BLOCK.has(n.tag) || has(n, "doc-code") || has(n, "gz-card"));
 
 function lang(title, code) {
   const ext = title.match(/\.(\w+)$/)?.[1];
@@ -88,9 +88,9 @@ export function toMarkdown(node, link = (h) => h) {
       const fence = code.includes("```") ? "~~~~" : "```";
       return [`${title ? `${title}:\n\n` : ""}${fence}${has(n, "doc-code--prose") ? "text" : lang(title, code)}\n${code}\n${fence}`];
     }
-    if (has(n, "cz-card")) {
-      const title = find(n, (x) => has(x, "cz-card__title"));
-      const desc = find(n, (x) => has(x, "cz-card__description"));
+    if (has(n, "gz-card")) {
+      const title = find(n, (x) => has(x, "gz-card__title"));
+      const desc = find(n, (x) => has(x, "gz-card__description"));
       if (title || desc) return [[title && `**${para(title.children)}**`, desc && para(desc.children)].filter(Boolean).join(": ")];
       // A tile without a title (for example a clickable demo tile): its text parts, one list item.
       const parts = n.children.map((c) => para([c])).filter(Boolean);

@@ -32,7 +32,7 @@ export default function Demo() {
     <div className="grid w-full max-w-[420px] justify-items-center gap-5">
       <DayClock size="lg" minutes={minutes} day={day} weekday={WEEKDAYS[(day - 1) % 7]} season={season} weather={weather} year={2} use24h={h24} />
       <div className="grid w-full gap-4">
-        <label className="grid gap-2 text-sm font-bold text-[var(--cz-text)]">
+        <label className="grid gap-2 text-sm font-bold text-[var(--gz-text)]">
           Time of day
           <Slider aria-label="Time of day" min={0} max={1439} step={10} value={[minutes]} onValueChange={([v]) => setMinutes(v)} />
         </label>

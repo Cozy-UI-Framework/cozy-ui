@@ -1,4 +1,4 @@
-// The rule tables and the layout arithmetic of the kit's map board (.cz-map in components.css, drawn in 2D by
+// The rule tables and the layout arithmetic of the kit's map board (.gz-map in components.css, drawn in 2D by
 // src/components/ui/game-map.tsx): the custom properties its rule sets, the lengths and colours of the regions,
 // the paths and the region names, the animation its dashed route plays, and which of the names the board shows.
 // Nothing here is designed: every word is the one its rule writes, and tests/spatial-game-map.test.mjs holds
@@ -25,7 +25,7 @@ export type MapPathShape = {
   id: string;
   points: readonly MapPoint[];
   color?: string;
-  /** The dashed route the rule marches (cz-map-march). Default false. */
+  /** The dashed route the rule marches (gz-map-march). Default false. */
   dashed?: boolean;
   /** Stroke width in screen px. Default 4. */
   width?: number;
@@ -33,87 +33,87 @@ export type MapPathShape = {
 };
 
 /**
- * The custom properties `.cz-map, .cz-minimap` set, each as its rule writes it, and the colours and shadows the
+ * The custom properties `.gz-map, .gz-minimap` set, each as its rule writes it, and the colours and shadows the
  * board's other rules write. Kept once here, read through the theme (mapLook) — never retyped in a component.
  */
 export const MAP_LOOK = {
-  /** .cz-map, .cz-minimap: --cz-map-water, the water the board shows where nothing else is drawn. */
+  /** .gz-map, .gz-minimap: --gz-map-water, the water the board shows where nothing else is drawn. */
   water: "#8cc6dc",
-  /** --cz-map-fog, under the clouds of the fog. */
-  fog: "color-mix(in srgb, var(--cz-surface-sunken) 70%, #9fb3c8)",
-  /** --cz-map-cloud, the clouds themselves, the stroke of the fog and the locked pill's background. */
-  cloud: "color-mix(in srgb, #fff 88%, var(--cz-surface))",
-  /** --cz-map-halo, the stroke and the shadow a region's name is finished with. */
-  halo: "color-mix(in srgb, var(--cz-surface-top) 92%, #fff)",
-  /** .cz-map__region: fill and stroke, of --rc, the colour a region brings or the primary it falls back to. */
+  /** --gz-map-fog, under the clouds of the fog. */
+  fog: "color-mix(in srgb, var(--gz-surface-sunken) 70%, #9fb3c8)",
+  /** --gz-map-cloud, the clouds themselves, the stroke of the fog and the locked pill's background. */
+  cloud: "color-mix(in srgb, #fff 88%, var(--gz-surface))",
+  /** --gz-map-halo, the stroke and the shadow a region's name is finished with. */
+  halo: "color-mix(in srgb, var(--gz-surface-top) 92%, #fff)",
+  /** .gz-map__region: fill and stroke, of --rc, the colour a region brings or the primary it falls back to. */
   regionFill: "color-mix(in srgb, var(--rc) 10%, transparent)",
   regionStroke: "color-mix(in srgb, var(--rc) 55%, transparent)",
-  defaultRegionColour: "var(--cz-primary)",
-  /** .cz-map__path: stroke, of --pc, the colour a route brings or the reward it falls back to. */
+  defaultRegionColour: "var(--gz-primary)",
+  /** .gz-map__path: stroke, of --pc, the colour a route brings or the reward it falls back to. */
   pathStroke: "var(--pc)",
-  defaultPathColour: "var(--cz-reward)",
-  /** .cz-map__path: filter: drop-shadow(0 1.5px 0 var(--cz-outline)), as a box-shadow entry reads it. */
-  pathShadow: "0 1.5px 0 var(--cz-outline)",
-  /** .cz-map__fog: filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--cz-outline) 35%, transparent)), the same. */
-  fogShadow: "0 3px 0 color-mix(in srgb, var(--cz-outline) 35%, transparent)",
-  /** .cz-map__region-name: colour, -webkit-text-stroke and text-shadow, the halo under the letters. */
-  name: "color-mix(in srgb, var(--cz-text) 78%, transparent)",
-  nameStroke: "4px var(--cz-map-halo)",
-  nameShadow: "0 1px 0 var(--cz-map-halo)",
-  /** .cz-map__region-name[data-fog]: the locked pill, in plastic. */
-  fogNameText: "var(--cz-text-muted)",
-  fogNameBorder: "var(--cz-outline)",
-  fogNameBackground: "var(--cz-map-cloud)",
-  /** glass.css, .cz-map__region-name[data-fog]: the same pill under Liquid Glass. */
-  glassFogNameText: "var(--cz-text-muted)",
-  glassFogNameBorder: "color-mix(in srgb, var(--cz-outline) 40%, transparent)",
-  glassFogNameBackground: "color-mix(in srgb, var(--cz-map-cloud) 80%, transparent)",
-  /** glass.css, .cz-map: the faint border a glass board keeps, where the foundation draws its own rim. */
-  glassBorder: "color-mix(in srgb, var(--cz-outline) 30%, transparent)",
-  /** .cz-map__fog: stroke: var(--cz-map-cloud), the clouds themselves round an undiscovered region. */
-  fogStroke: "var(--cz-map-cloud)",
-  /** .cz-map__label: colour, of --kc, and the narrower halo of a pin's label. */
-  labelColour: "color-mix(in srgb, var(--kc) 30%, var(--cz-text))",
-  labelStroke: "3.5px var(--cz-map-halo)",
-  /** .cz-map__cluster: the halo round it, of --kc. */
+  defaultPathColour: "var(--gz-reward)",
+  /** .gz-map__path: filter: drop-shadow(0 1.5px 0 var(--gz-outline)), as a box-shadow entry reads it. */
+  pathShadow: "0 1.5px 0 var(--gz-outline)",
+  /** .gz-map__fog: filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--gz-outline) 35%, transparent)), the same. */
+  fogShadow: "0 3px 0 color-mix(in srgb, var(--gz-outline) 35%, transparent)",
+  /** .gz-map__region-name: colour, -webkit-text-stroke and text-shadow, the halo under the letters. */
+  name: "color-mix(in srgb, var(--gz-text) 78%, transparent)",
+  nameStroke: "4px var(--gz-map-halo)",
+  nameShadow: "0 1px 0 var(--gz-map-halo)",
+  /** .gz-map__region-name[data-fog]: the locked pill, in plastic. */
+  fogNameText: "var(--gz-text-muted)",
+  fogNameBorder: "var(--gz-outline)",
+  fogNameBackground: "var(--gz-map-cloud)",
+  /** glass.css, .gz-map__region-name[data-fog]: the same pill under Liquid Glass. */
+  glassFogNameText: "var(--gz-text-muted)",
+  glassFogNameBorder: "color-mix(in srgb, var(--gz-outline) 40%, transparent)",
+  glassFogNameBackground: "color-mix(in srgb, var(--gz-map-cloud) 80%, transparent)",
+  /** glass.css, .gz-map: the faint border a glass board keeps, where the foundation draws its own rim. */
+  glassBorder: "color-mix(in srgb, var(--gz-outline) 30%, transparent)",
+  /** .gz-map__fog: stroke: var(--gz-map-cloud), the clouds themselves round an undiscovered region. */
+  fogStroke: "var(--gz-map-cloud)",
+  /** .gz-map__label: colour, of --kc, and the narrower halo of a pin's label. */
+  labelColour: "color-mix(in srgb, var(--kc) 30%, var(--gz-text))",
+  labelStroke: "3.5px var(--gz-map-halo)",
+  /** .gz-map__cluster: the halo round it, of --kc. */
   clusterHalo: "color-mix(in srgb, var(--kc) 35%, transparent)",
-  /** .cz-map__pin: the catchlight over --kc, read whole by cssGradient (a radial at 35% 30%). */
+  /** .gz-map__pin: the catchlight over --kc, read whole by cssGradient (a radial at 35% 30%). */
   pinCatchlight: "radial-gradient(circle at 35% 30%, #fff8 0 16%, transparent 44%)",
-  /** .cz-map__marker:hover .cz-map__label[data-hidden]: the pill a hidden label rises in. */
-  hoverPillBorder: "var(--cz-outline)",
-  hoverPillBackground: "var(--cz-surface-top)",
-  hoverPillShadow: "0 2px 0 var(--cz-outline)",
-  /** .cz-map__waypoint > svg and .cz-map__player > svg: the drop-shadow of no blur, as a colour reads it. */
+  /** .gz-map__marker:hover .gz-map__label[data-hidden]: the pill a hidden label rises in. */
+  hoverPillBorder: "var(--gz-outline)",
+  hoverPillBackground: "var(--gz-surface-top)",
+  hoverPillShadow: "0 2px 0 var(--gz-outline)",
+  /** .gz-map__waypoint > svg and .gz-map__player > svg: the drop-shadow of no blur, as a colour reads it. */
   flagShadow: "rgb(0 0 0 / 0.2)",
   playerShadow: "rgb(0 0 0 / 0.25)",
   /** PlayerArrow and Flag: fill over stroke, as the 2D component's own <svg>s write them. */
-  playerFill: "var(--cz-reward)",
-  playerStroke: "var(--cz-outline)",
-  flagFill: "var(--cz-danger)",
-  flagStroke: "var(--cz-outline)",
+  playerFill: "var(--gz-reward)",
+  playerStroke: "var(--gz-outline)",
+  flagFill: "var(--gz-danger)",
+  flagStroke: "var(--gz-outline)",
 } as const;
 
 /** The lengths of the board, each the one its rule writes. */
 export const MAP_BOARD = {
-  /** .cz-map: border: 3px solid var(--cz-outline). */
+  /** .gz-map: border: 3px solid var(--gz-outline). */
   border: 3,
-  /** .cz-map: the solid drop of its box-shadow, 0 5px 0 var(--cz-outline): how deep the block stands. */
+  /** .gz-map: the solid drop of its box-shadow, 0 5px 0 var(--gz-outline): how deep the block stands. */
   depth: 5,
-  /** .cz-map__region: stroke-width: 2px, stroke-dasharray: 8 8. */
+  /** .gz-map__region: stroke-width: 2px, stroke-dasharray: 8 8. */
   regionStrokeWidth: 2,
   regionDash: [8, 8] as const,
   /** A route without a width of its own is 4 screen px wide (game-map.tsx: p.width ?? 4). */
   pathWidth: 4,
-  /** .cz-map__path[data-dashed]: stroke-dasharray: 2 12, stroke-width: calc(var(--pw) + 2px). */
+  /** .gz-map__path[data-dashed]: stroke-dasharray: 2 12, stroke-width: calc(var(--pw) + 2px). */
   pathDash: [2, 12] as const,
   pathDashWidth: 2,
-  /** .cz-map__fog: stroke-width: 6px. */
+  /** .gz-map__fog: stroke-width: 6px. */
   fogStrokeWidth: 6,
-  /** .cz-map__region-name: font-size: 17px, letter-spacing: 0.06em (0.02em under fog). */
+  /** .gz-map__region-name: font-size: 17px, letter-spacing: 0.06em (0.02em under fog). */
   nameSize: 17,
   nameSpacing: 0.06,
   fogNameSpacing: 0.02,
-  /** .cz-map__region-name[data-fog]: padding: 1px 12px, border: 2px dashed, border-radius: 99px (a pill). */
+  /** .gz-map__region-name[data-fog]: padding: 1px 12px, border: 2px dashed, border-radius: 99px (a pill). */
   fogNamePadX: 12,
   fogNamePadY: 1,
   fogNameBorder: 2,
@@ -125,7 +125,7 @@ export const MAP_BOARD = {
 
 /** The lengths of what stands on the board, each the one its rule writes. */
 export const MAP_MARK = {
-  /** .cz-map__marker: a 30 × 38 box; .cz-map__pin: 28 round but for its 4px tip, on a 2.5px outline 1px in. */
+  /** .gz-map__marker: a 30 × 38 box; .gz-map__pin: 28 round but for its 4px tip, on a 2.5px outline 1px in. */
   marker: {
     width: 30,
     height: 38,
@@ -135,25 +135,25 @@ export const MAP_MARK = {
     radius: 14,
     tip: 4,
     iconInset: 3,
-    /** box-shadow: -1.5px 2.5px 0 var(--cz-outline). */
+    /** box-shadow: -1.5px 2.5px 0 var(--gz-outline). */
     shadow: [-1.5, 2.5] as const,
-    /** :hover lifts the pin 3px; [data-selected] scales it 1.35 and lifts it 6px, on --cz-motion-base ease-bounce. */
+    /** :hover lifts the pin 3px; [data-selected] scales it 1.35 and lifts it 6px, on --gz-motion-base ease-bounce. */
     hoverLift: 3,
     selectScale: 1.35,
     selectLift: 6,
-    /** [data-selected] .cz-map__pin: 0 0 0 3px var(--cz-reward) round it. */
+    /** [data-selected] .gz-map__pin: 0 0 0 3px var(--gz-reward) round it. */
     selectRing: 3,
-    /** :focus-visible: outline 3px solid var(--cz-ring), offset 2px. */
+    /** :focus-visible: outline 3px solid var(--gz-ring), offset 2px. */
     focusRing: 3,
     focusOffset: 2,
-    /** .cz-map__alert: a 12px disc of --cz-danger on a 2px outline, at right -5px top -5px. */
+    /** .gz-map__alert: a 12px disc of --gz-danger on a 2px outline, at right -5px top -5px. */
     alert: 12,
     alertBorder: 2,
     alertAt: [-5, -5] as const,
     /** How much canvas the shadow, the rings and the alert run past the marker box by, each way. */
     canvasMargin: 4,
   },
-  /** .cz-map__label: 13.5px on a 20px line, 3px of padding each way, 6px down; selected it is 15px at the top, on the same 20px line. */
+  /** .gz-map__label: 13.5px on a 20px line, 3px of padding each way, 6px down; selected it is 15px at the top, on the same 20px line. */
   label: {
     size: 13.5,
     lineHeight: 20,
@@ -169,12 +169,12 @@ export const MAP_MARK = {
     hoverPadX: 8,
     hoverBorder: 2,
   },
-  /** .cz-map__cluster: a pill 34 tall and at least 34 wide (0 8px of padding), 15px tabular numerals. */
+  /** .gz-map__cluster: a pill 34 tall and at least 34 wide (0 8px of padding), 15px tabular numerals. */
   cluster: {
     side: 34,
     padX: 8,
     border: 2.5,
-    /** box-shadow: 0 2.5px 0 var(--cz-outline), 0 0 0 4px color-mix(in srgb, var(--kc) 35%, transparent). */
+    /** box-shadow: 0 2.5px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--kc) 35%, transparent). */
     shadow: [0, 2.5] as const,
     halo: 4,
     haloAlpha: 0.35,
@@ -186,48 +186,48 @@ export const MAP_MARK = {
     /** The game-map default: pins nearer than this many screen px gather into one (game-map.tsx: cluster = 34). */
     distance: 34,
   },
-  /** .cz-map__waypoint: a 32 × 40 flag, anchored 25% in from its left and 96% down from its top. */
+  /** .gz-map__waypoint: a 32 × 40 flag, anchored 25% in from its left and 96% down from its top. */
   waypoint: { width: 32, height: 40, anchorX: -0.25, anchorY: -0.96 },
-  /** .cz-map__player: a 34px arrow or icon, with the ring of cz-map-ping 10px out, 3px wide. */
+  /** .gz-map__player: a 34px arrow or icon, with the ring of gz-map-ping 10px out, 3px wide. */
   player: { side: 34, iconBorder: 3, iconFill: 0.76, ring: 10, ringBorder: 3 },
 } as const;
 
 /** The animations the marks of the board play. The march of a dashed route is MAP_ANIMATION's, and no pose carries it. */
 export const MARK_ANIMATION = {
-  /** .cz-map__player-ring: animation: cz-map-ping 2s ease-out infinite. */
-  ping: "cz-map-ping 2s ease-out infinite",
+  /** .gz-map__player-ring: animation: gz-map-ping 2s ease-out infinite. */
+  ping: "gz-map-ping 2s ease-out infinite",
 } as const;
 
 /** The animations the board's rules play. The march is a stroke's dash offset, which no pose of the kit carries. */
 export const MAP_ANIMATION = {
-  /** .cz-map__path[data-dashed]: animation: cz-map-march 1.2s linear infinite. */
-  march: "cz-map-march 1.2s linear infinite",
+  /** .gz-map__path[data-dashed]: animation: gz-map-march 1.2s linear infinite. */
+  march: "gz-map-march 1.2s linear infinite",
 } as const;
 
 /**
  * The theme's reading, for the rules of the board: the custom properties the rule sets on its own element
- * (--cz-map-water, --cz-map-fog, --cz-map-cloud, --cz-map-halo) answered with the words MAP_LOOK keeps.
+ * (--gz-map-water, --gz-map-fog, --gz-map-cloud, --gz-map-halo) answered with the words MAP_LOOK keeps.
  */
 export function mapRead(read: CssRead): CssRead {
   return withVars(read, {
-    "--cz-map-water": MAP_LOOK.water,
-    "--cz-map-fog": MAP_LOOK.fog,
-    "--cz-map-cloud": MAP_LOOK.cloud,
-    "--cz-map-halo": MAP_LOOK.halo,
+    "--gz-map-water": MAP_LOOK.water,
+    "--gz-map-fog": MAP_LOOK.fog,
+    "--gz-map-cloud": MAP_LOOK.cloud,
+    "--gz-map-halo": MAP_LOOK.halo,
   });
 }
 
 /** What a colour of the board is: a canvas fill, or the error that names the rule's words. */
 function readColour(text: string, read: CssRead): string {
   const colour = cssColor(text, read);
-  if (!colour) throw new Error(`Cozy Spatial: "${text}" cannot be read as a colour of the map board`);
+  if (!colour) throw new Error(`Goozz Spatial: "${text}" cannot be read as a colour of the map board`);
   return cssColorString(colour);
 }
 
 /** What a shadow of the board is: its first entry, or the error that names the rule's words. */
 function readShadow(text: string, read: CssRead): BoxShadow {
   const shadows = cssOuterShadows(text, read);
-  if (!shadows?.length) throw new Error(`Cozy Spatial: "${text}" cannot be read as a shadow of the map board`);
+  if (!shadows?.length) throw new Error(`Goozz Spatial: "${text}" cannot be read as a shadow of the map board`);
   return shadows[0];
 }
 
@@ -247,17 +247,17 @@ export type MapLook = {
   glassFogNameText: string;
   glassFogNameBorder: string;
   glassFogNameBackground: string;
-  /** The stroke of the fog round an undiscovered region (.cz-map__fog: stroke: var(--cz-map-cloud)). */
+  /** The stroke of the fog round an undiscovered region (.gz-map__fog: stroke: var(--gz-map-cloud)). */
   fogStroke: string;
   fogShadow: BoxShadow;
-  /** The drop-shadow a route throws before itself, 1.5px of --cz-outline straight down. */
+  /** The drop-shadow a route throws before itself, 1.5px of --gz-outline straight down. */
   pathShadow: BoxShadow;
   /** A pin label's halo (-webkit-text-stroke 3.5px), and the pill a hidden label rises in on hover. */
   labelStroke: { width: number; color: string };
   hoverPillBorder: string;
   hoverPillBackground: string;
   hoverPillShadow: BoxShadow;
-  /** The catchlight of a pin (.cz-map__pin's radial at 35% 30%), read whole: where it sits and what it says. */
+  /** The catchlight of a pin (.gz-map__pin's radial at 35% 30%), read whole: where it sits and what it says. */
   pinCatchlight: { at: [number, number]; stops: { at: number; colour: string }[] };
   /** The shadows and the colours of the player's arrow and the waypoint's flag. */
   flagShadow: string;
@@ -272,13 +272,13 @@ export type MapLook = {
 export function mapLook(read: CssRead): MapLook {
   const own = mapRead(read);
   const stroke = cssTextStroke(MAP_LOOK.nameStroke, own);
-  if (!stroke || !stroke.color) throw new Error(`Cozy Spatial: "${MAP_LOOK.nameStroke}" cannot be read as the stroke of a region name`);
+  if (!stroke || !stroke.color) throw new Error(`Goozz Spatial: "${MAP_LOOK.nameStroke}" cannot be read as the stroke of a region name`);
   const shadows = cssTextShadows(MAP_LOOK.nameShadow, own);
-  if (!shadows) throw new Error(`Cozy Spatial: "${MAP_LOOK.nameShadow}" cannot be read as the shadow of a region name`);
+  if (!shadows) throw new Error(`Goozz Spatial: "${MAP_LOOK.nameShadow}" cannot be read as the shadow of a region name`);
   const labelStroke = cssTextStroke(MAP_LOOK.labelStroke, own);
-  if (!labelStroke || !labelStroke.color) throw new Error(`Cozy Spatial: "${MAP_LOOK.labelStroke}" cannot be read as the stroke of a pin label`);
+  if (!labelStroke || !labelStroke.color) throw new Error(`Goozz Spatial: "${MAP_LOOK.labelStroke}" cannot be read as the stroke of a pin label`);
   const catchlight = cssGradient(MAP_LOOK.pinCatchlight, own);
-  if (!catchlight) throw new Error(`Cozy Spatial: "${MAP_LOOK.pinCatchlight}" cannot be read as the catchlight of a pin`);
+  if (!catchlight) throw new Error(`Goozz Spatial: "${MAP_LOOK.pinCatchlight}" cannot be read as the catchlight of a pin`);
   const hoverPillShadow = readShadow(MAP_LOOK.hoverPillShadow, own);
   return {
     water: readColour(MAP_LOOK.water, own),
@@ -386,15 +386,15 @@ export function mapLabelColour(read: CssRead, colour: string): string {
 }
 
 /**
- * Where the marks draw over one another, as the rule's z-index orders them (.cz-map__marker 1, .cz-map__player 2,
- * .cz-map__waypoint 3, a marker hovered 4, a marker chosen 5): the chosen pin and its label over the player and
+ * Where the marks draw over one another, as the rule's z-index orders them (.gz-map__marker 1, .gz-map__player 2,
+ * .gz-map__waypoint 3, a marker hovered 4, a marker chosen 5): the chosen pin and its label over the player and
  * every other pin, as they stand in 2D. At one step for all, the neighbour a pin's label ran under won by depth.
  */
 export const MAP_LAYERS = { marker: 1, player: 2, waypoint: 3, hovered: 4, selected: 5 } as const;
 
 /**
  * The line of a pin label as a text style writes it, a ratio of its own size: the rule sets 20px whatever the
- * size (.cz-map__label: line-height 20px; chosen, the label is 15px and keeps that line), and the kit's text
+ * size (.gz-map__label: line-height 20px; chosen, the label is 15px and keeps that line), and the kit's text
  * painter reads a ratio. Handed the 20 itself, it drew every label 270px down, past its own canvas: no label showed.
  */
 export function mapLabelLineHeight(size: number): number {
@@ -551,18 +551,18 @@ export function mapMarkerLayout(
 
 /* ------------------------------------------------------- the sheet the map opens */
 
-/** The lengths of the place panel (.cz-map__panel), each the one its rule writes. */
+/** The lengths of the place panel (.gz-map__panel), each the one its rule writes. */
 export const MAP_PANEL = {
-  /** .cz-map__panel: 16px of padding round its rows, a 10px gap between them, min(340px, 45%) wide on a wide map. */
+  /** .gz-map__panel: 16px of padding round its rows, a 10px gap between them, min(340px, 45%) wide on a wide map. */
   padding: 16,
   gap: 10,
   width: 340,
-  /** .cz-map[data-layout="narrow"] .cz-map__panel: max-height min(50%, 230px): no taller than half the map, and than 230px. */
+  /** .gz-map[data-layout="narrow"] .gz-map__panel: max-height min(50%, 230px): no taller than half the map, and than 230px. */
   maxHeight: 230,
-  /** .cz-map__panel-image: 140px tall, over a 2.5px outline, on --cz-surface-sunken. */
+  /** .gz-map__panel-image: 140px tall, over a 2.5px outline, on --gz-surface-sunken. */
   imageHeight: 140,
   imageBorder: 2.5,
-  /** .cz-map__panel-head: a 46px chip of --kc (6px of padding, a 14px corner, a 2.5px outline, a 0 2.5px shadow), 12px from the title, 36px kept for the close button. */
+  /** .gz-map__panel-head: a 46px chip of --kc (6px of padding, a 14px corner, a 2.5px outline, a 0 2.5px shadow), 12px from the title, 36px kept for the close button. */
   iconSide: 46,
   iconPad: 6,
   iconRadius: 14,
@@ -570,18 +570,18 @@ export const MAP_PANEL = {
   iconShadow: [0, 2.5] as const,
   headGap: 12,
   headRoom: 36,
-  /** .cz-map__panel-title: 20px on a 1.2 line, the small of it 13.5px in --cz-text-muted. */
+  /** .gz-map__panel-title: 20px on a 1.2 line, the small of it 13.5px in --gz-text-muted. */
   titleSize: 20,
   titleLineHeight: 1.2,
   subtitleSize: 13.5,
-  /** .cz-map__panel-sub: 14px. */
+  /** .gz-map__panel-sub: 14px. */
   subSize: 14,
-  /** .cz-map__panel-desc: 14.5px on a 1.45 line, under a 2px dashed edge 10px above it. */
+  /** .gz-map__panel-desc: 14.5px on a 1.45 line, under a 2px dashed edge 10px above it. */
   descSize: 14.5,
   descLineHeight: 1.45,
   descEdge: 2,
   descGapTop: 10,
-  /** .cz-map__panel-close: a 32px disc on a 2px outline, × 20px, 10px in from the right and the top of the panel (14px down on the narrow sheet the rule gives the map). */
+  /** .gz-map__panel-close: a 32px disc on a 2px outline, × 20px, 10px in from the right and the top of the panel (14px down on the narrow sheet the rule gives the map). */
   closeSide: 32,
   closeBorder: 2,
   closeGlyph: 20,
@@ -591,7 +591,7 @@ export const MAP_PANEL = {
 } as const;
 
 /**
- * How tall the sheet a narrow map opens may grow, in design px (.cz-map[data-layout="narrow"] .cz-map__panel:
+ * How tall the sheet a narrow map opens may grow, in design px (.gz-map[data-layout="narrow"] .gz-map__panel:
  * max-height min(50%, 230px)): half the map, and no more than 230px. `mapHeight` is the board's own, border included.
  */
 export function mapSheetHeight(mapHeight: number): number {
@@ -600,10 +600,10 @@ export function mapSheetHeight(mapHeight: number): number {
 
 /** The colours of the place panel, as its rule writes them (the face itself is the layer kind's). */
 export const PANEL_LOOK = {
-  /** .cz-map__panel: background: var(--cz-surface-top). */
-  panelBackground: "var(--cz-surface-top)",
-  /** .cz-map__panel-desc: border-top: 2px dashed color-mix(in srgb, var(--cz-outline) 25%, transparent). */
-  descDivider: "color-mix(in srgb, var(--cz-outline) 25%, transparent)",
+  /** .gz-map__panel: background: var(--gz-surface-top). */
+  panelBackground: "var(--gz-surface-top)",
+  /** .gz-map__panel-desc: border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent). */
+  descDivider: "color-mix(in srgb, var(--gz-outline) 25%, transparent)",
 } as const;
 
 /** The dashed edge above a place's description, read whole. */

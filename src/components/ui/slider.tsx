@@ -1,14 +1,14 @@
 import * as React from "react";
 import { Slider as SliderPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
-import { useOptionalCozySound } from "./sound";
+import { useOptionalGoozzSound } from "./sound";
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   /** Blocks dragging and signals in-flight work. */
   pending?: boolean;
   /** Marks the slider in an error state. */
   error?: boolean | string;
-  /** Play a soft detent tick while sliding inside CozySoundProvider (default true). */
+  /** Play a soft detent tick while sliding inside GoozzSoundProvider (default true). */
   sound?: boolean;
 };
 
@@ -28,7 +28,7 @@ function Slider({
   "aria-labelledby": ariaLabelledby,
   ...props
 }: SliderProps) {
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const lastTick = React.useRef(0);
   const values = React.useMemo(
     () => (Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [min, max]),
@@ -58,17 +58,17 @@ function Slider({
         }
         onValueChange?.(next);
       }}
-      className={cn("cz-slider", className)}
+      className={cn("gz-slider", className)}
       {...props}
     >
-      <SliderPrimitive.Track data-slot="slider-track" className="cz-slider__track">
-        <SliderPrimitive.Range data-slot="slider-range" className="cz-slider__range" />
+      <SliderPrimitive.Track data-slot="slider-track" className="gz-slider__track">
+        <SliderPrimitive.Range data-slot="slider-range" className="gz-slider__range" />
       </SliderPrimitive.Track>
       {values.map((_, i) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={i}
-          className="cz-slider__thumb"
+          className="gz-slider__thumb"
           aria-label={ariaLabel ? (values.length > 1 ? `${ariaLabel} (${i + 1} of ${values.length})` : ariaLabel) : undefined}
           aria-labelledby={ariaLabelledby}
         />

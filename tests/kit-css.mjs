@@ -4,17 +4,17 @@
 //
 //   import { glass, kitPlays, plastic } from "./kit-css.mjs";
 //
-//   plastic.declares(".cz-tooltip", "padding: var(--cz-space-2) var(--cz-space-3)", "border-radius: var(--cz-radius-md)");
-//   glass.declares(".cz-tooltip", "box-shadow: var(--cz-glass-rim)");
-//   const body = plastic.rulesOf(".cz-tooltip")[0];            // what the rule says, its whitespace run together
-//   const value = plastic.declaration(".cz-tooltip", "padding"); // one declaration's value, or null
-//   const read = kitPlays("cz-tooltip-in var(--cz-motion-base) var(--cz-motion-ease-bounce)");   // what kitAnimation makes of it
-//   plastic.declares(".cz-card", "box-shadow: inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 88%, #fff), 0 4px 10px -4px …");
-//   const shadows = cssShadows(plastic.declaration(".cz-card", "box-shadow"), theme);            // read whole, colour-mix and all
+//   plastic.declares(".gz-tooltip", "padding: var(--gz-space-2) var(--gz-space-3)", "border-radius: var(--gz-radius-md)");
+//   glass.declares(".gz-tooltip", "box-shadow: var(--gz-glass-rim)");
+//   const body = plastic.rulesOf(".gz-tooltip")[0];            // what the rule says, its whitespace run together
+//   const value = plastic.declaration(".gz-tooltip", "padding"); // one declaration's value, or null
+//   const read = kitPlays("gz-tooltip-in var(--gz-motion-base) var(--gz-motion-ease-bounce)");   // what kitAnimation makes of it
+//   plastic.declares(".gz-card", "box-shadow: inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 88%, #fff), 0 4px 10px -4px …");
+//   const shadows = cssShadows(plastic.declaration(".gz-card", "box-shadow"), theme);            // read whole, colour-mix and all
 //
-// A declaration is whole: "box-shadow: var(--cz-shadow-well)" is not found in a rule that says
-// "box-shadow: var(--cz-shadow-well), 0 0 0 3px …". A selector is one of a rule's list as the sheet writes it
-// (".cz-progress[data-pending=\"true\"] .cz-progress__fill"), whether it stands alone or with others.
+// A declaration is whole: "box-shadow: var(--gz-shadow-well)" is not found in a rule that says
+// "box-shadow: var(--gz-shadow-well), 0 0 0 3px …". A selector is one of a rule's list as the sheet writes it
+// (".gz-progress[data-pending=\"true\"] .gz-progress__fill"), whether it stands alone or with others.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cssReadFrom } from "../src/spatial/css.ts";

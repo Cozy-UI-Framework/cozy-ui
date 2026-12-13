@@ -3,7 +3,7 @@
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
-const O = "var(--cz-outline)";
+const O = "var(--gz-outline)";
 const sw = 3.2;
 const common = { strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 

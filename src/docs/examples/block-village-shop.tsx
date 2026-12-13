@@ -10,7 +10,7 @@ type Item = ShopItem<StoreData>;
 const times = (price: Price | Price[], q: number): Price[] =>
   (Array.isArray(price) ? price : [price]).map((p) => (isCurrencyPrice(p) ? { ...p, amount: p.amount * q } : p));
 
-/** A village store from Cozy UI parts: the wallet (CurrencyBar), the shelves (Shop) and the
+/** A village store from Goozz UI parts: the wallet (CurrencyBar), the shelves (Shop) and the
  *  confirm step (PurchaseDialog). Too expensive? "Get more" jumps to the gem packs and shakes
  *  the wallet. Gem packs are real-money prices: here they resolve after a short wait, in a game
  *  you call your store SDK from onConfirm. */

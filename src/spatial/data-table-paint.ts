@@ -1,4 +1,4 @@
-// The flat pieces the kit's data table paints itself (.cz-dt__facet, .cz-dt__select-bar, .cz-dt__state in
+// The flat pieces the kit's data table paints itself (.gz-dt__facet, .gz-dt__select-bar, .gz-dt__state in
 // components.css): the dashed facet button, the tinted selection bar and the dashed box of the empty and error
 // states. The colours are the rules' own words, read whole by the kit's reader (`read`); this only lays them on
 // the canvases. Dependency-free: the PR workflow runs the tests without node_modules.
@@ -7,7 +7,7 @@ import { cssColor, cssColorString, type CssRead } from "./css";
 /** The dash and gap of a dashed border, as multiples of its width: the kit's own dashed idiom, which the surface paints a disabled block's border with. */
 export const DASHED = { dash: 1.8, gap: 1.2 } as const;
 
-/** What one face of a facet button wears (.cz-dt__facet): the words of its face and border, and whether the border is the rule's dashed one. */
+/** What one face of a facet button wears (.gz-dt__facet): the words of its face and border, and whether the border is the rule's dashed one. */
 export type FacetSkin = {
   face: string;
   border: string;
@@ -15,8 +15,8 @@ export type FacetSkin = {
 };
 
 /**
- * .cz-dt__facet: the surface face inside its thin border — dashed at rest, solid on the rule's :hover and
- * [data-active] — rounded to --cz-radius-md. The 3px drop of [data-active] is SpatialCast's, on the plane
+ * .gz-dt__facet: the surface face inside its thin border — dashed at rest, solid on the rule's :hover and
+ * [data-active] — rounded to --gz-radius-md. The 3px drop of [data-active] is SpatialCast's, on the plane
  * behind the button.
  */
 export function paintFacetFace(ctx: CanvasRenderingContext2D, k: number, width: number, height: number, radius: number, skin: FacetSkin, read: CssRead): void {
@@ -38,7 +38,7 @@ export function paintFacetFace(ctx: CanvasRenderingContext2D, k: number, width: 
   }
 }
 
-/** What the selection bar wears (.cz-dt__select-bar): the reward tint over the face, and the 2px outline rule along its foot. */
+/** What the selection bar wears (.gz-dt__select-bar): the reward tint over the face, and the 2px outline rule along its foot. */
 export function paintSelectBar(ctx: CanvasRenderingContext2D, k: number, width: number, height: number, background: string, rule: string, read: CssRead): void {
   const face = cssColor(background, read);
   if (face) {
@@ -54,8 +54,8 @@ export function paintSelectBar(ctx: CanvasRenderingContext2D, k: number, width: 
 }
 
 /**
- * What a facet option rests in (.cz-dt__pop-item:hover: background color-mix(in srgb, var(--cz-secondary) 35%,
- * transparent)), on the row's own corners (.cz-dt__pop-item: border-radius var(--cz-radius-sm)); w, h in design px.
+ * What a facet option rests in (.gz-dt__pop-item:hover: background color-mix(in srgb, var(--gz-secondary) 35%,
+ * transparent)), on the row's own corners (.gz-dt__pop-item: border-radius var(--gz-radius-sm)); w, h in design px.
  */
 export function paintPopItemHover(ctx: CanvasRenderingContext2D, k: number, width: number, height: number, radius: number, background: string, read: CssRead): void {
   const tint = cssColor(background, read);
@@ -65,7 +65,7 @@ export function paintPopItemHover(ctx: CanvasRenderingContext2D, k: number, widt
   ctx.fill();
 }
 
-/** What an empty or error state stands in (.cz-dt__state): the dashed thin border of the rule, rounded --cz-radius-md, over nothing. */
+/** What an empty or error state stands in (.gz-dt__state): the dashed thin border of the rule, rounded --gz-radius-md, over nothing. */
 export function paintStateBox(ctx: CanvasRenderingContext2D, k: number, width: number, height: number, radius: number, border: string, read: CssRead): void {
   const line = cssColor(border, read);
   if (!line) return;

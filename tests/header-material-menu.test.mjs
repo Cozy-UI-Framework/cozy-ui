@@ -27,13 +27,13 @@ test("not-ready and unknown materials cannot be set and fall back to plastic", (
   assert.equal(canSetMaterial("paper", ready), true);
 });
 
-test("the store keeps the cz-material key, guards with canSetMaterial and never animates the switch", () => {
+test("the store keeps the gz-material key, guards with canSetMaterial and never animates the switch", () => {
   const src = read("src/docs/site/palette.ts");
-  assert.match(src, /const MKEY = "cz-material"/);
+  assert.match(src, /const MKEY = "gz-material"/);
   assert.match(src, /if \(!canSetMaterial\(id\)/);
   assert.match(src, /removeAttribute\("data-material"\)/);
   assert.doesNotMatch(src, /startViewTransition/);
-  assert.match(read("index.html"), /cz-material/);
+  assert.match(read("index.html"), /gz-material/);
 });
 
 test("the header menu reads MATERIALS, disables soon items and uses radio semantics", () => {
@@ -55,7 +55,7 @@ test("the home switch shares the global store", () => {
 
 test("the menu has no custom motion: it reuses the kit's menu animation", () => {
   const css = read("src/styles/docs.css");
-  const tail = css.slice(css.indexOf(".site-mat-menu"), css.indexOf(".site-menu-btn.cz-button"));
+  const tail = css.slice(css.indexOf(".site-mat-menu"), css.indexOf(".site-menu-btn.gz-button"));
   assert.doesNotMatch(tail, /@keyframes|animation|transition/);
   assert.doesNotMatch(read("src/docs/site/MaterialMenu.tsx"), /revealSwitch|style=/);
 });

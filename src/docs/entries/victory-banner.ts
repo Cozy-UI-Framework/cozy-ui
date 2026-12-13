@@ -5,7 +5,7 @@ export const doc: ComponentDoc = {
   description: "A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.",
   examples: [
     { id: "victory-banner-demo", description: "Replay runs LEVEL UP! over a round-clear card: the letters bounce in, the card pops in and the confetti falls." },
-    { id: "victory-banner-scrub", title: "Scrub with a CozyFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
+    { id: "victory-banner-scrub", title: "Scrub with a GoozzFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
     { id: "confetti-demo", title: "Confetti on its own", description: "Two bursts: one from the top corners, and a smaller one from the bottom edge." },
   ],
   usage: `import { VictoryBanner, Confetti } from "@/components/ui/victory-banner"\nimport { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"\n\n<div className="relative aspect-video overflow-hidden">\n  <VictoryBanner at={0.2} text="LEVEL UP!" scale={0.55}>\n    <Card className="px-4 py-2">\n      <CardContent className="flex flex-col items-center gap-2 p-0">\n        <CardTitle>Round clear!</CardTitle>\n        <CardDescription>Petal Burst → Moon Dash → Sun Blaze</CardDescription>\n      </CardContent>\n    </Card>\n  </VictoryBanner>\n</div>\n\n<Confetti at={0.6} origin="bottom" count={60} />`,
@@ -26,8 +26,8 @@ export const doc: ComponentDoc = {
   notes: [
     "Every bit's position is a function of the clock, so the same frame always draws the same confetti.",
     "`at` is the clock time in seconds the letters start; each letter follows `stagger` seconds later.",
-    "Under `prefers-reduced-motion` a live banner shows the letters settled and the confetti at rest. A CozyFrame ignores the setting so renders stay identical.",
+    "Under `prefers-reduced-motion` a live banner shows the letters settled and the confetti at rest. A GoozzFrame ignores the setting so renders stay identical.",
     "Letters do not wrap: reduce `scale` for long words.",
-    "The banner fills the nearest positioned parent; give it a CozyFrame or a `relative` box. Confetti does the same and takes no pointer events.",
+    "The banner fills the nearest positioned parent; give it a GoozzFrame or a `relative` box. Confetti does the same and takes no pointer events.",
   ],
 };

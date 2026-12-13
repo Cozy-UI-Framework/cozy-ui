@@ -1,4 +1,4 @@
-// The plot grid's state (src/spatial/plot-grid-state.ts) held against the rule that draws it (.cz-plot in components.css
+// The plot grid's state (src/spatial/plot-grid-state.ts) held against the rule that draws it (.gz-plot in components.css
 // and glass.css) and the 2D component it copies (src/components/ui/plot-grid.tsx): the declarations and numbers, the
 // growth and the states, the layout, the keys, the names and the paint stroke.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-plot-grid.test.mjs
@@ -33,24 +33,24 @@ const twoD = source("../src/components/ui/plot-grid.tsx");
 const css = source("../src/styles/components.css");
 const spatial = source("../src/spatial/components/spatial-plot-grid.tsx");
 
-test("the grid and its tiles are drawn with the declarations of .cz-plot, as the stylesheet writes them", () => {
-  plastic.declares(".cz-plot__grid", ...PLOT_RULE.grid);
-  plastic.declares(".cz-plot__tile", ...PLOT_RULE.tile);
-  plastic.declares('.cz-plot__tile[data-state="tilled"]', ...PLOT_RULE.tilled);
-  plastic.declares('.cz-plot__tile[data-state="withered"]', ...PLOT_RULE.worn);
-  plastic.declares('.cz-plot__tile[data-state="locked"]', ...PLOT_RULE.locked);
-  plastic.declares('.cz-plot__tile:hover:not([data-state="locked"])', PLOT_RULE.hover);
-  plastic.declares('.cz-plot__tile[data-selected]', PLOT_RULE.selected);
-  plastic.declares('.cz-plot__tile[data-drop]', ...PLOT_RULE.drop);
-  plastic.declares(".cz-plot__ring", ...PLOT_RULE.ring);
-  plastic.declares(".cz-plot__ring-fg", ...PLOT_RULE.ringArc);
-  assert.ok(css.includes(".cz-plot__tile:is([data-state=\"tilled\"], [data-state=\"planted\"], [data-state=\"growing\"], [data-state=\"ready\"]) { --face: #8A5B3C; --wall: #4F3322; }"), "the planted faces are no longer the rule's");
+test("the grid and its tiles are drawn with the declarations of .gz-plot, as the stylesheet writes them", () => {
+  plastic.declares(".gz-plot__grid", ...PLOT_RULE.grid);
+  plastic.declares(".gz-plot__tile", ...PLOT_RULE.tile);
+  plastic.declares('.gz-plot__tile[data-state="tilled"]', ...PLOT_RULE.tilled);
+  plastic.declares('.gz-plot__tile[data-state="withered"]', ...PLOT_RULE.worn);
+  plastic.declares('.gz-plot__tile[data-state="locked"]', ...PLOT_RULE.locked);
+  plastic.declares('.gz-plot__tile:hover:not([data-state="locked"])', PLOT_RULE.hover);
+  plastic.declares('.gz-plot__tile[data-selected]', PLOT_RULE.selected);
+  plastic.declares('.gz-plot__tile[data-drop]', ...PLOT_RULE.drop);
+  plastic.declares(".gz-plot__ring", ...PLOT_RULE.ring);
+  plastic.declares(".gz-plot__ring-fg", ...PLOT_RULE.ringArc);
+  assert.ok(css.includes(".gz-plot__tile:is([data-state=\"tilled\"], [data-state=\"planted\"], [data-state=\"growing\"], [data-state=\"ready\"]) { --face: #8A5B3C; --wall: #4F3322; }"), "the planted faces are no longer the rule's");
   assert.ok(css.includes("[data-watered] { --face: #5E3B27; --wall: #35210F; }"), "the watered face is no longer the rule's");
 });
 
 test("the glass half keeps the locked tile dashed and the ring as glass, as glass.css writes them", () => {
-  glass.declares('.cz-plot__tile[data-state="locked"]', "border-color: color-mix(in srgb, var(--cz-outline) 40%, transparent)");
-  glass.declares(".cz-plot__ring", "border-color: color-mix(in srgb, var(--cz-outline) 35%, transparent)");
+  glass.declares('.gz-plot__tile[data-state="locked"]', "border-color: color-mix(in srgb, var(--gz-outline) 40%, transparent)");
+  glass.declares(".gz-plot__ring", "border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent)");
 });
 
 test("the numbers are the rule's, in design px", () => {
@@ -154,5 +154,5 @@ test("the component is wired through the kit: a grid on the mirror, each plot a 
 });
 
 test("one negative: the tile's lift changed by one unit is named by the stylesheet", () => {
-  assert.throws(() => plastic.declares(".cz-plot__tile", "--lift: 5px"), /--lift/);
+  assert.throws(() => plastic.declares(".gz-plot__tile", "--lift: 5px"), /--lift/);
 });

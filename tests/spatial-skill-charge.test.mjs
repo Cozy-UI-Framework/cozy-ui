@@ -1,4 +1,4 @@
-// The skill charge: the rule words of .cz-charge* (components.css 432-442) and .cz-progress held to the stylesheet; the
+// The skill charge: the rule words of .gz-charge* (components.css 432-442) and .gz-progress held to the stylesheet; the
 // iris and shake arithmetic; the component's wiring by source. Run:
 // node --import ./tests/resolve-ts.mjs --test tests/spatial-skill-charge.test.mjs
 import { test } from "node:test";
@@ -10,19 +10,19 @@ import { CHARGE_BAR_PX, CHARGE_LAYOUT, CHARGE_LINE_TONE, CHARGE_WASH, chargeIris
 const component = readFileSync(new URL("../src/spatial/components/spatial-skill-charge.tsx", import.meta.url), "utf8");
 
 test("the wash is the rule's radial gradient, and the speed lines are the same colour as the speed lines page", () => {
-  plastic.declares(".cz-charge__bg", `background: ${CHARGE_WASH}`);
-  plastic.declares(".cz-charge .cz-speed-lines", "color: color-mix(in srgb, var(--cz-surface-top) 55%, transparent)");
-  assert.equal(CHARGE_WASH, "radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--cz-reward) 45%, white) 0%, var(--cz-reward) 38%, var(--cz-primary) 100%)");
+  plastic.declares(".gz-charge__bg", `background: ${CHARGE_WASH}`);
+  plastic.declares(".gz-charge .gz-speed-lines", "color: color-mix(in srgb, var(--gz-surface-top) 55%, transparent)");
+  assert.equal(CHARGE_WASH, "radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--gz-reward) 45%, white) 0%, var(--gz-reward) 38%, var(--gz-primary) 100%)");
 });
 
 test("the layout is the stage's, the portrait's, the name's and the power row's sizes in u", () => {
-  plastic.declares(".cz-charge__stage", "gap: calc(var(--cz-moment-u) * 2.5)");
-  plastic.declares(".cz-charge__portrait", "width: calc(var(--cz-moment-u) * 24)");
-  plastic.declares(".cz-charge__name", "gap: calc(var(--cz-moment-u) * 0.3)");
-  plastic.declares(".cz-charge__line", "font-size: calc(var(--cz-moment-u) * 7.5)");
-  plastic.declares(".cz-charge__power", "width: calc(var(--cz-moment-u) * 70)", "font-size: calc(var(--cz-moment-u) * 2.4)", "gap: calc(var(--cz-moment-u) * 2)");
-  plastic.declares(".cz-charge__percent", "min-width: 3.4em");
-  plastic.declares(".cz-progress", "height: 22px");
+  plastic.declares(".gz-charge__stage", "gap: calc(var(--gz-moment-u) * 2.5)");
+  plastic.declares(".gz-charge__portrait", "width: calc(var(--gz-moment-u) * 24)");
+  plastic.declares(".gz-charge__name", "gap: calc(var(--gz-moment-u) * 0.3)");
+  plastic.declares(".gz-charge__line", "font-size: calc(var(--gz-moment-u) * 7.5)");
+  plastic.declares(".gz-charge__power", "width: calc(var(--gz-moment-u) * 70)", "font-size: calc(var(--gz-moment-u) * 2.4)", "gap: calc(var(--gz-moment-u) * 2)");
+  plastic.declares(".gz-charge__percent", "min-width: 3.4em");
+  plastic.declares(".gz-progress", "height: 22px");
   assert.deepEqual({ ...CHARGE_LAYOUT }, { gapU: 2.5, portraitU: 24, lineU: 7.5, nameGapU: 0.3, powerWidthU: 70, powerFontU: 2.4, powerGapU: 2, percentMinEm: 3.4, shakeU: 1.2, nameTiltDeg: 4 });
   assert.equal(CHARGE_BAR_PX, 22);
 });

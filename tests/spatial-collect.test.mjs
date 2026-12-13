@@ -30,9 +30,9 @@ const copy = (from, to) => {
 
 /** The repo with only what the collector reads, to change one thing at a time. Nothing in it reaches the real tree. */
 const copyOfTheRepo = (t) => {
-  const dir = mkdtempSync(join(tmpdir(), "cozy-ui-spatial-collect-"));
+  const dir = mkdtempSync(join(tmpdir(), "goozz-ui-spatial-collect-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const path of [COLLECT, "tests/resolve-ts.mjs", "tests/resolve-ts-hooks.mjs", "registry.json", "README.md", "packages/cozy-ui/README.md", "src/spatial/index.ts", "src/docs/content.ts"]) {
+  for (const path of [COLLECT, "tests/resolve-ts.mjs", "tests/resolve-ts-hooks.mjs", "registry.json", "README.md", "packages/goozz-ui/README.md", "src/spatial/index.ts", "src/docs/content.ts"]) {
     copy(join(root, path), join(dir, path));
   }
   cpSync(join(root, "src/spatial/components"), join(dir, "src/spatial/components"), { recursive: true });
@@ -56,7 +56,7 @@ const skipRegistry = existsSync(SHADCN) ? false : "the shadcn CLI is not install
 test("the built registry that the docs serve is what the sources build today", { skip: skipRegistry }, (t) => {
   // pnpm spatial:collect ends with the registry build. A component added, or edited, without it leaves the
   // registry the shadcn CLI downloads without it, or with its old source.
-  const dir = mkdtempSync(join(tmpdir(), "cozy-ui-registry-"));
+  const dir = mkdtempSync(join(tmpdir(), "goozz-ui-registry-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const build = spawnSync(SHADCN, ["build", "-o", dir], { cwd: root, encoding: "utf8" });
   assert.equal(build.status, 0, build.stderr + build.stdout);
@@ -95,7 +95,7 @@ test("a new component arrives as four new files and the command: no shared file 
   const registry = JSON.parse(read(dir, "registry.json"));
   const names = registry.items.map((item) => item.name);
   const item = registry.items[names.indexOf(PROBE)];
-  assert.deepEqual(item.registryDependencies, ["Cozy-UI-Framework/cozy-ui/spatial-core"], "it is installed with the foundation");
+  assert.deepEqual(item.registryDependencies, ["goozz-ui/goozz-ui/spatial-core"], "it is installed with the foundation");
   assert.deepEqual(item.files, [{ path: "src/spatial/components/" + PROBE + ".tsx", type: "registry:file", target: "spatial/components/" + PROBE + ".tsx" }]);
   assert.ok(read(dir, "src/spatial/index.ts").includes(`export * from "./components/${PROBE}";`), "the package index exports the component");
   // In the order of the docs, by section and then by order: the probe is put in the Overlays, so it stands
@@ -107,7 +107,7 @@ test("a new component arrives as four new files and the command: no shared file 
   // The count in the READMEs is of the component pages the docs have: one more than before, the probe's own.
   const count = `<!-- spatial:count:start -->${pages + 1}<!-- spatial:count:end -->`;
   assert.ok(read(dir, "README.md").includes(count), `README.md counts ${pages + 1} pages`);
-  assert.ok(read(dir, "packages/cozy-ui/README.md").includes(count), "and the package README counts the same");
+  assert.ok(read(dir, "packages/goozz-ui/README.md").includes(count), "and the package README counts the same");
   // The README names each component once: a few it describes in its own words, then the rest between its two marks
   // under their sections, in the order of the docs.
   const readme = read(dir, "README.md");
@@ -159,6 +159,6 @@ test("--check fails, and says which file, when a shared file was edited away fro
   const run = collect(dir, ["--check"]);
   assert.equal(run.status, 1);
   assert.match(run.stdout, /README\.md is out of date \(run: pnpm spatial:collect\)/);
-  assert.doesNotMatch(run.stdout, /packages\/cozy-ui\/README\.md is out of date/);
+  assert.doesNotMatch(run.stdout, /packages\/goozz-ui\/README\.md is out of date/);
   assert.match(read(dir, "README.md"), new RegExp(`spatial:count:start -->${count + 1}<!--`), "--check writes nothing");
 });

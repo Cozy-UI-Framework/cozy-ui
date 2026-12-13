@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialQuestLog, type SpatialQuest } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { CURRENCIES } from "@/docs/examples/economy-data";
@@ -22,7 +22,7 @@ export default function SpatialQuestLogDemo() {
   const update = (id: string, change: Partial<SpatialQuest>) => setQuests((list) => list.map((q) => (q.id === id ? { ...q, ...change } : q)));
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
-      <CozyConsole />
+      <GoozzConsole />
       <MeasuredBoard distance={1.5}>
       <SpatialQuestLog
         id="demo-quests"

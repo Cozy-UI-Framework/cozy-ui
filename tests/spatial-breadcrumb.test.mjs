@@ -1,4 +1,4 @@
-// The kit's breadcrumb trail (breadcrumb-state.ts) held against the rule that draws it (.cz-breadcrumb) and
+// The kit's breadcrumb trail (breadcrumb-state.ts) held against the rule that draws it (.gz-breadcrumb) and
 // the 2D component that fills it (src/components/ui/breadcrumb.tsx): its numbers, the gap its flex-wrap wraps
 // on, the hovered link's face in plastic and under Liquid Glass, and what the mirror reads.
 // Run: pnpm test
@@ -12,34 +12,34 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/breadcrumb.tsx");
 const spatial = source("../src/spatial/components/spatial-breadcrumb.tsx");
 
-test("the numbers are the ones .cz-breadcrumb is drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones .gz-breadcrumb is drawn with, in plastic and under Liquid Glass", () => {
   plastic.declares(
-    ".cz-breadcrumb",
+    ".gz-breadcrumb",
     "display: flex",
     "flex-wrap: wrap",
     "align-items: center",
     "gap: 6px",
-    "color: var(--cz-text-muted)",
-    "font-size: var(--cz-font-size-sm)",
+    "color: var(--gz-text-muted)",
+    "font-size: var(--gz-font-size-sm)",
   );
-  plastic.declares(".cz-breadcrumb__link", "color: var(--cz-text-muted)", "border-radius: 6px", "padding: 2px 4px", "cursor: pointer");
-  plastic.declares(".cz-breadcrumb__link:hover", "color: var(--cz-text)", "background: var(--cz-surface-sunken)");
-  plastic.declares(".cz-breadcrumb__page", "color: var(--cz-text)");
-  plastic.declares(".cz-breadcrumb__sep svg", "width: 14px", "height: 14px");
-  glass.declares(".cz-breadcrumb__link:hover", "background: var(--cz-glass-fill)", "border-radius: var(--cz-radius-full)");
+  plastic.declares(".gz-breadcrumb__link", "color: var(--gz-text-muted)", "border-radius: 6px", "padding: 2px 4px", "cursor: pointer");
+  plastic.declares(".gz-breadcrumb__link:hover", "color: var(--gz-text)", "background: var(--gz-surface-sunken)");
+  plastic.declares(".gz-breadcrumb__page", "color: var(--gz-text)");
+  plastic.declares(".gz-breadcrumb__sep svg", "width: 14px", "height: 14px");
+  glass.declares(".gz-breadcrumb__link:hover", "background: var(--gz-glass-fill)", "border-radius: var(--gz-radius-full)");
   // Every number the state keeps is the rule's own, read back out of it.
   assert.deepEqual([BREADCRUMB.gap, BREADCRUMB.linkPadX, BREADCRUMB.linkPadY, BREADCRUMB.radius, BREADCRUMB.sep], [6, 4, 2, 6, 14]);
-  assert.equal(plastic.declaration(".cz-breadcrumb", "gap"), `${BREADCRUMB.gap}px`);
-  assert.equal(plastic.declaration(".cz-breadcrumb__link", "border-radius"), `${BREADCRUMB.radius}px`);
+  assert.equal(plastic.declaration(".gz-breadcrumb", "gap"), `${BREADCRUMB.gap}px`);
+  assert.equal(plastic.declaration(".gz-breadcrumb__link", "border-radius"), `${BREADCRUMB.radius}px`);
   assert.deepEqual(
-    plastic.declaration(".cz-breadcrumb__link", "padding").match(/^(\d+)px (\d+)px$/).slice(1).map(Number),
+    plastic.declaration(".gz-breadcrumb__link", "padding").match(/^(\d+)px (\d+)px$/).slice(1).map(Number),
     [BREADCRUMB.linkPadY, BREADCRUMB.linkPadX],
   );
-  assert.equal(plastic.declaration(".cz-breadcrumb__sep svg", "width"), `${BREADCRUMB.sep}px`);
+  assert.equal(plastic.declaration(".gz-breadcrumb__sep svg", "width"), `${BREADCRUMB.sep}px`);
   // The hovered link's face is the rule's own words, kept once and read through the theme.
-  assert.equal(plastic.declaration(".cz-breadcrumb__link:hover", "background"), BREADCRUMB_PLASTIC.hoverBackground);
-  assert.equal(glass.declaration(".cz-breadcrumb__link:hover", "background"), BREADCRUMB_GLASS.hoverBackground);
-  // --cz-font-size-sm is the small type of the kit, which the labels are set at.
+  assert.equal(plastic.declaration(".gz-breadcrumb__link:hover", "background"), BREADCRUMB_PLASTIC.hoverBackground);
+  assert.equal(glass.declaration(".gz-breadcrumb__link:hover", "background"), BREADCRUMB_GLASS.hoverBackground);
+  // --gz-font-size-sm is the small type of the kit, which the labels are set at.
   assert.ok(spatial.includes('measure(crumb.label, "small")') && spatial.includes('measure(page, "small")'), "the trail's labels are set at the rule's small type");
 });
 

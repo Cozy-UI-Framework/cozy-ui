@@ -33,7 +33,7 @@ export function Sound() {
         A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a
         small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air),
         then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm
-        saturation round it off. Cozy sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major
+        saturation round it off. Goozz sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major
         key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed,
         so pressing the same button twice never sounds identical.
       </p>
@@ -51,7 +51,7 @@ export function Sound() {
         <li><strong>Paper</strong> is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.</li>
       </ul>
       <p className="doc-p">
-        The default pack, <code className="doc-inline">cozy</code>, follows the material of the piece that made the sound (the nearest{" "}
+        The default pack, <code className="doc-inline">goozz</code>, follows the material of the piece that made the sound (the nearest{" "}
         <code className="doc-inline">data-material</code>), so one page can mix all three. To fix one, pass{" "}
         <code className="doc-inline">preset="plastic"</code>, <code className="doc-inline">"glass"</code> or <code className="doc-inline">"paper"</code>. When you play a cue
         yourself, pass the element: <code className="doc-inline">play("success", buttonRef.current)</code>.
@@ -59,7 +59,7 @@ export function Sound() {
 
       <h2 className="doc-h2" id="setup">Add sound to your app</h2>
       <p className="doc-p">
-        Wrap your app (or just a game/simulation screen) in <code className="doc-inline">CozySoundProvider</code>.
+        Wrap your app (or just a game/simulation screen) in <code className="doc-inline">GoozzSoundProvider</code>.
         Controls like <code className="doc-inline">Button</code>, <code className="doc-inline">Switch</code>,{" "}
         <code className="doc-inline">Slider</code>, <code className="doc-inline">Knob</code>,{" "}
         <code className="doc-inline">GameShell</code> and <code className="doc-inline">Inventory</code> play their
@@ -68,10 +68,10 @@ export function Sound() {
       </p>
       <CodeBlock
         title="App.tsx"
-        code={`import { CozySoundProvider, useCozySound, Button } from "@0xtrou/cozy-ui"
+        code={`import { GoozzSoundProvider, useGoozzSound, Button } from "@0xtrou/goozz-ui"
 
 function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
-  const { play } = useCozySound()
+  const { play } = useGoozzSound()
   const [pending, setPending] = useState(false)
   return (
     <Button
@@ -96,9 +96,9 @@ function RunTestButton({ onRun }: { onRun: () => Promise<void> }) {
 
 export function App() {
   return (
-    <CozySoundProvider defaultVolume={0.7}>
+    <GoozzSoundProvider defaultVolume={0.7}>
       <RunTestButton onRun={runPumpTest} />
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   )
 }`}
       />
@@ -110,12 +110,12 @@ export function App() {
       </p>
       <CodeBlock
         title="Custom cues"
-        code={`import { CozySoundProvider, registerSoundPreset } from "@0xtrou/cozy-ui"
+        code={`import { GoozzSoundProvider, registerSoundPreset } from "@0xtrou/goozz-ui"
 
 // Per-cue override (audio URL or Web Audio synth function)
-<CozySoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>
+<GoozzSoundProvider overrides={{ press: "/sfx/click.wav", success: "/sfx/chime.ogg" }}>
   {children}
-</CozySoundProvider>
+</GoozzSoundProvider>
 
 // Reusable pack for a custom theme pack (target: the element that made the sound, when known)
 registerSoundPreset("custom", {
@@ -123,12 +123,12 @@ registerSoundPreset("custom", {
 })
 
 // Or fix one material for the whole app
-<CozySoundProvider preset="paper">{children}</CozySoundProvider>`}
+<GoozzSoundProvider preset="paper">{children}</GoozzSoundProvider>`}
       />
 
       <h2 className="doc-h2" id="theme-packs">Theme pack extension hook</h2>
       <p className="doc-p">
-        Cozy is the default theme pack (<code className="doc-inline">data-theme="cozy"</code>). The token and bridge
+        Goozz is the default theme pack (<code className="doc-inline">data-theme="goozz"</code>). The token and bridge
         selectors (<code className="doc-inline">:root, [data-palette], [data-theme]</code>) keep named theme packs
         isolated from the system dark fallback so future packs (such as an industrial Forge skin in Phase 2) can swap
         geometry, surface material, motion curves and sound presets without changing a single component API.

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialSlider, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Length of a track, in metres. */
 const TRACK = 1.12;
@@ -53,7 +53,7 @@ export default function SpatialSliderDemo() {
       target={[0, 0.36, 0]}
       orbit={{ minDistance: 0.8, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SliderRows volume={volume} brightness={brightness} disabled={disabled} pending={pending} error={error} onVolume={setVolume} onBrightness={setBrightness} />
     </SpatialDemoFrame>
   );

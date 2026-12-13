@@ -5,7 +5,7 @@ export const doc: ComponentDoc = {
   description: "A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.",
   examples: [
     { id: "daily-reward-demo", description: "Claim day 4 and watch the countdown. \"Tomorrow\" is 8 seconds away here; when it ends `onCountdownEnd` moves to the next day." },
-    { id: "daily-reward-dialog", title: "In a dialog on login", description: "The `bare` variant inside the Cozy Dialog. Open it when your game sees the first login of the day." },
+    { id: "daily-reward-dialog", title: "In a dialog on login", description: "The `bare` variant inside the Goozz Dialog. Open it when your game sees the first login of the day." },
     { id: "daily-reward-missed", title: "Missed days and icons", description: "A skipped day shows as missed. Rewards can be any node, and `columns` fixes the grid." },
   ],
   usage: `import { DailyReward, type DailyRewardDay } from "@/components/ui/daily-reward"\n\nconst days: DailyRewardDay[] = [\n  { day: 1, reward: { currency: "coin", amount: 50 } },\n  { day: 2, reward: { item: rice } },\n  // ...\n  { day: 7, label: "Festival chest", reward: [{ currency: "gem", amount: 5 }, { item: teapot }] },\n]\n\n<DailyReward\n  days={days}\n  claimedDays={[1, 2, 3]}\n  currentDay={4}\n  streak={3}\n  canClaim={canClaim}\n  nextClaimAt={nextClaimAt}\n  onClaim={(d) => game.claimDaily(d.day)}\n  onCountdownEnd={() => game.refreshDaily()}\n/>`,

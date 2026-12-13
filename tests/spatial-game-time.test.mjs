@@ -1,4 +1,4 @@
-// The Cozy Spatial copy of the game clock text (src/spatial/game-time.ts) agrees with the 2D one: the test slices
+// The Goozz Spatial copy of the game clock text (src/spatial/game-time.ts) agrees with the 2D one: the test slices
 // formatDuration out of src/components/ui/game-core.tsx (a module that loads React, so it cannot be imported), strips
 // its types and runs it. Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-game-time.test.mjs
 import { test } from "node:test";

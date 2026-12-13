@@ -153,7 +153,7 @@ export function IconAction({ label, children, className, variant = "ghost", ...p
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant={variant} size="icon-sm" aria-label={label} className={cn("cz-dt__action", className)} {...props}>
+        <Button variant={variant} size="icon-sm" aria-label={label} className={cn("gz-dt__action", className)} {...props}>
           {children}
         </Button>
       </TooltipTrigger>
@@ -169,7 +169,7 @@ export function DataTableColumnHeader<T>({ column, title }: { column: Column<T, 
   return (
     <button
       type="button"
-      className="cz-table__sort"
+      className="gz-table__sort"
       data-dir={dir || "none"}
       onClick={column.getToggleSortingHandler()}
       aria-label={`Sort by ${title}${dir ? (dir === "asc" ? ", ascending" : ", descending") : ""}`}
@@ -190,27 +190,27 @@ function FacetFilter<T>({ column, title, options }: { column: Column<T, unknown>
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button type="button" className="cz-dt__facet" data-active={chosen.size > 0 || undefined}>
+        <button type="button" className="gz-dt__facet" data-active={chosen.size > 0 || undefined}>
           <FilterGlyph />
           {title}
           {chosen.size > 0 && (
-            <span className="cz-dt__facet-values">
+            <span className="gz-dt__facet-values">
               {chosen.size > 2 ? (
-                <span className="cz-dt__chip">{chosen.size} selected</span>
+                <span className="gz-dt__chip">{chosen.size} selected</span>
               ) : (
-                [...chosen].map((v) => <span key={v} className="cz-dt__chip">{opts.find((o) => o.value === v)?.label ?? v}</span>)
+                [...chosen].map((v) => <span key={v} className="gz-dt__chip">{opts.find((o) => o.value === v)?.label ?? v}</span>)
               )}
             </span>
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="cz-dt__pop">
-        {opts.length > 6 && <input className="cz-input cz-dt__pop-search" placeholder={`Find ${title.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Find ${title}`} />}
-        <div className="cz-dt__pop-list" role="group" aria-label={title}>
+      <PopoverContent align="start" className="gz-dt__pop">
+        {opts.length > 6 && <input className="gz-input gz-dt__pop-search" placeholder={`Find ${title.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Find ${title}`} />}
+        <div className="gz-dt__pop-list" role="group" aria-label={title}>
           {shown.map((o) => {
             const on = chosen.has(o.value);
             return (
-              <label key={o.value} className="cz-dt__pop-item">
+              <label key={o.value} className="gz-dt__pop-item">
                 <Checkbox
                   checked={on}
                   onCheckedChange={() => {
@@ -220,14 +220,14 @@ function FacetFilter<T>({ column, title, options }: { column: Column<T, unknown>
                   }}
                 />
                 <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                <span className="cz-dt__count">{counts.get(o.value) ?? 0}</span>
+                <span className="gz-dt__count">{counts.get(o.value) ?? 0}</span>
               </label>
             );
           })}
           {shown.length === 0 && <p className="m-0 px-2 py-3 text-sm text-text-muted">No match.</p>}
         </div>
         {chosen.size > 0 && (
-          <div className="cz-dt__pop-foot">
+          <div className="gz-dt__pop-foot">
             <Button size="sm" variant="ghost" className="w-full" onClick={() => set(new Set())}>Clear filter</Button>
           </div>
         )}
@@ -376,9 +376,9 @@ export function DataTable<T>({
   const body = () => {
     if (status === "loading") {
       return Array.from({ length: Math.min(pagination.pageSize, 8) }, (_, i) => (
-        <tr key={i} className="cz-table__row" aria-hidden>
+        <tr key={i} className="gz-table__row" aria-hidden>
           {table.getVisibleLeafColumns().map((c) => (
-            <td key={c.id} className={cn("cz-table__cell", pinClass(c))} style={pinStyle(c)}>
+            <td key={c.id} className={cn("gz-table__cell", pinClass(c))} style={pinStyle(c)}>
               <Skeleton className={cn("h-4", meta(c).align === "end" && "ml-auto")} style={{ width: c.id === "select" ? 22 : meta(c).skeleton ?? "70%" }} />
             </td>
           ))}
@@ -387,9 +387,9 @@ export function DataTable<T>({
     }
     if (status === "error") {
       return (
-        <tr className="cz-table__row">
-          <td className="cz-table__cell" colSpan={visibleColumns}>
-            <div className="cz-dt__state cz-dt__state--error" role="alert">
+        <tr className="gz-table__row">
+          <td className="gz-table__cell" colSpan={visibleColumns}>
+            <div className="gz-dt__state gz-dt__state--error" role="alert">
               <CloseGlyph />
               <div className="grid">
                 <span>{errorText}</span>
@@ -403,9 +403,9 @@ export function DataTable<T>({
     }
     if (rows.length === 0) {
       return (
-        <tr className="cz-table__row">
-          <td className="cz-table__cell" colSpan={visibleColumns}>
-            <div className="cz-dt__state">
+        <tr className="gz-table__row">
+          <td className="gz-table__cell" colSpan={visibleColumns}>
+            <div className="gz-dt__state">
               {empty ?? (
                 <>
                   <span>{isFiltered ? "Nothing matches these filters." : "Nothing here yet."}</span>
@@ -420,14 +420,14 @@ export function DataTable<T>({
     return rows.map((row: Row<T>) => (
       <tr
         key={row.id}
-        className={cn("cz-table__row", onRowClick && "is-clickable")}
+        className={cn("gz-table__row", onRowClick && "is-clickable")}
         data-state={row.getIsSelected() ? "selected" : undefined}
         tabIndex={onRowClick ? 0 : undefined}
         onClick={onRowClick ? (e) => !isInteractive(e.target) && onRowClick(row.original) : undefined}
         onKeyDown={onRowClick ? (e) => e.key === "Enter" && e.target === e.currentTarget && onRowClick(row.original) : undefined}
       >
         {row.getVisibleCells().map((cell) => (
-          <td key={cell.id} className={cn("cz-table__cell", pinClass(cell.column))} style={pinStyle(cell.column)}>
+          <td key={cell.id} className={cn("gz-table__cell", pinClass(cell.column))} style={pinStyle(cell.column)}>
             {flexRender(cell.column.columnDef.cell, cell.getContext())}
           </td>
         ))}
@@ -441,12 +441,12 @@ export function DataTable<T>({
 
   return (
     <TooltipProvider>
-      <div data-slot="data-table" className={cn("cz-dt", className)}>
-        <div className="cz-dt__toolbar" role="toolbar" aria-label={`${label} filters`}>
-          <label className="cz-dt__search">
+      <div data-slot="data-table" className={cn("gz-dt", className)}>
+        <div className="gz-dt__toolbar" role="toolbar" aria-label={`${label} filters`}>
+          <label className="gz-dt__search">
             <SearchGlyph aria-hidden />
             <input
-              className="cz-input"
+              className="gz-input"
               placeholder={searchPlaceholder}
               value={globalFilter}
               onChange={(e) => setGlobalFilter(e.target.value)}
@@ -458,13 +458,13 @@ export function DataTable<T>({
             return col ? <FacetFilter key={f.column} column={col} title={f.title} options={f.options} /> : null;
           })}
           {isFiltered && <Button variant="ghost" size="sm" onClick={reset}>Reset</Button>}
-          <span className="cz-dt__total">{filtered} {filtered === 1 ? "row" : "rows"}</span>
+          <span className="gz-dt__total">{filtered} {filtered === 1 ? "row" : "rows"}</span>
           {toolbarEnd}
           <DropdownMenu>
             <Tooltip>
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="icon-sm" aria-label="Choose columns" className="cz-dt__action"><ColumnsGlyph /></Button>
+                  <Button variant="outline" size="icon-sm" aria-label="Choose columns" className="gz-dt__action"><ColumnsGlyph /></Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
               <TooltipContent>Choose columns</TooltipContent>
@@ -481,23 +481,23 @@ export function DataTable<T>({
           </DropdownMenu>
         </div>
 
-        <div className="cz-dt__board">
+        <div className="gz-dt__board">
           {selected.length > 0 && bulkActions && (
-            <div className="cz-dt__select-bar" role="region" aria-label="Selected rows">
+            <div className="gz-dt__select-bar" role="region" aria-label="Selected rows">
               <span>{selected.length} selected</span>
               <div className="flex items-center gap-1">{bulkActions(selected, () => table.resetRowSelection())}</div>
               <IconAction label="Clear selection" className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
             </div>
           )}
-          <div ref={scrollRef} className="cz-dt__scroll" style={{ maxHeight }}>
-            <table className="cz-table cz-table--data" aria-label={label} aria-busy={status === "loading" || undefined}>
-              <thead className="cz-table__header">
+          <div ref={scrollRef} className="gz-dt__scroll" style={{ maxHeight }}>
+            <table className="gz-table gz-table--data" aria-label={label} aria-busy={status === "loading" || undefined}>
+              <thead className="gz-table__header">
                 {table.getHeaderGroups().map((hg) => (
                   <tr key={hg.id}>
                     {hg.headers.map((h) => (
                       <th
                         key={h.id}
-                        className={cn("cz-table__head", pinClass(h.column))}
+                        className={cn("gz-table__head", pinClass(h.column))}
                         style={pinStyle(h.column)}
                         aria-sort={h.column.getIsSorted() === "asc" ? "ascending" : h.column.getIsSorted() === "desc" ? "descending" : undefined}
                       >
@@ -507,18 +507,18 @@ export function DataTable<T>({
                   </tr>
                 ))}
               </thead>
-              <tbody className="cz-table__body">{body()}</tbody>
+              <tbody className="gz-table__body">{body()}</tbody>
             </table>
           </div>
         </div>
 
-        <div className="cz-dt__pager">
-          <span className="cz-dt__range">{from}–{to} of {filtered}</span>
-          <div className="cz-dt__pager-controls">
-            <span className="cz-dt__size">
+        <div className="gz-dt__pager">
+          <span className="gz-dt__range">{from}–{to} of {filtered}</span>
+          <div className="gz-dt__pager-controls">
+            <span className="gz-dt__size">
               <span className="hidden sm:inline">Rows per page</span>
               <Select value={String(pageSize)} onValueChange={(v) => table.setPageSize(Number(v))}>
-                <SelectTrigger aria-label="Rows per page" className="cz-dt__size-trigger"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Rows per page" className="gz-dt__size-trigger"><SelectValue /></SelectTrigger>
                 <SelectContent>{pageSizes.map((s) => <SelectItem key={s} value={String(s)}>{s}</SelectItem>)}</SelectContent>
               </Select>
             </span>

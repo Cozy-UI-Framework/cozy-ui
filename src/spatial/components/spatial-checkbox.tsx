@@ -1,7 +1,7 @@
 import * as React from "react";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialToggle } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface } from "../surface";
 import { resolveSpatialKeyframes, scaledSpatialFeedback } from "../material";
 import { SpatialGlyph } from "../glyph";
@@ -18,20 +18,20 @@ export type SpatialCheckboxProps = {
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  /** Physical side in scene units (meters). Default: the 28px of .cz-checkbox. */
+  /** Physical side in scene units (meters). Default: the 28px of .gz-checkbox. */
   size?: number;
   sound?: boolean;
 };
 
-/** .cz-checkbox: 28px square; checked it stands 3px on its --cz-success-wall inside a 2px outline band, over a 3px lip; pressed it scales to 0.9; its check glyph is 18px. */
+/** .gz-checkbox: 28px square; checked it stands 3px on its --gz-success-wall inside a 2px outline band, over a 3px lip; pressed it scales to 0.9; its check glyph is 18px. */
 const CHECKBOX = { side: 28, glyph: 18, wall: 3, band: 2, lip: 3, lipAlpha: 0.2, press: 0.9 } as const;
 
 /**
- * 3D Cozy checkbox, the .cz-checkbox of the kit with real depth: a well that becomes a raised success block with
+ * 3D checkbox, the .gz-checkbox of the kit with real depth: a well that becomes a raised success block with
  * the check glyph. In Liquid Glass it is a clear chip, tinted success when checked. Press it with the pointer,
  * a touch, a controller ray, or Enter and Space on its SpatialA11yMirror button.
  */
@@ -50,14 +50,14 @@ function SpatialCheckbox({
   sound = true,
 }: SpatialCheckboxProps) {
   const controlId = id ?? `spatial-checkbox-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
   const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "checkbox", disabled, sound, onChange: setOn });
 
   const side = size ?? px(CHECKBOX.side);
   const glass = colors.isGlass && !disabled;
   const visual = spatialChoiceState(state, { disabled, hover: false });
-  // cz-jelly carries the block each time it is chosen, cz-stamp the check mark as it appears.
+  // gz-jelly carries the block each time it is chosen, gz-stamp the check mark as it appears.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on);
   const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on);
   return (
@@ -65,7 +65,7 @@ function SpatialCheckbox({
       size={[side, side]}
       radius={tokens.radius.sm}
       tone={on ? "success" : "surface"}
-      // .cz-checkbox has no hover style: pressed it only scales, on --cz-motion-fast.
+      // .gz-checkbox has no hover style: pressed it only scales, on --gz-motion-fast.
       state={visual}
       feedback={visual === "pressed" ? scaledSpatialFeedback(CHECKBOX.press) : undefined}
       instantPress={false}
@@ -75,7 +75,7 @@ function SpatialCheckbox({
       depth={on ? CHECKBOX.wall : undefined}
       band={on ? CHECKBOX.band : undefined}
       // A checked box is the satin dome in the rim light, over its dark lower lip: no bevel and no glint
-      // (.cz-checkbox[data-state="checked"]); under glass a chip that floats.
+      // (.gz-checkbox[data-state="checked"]); under glass a chip that floats.
       finish={on || glass ? "plastic" : "plain"}
       lip={on ? CHECKBOX.lip : 0}
       lipAlpha={CHECKBOX.lipAlpha}

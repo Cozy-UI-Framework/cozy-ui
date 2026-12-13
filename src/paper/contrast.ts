@@ -1,5 +1,5 @@
 // Label safety for the Paper painter. Ported from prototypes/paper/paper-pencil.js (lines 371-382).
-// Change from the prototype: the target is a parameter (the painter passes --cz-paper-cta-contrast).
+// Change from the prototype: the target is a parameter (the painter passes --gz-paper-cta-contrast).
 import type { RGB } from "./types";
 import { mix, PAPER, shade } from "./color";
 

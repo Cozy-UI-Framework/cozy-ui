@@ -1,0 +1,125 @@
+{
+  "name": "@0xtrou/goozz-ui",
+  "version": "0.17.0",
+  "description": "Playful 2D, 3D, VR & AR React components: tactile toy-like controls with a plastic face, solid wall and soft shadow, five palettes, Liquid Glass, Paper (coloured pencil, opt-in painter), procedural Web Audio UI sound, a full data table, simulation controls (knob, gauge, status indicator, time-series chart), a built-in Game Kit (GameShell, inventory, item cards, world map, minimap, shop, perks, skill tree, quests, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders, leaderboard), and Goozz Spatial (@0xtrou/goozz-ui/spatial) for 3D, VR and AR on React Three Fiber + WebXR.",
+  "license": "MIT",
+  "author": "0xtrou",
+  "homepage": "https://framework.solo.engineer/goozz-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goozz-ui/goozz-ui.git",
+    "directory": "packages/goozz-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/goozz-ui/goozz-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui-kit",
+    "shadcn",
+    "shadcn-ui",
+    "radix-ui",
+    "tailwindcss",
+    "design-system",
+    "3d",
+    "vr",
+    "ar",
+    "webxr",
+    "spatial-ui",
+    "paper",
+    "react-three-fiber",
+    "goozz",
+    "game-ui",
+    "simulation-ui",
+    "game-shell",
+    "web-audio",
+    "data-table",
+    "game-map",
+    "minimap",
+    "inventory",
+    "trading-cards",
+    "shop",
+    "skill-tree",
+    "crafting",
+    "order-board",
+    "leaderboard",
+    "dialogue-box",
+    "reward-reveal",
+    "game-menu",
+    "farming",
+    "day-night-cycle",
+    "quest-log",
+    "achievements",
+    "daily-reward"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./goozz.css": "./dist/goozz.css",
+    "./paper.css": "./dist/paper.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./utils": {
+      "types": "./dist/types/lib/utils.d.ts",
+      "import": "./dist/lib/utils.js"
+    },
+    "./spatial": {
+      "types": "./dist/types/spatial/index.d.ts",
+      "import": "./dist/spatial/index.js"
+    },
+    "./paper": {
+      "types": "./dist/types/paper/index.d.ts",
+      "import": "./dist/paper/index.js"
+    },
+    "./*": {
+      "types": "./dist/types/components/ui/*.d.ts",
+      "import": "./dist/components/ui/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "three": ">=0.159",
+    "@react-three/fiber": "^9.0.0",
+    "@react-three/xr": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "@react-three/xr": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "radix-ui": "^1.8.2",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -18,7 +18,7 @@ export default function Demo() {
         onValueChange={(id) => setValue(id)}
         onConfirm={() => setValue(null)}
       />
-      <p className="text-center text-sm text-[var(--cz-text-muted)]">Chosen id: <b>{value ?? "none"}</b></p>
+      <p className="text-center text-sm text-[var(--gz-text-muted)]">Chosen id: <b>{value ?? "none"}</b></p>
     </div>
   );
 }

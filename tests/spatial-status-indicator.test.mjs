@@ -1,5 +1,5 @@
 // The kit's status indicator (status-state.ts, status-paint.ts) held against the rules that draw it
-// (.cz-status in components.css, its pill again in glass.css) and the 2D component that renders it
+// (.gz-status in components.css, its pill again in glass.css) and the 2D component that renders it
 // (src/components/ui/status-indicator.tsx): its numbers, the lamp's shape and colour for every kind, its
 // pulse and its spinner, and the painters the lamp is drawn with. Run: pnpm test
 import { test } from "node:test";
@@ -39,67 +39,67 @@ function recorder() {
   return { ctx, calls };
 }
 
-test("the numbers are the ones .cz-status is drawn with, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-status", "gap: var(--cz-space-2)", "font-size: var(--cz-font-size-sm)", "line-height: 1.25", "color: var(--cz-text)");
+test("the numbers are the ones .gz-status is drawn with, in plastic and under Liquid Glass", () => {
+  plastic.declares(".gz-status", "gap: var(--gz-space-2)", "font-size: var(--gz-font-size-sm)", "line-height: 1.25", "color: var(--gz-text)");
   for (const [kind, lamp] of [
-    ["online", "var(--cz-success-bright)"],
-    ["idle", "var(--cz-info)"],
-    ["pending", "var(--cz-reward)"],
-    ["warning", "var(--cz-reward)"],
-    ["error", "var(--cz-danger)"],
-    ["offline", "var(--cz-outline-soft)"],
+    ["online", "var(--gz-success-bright)"],
+    ["idle", "var(--gz-info)"],
+    ["pending", "var(--gz-reward)"],
+    ["warning", "var(--gz-reward)"],
+    ["error", "var(--gz-danger)"],
+    ["offline", "var(--gz-outline-soft)"],
   ]) {
-    plastic.declares(`.cz-status--${kind}`, `--lamp: ${lamp}`);
+    plastic.declares(`.gz-status--${kind}`, `--lamp: ${lamp}`);
   }
   plastic.declares(
-    ".cz-status--pill",
-    "padding: 4px var(--cz-space-3)",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-shadow-plastic), var(--cz-surface)",
-    "box-shadow: var(--cz-shadow-rim), 0 3px 0 var(--cz-surface-wall), 0 3px 0 1.5px var(--cz-outline)",
+    ".gz-status--pill",
+    "padding: 4px var(--gz-space-3)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-shadow-plastic), var(--gz-surface)",
+    "box-shadow: var(--gz-shadow-rim), 0 3px 0 var(--gz-surface-wall), 0 3px 0 1.5px var(--gz-outline)",
   );
-  plastic.declares(".cz-status[data-selected=\"true\"]", "box-shadow: 0 0 0 3px var(--cz-ring)");
+  plastic.declares(".gz-status[data-selected=\"true\"]", "box-shadow: 0 0 0 3px var(--gz-ring)");
   plastic.declares(
-    ".cz-status__lamp",
+    ".gz-status__lamp",
     "width: 12px",
     "height: 12px",
-    "border: 2px solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
+    "border: 2px solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
     `background: ${STATUS_PAINT.face}`,
     `box-shadow: ${STATUS_PAINT.glow}`,
   );
-  plastic.declares(".cz-status--warning .cz-status__lamp", "border-radius: 3px", "rotate: 45deg");
-  plastic.declares(".cz-status--error .cz-status__lamp", "border-radius: 3px");
+  plastic.declares(".gz-status--warning .gz-status__lamp", "border-radius: 3px", "rotate: 45deg");
+  plastic.declares(".gz-status--error .gz-status__lamp", "border-radius: 3px");
   // A square stands upright: the error's rule turns it not at all, where the warning's is turned.
-  for (const body of plastic.rulesOf(".cz-status--error .cz-status__lamp")) assert.ok(!/\brotate\s*:/.test(body), `the error's lamp is not turned: "${body}"`);
-  assert.equal(plastic.declaration(".cz-status--error .cz-status__lamp", "rotate"), null);
-  plastic.declares(".cz-status--offline .cz-status__lamp", "box-shadow: none", "background: var(--cz-surface-sunken)");
+  for (const body of plastic.rulesOf(".gz-status--error .gz-status__lamp")) assert.ok(!/\brotate\s*:/.test(body), `the error's lamp is not turned: "${body}"`);
+  assert.equal(plastic.declaration(".gz-status--error .gz-status__lamp", "rotate"), null);
+  plastic.declares(".gz-status--offline .gz-status__lamp", "box-shadow: none", "background: var(--gz-surface-sunken)");
   plastic.declares(
-    '.cz-status[data-pulse="true"] .cz-status__lamp::after',
+    '.gz-status[data-pulse="true"] .gz-status__lamp::after',
     "inset: -4px",
     "border-radius: inherit",
     "border: 2px solid var(--lamp)",
     `animation: ${STATUS_ANIMATION.ring}`,
   );
-  plastic.declares(".cz-status__spin", "width: 8px", "height: 8px", "border: 2px solid var(--cz-outline)", "border-right-color: transparent", `animation: ${STATUS_ANIMATION.spin}`);
-  plastic.declares(".cz-status__label", "font-weight: 600");
+  plastic.declares(".gz-status__spin", "width: 8px", "height: 8px", "border: 2px solid var(--gz-outline)", "border-right-color: transparent", `animation: ${STATUS_ANIMATION.spin}`);
+  plastic.declares(".gz-status__label", "font-weight: 600");
   // The pill under Liquid Glass: no border, the board tint, the rim and the float.
   glass.declares(
-    ".cz-status--pill",
+    ".gz-status--pill",
     "border-width: 0",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-    "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+    "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)",
   );
   // The table keeps the rule's numbers, and nothing else.
   assert.deepEqual([STATUS.lamp, STATUS.lampRing, STATUS.squareCorner, STATUS.diamondTurn, STATUS.pulseOutset, STATUS.pulseRing, STATUS.spin, STATUS.spinRing, STATUS.pillPadY, STATUS.pillWall, STATUS.pillBand], [12, 2, 3, 45, 4, 2, 8, 2, 4, 3, 1.5]);
-  assert.equal(plastic.declaration(".cz-status--pill", "padding"), `4px var(--cz-space-3)`);
-  assert.equal(tokens.space["3"], 12, "the pill's sides are --cz-space-3, the theme's");
-  assert.equal(tokens.space["2"], 8, "the gap between lamp and label is --cz-space-2, the theme's");
+  assert.equal(plastic.declaration(".gz-status--pill", "padding"), `4px var(--gz-space-3)`);
+  assert.equal(tokens.space["3"], 12, "the pill's sides are --gz-space-3, the theme's");
+  assert.equal(tokens.space["2"], 8, "the gap between lamp and label is --gz-space-2, the theme's");
   // The pulse ring's box: the ::after is inset -4px round the lamp's padding box, and the kit sizes the lamp
   // border-box (12px with its own 2px ring inside), so it is 8px grown 4px each way: 16px, read so on the 2D page.
-  plastic.declares(':where([class*="cz-"])', "box-sizing: border-box");
-  plastic.declares(':where([class*="cz-"])::after', "box-sizing: border-box");
+  plastic.declares(':where([class*="gz-"])', "box-sizing: border-box");
+  plastic.declares(':where([class*="gz-"])::after', "box-sizing: border-box");
   assert.equal(STATUS_RING_SIDE, 16, "the pulse ring's box is 16px, not the lamp grown 4px each way");
 });
 
@@ -115,7 +115,7 @@ test("every kind draws its own shape and its own colour, so states never rely on
       { shape: "circle", accent: "offline" },
     ],
   );
-  // --cz-success-bright, --cz-info, --cz-reward, --cz-danger, exactly as the classes set --lamp.
+  // --gz-success-bright, --gz-info, --gz-reward, --gz-danger, exactly as the classes set --lamp.
   assert.deepEqual(
     Kinds.map((kind) => (STATUS_LAMP[kind].accent === "offline" ? palette.outlineSoft : spatialAccent(palette, STATUS_LAMP[kind].accent))),
     [palette.successBright, palette.info, palette.reward, palette.reward, palette.danger, palette.outlineSoft],
@@ -138,17 +138,17 @@ test("the active statuses pulse, and a pending one spins; each animation is the 
     kitPlays(STATUS_ANIMATION.ring, { material });
     kitPlays(STATUS_ANIMATION.spin, { material });
   }
-  // cz-status-ring: the ring runs out from 0.85 of itself to 1.9, fading from 0.75.
+  // gz-status-ring: the ring runs out from 0.85 of itself to 1.9, fading from 0.75.
   const ring = kitPlays(STATUS_ANIMATION.ring);
   assert.equal(ring.durationMs, 1800);
-  // cz-spin: one turn of the spinner, at an even pace.
+  // gz-spin: one turn of the spinner, at an even pace.
   const spin = kitPlays(STATUS_ANIMATION.spin);
   assert.equal(spin.durationMs, 800);
 });
 
 test("the lamp's jewel and glow are the rule's own words, read by the kit's reader", () => {
-  assert.equal(plastic.declaration(".cz-status__lamp", "background"), STATUS_PAINT.face);
-  assert.equal(plastic.declaration(".cz-status__lamp", "box-shadow"), STATUS_PAINT.glow);
+  assert.equal(plastic.declaration(".gz-status__lamp", "background"), STATUS_PAINT.face);
+  assert.equal(plastic.declaration(".gz-status__lamp", "box-shadow"), STATUS_PAINT.glow);
   // Read for a lamp colour: white through 18%, the lamp from 55%.
   const read = withVars(theme, { "--lamp": palette.reward });
   const face = cssGradient(STATUS_PAINT.face, read);
@@ -184,7 +184,7 @@ test("a circle lamp is painted by paintLamp; an offline one is a flat disc", () 
   assert.equal(round.calls.filter(([call]) => call === "createRadialGradient").length, 2, "the glow's gradient and the jewel's");
   assert.equal(round.calls.filter(([call]) => call === "=lineWidth").at(-1)?.[1], 6, "the ring is 2px at 3 to a px");
 
-  // Offline: no glow, no gradient, --cz-surface-sunken in the ring's place.
+  // Offline: no glow, no gradient, --gz-surface-sunken in the ring's place.
   const off = recorder();
   paintStatusLamp(off.ctx, 3, { x: 14, y: 14 }, STATUS.lamp, "circle", {
     lamp: palette.outlineSoft,
@@ -196,7 +196,7 @@ test("a circle lamp is painted by paintLamp; an offline one is a flat disc", () 
     turn: STATUS.diamondTurn,
   });
   assert.equal(off.calls.filter(([call]) => call === "createRadialGradient").length, 0, "no glow and no jewel");
-  assert.deepEqual(off.calls.find(([call]) => call === "=fillStyle")?.[1], palette.surfaceSunken, "the disc is --cz-surface-sunken");
+  assert.deepEqual(off.calls.find(([call]) => call === "=fillStyle")?.[1], palette.surfaceSunken, "the disc is --gz-surface-sunken");
   assert.equal(off.calls.filter(([call]) => call === "=lineWidth").at(-1)?.[1], 6, "the ring still 2px");
 });
 
@@ -276,7 +276,7 @@ test("the pulse ring keeps the lamp's shape, and the spinner is a ring with its 
     assert.equal(rec.calls.find(([call]) => call === "=lineWidth")?.[1], STATUS.pulseRing * k, "the ring is 2px");
   }
 
-  // .cz-status__spin: 8px, 2px, the arc from half past three round to quarter past eleven.
+  // .gz-status__spin: 8px, 2px, the arc from half past three round to quarter past eleven.
   const spin = recorder();
   paintStatusSpin(spin.ctx, 2, STATUS.spin, STATUS.spinRing, palette.outline);
   const arc = spin.calls.find(([call]) => call === "arc");

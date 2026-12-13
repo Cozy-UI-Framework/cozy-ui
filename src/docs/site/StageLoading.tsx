@@ -2,7 +2,7 @@
 export function StageLoading() {
   return (
     <div className="doc-stage__loading" role="status" aria-label="Loading example">
-      <span className="cz-skeleton h-12 w-48" />
+      <span className="gz-skeleton h-12 w-48" />
     </div>
   );
 }

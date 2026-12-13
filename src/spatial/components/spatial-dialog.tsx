@@ -1,18 +1,18 @@
-// The kit's dialog (.cz-dialog in components.css, drawn in 2D by src/components/ui/dialog.tsx on Radix): a
-// framed board that bounces in (cz-bounce-in) over a dimmed page and drops away on close (cz-drop-out). The
+// The kit's dialog (.gz-dialog in components.css, drawn in 2D by src/components/ui/dialog.tsx on Radix): a
+// framed board that bounces in (gz-bounce-in) over a dimmed page and drops away on close (gz-drop-out). The
 // board, where it stands, how it comes in and goes out, its scrim and how it is read are SpatialLayer's, once,
 // from the rule (LAYER_RULE.dialog); this is the rest: when it opens (dialog-state.ts), its title and its
 // description, the close control in its corner, and the row where the app's own controls begin.
 // The sheet (spatial-sheet.tsx) is Radix's Dialog too: it shares the open state, the body and the close.
 import * as React from "react";
-import type { CozySpatialMaterial, SpatialSurfaceState } from "../material";
+import type { GoozzSpatialMaterial, SpatialSurfaceState } from "../material";
 import { SpatialTriggerContext, SpatialTriggerOpensContext, useSpatialControl, useSpatialTrigger } from "../input";
 import { SpatialLayer, useSpatialLayerSpace } from "../layer";
 import { LAYER_RULE, type SpatialLayerKind } from "../layer-rule";
 import { SpatialGlyph } from "../glyph";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { BOARD, boardCloseBox, boardRows, boardRowsEnd, reduceSpatialDialog, type DialogState } from "../dialog-state";
 import { useOpenState } from "../use-open";
 
@@ -59,9 +59,9 @@ export function useBoardOpen(
 }
 
 /**
- * The board's face under its close control: the title (.cz-dialog__title, size-xl on the heading line) and the
- * line under it (.cz-dialog__description, size-sm in --cz-text-muted), and the row where the app's own begin,
- * a grid gap under the last of them (.cz-dialog and .cz-sheet: gap var(--cz-space-4)).
+ * The board's face under its close control: the title (.gz-dialog__title, size-xl on the heading line) and the
+ * line under it (.gz-dialog__description, size-sm in --gz-text-muted), and the row where the app's own begin,
+ * a grid gap under the last of them (.gz-dialog and .gz-sheet: gap var(--gz-space-4)).
  */
 export function SpatialBoardBody({
   title,
@@ -101,8 +101,8 @@ export function SpatialBoardBody({
 }
 
 /**
- * The kit's close control of a floating board (.cz-dialog__close, .cz-sheet__close): an outline icon-sm button
- * (.cz-button--icon.cz-button--sm) with the close glyph, whose 2D rule stands it 10px inside the border box.
+ * The kit's close control of a floating board (.gz-dialog__close, .gz-sheet__close): an outline icon-sm button
+ * (.gz-button--icon.gz-button--sm) with the close glyph, whose 2D rule stands it 10px inside the border box.
  * It is drawn by the board itself, in the corner of the room the rule keeps for the content.
  */
 export type SpatialBoardCloseProps = {
@@ -110,12 +110,12 @@ export type SpatialBoardCloseProps = {
   /** Which board's corner it stands in: its rule keeps the room and the border the control measures from. */
   finish: Extract<SpatialLayerKind, "dialog" | "sheet">;
   onPress?: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 export function SpatialBoardClose({ id, finish, onPress, material }: SpatialBoardCloseProps) {
   const controlId = id ?? `spatial-board-close-${React.useId()}`;
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const room = useSpatialLayerSpace();
   const { state, pointerHandlers } = useSpatialControl({ id: controlId, label: "Close", onPress });
   const placed = useSpatialPlacement(boxOf(finish, room?.width), 0, [0, 0, 0], px(1));
@@ -125,7 +125,7 @@ export function SpatialBoardClose({ id, finish, onPress, material }: SpatialBoar
   return (
     <SpatialSurface
       size={placed.size}
-      // .cz-button--outline: the face is --cz-surface on its --cz-surface-wall.
+      // .gz-button--outline: the face is --gz-surface on its --gz-surface-wall.
       tone="surface"
       finish="button"
       state={surfaceState}
@@ -136,7 +136,7 @@ export function SpatialBoardClose({ id, finish, onPress, material }: SpatialBoar
       position={placed.at}
       name={controlId}
     >
-      {/* .cz-button svg: 1.15em, on the md size the button is set in. */}
+      {/* .gz-button svg: 1.15em, on the md size the button is set in. */}
       <SpatialGlyph glyph="close" size={BOARD.closeGlyphEm * tokens.font.sizeMd} />
     </SpatialSurface>
   );
@@ -155,9 +155,9 @@ export type SpatialDialogProps = {
    * is open the modal scrim holds the press, as the 2D one holds the page, so the trigger is not pressed again.
    */
   trigger: React.ReactElement;
-  /** The title of the dialog (.cz-dialog__title). It names the board for a screen reader. */
+  /** The title of the dialog (.gz-dialog__title). It names the board for a screen reader. */
   title: string;
-  /** The line under the title (.cz-dialog__description). */
+  /** The line under the title (.gz-dialog__description). */
   description?: string;
   /** What stands on the board under them, in design px of the row the board keeps for it (useSpatialDialogFlow). */
   children?: React.ReactNode;
@@ -168,17 +168,17 @@ export type SpatialDialogProps = {
   showCloseButton?: boolean;
   /**
    * Width of the board, in design px, where a component's own rule keeps a different one
-   * (.cz-gallery__viewer's max-width of 420px, for one). Default: the dialog rule's own.
+   * (.gz-gallery__viewer's max-width of 420px, for one). Default: the dialog rule's own.
    */
   width?: number;
   /** How far in front of the camera the board stands, in metres. */
   distance?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
- * 3D Cozy dialog, the .cz-dialog of the kit with real depth: a framed board centred in the view, 440px wide,
+ * 3D dialog, the .gz-dialog of the kit with real depth: a framed board centred in the view, 440px wide,
  * as tall as what it holds and no taller than the view (past that the content scrolls), that bounces in over a
  * dimmed scene. Press the trigger, the close control in its corner, Escape, or anywhere outside it: it closes.
  */
@@ -197,7 +197,7 @@ function SpatialDialog({
 }: SpatialDialogProps) {
   // What the control is doing, told through the context it is given below.
   const boardTrigger = useSpatialTrigger();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   // When it opens (dialog-state.ts), and what it tells the app.
   const [open, setWanted] = useBoardOpen(boardTrigger, controlledOpen, defaultOpen, onOpenChange);
   // Enter or Space on the trigger's own node opens and closes the board too, as the 2D trigger's click does.

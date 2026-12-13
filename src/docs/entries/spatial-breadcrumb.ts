@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-breadcrumb",
   section: "Navigation",
   order: 10,
-  short: "3D Cozy breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
+  short: "3D breadcrumb: the trail of links behind the page at the kit's chevron between neighbours, wrapped whole pieces when its room is narrow; tactile plastic or Liquid Glass.",
   card: {
     what: "The trail of links behind the current page, the kit's chevron between neighbours, wrapped as the 2D trail wraps.",
     props: "crumbs, page, label",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy breadcrumb, the .cz-breadcrumb of the kit with real depth: links in --cz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.",
+    "3D breadcrumb, the .gz-breadcrumb of the kit with real depth: links in --gz-text-muted and the page at the end in the text's own ink, the kit's chevron between neighbours, all on the gap of 6px the rule keeps. A hovered link takes the sunken face of the rule in plastic, or the clear fill on a capsule under Liquid Glass. The trail wraps whole pieces to a second line when its room is narrow, as flex-wrap: wrap wraps.",
   examples: [
     {
       id: "spatial-breadcrumb-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -45,8 +45,8 @@ import { SpatialBreadcrumb, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
     { name: "lift", type: "number", default: "0", description: "How far the trail stands off the face it is on, in design px, when `box` places it." },
   ],
   notes: [
-    "Built from the same numbers as the 2D `.cz-breadcrumb`: 6px between neighbours and between wrapped lines, links padded 2px 4px on their own 6px radius, the chevrons 14px, labels at the small type of the kit.",
-    "A hovered link takes the face its rule gives: `--cz-surface-sunken` in plastic, `--cz-glass-fill` on a capsule under Liquid Glass, and the label from --cz-text-muted to the text's own ink.",
+    "Built from the same numbers as the 2D `.gz-breadcrumb`: 6px between neighbours and between wrapped lines, links padded 2px 4px on their own 6px radius, the chevrons 14px, labels at the small type of the kit.",
+    "A hovered link takes the face its rule gives: `--gz-surface-sunken` in plastic, `--gz-glass-fill` on a capsule under Liquid Glass, and the label from --gz-text-muted to the text's own ink.",
     "It is a flat piece: it stands on the face it is laid on and casts no board of its own.",
     "On the mirror the page at the end of the trail is a control nothing can activate, marked `aria-current=\"page\"` as the 2D span is. Not carried yet: the 2D separator takes children of its own, where the 3D one keeps the kit's chevron.",
   ],

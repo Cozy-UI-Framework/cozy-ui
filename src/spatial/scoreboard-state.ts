@@ -1,14 +1,14 @@
-// The rule words and arithmetic of the scoreboard and the combo counter (.cz-scoreboard* in components.css 405-428,
-// .cz-combo* 400-402; drawn in 2D by src/components/ui/scoreboard.tsx and combo-counter.tsx). Dependency-free: the
+// The rule words and arithmetic of the scoreboard and the combo counter (.gz-scoreboard* in components.css 405-428,
+// .gz-combo* 400-402; drawn in 2D by src/components/ui/scoreboard.tsx and combo-counter.tsx). Dependency-free: the
 // tests run without node_modules. bumpScale and counterScale are the moment arithmetic (moment-state.ts).
 
-/** .cz-scoreboard__name: font-size 1.1em, uppercase; the score: 1.5em, min-width 3.2em, gap 0.15em. */
+/** .gz-scoreboard__name: font-size 1.1em, uppercase; the score: 1.5em, min-width 3.2em, gap 0.15em. */
 export const SCOREBOARD = { nameEm: 1.1, scoreEm: 1.5, scoreMinEm: 3.2, scoreGapEm: 0.15 } as const;
 
-/** The 2D name tone of each side by default: primary for home, info for away (.cz-scoreboard__name[data-tone]). */
+/** The 2D name tone of each side by default: primary for home, info for away (.gz-scoreboard__name[data-tone]). */
 export const SCOREBOARD_TONE = { home: "primary", away: "info" } as const;
 
-/** .cz-combo__badge: font-size 1.1em of the parent, which is the root size. */
+/** .gz-combo__badge: font-size 1.1em of the parent, which is the root size. */
 export const COMBO_BADGE = { em: 1.1 } as const;
 
 /** The default tone of the combo badge: primary from 3 up, secondary below (the 2D default). */

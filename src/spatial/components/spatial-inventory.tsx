@@ -1,11 +1,11 @@
-// The kit's inventory with real depth (.cz-inventory in components.css, its Liquid Glass half in glass.css,
+// The kit's inventory with real depth (.gz-inventory in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/inventory.tsx on the shared pieces of game-core.tsx): the shared game board
 // — the surface fading from top through 40% to the bottom, the light along its top edge, the block's wall and
-// outline ring under it — with the head (the title and the used/capacity chip of .cz-inventory__cap) and the
-// tools of .cz-inventory__tools over the grid of slots. The tools are their own piece, SpatialInventoryTools —
-// the gallery shows the same row: the category tabs of .cz-inventory__tab in their sunken tray, the search
+// outline ring under it — with the head (the title and the used/capacity chip of .gz-inventory__cap) and the
+// tools of .gz-inventory__tools over the grid of slots. The tools are their own piece, SpatialInventoryTools —
+// the gallery shows the same row: the category tabs of .gz-inventory__tab in their sunken tray, the search
 // field of the kit's own SpatialInput, and the sorts, each the dome of the kit on its drop, filtering the bag
-// as the 2D visible does. Every tile of the grid is the 2D .cz-slot: the radial wash of its item's rarity over
+// as the 2D visible does. Every tile of the grid is the 2D .gz-slot: the radial wash of its item's rarity over
 // the sunken face (the rule's stripes on a locked tile), the well inside the rarity-tinted edge, the icon at
 // 72% of the tile, the stack count over its stroke, the corner mark, the meter strip — hovered it rises 2px
 // and swells to 1.04 on the rule's own fast bounce, chosen it stands on the reward edge with its 3px ring cast
@@ -27,7 +27,7 @@ import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import type { RarityConfig } from "@/components/ui/game-core";
-import { useOptionalCozySound } from "@/components/ui/sound";
+import { useOptionalGoozzSound } from "@/components/ui/sound";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
 import { paintBackground } from "../gradient";
@@ -72,11 +72,11 @@ import { reduceTooltip } from "../tooltip-state";
 import { SPATIAL_HOLDS_TRIGGER, SpatialLayer } from "../layer";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialGroupContext, SpatialTriggerContext, useOptionalSpatialContext, useSpatialControl, useSpatialGroup, useSpatialTrigger } from "../input";
-import { colorWithAlpha, type CozySpatialMaterial } from "../material";
+import { colorWithAlpha, type GoozzSpatialMaterial } from "../material";
 import { drawRoundedRect, measureTextBlock, paintTextBlock } from "../paint";
 import { paintInsetShadows } from "../shadows";
 import { innerFrame, SPATIAL_PLANE_GAP, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialList } from "../list";
 import { SpatialSetMember } from "../list-set";
@@ -91,9 +91,9 @@ export type SpatialInventoryItem = {
   iconImage?: string;
   quantity?: number;
   rarity?: string;
-  /** Cooldown or durability 0–1, the strip at the bottom of the tile (.cz-slot__meter, filled in --cz-success). */
+  /** Cooldown or durability 0–1, the strip at the bottom of the tile (.gz-slot__meter, filled in --gz-success). */
   meter?: number;
-  /** The mark in the tile's top-left corner (.cz-slot__corner, e.g. "E" for equipped). */
+  /** The mark in the tile's top-left corner (.gz-slot__corner, e.g. "E" for equipped). */
   corner?: string;
   /** This item's slot is locked, as the 2D item.locked is. */
   locked?: boolean;
@@ -142,7 +142,7 @@ export type SpatialInventoryProps = {
   columns?: number;
   /** Tile size in px (--slot). Default 64, the rule's own. */
   slotSize?: number;
-  /** The slot that wears .cz-slot[data-selected] (controlled). */
+  /** The slot that wears .gz-slot[data-selected] (controlled). */
   selected?: number | null;
   defaultSelected?: number | null;
   /** Pressing a slot — pointer, touch, controller ray or the mirror — hands the slot and what it holds back. */
@@ -158,7 +158,7 @@ export type SpatialInventoryProps = {
   canMove?: (from: number, to: number, items: (SpatialInventoryItem | null)[]) => boolean;
   /** What each rarity is called and what colour it is; the five defaults of game-core when not given. */
   rarities?: Record<string, RarityConfig>;
-  /** The board's title, in the head with the capacity chip beside it (.cz-inventory__head). */
+  /** The board's title, in the head with the capacity chip beside it (.gz-inventory__head). */
   title?: string;
   /** Show "used / capacity" in the head. Default true when a title is set, as the 2D showCapacity is. */
   showCapacity?: boolean;
@@ -184,7 +184,7 @@ export type SpatialInventoryProps = {
    */
   height?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -195,12 +195,12 @@ export type SpatialInventoryProps = {
 /** The rule's own outer shadows, resolved through `reads` (color-mix and all), as SpatialCast takes one. */
 function castOf(words: string, reads: CssRead): string {
   const shadows = cssOuterShadows(words, reads);
-  if (!shadows) throw new Error(`Cozy Spatial: "${words}" cannot be read as a shadow of a slot tile`);
+  if (!shadows) throw new Error(`Goozz Spatial: "${words}" cannot be read as a shadow of a slot tile`);
   return shadows.map(({ x, y, blur, spread, color, alpha }) => `${x}px ${y}px ${blur}px ${spread}px ${colorWithAlpha(color, alpha)}`).join(", ");
 }
 
 /** The type and the weight a slot's count and corner mark are drawn at, from the numbers of their rules. */
-function markStyle(tokens: ReturnType<typeof useCozySpatialTheme>["tokens"], size: number) {
+function markStyle(tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"], size: number) {
   return { size, weight: tokens.font.weightRegular, lineHeight: 1 };
 }
 
@@ -222,7 +222,7 @@ function paintSlotFace(
     locked: boolean;
     selected: boolean;
     dropTarget: boolean;
-    tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+    tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
     meter: number | null;
     corner?: string;
     qty: string | null;
@@ -232,7 +232,7 @@ function paintSlotFace(
   const look = glass ? INVENTORY_SLOT_GLASS : INVENTORY_SLOT;
   const inkOf = (words: string): string => {
     const ink = cssColorText(words, reads);
-    if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as a colour of a slot tile`);
+    if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as a colour of a slot tile`);
     return ink;
   };
   const wide = side * k;
@@ -244,7 +244,7 @@ function paintSlotFace(
   ctx.restore();
   if (!glass) {
     const well = cssInsetShadows(INVENTORY_SLOT.boxShadow, reads);
-    if (!well) throw new Error(`Cozy Spatial: "${INVENTORY_SLOT.boxShadow}" cannot be read as the well of a slot tile`);
+    if (!well) throw new Error(`Goozz Spatial: "${INVENTORY_SLOT.boxShadow}" cannot be read as the well of a slot tile`);
     ctx.save();
     drawRoundedRect(ctx, 0, 0, wide, wide, radius * k);
     ctx.clip();
@@ -252,14 +252,14 @@ function paintSlotFace(
     ctx.restore();
   } else {
     const rim = cssInsetShadows(look.boxShadow, reads);
-    if (!rim) throw new Error(`Cozy Spatial: "${String(look.boxShadow)}" cannot be read as the rim of a slot tile`);
+    if (!rim) throw new Error(`Goozz Spatial: "${String(look.boxShadow)}" cannot be read as the rim of a slot tile`);
     ctx.save();
     drawRoundedRect(ctx, 0, 0, wide, wide, radius * k);
     ctx.clip();
     paintInsetShadows(ctx, rim, { x: 0, y: 0, w: wide, h: wide }, k, radius * k);
     ctx.restore();
   }
-  // The rarity-tinted edge (--cz-border-thick), the reward's while the tile is chosen and the primary's while
+  // The rarity-tinted edge (--gz-border-thick), the reward's while the tile is chosen and the primary's while
   // an item hangs over it, as the cascade lays them. The 2D dashed border-style of a locked, grabbed or
   // drop-target tile is a DOM style, which a canvas stroke has no half of: the washes and rings carry them.
   const line = tokens.border.thick * k;
@@ -268,7 +268,7 @@ function paintSlotFace(
   drawRoundedRect(ctx, line / 2, line / 2, wide - line, wide - line, radius * k - line / 2);
   ctx.stroke();
   if (meter != null) {
-    // .cz-slot__meter: the 4px strip inset 5px of the sides and 4px of the foot, filled to --meter.
+    // .gz-slot__meter: the 4px strip inset 5px of the sides and 4px of the foot, filled to --meter.
     const trackX = INVENTORY.meterInsetX * k;
     const trackY = (side - INVENTORY.meterBottom - INVENTORY.meterHeight) * k;
     const trackW = (side - 2 * INVENTORY.meterInsetX) * k;
@@ -280,7 +280,7 @@ function paintSlotFace(
     ctx.fill();
   }
   if (corner) {
-    // .cz-slot__corner: the outline chip in the top-left corner, its mark in white.
+    // .gz-slot__corner: the outline chip in the top-left corner, its mark in white.
     const style = markStyle(tokens, INVENTORY.cornerSize);
     const mark = measureTextBlock(corner, style, tokens.font.family);
     const chipW = Math.max(INVENTORY.cornerSide, mark.width + 2 * INVENTORY.cornerPadX) * k;
@@ -299,8 +299,8 @@ function paintSlotFace(
     );
   }
   if (qty) {
-    // .cz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px — 9px up
-    // while a meter strip stands under it (.cz-slot:has(.cz-slot__meter)).
+    // .gz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px — 9px up
+    // while a meter strip stands under it (.gz-slot:has(.gz-slot__meter)).
     const bottom = meter != null ? INVENTORY.qtyBottomWithMeter : INVENTORY.qtyBottom;
     paintTextBlock(
       ctx,
@@ -316,7 +316,7 @@ function paintSlotFace(
   }
 }
 
-/** One tile of the grid: the 2D .cz-slot — a button on the mirror — in its cell of the row. */
+/** One tile of the grid: the 2D .gz-slot — a button on the mirror — in its cell of the row. */
 function InventoryTile({
   id,
   index,
@@ -346,7 +346,7 @@ function InventoryTile({
   /** The theme's reader, with --rarity and --edge set to the item's own colour when it has one. */
   reads: CssRead;
   glass: boolean;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   movable: boolean;
   /** The keyboard has this tile picked up, or the pointer is dragging its item away (the 2D data-grabbed). */
   grabbed: boolean;
@@ -362,7 +362,7 @@ function InventoryTile({
   onPressCancelled: (pointerId: number) => void;
 }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const spatial = useOptionalSpatialContext();
   const holdPress = spatial?.holdPress;
   const { state, pointerHandlers, dispatch } = useSpatialControl({
@@ -470,7 +470,7 @@ function InventoryTile({
         }
       >
         {flags.empty ? (
-          // .cz-slot__placeholder: the app's own icon at 54% of the tile.
+          // .gz-slot__placeholder: the app's own icon at 54% of the tile.
           placeholder != null && <SpatialIcon icon={placeholder} size={side * INVENTORY.placeholderFill} />
         ) : (
           !flags.locked &&
@@ -486,15 +486,15 @@ function InventoryTile({
 }
 
 /**
- * 3D Cozy inventory, the .cz-inventory of the kit with real depth: the shared game board over the grid of
- * .cz-slot tiles, laid out as the 2D grid lays its columns — fixed, or as many --slot tiles as fill the width —
+ * 3D inventory, the .gz-inventory of the kit with real depth: the shared game board over the grid of
+ * .gz-slot tiles, laid out as the 2D grid lays its columns — fixed, or as many --slot tiles as fill the width —
  * as rows of a list in a window on the board, from the first row, whatever the length. A tile is chosen in the
- * ring of --cz-reward, rises and swells under the pointer, carries its item's icon, rarity tint, stack count,
+ * ring of --gz-reward, rises and swells under the pointer, carries its item's icon, rarity tint, stack count,
  * corner mark and meter, and a locked tile keeps the rule's stripes. Its item moves: drag a tile onto another
  * to swap the two (stacks of one item merge), or pick one up on the mirror and drop it with a second
  * activation; the bag hands the next slots and the change back through onItemsChange. Under Liquid Glass the
  * board is the glass board the rule makes of it, and the tiles lie over the clear fill at
- * calc(--cz-radius-md + 4px).
+ * calc(--gz-radius-md + 4px).
  */
 function SpatialInventory({
   id,
@@ -532,11 +532,11 @@ function SpatialInventory({
   const groupId = id ?? `spatial-inventory-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
   const inherited = material ?? parentMaterial;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const unit = px(1);
   const measureBase = useSpatialMeasure();
   const spatial = useOptionalSpatialContext();
-  const sfx = useOptionalCozySound();
+  const sfx = useOptionalGoozzSound();
   const glass = colors.isGlass;
   const name = label ?? "Inventory";
 
@@ -592,7 +592,7 @@ function SpatialInventory({
   // The lengths of the rule, read through the theme: what cannot be read is an error that names it, never a guess.
   const padding = cssPx(INVENTORY_PADDING, read);
   const gap = cssPx(INVENTORY_GAP, read);
-  if (padding === null || gap === null) throw new Error(`Cozy Spatial: the padding or the gap of the inventory cannot be read as a length`);
+  if (padding === null || gap === null) throw new Error(`Goozz Spatial: the padding or the gap of the inventory cannot be read as a length`);
 
   // The board's width: what the columns the tiles fill need inside the rule's own padding, when none is given
   // — six --slot tiles and their gaps in the room the 2D board grows round its grid. A fixed column count never
@@ -650,7 +650,7 @@ function SpatialInventory({
     const colour = rarityColour(item?.rarity, rarities);
     return withVars(read, {
       ...(colour ? { "--rarity": colour } : {}),
-      "--edge": colour ?? "var(--cz-outline-soft)",
+      "--edge": colour ?? "var(--gz-outline-soft)",
     });
   };
 
@@ -665,7 +665,7 @@ function SpatialInventory({
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: boardHeight * k - 2 * line };
       paintBackground(ctx, INVENTORY_BOARD.background, read, face, k);
       const light = cssInsetShadows(INVENTORY_BOARD.boxShadow, read);
-      if (!light) throw new Error(`Cozy Spatial: "${INVENTORY_BOARD.boxShadow}" cannot be read as the light of the inventory board`);
+      if (!light) throw new Error(`Goozz Spatial: "${INVENTORY_BOARD.boxShadow}" cannot be read as the light of the inventory board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
     },
     [glass, read, boardWidth, boardHeight, tokens.radius.lg, tokens.border.thick],
@@ -904,7 +904,7 @@ function SpatialInventory({
           paint={paintBoard}
         >
           {layout.empty ? (
-            // .cz-inventory__empty: a row of its own, the rule's --cz-space-4 of padding round a muted line.
+            // .gz-inventory__empty: a row of its own, the rule's --gz-space-4 of padding round a muted line.
             <SpatialText variant="small" tone="muted" align="center" box={layout.empty}>
               {emptyText}
             </SpatialText>
@@ -973,7 +973,7 @@ function SpatialInventory({
             </SpatialScroller>
             </SpatialGroupContext.Provider>
           )}
-          {/* The head: the title at its own size, the used/capacity chip beside it (.cz-inventory__head). */}
+          {/* The head: the title at its own size, the used/capacity chip beside it (.gz-inventory__head). */}
           {layout.head && head && title != null && (
             <InventoryHeadRow box={layout.head} head={head} title={title} glass={glass} label={`${used} of ${capacity} slots used`} />
           )}
@@ -996,7 +996,7 @@ function SpatialInventory({
           )}
         </SpatialSurface>
         {drag && dragItem && (
-          // .cz-inventory__ghost: the tile that follows the pointer, over everything the grid holds.
+          // .gz-inventory__ghost: the tile that follows the pointer, over everything the grid holds.
           <group ref={ghostRef} name={`${groupId}-ghost`} userData={{ spatialHit: true }}>
             <group rotation={[0, 0, (-INVENTORY_DRAG.rotate * Math.PI) / 180]} scale={INVENTORY_DRAG.scale}>
               <SpatialCast size={[layout.cell * unit, layout.cell * unit]} radius={ghostRadius} shadow={castOf(ghostCast, ghostReads)} position={[0, 0, -SPATIAL_PLANE_GAP / 2]} />
@@ -1039,7 +1039,7 @@ function SpatialInventory({
 /** The tools' own pieces stand on a face with a box, the way the board's tiles do: what they read of the frame
    is their own to place. The row they stand in is the same row the gallery shows. */
 
-/** One tab of the tray (.cz-inventory__tab): the chosen one the dome of the kit on its 2px drop — under Liquid
+/** One tab of the tray (.gz-inventory__tab): the chosen one the dome of the kit on its 2px drop — under Liquid
    Glass the clear fill on the rule's own soft drop — the others the muted ink that the pointer darkens. */
 function InventoryTabButton({
   id,
@@ -1057,10 +1057,10 @@ function InventoryTabButton({
   icon?: React.ReactNode;
   selected: boolean;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress: () => void;
 }) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], theme.px(1));
   const { tokens, px, colors } = theme;
   const { state, pointerHandlers } = useSpatialControl({ id, label, role: "tab", checked: selected, group: groupId, onPress });
@@ -1098,7 +1098,7 @@ function InventoryTabButton({
   );
 }
 
-/** One sort button (.cz-inventory__sort): the dome of the kit standing 3px on its outline, sinking to 1px while
+/** One sort button (.gz-inventory__sort): the dome of the kit standing 3px on its outline, sinking to 1px while
    it is held — under Liquid Glass the clear fill on the rule's own soft drop. */
 function InventorySortButton({
   id,
@@ -1110,10 +1110,10 @@ function InventorySortButton({
   id: string;
   label: string;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   onPress: () => void;
 }) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], theme.px(1));
   const { tokens, px, colors } = theme;
   const { state, pointerHandlers } = useSpatialControl({ id, label, onPress });
@@ -1150,11 +1150,11 @@ function InventorySortButton({
   );
 }
 
-/** The capacity chip (.cz-inventory__cap): the sunken chip, its count in the muted ink — at half over the glass,
+/** The capacity chip (.gz-inventory__cap): the sunken chip, its count in the muted ink — at half over the glass,
    with the rim the glass face carries of its own. */
-function InventoryCapChip({ box, text, label, glass, material }: { box: SpatialBox; text: string; label: string; glass: boolean; material?: CozySpatialMaterial }) {
+function InventoryCapChip({ box, text, label, glass, material }: { box: SpatialBox; text: string; label: string; glass: boolean; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { px, read } = useCozySpatialTheme(material);
+  const { px, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
@@ -1218,11 +1218,11 @@ function InventoryToolsRow({
   category: string;
   onCategory: (id: string) => void;
   onSort: (id: string) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const glass = useCozySpatialTheme(material).colors.isGlass;
-  // .cz-inventory__tabs' aria-label, the set the tabs belong to.
+  const glass = useGoozzSpatialTheme(material).colors.isGlass;
+  // .gz-inventory__tabs' aria-label, the set the tabs belong to.
   const tablistId = `${groupId}-categories`;
   useSpatialGroup(tablistId, "Categories", "tablist");
   const row = (
@@ -1262,10 +1262,10 @@ function InventoryToolsRow({
   return box && frame ? <SpatialSurfaceFrameContext.Provider value={innerFrame(frame, box)}>{row}</SpatialSurfaceFrameContext.Provider> : row;
 }
 
-/** The tray round the tabs (.cz-inventory__tabs): the sunken tray and its well — the track mix over the glass,
+/** The tray round the tabs (.gz-inventory__tabs): the sunken tray and its well — the track mix over the glass,
    with the tray's own inner light where the well was. */
-function TraySurface({ box, glass, material, trayId }: { box: SpatialBox; glass: boolean; material?: CozySpatialMaterial; trayId: string }) {
-  const theme = useCozySpatialTheme(material);
+function TraySurface({ box, glass, material, trayId }: { box: SpatialBox; glass: boolean; material?: GoozzSpatialMaterial; trayId: string }) {
+  const theme = useGoozzSpatialTheme(material);
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], theme.px(1));
   const { tokens, px, read } = theme;
   const radius = glass ? tokens.radius.full : tokens.radius.md;
@@ -1323,13 +1323,13 @@ export type SpatialInventoryToolsProps = {
   onQueryChange?: (value: string) => void;
   onSort?: (id: string) => void;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   scale?: number;
 };
 
 /**
- * The tools row of the kit's game boards (.cz-inventory__tools), the gallery's too: the category tabs in their
+ * The tools row of the kit's game boards (.gz-inventory__tools), the gallery's too: the category tabs in their
  * sunken tray, the search field of the kit's own SpatialInput, and the sorts. It stands on the face it is put
  * on, laid out across its `width` as the 2D row wraps; the choice, the query and the sorts are the app's, told
  * back through onCategoryChange, onQueryChange and onSort.
@@ -1353,7 +1353,7 @@ function SpatialInventoryTools({
   scale = 1,
 }: SpatialInventoryToolsProps) {
   const groupId = id ?? `spatial-inventory-tools-${React.useId()}`;
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measureBase = useSpatialMeasure();
   const [innerCategory, setInnerCategory] = React.useState(defaultCategory);
   const category = categoryProp !== undefined ? categoryProp : innerCategory;
@@ -1399,7 +1399,7 @@ function SpatialInventoryTools({
   );
 }
 
-/** The head's row (.cz-inventory__head): the title at its own size, the capacity chip beside it — under it when
+/** The head's row (.gz-inventory__head): the title at its own size, the capacity chip beside it — under it when
    the two do not share the row. */
 function InventoryHeadRow({ box, head, title, glass, label }: { box: SpatialBox; head: InventoryHeadLayout; title: string; glass: boolean; label: string }) {
   const frame = useSpatialFrame();
@@ -1428,7 +1428,7 @@ function useOnChange<T>(value: T, effect: (value: T) => void) {
   }, [value]);
 }
 
-/** The item's own card (.cz-iteminfo-tip): the compact SpatialItemInfo swinging in beside its tile after the
+/** The item's own card (.gz-iteminfo-tip): the compact SpatialItemInfo swinging in beside its tile after the
    250ms the 2D TooltipProvider gives the bag, and at once for the keyboard. */
 function InventoryTileTip({
   item,
@@ -1438,7 +1438,7 @@ function InventoryTileTip({
 }: {
   item: SpatialInventoryItem;
   rarities?: Record<string, RarityConfig>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   children: React.ReactElement;
 }) {
   const trigger = useSpatialTrigger();
@@ -1479,7 +1479,7 @@ function InventoryTileTip({
         <SpatialTriggerContext.Provider value={trigger.context}>{children}</SpatialTriggerContext.Provider>
       </group>
       {/* The tag of the kind's own rule comes in beside the tile; the card is what it holds. The 2D tag has no
-         face of its own here (.cz-iteminfo-tip) — the layer's one board per kind is the rule's, and stands
+         face of its own here (.gz-iteminfo-tip) — the layer's one board per kind is the rule's, and stands
          behind the card. */}
       <SpatialLayer
         kind="tooltip"

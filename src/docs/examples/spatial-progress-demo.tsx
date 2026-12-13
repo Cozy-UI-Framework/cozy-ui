@@ -1,6 +1,6 @@
 import * as React from "react";
-import { PROGRESS, SpatialProgress, SpatialText, useCozySpatialTheme, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { PROGRESS, SpatialProgress, SpatialText, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 
 /** The camera: 1.5 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
@@ -25,12 +25,12 @@ const TONES = [
 
 /**
  * The demo's three rows. The first is the 2D demo's block: how far the bar has got, named on its left a
- * --cz-space-1 above it, over a bar as wide as a max-w-sm block. The others are the tones of the kit, and small,
+ * --gz-space-1 above it, over a bar as wide as a max-w-sm block. The others are the tones of the kit, and small,
  * a full bar glints; something in flight, and something that went wrong. A row is a name over its bar; the rows
- * are a --cz-space-3 apart, as the 2D tones are.
+ * are a --gz-space-3 apart, as the 2D tones are.
  */
 function Rows({ value, pending, error }: { value: number; pending: boolean; error: boolean }) {
-  const { tokens, px } = useCozySpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   const gap1 = tokens.space["1"];
   const line = measure("Experience · 100%", "small").height;
@@ -42,7 +42,7 @@ function Rows({ value, pending, error }: { value: number; pending: boolean; erro
   const mid = (top + bottom) / 2;
   /** A point of the demo, in metres: `x` across and `y` up, in design px from the last row's bar. */
   const at = (x: number, y: number): [number, number, number] => [x * px(1), (y - mid) * px(1), 0];
-  /** A bar's name, a --cz-space-1 above it: centred on the bar, or begun at its left edge as the 2D demo's is. */
+  /** A bar's name, a --gz-space-1 above it: centred on the bar, or begun at its left edge as the 2D demo's is. */
   const name = (text: string, x: number, y: number, centre: boolean, tone: "auto" | "muted") => {
     const block = measure(text, "small");
     return (
@@ -90,7 +90,7 @@ export default function SpatialProgressDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <Rows value={value} pending={pending} error={error} />
     </SpatialDemoFrame>
   );

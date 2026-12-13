@@ -6,7 +6,7 @@ function Avatar({ className, size = "default", ...props }: React.ComponentProps<
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
-      className={cn("cz-avatar", size !== "default" && `cz-avatar--${size}`, className)}
+      className={cn("gz-avatar", size !== "default" && `gz-avatar--${size}`, className)}
       {...props}
     />
   );
@@ -15,7 +15,7 @@ function AvatarImage({ className, ...props }: React.ComponentProps<typeof Avatar
   return <AvatarPrimitive.Image data-slot="avatar-image" className={cn(className)} {...props} />;
 }
 function AvatarFallback({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
-  return <AvatarPrimitive.Fallback data-slot="avatar-fallback" className={cn("cz-avatar__fallback", className)} {...props} />;
+  return <AvatarPrimitive.Fallback data-slot="avatar-fallback" className={cn("gz-avatar__fallback", className)} {...props} />;
 }
 
 export { Avatar, AvatarImage, AvatarFallback };

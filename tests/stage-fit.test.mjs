@@ -167,7 +167,7 @@ test("the camera of loose pieces shows the wall from the desk's line to its top,
 });
 
 test("a measured row stands its pieces side by side, on one head line or on one foot line", () => {
-  // The knob demo's four, as the scene drew them (2026-12-12): 108, 68, 86 and 108px wide, a --cz-space-6 apart.
+  // The knob demo's four, as the scene drew them (2026-12-12): 108, 68, 86 and 108px wide, a --gz-space-6 apart.
   const knobs = [
     [108, 153],
     [68, 113],
@@ -209,7 +209,7 @@ test("the demos of loose pieces look at the wall as the rule says, and the row o
   }
   // The knobs stand where what each draws puts it: a measured row on one foot line, as the 2D demo's items-end.
   const knobs = source("../src/docs/examples/spatial-knob-demo.tsx");
-  assert.ok(knobs.includes('<MeasuredRow centre={ROW} gap={tokens.space["6"]}>'), "the row is a gap of --cz-space-6 apart, as the 2D demo's gap-6");
+  assert.ok(knobs.includes('<MeasuredRow centre={ROW} gap={tokens.space["6"]}>'), "the row is a gap of --gz-space-6 apart, as the 2D demo's gap-6");
   assert.ok(!knobs.includes("position={["), "no knob of it is placed by hand");
   // The knob demo's dial is the 2D demo's own, the middle size: no size is given to it.
   assert.match(knobs, /id="demo-knob-speed"(?:(?!size=)[^>])*?\/>/);

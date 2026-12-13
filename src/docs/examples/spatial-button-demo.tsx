@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialButton } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function ButtonRows({
   pending,
@@ -94,7 +94,7 @@ export default function SpatialButtonDemo() {
       target={[0, 0.24, 0]}
       orbit={{ minDistance: 1.1, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <ButtonRows pending={pending} disabled={disabled} onPress={handlePress} />
     </SpatialDemoFrame>
   );

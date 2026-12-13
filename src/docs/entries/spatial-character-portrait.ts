@@ -6,17 +6,17 @@ export const doc: ComponentDoc = {
   file: "spatial-character-portrait",
   section: "Game kit",
   order: 86,
-  short: "3D Cozy character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
+  short: "3D character portrait: the toy face of a character, with four moods and five toppers, bare or in a round plastic badge.",
   card: {
     what: "The kit's character face in depth: a round head with cheeks and eyes, a mood, a topper, and a framed badge.",
     props: "mood, topper, skin, hair, topperColor, framed, size, label",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy character portrait, the face of a character as the character sheet shows it: a big round head with cheeks and simple eyes, one of four moods, one of five toppers (ears, a sprout, a beanie, a cap), and its colours from the palette or your own. Framed, it sits in a round plastic badge. It is static art: it does not press and it does not move.",
+    "3D character portrait, the face of a character as the character sheet shows it: a big round head with cheeks and simple eyes, one of four moods, one of five toppers (ears, a sprout, a beanie, a cap), and its colours from the palette or your own. Framed, it sits in a round plastic badge. It is static art: it does not press and it does not move.",
   examples: [{ id: "spatial-character-portrait-demo", description: "Four faces: the moods and toppers, one of them framed, and a labelled one that reads on the mirror." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialCharacterPortrait } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialCharacterPortrait } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

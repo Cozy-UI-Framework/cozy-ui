@@ -1,4 +1,4 @@
-// The kit's collectible card with real depth (.cz-tcard in components.css, its Liquid Glass half in glass.css,
+// The kit's collectible card with real depth (.gz-tcard in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/item-card.tsx on the shared pieces of game-core.tsx): a real mesh of two
 // faces — the front's five rows (the head with the name and the stat, the art window with its badge, the type
 // pill with the element chip, the body of abilities and flavour, the foot with its rarity gem) and the back's
@@ -69,12 +69,12 @@ import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { useOptionalSpatialContext, useSpatialControl, type UseSpatialControlOptions } from "../input";
 import { rarityColour, rarityLabel } from "../item-info-state";
-import { colorWithAlpha, prefersReducedMotion, type CozySpatialMaterial } from "../material";
+import { colorWithAlpha, prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
 import { SPATIAL_EASINGS } from "../motion";
 import { drawRoundedRect, measureTextBlock, paintTextBlock, type TextBlock } from "../paint";
 import { paintInsetShadows } from "../shadows";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialFrame, type SpatialBox, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 
 /** What of the 2D CardData one ability carries, read as strings (the React nodes are DOM). */
@@ -142,7 +142,7 @@ export type SpatialItemCardProps = {
   /** What each rarity is called and what colour it is; the five defaults of game-core when not given. */
   rarities?: Record<string, RarityConfig>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -153,14 +153,14 @@ export type SpatialItemCardProps = {
 /** The rule's own outer shadows, resolved through `reads` (color-mix and all), as SpatialCast takes one. */
 function castOf(words: string, reads: CssRead): string {
   const shadows = cssOuterShadows(words, reads);
-  if (!shadows) throw new Error(`Cozy Spatial: "${words}" cannot be read as a shadow of the item card`);
+  if (!shadows) throw new Error(`Goozz Spatial: "${words}" cannot be read as a shadow of the item card`);
   return shadows.map(({ x, y, blur, spread, color, alpha }) => `${x}px ${y}px ${blur}px ${spread}px ${colorWithAlpha(color, alpha)}`).join(", ");
 }
 
 /** The ink a rule's word names, read whole; what cannot be read is named, never guessed. */
 function inkOf(words: string, reads: CssRead, what: string): string {
   const ink = cssColorText(words, reads);
-  if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as ${what}`);
+  if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as ${what}`);
   return ink;
 }
 
@@ -172,7 +172,7 @@ function borderInk(word: string): string {
 /** One solid drop of a box-shadow (0 1cqw 0 …): filled in at its offset, behind the piece it is under. */
 function paintSolidDrop(ctx: CanvasRenderingContext2D, words: string, reads: CssRead, box: SpatialBox, radius: number, k: number) {
   const drops = cssOuterShadows(words, reads);
-  if (!drops) throw new Error(`Cozy Spatial: "${words}" cannot be read as the drop of a piece of the item card`);
+  if (!drops) throw new Error(`Goozz Spatial: "${words}" cannot be read as the drop of a piece of the item card`);
   const drop = drops.find((one) => one.blur === 0);
   if (!drop) return;
   drawRoundedRect(ctx, (box.x + drop.x) * k, (box.y + drop.y) * k, box.width * k, box.height * k, radius * k);
@@ -183,7 +183,7 @@ function paintSolidDrop(ctx: CanvasRenderingContext2D, words: string, reads: Css
 /** One inner ring of a box-shadow (inset 0 0 0 1.2cqw …): stroked round the inside, at its spread. */
 function paintInnerRing(ctx: CanvasRenderingContext2D, words: string, reads: CssRead, box: { x: number; y: number; w: number; h: number }, radius: number, k: number) {
   const insets = cssInsetShadows(words, reads);
-  if (!insets) throw new Error(`Cozy Spatial: "${words}" cannot be read as the inner shadow of a face of the item card`);
+  if (!insets) throw new Error(`Goozz Spatial: "${words}" cannot be read as the inner shadow of a face of the item card`);
   const ring = insets.find((one) => one.x === 0 && one.y === 0 && one.blur === 0 && one.spread > 0);
   if (!ring) return;
   const half = (ring.spread / 2) * k;
@@ -310,12 +310,12 @@ function CardMesh({
   element: ElementConfig | undefined;
   rarities?: Record<string, RarityConfig>;
   control: CardControl;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position: [number, number, number];
   rotation: [number, number, number];
   scale: number;
 }) {
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const unit = px(1);
   const family = tokens.font.family;
@@ -440,7 +440,7 @@ function CardMesh({
   const faceAlpha = React.useMemo(() => {
     if (!glass || unownedGlassFace) return undefined;
     const layers = cssBackground(TCARD_FRONT_GLASS.background, reads);
-    if (!layers) throw new Error(`Cozy Spatial: the glass front of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the glass front of the item card cannot be read as a background`);
     const slab = layers[layers.length - 1];
     if (!slab || slab.gradient != null || !slab.color) return undefined;
     const mixed = cssColor(slab.color, reads);
@@ -453,13 +453,13 @@ function CardMesh({
   const foilLayers = React.useMemo(() => {
     if (!foilWords) return null;
     const layers = cssBackground(`${foilWords.background} ${foilWords.position} / ${foilWords.size}`, readsPointer);
-    if (!layers) throw new Error(`Cozy Spatial: the ${foil} foil of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the ${foil} foil of the item card cannot be read as a background`);
     return layers;
   }, [foilWords, readsPointer]);
   const glareLayers = React.useMemo(() => {
     if (!active) return null;
     const layers = cssBackground(TCARD_GLARE.background, readsPointer);
-    if (!layers) throw new Error(`Cozy Spatial: the glare of the item card cannot be read as a background`);
+    if (!layers) throw new Error(`Goozz Spatial: the glare of the item card cannot be read as a background`);
     return layers;
   }, [active, readsPointer]);
 
@@ -469,7 +469,7 @@ function CardMesh({
     (ctx: CanvasRenderingContext2D, k: number) => {
       const tall = layout.height;
       const muted = inkOf(TCARD_MUTED.color, readsPointer, "the muted ink of the item card");
-      const headInk = isUnowned ? muted : inkOf("var(--cz-text)", readsPointer, "the ink of the item card");
+      const headInk = isUnowned ? muted : inkOf("var(--gz-text)", readsPointer, "the ink of the item card");
       // The face, clipped once: everything of the front paints inside its radius.
       ctx.save();
       drawRoundedRect(ctx, 0, 0, width * k, tall * k, metrics.radius * k);
@@ -514,7 +514,7 @@ function CardMesh({
       paintBackground(ctx, artLook.background, readsPointer, { x: artBox.x * k, y: artBox.y * k, w: artBox.width * k, h: artBox.height * k }, k);
       ctx.restore();
       const artInner = cssInsetShadows(artLook.boxShadow, readsPointer);
-      if (!artInner) throw new Error(`Cozy Spatial: the art's inner light of the item card cannot be read`);
+      if (!artInner) throw new Error(`Goozz Spatial: the art's inner light of the item card cannot be read`);
       paintInsetShadows(ctx, artInner, { x: artBox.x * k, y: artBox.y * k, w: artBox.width * k, h: artBox.height * k }, k, (metrics.artRadius - artBorder) * k);
       ctx.lineWidth = artBorder * k;
       ctx.strokeStyle = inkOf(borderInk(artLook.border), readsPointer, "the border of the art of the item card");
@@ -594,7 +594,7 @@ function CardMesh({
       }
 
       // The foil over the face, in the canvas's own composite operation standing for the rule's mix-blend-mode,
-      // at the rule's own opacity (0.8 while the pointer is on the card, as data-active says). The cz-foil
+      // at the rule's own opacity (0.8 while the pointer is on the card, as data-active says). The gz-foil
       // drift of its background-position is what a static face canvas cannot carry; the shorthand is the rule's own.
       if (foilWords && foilLayers) {
         ctx.save();
@@ -656,7 +656,7 @@ function CardMesh({
       const centreX = (artBox.x + artBox.width / 2) * k;
       const centreY = (artBox.y + artBox.height / 2) * k;
       const markDrops = cssOuterShadows(TCARD_BACK_MARK.boxShadow, readsPointer);
-      if (!markDrops) throw new Error(`Cozy Spatial: the back mark's drop cannot be read`);
+      if (!markDrops) throw new Error(`Goozz Spatial: the back mark's drop cannot be read`);
       const drop = markDrops.find((one) => one.blur === 0);
       if (drop) {
         ctx.beginPath();
@@ -785,7 +785,7 @@ function ElementIcon({ box, side, icon }: { box: SpatialBox; side: number; icon:
 /* ------------------------------------------------------------------ the mirror */
 
 /**
- * One collectible card, the .cz-tcard of the kit with real depth. Press it to select it — or, with flipOnClick,
+ * One collectible card, the .gz-tcard of the kit with real depth. Press it to select it — or, with flipOnClick,
  * to turn it over; press it on the mirror and Enter does the same. A card that takes no press and no key is
  * the picture the 2D role="img" makes of it.
  */

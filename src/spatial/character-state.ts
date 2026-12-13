@@ -1,8 +1,8 @@
-// The arithmetic of the kit's character sheet (.cz-character in components.css, its Liquid Glass half in
+// The arithmetic of the kit's character sheet (.gz-character in components.css, its Liquid Glass half in
 // glass.css, drawn in 2D by src/components/ui/character-info.tsx on game-core.tsx and item-info.tsx): the
 // lengths its two variants and every block lay out with, the words its portrait, level chip, attribute tiles
 // and equipment slots paint themselves with, and the layout of the whole board from the measures of its texts.
-// The bars of the sheet are the kit's own progress bars (SpatialProgress, tone of .cz-statbar's --fill), the
+// The bars of the sheet are the kit's own progress bars (SpatialProgress, tone of .gz-statbar's --fill), the
 // status chips are the kit's own badges (SpatialBadge), and the numbers their layout needs come from
 // badge-state and progress-state, not from here. Dependency-free: pnpm test.
 import { BUTTON, buttonWidth } from "./button-state";
@@ -12,10 +12,10 @@ import { badgeSize, BADGE } from "./badge-state";
 /** full (460px, everything) and compact (300px, portrait, name, title, xp and bars). */
 export type CharacterVariant = "full" | "compact";
 
-/** One bar of the sheet, its label and value text already read as strings. The tone is .cz-statbar's --fill. */
+/** One bar of the sheet, its label and value text already read as strings. The tone is .gz-statbar's --fill. */
 export type CharacterBarSpec = { id: string; label: string; value: number; max: number; tone?: CharacterBarTone; valueText?: string; icon?: boolean };
 
-/** The tones .cz-statbar's --fill names that the kit's own progress bar fills with (spatialAccent). */
+/** The tones .gz-statbar's --fill names that the kit's own progress bar fills with (spatialAccent). */
 export type CharacterBarTone = "success" | "info" | "reward" | "primary" | "danger";
 
 /** One status chip: the 2D component's CharacterStatus, its tone a badge variant. */
@@ -40,58 +40,58 @@ export type CharacterSpec = {
   description?: string;
   attrs?: CharacterAttributeSpec[];
   equip?: CharacterEquipSpec[];
-  /** The app's actions under the sheet (.cz-character__actions), each by the words of its button. */
+  /** The app's actions under the sheet (.gz-character__actions), each by the words of its button. */
   actions?: { label: string }[];
 };
 
-/** .cz-character and its two variants, as the rules lay them out (lengths in design px). */
+/** .gz-character and its two variants, as the rules lay them out (lengths in design px). */
 export const CHARACTER = {
   full: { width: 460, padding: 16, gap: 12 },
   compact: { width: 300, padding: 12, gap: 8 },
-  /** .cz-character__top: gap var(--cz-space-4) between the portrait and the id block. */
+  /** .gz-character__top: gap var(--gz-space-4) between the portrait and the id block. */
   topGap: 16,
-  /** .cz-character__portrait: 96px (64px on compact), the art filling 84% of it. */
+  /** .gz-character__portrait: 96px (64px on compact), the art filling 84% of it. */
   portraitSide: 96,
   compactPortraitSide: 64,
   portraitFill: 0.84,
-  /** .cz-character__level: the 32px chip standing right -10px bottom -10px, --cz-space-3 of side padding. */
+  /** .gz-character__level: the 32px chip standing right -10px bottom -10px, --gz-space-3 of side padding. */
   levelSide: 32,
   levelOffset: 10,
   levelPadX: 6,
-  /** .cz-character__id: gap 6px between the name, the title line and the xp bar. */
+  /** .gz-character__id: gap 6px between the name, the title line and the xp bar. */
   idGap: 6,
-  /** .cz-character__name: font-size var(--cz-font-size-xl) on a line the rule fixes at 1.15. */
+  /** .gz-character__name: font-size var(--gz-font-size-xl) on a line the rule fixes at 1.15. */
   nameLine: 1.15,
-  /** .cz-character__title: gap 6px between the title and the rarity chip. */
+  /** .gz-character__title: gap 6px between the title and the rarity chip. */
   titleGap: 6,
-  /** .cz-character__bars: gap var(--cz-space-2) between the bars. */
+  /** .gz-character__bars: gap var(--gz-space-2) between the bars. */
   barsGap: 8,
-  /** .cz-statbar: gap 4px between the head and the track; __head: gap 6px, an 18px icon, the kit's sm type. */
+  /** .gz-statbar: gap 4px between the head and the track; __head: gap 6px, an 18px icon, the kit's sm type. */
   statbarGap: 4,
   statbarHeadGap: 6,
   statbarIconSide: 18,
-  /** .cz-character__status: gap 6px between the chips. */
+  /** .gz-character__status: gap 6px between the chips. */
   statusGap: 6,
-  /** .cz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)), gap 6px; __attr: padding 6px 10px, gap 6px, a 16px icon. */
+  /** .gz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)), gap 6px; __attr: padding 6px 10px, gap 6px, a 16px icon. */
   attrsMin: 118,
   attrsGap: 6,
   attrPadX: 10,
   attrPadY: 6,
   attrGap: 6,
   attrIconSide: 16,
-  /** .cz-character__bonus: margin-left 4px before it. */
+  /** .gz-character__bonus: margin-left 4px before it. */
   bonusMargin: 4,
-  /** .cz-character__equip: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr)), gap var(--cz-space-2); __equip-slot: gap 4px. */
+  /** .gz-character__equip: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr)), gap var(--gz-space-2); __equip-slot: gap 4px. */
   equipGap: 8,
   equipSlotGap: 4,
   /** The equipment tile: --slot 56px as the 2D slotSize defaults to; __icon fills 72% of it. */
   slot: 56,
-  /** .cz-character__actions: display flex, flex-wrap wrap, gap var(--cz-space-2). */
+  /** .gz-character__actions: display flex, flex-wrap wrap, gap var(--gz-space-2). */
   actionsGap: 8,
   slotIconFill: 0.72,
   slotLockFill: 0.38,
   slotPlaceholderFill: 0.54,
-  /** .cz-slot__qty: right 4px bottom 2px; __corner: left 3px top 3px, 16px tall, 4px of side padding; __meter: left 5px right 5px bottom 4px, 4px tall. */
+  /** .gz-slot__qty: right 4px bottom 2px; __corner: left 3px top 3px, 16px tall, 4px of side padding; __meter: left 5px right 5px bottom 4px, 4px tall. */
   qtyRight: 4,
   qtyBottom: 2,
   cornerLeft: 3,
@@ -104,98 +104,98 @@ export const CHARACTER = {
 } as const;
 
 /**
- * What .cz-character paints itself with in plastic, as the shared game board's rule writes it: the surface
+ * What .gz-character paints itself with in plastic, as the shared game board's rule writes it: the surface
  * fading from top through 40% to the bottom, the 3px light along the top edge, and the drop — the block's own
  * wall, the outline ring grown 3px round it, and the contact shadow the scene's directional light casts for
  * real (the rule's blur is the one shadow a raised block does not paint).
  */
 export const CHARACTER_BOARD = {
-  background: "linear-gradient(180deg, var(--cz-surface-top) 0%, var(--cz-surface) 40%, var(--cz-surface-bottom) 100%)",
+  background: "linear-gradient(180deg, var(--gz-surface-top) 0%, var(--gz-surface) 40%, var(--gz-surface-bottom) 100%)",
   boxShadow:
-    "inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent), 0 var(--cz-depth-lift) 0 var(--cz-surface-wall), 0 var(--cz-depth-lift) 0 var(--cz-border-thick) var(--cz-outline), 0 calc(var(--cz-depth-lift) + 10px) 16px -6px var(--cz-contact)",
+    "inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent), 0 var(--gz-depth-lift) 0 var(--gz-surface-wall), 0 var(--gz-depth-lift) 0 var(--gz-border-thick) var(--gz-outline), 0 calc(var(--gz-depth-lift) + 10px) 16px -6px var(--gz-contact)",
 } as const;
 
-/** What .cz-character paints itself with under Liquid Glass (glass.css): the glass board, rim and soft drops. */
+/** What .gz-character paints itself with under Liquid Glass (glass.css): the glass board, rim and soft drops. */
 export const CHARACTER_GLASS = {
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-  boxShadow: "var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+  boxShadow: "var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
 } as const;
 
-/** .cz-character__portrait: the rarity-tinted ring round the radial stage the art stands on. */
+/** .gz-character__portrait: the rarity-tinted ring round the radial stage the art stands on. */
 export const CHARACTER_PORTRAIT = {
-  border: "color-mix(in srgb, var(--rarity, var(--cz-outline)) 70%, var(--cz-outline))",
-  background: "radial-gradient(circle at 50% 35%, var(--cz-surface-top), var(--cz-page-sky, var(--cz-surface-sunken)))",
-  boxShadow: "0 4px 0 var(--cz-outline)",
+  border: "color-mix(in srgb, var(--rarity, var(--gz-outline)) 70%, var(--gz-outline))",
+  background: "radial-gradient(circle at 50% 35%, var(--gz-surface-top), var(--gz-page-sky, var(--gz-surface-sunken)))",
+  boxShadow: "0 4px 0 var(--gz-outline)",
 } as const;
 
-/** .cz-character__portrait under Liquid Glass (glass.css): the rarity pulled to white, the rim and the float. */
+/** .gz-character__portrait under Liquid Glass (glass.css): the rarity pulled to white, the rim and the float. */
 export const CHARACTER_PORTRAIT_GLASS = {
   border: "color-mix(in srgb, var(--rarity, rgb(255 255 255)) 60%, transparent)",
-  boxShadow: "var(--cz-glass-rim), var(--cz-glass-float)",
+  boxShadow: "var(--gz-glass-rim), var(--gz-glass-float)",
 } as const;
 
-/** The value of glass.css's own --cz-glass-float, which the portrait's rule names: the float it casts under glass. */
+/** The value of glass.css's own --gz-glass-float, which the portrait's rule names: the float it casts under glass. */
 export const GLASS_FLOAT = "0 8px 22px -8px rgb(0 0 0 / 0.28), 0 2px 5px rgb(0 0 0 / 0.08)";
 
-/** .cz-character__level: the dome of the kit over --cz-reward, the level in --cz-reward-text, 2px of outline under it. */
+/** .gz-character__level: the dome of the kit over --gz-reward, the level in --gz-reward-text, 2px of outline under it. */
 export const CHARACTER_LEVEL = {
-  background: "var(--cz-shadow-plastic), var(--cz-reward)",
-  ink: "var(--cz-reward-text)",
-  border: "var(--cz-outline)",
-  boxShadow: "0 2px 0 var(--cz-outline)",
+  background: "var(--gz-shadow-plastic), var(--gz-reward)",
+  ink: "var(--gz-reward-text)",
+  border: "var(--gz-outline)",
+  boxShadow: "0 2px 0 var(--gz-outline)",
   /** The solid drop of the rule's box-shadow. */
   drop: 2,
 } as const;
 
-/** .cz-character__attr: the sunken tile and its well — the same words .cz-iteminfo__stats keeps. */
+/** .gz-character__attr: the sunken tile and its well — the same words .gz-iteminfo__stats keeps. */
 export const CHARACTER_ATTR = {
-  background: "var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
+  background: "var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
 } as const;
 
-/** .cz-character__attr under Liquid Glass (glass.css): the sunken tile at half over the glass, and the rim. */
+/** .gz-character__attr under Liquid Glass (glass.css): the sunken tile at half over the glass, and the rim. */
 export const CHARACTER_ATTR_GLASS = {
-  background: "color-mix(in srgb, var(--cz-surface-sunken) 50%, transparent)",
-  boxShadow: "var(--cz-glass-rim)",
+  background: "color-mix(in srgb, var(--gz-surface-sunken) 50%, transparent)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .cz-character__bonus: the gear's +/- in danger pulled to the text, or the plain success of a good one. */
+/** .gz-character__bonus: the gear's +/- in danger pulled to the text, or the plain success of a good one. */
 export const CHARACTER_BONUS = {
-  ink: "var(--cz-danger-ink)",
-  good: "var(--cz-success)",
+  ink: "var(--gz-danger-ink)",
+  good: "var(--gz-success)",
 } as const;
 
-/** .cz-slot, as its rule writes it: the rarity-tinted edge and the radial wash over the sunken face, the well. */
+/** .gz-slot, as its rule writes it: the rarity-tinted edge and the radial wash over the sunken face, the well. */
 export const CHARACTER_SLOT = {
-  border: "color-mix(in srgb, var(--edge) 80%, var(--cz-outline))",
-  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
-  /** .cz-slot[data-selected]: the reward edge and its 3px ring at 55%. */
-  selectedBorder: "var(--cz-reward)",
-  selectedRing: "0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent)",
-  /** .cz-slot__meter: the 4px strip of outline at 25% over the success that fills it to --meter. */
-  meterTrack: "color-mix(in srgb, var(--cz-outline) 25%, transparent)",
-  meterFill: "var(--cz-success)",
-  /** .cz-slot__corner: the outline chip, its mark in white. */
-  cornerBackground: "var(--cz-outline)",
+  border: "color-mix(in srgb, var(--edge) 80%, var(--gz-outline))",
+  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
+  /** .gz-slot[data-selected]: the reward edge and its 3px ring at 55%. */
+  selectedBorder: "var(--gz-reward)",
+  selectedRing: "0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent)",
+  /** .gz-slot__meter: the 4px strip of outline at 25% over the success that fills it to --meter. */
+  meterTrack: "color-mix(in srgb, var(--gz-outline) 25%, transparent)",
+  meterFill: "var(--gz-success)",
+  /** .gz-slot__corner: the outline chip, its mark in white. */
+  cornerBackground: "var(--gz-outline)",
   cornerInk: "#fff",
-  /** .cz-slot__qty: white over a 3px stroke of the kit's own #2a1c12 (paint-order: stroke). */
+  /** .gz-slot__qty: white over a 3px stroke of the kit's own #2a1c12 (paint-order: stroke). */
   qtyInk: "#fff",
   qtyStrokeWidth: 3,
   qtyStrokeColour: "#2a1c12",
-  /** .cz-slot[data-locked]: the dashed tile of stripes at 8%, its pieces in the muted ink pulled to 70%. */
-  lockedBackground: "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--cz-outline) 8%, transparent) 6px 12px), var(--cz-surface-sunken)",
-  lockedInk: "color-mix(in srgb, var(--cz-text-muted) 70%, transparent)",
+  /** .gz-slot[data-locked]: the dashed tile of stripes at 8%, its pieces in the muted ink pulled to 70%. */
+  lockedBackground: "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--gz-outline) 8%, transparent) 6px 12px), var(--gz-surface-sunken)",
+  lockedInk: "color-mix(in srgb, var(--gz-text-muted) 70%, transparent)",
 } as const;
 
-/** .cz-slot under Liquid Glass (glass.css): the rarity pulled to white over the clear fill, rim and inner light. */
+/** .gz-slot under Liquid Glass (glass.css): the rarity pulled to white over the clear fill, rim and inner light. */
 export const CHARACTER_SLOT_GLASS = {
   border: "color-mix(in srgb, var(--rarity, rgb(255 255 255)) 55%, transparent)",
-  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--cz-glass-fill)",
-  boxShadow: "var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)",
-  /** glass.css: border-radius calc(var(--cz-radius-md) + 4px). */
+  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--gz-glass-fill)",
+  boxShadow: "var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)",
+  /** glass.css: border-radius calc(var(--gz-radius-md) + 4px). */
   radiusExtra: 4,
-  selectedRing: "var(--cz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent), var(--cz-glass-float)",
+  selectedRing: "var(--gz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent), var(--gz-glass-float)",
 } as const;
 
 /** The +n a piece of gear gives, as the 2D component writes it: "+2" or "-1", good when it is positive. */
@@ -249,7 +249,7 @@ export type CharacterMetrics = {
   equipSlotGap: number;
   slot: number;
   actionsGap: number;
-  /** The action buttons, as button-state keeps .cz-button--sm: how tall, the room under each, and how wide their border is. */
+  /** The action buttons, as button-state keeps .gz-button--sm: how tall, the room under each, and how wide their border is. */
   actionHeight: number;
   actionMargin: number;
   actionBorder: number;
@@ -260,7 +260,7 @@ export type CharacterMetrics = {
 };
 
 /**
- * The variant's own lengths: what .cz-character and its [data-variant] rule lay out. The chips' and the action
+ * The variant's own lengths: what .gz-character and its [data-variant] rule lay out. The chips' and the action
  * buttons' borders are as wide as the material draws them: the kit's own in plastic (the default), none under
  * Liquid Glass.
  */
@@ -328,7 +328,7 @@ export type CharacterLayout = {
   /** The tiles of the attributes, as the auto-fill grid lays them out. */
   attrs: CharacterAttrLayout[];
   equip: CharacterEquipLayout[];
-  /** The app's action buttons, each where its wrapped row (.cz-character__actions) lays it. */
+  /** The app's action buttons, each where its wrapped row (.gz-character__actions) lays it. */
   actions: LayoutBox[];
   /** How far the name and the description may run before they wrap. */
   rooms: { name: number; desc: number };
@@ -348,7 +348,7 @@ function trackWidth(width: number, min: number, gap: number): number {
 /**
  * Lays a sheet of `width` design px out at kit sizes: the top row (portrait, name, title line with the rarity
  * chip, the level chip standing out of the portrait's corner, and the xp bar), the bars, the status chips, the
- * description, the grid of attribute tiles and the grid of equipment cells, a grid gap apart as .cz-character
+ * description, the grid of attribute tiles and the grid of equipment cells, a grid gap apart as .gz-character
  * lays them. The compact sheet carries no status, description, attributes or equipment, as the 2D component
  * renders none. The name and the description wrap at the room they are given; nothing is ever squeezed.
  */
@@ -365,14 +365,14 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
     return top;
   };
 
-  // ---- the top row: portrait at the left, the id block beside it (.cz-character__top)
+  // ---- the top row: portrait at the left, the id block beside it (.gz-character__top)
   const idX = m.padding + m.portraitSide + m.topGap;
   const idRoom = Math.max(0, inner - m.portraitSide - m.topGap);
   const nameText = measure(spec.name, "name", idRoom);
   const titleText = spec.title ? measure(spec.title, "title", idRoom) : null;
   const chip = spec.rarityLabel ? measure(spec.rarityLabel, "meta") : null;
   const rarity: LayoutBox | null = chip ? { x: 0, y: 0, width: chip.width + 2 * 8, height: 22 } : null;
-  // The title line stands as tall as the taller of the text and the chip (.cz-character__title aligns centre).
+  // The title line stands as tall as the taller of the text and the chip (.gz-character__title aligns centre).
   const titleHeight = Math.max(titleText?.height ?? 0, rarity?.height ?? 0);
   const xp = spec.xp ? { text: measure(XP_BAR.label, "title"), head: measure(`${spec.xp.value} / ${spec.xp.max}`, "title") } : null;
   const idHeight = nameText.height + (titleText || chip ? m.idGap + titleHeight : 0) + (xp ? m.idGap + barHeight(m) : 0);
@@ -402,7 +402,7 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
       }
     : null;
 
-  // ---- the bars, a grid gap under the top row, --cz-space-2 between them (.cz-character__bars)
+  // ---- the bars, a grid gap under the top row, --gz-space-2 between them (.gz-character__bars)
   const bars: CharacterBarLayout[] = [];
   if (spec.bars?.length) {
     const top = place(spec.bars.length * barHeight(m) + (spec.bars.length - 1) * m.barsGap);
@@ -419,7 +419,7 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
     });
   }
 
-  // ---- the status chips, one row of the sheet's own badges (.cz-character__status)
+  // ---- the status chips, one row of the sheet's own badges (.gz-character__status)
   const status: LayoutBox[] = [];
   if (!compact && spec.status?.length) {
     const sizes = spec.status.map((chipSpec) => badgeSize(measure(chipSpec.label, "badge"), m.badgePadX, m.badgePadY, m.badgeBorder));
@@ -436,7 +436,7 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
   const descText = !compact && spec.description ? measure(spec.description, "title", inner) : null;
   const desc: LayoutBox | null = descText ? { x: m.padding, y: place(descText.height), width: inner, height: descText.height } : null;
 
-  // ---- the grid of attribute tiles (.cz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)))
+  // ---- the grid of attribute tiles (.gz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)))
   const attrs: CharacterAttrLayout[] = [];
   if (!compact && spec.attrs?.length) {
     const track = trackWidth(inner, m.attrsMin, m.attrsGap);
@@ -464,7 +464,7 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
     });
   }
 
-  // ---- the grid of equipment cells (.cz-character__equip: minmax(calc(var(--slot) + 8px), 1fr))
+  // ---- the grid of equipment cells (.gz-character__equip: minmax(calc(var(--slot) + 8px), 1fr))
   const equip: CharacterEquipLayout[] = [];
   if (!compact && spec.equip?.length) {
     const track = trackWidth(inner, m.slot + 8, m.equipGap);
@@ -485,7 +485,7 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
     });
   }
 
-  // ---- the actions, the app's own small buttons (.cz-character__actions: flex-wrap, gap var(--cz-space-2))
+  // ---- the actions, the app's own small buttons (.gz-character__actions: flex-wrap, gap var(--gz-space-2))
   const actions: LayoutBox[] = [];
   if (spec.actions?.length) {
     const side = m.actionHeight + m.actionMargin;

@@ -6,17 +6,17 @@ export const doc: ComponentDoc = {
   file: "spatial-leaderboard",
   section: "Game kit",
   order: 100,
-  short: "3D Cozy leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
+  short: "3D leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
   card: {
     what: "The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.",
     props: "entries, currentPlayerId, periods, period, onPeriodChange, formatScore, loading, hasMore, onLoadMore, onSelect, podium, title",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.",
+    "3D leaderboard: a ranking of the players of a game. The top three stand on a podium, second, first and third from left to right; the rest are rows, each with its rank, its avatar or initial, its name, its subtitle, how its rank has moved and its score. Period tabs switch the ranking; skeleton rows show while it loads; a load-more button fetches the next places. The game or server sorts and numbers the entries; the board only draws them.",
   examples: [{ id: "spatial-leaderboard-demo", description: "Three periods, a podium and rows. Press a place to select it, switch the period, and load more places." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>

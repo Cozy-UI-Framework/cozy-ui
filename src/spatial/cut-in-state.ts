@@ -1,36 +1,36 @@
-// The rule words and layout of the cut-in (.cz-cutin* in components.css 374-397, drawn in 2D by
-// src/components/ui/cut-in.tsx). Lengths are in u: one hundredth of the moment's width (--cz-moment-u, and 1cqw of
+// The rule words and layout of the cut-in (.gz-cutin* in components.css 374-397, drawn in 2D by
+// src/components/ui/cut-in.tsx). Lengths are in u: one hundredth of the moment's width (--gz-moment-u, and 1cqw of
 // the same box). Dependency-free: the tests run without node_modules. cutInState (the motion) is in moment-state.ts.
 
 export type CutInTone = "primary" | "secondary" | "success" | "info" | "reward" | "danger";
 export type CutInSide = "left" | "right";
 
-/** The band's fill and its wall, by tone: `.cz-cutin[data-tone=…] .cz-cutin__bg` and `.cz-cutin__band::after`. */
+/** The band's fill and its wall, by tone: `.gz-cutin[data-tone=…] .gz-cutin__bg` and `.gz-cutin__band::after`. */
 export const CUT_IN_TONE: Record<CutInTone, { bg: string; wall: string }> = {
-  primary: { bg: "var(--cz-primary)", wall: "var(--cz-primary-wall)" },
-  secondary: { bg: "var(--cz-secondary)", wall: "var(--cz-secondary-wall)" },
-  success: { bg: "var(--cz-success)", wall: "var(--cz-success-wall)" },
-  info: { bg: "var(--cz-info)", wall: "var(--cz-outline)" },
-  reward: { bg: "var(--cz-reward)", wall: "var(--cz-reward-wall)" },
-  danger: { bg: "var(--cz-danger)", wall: "var(--cz-danger-wall)" },
+  primary: { bg: "var(--gz-primary)", wall: "var(--gz-primary-wall)" },
+  secondary: { bg: "var(--gz-secondary)", wall: "var(--gz-secondary-wall)" },
+  success: { bg: "var(--gz-success)", wall: "var(--gz-success-wall)" },
+  info: { bg: "var(--gz-info)", wall: "var(--gz-outline)" },
+  reward: { bg: "var(--gz-reward)", wall: "var(--gz-reward-wall)" },
+  danger: { bg: "var(--gz-danger)", wall: "var(--gz-danger-wall)" },
 };
 
-/** The band's outline, top and bottom: `border-block: calc(var(--cz-moment-u) * 1.1) solid var(--cz-outline)`. */
-export const CUT_IN_BORDER = "var(--cz-outline)";
+/** The band's outline, top and bottom: `border-block: calc(var(--gz-moment-u) * 1.1) solid var(--gz-outline)`. */
+export const CUT_IN_BORDER = "var(--gz-outline)";
 
-/** The streaks over the band: `.cz-cutin .cz-speed-lines`. */
-export const CUT_IN_SPEED_LINES = "color-mix(in srgb, var(--cz-surface-top) 35%, transparent)";
+/** The streaks over the band: `.gz-cutin .gz-speed-lines`. */
+export const CUT_IN_SPEED_LINES = "color-mix(in srgb, var(--gz-surface-top) 35%, transparent)";
 
-/** `.cz-cutin__band`: left -10cqw, 120cqw wide, 26u tall, centred on its `top`, skewed 6 degrees (-6 from the right). */
+/** `.gz-cutin__band`: left -10cqw, 120cqw wide, 26u tall, centred on its `top`, skewed 6 degrees (-6 from the right). */
 export const CUT_IN_BAND = { left: -10, width: 120, height: 26, borderU: 1.1, wallU: 1.4, skewDeg: 6 } as const;
 
-/** `.cz-cutin__content`: padding-inline 10cqw + 4u, gap 3u, skewed back; the portrait is 19u and tilts by `portraitTilt`. */
+/** `.gz-cutin__content`: padding-inline 10cqw + 4u, gap 3u, skewed back; the portrait is 19u and tilts by `portraitTilt`. */
 export const CUT_IN_CONTENT = { inset: 10, pad: 4, gap: 3, portrait: 19 } as const;
 
-/** `.cz-cutin__text` gap 1.2u; `.cz-cutin__badges` font-size 2.6u with gap 1u; `.cz-cutin__title` font-size 9u. */
+/** `.gz-cutin__text` gap 1.2u; `.gz-cutin__badges` font-size 2.6u with gap 1u; `.gz-cutin__title` font-size 9u. */
 export const CUT_IN_TEXT = { gap: 1.2, badgesU: 2.6, badgeGap: 1, titleU: 9 } as const;
 
-/** The title's own shift from its side: calc(titleShift * ±8 * var(--cz-moment-u)). */
+/** The title's own shift from its side: calc(titleShift * ±8 * var(--gz-moment-u)). */
 export const CUT_IN_TITLE_SHIFT_U = 8;
 
 /** The 2D defaults: centre at 76% of the parent, hold 1.05 s, slide in 0.22 s, slide out 0.25 s. */

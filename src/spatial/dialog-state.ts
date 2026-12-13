@@ -2,24 +2,24 @@
 // Dialog): when one opens and when it closes, where the close control of a board goes, and what the sheet
 // keeps free at the edges of the frame and draws at its bottom edge. Pure state, as open-state.ts and
 // tooltip-state.ts: SpatialDialog and SpatialSheet read it, and the tests hold it against the 2D components
-// and the .cz-dialog and .cz-sheet rules.
+// and the .gz-dialog and .gz-sheet rules.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 import { LAYER_RULE } from "./layer-rule";
 
 /** The numbers the two boards keep of their own, which the floating layer's rule table does not hold. */
 export const BOARD = {
   /**
-   * .cz-dialog__close and .cz-sheet__close: position: absolute; top: 10px; right: 10px — from the edges of the
+   * .gz-dialog__close and .gz-sheet__close: position: absolute; top: 10px; right: 10px — from the edges of the
    * border box, where the content of the board starts inside its border and the rule's padding.
    */
   close: { top: 10, right: 10 },
-  /** .cz-button--icon.cz-button--sm, the close control: width var(--cz-size-touch), min-height var(--cz-size-touch). */
+  /** .gz-button--icon.gz-button--sm, the close control: width var(--gz-size-touch), min-height var(--gz-size-touch). */
   closeSide: 44,
-  /** .cz-button svg: width 1.15em, on the md size the button is set in. */
+  /** .gz-button svg: width 1.15em, on the md size the button is set in. */
   closeGlyphEm: 1.15,
 } as const;
 
-/** The bar the bottom sheet draws at its top edge (.cz-sheet--bottom::before): 56 by 8, pulled 10px up into the padding, on a 2px outline. */
+/** The bar the bottom sheet draws at its top edge (.gz-sheet--bottom::before): 56 by 8, pulled 10px up into the padding, on a 2px outline. */
 export const SHEET_GRABBER = { width: 56, height: 8, margin: -10, border: 2 } as const;
 
 export type DialogState = { open: boolean };
@@ -51,8 +51,8 @@ export function reduceSpatialDialog(state: DialogState, event: DialogEvent): Dia
 
 /**
  * How much of the frame the 2D sheet rule keeps free at every edge, in design px: 8px every way
- * (.cz-sheet--right: top 8px, right 8px, bottom 8px, and the same on the other sides), but the bottom sheet
- * stands flush with the bottom edge (.cz-sheet--bottom: bottom: 0). The names follow CSS: `bottom` is the gap
+ * (.gz-sheet--right: top 8px, right 8px, bottom 8px, and the same on the other sides), but the bottom sheet
+ * stands flush with the bottom edge (.gz-sheet--bottom: bottom: 0). The names follow CSS: `bottom` is the gap
  * at the bottom edge of the view.
  */
 export function sheetMargin(side: "top" | "right" | "bottom" | "left"): { top: number; right: number; bottom: number; left: number } {
@@ -75,7 +75,7 @@ export function boardCloseBox(roomWidth: number, padding: { top: number; left: n
 
 /**
  * Where the bottom sheet's grabber goes, in design px from the top-left corner of the room the rule keeps for
- * its content: `.cz-sheet--bottom::before` is the first row of the board, centred, pulled `SHEET_GRABBER.margin`
+ * its content: `.gz-sheet--bottom::before` is the first row of the board, centred, pulled `SHEET_GRABBER.margin`
  * up into the padding. It is drawn on the bottom sheet alone.
  */
 export function sheetGrabberBox(contentWidth: number): BoardBox {
@@ -84,7 +84,7 @@ export function sheetGrabberBox(contentWidth: number): BoardBox {
 
 /**
  * Where each row of a board's body begins, in design px from the top of the first one: the rows stacked in the
- * order given, the kit's grid gap between two neighbours (.cz-dialog and .cz-sheet: gap var(--cz-space-4)).
+ * order given, the kit's grid gap between two neighbours (.gz-dialog and .gz-sheet: gap var(--gz-space-4)).
  * A row of no height takes its gap still, as an empty grid row does.
  */
 export function boardRows(heights: number[], gap: number): number[] {
@@ -100,7 +100,7 @@ export function boardRows(heights: number[], gap: number): number[] {
 /**
  * Where the app's own rows begin under the board's, in design px from the top of the first of them: under the
  * last of the board's rows by the same grid gap that stands between two of them — the app's rows are the grid's
- * next items (.cz-dialog and .cz-sheet: display grid, gap var(--cz-space-4)). The bug this holds: they began
+ * next items (.gz-dialog and .gz-sheet: display grid, gap var(--gz-space-4)). The bug this holds: they began
  * flush under the description, the gap the rule keeps left out.
  */
 export function boardRowsEnd(heights: readonly number[], gap: number): number {

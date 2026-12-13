@@ -49,13 +49,13 @@ function StatusIndicator({
       data-selected={isSelected || undefined}
       role="status"
       aria-label={variant === "dot" && typeof text === "string" ? text : undefined}
-      className={cn("cz-status", `cz-status--${status}`, `cz-status--${variant}`, className)}
+      className={cn("gz-status", `gz-status--${status}`, `gz-status--${variant}`, className)}
       {...props}
     >
-      <span className="cz-status__lamp" aria-hidden>
-        {status === "pending" && <span className="cz-status__spin" />}
+      <span className="gz-status__lamp" aria-hidden>
+        {status === "pending" && <span className="gz-status__spin" />}
       </span>
-      {variant !== "dot" && <span className="cz-status__label">{text}</span>}
+      {variant !== "dot" && <span className="gz-status__label">{text}</span>}
     </span>
   );
 }

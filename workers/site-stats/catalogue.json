@@ -43,7 +43,7 @@
     },
     {
       "path": "/docs/spatial",
-      "title": "Cozy Spatial (3D / VR / AR)",
+      "title": "Goozz Spatial (3D / VR / AR)",
       "group": "Getting started"
     },
     {
@@ -122,8 +122,8 @@
       "group": "Components"
     },
     {
-      "path": "/docs/components/cozy-frame",
-      "title": "Cozy Frame",
+      "path": "/docs/components/goozz-frame",
+      "title": "Goozz Frame",
       "group": "Components"
     },
     {
@@ -592,8 +592,8 @@
       "group": "Components"
     },
     {
-      "path": "/docs/components/spatial-cozy-frame",
-      "title": "Spatial Cozy Frame",
+      "path": "/docs/components/spatial-goozz-frame",
+      "title": "Spatial Goozz Frame",
       "group": "Components"
     },
     {

@@ -1,9 +1,9 @@
-// The round, cozy tree of Cozy Spatial: a short trunk under a round crown in three greens of the palette. It takes its
+// The round, snug tree of Goozz Spatial: a short trunk under a round crown in three greens of the palette. It takes its
 // colours from treePaint and its materials from the kit, and it decides no colour or shape of its own. With sway 0 it
 // reads no clock and stands still; with sway it rocks as a function of time (t, else the nearest SpatialClock, else the
 // live clock), so a frame of a video draws the same tree. Not on the a11y mirror (decorative), plastic only.
 import * as React from "react";
-import { useCozySpatialColors } from "../theme";
+import { useGoozzSpatialColors } from "../theme";
 import { SpatialLitMaterial, SpatialUnlitMaterial } from "../materials";
 import { treePaint } from "../prop-look";
 import { useSpatialTime } from "../clock";
@@ -23,7 +23,7 @@ export type SpatialTreeProps = {
 };
 
 function SpatialTree({ t, position = [0, 0, 0], scale = 1, tone = 0, sway = 0, shadow = true }: SpatialTreeProps) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   const paint = React.useMemo(() => treePaint(colors, tone), [colors, tone]);
   const time = useSpatialTime(t, { active: sway > 0 });
   const rock = sway > 0 ? Math.sin(time * 1.3 + position[0] * 0.7) * sway : 0;

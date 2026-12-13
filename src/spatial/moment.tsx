@@ -6,10 +6,10 @@ import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useSpatialTime } from "./clock";
-import { prefersReducedMotion, type CozySpatialMaterial } from "./material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "./material";
 import { SPATIAL_LAYER_DISTANCE } from "./layer-rule";
 import { SpatialSessionContext } from "./layer";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 
 export type SpatialMomentOptions = {
   /** The clock time the moment starts at, in seconds. Default 0. */
@@ -54,7 +54,7 @@ export function useSpatialChangedAt(value: unknown, { t, frame, given, initial }
 }
 
 /**
- * The frame a moment's pieces are drawn in: the view's size in design px, one `u` (1% of its width, `--cz-moment-u`),
+ * The frame a moment's pieces are drawn in: the view's size in design px, one `u` (1% of its width, `--gz-moment-u`),
  * and `unit`, the metres one design px is at the layer's scale (a piece's paint takes it as its unit).
  */
 export type SpatialMomentFrame = { width: number; height: number; u: number; unit: number };
@@ -78,7 +78,7 @@ export type SpatialMomentLayerProps = {
   distance?: number;
   /** Multiplies the layer's size. Default 1. */
   scale?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
@@ -88,7 +88,7 @@ export type SpatialMomentLayerProps = {
  */
 function SpatialMomentLayer({ children, distance = SPATIAL_LAYER_DISTANCE, scale = 1, material }: SpatialMomentLayerProps) {
   const camera = useThree((state) => state.camera);
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const inSession = React.useContext(SpatialSessionContext);
   const root = React.useRef<THREE.Group>(null);
   const putDown = React.useRef<{ position: THREE.Vector3; quaternion: THREE.Quaternion } | null>(null);

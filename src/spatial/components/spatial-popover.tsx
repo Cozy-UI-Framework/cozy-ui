@@ -1,15 +1,15 @@
-// The kit's popover (.cz-popover in components.css, drawn in 2D by src/components/ui/popover.tsx on Radix): a
+// The kit's popover (.gz-popover in components.css, drawn in 2D by src/components/ui/popover.tsx on Radix): a
 // board of whatever the app puts on it, 300px wide, anchored under the control that opens it (Radix's side
-// bottom, align centre, sideOffset 8, an arrow 16 by 8 of --cz-outline pointing at it), that pops in (cz-pop)
-// and fades out (cz-fade-out), and closes when Escape is struck or something outside is pressed. The board —
+// bottom, align centre, sideOffset 8, an arrow 16 by 8 of --gz-outline pointing at it), that pops in (gz-pop)
+// and fades out (gz-fade-out), and closes when Escape is struck or something outside is pressed. The board —
 // its look, its place beside the trigger, how it comes in and goes out, its arrow, how it is dismissed and how
 // it is read — is SpatialLayer's, once, from the rule (LAYER_RULE.popover); this is the rest: when it opens
 // (popover-state.ts) and the control it hangs on, which goes on telling what it is doing through
 // SpatialTriggerContext without knowing what wraps it. The board shows all of what it holds: its rule scrolls
-// nothing (.cz-popover has no overflow of its own), so the board grows as tall as its content.
+// nothing (.gz-popover has no overflow of its own), so the board grows as tall as its content.
 import * as React from "react";
 import * as THREE from "three";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialTriggerContext, SpatialTriggerOpensContext, useSpatialTrigger } from "../input";
 import { mirrorLayerDom } from "../mirror-state";
 import { useOpenState } from "../use-open";
@@ -44,11 +44,11 @@ export type SpatialPopoverProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** The board's width, in design px. Default: the 300px of .cz-popover. */
+  /** The board's width, in design px. Default: the 300px of .gz-popover. */
   width?: number;
   /**
-   * The room the board keeps around what it holds at every edge, in design px. Default: the 16px of .cz-popover
-   * (var(--cz-space-4)). A board of the kit's own may keep another: .cz-dt__pop keeps --cz-space-2.
+   * The room the board keeps around what it holds at every edge, in design px. Default: the 16px of .gz-popover
+   * (var(--gz-space-4)). A board of the kit's own may keep another: .gz-dt__pop keeps --gz-space-2.
    */
   padding?: Partial<LayerMargin>;
   /** The side of the trigger the board stands on. The 2D default: "bottom". */
@@ -56,13 +56,13 @@ export type SpatialPopoverProps = {
   /** How the board lines up with the trigger. The 2D default: "center", as PopoverContent writes it. */
   align?: SpatialLayerAlign;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /**
- * 3D Cozy popover, the .cz-popover of the kit with real depth: a framed board of whatever the app puts on it,
- * 300px wide, that pops in under the control that opens it (cz-pop), with an arrow to it, and fades out
- * (cz-fade-out) when it closes. Press the trigger again, strike Escape, or press anywhere outside it: it
+ * 3D popover, the .gz-popover of the kit with real depth: a framed board of whatever the app puts on it,
+ * 300px wide, that pops in under the control that opens it (gz-pop), with an arrow to it, and fades out
+ * (gz-fade-out) when it closes. Press the trigger again, strike Escape, or press anywhere outside it: it
  * closes, as the 2D one does.
  */
 function SpatialPopover({

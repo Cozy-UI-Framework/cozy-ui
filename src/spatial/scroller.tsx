@@ -29,7 +29,7 @@ import {
 } from "./scroll-state";
 import { useSpatialValue } from "./state";
 import { SpatialSurface, SpatialSurfaceFrameContext, type SpatialBox, type SpatialSurfaceFrame, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "./surface";
-import { useCozySpatialTheme, type CozySpatialMaterial } from "./theme";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "./theme";
 import type { LayerMargin } from "./layer-layout";
 
 export type SpatialScrollerProps = {
@@ -46,9 +46,9 @@ export type SpatialScrollerProps = {
   axis?: SpatialScrollAxis;
   /** Room kept around the content inside the window, in design px, as the padding of a 2D scroller. The content starts inside it. */
   padding?: Partial<LayerMargin>;
-  /** "auto" draws a scrollbar when the content does not fit (default); "none" never does, as .cz-tabs__list hides its scrollbar. */
+  /** "auto" draws a scrollbar when the content does not fit (default); "none" never does, as .gz-tabs__list hides its scrollbar. */
   scrollbar?: "auto" | "none";
-  /** Whether the content moves at all. Off for a window that only cuts what it shows (.cz-popover shows all of what it holds). Default true. */
+  /** Whether the content moves at all. Off for a window that only cuts what it shows (.gz-popover shows all of what it holds). Default true. */
   scrollable?: boolean;
   scroll?: number;
   defaultScroll?: number;
@@ -58,13 +58,13 @@ export type SpatialScrollerProps = {
   /** How far the content goes from its top-left corner, in design px — what the frame laid out and what a list in it says it is — once that is known and whenever it changes. */
   onMeasure?: (content: { width: number; height: number }) => void;
   /** Override surface material ("plastic" | "glass") for the scrollbar. Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** The group of the window: what a layer anchors to and measures. */
   ref?: React.Ref<THREE.Group>;
   children: React.ReactNode;
 };
 
-/** How wide the scrollbar is, in design px: .cz-slider__track stood on end. */
+/** How wide the scrollbar is, in design px: .gz-slider__track stood on end. */
 const BAR_TRACK = SPATIAL_SCROLLBAR_PX;
 
 /**
@@ -363,7 +363,7 @@ function SpatialScroller({
   ref,
   children,
 }: SpatialScrollerProps) {
-  const { tokens, colors, px } = useCozySpatialTheme(material);
+  const { tokens, colors, px } = useGoozzSpatialTheme(material);
   const unit = px(1);
   const around = React.useContext(SpatialSurfaceFrameContext);
   const spatial = useOptionalSpatialContext();
@@ -865,7 +865,7 @@ function SpatialScroller({
       </group>
       {bar && (
         <group ref={barRef}>
-          {/* .cz-slider__track, stood on end along the edge the content moves towards */}
+          {/* .gz-slider__track, stood on end along the edge the content moves towards */}
           <SpatialSurface
             size={alongX ? [along * unit, across] : [across, along * unit]}
             tone="sunken"
@@ -879,7 +879,7 @@ function SpatialScroller({
             hitPadding={0}
             handlers={barHandlers}
           />
-          {/* .cz-slider__range: a run of it as long as the window's share of the content */}
+          {/* .gz-slider__range: a run of it as long as the window's share of the content */}
           <group ref={thumbRef} position={[0, 0, unit]}>
             <SpatialSurface
               size={alongX ? [bar.length * unit, across - 2 * thickM] : [across - 2 * thickM, bar.length * unit]}

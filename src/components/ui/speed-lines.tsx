@@ -18,7 +18,7 @@ export type SpeedLinesProps = Omit<React.ComponentProps<"svg">, "color"> & {
 
 /**
  * Action lines for a moment. Fills the nearest positioned ancestor. Radial lines fan out from the centre; streaks run
- * across. The same time always draws the same lines inside a CozyFrame. Under reduced motion they hold still.
+ * across. The same time always draws the same lines inside a GoozzFrame. Under reduced motion they hold still.
  */
 export function SpeedLines({ kind = "radial", count, speed, color, at, className, style, ...props }: SpeedLinesProps) {
   const m = useMoment({ at, rest: 0.5 });
@@ -29,7 +29,7 @@ export function SpeedLines({ kind = "radial", count, speed, color, at, className
       preserveAspectRatio="none"
       aria-hidden="true"
       data-slot="speed-lines"
-      className={cn("cz-speed-lines", className)}
+      className={cn("gz-speed-lines", className)}
       style={color ? { color, ...style } : style}
       {...props}
     >

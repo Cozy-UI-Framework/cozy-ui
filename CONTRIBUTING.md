@@ -1,10 +1,10 @@
-# Contributing to Cozy UI
+# Contributing to Goozz UI
 
 Thanks for helping! Bug reports, component ideas and pull requests are all welcome.
 
 ## Issues
 
-Use the templates when you [open an issue](https://github.com/Cozy-UI-Framework/cozy-ui/issues/new/choose):
+Use the templates when you [open an issue](https://github.com/goozz-ui/goozz-ui/issues/new/choose):
 
 - **Bug report**: the component, what happened vs what you expected, steps to reproduce (a CodeSandbox or StackBlitz link helps a lot), your browser, framework and versions.
 - **Feature or component request**: the problem it solves, a proposed API, and alternatives you considered.
@@ -12,7 +12,7 @@ Use the templates when you [open an issue](https://github.com/Cozy-UI-Framework/
 ## Pull requests
 
 1. Fork, then branch from `main`.
-2. `pnpm install`, then `pnpm dev` for the docs at http://localhost:5173/cozy-ui/.
+2. `pnpm install`, then `pnpm dev` for the docs at http://localhost:5173/goozz-ui/.
 3. Follow the [component rules](#adding-a-component) below.
 4. Before pushing: `pnpm build && pnpm contrast && pnpm test`.
 5. Open the PR and fill in the template. A check reads it:
@@ -42,49 +42,49 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 | Path | What |
 |---|---|
 | `src/tokens/tokens.json` | Source of truth: base tokens and the five palettes. |
-| `src/styles/components.css` | Component skins and motion as plain classes (`cz-button`, `cz-card`, …). |
-| `public/r/cozy.css` | Generated: tokens + skins in one file, what users install. |
+| `src/styles/components.css` | Component skins and motion as plain classes (`gz-button`, `gz-card`, …). |
+| `public/r/goozz.css` | Generated: tokens + skins in one file, what users install. |
 | `src/components/ui/` | The components (shadcn APIs). |
 | `src/docs/` | The documentation site. |
 | `registry.json` → `public/r/*.json` | shadcn registry, built by `shadcn build`. |
 | `scripts/` | Tokens, contrast check, prerender (SEO), logo and social card, `xr-check.mjs` (`pnpm xr`). |
-| `packages/cozy-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
+| `packages/goozz-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
 
-**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@0xtrou/cozy-ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
+**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@0xtrou/goozz-ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
 
 ## Develop
 
 ```bash
 pnpm install
-pnpm dev        # docs at http://localhost:5173/cozy-ui/
+pnpm dev        # docs at http://localhost:5173/goozz-ui/
 pnpm build      # tokens, registry, type check, static site with prerendered pages in dist/
 pnpm contrast   # WCAG AA check for every palette
 pnpm test       # unit tests (dependency-free: no node_modules needed) and the PR template checks
 pnpm spatial:collect  # after a change under src/spatial: the index, the registry and the READMEs
-pnpm build:package  # the npm package in packages/cozy-ui/dist
+pnpm build:package  # the npm package in packages/goozz-ui/dist
 pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs page (see PLAYBOOK section 16)
 ```
 
-Releases are cut from a maintainer machine or container, not CI: bump `packages/cozy-ui/package.json` (and `packages/cozy-ui-mcp` if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
+Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-mcp` if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 
-The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/Cozy-UI-Framework/cozy-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://cozy-ui-framework.github.io/cozy-ui/ and proxied at https://framework.solo.engineer/cozy-ui/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
+The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://framework.solo.engineer/goozz-ui/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
 
 ## Adding a component
 
 1. Write it on a Radix primitive in `src/components/ui/`, following shadcn's API.
-2. Style it as a `cz-<name>` block in `src/styles/components.css`, using only `--cz-*` variables. Raised blocks use `background: var(--cz-shadow-plastic), <face>` and the `rim, bevel, wall, outline, contact` shadow stack; wells use `--cz-shadow-well`. Animate `translate`, `scale` and `rotate`, not `transform`.
+2. Style it as a `gz-<name>` block in `src/styles/components.css`, using only `--gz-*` variables. Raised blocks use `background: var(--gz-shadow-plastic), <face>` and the `rim, bevel, wall, outline, contact` shadow stack; wells use `--gz-shadow-well`. Animate `translate`, `scale` and `rotate`, not `transform`.
 3. Add it to `registry.json`, and to `src/docs/content.ts` with examples in `src/docs/examples/`.
 4. `pnpm build && pnpm contrast`, then check it at 390 px.
 
-## Adding a Cozy Spatial component
+## Adding a Goozz Spatial component
 
-A Cozy Spatial component (`SpatialButton`, `SpatialProgress`, `SpatialTooltip`, …) is the 2D one drawn in depth, for
+A Goozz Spatial component (`SpatialButton`, `SpatialProgress`, `SpatialTooltip`, …) is the 2D one drawn in depth, for
 3D, VR and AR scenes. The full recipe, with the parts to assemble from and the samples to copy, is
 [`src/spatial/PLAYBOOK.md`](src/spatial/PLAYBOOK.md). What it comes down to:
 
-1. The 2D rule is the source. Every number, colour, shadow and duration comes from `.cz-<name>` in `src/styles/components.css`
+1. The 2D rule is the source. Every number, colour, shadow and duration comes from `.gz-<name>` in `src/styles/components.css`
    and `glass.css` and `paper.css`, through `src/tokens/tokens.json`: read it in a test with `tests/kit-css.mjs`, and at run time
-   through `cssColor`, `cssShadows`, `cssGradient` and `paintGradient` with the `read` of `useCozySpatialTheme`. Nothing
+   through `cssColor`, `cssShadows`, `cssGradient` and `paintGradient` with the `read` of `useGoozzSpatialTheme`. Nothing
    is designed in 3D and nothing is retyped by hand.
 2. A component assembles `SpatialSurface`, `SpatialText`, the layout functions and the parts of the foundation, and
    decides no look of its own: no colour literal, no gradient, no canvas, no three.js material of its own

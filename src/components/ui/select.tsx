@@ -14,7 +14,7 @@ function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) 
 }
 function SelectTrigger({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   return (
-    <SelectPrimitive.Trigger data-slot="select-trigger" className={cn("cz-select", className)} {...props}>
+    <SelectPrimitive.Trigger data-slot="select-trigger" className={cn("gz-select", className)} {...props}>
       {children}
       <SelectPrimitive.Icon asChild>
         <ChevronGlyph />
@@ -29,7 +29,7 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
         data-slot="select-content"
         position={position}
         sideOffset={sideOffset}
-        className={cn("cz-menu", position === "popper" && "cz-menu--select", className)}
+        className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
         {...props}
       >
         <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
@@ -38,12 +38,12 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
   );
 }
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
-  return <SelectPrimitive.Label data-slot="select-label" className={cn("cz-menu__label", className)} {...props} />;
+  return <SelectPrimitive.Label data-slot="select-label" className={cn("gz-menu__label", className)} {...props} />;
 }
 function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
   return (
-    <SelectPrimitive.Item data-slot="select-item" className={cn("cz-menu__item", className)} {...props}>
-      <span className="cz-menu__indicator">
+    <SelectPrimitive.Item data-slot="select-item" className={cn("gz-menu__item", className)} {...props}>
+      <span className="gz-menu__indicator">
         <SelectPrimitive.ItemIndicator>
           <CheckGlyph />
         </SelectPrimitive.ItemIndicator>
@@ -53,7 +53,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
   );
 }
 function SelectSeparator({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
-  return <SelectPrimitive.Separator data-slot="select-separator" className={cn("cz-menu__separator", className)} {...props} />;
+  return <SelectPrimitive.Separator data-slot="select-separator" className={cn("gz-menu__separator", className)} {...props} />;
 }
 
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue };

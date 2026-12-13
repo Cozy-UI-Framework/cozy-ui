@@ -1,27 +1,27 @@
 // The arithmetic of the kit's select (src/components/ui/select.tsx, on Radix): when its board opens and closes,
 // the lengths of its trigger that are numbers of the rule, not of a token, and the value its options make. Pure
 // state, as menu-state.ts: SpatialSelect reads it, and the tests hold it against the 2D component and the rule.
-// The board itself is the dropdown menu's (the 2D select content is .cz-menu--select, and .cz-menu--select is
-// .cz-menu), so the board's lengths, its typeahead and the matching of a query are menu-state.ts's, and the rows
+// The board itself is the dropdown menu's (the 2D select content is .gz-menu--select, and .gz-menu--select is
+// .gz-menu), so the board's lengths, its typeahead and the matching of a query are menu-state.ts's, and the rows
 // are the row parts the menu package exports.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 
-/** The lengths of .cz-select and its list that are numbers of the rule, not of a token. */
+/** The lengths of .gz-select and its list that are numbers of the rule, not of a token. */
 export const SELECT = {
-  /** .cz-select svg: 18px square — the kit's chevron, turned while the board is open. */
+  /** .gz-select svg: 18px square — the kit's chevron, turned while the board is open. */
   chevronSize: 18,
-  /** .cz-select svg: rotate 90deg at rest (the glyph points right, the rule turns it down), -90deg when open. */
+  /** .gz-select svg: rotate 90deg at rest (the glyph points right, the rule turns it down), -90deg when open. */
   chevronRestDeg: 90,
   chevronOpenDeg: -90,
-  /** .cz-select box-shadow: 0 4px 0 var(--cz-surface-wall) — how far the raised block stands off the surface. */
+  /** .gz-select box-shadow: 0 4px 0 var(--gz-surface-wall) — how far the raised block stands off the surface. */
   restDrop: 4,
-  /** .cz-select:hover: translate 0 -1px — the hover lifts the block 1px more. */
+  /** .gz-select:hover: translate 0 -1px — the hover lifts the block 1px more. */
   hoverRise: 1,
-  /** .cz-select[data-state="open"]: translate 0 3px on a wall of 1px (box-shadow 0 1px 0 var(--cz-surface-wall)) — the open block is pressed in. */
+  /** .gz-select[data-state="open"]: translate 0 3px on a wall of 1px (box-shadow 0 1px 0 var(--gz-surface-wall)) — the open block is pressed in. */
   openDrop: 1,
-  /** .cz-select:disabled: opacity 0.55 (state.ts DISABLED.control, the share every disabled control keeps). */
+  /** .gz-select:disabled: opacity 0.55 (state.ts DISABLED.control, the share every disabled control keeps). */
   disabledOpacity: 0.55,
-  /** .cz-menu--select: min-width max(var(--radix-select-trigger-width), 180px) — the board is never narrower than 180px. */
+  /** .gz-menu--select: min-width max(var(--radix-select-trigger-width), 180px) — the board is never narrower than 180px. */
   listMinWidth: 180,
 } as const;
 
@@ -71,9 +71,9 @@ export function selectToggledValue(current: readonly string[], picked: string, m
 export type SelectOptionRow = { value: string; label: string };
 
 /**
- * What the trigger says while the board is closed (.cz-select > span): the label of the chosen option — the
+ * What the trigger says while the board is closed (.gz-select > span): the label of the chosen option — the
  * labels joined with ", " of a multiple one's set, in the order they were marked — or the placeholder while
- * nothing is chosen (.cz-select[data-placeholder]). An option whose label is gone leaves the placeholder.
+ * nothing is chosen (.gz-select[data-placeholder]). An option whose label is gone leaves the placeholder.
  */
 export function selectValueLabel(rows: readonly SelectOptionRow[], value: string | readonly string[] | undefined, placeholder?: string): string {
   if (value === undefined) return placeholder ?? "";

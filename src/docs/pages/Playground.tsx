@@ -37,7 +37,7 @@ export function Playground() {
         <Badge variant="outline">2D Games · 3D / VR / AR Spatial · Fullscreen ready</Badge>
       </div>
       <p className="doc-lead">
-        Play and inspect every Cozy UI game demo, 3D / VR / AR spatial scene and interactive screen block in one place.
+        Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene and interactive screen block in one place.
         Every preview includes live source code, Replay and a Fullscreen toggle.
       </p>
 
@@ -47,30 +47,30 @@ export function Playground() {
           <Link
             key={d.slug}
             to={`/demos/${d.slug}`}
-            className="cz-card cz-card--interactive no-underline"
-            style={{ color: "inherit", textDecoration: "none", gap: "var(--cz-space-2)", padding: "var(--cz-space-4)" }}
+            className="gz-card gz-card--interactive no-underline"
+            style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
           >
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-base text-[var(--cz-text)]">{d.title}</strong>
+              <strong className="text-base text-[var(--gz-text)]">{d.title}</strong>
               <Badge variant="default">3D / XR</Badge>
             </div>
-            <p className="m-0 text-sm leading-relaxed text-[var(--cz-text-muted)]">{d.description}</p>
-            <span className="mt-1 text-sm font-semibold text-[var(--cz-text)]">Launch playground →</span>
+            <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">{d.description}</p>
+            <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Launch playground →</span>
           </Link>
         ))}
         <Link
           to="/docs/spatial"
-          className="cz-card cz-card--interactive no-underline"
-          style={{ color: "inherit", textDecoration: "none", gap: "var(--cz-space-2)", padding: "var(--cz-space-4)" }}
+          className="gz-card gz-card--interactive no-underline"
+          style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
         >
           <div className="flex items-center justify-between gap-2">
-            <strong className="text-base text-[var(--cz-text)]">Cozy Spatial Docs</strong>
+            <strong className="text-base text-[var(--gz-text)]">Goozz Spatial Docs</strong>
             <Badge variant="outline">Guide</Badge>
           </div>
-          <p className="m-0 text-sm leading-relaxed text-[var(--cz-text-muted)]">
+          <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">
             Overview of SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge and the Spatial choice controls with Desktop 3D, VR ray and AR placement APIs.
           </p>
-          <span className="mt-1 text-sm font-semibold text-[var(--cz-text)]">Explore Spatial →</span>
+          <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Explore Spatial →</span>
         </Link>
       </div>
 
@@ -80,15 +80,15 @@ export function Playground() {
           <Link
             key={d.slug}
             to={`/demos/${d.slug}`}
-            className="cz-card cz-card--interactive no-underline"
-            style={{ color: "inherit", textDecoration: "none", gap: "var(--cz-space-2)", padding: "var(--cz-space-4)" }}
+            className="gz-card gz-card--interactive no-underline"
+            style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
           >
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-base text-[var(--cz-text)]">{d.title}</strong>
+              <strong className="text-base text-[var(--gz-text)]">{d.title}</strong>
               <Badge variant="success">Game</Badge>
             </div>
-            <p className="m-0 text-sm leading-relaxed text-[var(--cz-text-muted)]">{d.description}</p>
-            <span className="mt-1 text-sm font-semibold text-[var(--cz-text)]">Play →</span>
+            <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">{d.description}</p>
+            <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Play →</span>
           </Link>
         ))}
       </div>
@@ -99,15 +99,15 @@ export function Playground() {
           <Link
             key={b.slug}
             to={`/blocks/${b.slug}`}
-            className="cz-card cz-card--interactive no-underline"
-            style={{ color: "inherit", textDecoration: "none", gap: "var(--cz-space-2)", padding: "var(--cz-space-4)" }}
+            className="gz-card gz-card--interactive no-underline"
+            style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
           >
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-base text-[var(--cz-text)]">{b.title}</strong>
+              <strong className="text-base text-[var(--gz-text)]">{b.title}</strong>
               <Badge variant="outline">Screen</Badge>
             </div>
-            <p className="m-0 text-sm leading-relaxed text-[var(--cz-text-muted)]">{b.description}</p>
-            <span className="mt-1 text-sm font-semibold text-[var(--cz-text)]">Open screen →</span>
+            <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">{b.description}</p>
+            <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Open screen →</span>
           </Link>
         ))}
       </div>
@@ -118,15 +118,15 @@ export function Playground() {
           <Link
             key={item.to}
             to={item.to}
-            className="cz-card cz-card--interactive no-underline"
-            style={{ color: "inherit", textDecoration: "none", gap: "var(--cz-space-2)", padding: "var(--cz-space-4)" }}
+            className="gz-card gz-card--interactive no-underline"
+            style={{ color: "inherit", textDecoration: "none", gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}
           >
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-base text-[var(--cz-text)]">{item.title}</strong>
+              <strong className="text-base text-[var(--gz-text)]">{item.title}</strong>
               <Badge variant="outline">{item.tag}</Badge>
             </div>
-            <p className="m-0 text-sm leading-relaxed text-[var(--cz-text-muted)]">{item.description}</p>
-            <span className="mt-1 text-sm font-semibold text-[var(--cz-text)]">Try it →</span>
+            <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">{item.description}</p>
+            <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Try it →</span>
           </Link>
         ))}
       </div>

@@ -20,7 +20,7 @@ export default function Demo() {
   return (
     <div className="grid w-full gap-3">
       <div><Button onClick={() => setOpen(true)}>Open the festival chest</Button></div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Opens a chest and pops the rewards in one by one."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Opens a chest and pops the rewards in one by one."}</p>
       <RewardReveal
         open={open}
         onOpenChange={setOpen}

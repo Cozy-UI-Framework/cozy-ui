@@ -1,14 +1,14 @@
-// The scoreboard of a game moment (.cz-scoreboard in components.css, drawn in 2D by src/components/ui/scoreboard.tsx):
+// The scoreboard of a game moment (.gz-scoreboard in components.css, drawn in 2D by src/components/ui/scoreboard.tsx):
 // a compact score card, two names and two scores, the scores bumping when they change. The card is a raised card
 // face; its texts are SpatialText laid out inside it in design px, left to right, the scores centred in their block as
 // the 2D block centres them. Each score's bump is bumpScale of its own changedAt. A world piece: position, box, rotation.
 import { bumpScale } from "../moment-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialChangedAt, useSpatialMoment } from "../moment";
 import { useSpatialNote } from "../input";
 import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { SCOREBOARD, SCOREBOARD_TONE, scoreWidth } from "../scoreboard-state";
 
 export type ScoreboardSide = {
@@ -36,14 +36,14 @@ export type SpatialScoreboardProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   id?: string;
 };
 
 function SpatialScoreboard({ home, away, separator = "–", live = false, box, lift = 0, position = [0, 0, 0], rotation, scale, material, id }: SpatialScoreboardProps) {
   const moment = useSpatialMoment();
   const { t, frame, reduced } = moment;
-  const { tokens, px } = useCozySpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const homeChangedAt = useSpatialChangedAt(home.score, { t, frame, given: home.changedAt });
   const awayChangedAt = useSpatialChangedAt(away.score, { t, frame, given: away.changedAt });

@@ -1,4 +1,4 @@
-// The Paper painter ships as its own package entry (@0xtrou/cozy-ui/paper), and stays out of the 2D root and of
+// The Paper painter ships as its own package entry (@0xtrou/goozz-ui/paper), and stays out of the 2D root and of
 // three.js. Checked on the source text, so this test imports nothing and runs without node_modules.
 // Run: pnpm test
 import { test } from "node:test";
@@ -10,7 +10,7 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 const paperFiles = readdirSync(new URL("src/paper/", root)).filter((f) => /\.tsx?$/.test(f));
 
 test("the package exports ./paper before the ./* component pattern", () => {
-  const pkg = JSON.parse(read("packages/cozy-ui/package.json"));
+  const pkg = JSON.parse(read("packages/goozz-ui/package.json"));
   const keys = Object.keys(pkg.exports);
   assert.ok(keys.includes("./paper"), "missing ./paper export");
   assert.ok(keys.indexOf("./paper") < keys.indexOf("./*"), "./paper must come before ./*");

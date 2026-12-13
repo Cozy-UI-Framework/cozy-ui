@@ -1,4 +1,4 @@
-// The floating layer of Cozy Spatial: when it is on stage, where it goes, how it moves, and the numbers of its
+// The floating layer of Goozz Spatial: when it is on stage, where it goes, how it moves, and the numbers of its
 // boards, held against components.css, glass.css and the 2D components the layer mirrors.
 // Run: pnpm test
 import { test } from "node:test";
@@ -217,16 +217,16 @@ test("the pointer reaches the layer drawn last first, whatever stands nearest al
 
 test("a layer of the view stands in the middle, or along an edge, inside the margins its rule leaves", () => {
   const margin = { top: 24, right: 16, bottom: 24, left: 16 };
-  // .cz-dialog: width calc(100% - 32px), max-width 440px, max-height calc(100dvh - 48px)
+  // .gz-dialog: width calc(100% - 32px), max-width 440px, max-height calc(100dvh - 48px)
   const wide = { x: 0, y: 0, width: 1200, height: 900 };
   assert.deepEqual(placeSpatialLayerInView({ width: 440, height: 300 }, wide, { view: "center", margin }), { x: 380, y: 300, width: 440, height: 300 });
   const narrow = { x: 0, y: 0, width: 300, height: 100 };
   assert.deepEqual(placeSpatialLayerInView({ width: 440, height: 300 }, narrow, { view: "center", margin }), { x: 16, y: 24, width: 268, height: 52 }, "cut down to the room");
-  // .cz-sheet--right: top 8px, right 8px, bottom 8px, width min(400px, calc(100vw - 16px))
+  // .gz-sheet--right: top 8px, right 8px, bottom 8px, width min(400px, calc(100vw - 16px))
   const edge = { top: 8, right: 8, bottom: 8, left: 8 };
   assert.deepEqual(placeSpatialLayerInView({ width: 400, height: 0 }, wide, { view: "right", margin: edge, stretch: true }), { x: 792, y: 8, width: 400, height: 884 });
   assert.deepEqual(placeSpatialLayerInView({ width: 400, height: 0 }, narrow, { view: "left", margin: edge, stretch: true }), { x: 8, y: 8, width: 284, height: 84 });
-  // A toast keeps its own size: at the bottom, toward the right (.cz-toast: width min(360px, calc(100vw - 32px))).
+  // A toast keeps its own size: at the bottom, toward the right (.gz-toast: width min(360px, calc(100vw - 32px))).
   const toast = { top: 16, right: 16, bottom: 16, left: 16 };
   assert.deepEqual(placeSpatialLayerInView({ width: 360, height: 60 }, wide, { view: "bottom", margin: toast, align: "end" }), { x: 824, y: 16, width: 360, height: 60 });
   assert.deepEqual(placeSpatialLayerInView({ width: 360, height: 60 }, wide, { view: "top", margin: toast, align: "start" }), { x: 16, y: 824, width: 360, height: 60 });
@@ -234,7 +234,7 @@ test("a layer of the view stands in the middle, or along an edge, inside the mar
 
 /* ------------------------------------------------------------------ how it moves */
 
-const CSS_NAME = { jelly: "cz-jelly", squish: "cz-squish", stamp: "cz-stamp", shake: "cz-shake", pop: "cz-pop", "bounce-in": "cz-bounce-in", "drop-out": "cz-drop-out", "fade-in": "cz-fade-in", "fade-out": "cz-fade-out", swing: "cz-swing" };
+const CSS_NAME = { jelly: "gz-jelly", squish: "gz-squish", stamp: "gz-stamp", shake: "gz-shake", pop: "gz-pop", "bounce-in": "gz-bounce-in", "drop-out": "gz-drop-out", "fade-in": "gz-fade-in", "fade-out": "gz-fade-out", swing: "gz-swing" };
 
 test("every animation of a layer is the keyframes components.css defines, stop for stop", () => {
   for (const [name, cssName] of Object.entries(CSS_NAME)) {
@@ -248,14 +248,14 @@ test("each animation takes the duration and the easing of the rule that first pl
     const { durationMs, ease } = resolveSpatialKeyframes(name);
     return `${durationMs}:${ease.join(",")}`;
   };
-  assert.equal(timingOf("pop"), `${m.base}:${m.easeOut.join(",")}`, ".cz-popover, .cz-menu");
-  assert.equal(timingOf("bounce-in"), `${m.slow}:${m.easeOut.join(",")}`, ".cz-dialog");
-  assert.equal(timingOf("drop-out"), `${m.base}:${SPATIAL_EASE_IN.join(",")}`, ".cz-dialog[data-state=\"closed\"]");
-  // .cz-overlay says ease-out, the keyword: cubic-bezier(0, 0, 0.58, 1), which is not the kit's --cz-motion-ease-out.
-  assert.equal(timingOf("fade-in"), `${m.base}:${SPATIAL_EASINGS["ease-out"].join(",")}`, ".cz-overlay");
+  assert.equal(timingOf("pop"), `${m.base}:${m.easeOut.join(",")}`, ".gz-popover, .gz-menu");
+  assert.equal(timingOf("bounce-in"), `${m.slow}:${m.easeOut.join(",")}`, ".gz-dialog");
+  assert.equal(timingOf("drop-out"), `${m.base}:${SPATIAL_EASE_IN.join(",")}`, ".gz-dialog[data-state=\"closed\"]");
+  // .gz-overlay says ease-out, the keyword: cubic-bezier(0, 0, 0.58, 1), which is not the kit's --gz-motion-ease-out.
+  assert.equal(timingOf("fade-in"), `${m.base}:${SPATIAL_EASINGS["ease-out"].join(",")}`, ".gz-overlay");
   assert.notDeepEqual(SPATIAL_EASINGS["ease-out"], m.easeOut);
-  assert.equal(timingOf("fade-out"), `${m.fast}:${SPATIAL_EASE_IN.join(",")}`, ".cz-popover[data-state=\"closed\"]");
-  assert.equal(timingOf("swing"), `${m.slow}:${m.easeOut.join(",")}`, ".cz-tooltip");
+  assert.equal(timingOf("fade-out"), `${m.fast}:${SPATIAL_EASE_IN.join(",")}`, ".gz-popover[data-state=\"closed\"]");
+  assert.equal(timingOf("swing"), `${m.slow}:${m.easeOut.join(",")}`, ".gz-tooltip");
   // The CSS keyword ease-in, which the kit's close animations are timed with, is cubic-bezier(0.42, 0, 1, 1).
   assert.deepEqual(SPATIAL_EASE_IN, [0.42, 0, 1, 1]);
 });
@@ -263,18 +263,18 @@ test("each animation takes the duration and the easing of the rule that first pl
 test("a layer comes in and goes out as its 2D rule plays it", () => {
   const m = tokens.motion;
   const popover = resolveSpatialLayerMotion("popover");
-  assert.equal(named(popover.enter), `${keyframes("cz-pop").length} keys, ${m.base}ms, ${m.easeOut.join(",")}`);
-  assert.equal(named(popover.exit), `${keyframes("cz-fade-out").length} keys, ${m.fast}ms, ${SPATIAL_EASE_IN.join(",")}`);
+  assert.equal(named(popover.enter), `${keyframes("gz-pop").length} keys, ${m.base}ms, ${m.easeOut.join(",")}`);
+  assert.equal(named(popover.exit), `${keyframes("gz-fade-out").length} keys, ${m.fast}ms, ${SPATIAL_EASE_IN.join(",")}`);
   const dialog = resolveSpatialLayerMotion("dialog");
-  assert.equal(named(dialog.enter), `${keyframes("cz-bounce-in").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
-  assert.equal(named(dialog.exit), `${keyframes("cz-drop-out").length} keys, ${m.base}ms, ${SPATIAL_EASE_IN.join(",")}`);
+  assert.equal(named(dialog.enter), `${keyframes("gz-bounce-in").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
+  assert.equal(named(dialog.exit), `${keyframes("gz-drop-out").length} keys, ${m.base}ms, ${SPATIAL_EASE_IN.join(",")}`);
   const tooltip = resolveSpatialLayerMotion("tooltip");
-  assert.equal(named(tooltip.enter), `${keyframes("cz-swing").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
+  assert.equal(named(tooltip.enter), `${keyframes("gz-swing").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
   const overlay = resolveSpatialLayerMotion("overlay");
-  assert.equal(named(overlay.enter), `${keyframes("cz-fade-in").length} keys, ${m.base}ms, ${SPATIAL_EASINGS["ease-out"].join(",")}`);
-  assert.equal(named(overlay.exit), `${keyframes("cz-fade-out").length} keys, ${m.base}ms, ${SPATIAL_EASE_IN.join(",")}`, "the overlay closes on --cz-motion-base, a popover on --cz-motion-fast");
-  // A toast comes in on cz-pop at the slow duration.
-  assert.equal(named(resolveSpatialLayerMotion("toast").enter), `${keyframes("cz-pop").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
+  assert.equal(named(overlay.enter), `${keyframes("gz-fade-in").length} keys, ${m.base}ms, ${SPATIAL_EASINGS["ease-out"].join(",")}`);
+  assert.equal(named(overlay.exit), `${keyframes("gz-fade-out").length} keys, ${m.base}ms, ${SPATIAL_EASE_IN.join(",")}`, "the overlay closes on --gz-motion-base, a popover on --gz-motion-fast");
+  // A toast comes in on gz-pop at the slow duration.
+  assert.equal(named(resolveSpatialLayerMotion("toast").enter), `${keyframes("gz-pop").length} keys, ${m.slow}ms, ${m.easeOut.join(",")}`);
   // Every closing rule plays its animation forwards, and no opening rule does: a layer keeps what its exit ends
   // on until it is gone.
   for (const kind of ["popover", "menu", "tooltip", "dialog", "overlay", "toast", "sheet-top", "sheet-right", "sheet-bottom", "sheet-left"]) {
@@ -282,20 +282,20 @@ test("a layer comes in and goes out as its 2D rule plays it", () => {
     assert.equal(exit.fill, "forwards", `${kind} closes forwards`);
     assert.equal(enter.fill, undefined, `${kind} opens without a fill`);
   }
-  declares(css, '.cz-popover[data-state="closed"], .cz-menu[data-state="closed"]', "animation: cz-fade-out var(--cz-motion-fast) ease-in forwards;");
-  declares(css, ".cz-dialog[data-state=\"closed\"]", "animation: cz-drop-out var(--cz-motion-base) ease-in forwards;");
+  declares(css, '.gz-popover[data-state="closed"], .gz-menu[data-state="closed"]', "animation: gz-fade-out var(--gz-motion-fast) ease-in forwards;");
+  declares(css, ".gz-dialog[data-state=\"closed\"]", "animation: gz-drop-out var(--gz-motion-base) ease-in forwards;");
 });
 
 test("a sheet slides in from its own edge, 110% of its own size, and out the same way", () => {
   const m = tokens.motion;
   const size = { width: 400, height: 300 };
   const right = resolveSpatialLayerMotion("sheet-right", tokens, size);
-  assert.deepEqual(right.enter.keys.map(whole), [{ ...SPATIAL_REST, at: 0, x: 440 }, { ...SPATIAL_REST, at: 1 }], "cz-slide-r: from translate 110% 0");
-  assert.deepEqual(right.exit.keys.map(whole), [{ ...SPATIAL_REST, at: 0 }, { ...SPATIAL_REST, at: 1, x: 440 }], "cz-slide-r-out: to translate 110% 0");
+  assert.deepEqual(right.enter.keys.map(whole), [{ ...SPATIAL_REST, at: 0, x: 440 }, { ...SPATIAL_REST, at: 1 }], "gz-slide-r: from translate 110% 0");
+  assert.deepEqual(right.exit.keys.map(whole), [{ ...SPATIAL_REST, at: 0 }, { ...SPATIAL_REST, at: 1, x: 440 }], "gz-slide-r-out: to translate 110% 0");
   assert.equal(named(right.enter), `2 keys, ${m.slow}ms, ${m.easeBounce.join(",")}`);
   assert.equal(named(right.exit), `2 keys, ${m.base}ms, ${SPATIAL_EASE_IN.join(",")}`);
   const top = resolveSpatialLayerMotion("sheet-top", tokens, size);
-  assert.deepEqual(top.enter.keys.map(whole), [{ ...SPATIAL_REST, at: 0, y: 330 }, { ...SPATIAL_REST, at: 1 }], "cz-slide-t: from translate 0 -110%, which is up");
+  assert.deepEqual(top.enter.keys.map(whole), [{ ...SPATIAL_REST, at: 0, y: 330 }, { ...SPATIAL_REST, at: 1 }], "gz-slide-t: from translate 0 -110%, which is up");
   assert.equal(resolveSpatialLayerMotion("sheet-bottom", tokens, size).enter.keys[0].y, -330);
   assert.equal(resolveSpatialLayerMotion("sheet-left", tokens, size).enter.keys[0].x, -440);
 });
@@ -305,13 +305,13 @@ test("a sheet slides in from its own edge, 110% of its own size, and out the sam
 const palette = SPATIAL_DEFAULT_PALETTE;
 
 test("the faces of the boards are the gradients their rules paint", () => {
-  // .cz-popover, .cz-menu: linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface) 50%, var(--cz-surface-bottom))
+  // .gz-popover, .gz-menu: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface) 50%, var(--gz-surface-bottom))
   assert.deepEqual(resolveSpatialShade(palette, "popover"), { angle: 180, stops: [{ at: 0, color: palette.surfaceTop }, { at: 0.5, color: palette.surface }, { at: 1, color: palette.surfaceBottom }] });
-  // .cz-dialog: linear-gradient(180deg, var(--cz-surface-top) 0, var(--cz-page) 52%, var(--cz-surface-bottom) 100%)
+  // .gz-dialog: linear-gradient(180deg, var(--gz-surface-top) 0, var(--gz-page) 52%, var(--gz-surface-bottom) 100%)
   assert.deepEqual(resolveSpatialShade(palette, "dialog"), { angle: 180, stops: [{ at: 0, color: palette.surfaceTop }, { at: 0.52, color: palette.page }, { at: 1, color: palette.surfaceBottom }] });
-  // .cz-sheet: linear-gradient(180deg, var(--cz-surface-top) 0, var(--cz-page) 40%, var(--cz-surface-bottom) 100%)
+  // .gz-sheet: linear-gradient(180deg, var(--gz-surface-top) 0, var(--gz-page) 40%, var(--gz-surface-bottom) 100%)
   assert.deepEqual(resolveSpatialShade(palette, "sheet"), { angle: 180, stops: [{ at: 0, color: palette.surfaceTop }, { at: 0.4, color: palette.page }, { at: 1, color: palette.surfaceBottom }] });
-  // .cz-tooltip: linear-gradient(180deg, color-mix(in srgb, var(--cz-tooltip) 82%, #fff) 0, var(--cz-tooltip) 60%)
+  // .gz-tooltip: linear-gradient(180deg, color-mix(in srgb, var(--gz-tooltip) 82%, #fff) 0, var(--gz-tooltip) 60%)
   const tag = resolveSpatialShade(palette, "tag");
   assert.deepEqual(tag.stops.map((stop) => stop.at), [0, 0.6]);
   assert.equal(tag.stops[1].color, palette.tooltip);
@@ -319,11 +319,11 @@ test("the faces of the boards are the gradients their rules paint", () => {
 });
 
 test("each board stands as far off what is behind it as the solid drop of its rule", () => {
-  declares(css, ".cz-tooltip", "0 4px 0 var(--cz-outline)");
-  declares(css, ".cz-popover, .cz-menu", "0 6px 0 var(--cz-outline)");
-  declares(css, ".cz-dialog", "0 10px 0 var(--cz-outline)");
-  declares(css, ".cz-toast", "0 6px 0 var(--cz-outline)");
-  declares(css, ".cz-sheet", "box-shadow: inset 0 0 0 4px var(--cz-outline-soft), 0 0 30px -6px var(--cz-contact)");
+  declares(css, ".gz-tooltip", "0 4px 0 var(--gz-outline)");
+  declares(css, ".gz-popover, .gz-menu", "0 6px 0 var(--gz-outline)");
+  declares(css, ".gz-dialog", "0 10px 0 var(--gz-outline)");
+  declares(css, ".gz-toast", "0 6px 0 var(--gz-outline)");
+  declares(css, ".gz-sheet", "box-shadow: inset 0 0 0 4px var(--gz-outline-soft), 0 0 30px -6px var(--gz-contact)");
   assert.deepEqual(
     Object.fromEntries(Object.entries(LAYER_LOOK).map(([kind, look]) => [kind, look.depth])),
     { tooltip: 4, popover: 6, menu: 6, dialog: 10, sheet: "frame", toast: 6 },
@@ -331,25 +331,25 @@ test("each board stands as far off what is behind it as the solid drop of its ru
 });
 
 test("each board wears its rule's border and radius, and its frame is the one the dialog paints", () => {
-  declares(css, ".cz-popover, .cz-menu", "border: var(--cz-border-thick) solid var(--cz-outline);", "border-radius: var(--cz-radius-lg);");
-  declares(css, ".cz-dialog", "border: var(--cz-border-frame) solid var(--cz-outline);", "border-radius: var(--cz-radius-xl);", "inset 0 0 0 4px var(--cz-outline-soft),", "inset 0 8px 0 4px rgb(255 255 255 / 0.3),", "inset 0 -8px 0 4px rgb(0 0 0 / 0.14),");
-  // The radius is each edge's own (.cz-sheet--right, -l, -t, -b); the bottom sheet rounds its top corners only.
-  declares(css, ".cz-sheet", "border: var(--cz-border-frame) solid var(--cz-outline);");
-  declares(css, ".cz-sheet--right", "border-radius: var(--cz-radius-xl);");
-  declares(css, ".cz-tooltip", "border: var(--cz-border-thin) solid var(--cz-outline);", "border-radius: var(--cz-radius-sm);", "inset 0 2px 0 rgb(255 255 255 / 0.18)", "color: var(--cz-tooltip-text);");
-  declares(css, ".cz-toast", "border: var(--cz-border-thick) solid var(--cz-outline);", "border-radius: var(--cz-radius-lg);", "inset 0 -4px 0 rgb(0 0 0 / 0.07)");
+  declares(css, ".gz-popover, .gz-menu", "border: var(--gz-border-thick) solid var(--gz-outline);", "border-radius: var(--gz-radius-lg);");
+  declares(css, ".gz-dialog", "border: var(--gz-border-frame) solid var(--gz-outline);", "border-radius: var(--gz-radius-xl);", "inset 0 0 0 4px var(--gz-outline-soft),", "inset 0 8px 0 4px rgb(255 255 255 / 0.3),", "inset 0 -8px 0 4px rgb(0 0 0 / 0.14),");
+  // The radius is each edge's own (.gz-sheet--right, -l, -t, -b); the bottom sheet rounds its top corners only.
+  declares(css, ".gz-sheet", "border: var(--gz-border-frame) solid var(--gz-outline);");
+  declares(css, ".gz-sheet--right", "border-radius: var(--gz-radius-xl);");
+  declares(css, ".gz-tooltip", "border: var(--gz-border-thin) solid var(--gz-outline);", "border-radius: var(--gz-radius-sm);", "inset 0 2px 0 rgb(255 255 255 / 0.18)", "color: var(--gz-tooltip-text);");
+  declares(css, ".gz-toast", "border: var(--gz-border-thick) solid var(--gz-outline);", "border-radius: var(--gz-radius-lg);", "inset 0 -4px 0 rgb(0 0 0 / 0.07)");
   assert.equal(LAYER_LOOK.tooltip.finish, "tag");
-  assert.equal(LAYER_LOOK.popover.finish, LAYER_LOOK.menu.finish, "a menu and a popover are the same board (.cz-popover, .cz-menu)");
+  assert.equal(LAYER_LOOK.popover.finish, LAYER_LOOK.menu.finish, "a menu and a popover are the same board (.gz-popover, .gz-menu)");
 });
 
 test("each layer is placed, sized and dismissed as its 2D component is", () => {
   // Radix defaults and the 2D content components.
   const popover = source("../src/components/ui/popover.tsx");
   assert.ok(popover.includes("align = \"center\", sideOffset = 8"));
-  assert.ok(popover.includes('className="cz-popover__arrow" width={16} height={8}'));
+  assert.ok(popover.includes('className="gz-popover__arrow" width={16} height={8}'));
   const tooltip = source("../src/components/ui/tooltip.tsx");
   assert.ok(tooltip.includes("sideOffset = 6"));
-  assert.ok(tooltip.includes('className="cz-tooltip__arrow" width={14} height={7}'));
+  assert.ok(tooltip.includes('className="gz-tooltip__arrow" width={14} height={7}'));
   const dropdown = source("../src/components/ui/dropdown-menu.tsx");
   assert.ok(!/Primitive\.Arrow/.test(dropdown), "the 2D menu draws no arrow");
   const dialog = source("../src/components/ui/dialog.tsx");
@@ -357,12 +357,12 @@ test("each layer is placed, sized and dismissed as its 2D component is", () => {
   assert.ok(dialog.includes("tabIndex={-1}"), "the 2D dialog takes the focus itself when it opens");
 
   // The widths and offsets of the rules.
-  declares(css, ".cz-popover", "width: 300px;");
-  declares(css, ".cz-menu", "min-width: 200px;");
-  declares(css, ".cz-tooltip", "max-width: 260px;", "padding: var(--cz-space-2) var(--cz-space-3);");
-  declares(css, ".cz-dialog", "width: calc(100% - 32px);", "max-width: 440px;", "max-height: calc(100dvh - 48px);");
-  declares(css, ".cz-sheet--right", "top: 8px; right: 8px; bottom: 8px; width: min(400px, calc(100vw - 16px));", "animation: cz-slide-r var(--cz-motion-slow) var(--cz-motion-ease-bounce);");
-  declares(css, ".cz-toast", "width: min(360px, calc(100vw - 32px));");
+  declares(css, ".gz-popover", "width: 300px;");
+  declares(css, ".gz-menu", "min-width: 200px;");
+  declares(css, ".gz-tooltip", "max-width: 260px;", "padding: var(--gz-space-2) var(--gz-space-3);");
+  declares(css, ".gz-dialog", "width: calc(100% - 32px);", "max-width: 440px;", "max-height: calc(100dvh - 48px);");
+  declares(css, ".gz-sheet--right", "top: 8px; right: 8px; bottom: 8px; width: min(400px, calc(100vw - 16px));", "animation: gz-slide-r var(--gz-motion-slow) var(--gz-motion-ease-bounce);");
+  declares(css, ".gz-toast", "width: min(360px, calc(100vw - 32px));");
 
   const { tooltip: tip, popover: pop, menu, dialog: dlg, sheet, toast } = LAYER_RULE;
   assert.deepEqual([tip.side, tip.offset, tip.width, tip.arrow], ["top", 6, 260, [14, 7]]);
@@ -379,28 +379,28 @@ test("each layer is placed, sized and dismissed as its 2D component is", () => {
   assert.deepEqual([tip.role, pop.role, menu.role, dlg.role, sheet.role, toast.role], ["tooltip", "dialog", "menu", "dialog", "dialog", null]);
 
   // How each comes in.
-  declares(css, ".cz-popover, .cz-menu", "animation: cz-pop var(--cz-motion-base) var(--cz-motion-ease-out);");
-  declares(css, '.cz-popover[data-state="closed"], .cz-menu[data-state="closed"]', "animation: cz-fade-out var(--cz-motion-fast) ease-in forwards;");
-  declares(css, ".cz-tooltip", "animation: cz-swing var(--cz-motion-slow) var(--cz-motion-ease-out);", "transform-origin: var(--radix-tooltip-content-transform-origin, top center);");
-  declares(css, ".cz-dialog", "animation: cz-bounce-in var(--cz-motion-slow) var(--cz-motion-ease-out);");
-  declares(css, '.cz-dialog[data-state="closed"]', "animation: cz-drop-out var(--cz-motion-base) ease-in forwards;");
-  declares(css, ".cz-overlay", "animation: cz-fade-in var(--cz-motion-base) ease-out;", "background: var(--cz-overlay);");
-  declares(css, '.cz-overlay[data-state="closed"]', "animation: cz-fade-out var(--cz-motion-base) ease-in forwards;");
-  declares(css, '[data-sonner-toast][data-mounted="true"].cz-toast', "animation: cz-toast-in var(--cz-motion-slow) var(--cz-motion-ease-out);");
-  declares(css, ".cz-sheet--right[data-state=\"closed\"]", "animation: cz-slide-r-out var(--cz-motion-base) ease-in forwards;");
+  declares(css, ".gz-popover, .gz-menu", "animation: gz-pop var(--gz-motion-base) var(--gz-motion-ease-out);");
+  declares(css, '.gz-popover[data-state="closed"], .gz-menu[data-state="closed"]', "animation: gz-fade-out var(--gz-motion-fast) ease-in forwards;");
+  declares(css, ".gz-tooltip", "animation: gz-swing var(--gz-motion-slow) var(--gz-motion-ease-out);", "transform-origin: var(--radix-tooltip-content-transform-origin, top center);");
+  declares(css, ".gz-dialog", "animation: gz-bounce-in var(--gz-motion-slow) var(--gz-motion-ease-out);");
+  declares(css, '.gz-dialog[data-state="closed"]', "animation: gz-drop-out var(--gz-motion-base) ease-in forwards;");
+  declares(css, ".gz-overlay", "animation: gz-fade-in var(--gz-motion-base) ease-out;", "background: var(--gz-overlay);");
+  declares(css, '.gz-overlay[data-state="closed"]', "animation: gz-fade-out var(--gz-motion-base) ease-in forwards;");
+  declares(css, '[data-sonner-toast][data-mounted="true"].gz-toast', "animation: gz-toast-in var(--gz-motion-slow) var(--gz-motion-ease-out);");
+  declares(css, ".gz-sheet--right[data-state=\"closed\"]", "animation: gz-slide-r-out var(--gz-motion-base) ease-in forwards;");
 });
 
 test("under Liquid Glass the boards lose their borders, the tooltip becomes a capsule and the arrows go", () => {
-  declares(glass, ".cz-dialog, .cz-sheet, .cz-popover, .cz-menu, .cz-toast", "border-width: 0;", "background: var(--cz-glass-sheen), color-mix(in srgb, var(--tone, var(--cz-surface)) var(--cz-glass-board), transparent);");
-  declares(glass, ".cz-overlay", "background: color-mix(in srgb, var(--cz-overlay) 70%, transparent);");
-  declares(glass, ".cz-tooltip", "border-width: 0; border-radius: var(--cz-radius-full);", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float);");
-  declares(glass, ".cz-popover__arrow, .cz-tooltip__arrow", "opacity: 0;");
-  // glass.css gives .cz-tooltip no sheen of its own: the tag keeps the background of components.css.
-  assert.ok(!rule(glass, ".cz-tooltip").includes("cz-glass-sheen"));
+  declares(glass, ".gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast", "border-width: 0;", "background: var(--gz-glass-sheen), color-mix(in srgb, var(--tone, var(--gz-surface)) var(--gz-glass-board), transparent);");
+  declares(glass, ".gz-overlay", "background: color-mix(in srgb, var(--gz-overlay) 70%, transparent);");
+  declares(glass, ".gz-tooltip", "border-width: 0; border-radius: var(--gz-radius-full);", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float);");
+  declares(glass, ".gz-popover__arrow, .gz-tooltip__arrow", "opacity: 0;");
+  // glass.css gives .gz-tooltip no sheen of its own: the tag keeps the background of components.css.
+  assert.ok(!rule(glass, ".gz-tooltip").includes("gz-glass-sheen"));
 });
 
 test("a layer scales and turns from the edge that faces its anchor, as the Radix content's transform-origin does", () => {
-  declares(css, ".cz-popover, .cz-menu", "transform-origin: var(--radix-popover-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, top)));");
+  declares(css, ".gz-popover, .gz-menu", "transform-origin: var(--radix-popover-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, top)));");
   assert.deepEqual(LAYER_ORIGIN, { top: { x: 0.5, y: 0 }, bottom: { x: 0.5, y: 1 }, left: { x: 1, y: 0.5 }, right: { x: 0, y: 0.5 } });
 });
 
@@ -501,10 +501,10 @@ test("what an anchor shows of itself is not a layer opened from it, nor the volu
 });
 
 test("a board that grows with its content stops where its rule says, past the frame's own room", () => {
-  // .cz-map[data-layout="narrow"] .cz-map__panel: max-height min(50%, 230px). Grown with its content alone, the map's
+  // .gz-map[data-layout="narrow"] .gz-map__panel: max-height min(50%, 230px). Grown with its content alone, the map's
   // sheet was as tall as the frame and covered the board it was opened from.
   const layer = source("../src/spatial/layer.tsx");
-  declares(css, '.cz-map[data-layout="narrow"] .cz-map__panel', "max-height: min(50%, 230px)");
+  declares(css, '.gz-map[data-layout="narrow"] .gz-map__panel', "max-height: min(50%, 230px)");
   assert.ok(layer.includes("maxHeight?: number;"), "the layer takes the most it may grow");
   assert.ok(
     layer.includes("const auto = Math.min(grownRef.current ?? empty, maxHeight ?? Infinity, Math.max(0, frame.height - 2 * collisionPadding));"),

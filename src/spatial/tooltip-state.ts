@@ -1,13 +1,13 @@
 // The arithmetic of the kit's tooltip (src/components/ui/tooltip.tsx, on Radix): when the tag opens and when it
 // closes, and the two numbers of the 2D one the board is cut by. Pure state, as open-state.ts: SpatialTooltip
-// reads it, and the tests hold it against the 2D component and the .cz-tooltip rule.
+// reads it, and the tests hold it against the 2D component and the .gz-tooltip rule.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 
-/** What the 2D tooltip is given: TooltipProvider's delayDuration, and .cz-tooltip's max-width. */
+/** What the 2D tooltip is given: TooltipProvider's delayDuration, and .gz-tooltip's max-width. */
 export const TOOLTIP = {
   /** How long the pointer rests on the trigger before the tag comes in, in ms. The keyboard does not wait. */
   delay: 120,
-  /** .cz-tooltip: max-width 260px. A line that fits has only its own width round it; a longer one wraps inside it. */
+  /** .gz-tooltip: max-width 260px. A line that fits has only its own width round it; a longer one wraps inside it. */
   maxWidth: 260,
 } as const;
 

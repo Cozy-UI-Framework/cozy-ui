@@ -1,4 +1,4 @@
-// The kit's avatar (avatar-state.ts) held against the rule that draws it (.cz-avatar in components.css, its
+// The kit's avatar (avatar-state.ts) held against the rule that draws it (.gz-avatar in components.css, its
 // Liquid Glass half in glass.css) and the 2D component that renders it (src/components/ui/avatar.tsx): its
 // sizes, the tilt of :hover, the gem its fallback paints itself with, and what Liquid Glass keeps. Run: pnpm test
 import { test } from "node:test";
@@ -15,40 +15,40 @@ const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/avatar.tsx");
 const spatial = source("../src/spatial/components/spatial-avatar.tsx");
 
-test("the numbers are the ones .cz-avatar is drawn with", () => {
+test("the numbers are the ones .gz-avatar is drawn with", () => {
   plastic.declares(
-    ".cz-avatar",
+    ".gz-avatar",
     "width: 48px",
     "height: 48px",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-accent)",
-    "box-shadow: 0 4px 0 var(--cz-outline), 0 10px 8px -5px var(--cz-contact)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-accent)",
+    "box-shadow: 0 4px 0 var(--gz-outline), 0 10px 8px -5px var(--gz-contact)",
     "overflow: hidden",
-    "transition: rotate var(--cz-motion-base) var(--cz-motion-ease-bounce), translate var(--cz-motion-base) var(--cz-motion-ease-bounce)",
+    "transition: rotate var(--gz-motion-base) var(--gz-motion-ease-bounce), translate var(--gz-motion-base) var(--gz-motion-ease-bounce)",
   );
-  plastic.declares(".cz-avatar--sm", "width: 36px", "height: 36px", "border-width: var(--cz-border-thin)");
-  plastic.declares(".cz-avatar--lg", "width: 72px", "height: 72px");
-  plastic.declares(".cz-avatar img", "object-fit: cover");
+  plastic.declares(".gz-avatar--sm", "width: 36px", "height: 36px", "border-width: var(--gz-border-thin)");
+  plastic.declares(".gz-avatar--lg", "width: 72px", "height: 72px");
+  plastic.declares(".gz-avatar img", "object-fit: cover");
   // The disc and its border, per size, and the 4px of outline under it.
   assert.deepEqual([AVATAR.size.sm, AVATAR.size.default, AVATAR.size.lg], [36, 48, 72]);
   assert.deepEqual([AVATAR_SIZE_RULE.sm.border, AVATAR_SIZE_RULE.default.border, AVATAR_SIZE_RULE.lg.border], ["thin", "thick", "thick"]);
   assert.deepEqual([tokens.border.thin, tokens.border.thick], [2, 3]);
   assert.equal(AVATAR.drop, 4);
-  assert.ok(plastic.declaration(".cz-avatar", "box-shadow").includes("0 4px 0 var(--cz-outline)"));
+  assert.ok(plastic.declaration(".gz-avatar", "box-shadow").includes("0 4px 0 var(--gz-outline)"));
   assert.deepEqual([tokens.radius.full], [999]);
   // The 2D component names these sizes.
   assert.ok(twoDee.includes('size?: "sm" | "default" | "lg"'), "the 2D avatar has the three sizes");
-  assert.ok(twoDee.includes("cz-avatar--${size}"), "the 2D avatar names its size class");
+  assert.ok(twoDee.includes("gz-avatar--${size}"), "the 2D avatar names its size class");
 });
 
 test("hovering leans the disc 6deg back and stands it 2px taller, on the rule's own transition", () => {
-  plastic.declares(".cz-avatar:hover", "rotate: -6deg", "translate: 0 -2px");
+  plastic.declares(".gz-avatar:hover", "rotate: -6deg", "translate: 0 -2px");
   assert.deepEqual([AVATAR_HOVER.turn, AVATAR_HOVER.rise], [-6, 2]);
-  // The transition the rule names is the tween the component gives it: --cz-motion-base, on ease-bounce.
+  // The transition the rule names is the tween the component gives it: --gz-motion-base, on ease-bounce.
   assert.equal(
-    plastic.declaration(".cz-avatar", "transition"),
-    "rotate var(--cz-motion-base) var(--cz-motion-ease-bounce), translate var(--cz-motion-base) var(--cz-motion-ease-bounce)",
+    plastic.declaration(".gz-avatar", "transition"),
+    "rotate var(--gz-motion-base) var(--gz-motion-ease-bounce), translate var(--gz-motion-base) var(--gz-motion-ease-bounce)",
   );
   assert.deepEqual([tokens.motion.base, tokens.motion.easeBounce], [220, [0.34, 1.56, 0.64, 1]]);
   assert.ok(spatial.includes("hovered ? AVATAR_HOVER.turn : 0, tokens.motion.base, tokens.motion.easeBounce"), "the tilt is the rule's transition, tweened");
@@ -60,26 +60,26 @@ test("hovering leans the disc 6deg back and stands it 2px taller, on the rule's 
 
 test("the fallback paints the rule's radial gem, and the initials are inked as it inks them", () => {
   plastic.declares(
-    ".cz-avatar__fallback",
-    "background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--cz-secondary) 55%, #fff) 0 15%, var(--cz-secondary) 55%, var(--cz-secondary-wall) 100%)",
-    "color: var(--cz-secondary-text)",
-    "font-size: var(--cz-font-size-md)",
+    ".gz-avatar__fallback",
+    "background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--gz-secondary) 55%, #fff) 0 15%, var(--gz-secondary) 55%, var(--gz-secondary-wall) 100%)",
+    "color: var(--gz-secondary-text)",
+    "font-size: var(--gz-font-size-md)",
   );
-  plastic.declares(".cz-avatar--sm .cz-avatar__fallback", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-avatar--lg .cz-avatar__fallback", "font-size: var(--cz-font-size-xl)");
-  assert.equal(plastic.declaration(".cz-avatar__fallback", "background"), AVATAR_FALLBACK.background);
-  assert.equal(plastic.declaration(".cz-avatar__fallback", "color"), AVATAR_FALLBACK.ink);
+  plastic.declares(".gz-avatar--sm .gz-avatar__fallback", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-avatar--lg .gz-avatar__fallback", "font-size: var(--gz-font-size-xl)");
+  assert.equal(plastic.declaration(".gz-avatar__fallback", "background"), AVATAR_FALLBACK.background);
+  assert.equal(plastic.declaration(".gz-avatar__fallback", "color"), AVATAR_FALLBACK.ink);
   // The gem reads: a circle about 35% across and 25% down, four stops over the two places of its first colour.
   const gem = cssGradient(AVATAR_FALLBACK.background, theme);
   assert.deepEqual([gem.shape, gem.circle, gem.at[0].percent, gem.at[1].percent], ["radial", true, 35, 25]);
-  const mix = cssColorString(cssColor("color-mix(in srgb, var(--cz-secondary) 55%, #fff)", theme));
+  const mix = cssColorString(cssColor("color-mix(in srgb, var(--gz-secondary) 55%, #fff)", theme));
   assert.deepEqual(
     gem.stops.map((stop) => [stop.color, stop.at.percent]),
     [
       [mix, 0],
       [mix, 15],
-      [cssColorString(cssColor("var(--cz-secondary)", theme)), 55],
-      [cssColorString(cssColor("var(--cz-secondary-wall)", theme)), 100],
+      [cssColorString(cssColor("var(--gz-secondary)", theme)), 55],
+      [cssColorString(cssColor("var(--gz-secondary-wall)", theme)), 100],
     ],
   );
   // The initials, per size: sm, md and xl at the weight the fallback inherits.
@@ -93,9 +93,9 @@ test("the fallback paints the rule's radial gem, and the initials are inked as i
 });
 
 test("under Liquid Glass the disc keeps its colour and floats on the glass token's shadow", () => {
-  glass.declares(".cz-avatar", "border-color: rgb(255 255 255 / 0.7)", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  glass.declares(".gz-avatar", "border-color: rgb(255 255 255 / 0.7)", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
   // The float is the token's own words, kept once and read back from the sheet.
-  assert.equal(glass.declaration('[data-material="glass"]', "--cz-glass-float"), AVATAR_GLASS.float);
+  assert.equal(glass.declaration('[data-material="glass"]', "--gz-glass-float"), AVATAR_GLASS.float);
   assert.deepEqual(
     parseOuterShadows(AVATAR_GLASS.float).map(({ x, y, blur, spread, alpha }) => [x, y, blur, spread, alpha]),
     [

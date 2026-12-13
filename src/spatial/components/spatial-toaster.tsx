@@ -1,12 +1,12 @@
-// The kit's toaster (src/components/ui/sonner.tsx: an unstyled sonner wearing the cz-toast skin): a stack of
+// The kit's toaster (src/components/ui/sonner.tsx: an unstyled sonner wearing the gz-toast skin): a stack of
 // boards hung along the top of the view, the newest in front, each a pale board on its 6px drop, with the
 // glyph of its kind, the words of the toast and its own timer. Every board is a SpatialLayer of kind toast:
-// its face (the tint --tone is set to), its rim, its dark lip and its cz-pop entrance are the rule's, once,
+// its face (the tint --tone is set to), its rim, its dark lip and its gz-pop entrance are the rule's, once,
 // in LAYER_RULE.toast and LAYER_LOOK.toast. This is the rest: the stack (toast-state.ts), the toast()
 // function the app calls from anywhere, and the <SpatialToaster /> it mounts once.
 import * as React from "react";
-import type { CozySpatialMaterial, SpatialTone } from "../material";
-import { useCozySpatialTheme } from "../theme";
+import type { GoozzSpatialMaterial, SpatialTone } from "../material";
+import { useGoozzSpatialTheme } from "../theme";
 import { SpatialLayer } from "../layer";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialGlyph } from "../glyph";
@@ -56,7 +56,7 @@ const madeId = () => `spatial-toast-${String(++made).padStart(4, "0")}`;
 
 /** What a toast is given, as the 2D toast() takes from sonner: a second line, and how long it lasts. */
 export type SpatialToastOptions = {
-  /** The second line, in --cz-text-muted. */
+  /** The second line, in --gz-text-muted. */
   description?: string;
   /** How long the toast lasts, in ms (sonner's TOAST_LIFETIME by default; Infinity never times out). */
   duration?: number;
@@ -95,17 +95,17 @@ const toast: ShowToast & {
 
 /* ------------------------------------------------------------------ what each kind is */
 
-/** .cz-toast [data-icon], .cz-toast__icon: width 32px, height 32px. */
+/** .gz-toast [data-icon], .gz-toast__icon: width 32px, height 32px. */
 const ICON_PX = 32;
 
-/** The board each kind is cut from: --tone, as the kit's own classes set it (.cz-toast--success and the like). */
+/** The board each kind is cut from: --tone, as the kit's own classes set it (.gz-toast--success and the like). */
 const FACE: Record<SpatialToastVariant, SpatialTone> = {
   success: "tint-success",
-  // .cz-toast--warning, .cz-toast--info: --tone: var(--cz-tint-info) — the rain glyph is never red.
+  // .gz-toast--warning, .gz-toast--info: --tone: var(--gz-tint-info) — the rain glyph is never red.
   info: "tint-info",
   warning: "tint-info",
   error: "tint-danger",
-  // A plain toast has no class and no glyph: the board on --cz-surface, its words alone.
+  // A plain toast has no class and no glyph: the board on --gz-surface, its words alone.
   default: "surface",
   loading: "surface",
 };
@@ -137,9 +137,9 @@ type Glyph = { glyph: SpatialGlyphName; tone: "muted" | "success" | "info" | "da
 
 /**
  * How the face of one toast is laid out on a row `width` wide, in design px of that row. The words begin past
- * the glyph, with the rule's gap between (.cz-toast: display flex, gap var(--cz-space-3)); a plain toast has
+ * the glyph, with the rule's gap between (.gz-toast: display flex, gap var(--gz-space-3)); a plain toast has
  * no glyph, and its words begin at the row's edge. The row is the taller of its glyph and its words
- * (.cz-toast: align-items: center). The width is the one the board really has: .cz-toast is
+ * (.gz-toast: align-items: center). The width is the one the board really has: .gz-toast is
  * min(360px, calc(100vw - 32px)), and on a view narrower than its 360px the words wrap in what is left.
  */
 function layOut(width: number, item: ToastItem, glyph: Glyph, tokens: SpatialTokens, measure: ReturnType<typeof useSpatialMeasure>): LaidOut {
@@ -151,7 +151,7 @@ function layOut(width: number, item: ToastItem, glyph: Glyph, tokens: SpatialTok
   return { wordsX, wordsWidth, row, title, description };
 }
 
-/** The board a row makes: the row, the rule's room round it (.cz-toast: padding var(--cz-space-3) var(--cz-space-4)) and its border. */
+/** The board a row makes: the row, the rule's room round it (.gz-toast: padding var(--gz-space-3) var(--gz-space-4)) and its border. */
 const boardHeight = (row: number, border: number) => row + LAYER_RULE.toast.padding.top + LAYER_RULE.toast.padding.bottom + 2 * border;
 
 /**
@@ -159,12 +159,12 @@ const boardHeight = (row: number, border: number) => row + LAYER_RULE.toast.padd
  * and lets the board go. The face lays itself out on the row the layer gives it, and tells the stack how tall
  * that made the board, as sonner takes a toast's height from the stack once it is measured.
  */
-function Face({ item, glyph, material, onHover, onClose, onMeasure, onForget }: { item: ToastItem; glyph: Glyph; material?: CozySpatialMaterial; onHover: (on: boolean) => void; onClose: (id: string) => void; onMeasure: (id: string, height: number) => void; onForget: (id: string) => void }) {
-  const { tokens, colors } = useCozySpatialTheme(material);
+function Face({ item, glyph, material, onHover, onClose, onMeasure, onForget }: { item: ToastItem; glyph: Glyph; material?: GoozzSpatialMaterial; onHover: (on: boolean) => void; onClose: (id: string) => void; onMeasure: (id: string, height: number) => void; onForget: (id: string) => void }) {
+  const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const frame = useSpatialFrame();
-  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (glyphs.tsx: cz-spin 0.9s linear infinite).
-  const spin = useSpatialLoop(kitAnimation("cz-spin 0.9s linear infinite"), undefined, item.variant === "loading");
+  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (glyphs.tsx: gz-spin 0.9s linear infinite).
+  const spin = useSpatialLoop(kitAnimation("gz-spin 0.9s linear infinite"), undefined, item.variant === "loading");
   const laid = frame ? layOut(frame.width, item, glyph, tokens, measure) : null;
   const ownHeight = laid ? boardHeight(laid.row, spatialBorderPx("toast", colors.isGlass, tokens)) : 0;
   // A dismissed board stops telling its height, from the moment its board leaves the stage.
@@ -198,11 +198,11 @@ function Face({ item, glyph, material, onHover, onClose, onMeasure, onForget }: 
       {glyph && (
         <SpatialGlyph glyph={glyph.glyph} tone={glyph.tone} size={ICON_PX} at={{ x: ICON_PX / 2, y: laid.row / 2 }} pose={item.variant === "loading" ? spin : undefined} />
       )}
-      {/* .cz-toast [data-title]: font-size var(--cz-font-size-md), in --cz-text on the tint. */}
+      {/* .gz-toast [data-title]: font-size var(--gz-font-size-md), in --gz-text on the tint. */}
       <SpatialText variant="body" box={{ x: laid.wordsX, y: 0, width: laid.wordsWidth, height: laid.title.height }} maxWidth={laid.wordsWidth}>
         {item.title}
       </SpatialText>
-      {/* .cz-toast [data-description]: --cz-text-muted, on the toast's own size-sm line. */}
+      {/* .gz-toast [data-description]: --gz-text-muted, on the toast's own size-sm line. */}
       {laid.description && item.description !== null && (
         <SpatialText variant="small" tone="muted" box={{ x: laid.wordsX, y: laid.title.height, width: laid.wordsWidth, height: laid.description.height }} maxWidth={laid.wordsWidth}>
           {item.description}
@@ -237,10 +237,10 @@ function Board({
   onClose: (id: string) => void;
   onMeasure: (id: string, height: number) => void;
   onForget: (id: string) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   distance?: number;
 }) {
-  const { tokens, colors } = useCozySpatialTheme(material);
+  const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const rule = LAYER_RULE.toast;
   const glyph = GLYPH_OF[item.variant] ?? null;
@@ -265,7 +265,7 @@ function Board({
     <SpatialLayer
       kind="toast"
       size={{ width, height }}
-      // The face the kind is cut from (--tone, as .cz-toast--success and the like set it); the layer paints
+      // The face the kind is cut from (--tone, as .gz-toast--success and the like set it); the layer paints
       // the satin dome, the rim and the lip of the rule over it.
       tone={FACE[item.variant]}
       // The 2D Toaster hangs the stack at the top centre (position="top-center"); beneath it the rule's edge
@@ -286,12 +286,12 @@ function Board({
 
 export type SpatialToasterProps = {
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * How far in front of the camera the boards stand, in metres. The stack hangs from the top of what the camera
    * sees, as the 2D one hangs from the top of the window; it stands SPATIAL_LAYER_DISTANCE in front of the
    * camera by default. A board is 360px wide where the view there is wider than that, and the view's own 16px
-   * margins less where it is not (as .cz-toast is on a narrow window), so beside a scene the camera is 2m away
+   * margins less where it is not (as .gz-toast is on a narrow window), so beside a scene the camera is 2m away
    * from, give it that 2m for boards the size they keep beside what the scene shows.
    */
   distance?: number;

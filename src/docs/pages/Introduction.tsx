@@ -13,7 +13,7 @@ export function Introduction() {
       <p className="doc-lead">
         Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face,
         a solid wall and a soft shadow — {components.length} React components across core UI, Game Kit, simulation controls
-        and Cozy Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the
+        and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the
         zero-config shadcn GitHub Registry.
       </p>
 
@@ -25,8 +25,8 @@ export function Introduction() {
           <div className="flex gap-3"><Button size="sm">Press me</Button><Button size="sm" variant="secondary">Me too</Button></div>
         </Card>
         <Card>
-          <CardTitle>3D, VR &amp; AR (Cozy Spatial)</CardTitle>
-          <CardDescription>Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via <code className="doc-inline">@0xtrou/cozy-ui/spatial</code>, with zero Three.js footprint in 2D apps.</CardDescription>
+          <CardTitle>3D, VR &amp; AR (Goozz Spatial)</CardTitle>
+          <CardDescription>Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via <code className="doc-inline">@0xtrou/goozz-ui/spatial</code>, with zero Three.js footprint in 2D apps.</CardDescription>
           <div className="flex flex-wrap gap-2">
             <Badge variant="default">Desktop 3D</Badge>
             <Badge variant="outline">WebXR VR</Badge>
@@ -43,7 +43,7 @@ export function Introduction() {
           <CardDescription>Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.</CardDescription>
           <div className="flex flex-wrap items-center gap-2">
             {["village", "meadow", "lotus", "river", "lantern"].map((p) => (
-              <span key={p} data-palette={p} className="cz-badge cz-badge--primary">{p}</span>
+              <span key={p} data-palette={p} className="gz-badge gz-badge--primary">{p}</span>
             ))}
             <Switch defaultChecked aria-label="Demo switch" />
           </div>
@@ -53,13 +53,13 @@ export function Introduction() {
       <h2 className="doc-h2">How it is built</h2>
       <ul>
         <li><strong className="font-normal">Tokens</strong> in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.</li>
-        <li><strong className="font-normal">Skins</strong> are plain classes (<code className="doc-inline">cz-button</code>, <code className="doc-inline">cz-card</code>) in one stylesheet, <code className="doc-inline">cozy.css</code>. Tailwind is optional.</li>
-        <li><strong className="font-normal">Components</strong> follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via <Link to="/docs/sound">CozySoundProvider</Link>.</li>
-        <li><strong className="font-normal">Cozy Spatial</strong> lives at <code className="doc-inline">@0xtrou/cozy-ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>
+        <li><strong className="font-normal">Skins</strong> are plain classes (<code className="doc-inline">gz-button</code>, <code className="doc-inline">gz-card</code>) in one stylesheet, <code className="doc-inline">goozz.css</code>. Tailwind is optional.</li>
+        <li><strong className="font-normal">Components</strong> follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via <Link to="/docs/sound">GoozzSoundProvider</Link>.</li>
+        <li><strong className="font-normal">Goozz Spatial</strong> lives at <code className="doc-inline">@0xtrou/goozz-ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>
         <li>The class names map one-to-one to <Link to="/docs/unity">Unity UI Toolkit (USS)</Link>, for games that share the look across web and native engines.</li>
       </ul>
       <p className="doc-note mt-6">
-        Cozy UI is open source under the MIT license: use it in any project, commercial or not.
+        Goozz UI is open source under the MIT license: use it in any project, commercial or not.
       </p>
     </article>
   );

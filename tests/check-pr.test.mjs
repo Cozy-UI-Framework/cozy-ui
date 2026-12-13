@@ -27,7 +27,7 @@ function bugPR() {
   b = fill(b, "Expected", "The thumb follows the finger.");
   b = fill(b, "Actual", "It jumps to 100.");
   b = fill(b, "Root cause", "touch-action was missing on the track.");
-  b = fill(b, "Fix", "Set touch-action: none on cz-slider.");
+  b = fill(b, "Fix", "Set touch-action: none on gz-slider.");
   return baseChecks(b);
 }
 function featurePR() {

@@ -1,4 +1,4 @@
-// The daily reward calendar's rule words and arithmetic (.cz-daily in components.css, its Liquid Glass half in glass.css, drawn
+// The daily reward calendar's rule words and arithmetic (.gz-daily in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/daily-reward.tsx). Dependency-free: the labels, the tile states, the grid's auto-placement of
 // its cells (a big day spans two columns), the column count, and the countdown's words.
 import { formatDuration } from "./game-time";
@@ -92,16 +92,16 @@ export function nextClaimText(labels: DailyRewardLabels, leftMs: number): string
   return fillDailyText(labels.next, { time: formatDuration(Math.max(0, leftMs), "clock") });
 }
 
-/** .cz-daily and its parts, the numbers the rule writes (px). */
+/** .gz-daily and its parts, the numbers the rule writes (px). */
 export const DAILY_RULE = {
-  /** .cz-daily: padding 16px, gap 14px; its container query at 560px puts every day in one row. */
+  /** .gz-daily: padding 16px, gap 14px; its container query at 560px puts every day in one row. */
   padding: 16,
   gap: 14,
   oneRowWidth: 560,
   narrowColumns: 4,
-  /** .cz-daily__grid: gap 10px. */
+  /** .gz-daily__grid: gap 10px. */
   gridGap: 10,
-  /** .cz-daily__tile: min-height 108px (132px in the container query), padding 8px 6px, gap 6px. */
+  /** .gz-daily__tile: min-height 108px (132px in the container query), padding 8px 6px, gap 6px. */
   tileMinHeight: 108,
   tileMinHeightWide: 132,
   tilePadY: 8,
@@ -110,42 +110,42 @@ export const DAILY_RULE = {
   /** --rwd-icon: 36px on a day, 52px on a big one. */
   icon: 36,
   iconBig: 52,
-  /** .cz-daily__day: 12.5px, weight 800, line-height 1.2. */
+  /** .gz-daily__day: 12.5px, weight 800, line-height 1.2. */
   dayPx: 12.5,
   dayWeight: 800,
   dayLineHeight: 1.2,
-  /** .cz-daily__title: 20px, weight 800, line-height 1.2. */
+  /** .gz-daily__title: 20px, weight 800, line-height 1.2. */
   titlePx: 20,
   titleWeight: 800,
   titleLineHeight: 1.2,
-  /** .cz-daily__streak: padding 3px 12px 3px 8px, gap 6px, 14px; its flame 20px. */
+  /** .gz-daily__streak: padding 3px 12px 3px 8px, gap 6px, 14px; its flame 20px. */
   streakPadY: 3,
   streakPadRight: 12,
   streakPadLeft: 8,
   streakGap: 6,
   streakPx: 14,
   streakFlame: 20,
-  /** .cz-daily__done: 24px, its check 14px. */
+  /** .gz-daily__done: 24px, its check 14px. */
   done: 24,
   doneCheck: 14,
-  /** .cz-daily__pill: padding 1px 12px, 12.5px, weight 800. */
+  /** .gz-daily__pill: padding 1px 12px, 12.5px, weight 800. */
   pillPadY: 1,
   pillPadX: 12,
   pillPx: 12.5,
   pillWeight: 800,
-  /** .cz-daily__miss: 12px, weight 800. */
+  /** .gz-daily__miss: 12px, weight 800. */
   missPx: 12,
   missWeight: 800,
-  /** .cz-daily__status: 15px, weight 800. */
+  /** .gz-daily__status: 15px, weight 800. */
   statusPx: 15,
   statusWeight: 800,
-  /** .cz-daily__bar: gap 10px 14px; its button min-height 44px. */
+  /** .gz-daily__bar: gap 10px 14px; its button min-height 44px. */
   barGapY: 10,
   barGapX: 14,
   barButton: 44,
-  /** button.cz-daily__tile:active travels 2px. */
+  /** button.gz-daily__tile:active travels 2px. */
   press: 2,
-  /** button.cz-daily__tile[data-state="today"] bounces 5px in 1.6 s, paused on hover. */
+  /** button.gz-daily__tile[data-state="today"] bounces 5px in 1.6 s, paused on hover. */
   bounce: 5,
   bounceSeconds: 1.6,
   /** The tile's ring around today: 4px. */
@@ -154,7 +154,7 @@ export const DAILY_RULE = {
 
 /** The rule's words: the animation the today tile plays (kitPlays reads it) and the tile's two drops. */
 export const DAILY_ANIMATION = {
-  bounce: "cz-daily-bounce 1.6s ease-in-out infinite",
+  bounce: "gz-daily-bounce 1.6s ease-in-out infinite",
 } as const;
 
 /** The per-day layout arithmetic: a tile's box in the grid, given the column count, the gap and the row heights. */

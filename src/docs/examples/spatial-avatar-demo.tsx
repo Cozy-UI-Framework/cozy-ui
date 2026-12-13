@@ -1,6 +1,6 @@
 import { withBase } from "../site/router";
 import { SpatialAvatar } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Where the discs of the row have their centres, in metres. */
 const COLUMNS = [-0.75, -0.3, 0.18, 0.7];
@@ -14,7 +14,7 @@ export default function SpatialAvatarDemo() {
       target={[0, 0.26, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The three sizes with their initials, as the 2D demo lays them out. */}
       <SpatialAvatar fallback="M" size="sm" position={[COLUMNS[0], ROW, 0.02]} />
       <SpatialAvatar fallback="Ox" position={[COLUMNS[1], ROW, 0.02]} />

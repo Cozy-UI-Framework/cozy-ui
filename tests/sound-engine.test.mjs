@@ -3,13 +3,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  COZY_SOUND_PRESET,
-  COZY_THEME_PACK,
+  GOOZZ_SOUND_PRESET,
+  GOOZZ_THEME_PACK,
   createSoundEngine,
   getSoundPreset,
   registerSoundPreset,
-  renderCozySound,
-  COZY_SOUND_MATERIALS,
+  renderGoozzSound,
+  GOOZZ_SOUND_MATERIALS,
   soundMaterialFor,
 } from "../src/lib/sound-engine.ts";
 
@@ -70,8 +70,8 @@ test("sound engine supports per-cue overrides and custom presets", () => {
   registerSoundPreset("test-pack", {
     press: () => { presetHits++; },
   });
-  assert.equal(getSoundPreset("test-pack").success, COZY_SOUND_PRESET.success);
-  assert.equal(COZY_THEME_PACK.soundPreset, "cozy");
+  assert.equal(getSoundPreset("test-pack").success, GOOZZ_SOUND_PRESET.success);
+  assert.equal(GOOZZ_THEME_PACK.soundPreset, "goozz");
 
   const engine = createSoundEngine({
     preset: "test-pack",
@@ -89,9 +89,9 @@ test("sound engine supports per-cue overrides and custom presets", () => {
 const ALL_CUES = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];
 
 test("every material renders every cue as clean, finite audio with a fade-out", () => {
-  for (const material of COZY_SOUND_MATERIALS) {
+  for (const material of GOOZZ_SOUND_MATERIALS) {
     for (const cue of ALL_CUES) {
-      const data = renderCozySound(material, cue, 48000, 1);
+      const data = renderGoozzSound(material, cue, 48000, 1);
       assert.ok(data.length > 48000 * 0.04 && data.length < 48000 * 1.5, `${material}/${cue} length`);
       let peak = 0;
       for (const v of data) { assert.ok(Number.isFinite(v), `${material}/${cue} finite`); peak = Math.max(peak, Math.abs(v)); }
@@ -102,15 +102,15 @@ test("every material renders every cue as clean, finite audio with a fade-out", 
 });
 
 test("renders are deterministic per take, and takes differ", () => {
-  const a = renderCozySound("paper", "tick", 44100, 1), b = renderCozySound("paper", "tick", 44100, 1), c = renderCozySound("paper", "tick", 44100, 2);
+  const a = renderGoozzSound("paper", "tick", 44100, 1), b = renderGoozzSound("paper", "tick", 44100, 1), c = renderGoozzSound("paper", "tick", 44100, 2);
   assert.deepEqual(a, b);
   assert.notDeepEqual(a, c);
 });
 
 test("the materials sound different: glass is brighter than plastic, paper has no long ring", () => {
   const bright = (d) => { let e = 0, de = 0; for (let i = 1; i < d.length; i++) { e += d[i] ** 2; de += (d[i] - d[i - 1]) ** 2; } return de / e; };
-  assert.ok(bright(renderCozySound("glass", "press", 48000)) > bright(renderCozySound("plastic", "press", 48000)) * 4);
-  assert.ok(renderCozySound("paper", "press", 48000).length < renderCozySound("glass", "press", 48000).length);
+  assert.ok(bright(renderGoozzSound("glass", "press", 48000)) > bright(renderGoozzSound("plastic", "press", 48000)) * 4);
+  assert.ok(renderGoozzSound("paper", "press", 48000).length < renderGoozzSound("glass", "press", 48000).length);
 });
 
 test("the default pack picks the material around the element, else the page's, else plastic", () => {

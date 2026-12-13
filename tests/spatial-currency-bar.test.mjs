@@ -1,4 +1,4 @@
-// The kit's wallet bar (currency-bar-state.ts) held against the rules that draw it (.cz-currency-bar and .cz-currency in
+// The kit's wallet bar (currency-bar-state.ts) held against the rules that draw it (.gz-currency-bar and .gz-currency in
 // components.css, their Liquid Glass half in glass.css) and the 2D component that fills them
 // (src/components/ui/currency-bar.tsx): every length the rule writes in em, the chip's layout, the count, the deltas and
 // the words a screen reader hears; then the Spatial component's wiring. Run: pnpm test
@@ -29,71 +29,71 @@ const bar = source("../src/components/ui/currency-bar.tsx");
 const near = (actual, expected, what) => assert.ok(Math.abs(actual - expected) < 1e-9, `${what}: ${actual} is not ${expected}`);
 
 test("the sizes of the bar are the rule's own --cb-fs and gap", () => {
-  plastic.declares(".cz-currency-bar", "--cb-fs: 16px", "gap: var(--cz-space-3)");
-  plastic.declares('.cz-currency-bar[data-size="sm"]', "--cb-fs: 14px", "gap: var(--cz-space-2)");
-  plastic.declares('.cz-currency-bar[data-size="lg"]', "--cb-fs: 20px", "gap: var(--cz-space-4)");
+  plastic.declares(".gz-currency-bar", "--cb-fs: 16px", "gap: var(--gz-space-3)");
+  plastic.declares('.gz-currency-bar[data-size="sm"]', "--cb-fs: 14px", "gap: var(--gz-space-2)");
+  plastic.declares('.gz-currency-bar[data-size="lg"]', "--cb-fs: 20px", "gap: var(--gz-space-4)");
   assert.deepEqual(CURRENCY_FONT, { sm: 14, md: 16, lg: 20 });
   assert.deepEqual(
     Object.values(CURRENCY_GAP_TOKEN).map((token) => tokens.space[token]),
     [8, 12, 16],
     "the gaps are tokens, read as the theme reads them",
   );
-  plastic.declares('.cz-currency-bar[data-orientation="vertical"]', "flex-direction: column", "flex-wrap: nowrap", "align-items: stretch", "width: max-content");
+  plastic.declares('.gz-currency-bar[data-orientation="vertical"]', "flex-direction: column", "flex-wrap: nowrap", "align-items: stretch", "width: max-content");
 });
 
 test("every length of a chip is the rule's, in plastic and under Liquid Glass", () => {
   plastic.declares(
-    ".cz-currency",
+    ".gz-currency",
     "min-height: 2.75em",
     "padding: 0 0.4em 0 0",
     "gap: 2px",
     "line-height: 1.2",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well), 0 3px 0 var(--cz-outline)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well), 0 3px 0 var(--gz-outline)",
     "margin-bottom: 3px",
   );
-  plastic.declares('.cz-currency-bar[data-size="sm"] .cz-currency', "min-height: 2.5em");
-  plastic.declares(".cz-currency__main", "gap: 0.45em", "padding: 0.25em 0.4em 0.25em 0.3em");
-  plastic.declares(".cz-currency__icon", "width: 1.7em", "height: 1.7em");
-  plastic.declares(".cz-currency__text", "gap: 0.2em", "min-width: 3ch");
-  plastic.declares(".cz-currency__line", "gap: 0.3em");
-  plastic.declares(".cz-currency__value", "font-weight: 800");
-  plastic.declares(".cz-currency__max", "font-size: 0.82em", "font-weight: 700", "color: var(--cz-text-muted)");
-  plastic.declares(".cz-currency__cap", "height: 0.4em", "min-width: 5em", "border: 1.5px solid var(--cz-outline)", "background: var(--cz-surface)");
-  plastic.declares(".cz-currency__cap-fill", "background: var(--cur, var(--cz-reward))");
-  plastic.declares(".cz-currency[data-full] .cz-currency__cap-fill", "background: var(--cz-success-bright)");
+  plastic.declares('.gz-currency-bar[data-size="sm"] .gz-currency', "min-height: 2.5em");
+  plastic.declares(".gz-currency__main", "gap: 0.45em", "padding: 0.25em 0.4em 0.25em 0.3em");
+  plastic.declares(".gz-currency__icon", "width: 1.7em", "height: 1.7em");
+  plastic.declares(".gz-currency__text", "gap: 0.2em", "min-width: 3ch");
+  plastic.declares(".gz-currency__line", "gap: 0.3em");
+  plastic.declares(".gz-currency__value", "font-weight: 800");
+  plastic.declares(".gz-currency__max", "font-size: 0.82em", "font-weight: 700", "color: var(--gz-text-muted)");
+  plastic.declares(".gz-currency__cap", "height: 0.4em", "min-width: 5em", "border: 1.5px solid var(--gz-outline)", "background: var(--gz-surface)");
+  plastic.declares(".gz-currency__cap-fill", "background: var(--cur, var(--gz-reward))");
+  plastic.declares(".gz-currency[data-full] .gz-currency__cap-fill", "background: var(--gz-success-bright)");
   plastic.declares(
-    ".cz-currency__add",
+    ".gz-currency__add",
     "width: 1.8em",
     "height: 1.8em",
     "margin-right: 0.15em",
-    "border: 2px solid var(--cz-outline)",
-    "background: var(--cz-success)",
-    "color: var(--cz-success-text)",
-    "box-shadow: 0 2px 0 var(--cz-outline)",
+    "border: 2px solid var(--gz-outline)",
+    "background: var(--gz-success)",
+    "color: var(--gz-success-text)",
+    "box-shadow: 0 2px 0 var(--gz-outline)",
   );
-  plastic.declares(".cz-currency__add svg", "width: 0.85em", "height: 0.85em");
-  plastic.declares(".cz-currency__delta", "padding: 1px 0.55em", "border: 2px solid var(--cz-outline)", "font-size: 0.85em", "font-weight: 800", "line-height: 1.3", "background: var(--cz-success)", "color: var(--cz-success-text)");
-  plastic.declares('.cz-currency__delta[data-sign="down"]', "background: var(--cz-danger)", "color: var(--cz-danger-text)");
-  plastic.declares(".cz-currency[data-alert]", "background: var(--cz-danger)", "color: var(--cz-danger-text)", "box-shadow: var(--cz-shadow-bevel), 0 3px 0 var(--cz-outline)");
+  plastic.declares(".gz-currency__add svg", "width: 0.85em", "height: 0.85em");
+  plastic.declares(".gz-currency__delta", "padding: 1px 0.55em", "border: 2px solid var(--gz-outline)", "font-size: 0.85em", "font-weight: 800", "line-height: 1.3", "background: var(--gz-success)", "color: var(--gz-success-text)");
+  plastic.declares('.gz-currency__delta[data-sign="down"]', "background: var(--gz-danger)", "color: var(--gz-danger-text)");
+  plastic.declares(".gz-currency[data-alert]", "background: var(--gz-danger)", "color: var(--gz-danger-text)", "box-shadow: var(--gz-shadow-bevel), 0 3px 0 var(--gz-outline)");
   glass.declares(
-    ".cz-currency:where(:not([data-alert]))",
+    ".gz-currency:where(:not([data-alert]))",
     "border-color: transparent",
-    "background: var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface-top) var(--cz-glass-board), transparent)",
-    "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)",
+    "background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)",
+    "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)",
   );
   const r = CURRENCY_RULE;
   // The words the component paints with and the drops it uses are the rule's own (the sheet is the source).
-  plastic.declares("button.cz-currency__main:hover", `background: ${r.hoverWash}`);
-  plastic.declares("button.cz-currency__main:active", `background: ${r.pressWash}`);
-  plastic.declares(".cz-currency__add:hover", `box-shadow: 0 ${r.addDropHover}px 0 var(--cz-outline)`);
-  plastic.declares(".cz-currency__add:active", `box-shadow: 0 ${r.addDropPress || "0"}${r.addDropPress ? "px" : ""} 0 var(--cz-outline)`);
-  assert.ok(plastic.declaration(".cz-currency", "box-shadow").startsWith(r.wellShadow), "the chip's face is the well, then the drop");
-  assert.ok(plastic.declaration(".cz-currency[data-alert]", "box-shadow").startsWith(r.alertShadow), "an alert chip's is the bevel, then the drop");
-  assert.deepEqual([r.hoverWash, r.pressWash], ["color-mix(in srgb, var(--cz-text) 7%, transparent)", "color-mix(in srgb, var(--cz-text) 12%, transparent)"]);
-  assert.deepEqual([r.addDropHover, r.addDropPress, r.alertShadow, r.wellShadow], [3, 0, "var(--cz-shadow-bevel)", "var(--cz-shadow-well)"]);
+  plastic.declares("button.gz-currency__main:hover", `background: ${r.hoverWash}`);
+  plastic.declares("button.gz-currency__main:active", `background: ${r.pressWash}`);
+  plastic.declares(".gz-currency__add:hover", `box-shadow: 0 ${r.addDropHover}px 0 var(--gz-outline)`);
+  plastic.declares(".gz-currency__add:active", `box-shadow: 0 ${r.addDropPress || "0"}${r.addDropPress ? "px" : ""} 0 var(--gz-outline)`);
+  assert.ok(plastic.declaration(".gz-currency", "box-shadow").startsWith(r.wellShadow), "the chip's face is the well, then the drop");
+  assert.ok(plastic.declaration(".gz-currency[data-alert]", "box-shadow").startsWith(r.alertShadow), "an alert chip's is the bevel, then the drop");
+  assert.deepEqual([r.hoverWash, r.pressWash], ["color-mix(in srgb, var(--gz-text) 7%, transparent)", "color-mix(in srgb, var(--gz-text) 12%, transparent)"]);
+  assert.deepEqual([r.addDropHover, r.addDropPress, r.alertShadow, r.wellShadow], [3, 0, "var(--gz-shadow-bevel)", "var(--gz-shadow-well)"]);
   assert.deepEqual([r.minHeightEm.md, r.minHeightEm.sm, r.minHeightEm.lg, r.addGap, r.drop, r.padRightEm], [2.75, 2.5, 2.75, 2, 3, 0.4]);
   assert.deepEqual([r.mainGapEm, r.mainPadYEm, r.mainPadLeftEm, r.mainPadRightEm, r.iconEm, r.textGapEm, r.minChars, r.lineGapEm, r.maxEm, r.lineHeight], [0.45, 0.25, 0.3, 0.4, 1.7, 0.2, 3, 0.3, 0.82, 1.2]);
   assert.deepEqual([r.valueWeight, r.maxWeight, r.capHeightEm, r.capMinEm, r.capBorder], [800, 700, 0.4, 5, 1.5]);
@@ -105,9 +105,9 @@ test("every length of a chip is the rule's, in plastic and under Liquid Glass", 
 
 test("the animations are the rules' own shorthands, and the kit plays each of them", () => {
   // The reduced-motion rules of the sheet say `animation: none` after these: what the rule plays is read from the rule that plays it.
-  plastic.declares(".cz-currency__delta", `animation: ${CURRENCY_ANIMATION.rise}`);
-  plastic.declares('.cz-currency[data-alert="0"]', `animation: ${CURRENCY_ANIMATION.shake[0]}`);
-  plastic.declares('.cz-currency[data-alert="1"]', `animation: ${CURRENCY_ANIMATION.shake[1]}`);
+  plastic.declares(".gz-currency__delta", `animation: ${CURRENCY_ANIMATION.rise}`);
+  plastic.declares('.gz-currency[data-alert="0"]', `animation: ${CURRENCY_ANIMATION.shake[0]}`);
+  plastic.declares('.gz-currency[data-alert="1"]', `animation: ${CURRENCY_ANIMATION.shake[1]}`);
   const rise = kitPlays(CURRENCY_ANIMATION.rise);
   assert.equal(rise.durationMs, 1200);
   assert.equal(rise.fill, "forwards");

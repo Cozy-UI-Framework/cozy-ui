@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialItemInfo } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Grain } from "@/docs/art";
 import { Gem, StrawHat } from "@/docs/art/game";
@@ -28,7 +28,7 @@ export default function SpatialItemInfoDemo() {
   const stage = fitStage(ROW.width, ROW.height);
   return (
     <SpatialDemoFrame status={log} camera={stage.camera} target={stage.target} orbit={stage.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       {/* The card of the 2D demo: the lotus hat against the straw hat, its deltas and its actions. */}
       <SpatialItemInfo
         id="demo-lotus-hat"

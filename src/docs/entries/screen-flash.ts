@@ -5,7 +5,7 @@ export const doc: ComponentDoc = {
   description: "A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.",
   examples: [
     { id: "screen-flash-demo", description: "Replay restarts the moment: a PERFECT! title with a flash at 0.4 s and again at 1.1 s." },
-    { id: "screen-flash-scrub", title: "Scrub with a CozyFrame", description: "Drag the slider across the two peaks. Each position draws the same picture every time." },
+    { id: "screen-flash-scrub", title: "Scrub with a GoozzFrame", description: "Drag the slider across the two peaks. Each position draws the same picture every time." },
   ],
   usage: `import { ScreenFlash } from "@/components/ui/screen-flash"\n\n<div className="relative aspect-video overflow-hidden">\n  <ScreenFlash at={0.4} />\n</div>\n\n<ScreenFlash at={[0.4, 1.1]} tone="reward" peak={0.6} width={0.15} />`,
   props: [
@@ -16,9 +16,9 @@ export const doc: ComponentDoc = {
     { name: "className / style", type: "string / CSSProperties", default: "", description: "Added to the flash element. Any other div attribute is passed through." },
   ],
   notes: [
-    "`at` is the clock time in seconds a moment starts. Outside a CozyFrame the clock starts when the component mounts, so the default `at={0}` means now.",
-    "Inside a CozyFrame the same time always draws the same picture.",
-    "Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a CozyFrame ignores the setting so renders stay identical.",
+    "`at` is the clock time in seconds a moment starts. Outside a GoozzFrame the clock starts when the component mounts, so the default `at={0}` means now.",
+    "Inside a GoozzFrame the same time always draws the same picture.",
+    "Under `prefers-reduced-motion` a live ScreenFlash draws nothing and SpeedLines holds still; a GoozzFrame ignores the setting so renders stay identical.",
     "Both fill the nearest positioned ancestor.",
   ],
 };

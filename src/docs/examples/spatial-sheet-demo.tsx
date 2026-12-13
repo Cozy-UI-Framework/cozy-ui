@@ -4,28 +4,28 @@ import {
   SpatialCheckbox,
   SpatialSheet,
   SpatialText,
-  useCozySpatialTheme,
+  useGoozzSpatialTheme,
   useSpatialDialogFlow,
   type SpatialSheetSide,
 } from "@/spatial";
 import { useSpatialFrame } from "@/spatial/surface";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 /** The edges the sheet slides from, as the 2D one is given them. */
 const SIDES: SpatialSheetSide[] = ["top", "right", "bottom", "left"];
 /** Where the trigger stands on the console, in metres, and how wide it is. */
 const TRIGGER = { x: 0.18, y: 0.36, width: 0.42 };
-/** .cz-checkbox: 28px square. */
+/** .gz-checkbox: 28px square. */
 const CHECK_SIDE = 28;
 
 /**
- * One .cz-label row of the build sheet: a checkbox with its name beside it, var(--cz-space-2) apart, on the
+ * One .gz-label row of the build sheet: a checkbox with its name beside it, var(--gz-space-2) apart, on the
  * row's top edge. The checkbox stands where the frame puts its box, at the size the rule gives it.
  */
 function OptionRow({ id, text, at, checked, onChange }: { id: string; text: string; at: number; checked: boolean; onChange: (on: boolean) => void }) {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!frame) return null;
   return (
     <>
@@ -40,9 +40,9 @@ function OptionRow({ id, text, at, checked, onChange }: { id: string; text: stri
 /** The rows the demo puts on the board: three options and the footer button, on the row the board gives them. */
 function BuildRows({ rows, onDone }: { rows: { text: string; id: string; checked: boolean; onChange: (on: boolean) => void }[]; onDone: () => void }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!flow) return null;
-  // The rows var(--cz-space-3) apart, the footer button a grid gap under the last one, to the right.
+  // The rows var(--gz-space-3) apart, the footer button a grid gap under the last one, to the right.
   const rowGap = tokens.space["3"];
   const button = { x: flow.width - 96, y: flow.at + rows.length * (CHECK_SIDE + rowGap) - rowGap + tokens.space["4"], width: 96, height: tokens.size.controlMd };
   return (
@@ -81,7 +81,7 @@ export default function SpatialSheetDemo() {
         </DemoField>
       }
     >
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialSheet
         trigger={<SpatialButton id="demo-sheet-trigger" label="Build" variant="reward" width={TRIGGER.width} position={[TRIGGER.x, TRIGGER.y, 0.02]} />}
         title="Build"

@@ -9,7 +9,7 @@ export default function Demo() {
   return (
     <div className="grid w-full gap-3">
       <div><Button variant="secondary" onClick={() => setOpen(true)}>End of day</Button></div>
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Arrow keys move between the buttons."}</p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Arrow keys move between the buttons."}</p>
       <GameMenu
         open={open}
         onOpenChange={setOpen}

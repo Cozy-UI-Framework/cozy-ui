@@ -1,10 +1,10 @@
 // The time a prop or the camera is drawn at, in seconds. A piece takes it from its `t` prop; failing that
 // from the nearest <SpatialClock time={…}>, which a scene sets once (from a video frame, from a slider); failing
-// that from the kit's own clock (useCozyTime: live, from mount). React context does not cross an R3F <Canvas>, so a
-// CozyFrame outside the canvas cannot reach a piece inside it: give the piece `t`, or wrap it in <SpatialClock>.
+// that from the kit's own clock (useGoozzTime: live, from mount). React context does not cross an R3F <Canvas>, so a
+// GoozzFrame outside the canvas cannot reach a piece inside it: give the piece `t`, or wrap it in <SpatialClock>.
 // Under prefers-reduced-motion a piece with no time given shows its settled state, `rest`.
 import * as React from "react";
-import { useCozyTime } from "@/components/ui/cozy-frame";
+import { useGoozzTime } from "@/components/ui/goozz-frame";
 import { prefersReducedMotion } from "./material";
 
 const SpatialClockContext = React.createContext<number | null>(null);
@@ -28,7 +28,7 @@ function useSpatialTime(t?: number, { rest = 0, active = true }: SpatialTimeOpti
   const clock = React.useContext(SpatialClockContext);
   const given = t ?? clock ?? undefined;
   const still = prefersReducedMotion() || !active;
-  const live = useCozyTime({ paused: given !== undefined || still });
+  const live = useGoozzTime({ paused: given !== undefined || still });
   if (given !== undefined) return given;
   return still ? rest : live;
 }

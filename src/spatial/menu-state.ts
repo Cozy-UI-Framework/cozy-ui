@@ -1,23 +1,23 @@
-// The arithmetic of the kit's dropdown menu (src/components/ui/dropdown-menu.tsx, on Radix, drawn by .cz-menu):
+// The arithmetic of the kit's dropdown menu (src/components/ui/dropdown-menu.tsx, on Radix, drawn by .gz-menu):
 // when the board opens and closes, the lengths of its rows, and the typeahead its keyboard plays. Pure state, as
 // tooltip-state.ts: SpatialDropdownMenu reads it, and the tests hold it against the 2D component and the rule.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 
-/** The lengths of .cz-menu and its rows that are numbers of the rule, not of a token. */
+/** The lengths of .gz-menu and its rows that are numbers of the rule, not of a token. */
 export const MENU = {
-  /** .cz-menu__item: min-height 40px — every interactive row stands 40px tall. */
+  /** .gz-menu__item: min-height 40px — every interactive row stands 40px tall. */
   itemHeight: 40,
-  /** .cz-menu__item padding: 0 var(--cz-space-3) 0 34px — where the row's label begins. Its right is the --cz-space-3 of the rule, read from the theme. */
+  /** .gz-menu__item padding: 0 var(--gz-space-3) 0 34px — where the row's label begins. Its right is the --gz-space-3 of the rule, read from the theme. */
   labelLeft: 34,
-  /** .cz-menu__indicator: left 9px, an 18px square, its svg 16px. */
+  /** .gz-menu__indicator: left 9px, an 18px square, its svg 16px. */
   indicatorAt: 9,
   indicatorSide: 18,
   indicatorGlyph: 16,
-  /** .cz-menu__separator: height 2px. Its margins are the --cz-space-1 and --cz-space-2 of the rule, read from the theme. */
+  /** .gz-menu__separator: height 2px. Its margins are the --gz-space-1 and --gz-space-2 of the rule, read from the theme. */
   separatorHeight: 2,
-  /** .cz-menu__item[data-disabled]: opacity 0.5. */
+  /** .gz-menu__item[data-disabled]: opacity 0.5. */
   disabledOpacity: 0.5,
-  /** .cz-menu__item[data-highlighted]: box-shadow 0 3px 0 var(--cz-outline) under, translate 0 -2px up. */
+  /** .gz-menu__item[data-highlighted]: box-shadow 0 3px 0 var(--gz-outline) under, translate 0 -2px up. */
   rowDrop: 3,
   rowRise: 2,
   /** The chevron of a sub-menu row: the kit's 16px glyphs (the 2D kit has no sub-menu rule; its glyph set gives the marker). */
@@ -26,25 +26,25 @@ export const MENU = {
 
 /** The animations the menu's own rules play, exactly as they write them. */
 export const MENU_ANIMATION = {
-  /** .cz-menu__indicator svg, as a check is stamped into a marked row. */
-  stamp: "cz-stamp var(--cz-motion-base) var(--cz-motion-ease-bounce)",
+  /** .gz-menu__indicator svg, as a check is stamped into a marked row. */
+  stamp: "gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce)",
 } as const;
 
 /** The lengths of the menu's search row that are numbers of the rule, not of a token. */
 export const MENU_SEARCH = {
-  /** .cz-menu__search: height 40px; its glyph 16px (.cz-menu__search svg). */
+  /** .gz-menu__search: height 40px; its glyph 16px (.gz-menu__search svg). */
   fieldHeight: 40,
   glyph: 16,
-  /** .cz-menu__search-wrap: border-bottom 2px solid var(--cz-surface-sunken). Its padding and margins are the --cz-space-1 and --cz-space-2 of the rules, read from the theme. */
+  /** .gz-menu__search-wrap: border-bottom 2px solid var(--gz-surface-sunken). Its padding and margins are the --gz-space-1 and --gz-space-2 of the rules, read from the theme. */
   wrapBorder: 2,
 } as const;
 
 /**
- * The board's own background (.cz-popover, .cz-menu), as its rules write it. The sticky search wrap takes it
+ * The board's own background (.gz-popover, .gz-menu), as its rules write it. The sticky search wrap takes it
  * over (background: inherit), so the rows that scroll under it show nothing past it: the wrap is painted with
  * the slice of this gradient that stands where the wrap stands, in the board's own frame.
  */
-export const MENU_BOARD_BACKGROUND = "linear-gradient(180deg, var(--cz-surface-top), var(--cz-surface) 50%, var(--cz-surface-bottom))";
+export const MENU_BOARD_BACKGROUND = "linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface) 50%, var(--gz-surface-bottom))";
 
 /**
  * The fold the 2D search matches with (src/components/ui/dropdown-menu.tsx): the case gone, the accents gone
@@ -73,13 +73,13 @@ export function menuMatches(query: string, label: string, keywords?: readonly st
 }
 
 /**
- * What .cz-menu__item[data-highlighted] paints itself with, as its rule writes it: `background:
- * var(--cz-shadow-plastic), var(--cz-secondary)` — the satin dome of the kit over the secondary face the
+ * What .gz-menu__item[data-highlighted] paints itself with, as its rule writes it: `background:
+ * var(--gz-shadow-plastic), var(--gz-secondary)` — the satin dome of the kit over the secondary face the
  * surface already paints. Read by cssGradient, never retyped. Under Liquid Glass the row takes
- * `--cz-glass-fill-hover` instead, which the surface paints as its clear hover veil.
+ * `--gz-glass-fill-hover` instead, which the surface paints as its clear hover veil.
  */
 export const MENU_PAINT = {
-  dome: "var(--cz-shadow-plastic)",
+  dome: "var(--gz-shadow-plastic)",
 } as const;
 
 export type MenuState = { open: boolean };

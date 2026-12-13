@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-display-text",
   section: "Motion & video",
   order: 10,
-  short: "3D Cozy display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
+  short: "3D display text: the kit's heaviest lettering, an outline and a solid wall under each letter, in four sizes and five tones.",
   card: {
     what: "Big outlined lettering for titles, callouts and game moments, with the kit's face, outline and wall drawn in depth.",
     props: "children, size, tone",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy display text, the .cz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for \"LEVEL UP!\" and \"PERFECT!\". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.",
+    "3D display text, the .gz-display of the kit: lettering at weight 900 and line-height 0.95, its face (--face) in the palette's surface or text colour, an outline in --edge and a solid wall under it, scaled to its size: a toy block, for \"LEVEL UP!\" and \"PERFECT!\". Four sizes (md, lg, xl and a hero that follows the board's width) and five tones (surface, reward, primary, success, info) take the rule's own colours, read through the theme. It is a canvas texture, so it draws in WebGL, VR and AR. Static: it takes no place on the mirror, as the 2D span has no role.",
   examples: [
     {
       id: "spatial-display-text-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialDisplayText, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialDisplayText, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.4, 1.7], fov: 38 }}>
@@ -43,8 +43,8 @@ import { SpatialDisplayText, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
     { name: "id", type: "string", default: "", description: "The name of the piece in the scene." },
   ],
   notes: [
-    "Carried from `.cz-display`: weight 900, line-height 0.95, the face of each tone (`--face`), the outline (`-webkit-text-stroke-width: max(3px, 0.075em)`) and the wall (`text-shadow: 0 0.07em 0 var(--edge)`), each resolved from em to design px at the size, as the reader resolves no em.",
-    "The face is the rule's own `light-dark(var(--cz-surface), var(--cz-text))` on the surface tone, read through the theme and handed to the text as its ink, since a text takes a palette tone only.",
+    "Carried from `.gz-display`: weight 900, line-height 0.95, the face of each tone (`--face`), the outline (`-webkit-text-stroke-width: max(3px, 0.075em)`) and the wall (`text-shadow: 0 0.07em 0 var(--edge)`), each resolved from em to design px at the size, as the reader resolves no em.",
+    "The face is the rule's own `light-dark(var(--gz-surface), var(--gz-text))` on the surface tone, read through the theme and handed to the text as its ink, since a text takes a palette tone only.",
     "The hero size is the 2D clamp with its 12vw read as a share of the board: min(10rem, max(4rem, width * 0.12)) of the nearest surface's width. With no surface it is the 10rem cap. There is no viewport in 3D.",
     "Not carried: `letter-spacing: 0.01em` (the text is laid out at the kit's own tracking), and `paint-order` beyond stroke then fill, which the text draws in that order already. The 2D `asChild` and `className` have no meaning in 3D and are not taken.",
     "No icon, no mirror role: the 2D display text is a span with no role, so the text is read with the words around it.",

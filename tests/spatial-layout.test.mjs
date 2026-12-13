@@ -1,4 +1,4 @@
-// Unit tests for Cozy Spatial single-line layout (design px).
+// Unit tests for Goozz Spatial single-line layout (design px).
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -103,11 +103,11 @@ const near = (actual, expected, tolerance = 1e-9) => assert.ok(Math.abs(actual -
 test("layoutCard stacks a title, a description, a divider and one block of rows at the card's kit sizes", () => {
   const layout = layoutCard(245, PUMP, METRICS);
   assert.deepEqual(layout.title, { x: 20, y: 20, width: 84, height: 26 });
-  // 4px under the title (.cz-card header gap), as wide as the text
+  // 4px under the title (.gz-card header gap), as wide as the text
   assert.deepEqual(layout.subtitle, { x: 20, y: 50, width: 105, height: 20 });
-  // 16px under the description, 2px thick, across the content (.cz-card gap, .cz-separator)
+  // 16px under the description, 2px thick, across the content (.gz-card gap, .gz-separator)
   assert.deepEqual(layout.divider, { x: 20, y: 86, width: 205, height: 2 });
-  // 16px under the divider; 8px above and below the rows, 4px between them (.cz-iteminfo__stats)
+  // 16px under the divider; 8px above and below the rows, 4px between them (.gz-iteminfo__stats)
   assert.deepEqual(layout.stats, { x: 20, y: 104, width: 205, height: 84 });
   assert.deepEqual(layout.rows, [
     { label: { x: 32, y: 112, width: 56, height: 20 }, value: { x: 164, y: 112, width: 49, height: 20 } },
@@ -260,29 +260,29 @@ test("the panel, label and button layouts stay in step with the 2D rules they ta
   const css = read("../src/styles/components.css");
   const expects = [
     // the card: its padding and the gap between the header, the separator and the rows
-    ".cz-card {\n    display: flex;\n    flex-direction: column;\n    gap: var(--cz-space-4);\n    padding: var(--cz-space-5);",
+    ".gz-card {\n    display: flex;\n    flex-direction: column;\n    gap: var(--gz-space-4);\n    padding: var(--gz-space-5);",
     // the block of rows
-    ".cz-iteminfo__stats { display: grid; gap: 4px; margin: 0; padding: var(--cz-space-2) var(--cz-space-3); border-radius: var(--cz-radius-md); background: var(--cz-surface-sunken); }",
-    ".cz-iteminfo__stat { display: flex; justify-content: space-between; gap: var(--cz-space-3); }",
+    ".gz-iteminfo__stats { display: grid; gap: 4px; margin: 0; padding: var(--gz-space-2) var(--gz-space-3); border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); }",
+    ".gz-iteminfo__stat { display: flex; justify-content: space-between; gap: var(--gz-space-3); }",
     // the header divider
-    ".cz-separator[data-orientation=\"horizontal\"] { width: 100%; height: 2px; }",
+    ".gz-separator[data-orientation=\"horizontal\"] { width: 100%; height: 2px; }",
     // the close control of a dialog and its icon-sm size
-    ".cz-dialog__close { position: absolute; top: 10px; right: 10px; }",
-    ".cz-button--icon.cz-button--sm { width: var(--cz-size-touch); min-height: var(--cz-size-touch); }",
+    ".gz-dialog__close { position: absolute; top: 10px; right: 10px; }",
+    ".gz-button--icon.gz-button--sm { width: var(--gz-size-touch); min-height: var(--gz-size-touch); }",
     // the status pill a label mirrors: 4px by 12px inside, 8px between the lamp and its label, a 12px lamp
-    ".cz-status--pill {\n    padding: 4px var(--cz-space-3);",
-    "gap: var(--cz-space-2);\n    font-size: var(--cz-font-size-sm);\n    line-height: 1.25;",
-    "width: 12px;\n    height: 12px;\n    flex-shrink: 0;\n    border: 2px solid var(--cz-outline);",
-    // selection and keyboard focus: a 3px --cz-ring band, flush or 3px out
-    ".cz-status[data-selected=\"true\"] { box-shadow: 0 0 0 3px var(--cz-ring); }",
-    ".cz-button[data-force=\"focus\"] { outline: 3px solid var(--cz-ring); outline-offset: 3px; }",
+    ".gz-status--pill {\n    padding: 4px var(--gz-space-3);",
+    "gap: var(--gz-space-2);\n    font-size: var(--gz-font-size-sm);\n    line-height: 1.25;",
+    "width: 12px;\n    height: 12px;\n    flex-shrink: 0;\n    border: 2px solid var(--gz-outline);",
+    // selection and keyboard focus: a 3px --gz-ring band, flush or 3px out
+    ".gz-status[data-selected=\"true\"] { box-shadow: 0 0 0 3px var(--gz-ring); }",
+    ".gz-button[data-force=\"focus\"] { outline: 3px solid var(--gz-ring); outline-offset: 3px; }",
     // the button: its gap, its padding and its pending ring
-    "gap: var(--cz-space-2);\n    min-height: var(--cz-size-control-md);",
-    "padding: 0 var(--cz-space-5);",
-    ".cz-spinner { display: inline-block; flex-shrink: 0; width: 1.1em; height: 1.1em; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: cz-spin 0.8s linear infinite; }",
+    "gap: var(--gz-space-2);\n    min-height: var(--gz-size-control-md);",
+    "padding: 0 var(--gz-space-5);",
+    ".gz-spinner { display: inline-block; flex-shrink: 0; width: 1.1em; height: 1.1em; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gz-spin 0.8s linear infinite; }",
   ];
   for (const text of expects) assert.ok(css.includes(text), `components.css no longer contains: ${text}`);
-  assert.ok(read("../src/components/ui/dialog.tsx").includes("<Button variant=\"outline\" size=\"icon-sm\" className=\"cz-dialog__close\""), "the dialog close is an outline icon-sm button");
+  assert.ok(read("../src/components/ui/dialog.tsx").includes("<Button variant=\"outline\" size=\"icon-sm\" className=\"gz-dialog__close\""), "the dialog close is an outline icon-sm button");
   assert.ok(read("../src/components/ui/card.tsx").includes("gap-1"), "a card header sets its title 4px above its description");
 });
 
@@ -307,7 +307,7 @@ test("a control in the corner of the header fits above the divider, with or with
 
 const box = (x, y, width, height) => ({ x, y, width, height });
 
-test("a grid lays its cells out a row at a time: .cz-calendar__row is seven columns of 40px, 4px apart", () => {
+test("a grid lays its cells out a row at a time: .gz-calendar__row is seven columns of 40px, 4px apart", () => {
   const cells = Array.from({ length: 31 }, () => ({}));
   const week = layoutGrid({ width: 304 }, Array.from({ length: 7 }, () => 40), cells.slice(0, 7), { gap: 4, rowHeight: 44 });
   assert.deepEqual(week.tracks, [40, 40, 40, 40, 40, 40, 40]);
@@ -329,7 +329,7 @@ test("a grid lays its cells out a row at a time: .cz-calendar__row is seven colu
 });
 
 test("a column that shares what is left never goes under its minimum, and a column in px keeps it", () => {
-  // .cz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)) with 6px between, over 400px.
+  // .gz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)) with 6px between, over 400px.
   const attrs = layoutGrid({ width: 400 }, Array.from({ length: autoFill(400, 118, 6) }, () => ({ min: 118, fr: 1 })), [{}, {}, {}, {}], { gap: 6 });
   const each = (400 - 2 * 6) / 3;
   assert.deepEqual(attrs.tracks, [each, each, each], "three columns of 400 less two gaps, shared alike");
@@ -344,7 +344,7 @@ test("a column that shares what is left never goes under its minimum, and a colu
   const parts = layoutGrid({ width: 306 }, [{ min: 0, fr: 1 }, { min: 0, fr: 2 }], [{}, {}], { gap: 6 });
   assert.deepEqual(parts.tracks, [100, 200]);
 
-  // .cz-alert: an icon as wide as it is, then the text in what is left; the description goes to the second column.
+  // .gz-alert: an icon as wide as it is, then the text in what is left; the description goes to the second column.
   const alert = layoutGrid({ width: 344 }, [36, { min: 0, fr: 1 }], [{}, {}, { column: 1 }], { gap: { x: 12, y: 2 } });
   assert.deepEqual(alert.tracks, [36, 296]);
   assert.deepEqual(alert.cells, [box(0, 0, 36, 0), box(48, 0, 296, 0), box(48, 2, 296, 0)], "the icon and the title share a row, the description the next");
@@ -357,7 +357,7 @@ test("a column that shares what is left never goes under its minimum, and a colu
 });
 
 test("an item that takes the whole row does, wherever the ones before it ended, and one that keeps its size sits where place says", () => {
-  // .cz-inventory__grid: slots in columns, and .cz-inventory__empty across all of them.
+  // .gz-inventory__grid: slots in columns, and .gz-inventory__empty across all of them.
   const inventory = layoutGrid({ width: 200 }, [60, 60, 60], [{}, {}, { span: 3 }, {}], { gap: 8 });
   assert.deepEqual(inventory.cells.slice(0, 2), [box(0, 0, 60, 0), box(68, 0, 60, 0)]);
   assert.deepEqual(inventory.cells[2], box(0, 8, 196, 0), "two columns taken, so the empty note starts the next row, three columns and both gaps wide");
@@ -401,9 +401,9 @@ test("an image is filtered as its rule filters it: the rule's own words go to th
   // What the kit writes of a filter over an image: the locked art of a gallery card and of its stage is blacked
   // out, and the icon of a map chip that is off is grey. The words are the rule's; the component keeps none.
   for (const [selector, written] of [
-    ['.cz-gallery__card[data-locked] .cz-gallery__art > *', "filter: brightness(0)"],
-    [".cz-gallery__stage[data-locked] > *", "filter: brightness(0)"],
-    ['.cz-map__chip[aria-pressed="false"] .cz-map__chip-icon', "filter: grayscale(1)"],
+    ['.gz-gallery__card[data-locked] .gz-gallery__art > *', "filter: brightness(0)"],
+    [".gz-gallery__stage[data-locked] > *", "filter: brightness(0)"],
+    ['.gz-map__chip[aria-pressed="false"] .gz-map__chip-icon', "filter: grayscale(1)"],
   ]) {
     plastic.declares(selector, written);
   }

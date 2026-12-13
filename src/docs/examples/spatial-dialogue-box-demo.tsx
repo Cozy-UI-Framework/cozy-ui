@@ -1,7 +1,7 @@
 import * as React from "react";
 import { SpatialDialogueBox, type SpatialDialogueLine } from "@/spatial";
 import { RiceGlyph } from "@/components/ui/glyphs";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
 /** The board: the 2D box's own width (its max-width, 960px) at the height its line and choices take. */
@@ -44,7 +44,7 @@ export default function SpatialDialogueBoxDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <SpatialDialogueBox
         id="demo-dialogue"
         line={line}

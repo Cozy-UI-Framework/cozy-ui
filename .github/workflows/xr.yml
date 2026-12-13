@@ -1,6 +1,6 @@
 name: XR emulator
 
-# Informational only. An emulated Meta Quest 3 (@0xtrou/cozy-ui-xr-emulator, through the docs flag ?xr=emulate)
+# Informational only. An emulated Meta Quest 3 (@0xtrou/goozz-ui-xr-emulator, through the docs flag ?xr=emulate)
 # enters immersive VR and AR on the Spatial Button docs page: scripts/xr-check.mjs. SwiftShader on the runner: it
 # proves sessions, rendering and errors, not frame rate or optics.
 # NEVER add "XR emulator" to the required status checks / branch protection: nothing may depend on this job.
@@ -14,7 +14,7 @@ on:
       - "src/docs/xr-flag.ts"
       - "src/main.tsx"
       - "src/docs/examples/spatial-*"
-      - "packages/cozy-ui-xr-emulator/**"
+      - "packages/goozz-ui-xr-emulator/**"
       - "scripts/xr-check.mjs"
       - ".github/workflows/xr.yml"
       - "package.json"

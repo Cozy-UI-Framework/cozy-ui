@@ -12,7 +12,7 @@ export default function Controlled() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <Button onClick={() => { setStatus("idle"); setOpen(true); }}>Buy a lantern</Button>
-      <p className="text-sm" style={{ color: "var(--cz-text-muted)" }}>The first try fails, the retry works. Status: {status}</p>
+      <p className="text-sm" style={{ color: "var(--gz-text-muted)" }}>The first try fails, the retry works. Status: {status}</p>
       <PurchaseDialog
         open={open}
         onOpenChange={(o) => { setOpen(o); if (!o) setFail(true); }}

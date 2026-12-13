@@ -1,0 +1,48 @@
+{
+  "name": "@0xtrou/goozz-ui-mcp",
+  "version": "0.2.0",
+  "mcpName": "io.github.0xtrou/goozz-ui-mcp",
+  "description": "MCP server for Goozz UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
+  "license": "MIT",
+  "author": "0xtrou",
+  "homepage": "https://framework.solo.engineer/goozz-ui/docs/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goozz-ui/goozz-ui.git",
+    "directory": "packages/goozz-ui-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/goozz-ui/goozz-ui/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcpfs",
+    "goozz-ui",
+    "shadcn",
+    "react",
+    "components"
+  ],
+  "type": "module",
+  "bin": {
+    "goozz-ui-mcp": "./server.js"
+  },
+  "main": "./server.js",
+  "files": [
+    "server.js",
+    "data.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

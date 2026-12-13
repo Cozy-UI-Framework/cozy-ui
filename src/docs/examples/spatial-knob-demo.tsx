@@ -1,6 +1,6 @@
 import * as React from "react";
-import { SpatialKnob, useCozySpatialTheme } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialKnob, useGoozzSpatialTheme } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
 import { MeasuredRow } from "@/docs/spatial/stage-measure";
 
@@ -11,7 +11,7 @@ const ROW: [number, number, number] = [0, (STAGE.floor + STAGE.top) / 2, 0.02];
 
 /** The 2D demo's row (`items-end justify-center gap-6`): its dial, and the tones of the kit in the three sizes of the rule. */
 function KnobRow({ speed, setSpeed, pending, error, disabled }: { speed: number; setSpeed: (value: number) => void; pending: boolean; error: boolean; disabled: boolean }) {
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   return (
     <MeasuredRow centre={ROW} gap={tokens.space["6"]}>
       {/* The dial of the 2D demo: drag it up and down, hold Shift for a fine one, wheel it, or step it by key. */}
@@ -41,7 +41,7 @@ export default function SpatialKnobDemo() {
       target={STAGE.target}
       orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <KnobRow speed={speed} setSpeed={setSpeed} pending={pending} error={error} disabled={disabled} />
     </SpatialDemoFrame>
   );

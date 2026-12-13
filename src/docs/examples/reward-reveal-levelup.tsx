@@ -18,7 +18,7 @@ export default function Demo() {
     <div className="grid w-full gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={() => setOpen(true)}>Level up!</Button>
-        <span className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">Coins earned: <strong>{coins}</strong></span>
+        <span className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">Coins earned: <strong>{coins}</strong></span>
       </div>
       <RewardReveal
         open={open}

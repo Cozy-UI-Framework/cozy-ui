@@ -162,16 +162,16 @@ function TimeSeriesChart({
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
       aria-invalid={hasError || undefined}
-      className={cn("cz-chart", className)}
+      className={cn("gz-chart", className)}
       {...props}
     >
       {(title != null || series.length > 0) && (
-        <div className="cz-chart__head">
-          <div className="cz-chart__titles">
-            {title != null && <h4 className="cz-chart__title">{title}</h4>}
-            {pending && <span className="cz-spinner cz-chart__spinner" aria-hidden />}
+        <div className="gz-chart__head">
+          <div className="gz-chart__titles">
+            {title != null && <h4 className="gz-chart__title">{title}</h4>}
+            {pending && <span className="gz-spinner gz-chart__spinner" aria-hidden />}
           </div>
-          <div className="cz-chart__legend" role="list">
+          <div className="gz-chart__legend" role="list">
             {series.map((s, idx) => {
               const tone = s.tone ?? TONES[idx % TONES.length];
               const isSelected = activeSelected === s.id;
@@ -182,13 +182,13 @@ function TimeSeriesChart({
                   type="button"
                   role="listitem"
                   data-selected={isSelected || undefined}
-                  className={cn("cz-chart__pill", `cz-chart__tone--${tone}`)}
+                  className={cn("gz-chart__pill", `gz-chart__tone--${tone}`)}
                   onClick={() => handleSelect(s.id)}
                 >
-                  <span className="cz-chart__swatch" aria-hidden />
+                  <span className="gz-chart__swatch" aria-hidden />
                   <span>{s.label}</span>
                   {latest && (
-                    <strong className="cz-chart__pill-val">
+                    <strong className="gz-chart__pill-val">
                       {formatValue(latest.value)}{s.unit ?? unit ? ` ${s.unit ?? unit}` : ""}
                     </strong>
                   )}
@@ -200,14 +200,14 @@ function TimeSeriesChart({
       )}
 
       {hasError ? (
-        <div className="cz-chart__state cz-chart__state--error" role="alert">
+        <div className="gz-chart__state gz-chart__state--error" role="alert">
           {typeof error === "string" ? error : "Failed to load chart data."}
         </div>
       ) : !allPoints.length ? (
-        <div className="cz-chart__state">{emptyText}</div>
+        <div className="gz-chart__state">{emptyText}</div>
       ) : (
         <div
-          className="cz-chart__plot"
+          className="gz-chart__plot"
           tabIndex={0}
           role="img"
           aria-label={typeof title === "string" ? `${title} time series chart` : "Time series chart"}
@@ -216,7 +216,7 @@ function TimeSeriesChart({
           style={{ height }}
         >
           <svg
-            className="cz-chart__svg"
+            className="gz-chart__svg"
             viewBox={`0 0 ${W} ${H}`}
             preserveAspectRatio="xMidYMid meet"
             onPointerMove={(e) => scrubFromClientX(e.currentTarget, e.clientX)}
@@ -225,8 +225,8 @@ function TimeSeriesChart({
           >
             {yTicks.map((tk, i) => (
               <g key={i}>
-                <line x1={padL} y1={tk.y} x2={W - padR} y2={tk.y} className="cz-chart__grid" />
-                <text x={padL - 8} y={tk.y} className="cz-chart__axis" textAnchor="end" dominantBaseline="central">
+                <line x1={padL} y1={tk.y} x2={W - padR} y2={tk.y} className="gz-chart__grid" />
+                <text x={padL - 8} y={tk.y} className="gz-chart__axis" textAnchor="end" dominantBaseline="central">
                   {formatValue(tk.v)}
                 </text>
               </g>
@@ -235,10 +235,10 @@ function TimeSeriesChart({
             {thresholds?.map((th, i) => {
               const y = yOf(th.value);
               return (
-                <g key={i} className={cn("cz-chart__threshold", `cz-chart__tone--${th.tone ?? "warning"}`)}>
-                  <line x1={padL} y1={y} x2={W - padR} y2={y} className="cz-chart__threshold-line" />
+                <g key={i} className={cn("gz-chart__threshold", `gz-chart__tone--${th.tone ?? "warning"}`)}>
+                  <line x1={padL} y1={y} x2={W - padR} y2={y} className="gz-chart__threshold-line" />
                   {th.label && (
-                    <text x={W - padR - 4} y={y - 5} className="cz-chart__threshold-label" textAnchor="end">
+                    <text x={W - padR - 4} y={y - 5} className="gz-chart__threshold-label" textAnchor="end">
                       {th.label}
                     </text>
                   )}
@@ -260,19 +260,19 @@ function TimeSeriesChart({
                   key={s.id}
                   data-selected={isSelected || undefined}
                   data-dimmed={dimmed || undefined}
-                  className={cn("cz-chart__series", `cz-chart__tone--${tone}`)}
+                  className={cn("gz-chart__series", `gz-chart__tone--${tone}`)}
                   onClick={() => handleSelect(s.id)}
                 >
-                  {(s.area ?? series.length === 1) && <path d={area} className="cz-chart__area" />}
-                  <path d={line} className="cz-chart__line" />
-                  <circle cx={xOf(last.t)} cy={yOf(last.value)} r={isSelected ? 5 : 4} className="cz-chart__dot" />
+                  {(s.area ?? series.length === 1) && <path d={area} className="gz-chart__area" />}
+                  <path d={line} className="gz-chart__line" />
+                  <circle cx={xOf(last.t)} cy={yOf(last.value)} r={isSelected ? 5 : 4} className="gz-chart__dot" />
                 </g>
               );
             })}
 
             {activeTime != null && (
-              <g className="cz-chart__cursor">
-                <line x1={xOf(activeTime)} y1={padT} x2={xOf(activeTime)} y2={H - padB} className="cz-chart__cursor-line" />
+              <g className="gz-chart__cursor">
+                <line x1={xOf(activeTime)} y1={padT} x2={xOf(activeTime)} y2={H - padB} className="gz-chart__cursor-line" />
                 {series.map((s, idx) => {
                   const pt = s.points.find((p) => p.t === activeTime);
                   if (!pt) return null;
@@ -283,7 +283,7 @@ function TimeSeriesChart({
                       cx={xOf(pt.t)}
                       cy={yOf(pt.value)}
                       r={5.5}
-                      className={cn("cz-chart__dot cz-chart__dot--active", `cz-chart__tone--${tone}`)}
+                      className={cn("gz-chart__dot gz-chart__dot--active", `gz-chart__tone--${tone}`)}
                     />
                   );
                 })}
@@ -292,15 +292,15 @@ function TimeSeriesChart({
 
             {times.length > 0 && (
               <>
-                <text x={padL} y={H - 6} className="cz-chart__axis" textAnchor="start">
+                <text x={padL} y={H - 6} className="gz-chart__axis" textAnchor="start">
                   {formatTime(bounds.tMin)}
                 </text>
                 {times.length > 2 && (
-                  <text x={padL + plotW / 2} y={H - 6} className="cz-chart__axis" textAnchor="middle">
+                  <text x={padL + plotW / 2} y={H - 6} className="gz-chart__axis" textAnchor="middle">
                     {formatTime(bounds.tMin + (bounds.tMax - bounds.tMin) / 2)}
                   </text>
                 )}
-                <text x={W - padR} y={H - 6} className="cz-chart__axis" textAnchor="end">
+                <text x={W - padR} y={H - 6} className="gz-chart__axis" textAnchor="end">
                   {formatTime(bounds.tMax)}
                 </text>
               </>
@@ -308,15 +308,15 @@ function TimeSeriesChart({
           </svg>
 
           {activeTime != null && (
-            <div className="cz-chart__tooltip" role="status" aria-live="polite">
-              <div className="cz-chart__tooltip-time">{formatTime(activeTime)}</div>
+            <div className="gz-chart__tooltip" role="status" aria-live="polite">
+              <div className="gz-chart__tooltip-time">{formatTime(activeTime)}</div>
               {series.map((s, idx) => {
                 const pt = s.points.find((p) => p.t === activeTime);
                 if (!pt) return null;
                 const tone = s.tone ?? TONES[idx % TONES.length];
                 return (
-                  <div key={s.id} className={cn("cz-chart__tooltip-row", `cz-chart__tone--${tone}`)}>
-                    <span className="cz-chart__swatch" aria-hidden />
+                  <div key={s.id} className={cn("gz-chart__tooltip-row", `gz-chart__tone--${tone}`)}>
+                    <span className="gz-chart__swatch" aria-hidden />
                     <span>{s.label}</span>
                     <strong>
                       {formatValue(pt.value)}{s.unit ?? unit ? ` ${s.unit ?? unit}` : ""}

@@ -1,8 +1,8 @@
-// The kit's progress bar with real depth (.cz-progress in components.css, drawn in 2D by
+// The kit's progress bar with real depth (.gz-progress in components.css, drawn in 2D by
 // src/components/ui/progress.tsx): a sunken tube in a thick outline, and in it a fill that slides along as the
 // value grows while stripes roll across it, glints when it is full, and crosses the tube over and over while
 // something is pending. The fill is the rule composed piece by piece: its colour, the stripe layer a pose of
-// cz-stripes slides (SpatialFlow), the gloss over both, and the edge the fill throws before it in plastic; the
+// gz-stripes slides (SpatialFlow), the gloss over both, and the edge the fill throws before it in plastic; the
 // tube's overflow: hidden is a SpatialWindow. Each animation is the rule's own shorthand, read by kitAnimation;
 // its gloss and its edge are the rule's own words, read by css.ts; and the transition of the transform is the
 // tween of the kit. To assistive technology it is a progressbar on its SpatialA11yMirror: nothing can focus it
@@ -16,14 +16,14 @@ import { paintGradient } from "../gradient";
 import { disposeGpu } from "../geometry";
 import { createFaceGeometry } from "../shapes";
 import { useOptionalSpatialContext } from "../input";
-import { spatialAccent, type CozySpatialMaterial } from "../material";
+import { spatialAccent, type GoozzSpatialMaterial } from "../material";
 import { SpatialUnlitMaterial } from "../materials";
 import { GLASS_INSET, GLASS_RUN_LIGHT, paintInsetLight, paintProgressEdge, paintProgressStripes } from "../paint";
 import { SpatialPaint } from "../paint-plane";
 import { SpatialPoseGroup } from "../pose-group";
 import { PROGRESS, PROGRESS_ANIMATION, PROGRESS_PAINT, progressState, type ProgressTone } from "../progress-state";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext, SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useKitAnimation, useSpatialLoop, useSpatialTween } from "../use-motion";
 import { SpatialWindow } from "../window";
 
@@ -35,16 +35,16 @@ export type SpatialProgressProps = {
   /** How far the value has got, 0 to max. Left out, the bar is empty. */
   value?: number | null;
   max?: number;
-  /** --fill of .cz-progress__fill. */
+  /** --fill of .gz-progress__fill. */
   tone?: ProgressTone;
-  /** Small is 14px tall, in a thin border (.cz-progress--sm). */
+  /** Small is 14px tall, in a thin border (.gz-progress--sm). */
   size?: "default" | "sm";
-  /** The fill crosses the tube over and over while something is in flight (.cz-progress[data-pending]). Sets aria-busy on the DOM mirror. */
+  /** The fill crosses the tube over and over while something is in flight (.gz-progress[data-pending]). Sets aria-busy on the DOM mirror. */
   pending?: boolean;
-  /** Marks the bar invalid (.cz-progress[data-error]): a --cz-danger border with a flush 3px ring at 24%, and a danger fill. */
+  /** Marks the bar invalid (.gz-progress[data-error]): a --gz-danger border with a flush 3px ring at 24%, and a danger fill. */
   error?: boolean;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -61,9 +61,9 @@ export type SpatialProgressProps = {
 };
 
 /**
- * 3D Cozy progress, the .cz-progress of the kit with real depth. Its fill slides to its value on
- * --cz-motion-slow with ease-bounce, the stripes roll across it, it brightens and dims (cz-glint) while it is
- * full, and while something is pending it narrows to 45% and sweeps the tube (cz-indeterminate). Under Liquid
+ * 3D progress, the .gz-progress of the kit with real depth. Its fill slides to its value on
+ * --gz-motion-slow with ease-bounce, the stripes roll across it, it brightens and dims (gz-glint) while it is
+ * full, and while something is pending it narrows to 45% and sweeps the tube (gz-indeterminate). Under Liquid
  * Glass the tube is a strip of tinted glass and the fill wears an inner light along its top edge.
  */
 function SpatialProgress({
@@ -84,7 +84,7 @@ function SpatialProgress({
   lift = 0,
 }: SpatialProgressProps) {
   const controlId = id ?? `spatial-progress-${React.useId()}`;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
@@ -117,7 +117,7 @@ function SpatialProgress({
   const sweep = useSpatialLoop(useKitAnimation(PROGRESS_ANIMATION.indeterminate), fill, pending);
   const glint = useSpatialLoop(useKitAnimation(PROGRESS_ANIMATION.glint), undefined, state.complete);
 
-  // transform: translateX(-N%) on the fill, on --cz-motion-slow with ease-bounce. It is the identity while the
+  // transform: translateX(-N%) on the fill, on --gz-motion-slow with ease-bounce. It is the identity while the
   // bar is pending: the rule then leaves the transform out, and the animation translates the fill instead.
   const slide = useSpatialTween(state.shift * inner.width * each, tokens.motion.slow, tokens.motion.easeBounce);
   const slideRef = React.useRef<THREE.Group>(null);
@@ -125,7 +125,7 @@ function SpatialProgress({
     if (slideRef.current) slideRef.current.position.x = slide.current;
   });
 
-  // --fill: the tone's own colour (.cz-progress--success is --cz-success-bright), danger while the bar is invalid.
+  // --fill: the tone's own colour (.gz-progress--success is --gz-success-bright), danger while the bar is invalid.
   const colour = spatialAccent(colors, state.tone);
   // The gloss and the edge are the rule's own words (PROGRESS_PAINT), read through the theme: no colour of the kit is typed here.
   const paintGloss = React.useCallback(
@@ -133,12 +133,12 @@ function SpatialProgress({
       const face = { x: 0, y: 0, w: fill.width * k, h: fill.height * k };
       // linear-gradient(180deg, …): the top layer of the fill's background.
       paintGradient(ctx, PROGRESS_PAINT.gloss, read, face);
-      // glass.css, .cz-progress__fill: an inner light along its top edge, in place of the edge it throws in plastic.
+      // glass.css, .gz-progress__fill: an inner light along its top edge, in place of the edge it throws in plastic.
       if (glass) paintInsetLight(ctx, face, cap * k, GLASS_RUN_LIGHT);
     },
     [fill.width, fill.height, cap, glass, read],
   );
-  // The edge the fill throws to its right in plastic (box-shadow: 2px 0 0 var(--cz-outline)), clipped by the tube as it leaves.
+  // The edge the fill throws to its right in plastic (box-shadow: 2px 0 0 var(--gz-outline)), clipped by the tube as it leaves.
   const edge = React.useMemo(() => (glass ? null : (cssOuterShadows(PROGRESS_PAINT.edge, read)?.[0] ?? null)), [glass, read]);
   const paintEdge = React.useMemo(
     () =>
@@ -159,7 +159,7 @@ function SpatialProgress({
         material={material}
         relief={glass ? "flat" : "sunken"}
         finish="plain"
-        // glass.css, .cz-progress: the rim and inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
+        // glass.css, .gz-progress: the rim and inset 0 2px 6px rgb(0 0 0 / 0.12) in place of the well.
         glassShade={GLASS_INSET.track}
         radius={tokens.radius.full}
         border={border}
@@ -187,7 +187,7 @@ function SpatialProgress({
                         <SpatialPaint size={{ width: cap + edge.x, height: fill.height }} paint={paintEdge} unit={each} z={SPATIAL_PLANE_GAP} renderOrder={order + 2} />
                       </group>
                     )}
-                    {/* repeating-linear-gradient(-45deg, …), slid by cz-stripes */}
+                    {/* repeating-linear-gradient(-45deg, …), slid by gz-stripes */}
                     <SpatialFlow pose={stripes} size={fill} radius={cap} image={tile} paint={paintProgressStripes} unit={each} z={2 * SPATIAL_PLANE_GAP} renderOrder={order + 3} />
                     {/* linear-gradient(180deg, …): the top layer of the fill's background */}
                     <SpatialPaint size={fill} radius={cap} paint={paintGloss} unit={each} z={3 * SPATIAL_PLANE_GAP} renderOrder={order + 4} />

@@ -1,5 +1,5 @@
 // Writes src/docs/site-stats.ts: a snapshot of the docs site's traffic from PostHog. The homepage's Community Quest
-// renders it at build time, then swaps in live numbers from the cozy-ui-stats Worker (workers/site-stats).
+// renders it at build time, then swaps in live numbers from the goozz-ui-stats Worker (workers/site-stats).
 // Runs in the Pages workflow before `pnpm build`.
 //
 //   POSTHOG_PERSONAL_API_KEY=phx_... node scripts/fetch-site-stats.mjs

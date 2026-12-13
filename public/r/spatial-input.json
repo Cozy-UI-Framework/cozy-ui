@@ -2,18 +2,18 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spatial-input",
   "title": "Spatial Input",
-  "description": "3D Cozy input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
+  "description": "3D input: a well you write in, with a blinking caret, a selection and a placeholder. Press in it and type; the keyboard is the browser's own, as it is for the 2D field.",
   "dependencies": [
     "three",
     "@react-three/fiber"
   ],
   "registryDependencies": [
-    "Cozy-UI-Framework/cozy-ui/spatial-core"
+    "goozz-ui/goozz-ui/spatial-core"
   ],
   "files": [
     {
       "path": "src/spatial/components/spatial-input.tsx",
-      "content": "// SpatialInput: the .cz-input of the kit on one line in 3D, a SpatialField that does not wrap. Its text scrolls\n// along the line to keep the caret in view, as an input does.\nimport { SpatialField, type SpatialFieldProps } from \"../field\";\n\nexport type SpatialInputProps = Omit<SpatialFieldProps, \"multiline\">;\n\n/**\n * 3D Cozy input, a field of one line: press in it and type, drag to select, double click for a word. Tab reaches\n * it and a screen reader reads it as a text field. Tactile plastic or Liquid Glass.\n */\nfunction SpatialInput(props: SpatialInputProps) {\n  return <SpatialField {...props} />;\n}\n\nexport { SpatialInput };\n",
+      "content": "// SpatialInput: the .gz-input of the kit on one line in 3D, a SpatialField that does not wrap. Its text scrolls\n// along the line to keep the caret in view, as an input does.\nimport { SpatialField, type SpatialFieldProps } from \"../field\";\n\nexport type SpatialInputProps = Omit<SpatialFieldProps, \"multiline\">;\n\n/**\n * 3D input, a field of one line: press in it and type, drag to select, double click for a word. Tab reaches\n * it and a screen reader reads it as a text field. Tactile plastic or Liquid Glass.\n */\nfunction SpatialInput(props: SpatialInputProps) {\n  return <SpatialField {...props} />;\n}\n\nexport { SpatialInput };\n",
       "type": "registry:file",
       "target": "spatial/components/spatial-input.tsx"
     }

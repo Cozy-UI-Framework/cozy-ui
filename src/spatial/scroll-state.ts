@@ -1,4 +1,4 @@
-// Scrolling a window of content in Cozy Spatial (SpatialScroller): how far the content can move, what a wheel
+// Scrolling a window of content in Goozz Spatial (SpatialScroller): how far the content can move, what a wheel
 // or a drag does to it, where the thumb of its scrollbar stands, and what it takes to bring a piece of the
 // content into view. Pure and dependency-free: the PR workflow runs the tests without node_modules.
 // The scroll is a distance in design px, as scrollTop and scrollLeft are: how much of the content has left
@@ -42,14 +42,14 @@ export function clampScroll(scroll: number, view: number, content: number): numb
 export const SCROLL_WHEEL_LINE_PX = 16;
 
 /**
- * How wide the scrollbar of a window is, in design px: the height of .cz-slider__track, stood on end along the
- * edge of the window. The thumb is a run of .cz-slider__range as long as the window's share of the content.
+ * How wide the scrollbar of a window is, in design px: the height of .gz-slider__track, stood on end along the
+ * edge of the window. The thumb is a run of .gz-slider__range as long as the window's share of the content.
  */
 export const SPATIAL_SCROLLBAR_PX = 16;
 
 /**
  * The token whose length a pointer has to move along the axis before a press on a window turns into a drag:
- * --cz-space-2, about the touch slop a 2D scroll waits for. A number of the interaction, not of a rule: no 2D
+ * --gz-space-2, about the touch slop a 2D scroll waits for. A number of the interaction, not of a rule: no 2D
  * stylesheet says it.
  */
 export const SPATIAL_SCROLL_SLOP = "2";

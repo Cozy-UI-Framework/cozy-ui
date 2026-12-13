@@ -1,4 +1,4 @@
-// The kit's accordion (accordion-state.ts) held against the rule that draws it (.cz-accordion in
+// The kit's accordion (accordion-state.ts) held against the rule that draws it (.gz-accordion in
 // components.css, its Liquid Glass half in glass.css) and the 2D component that renders it
 // (src/components/ui/accordion.tsx on Radix): the stacked boards, the trigger and its chevron, the unfold and
 // the fold, and the single/multiple choice of the root. Run: pnpm test
@@ -33,62 +33,62 @@ const twoDee = source("../src/components/ui/accordion.tsx");
 const spatial = source("../src/spatial/components/spatial-accordion.tsx");
 const painter = source("../src/spatial/accordion-paint.ts");
 
-test("the numbers are the ones .cz-accordion is drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones .gz-accordion is drawn with, in plastic and under Liquid Glass", () => {
   // The stack: a grid of boards, space-3 apart, each 4px of margin below it.
-  plastic.declares(".cz-accordion", "display: grid", "gap: var(--cz-space-3)");
+  plastic.declares(".gz-accordion", "display: grid", "gap: var(--gz-space-3)");
   // The board: the plain surface face on its 4px wall and the outline ring the rule spreads border-thick round.
   plastic.declares(
-    ".cz-accordion__item",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "background: var(--cz-surface)",
-    "box-shadow: 0 4px 0 var(--cz-surface-wall), 0 4px 0 var(--cz-border-thick) var(--cz-outline)",
+    ".gz-accordion__item",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "background: var(--gz-surface)",
+    "box-shadow: 0 4px 0 var(--gz-surface-wall), 0 4px 0 var(--gz-border-thick) var(--gz-outline)",
     "overflow: hidden",
     "margin-bottom: 4px",
   );
-  assert.equal(plastic.declaration(".cz-accordion__item", "background"), ACCORDION_ITEM.background);
-  assert.equal(plastic.declaration(".cz-accordion__item", "box-shadow"), ACCORDION_ITEM.boxShadow);
+  assert.equal(plastic.declaration(".gz-accordion__item", "background"), ACCORDION_ITEM.background);
+  assert.equal(plastic.declaration(".gz-accordion__item", "box-shadow"), ACCORDION_ITEM.boxShadow);
   // The trigger: 52px at the least, space-3 and space-4 of padding, no border, the dome over the surface.
   plastic.declares(
-    ".cz-accordion__trigger",
+    ".gz-accordion__trigger",
     "display: flex",
-    "gap: var(--cz-space-3)",
+    "gap: var(--gz-space-3)",
     "min-height: 52px",
-    "padding: var(--cz-space-3) var(--cz-space-4)",
+    "padding: var(--gz-space-3) var(--gz-space-4)",
     "border: 0",
-    "background: var(--cz-shadow-plastic), var(--cz-surface)",
-    "font-size: var(--cz-font-size-md)",
+    "background: var(--gz-shadow-plastic), var(--gz-surface)",
+    "font-size: var(--gz-font-size-md)",
   );
-  assert.equal(plastic.declaration(".cz-accordion__trigger", "background"), ACCORDION_TRIGGER.background);
+  assert.equal(plastic.declaration(".gz-accordion__trigger", "background"), ACCORDION_TRIGGER.background);
   // The hover, the open trigger's sunken line, the chevron and its turn.
-  plastic.declares(".cz-accordion__trigger:hover", "background: var(--cz-shadow-plastic), color-mix(in srgb, var(--cz-secondary) 30%, var(--cz-surface))");
-  assert.equal(plastic.declaration(".cz-accordion__trigger:hover", "background"), ACCORDION_TRIGGER.hover);
-  plastic.declares('.cz-accordion__trigger[data-state="open"]', "box-shadow: inset 0 -2px 0 var(--cz-surface-sunken)");
-  assert.equal(plastic.declaration('.cz-accordion__trigger[data-state="open"]', "box-shadow"), ACCORDION_TRIGGER.openInset);
-  plastic.declares(".cz-accordion__trigger svg", "width: 18px", "height: 18px", "rotate: 90deg", "transition: rotate var(--cz-motion-slow) var(--cz-motion-ease-bounce)");
-  plastic.declares('.cz-accordion__trigger[data-state="open"] svg', "rotate: -90deg");
+  plastic.declares(".gz-accordion__trigger:hover", "background: var(--gz-shadow-plastic), color-mix(in srgb, var(--gz-secondary) 30%, var(--gz-surface))");
+  assert.equal(plastic.declaration(".gz-accordion__trigger:hover", "background"), ACCORDION_TRIGGER.hover);
+  plastic.declares('.gz-accordion__trigger[data-state="open"]', "box-shadow: inset 0 -2px 0 var(--gz-surface-sunken)");
+  assert.equal(plastic.declaration('.gz-accordion__trigger[data-state="open"]', "box-shadow"), ACCORDION_TRIGGER.openInset);
+  plastic.declares(".gz-accordion__trigger svg", "width: 18px", "height: 18px", "rotate: 90deg", "transition: rotate var(--gz-motion-slow) var(--gz-motion-ease-bounce)");
+  plastic.declares('.gz-accordion__trigger[data-state="open"] svg', "rotate: -90deg");
   // The content: clipped, muted, small; the inner keeps the rule's padding.
-  plastic.declares(".cz-accordion__content", "overflow: hidden", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)");
-  plastic.declares(".cz-accordion__inner", "padding: var(--cz-space-3) var(--cz-space-4) var(--cz-space-4)");
+  plastic.declares(".gz-accordion__content", "overflow: hidden", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-accordion__inner", "padding: var(--gz-space-3) var(--gz-space-4) var(--gz-space-4)");
   // The board's own numbers: the 52px trigger, the 18px chevron, the 4px below and the 4px of wall.
   assert.deepEqual(ACCORDION, { triggerMin: 52, chevron: 18, margin: 4, drop: 4 });
   // The tokens the rule names, and the two turns of the chevron.
   assert.deepEqual([tokens.space["3"], tokens.space["4"], tokens.border.thick, tokens.radius.lg], [12, 16, 3, 16]);
   assert.deepEqual(CHEVRON_TURN, { closed: 90, open: -90 });
   // Under Liquid Glass the board loses its border and its shadows; the trigger turns clear.
-  glass.declares(".cz-accordion__item", "border-width: 0");
-  assert.equal(glass.declaration(".cz-accordion__item", "box-shadow"), `var(--cz-glass-rim), ${ACCORDION_GLASS.drop}`);
-  glass.declares(".cz-accordion__trigger", "background: transparent");
-  glass.declares(".cz-accordion__trigger:hover", "background: var(--cz-glass-fill)");
-  assert.equal(ACCORDION_TRIGGER.hoverGlass, "var(--cz-glass-fill)");
+  glass.declares(".gz-accordion__item", "border-width: 0");
+  assert.equal(glass.declaration(".gz-accordion__item", "box-shadow"), `var(--gz-glass-rim), ${ACCORDION_GLASS.drop}`);
+  glass.declares(".gz-accordion__trigger", "background: transparent");
+  glass.declares(".gz-accordion__trigger:hover", "background: var(--gz-glass-fill)");
+  assert.equal(ACCORDION_TRIGGER.hoverGlass, "var(--gz-glass-fill)");
 });
 
 test("the content unfolds on the rule's own motion, and the height is the board's own tween", () => {
   // The two animations, exactly as their rules write them.
-  plastic.declares('.cz-accordion__content[data-state="open"]', "animation: cz-unfold var(--cz-motion-slow) var(--cz-motion-ease-out)");
-  plastic.declares('.cz-accordion__content[data-state="closed"]', "animation: cz-fold var(--cz-motion-base) ease-in");
-  assert.equal(plastic.declaration('.cz-accordion__content[data-state="open"]', "animation"), ACCORDION_ANIMATION.open);
-  assert.equal(plastic.declaration('.cz-accordion__content[data-state="closed"]', "animation"), ACCORDION_ANIMATION.close);
+  plastic.declares('.gz-accordion__content[data-state="open"]', "animation: gz-unfold var(--gz-motion-slow) var(--gz-motion-ease-out)");
+  plastic.declares('.gz-accordion__content[data-state="closed"]', "animation: gz-fold var(--gz-motion-base) ease-in");
+  assert.equal(plastic.declaration('.gz-accordion__content[data-state="open"]', "animation"), ACCORDION_ANIMATION.open);
+  assert.equal(plastic.declaration('.gz-accordion__content[data-state="closed"]', "animation"), ACCORDION_ANIMATION.close);
   for (const material of ["plastic", "glass"]) {
     kitPlays(ACCORDION_ANIMATION.open, { material });
     kitPlays(ACCORDION_ANIMATION.close, { material });
@@ -116,8 +116,8 @@ test("the content unfolds on the rule's own motion, and the height is the board'
 });
 
 test("the chevron turns on the rule's own transition, down while closed and up while open", () => {
-  assert.equal(plastic.declaration(".cz-accordion__trigger svg", "rotate"), "90deg");
-  assert.equal(plastic.declaration('.cz-accordion__trigger[data-state="open"] svg', "rotate"), "-90deg");
+  assert.equal(plastic.declaration(".gz-accordion__trigger svg", "rotate"), "90deg");
+  assert.equal(plastic.declaration('.gz-accordion__trigger[data-state="open"] svg', "rotate"), "-90deg");
   assert.ok(
     spatial.includes("useSpatialTween(open ? CHEVRON_TURN.open : CHEVRON_TURN.closed, tokens.motion.slow, tokens.motion.easeBounce)"),
     "the chevron's turn is a tween of the tokens the rule's transition names",

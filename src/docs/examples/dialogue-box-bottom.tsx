@@ -20,7 +20,7 @@ export default function Demo() {
   const [i, setI] = React.useState(0);
   const line = LINES[i] ?? null;
   return (
-    <div className="relative h-[420px] w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-[3px] border-[var(--cz-outline)]">
+    <div className="relative h-[420px] w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-[3px] border-[var(--gz-outline)]">
       <div className="absolute inset-0" aria-hidden><Scene width="100%" height="100%" preserveAspectRatio="xMidYMid slice" /></div>
       <DialogueBox
         position="bottom"

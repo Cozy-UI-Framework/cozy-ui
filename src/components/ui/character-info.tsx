@@ -56,48 +56,48 @@ function CharacterInfo({
   const titleId = React.useId();
   return (
     <TooltipProvider delayDuration={250}>
-      <section data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("cz-character", className)} {...props}>
-        <div className="cz-character__top">
-          <div className="cz-character__portrait" data-rarity={c.rarity}>
+      <section data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("gz-character", className)} {...props}>
+        <div className="gz-character__top">
+          <div className="gz-character__portrait" data-rarity={c.rarity}>
             {renderPortrait ? renderPortrait(c) : <GameIcon icon={c.portrait} alt="" />}
-            {c.level != null && <span className="cz-character__level" aria-label={`Level ${c.level}`}>{c.level}</span>}
+            {c.level != null && <span className="gz-character__level" aria-label={`Level ${c.level}`}>{c.level}</span>}
           </div>
-          <div className="cz-character__id">
-            <h3 id={titleId} className="cz-character__name">{c.name}</h3>
+          <div className="gz-character__id">
+            <h3 id={titleId} className="gz-character__name">{c.name}</h3>
             {(c.title != null || c.rarity) && (
-              <div className="cz-character__title">{c.title}<RarityBadge rarity={c.rarity} rarities={rarities} /></div>
+              <div className="gz-character__title">{c.title}<RarityBadge rarity={c.rarity} rarities={rarities} /></div>
             )}
-            {c.xp && <StatBar className="cz-character__xp" label="XP" value={c.xp.value} max={c.xp.max} tone="reward" />}
+            {c.xp && <StatBar className="gz-character__xp" label="XP" value={c.xp.value} max={c.xp.max} tone="reward" />}
           </div>
         </div>
 
         {c.bars?.length ? (
-          <div className="cz-character__bars">
+          <div className="gz-character__bars">
             {c.bars.map((b) => <StatBar key={b.id} label={b.label} value={b.value} max={b.max} tone={b.tone ?? "success"} icon={b.icon} valueText={b.valueText} />)}
           </div>
         ) : null}
 
         {!compact && c.status?.length ? (
-          <ul className="cz-character__status" aria-label="Status">
-            {c.status.map((s) => <li key={s.id} className={cn("cz-badge", s.tone && s.tone !== "default" && `cz-badge--${s.tone}`)}>{s.icon}{s.label}</li>)}
+          <ul className="gz-character__status" aria-label="Status">
+            {c.status.map((s) => <li key={s.id} className={cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone}`)}>{s.icon}{s.label}</li>)}
           </ul>
         ) : null}
 
-        {!compact && c.description != null && <div className="cz-character__desc">{c.description}</div>}
+        {!compact && c.description != null && <div className="gz-character__desc">{c.description}</div>}
 
         {!compact && c.attributes?.length ? (
-          <dl className="cz-character__attrs">
+          <dl className="gz-character__attrs">
             {c.attributes.map((a) => (
-              <div key={a.id} className="cz-character__attr" title={typeof a.hint === "string" ? a.hint : undefined}>
+              <div key={a.id} className="gz-character__attr" title={typeof a.hint === "string" ? a.hint : undefined}>
                 <dt>{a.icon}{a.label}</dt>
-                <dd>{a.value}{a.bonus ? <span className="cz-character__bonus" data-good={a.bonus > 0 || undefined}>{a.bonus > 0 ? `+${a.bonus}` : a.bonus}</span> : null}</dd>
+                <dd>{a.value}{a.bonus ? <span className="gz-character__bonus" data-good={a.bonus > 0 || undefined}>{a.bonus > 0 ? `+${a.bonus}` : a.bonus}</span> : null}</dd>
               </div>
             ))}
           </dl>
         ) : null}
 
         {!compact && c.equipment?.length ? (
-          <div className="cz-character__equip" role="group" aria-label="Equipment" style={{ "--slot": `${slotSize}px` } as React.CSSProperties}>
+          <div className="gz-character__equip" role="group" aria-label="Equipment" style={{ "--slot": `${slotSize}px` } as React.CSSProperties}>
             {c.equipment.map((slot) => {
               const tile = (
                 <ItemSlot
@@ -111,9 +111,9 @@ function CharacterInfo({
                 />
               );
               return (
-                <div key={slot.id} className="cz-character__equip-slot" data-equip-slot={slot.id}>
+                <div key={slot.id} className="gz-character__equip-slot" data-equip-slot={slot.id}>
                   {slot.item && tooltip ? <ItemTooltip item={slot.item} rarities={rarities}>{tile}</ItemTooltip> : tile}
-                  <span className="cz-character__equip-label">{slot.label}</span>
+                  <span className="gz-character__equip-label">{slot.label}</span>
                 </div>
               );
             })}
@@ -121,7 +121,7 @@ function CharacterInfo({
         ) : null}
 
         {children}
-        {actions != null && <div className="cz-character__actions">{actions}</div>}
+        {actions != null && <div className="gz-character__actions">{actions}</div>}
       </section>
     </TooltipProvider>
   );

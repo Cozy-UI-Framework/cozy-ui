@@ -31,7 +31,7 @@ export default function MemoryMatch() {
   const won = cards.length > 0 && cards.every((c) => c.done);
 
   useEffect(() => {
-    try { const b = localStorage.getItem(`cz-memory-${pairs}`); setBest(b ? Number(b) : null); } catch { /* no storage */ }
+    try { const b = localStorage.getItem(`gz-memory-${pairs}`); setBest(b ? Number(b) : null); } catch { /* no storage */ }
   }, [pairs]);
   useEffect(() => {
     if (!started || won) return;
@@ -42,7 +42,7 @@ export default function MemoryMatch() {
     if (!won) return;
     if (best === null || moves < best) {
       setBest(moves);
-      try { localStorage.setItem(`cz-memory-${pairs}`, String(moves)); } catch { /* no storage */ }
+      try { localStorage.setItem(`gz-memory-${pairs}`, String(moves)); } catch { /* no storage */ }
     }
   }, [won]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -94,12 +94,12 @@ export default function MemoryMatch() {
               aria-label={up ? `Card ${c.id + 1}: ${NAMES[c.kind]}` : `Card ${c.id + 1}: face down`}
               aria-pressed={up}
               className="relative aspect-[3/4] border-0 bg-transparent p-0"
-              style={{ transformStyle: "preserve-3d", transition: "transform 380ms var(--cz-motion-ease-bounce)", transform: up ? "rotateY(180deg)" : "none", cursor: up ? "default" : "pointer" }}
+              style={{ transformStyle: "preserve-3d", transition: "transform 380ms var(--gz-motion-ease-bounce)", transform: up ? "rotateY(180deg)" : "none", cursor: up ? "default" : "pointer" }}
             >
-              <span className="cz-card absolute inset-0 items-center justify-center p-0" style={{ backfaceVisibility: "hidden", background: "var(--cz-shadow-plastic), var(--cz-primary)" }}>
+              <span className="gz-card absolute inset-0 items-center justify-center p-0" style={{ backfaceVisibility: "hidden", background: "var(--gz-shadow-plastic), var(--gz-primary)" }}>
                 <Sun className="size-1/2 opacity-40" />
               </span>
-              <span className={cn("cz-card absolute inset-0 items-center justify-center p-0", c.done && "cz-motion-jelly")} style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", background: c.done ? "var(--cz-tint-success)" : undefined }}>
+              <span className={cn("gz-card absolute inset-0 items-center justify-center p-0", c.done && "gz-motion-jelly")} style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", background: c.done ? "var(--gz-tint-success)" : undefined }}>
                 <Icon className="size-3/5" />
               </span>
             </button>
@@ -113,7 +113,7 @@ export default function MemoryMatch() {
             <DialogDescription>{moves} moves in {secs} seconds.</DialogDescription>
           </DialogHeader>
           <div className="flex justify-center gap-2 text-4xl" aria-label={`${stars} of 3 stars`}>
-            {[0, 1, 2].map((i) => <Sun key={i} className={cn("size-14 cz-motion-pop", i >= stars && "opacity-25 grayscale")} style={{ animationDelay: `${i * 120}ms` }} />)}
+            {[0, 1, 2].map((i) => <Sun key={i} className={cn("size-14 gz-motion-pop", i >= stars && "opacity-25 grayscale")} style={{ animationDelay: `${i * 120}ms` }} />)}
           </div>
           <DialogFooter><Button onClick={() => restart()}>Play again</Button></DialogFooter>
         </DialogContent>

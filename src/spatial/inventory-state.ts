@@ -1,7 +1,7 @@
-// The arithmetic of the kit's inventory (.cz-inventory in components.css, its Liquid Glass half in glass.css,
+// The arithmetic of the kit's inventory (.gz-inventory in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/inventory.tsx on the shared pieces of game-core.tsx): the board is the
-// shared game board's rule (the one `.cz-inventory, .cz-character, .cz-gallery` says together), and every tile
-// of the grid is the 2D .cz-slot — the same rule the character sheet's equipment tiles are — with the item's
+// shared game board's rule (the one `.gz-inventory, .gz-character, .gz-gallery` says together), and every tile
+// of the grid is the 2D .gz-slot — the same rule the character sheet's equipment tiles are — with the item's
 // icon, its rarity tint, its stack count, corner mark and meter. The grid of slots is laid out here as rows of
 // a fixed or auto-filled column count, the way grid-template-columns writes it; the slots' labels, the states
 // one slot stands in, and the 2D grid's whole keyboard map are here too. The words the rules paint the board
@@ -10,10 +10,10 @@
 // and the slot's), the tests hold both against the stylesheet. Dependency-free: pnpm test.
 import { autoFill, type LayoutBox } from "./layout";
 
-/** --cz-space-4, the padding of .cz-inventory: the room the board keeps round its grid. */
-export const INVENTORY_PADDING = "var(--cz-space-4)" as const;
-/** --cz-space-3, the gap of .cz-inventory: between the head, the tools and the grid. */
-export const INVENTORY_GAP = "var(--cz-space-3)" as const;
+/** --gz-space-4, the padding of .gz-inventory: the room the board keeps round its grid. */
+export const INVENTORY_PADDING = "var(--gz-space-4)" as const;
+/** --gz-space-3, the gap of .gz-inventory: between the head, the tools and the grid. */
+export const INVENTORY_GAP = "var(--gz-space-3)" as const;
 /**
  * What the bag's own item card is given, as the 2D TooltipProvider gives it: the card's tag comes in after
  * 250ms of a pointer's rest — every other tooltip of the kit waits the 120 the tooltip-state keeps — and stands
@@ -21,63 +21,63 @@ export const INVENTORY_GAP = "var(--cz-space-3)" as const;
  */
 export const INVENTORY_TIP = { delay: 250, side: "right" } as const;
 
-/** The lengths and numbers of .cz-inventory and .cz-slot, each the rule's own word or figure. */
+/** The lengths and numbers of .gz-inventory and .gz-slot, each the rule's own word or figure. */
 
 export const INVENTORY = {
-  /** .cz-slot { --slot: 64px } — the tile's own default, what the 2D Inventory's slotSize falls back on. */
+  /** .gz-slot { --slot: 64px } — the tile's own default, what the 2D Inventory's slotSize falls back on. */
   slot: 64,
-  /** .cz-inventory__grid gap: 8px, between the tiles both ways. */
+  /** .gz-inventory__grid gap: 8px, between the tiles both ways. */
   gridGap: 8,
-  /** .cz-slot__icon: the icon fills 72% of the tile (the same share the character sheet's tiles keep). */
+  /** .gz-slot__icon: the icon fills 72% of the tile (the same share the character sheet's tiles keep). */
   iconFill: 0.72,
-  /** .cz-slot__placeholder: an empty slot's own icon stands at 54% of the tile, dimmed to 30%. */
+  /** .gz-slot__placeholder: an empty slot's own icon stands at 54% of the tile, dimmed to 30%. */
   placeholderFill: 0.54,
-  /** .cz-slot__lock: the 2D lock is 38% of the tile. The kit has no glyph of it; a locked tile keeps the stripes and its muted ink. */
+  /** .gz-slot__lock: the 2D lock is 38% of the tile. The kit has no glyph of it; a locked tile keeps the stripes and its muted ink. */
   lockFill: 0.38,
-  /** .cz-slot:not([data-empty]):not([data-locked]):hover — translate: 0 -2px; scale: 1.04. */
+  /** .gz-slot:not([data-empty]):not([data-locked]):hover — translate: 0 -2px; scale: 1.04. */
   hoverLift: 2,
   hoverScale: 1.04,
-  /** .cz-slot[data-selected] — translate: 0 -2px (the rule's own rise, beside its ring). */
+  /** .gz-slot[data-selected] — translate: 0 -2px (the rule's own rise, beside its ring). */
   selectedLift: 2,
-  /** .cz-slot__qty: right 4px bottom 2px, font-size 14px on a line of 1 — and bottom 9px while a meter strip stands under it. */
+  /** .gz-slot__qty: right 4px bottom 2px, font-size 14px on a line of 1 — and bottom 9px while a meter strip stands under it. */
   qtyRight: 4,
   qtyBottom: 2,
   qtyBottomWithMeter: 9,
   qtySize: 14,
-  /** .cz-slot__corner: left 3px top 3px, 16px tall and at least as wide, 4px of side padding, on the 6px radius, its mark at 11px. */
+  /** .gz-slot__corner: left 3px top 3px, 16px tall and at least as wide, 4px of side padding, on the 6px radius, its mark at 11px. */
   cornerLeft: 3,
   cornerTop: 3,
   cornerSide: 16,
   cornerPadX: 4,
   cornerRadius: 6,
   cornerSize: 11,
-  /** .cz-slot__meter: left 5px right 5px bottom 4px, 4px tall. */
+  /** .gz-slot__meter: left 5px right 5px bottom 4px, 4px tall. */
   meterInsetX: 5,
   meterBottom: 4,
   meterHeight: 4,
 } as const;
 
 /**
- * The shared game board, `.cz-inventory, .cz-character, .cz-gallery`, as its rule paints it in plastic: the
+ * The shared game board, `.gz-inventory, .gz-character, .gz-gallery`, as its rule paints it in plastic: the
  * surface fading from top through 40% to the bottom, the 3px light along the top edge, and the drop — the
  * block's own wall, the outline ring grown round it, and the contact shadow the scene's directional light casts
  * for real (the rule's blur is the one shadow a raised block does not paint). The same words character-state.ts
  * keeps for the sheet; the tests hold both against the rule.
  */
 export const INVENTORY_BOARD = {
-  background: "linear-gradient(180deg, var(--cz-surface-top) 0%, var(--cz-surface) 40%, var(--cz-surface-bottom) 100%)",
+  background: "linear-gradient(180deg, var(--gz-surface-top) 0%, var(--gz-surface) 40%, var(--gz-surface-bottom) 100%)",
   boxShadow:
-    "inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 80%, transparent), 0 var(--cz-depth-lift) 0 var(--cz-surface-wall), 0 var(--cz-depth-lift) 0 var(--cz-border-thick) var(--cz-outline), 0 calc(var(--cz-depth-lift) + 10px) 16px -6px var(--cz-contact)",
+    "inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 80%, transparent), 0 var(--gz-depth-lift) 0 var(--gz-surface-wall), 0 var(--gz-depth-lift) 0 var(--gz-border-thick) var(--gz-outline), 0 calc(var(--gz-depth-lift) + 10px) 16px -6px var(--gz-contact)",
 } as const;
 
-/** The shared game board under Liquid Glass (glass.css): the sheen over the surface at --cz-glass-board, rim and soft drops. */
+/** The shared game board under Liquid Glass (glass.css): the sheen over the surface at --gz-glass-board, rim and soft drops. */
 export const INVENTORY_GLASS = {
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-  boxShadow: "var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+  boxShadow: "var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
 } as const;
 
 /**
- * .cz-slot, as its rule writes it in plastic: the rarity-tinted edge, the radial wash of the rarity over the
+ * .gz-slot, as its rule writes it in plastic: the rarity-tinted edge, the radial wash of the rarity over the
  * sunken face, the well inside it; the reward edge and its 3px ring while the slot is chosen; the meter strip
  * of outline at 25% over the success that fills it; the corner chip in the outline, its mark in white; the
  * stack count in white over the rule's own stroke; the locked tile of stripes at 8%, its pieces in the muted
@@ -85,29 +85,29 @@ export const INVENTORY_GLASS = {
  * both against the rule.
  */
 export const INVENTORY_SLOT = {
-  border: "color-mix(in srgb, var(--edge) 80%, var(--cz-outline))",
-  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
-  /** .cz-slot[data-selected]: the reward edge and its 3px ring at 55%. */
-  selectedBorder: "var(--cz-reward)",
-  selectedRing: "0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent)",
-  /** .cz-slot__meter: the track of outline at 25%, filled to --meter in --cz-success. */
-  meterTrack: "color-mix(in srgb, var(--cz-outline) 25%, transparent)",
-  meterFill: "var(--cz-success)",
-  /** .cz-slot__corner: the outline chip, its mark in white. */
-  cornerBackground: "var(--cz-outline)",
+  border: "color-mix(in srgb, var(--edge) 80%, var(--gz-outline))",
+  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
+  /** .gz-slot[data-selected]: the reward edge and its 3px ring at 55%. */
+  selectedBorder: "var(--gz-reward)",
+  selectedRing: "0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent)",
+  /** .gz-slot__meter: the track of outline at 25%, filled to --meter in --gz-success. */
+  meterTrack: "color-mix(in srgb, var(--gz-outline) 25%, transparent)",
+  meterFill: "var(--gz-success)",
+  /** .gz-slot__corner: the outline chip, its mark in white. */
+  cornerBackground: "var(--gz-outline)",
   cornerInk: "#fff",
-  /** .cz-slot__qty: white over a 3px stroke of the kit's own #2a1c12 (paint-order: stroke). */
+  /** .gz-slot__qty: white over a 3px stroke of the kit's own #2a1c12 (paint-order: stroke). */
   qtyInk: "#fff",
   qtyStrokeWidth: 3,
   qtyStrokeColour: "#2a1c12",
-  /** .cz-slot[data-locked]: the dashed tile of stripes at 8%, its pieces in the muted ink pulled to 70%. */
-  lockedBackground: "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--cz-outline) 8%, transparent) 6px 12px), var(--cz-surface-sunken)",
-  lockedInk: "color-mix(in srgb, var(--cz-text-muted) 70%, transparent)",
+  /** .gz-slot[data-locked]: the dashed tile of stripes at 8%, its pieces in the muted ink pulled to 70%. */
+  lockedBackground: "repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--gz-outline) 8%, transparent) 6px 12px), var(--gz-surface-sunken)",
+  lockedInk: "color-mix(in srgb, var(--gz-text-muted) 70%, transparent)",
 } as const;
 
 /**
- * .cz-slot[data-rarity="epic"], .cz-slot[data-rarity="legendary"]: the well again, and over it a 3px ring of
+ * .gz-slot[data-rarity="epic"], .gz-slot[data-rarity="legendary"]: the well again, and over it a 3px ring of
  * the rarity at 30% and a 14px halo of it at 45%.
  */
 export const INVENTORY_SLOT_GLOW = {
@@ -115,41 +115,41 @@ export const INVENTORY_SLOT_GLOW = {
   halo: "0 0 14px color-mix(in srgb, var(--rarity) 45%, transparent)",
 } as const;
 
-/** .cz-slot under Liquid Glass (glass.css): the rarity pulled to white over the clear fill, rim and inner light. */
+/** .gz-slot under Liquid Glass (glass.css): the rarity pulled to white over the clear fill, rim and inner light. */
 export const INVENTORY_SLOT_GLASS = {
   border: "color-mix(in srgb, var(--rarity, rgb(255 255 255)) 55%, transparent)",
-  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--cz-glass-fill)",
-  boxShadow: "var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)",
-  /** glass.css: border-radius calc(var(--cz-radius-md) + 4px). */
+  background: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 26%, transparent), transparent 70%), var(--gz-glass-fill)",
+  boxShadow: "var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)",
+  /** glass.css: border-radius calc(var(--gz-radius-md) + 4px). */
   radiusExtra: 4,
-  /** .cz-slot[data-selected]: the reward edge, the rim, the 3px ring of reward at 55%, and the float under the chosen tile. */
-  selectedBorder: "var(--cz-reward)",
-  selectedRing: "var(--cz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--cz-reward) 55%, transparent), var(--cz-glass-float)",
+  /** .gz-slot[data-selected]: the reward edge, the rim, the 3px ring of reward at 55%, and the float under the chosen tile. */
+  selectedBorder: "var(--gz-reward)",
+  selectedRing: "var(--gz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent), var(--gz-glass-float)",
 } as const;
 
 /**
  * What moving an item lays on the tiles, as the moving rules write it: the tile picked up by the keyboard dims
- * to 45% and shrinks to 0.94 (.cz-slot[data-grabbed], its dashed border-style a DOM style the canvas keeps no
+ * to 45% and shrinks to 0.94 (.gz-slot[data-grabbed], its dashed border-style a DOM style the canvas keeps no
  * half of), the tile an item hangs over takes the primary edge, its 4px ring at 35% and a swell to 1.06
- * (.cz-slot[data-drop-target]), and the ghost that follows the pointer turns -6° and swells to 1.12 over the
- * contact shadow it casts (.cz-inventory__ghost, whose translate -50% -50% and position: fixed are the 2D page's
+ * (.gz-slot[data-drop-target]), and the ghost that follows the pointer turns -6° and swells to 1.12 over the
+ * contact shadow it casts (.gz-inventory__ghost, whose translate -50% -50% and position: fixed are the 2D page's
  * own way to put it under the pointer). Under Liquid Glass glass.css says nothing of any of them, and the base
  * rules stand.
  */
 export const INVENTORY_DRAG = {
   /** The 2D component's own drag begins past 6px of movement (its Math.hypot check). */
   slop: 6,
-  /** .cz-slot[data-grabbed]. */
+  /** .gz-slot[data-grabbed]. */
   grabbedAlpha: 0.45,
   grabbedScale: 0.94,
-  /** .cz-slot[data-drop-target]. */
-  dropEdge: "var(--cz-primary)",
-  dropRing: "0 0 0 4px color-mix(in srgb, var(--cz-primary) 35%, transparent)",
+  /** .gz-slot[data-drop-target]. */
+  dropEdge: "var(--gz-primary)",
+  dropRing: "0 0 0 4px color-mix(in srgb, var(--gz-primary) 35%, transparent)",
   dropScale: 1.06,
-  /** .cz-inventory__ghost: the turn and the swell, and the shadow it casts (the well inside it is the tile's own). */
+  /** .gz-inventory__ghost: the turn and the swell, and the shadow it casts (the well inside it is the tile's own). */
   rotate: -6,
   scale: 1.12,
-  ghostShadow: "var(--cz-shadow-well), 0 12px 18px -6px var(--cz-contact)",
+  ghostShadow: "var(--gz-shadow-well), 0 12px 18px -6px var(--gz-contact)",
 } as const;
 
 /** What the bag says as its keyboard move runs, as the 2D component writes it. */
@@ -164,11 +164,11 @@ export const INVENTORY_ANNOUNCE = {
 
 /** The lengths the layout lays the board out with, in design px. */
 export type InventoryMetrics = {
-  /** --cz-space-4 of padding round the grid. */
+  /** --gz-space-4 of padding round the grid. */
   padding: number;
-  /** --cz-space-3, the gap of .cz-inventory: between the head, the tools and the grid. */
+  /** --gz-space-3, the gap of .gz-inventory: between the head, the tools and the grid. */
   gap: number;
-  /** The 8px gap of .cz-inventory__grid. */
+  /** The 8px gap of .gz-inventory__grid. */
   gridGap: number;
   /** --slot, the tile's side. */
   slot: number;
@@ -189,7 +189,7 @@ export type InventorySpec = {
   emptyText: string | null;
 };
 
-/** The grid of slots, laid out as .cz-inventory__grid lays it: columns of tiles, 8px apart, from the left. */
+/** The grid of slots, laid out as .gz-inventory__grid lays it: columns of tiles, 8px apart, from the left. */
 export type InventoryLayout = {
   /** How tall the board stands: the 2D board grows with its content, and so does this one. */
   height: number;
@@ -209,7 +209,7 @@ export type InventoryLayout = {
   rows: number;
   /** What the rows take when all are shown: the rows and their gaps. */
   rowsHeight: number;
-  /** The empty message in the box `.cz-inventory__empty` stands in, when there is no slot at all. */
+  /** The empty message in the box `.gz-inventory__empty` stands in, when there is no slot at all. */
   empty: LayoutBox | null;
 };
 
@@ -256,7 +256,7 @@ export function inventorySlotBox(index: number, columns: number, cell: number, g
 /**
  * Lays a board of `width` design px out at kit sizes: the window of tiles inside the rule's padding, the
  * columns fixed or auto-filled, and — when the bag holds no slot at all — the empty message in the box
- * `.cz-inventory__empty` stands in (a row of its own, the rule's --cz-space-4 of padding round it).
+ * `.gz-inventory__empty` stands in (a row of its own, the rule's --gz-space-4 of padding round it).
  * `windowHeight` is the height the window is given: what all the rows take by default.
  */
 export function layoutInventory(width: number, m: InventoryMetrics, spec: InventorySpec, windowHeight: number | null, measure: InventoryMeasure): InventoryLayout {
@@ -267,7 +267,7 @@ export function layoutInventory(width: number, m: InventoryMetrics, spec: Invent
   const rows = inventoryRows(spec.slots, columns);
   const rowsHeight = rows > 0 ? rows * cell + (rows - 1) * m.gridGap : 0;
   const empty = spec.emptyText != null ? measure(spec.emptyText) : null;
-  // The head, the tools and the grid, a board gap apart, as .cz-inventory's grid lays its children.
+  // The head, the tools and the grid, a board gap apart, as .gz-inventory's grid lays its children.
   let top = m.padding;
   const head = spec.head ? { x: m.padding, y: top, width: inner, height: spec.head.height } : null;
   if (spec.head) top += spec.head.height + m.gap;
@@ -300,9 +300,9 @@ export type InventorySlotItem = {
   name?: string;
   quantity?: number;
   rarity?: string;
-  /** Cooldown or durability 0–1, the strip at the bottom of the tile (.cz-slot__meter). */
+  /** Cooldown or durability 0–1, the strip at the bottom of the tile (.gz-slot__meter). */
   meter?: number;
-  /** The mark in the tile's top-left corner (.cz-slot__corner), e.g. "E". */
+  /** The mark in the tile's top-left corner (.gz-slot__corner), e.g. "E". */
   corner?: string;
   /** This item's slot is locked, as the 2D item.locked is. */
   locked?: boolean;
@@ -449,47 +449,47 @@ export function slotAtContent(x: number, y: number, cell: number, gap: number, c
 /* ------------------------------------------------------------------ the head and the tools */
 
 /**
- * What the head and its tools lay out with, as their rules write it: --cz-space-2 and --cz-space-3 of gap in
+ * What the head and its tools lay out with, as their rules write it: --gz-space-2 and --gz-space-3 of gap in
  * the head (12px across a row, 8px down to a wrapped one), the 10px and 2px of the capacity chip's padding, and
- * the tools' --cz-space-2 of gap.
+ * the tools' --gz-space-2 of gap.
  */
 export const INVENTORY_HEAD = {
   columnGap: 12,
   rowGap: 8,
-  /** .cz-inventory__cap: padding 2px 10px. */
+  /** .gz-inventory__cap: padding 2px 10px. */
   capPadX: 10,
   capPadY: 2,
 } as const;
 
-/** .cz-inventory__cap, as its rule paints it in plastic: the sunken chip, its count in the muted ink. */
+/** .gz-inventory__cap, as its rule paints it in plastic: the sunken chip, its count in the muted ink. */
 export const INVENTORY_CAP = {
-  background: "var(--cz-surface-sunken)",
+  background: "var(--gz-surface-sunken)",
 } as const;
 
-/** .cz-inventory__cap under Liquid Glass (glass.css): the sunken chip at half over the glass, and the rim. */
+/** .gz-inventory__cap under Liquid Glass (glass.css): the sunken chip at half over the glass, and the rim. */
 export const INVENTORY_CAP_GLASS = {
-  background: "color-mix(in srgb, var(--cz-surface-sunken) 50%, transparent)",
-  boxShadow: "var(--cz-glass-rim)",
+  background: "color-mix(in srgb, var(--gz-surface-sunken) 50%, transparent)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
 /** The lengths of the tools row, as its rules write them. */
 export const INVENTORY_TOOLS = {
-  /** .cz-inventory__tools gap: var(--cz-space-2) — 8px both ways. */
+  /** .gz-inventory__tools gap: var(--gz-space-2) — 8px both ways. */
   gap: 8,
-  /** .cz-inventory__tabs: 4px of padding, its tabs 4px apart. */
+  /** .gz-inventory__tabs: 4px of padding, its tabs 4px apart. */
   trayPad: 4,
   trayGap: 4,
-  /** .cz-inventory__tab, .cz-inventory__sort: 34px tall, 12px of side padding, the icon 6px before the label, an 18px icon. */
+  /** .gz-inventory__tab, .gz-inventory__sort: 34px tall, 12px of side padding, the icon 6px before the label, an 18px icon. */
   tabHeight: 34,
   tabPadX: 12,
   tabGap: 6,
   iconSide: 18,
-  /** .cz-inventory__tab[aria-selected="true"] box-shadow: 0 2px 0 — the chosen tab's drop. */
+  /** .gz-inventory__tab[aria-selected="true"] box-shadow: 0 2px 0 — the chosen tab's drop. */
   selectedDrop: 2,
-  /** .cz-inventory__sort box-shadow: 0 3px 0 — and 0 1px 0 while it is held (translate: 0 2px). */
+  /** .gz-inventory__sort box-shadow: 0 3px 0 — and 0 1px 0 while it is held (translate: 0 2px). */
   sortDrop: 3,
   sortPressDrop: 1,
-  /** .cz-inventory__search: flex 1 1 160px, max-width 260px, min-height 40px. */
+  /** .gz-inventory__search: flex 1 1 160px, max-width 260px, min-height 40px. */
   searchMin: 160,
   searchMax: 260,
   searchHeight: 40,
@@ -497,29 +497,29 @@ export const INVENTORY_TOOLS = {
 
 /** What the tray and its buttons paint themselves with in plastic, as their rules write them. */
 export const INVENTORY_TOOLS_LOOK = {
-  /** .cz-inventory__tabs. */
-  trayBackground: "var(--cz-surface-sunken)",
-  trayBoxShadow: "var(--cz-shadow-well)",
-  /** .cz-inventory__tab[aria-selected="true"]: the dome of the kit over the surface, its drop of outline. */
-  selectedBackground: "var(--cz-shadow-plastic), var(--cz-surface)",
-  selectedBorder: "var(--cz-outline)",
-  selectedBoxShadow: "0 2px 0 var(--cz-outline)",
-  /** .cz-inventory__sort: the dome on its 3px drop (0 1px 0 while it is held). */
-  sortBackground: "var(--cz-shadow-plastic), var(--cz-surface)",
-  sortBorder: "var(--cz-outline)",
-  sortBoxShadow: "0 3px 0 var(--cz-outline)",
-  sortPressBoxShadow: "0 1px 0 var(--cz-outline)",
+  /** .gz-inventory__tabs. */
+  trayBackground: "var(--gz-surface-sunken)",
+  trayBoxShadow: "var(--gz-shadow-well)",
+  /** .gz-inventory__tab[aria-selected="true"]: the dome of the kit over the surface, its drop of outline. */
+  selectedBackground: "var(--gz-shadow-plastic), var(--gz-surface)",
+  selectedBorder: "var(--gz-outline)",
+  selectedBoxShadow: "0 2px 0 var(--gz-outline)",
+  /** .gz-inventory__sort: the dome on its 3px drop (0 1px 0 while it is held). */
+  sortBackground: "var(--gz-shadow-plastic), var(--gz-surface)",
+  sortBorder: "var(--gz-outline)",
+  sortBoxShadow: "0 3px 0 var(--gz-outline)",
+  sortPressBoxShadow: "0 1px 0 var(--gz-outline)",
 } as const;
 
 /** What the tray and its buttons paint themselves with under Liquid Glass (glass.css). */
 export const INVENTORY_TOOLS_GLASS = {
-  trayBackground: "color-mix(in srgb, var(--cz-surface-sunken) var(--cz-glass-track), transparent)",
-  trayBoxShadow: "var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.1)",
-  /** .cz-inventory__tab[aria-selected="true"], .cz-inventory__sort: the clear fill on the rule's own soft drop. */
-  selectedBackground: "var(--cz-glass-sheen), var(--cz-glass-fill-hover)",
-  selectedBoxShadow: "var(--cz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
-  sortBackground: "var(--cz-glass-sheen), var(--cz-glass-fill-hover)",
-  sortBoxShadow: "var(--cz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
+  trayBackground: "color-mix(in srgb, var(--gz-surface-sunken) var(--gz-glass-track), transparent)",
+  trayBoxShadow: "var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.1)",
+  /** .gz-inventory__tab[aria-selected="true"], .gz-inventory__sort: the clear fill on the rule's own soft drop. */
+  selectedBackground: "var(--gz-glass-sheen), var(--gz-glass-fill-hover)",
+  selectedBoxShadow: "var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
+  sortBackground: "var(--gz-glass-sheen), var(--gz-glass-fill-hover)",
+  sortBoxShadow: "var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25)",
 } as const;
 
 /** What of a GameItem the tools filter by: the category id, the free-text type line, and the tags. */
@@ -557,7 +557,7 @@ export function inventoryVisible<T extends InventoryFilterItem>(
 /** Measures one line the way the head and its tools will draw it, in design px. */
 export type InventoryToolsMeasure = (text: string, role: "title" | "small") => { width: number; height: number };
 
-/** The head of the board: the title, with the capacity chip beside it when it is asked for (.cz-inventory__head,
+/** The head of the board: the title, with the capacity chip beside it when it is asked for (.gz-inventory__head,
    and the 2D showCapacity). */
 export type InventoryHeadSpec = { title: string; cap: { used: number; capacity: number } | null };
 
@@ -590,7 +590,7 @@ export function layoutInventoryHead(width: number, spec: InventoryHeadSpec, meas
   };
 }
 
-/** The tools of the board: the category tabs in their tray, the search field, and the sorts (.cz-inventory__tools). */
+/** The tools of the board: the category tabs in their tray, the search field, and the sorts (.gz-inventory__tools). */
 export type InventoryToolsSpec = {
   /** The tabs, the "All" one the caller adds first. */
   tabs: { id: string; label: string; icon: boolean }[];
@@ -621,7 +621,7 @@ export function inventoryTabWidth(label: { width: number }, icon: boolean): numb
  * Lays the tools row out across `width` design px, as flex-wrap lays it: the tray with its tabs — one row of
  * them, or the row's whole width with the tabs wrapped inside — then the search field, which shares the tray's
  * row when its 160px fit under what the tray left and otherwise wraps to a row of its own, taking what its
- * line gives it up to its 260px, then the sorts. Wrapped rows stand --cz-space-2 apart, as the tools' gap does.
+ * line gives it up to its 260px, then the sorts. Wrapped rows stand --gz-space-2 apart, as the tools' gap does.
  */
 export function layoutInventoryTools(width: number, spec: InventoryToolsSpec, measure: InventoryToolsMeasure): InventoryToolsLayout {
   const gap = INVENTORY_TOOLS.gap;

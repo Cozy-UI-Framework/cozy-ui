@@ -1,14 +1,14 @@
 import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CozyFrame } from "@/components/ui/cozy-frame";
+import { GoozzFrame } from "@/components/ui/goozz-frame";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 
 /* Stages for the moment demos: a 16:9 box with a border, a replay button or a time slider under it. */
 
 const STAGE =
-  "relative aspect-video w-full overflow-hidden rounded-[var(--cz-radius-lg)] border-2 border-[var(--cz-outline)] bg-[var(--cz-page-sky,var(--cz-surface-sunken))]";
+  "relative aspect-video w-full overflow-hidden rounded-[var(--gz-radius-lg)] border-2 border-[var(--gz-outline)] bg-[var(--gz-page-sky,var(--gz-surface-sunken))]";
 
 /** Seconds a live moment is left alone after it has finished before the stage plays it again. */
 const LOOP_REST = 1.2;
@@ -52,7 +52,7 @@ export function ReplayStage({ children, className, duration = 5 }: { children: R
   );
 }
 
-/** A moment drawn one frame at a time: the slider sets the CozyFrame's time, so any point can be inspected. */
+/** A moment drawn one frame at a time: the slider sets the GoozzFrame's time, so any point can be inspected. */
 export function ScrubStage({
   duration,
   initial,
@@ -92,9 +92,9 @@ export function ScrubStage({
   const readout = <Badge variant="outline">t = {time.toFixed(2)} s</Badge>;
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <CozyFrame time={time} className={cn(STAGE, className)}>
+      <GoozzFrame time={time} className={cn(STAGE, className)}>
         {children}
-      </CozyFrame>
+      </GoozzFrame>
       <Slider aria-label="Time" min={0} max={duration} step={0.01} value={[time]} onValueChange={([v]) => setTime(v)} />
       {playable ? (
         <div className="flex items-center gap-2">

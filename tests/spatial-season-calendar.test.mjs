@@ -1,4 +1,4 @@
-// The kit's season calendar (season-calendar-state.ts) held against its rules (.cz-cal* in components.css, glass.css) and
+// The kit's season calendar (season-calendar-state.ts) held against its rules (.gz-cal* in components.css, glass.css) and
 // the 2D component (SeasonCalendar in src/components/ui/day-clock.tsx): every copied function is a line of that source,
 // and the component's wiring is read from its text. Run: pnpm test
 import { test } from "node:test";
@@ -15,24 +15,24 @@ const dial = source("../src/components/ui/day-clock.tsx");
 const component = source("../src/spatial/components/spatial-season-calendar.tsx");
 
 test("the lengths are the rule's, in plastic and under Liquid Glass", () => {
-  plastic.declares(".cz-cal", "max-width: 440px", "padding: 12px", "gap: 10px", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)");
-  plastic.declares(".cz-cal__grid", "gap: 4px");
-  plastic.declares(".cz-cal__row", "gap: 4px", "grid-template-columns: repeat(7, minmax(0, 1fr))");
-  plastic.declares(".cz-cal__weekday", "font-size: 0.72rem", "font-weight: 800");
-  plastic.declares(".cz-cal__day", "min-height: 48px", "aspect-ratio: 1 / 1.05", "padding: 4px 2px 3px", "border-radius: var(--cz-radius-md)", "background: var(--cz-surface-sunken)");
-  plastic.declares('.cz-cal__day[data-past]', "background: transparent", "color: var(--cz-text-muted)", "border-style: dashed");
-  plastic.declares('.cz-cal__day[data-today]', "box-shadow: 0 3px 0 var(--cz-outline)");
-  plastic.declares(".cz-cal__num", "font-size: 0.9rem", "font-weight: 800", "line-height: 1.1");
-  plastic.declares(".cz-cal__mark", "width: 16px", "height: 16px", "border: 2px solid var(--cz-outline)", "border-radius: 50%");
-  plastic.declares('.cz-cal__mark[data-kind="festival"]', "--k: var(--cz-reward)");
-  plastic.declares('.cz-cal__mark[data-kind="birthday"]', "--k: var(--cz-primary)");
-  plastic.declares('.cz-cal__mark[data-kind="market"]', "--k: var(--cz-info)");
-  plastic.declares(".cz-cal__more", "font-size: 0.65rem");
-  plastic.declares(".cz-cal__list", "gap: 6px", "padding: 8px 10px", "border-radius: var(--cz-radius-md)", "background: var(--cz-surface-sunken)");
-  plastic.declares(".cz-cal__item", "padding: 4px 8px", "gap: 8px", "border-left: 4px solid var(--k)");
-  plastic.declares(".cz-cal__itemicon", "width: 22px", "height: 22px");
-  plastic.declares(".cz-cal__season", "width: 32px", "height: 32px");
-  glass.declares(".cz-cal", "box-shadow: var(--cz-glass-rim), var(--cz-glass-float)");
+  plastic.declares(".gz-cal", "max-width: 440px", "padding: 12px", "gap: 10px", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)");
+  plastic.declares(".gz-cal__grid", "gap: 4px");
+  plastic.declares(".gz-cal__row", "gap: 4px", "grid-template-columns: repeat(7, minmax(0, 1fr))");
+  plastic.declares(".gz-cal__weekday", "font-size: 0.72rem", "font-weight: 800");
+  plastic.declares(".gz-cal__day", "min-height: 48px", "aspect-ratio: 1 / 1.05", "padding: 4px 2px 3px", "border-radius: var(--gz-radius-md)", "background: var(--gz-surface-sunken)");
+  plastic.declares('.gz-cal__day[data-past]', "background: transparent", "color: var(--gz-text-muted)", "border-style: dashed");
+  plastic.declares('.gz-cal__day[data-today]', "box-shadow: 0 3px 0 var(--gz-outline)");
+  plastic.declares(".gz-cal__num", "font-size: 0.9rem", "font-weight: 800", "line-height: 1.1");
+  plastic.declares(".gz-cal__mark", "width: 16px", "height: 16px", "border: 2px solid var(--gz-outline)", "border-radius: 50%");
+  plastic.declares('.gz-cal__mark[data-kind="festival"]', "--k: var(--gz-reward)");
+  plastic.declares('.gz-cal__mark[data-kind="birthday"]', "--k: var(--gz-primary)");
+  plastic.declares('.gz-cal__mark[data-kind="market"]', "--k: var(--gz-info)");
+  plastic.declares(".gz-cal__more", "font-size: 0.65rem");
+  plastic.declares(".gz-cal__list", "gap: 6px", "padding: 8px 10px", "border-radius: var(--gz-radius-md)", "background: var(--gz-surface-sunken)");
+  plastic.declares(".gz-cal__item", "padding: 4px 8px", "gap: 8px", "border-left: 4px solid var(--k)");
+  plastic.declares(".gz-cal__itemicon", "width: 22px", "height: 22px");
+  plastic.declares(".gz-cal__season", "width: 32px", "height: 32px");
+  glass.declares(".gz-cal", "box-shadow: var(--gz-glass-rim), var(--gz-glass-float)");
   assert.deepEqual([SEASON_CALENDAR_BOARD.maxWidth, SEASON_CALENDAR_BOARD.pad, SEASON_CALENDAR_BOARD.gap], [440, 12, 10]);
   assert.deepEqual([SEASON_CALENDAR_GRID.gap, SEASON_CALENDAR_GRID.columns], [4, 7]);
   assert.deepEqual([SEASON_CALENDAR_DAY.minHeight, SEASON_CALENDAR_DAY.aspectH], [48, 1.05]);
@@ -51,8 +51,8 @@ test("the 2D source has the lines this file copies", () => {
     "const CAL_LABELS: SeasonCalendarLabels = { calendar: \"Season calendar\", day: \"Day {day}\", today: \"Today\", empty: \"Nothing planned.\", events: \"Events on day {day}\" };",
     "const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\\{(\\w+)\\}/g, (m, k) => (k in vars ? String(vars[k]) : m));",
     "              const name = [fill(L.day, { day: d }), isToday ? L.today : null, ...list.map((e) => e.label)].filter(Boolean).join(\", \");",
-    "          <strong className=\"cz-cal__listhead\">{fill(L.day, { day: selected })}{selected === day ? ` · ${L.today}` : \"\"}</strong>",
-    "                          <span key={i} className=\"cz-cal__mark\" data-kind={[\"festival\", \"birthday\", \"market\"].includes(e.kind ?? \"\") ? e.kind : \"other\"}>",
+    "          <strong className=\"gz-cal__listhead\">{fill(L.day, { day: selected })}{selected === day ? ` · ${L.today}` : \"\"}</strong>",
+    "                          <span key={i} className=\"gz-cal__mark\" data-kind={[\"festival\", \"birthday\", \"market\"].includes(e.kind ?? \"\") ? e.kind : \"other\"}>",
   ]) {
     assert.ok(dial.includes(line), `the 2D source has no line: ${line}`);
   }

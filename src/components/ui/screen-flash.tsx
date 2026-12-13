@@ -22,5 +22,5 @@ export function ScreenFlash({ at, width, peak, tone = "surface", className, styl
   const { t, reduced } = useMoment({ rest: 0 });
   const o = flashOpacity(t, at ?? 0, { width, peak });
   if (reduced || o <= 0.01) return null;
-  return <div data-slot="screen-flash" aria-hidden="true" data-tone={tone} className={cn("cz-flash", className)} style={{ opacity: o, ...style }} {...props} />;
+  return <div data-slot="screen-flash" aria-hidden="true" data-tone={tone} className={cn("gz-flash", className)} style={{ opacity: o, ...style }} {...props} />;
 }

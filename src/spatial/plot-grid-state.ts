@@ -1,4 +1,4 @@
-// The arithmetic of the kit's plot grid (.cz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The arithmetic of the kit's plot grid (.gz-plot in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by src/components/ui/plot-grid.tsx): the lengths its rule writes, the faces of its tiles per state (the rule's own
 // words, read through the theme by the component), a growing plot's progress and what it looks like now, the grid's
 // layout, the keys that move between plots, the name a plot is given on the mirror and the stroke a paint drag
@@ -49,7 +49,7 @@ export function fill(text: string, vars: Record<string, string | number>): strin
 }
 
 /**
- * The numbers .cz-plot writes, in design px (a rem is 16px). A tile is 72px unless the grid says otherwise (--tile),
+ * The numbers .gz-plot writes, in design px (a rem is 16px). A tile is 72px unless the grid says otherwise (--tile),
  * four to a row (--cols), 8px apart across and 12px down; the grid is padded 12px across the top and sides and 16px below.
  */
 export const PLOT = {
@@ -60,63 +60,63 @@ export const PLOT = {
   padTop: 12,
   padX: 12,
   padBottom: 16,
-  /** .cz-plot__tile: a 3px-of-the-rule border and a 4px lift of the tile's wall (--lift). */
+  /** .gz-plot__tile: a 3px-of-the-rule border and a 4px lift of the tile's wall (--lift). */
   lift: 4,
-  /** .cz-plot__tile:hover (not locked): 2px up; :active and [data-painting]: 3px down. */
+  /** .gz-plot__tile:hover (not locked): 2px up; :active and [data-painting]: 3px down. */
   hoverLift: 2,
   pressLift: 3,
-  /** .cz-plot__tile[data-drop]: scale 1.08. */
+  /** .gz-plot__tile[data-drop]: scale 1.08. */
   dropScale: 1.08,
-  /** .cz-plot__ring: 26px round, 9px out from the tile's corner, a 2px outline. */
+  /** .gz-plot__ring: 26px round, 9px out from the tile's corner, a 2px outline. */
   ring: 26,
   ringOut: 9,
-  /** cz-plot-bounce (1.7 s), cz-plot-twinkle (2.4 s), cz-plot-pop (700 ms). */
+  /** gz-plot-bounce (1.7 s), gz-plot-twinkle (2.4 s), gz-plot-pop (700 ms). */
   bounceMs: 1700,
   twinkleMs: 2400,
   popMs: 700,
   /** The crop of a growing plot is scaled by --grow: 0.45 at planting, 1 when ripe. */
   growStart: 0.45,
   growSpan: 0.55,
-  /** .cz-plot__crop: inset 12% of the tile. */
+  /** .gz-plot__crop: inset 12% of the tile. */
   cropInset: 0.12,
 } as const;
 
-/** The declarations of .cz-plot and its tiles, as the stylesheet writes them (plastic). */
+/** The declarations of .gz-plot and its tiles, as the stylesheet writes them (plastic). */
 export const PLOT_RULE = {
   grid: [
     "grid-template-columns: repeat(var(--cols), minmax(0, var(--tile)))",
     "gap: 12px 8px",
     "padding: 12px 12px 16px",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "background: color-mix(in srgb, var(--cz-success) 30%, var(--cz-surface-sunken))",
-    "box-shadow: var(--cz-shadow-well)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "background: color-mix(in srgb, var(--gz-success) 30%, var(--gz-surface-sunken))",
+    "box-shadow: var(--gz-shadow-well)",
   ],
   tile: [
-    "--face: color-mix(in srgb, var(--cz-success) 62%, var(--cz-surface-top))",
-    "--wall: color-mix(in srgb, var(--cz-success) 55%, var(--cz-outline))",
+    "--face: color-mix(in srgb, var(--gz-success) 62%, var(--gz-surface-top))",
+    "--wall: color-mix(in srgb, var(--gz-success) 55%, var(--gz-outline))",
     "--lift: 4px",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-md)",
-    "background: var(--cz-shadow-plastic), var(--face)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-md)",
+    "background: var(--gz-shadow-plastic), var(--face)",
   ],
   tilled: ["--face: #94623F"],
   tilledWatered: ["--face: #5E3B27", "--wall: #35210F"],
   worn: ["--face: #8C7A66", "--wall: #5A4D3F"],
-  locked: ["--face: var(--cz-surface-sunken)", "--wall: transparent", "--lift: 0px", "border-style: dashed", "box-shadow: var(--cz-shadow-well)"],
+  locked: ["--face: var(--gz-surface-sunken)", "--wall: transparent", "--lift: 0px", "border-style: dashed", "box-shadow: var(--gz-shadow-well)"],
   hover: "translate: 0 -2px",
   pressed: "translate: 0 3px",
-  selected: "box-shadow: var(--cz-shadow-rim), var(--cz-shadow-bevel), 0 var(--lift) 0 var(--wall), 0 calc(var(--lift) - 1px) 0 var(--cz-border-thick) var(--cz-outline), 0 0 0 4px var(--cz-reward)",
-  drop: ["scale: 1.08", "outline: 3px dashed var(--cz-reward)", "outline-offset: 3px"],
+  selected: "box-shadow: var(--gz-shadow-rim), var(--gz-shadow-bevel), 0 var(--lift) 0 var(--wall), 0 calc(var(--lift) - 1px) 0 var(--gz-border-thick) var(--gz-outline), 0 0 0 4px var(--gz-reward)",
+  drop: ["scale: 1.08", "outline: 3px dashed var(--gz-reward)", "outline-offset: 3px"],
   ring: ["top: -9px", "right: -9px", "width: 26px", "height: 26px"],
-  ringArc: ["stroke: var(--cz-success)", "stroke-linecap: round"],
+  ringArc: ["stroke: var(--gz-success)", "stroke-linecap: round"],
   grow: "--grow",
 } as const;
 
 /** The face and the wall a tile of a state is drawn with, as the rule's own words (read through the theme by the component). */
 export const PLOT_FACE: Record<PlotState, { face: string; wall: string }> = {
-  locked: { face: "var(--cz-surface-sunken)", wall: "transparent" },
-  empty: { face: "color-mix(in srgb, var(--cz-success) 62%, var(--cz-surface-top))", wall: "color-mix(in srgb, var(--cz-success) 55%, var(--cz-outline))" },
+  locked: { face: "var(--gz-surface-sunken)", wall: "transparent" },
+  empty: { face: "color-mix(in srgb, var(--gz-success) 62%, var(--gz-surface-top))", wall: "color-mix(in srgb, var(--gz-success) 55%, var(--gz-outline))" },
   tilled: { face: "#94623F", wall: "#4F3322" },
   planted: { face: "#8A5B3C", wall: "#4F3322" },
   growing: { face: "#8A5B3C", wall: "#4F3322" },

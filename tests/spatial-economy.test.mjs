@@ -1,4 +1,4 @@
-// The Cozy Spatial copy of the kit's money (src/spatial/economy-state.ts) agrees with the 2D economy-core: the test
+// The Goozz Spatial copy of the kit's money (src/spatial/economy-state.ts) agrees with the 2D economy-core: the test
 // slices each function out of src/components/ui/economy-core.tsx (it loads React, so it cannot be imported), strips
 // its types and runs it. Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-economy.test.mjs
 import { test } from "node:test";

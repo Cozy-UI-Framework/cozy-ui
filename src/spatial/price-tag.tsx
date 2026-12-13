@@ -1,4 +1,4 @@
-// The kit's price tag with real depth (.cz-price in components.css, PriceTag in src/components/ui/economy-core.tsx): the
+// The kit's price tag with real depth (.gz-price in components.css, PriceTag in src/components/ui/economy-core.tsx): the
 // currency's icon, an old price struck out, and the amount, which turns danger when the wallet cannot cover it. It is
 // a piece of a board, not a board: it stands where `at` says on the face it is on (its left edge, its vertical
 // centre), and `usePriceTagSize` tells a board how much room it takes so the board can lay out round it.
@@ -12,8 +12,8 @@ import { PRICE_FONT, PRICE_RULE, layoutPrice, priceParts, type PriceTagSize } fr
 import { useSpatialFrame, type SpatialBox } from "./surface";
 import { SpatialText, useSpatialMeasure } from "./text";
 import type { SpatialTextStyle } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
-import type { CozySpatialMaterial } from "./material";
+import { useGoozzSpatialTheme } from "./theme";
+import type { GoozzSpatialMaterial } from "./material";
 
 export type SpatialPriceTagProps = {
   price: Price;
@@ -27,14 +27,14 @@ export type SpatialPriceTagProps = {
   /** Where the tag stands on the face it is on, in design px: its left edge `x` and its vertical centre `y`. */
   at: { x: number; y: number };
   lift?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
-const style = (size: number, theme: ReturnType<typeof useCozySpatialTheme>): SpatialTextStyle => ({ size, weight: theme.tokens.font.weightRegular, lineHeight: PRICE_RULE.lineHeight });
+const style = (size: number, theme: ReturnType<typeof useGoozzSpatialTheme>): SpatialTextStyle => ({ size, weight: theme.tokens.font.weightRegular, lineHeight: PRICE_RULE.lineHeight });
 
 /** How wide and tall a price tag is for these props: what a board needs to lay out round it. */
-export function usePriceTagSize(price: Price, size: PriceTagSize = "md", freeLabel = "Free", material?: CozySpatialMaterial) {
-  const theme = useCozySpatialTheme(material);
+export function usePriceTagSize(price: Price, size: PriceTagSize = "md", freeLabel = "Free", material?: GoozzSpatialMaterial) {
+  const theme = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const parts = priceParts(price, freeLabel);
   const u = PRICE_FONT[size];
@@ -44,7 +44,7 @@ export function usePriceTagSize(price: Price, size: PriceTagSize = "md", freeLab
 
 /** A price tag on the face it is on. */
 function SpatialPriceTag({ price, currencies, wallet, size = "md", freeLabel = "Free", at, lift = 1, material }: SpatialPriceTagProps) {
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const { layout, parts } = usePriceTagSize(price, size, freeLabel, material);
   const u = PRICE_FONT[size];

@@ -1,4 +1,4 @@
-// The arithmetic of the kit's perk picker (.cz-perks in components.css, its Liquid Glass half in glass.css, drawn
+// The arithmetic of the kit's perk picker (.gz-perks in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/perk-picker.tsx): the lengths its rule writes, the declarations its cards are drawn
 // with (held to the stylesheet by tests/spatial-perk-picker.test.mjs), the 2D pure helpers (the labels, the level
 // line, the card's aria label, the press that chooses or confirms, the tab stop), and the layout of the cards row
@@ -32,21 +32,21 @@ export const PERK_PICKER_LABELS: PerkPickerLabels = {
 };
 
 /**
- * The numbers .cz-perks writes, in design px. A rem is 16px (the kit's root size). The container breakpoint of the
+ * The numbers .gz-perks writes, in design px. A rem is 16px (the kit's root size). The container breakpoint of the
  * rule (560px) is the width the picker lays its cards in a row at, and the width it stands at when nothing places it.
  */
 export const PERK_PICKER = {
-  /** @container cz-perks (min-width: 560px): the row of tall cards; below it a column of rows. */
+  /** @container gz-perks (min-width: 560px): the row of tall cards; below it a column of rows. */
   wideWidth: 560,
   /** @container (min-width: 560px) and (max-width: 719px): four cards sit two by two. */
   twoColumnsBelow: 720,
-  /** .cz-perks { gap: 16px } and .cz-perks__head { gap: 4px } */
+  /** .gz-perks { gap: 16px } and .gz-perks__head { gap: 4px } */
   gap: 16,
   headGap: 4,
-  /** .cz-perks__title: 1.5rem on a 1.15 line; .cz-perks__subtitle sits under it. */
+  /** .gz-perks__title: 1.5rem on a 1.15 line; .gz-perks__subtitle sits under it. */
   titleSize: 24,
   titleLine: 1.15,
-  /** .cz-perks__cards { gap: 12px; padding: 10px 10px 8px } */
+  /** .gz-perks__cards { gap: 12px; padding: 10px 10px 8px } */
   cardsGap: 12,
   cardsPadX: 10,
   cardsPadTop: 10,
@@ -54,51 +54,51 @@ export const PERK_PICKER = {
   /** The wide row: repeat(var(--n), minmax(0, 240px)) with a 16px gap. */
   wideCardMax: 240,
   wideCardsGap: 16,
-  /** .cz-perks__card: min-height 56px, padding 12px 14px, grid gap 12px; in the wide row 18px 14px 16px and gap 12px. */
+  /** .gz-perks__card: min-height 56px, padding 12px 14px, grid gap 12px; in the wide row 18px 14px 16px and gap 12px. */
   cardMinHeight: 56,
   cardPadY: 12,
   cardPadX: 14,
   cardGap: 12,
   wideCardPadTop: 18,
   wideCardPadBottom: 16,
-  /** .cz-perks__icon: 64px square, padding 8px; 84px and 10px in the wide row. */
+  /** .gz-perks__icon: 64px square, padding 8px; 84px and 10px in the wide row. */
   iconSize: 64,
   iconPad: 8,
   wideIconSize: 84,
   wideIconPad: 10,
-  /** .cz-perks__body { gap: 4px }, .cz-perks__meta { gap: 6px } */
+  /** .gz-perks__body { gap: 4px }, .gz-perks__meta { gap: 6px } */
   bodyGap: 4,
   metaGap: 6,
-  /** .cz-perks__level: padding 1px 8px, 0.75rem on a 1.4 line. */
+  /** .gz-perks__level: padding 1px 8px, 0.75rem on a 1.4 line. */
   levelSize: 12,
   levelLine: 1.4,
   levelPadX: 8,
-  /** .cz-perks__name: 1.1rem on a 1.2 line. */
+  /** .gz-perks__name: 1.1rem on a 1.2 line. */
   nameSize: 17.6,
   nameLine: 1.2,
-  /** .cz-perks__desc: 0.9rem on a 1.35 line. */
+  /** .gz-perks__desc: 0.9rem on a 1.35 line. */
   descSize: 14.4,
   descLine: 1.35,
-  /** .cz-perks__stats: 0.85rem; .cz-perks__tag: 0.72rem; .cz-perks__lock: 0.85rem bold. */
+  /** .gz-perks__stats: 0.85rem; .gz-perks__tag: 0.72rem; .gz-perks__lock: 0.85rem bold. */
   statSize: 13.6,
   tagSize: 11.52,
   lockSize: 13.6,
-  /** .cz-perks__check: 28px round, lifted 11px off the card's corner, its tick 16px. */
+  /** .gz-perks__check: 28px round, lifted 11px off the card's corner, its tick 16px. */
   checkSize: 28,
   checkOffset: 11,
   checkTick: 16,
-  /** .cz-perks__foot { gap: 10px } */
+  /** .gz-perks__foot { gap: 10px } */
   footGap: 10,
   /** The card's travel (translate): hover 3px up, pressed 2px down, chosen 6px up. */
   hoverLift: 3,
   pressLift: 2,
   selectedLift: 6,
-  /** .cz-perks__card[data-selected] box-shadow: a 4px ring of --cz-reward. */
+  /** .gz-perks__card[data-selected] box-shadow: a 4px ring of --gz-reward. */
   selectedRing: 4,
-  /** .cz-perks__card:focus-visible: a 3px ring 3px off the card. */
+  /** .gz-perks__card:focus-visible: a 3px ring 3px off the card. */
   focusRing: 3,
   focusOffset: 3,
-  /** .cz-perks__card: cz-perk-pop 440ms, each card 90ms after the one before it (--i). */
+  /** .gz-perks__card: gz-perk-pop 440ms, each card 90ms after the one before it (--i). */
   popDuration: 440,
   popStagger: 90,
   /** The rule caps the row at four cards (--n is min(count, 4)). */
@@ -106,35 +106,35 @@ export const PERK_PICKER = {
 } as const;
 
 /**
- * The declarations of .cz-perks__card and its states, as the rule writes them (plastic). The test holds each to the
+ * The declarations of .gz-perks__card and its states, as the rule writes them (plastic). The test holds each to the
  * stylesheet; the component draws the card from the same numbers, never from a retyped one.
  */
 export const PERK_CARD_RULE = {
   base: [
-    "--edge: var(--rarity, var(--cz-outline-soft))",
+    "--edge: var(--rarity, var(--gz-outline-soft))",
     "min-height: 56px",
     "padding: 12px 14px",
-    "border: var(--cz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--cz-outline))",
-    "border-radius: var(--cz-radius-lg)",
-    "background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--cz-surface)) 16%, var(--cz-surface)), var(--cz-surface) 60%)",
-    "box-shadow: 0 4px 0 var(--cz-outline)",
-    "color: var(--cz-text)",
-    "animation: cz-perk-pop 440ms var(--cz-motion-ease-bounce) both",
+    "border: var(--gz-border-thick) solid color-mix(in srgb, var(--edge) 80%, var(--gz-outline))",
+    "border-radius: var(--gz-radius-lg)",
+    "background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--gz-surface)) 16%, var(--gz-surface)), var(--gz-surface) 60%)",
+    "box-shadow: 0 4px 0 var(--gz-outline)",
+    "color: var(--gz-text)",
+    "animation: gz-perk-pop 440ms var(--gz-motion-ease-bounce) both",
     "animation-delay: calc(var(--i, 0) * 90ms)",
   ],
-  selected: "box-shadow: 0 0 0 4px var(--cz-reward), 0 10px 0 var(--cz-outline), 0 0 18px color-mix(in srgb, var(--cz-reward) 55%, transparent)",
-  locked: "background: var(--cz-surface-sunken)",
+  selected: "box-shadow: 0 0 0 4px var(--gz-reward), 0 10px 0 var(--gz-outline), 0 0 18px color-mix(in srgb, var(--gz-reward) 55%, transparent)",
+  locked: "background: var(--gz-surface-sunken)",
   lockedShadow: "box-shadow: none",
-  hover: "box-shadow: 0 7px 0 var(--cz-outline)",
-  press: "box-shadow: 0 2px 0 var(--cz-outline)",
-  focus: "outline: 3px solid var(--cz-ring)",
-  check: "border: 2.5px solid var(--cz-outline)",
-  checkBackground: "background: var(--cz-reward)",
-  checkColour: "color: var(--cz-reward-text)",
-  checkBox: "box-shadow: 0 2px 0 var(--cz-outline)",
+  hover: "box-shadow: 0 7px 0 var(--gz-outline)",
+  press: "box-shadow: 0 2px 0 var(--gz-outline)",
+  focus: "outline: 3px solid var(--gz-ring)",
+  check: "border: 2.5px solid var(--gz-outline)",
+  checkBackground: "background: var(--gz-reward)",
+  checkColour: "color: var(--gz-reward-text)",
+  checkBox: "box-shadow: 0 2px 0 var(--gz-outline)",
   wideCards: "grid-template-columns: repeat(var(--n, 3), minmax(0, 240px))",
   level: "padding: 1px 8px",
-  levelNew: "background: var(--cz-success)",
+  levelNew: "background: var(--gz-success)",
 } as const;
 
 /** The 2D `levelText`, `plainName`, `isLocked`: the pure helpers the picker's cards are read by. Copied from the 2D file. */
@@ -251,7 +251,7 @@ export type PerkBox = { x: number; y: number; width: number; height: number };
 export type PerkCardLayout = { height: number; icon: PerkBox | null; lines: PerkBox[] };
 
 /**
- * Lays one card out, as .cz-perks__card does: in a list, the icon on the left and the body beside it, the body
+ * Lays one card out, as .gz-perks__card does: in a list, the icon on the left and the body beside it, the body
  * centred on the card's height; in the wide row, the icon on top and the body under it, centred on the card's width.
  * The card is never shorter than its minimum height. `lines` are the measured heights of the body's lines, top to bottom.
  */

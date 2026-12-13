@@ -1,4 +1,4 @@
-// SpatialLayer: the one floating board of Cozy Spatial. A tooltip, a popover, a menu, a dialog, a sheet and a
+// SpatialLayer: the one floating board of Goozz Spatial. A tooltip, a popover, a menu, a dialog, a sheet and a
 // toast are each a board that stands over the scene, beside what opened it or in front of the camera, comes in
 // and goes out with the kit's animations, and is reached by the keyboard through the DOM mirror. The component
 // that uses a layer gives its kind, its size and its content in design px; the look, the motion, where it goes
@@ -14,7 +14,7 @@ import {
   prefersReducedMotion,
   resolveSpatialLayerMotion,
   resolveSpatialShade,
-  type CozySpatialMaterial,
+  type GoozzSpatialMaterial,
   type SpatialLayerMotion,
   type SpatialPose,
   type SpatialTone,
@@ -23,7 +23,7 @@ import { SpatialOrderContext, SpatialSurface, spatialBorderPx } from "./surface"
 import { SpatialOverlayContext, SpatialLitMaterial } from "./materials";
 import { SpatialLayerMirrorContext, SpatialLayerStackContext, useOptionalSpatialContext, type SpatialLayerRole } from "./input";
 import { useSpatialValue } from "./state";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { useSpatialPose } from "./use-motion";
 import { createPointerShape, extrudeShape } from "./shapes";
 import { fadeGroup } from "./group-effects";
@@ -49,7 +49,7 @@ export type SpatialLayerProps = {
   size: { width: number; height: number | "fill" | "auto" };
   /**
    * The most a board that grows with its content may grow, in design px: the max-height its 2D rule gives it where
-   * that is not the whole view (.cz-map[data-layout="narrow"] .cz-map__panel: max-height min(50%, 230px)). Past it
+   * that is not the whole view (.gz-map[data-layout="narrow"] .gz-map__panel: max-height min(50%, 230px)). Past it
    * the content scrolls, when its rule scrolls.
    */
   maxHeight?: number;
@@ -76,18 +76,18 @@ export type SpatialLayerProps = {
   margin?: Partial<LayerMargin>;
   /**
    * The room the board keeps around its content at every edge, in design px, where its rule pads it otherwise:
-   * for a board of the kit's own that keeps another room than its kind does (.cz-dt__pop keeps --cz-space-2
-   * where .cz-popover keeps --cz-space-4).
+   * for a board of the kit's own that keeps another room than its kind does (.gz-dt__pop keeps --gz-space-2
+   * where .gz-popover keeps --gz-space-4).
    */
   padding?: Partial<LayerMargin>;
   /** Whether the rest of the scene is out of reach while the layer is open. The default is what the 2D component does. */
   modal?: boolean;
   /** Whether a press outside closes the layer. The default is what the 2D component does: a tooltip and a toast are not dismissed by one. */
   dismissible?: boolean;
-  /** The face a toast is cut from (.cz-toast--success and the like). Every other kind keeps the surface. */
+  /** The face a toast is cut from (.gz-toast--success and the like). Every other kind keeps the surface. */
   tone?: SpatialTone;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /** How far in front of the camera a layer anchored to the view stands, in metres. */
   distance?: number;
   /** The layer's id: a trigger that opens it names it (aria-controls on the mirror). Default: the kind and a generated id. */
@@ -265,7 +265,7 @@ function veilRaycast(this: THREE.Mesh, raycaster: THREE.Raycaster, hits: THREE.I
   for (let i = first; i < hits.length; i++) hits[i].distance = -layer.order;
 }
 
-/** Says of a filter that Cozy Spatial installed it, so the next layer does not wrap it again. */
+/** Says of a filter that Goozz Spatial installed it, so the next layer does not wrap it again. */
 const SPATIAL_FILTER = Symbol("spatial");
 type Installed = FilterFunction & { [SPATIAL_FILTER]?: true };
 
@@ -287,7 +287,7 @@ function orderPointerHits(put: (events: { filter: FilterFunction }) => void, cur
 }
 
 /**
- * The one floating board of Cozy Spatial. See the top of this file.
+ * The one floating board of Goozz Spatial. See the top of this file.
  */
 function SpatialLayer({
   kind,
@@ -317,7 +317,7 @@ function SpatialLayer({
 }: SpatialLayerProps) {
   const generated = `${kind}-${React.useId()}`;
   const id = idGiven ?? generated;
-  const theme = useCozySpatialTheme(material);
+  const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px } = theme;
   const glass = colors.isGlass;
   const camera = useThree((state) => state.camera);
@@ -598,7 +598,7 @@ function SpatialLayer({
       else TRIGGER_OF.delete(veil);
     }
     if (veilMaterial.current) {
-      // .cz-overlay: var(--cz-overlay), and color-mix(in srgb, var(--cz-overlay) 70%, transparent) under Liquid Glass.
+      // .gz-overlay: var(--gz-overlay), and color-mix(in srgb, var(--gz-overlay) 70%, transparent) under Liquid Glass.
       veilMaterial.current.opacity = isModal ? scrim.alpha * (glass ? 0.7 : 1) * (open ? veilIn.current : veilOut.current).opacity : 0;
     }
 
@@ -739,7 +739,7 @@ function SpatialLayer({
         {/* The arrow of a popover and a tooltip (Radix Arrow): hidden under Liquid Glass, as glass.css hides it. */}
         {arrowGeometry && !glass && (
           <mesh ref={arrowRef} geometry={arrowGeometry} renderOrder={order + ARROW_ORDER}>
-            {/* .cz-popover__arrow is the outline colour; .cz-tooltip__arrow is the tag's own. */}
+            {/* .gz-popover__arrow is the outline colour; .gz-tooltip__arrow is the tag's own. */}
             <SpatialLitMaterial color={kind === "tooltip" ? colors.tooltip : colors.outline} />
           </mesh>
         )}

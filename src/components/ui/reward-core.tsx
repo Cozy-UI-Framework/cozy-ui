@@ -50,15 +50,15 @@ function RewardChip({ reward, currencies = DEFAULT_CURRENCIES, layout = "inline"
       data-kind={isCurrencyReward(reward) ? "currency" : "item"}
       role="img"
       aria-label={rewardLabel(reward, currencies)}
-      className={cn("cz-rwd", className)}
+      className={cn("gz-rwd", className)}
       style={{ ...(cur?.color ? ({ "--cur": cur.color } as React.CSSProperties) : null), ...style }}
       {...props}
     >
-      <span className="cz-rwd__icon" aria-hidden>{icon != null ? <GameIcon icon={icon} alt="" /> : <span className="cz-rwd__letter">{name.charAt(0).toUpperCase()}</span>}</span>
+      <span className="gz-rwd__icon" aria-hidden>{icon != null ? <GameIcon icon={icon} alt="" /> : <span className="gz-rwd__letter">{name.charAt(0).toUpperCase()}</span>}</span>
       {layout === "stack" ? (
-        short && <span className="cz-rwd__amount" aria-hidden>{short}</span>
+        short && <span className="gz-rwd__amount" aria-hidden>{short}</span>
       ) : (
-        <span className="cz-rwd__text" aria-hidden>
+        <span className="gz-rwd__text" aria-hidden>
           {isCurrencyReward(reward) ? <><b>{formatAmount(reward.amount)}</b> {name}</> : <>{reward.item.name}{q > 1 && <b> ×{q}</b>}</>}
         </span>
       )}
@@ -70,7 +70,7 @@ function RewardChip({ reward, currencies = DEFAULT_CURRENCIES, layout = "inline"
 function RewardList({ rewards, currencies, layout, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { rewards: Reward[]; currencies?: Record<string, Currency>; layout?: "inline" | "stack" }) {
   if (!rewards.length) return null;
   return (
-    <div data-slot="reward-list" role="list" className={cn("cz-rwd-list", className)} {...props}>
+    <div data-slot="reward-list" role="list" className={cn("gz-rwd-list", className)} {...props}>
       {rewards.map((r, i) => (
         <div role="listitem" key={i}><RewardChip reward={r} currencies={currencies} layout={layout} /></div>
       ))}

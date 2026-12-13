@@ -1,25 +1,25 @@
-// Copies the non-JS assets into packages/cozy-ui/dist and checks the package layout.
+// Copies the non-JS assets into packages/goozz-ui/dist and checks the package layout.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = join(root, "packages/cozy-ui");
+const pkg = join(root, "packages/goozz-ui");
 const dist = join(pkg, "dist");
 for (const f of readdirSync(dist)) if (f.startsWith("__styles")) rmSync(join(dist, f));
 mkdirSync(join(dist, "fonts"), { recursive: true });
-copyFileSync(join(root, "public/r/cozy.css"), join(dist, "cozy.css"));
+copyFileSync(join(root, "public/r/goozz.css"), join(dist, "goozz.css"));
 copyFileSync(join(root, "src/tokens/tokens.json"), join(dist, "tokens.json"));
 // Paper: its own stylesheet (dist/paper.css, opt-in so styles.css stays plastic and glass only)
 copyFileSync(join(root, "src/styles/paper.css"), join(dist, "paper.css"));
 rmSync(join(dist, "paper-tex"), { recursive: true, force: true });
 const fontWeights = [["Thin", 100], ["ExtraLight", 200], ["Light", 300], ["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700], ["ExtraBold", 800], ["Black", 900]];
-for (const f of [...fontWeights.map(([n]) => `CozyPaper-${n}.woff2`), "OFL.txt"]) copyFileSync(join(root, "src/fonts", f), join(dist, "fonts", f));
-writeFileSync(join(dist, "fonts.css"), `/* Cozy Paper (SIL OFL 1.1, fonts/OFL.txt), WOFF2, weights 100 to 900, for Cozy UI. */
-${fontWeights.map(([n, w]) => `@font-face { font-family: "Cozy Paper"; src: url("./fonts/CozyPaper-${n}.woff2") format("woff2"); font-weight: ${w}; font-display: swap; }`).join("\n")}
+for (const f of [...fontWeights.map(([n]) => `GoozzPaper-${n}.woff2`), "OFL.txt"]) copyFileSync(join(root, "src/fonts", f), join(dist, "fonts", f));
+writeFileSync(join(dist, "fonts.css"), `/* Goozz Paper (SIL OFL 1.1, fonts/OFL.txt), WOFF2, weights 100 to 900, for Goozz UI. */
+${fontWeights.map(([n, w]) => `@font-face { font-family: "Goozz Paper"; src: url("./fonts/GoozzPaper-${n}.woff2") format("woff2"); font-weight: ${w}; font-display: swap; }`).join("\n")}
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
-for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "cozy.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
+for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "goozz.css", "fonts.css", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
   if (!existsSync(join(dist, f))) throw new Error(`missing dist/${f}`);
 }
 const rootEntry = readFileSync(join(dist, "index.js"), "utf8");
@@ -30,5 +30,5 @@ if (/\bfrom\s+["'](?:three|@react-three\/)/.test(rootEntry) || rootEntry.include
 for (const f of readdirSync(join(dist, "paper")).filter((f) => f.endsWith(".js") && f !== "spatial-paper.js")) {
   if (/\bfrom\s+["'](?:three|@react-three\/)/.test(readFileSync(join(dist, "paper", f), "utf8"))) throw new Error(`dist/paper/${f} must not import Three.js or @react-three/*`);
 }
-if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @0xtrou/cozy-ui/paper)");
-console.log("package assets ready in packages/cozy-ui/dist");
+if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @0xtrou/goozz-ui/paper)");
+console.log("package assets ready in packages/goozz-ui/dist");

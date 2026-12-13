@@ -3,7 +3,7 @@ import type { MapMarker, MapPoint } from "@/components/ui/game-map";
 import { Button } from "@/components/ui/button";
 import { SpatialButton, SpatialGameMap, iconMarkup } from "@/spatial";
 import type { MapView } from "@/spatial/game-map-state";
-import { CozyConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { VillageMapArt } from "@/docs/art/map";
 import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
 
@@ -101,7 +101,7 @@ export default function SpatialGameMapDemo() {
       target={[0, 0.45, 0]}
       orbit={{ minDistance: 0.6, maxDistance: 4.5 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The village board of the 2D demo: the same regions, pins and routes, propped toward the camera like a map on a table. */}
       <SpatialGameMap
         id="demo-game-map"

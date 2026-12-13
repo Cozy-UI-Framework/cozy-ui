@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
   extraFiles: ["selection-core"],
   dependencies: [],
   description:
-    "Native SVG Cozy meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.",
+    "Native SVG Goozz meter (270° arc, 180° semi-circle or linear bar) with scale ticks, threshold colour zones, spring needle, numeric readout and SelectionProvider highlight.",
   examples: [
     { id: "gauge-demo", description: "Adjust pressure with the knob or trigger a simulated test pulse to watch all three gauge styles react." },
   ],

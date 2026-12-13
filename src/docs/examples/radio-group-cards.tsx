@@ -10,7 +10,7 @@ export default function RadioGroupCards() {
   return (
     <RadioGroup defaultValue="potato" className="w-full max-w-md" aria-label="Crop">
       {plans.map((p) => (
-        <label key={p.id} className="cz-radio-card">
+        <label key={p.id} className="gz-radio-card">
           <RadioGroupItem value={p.id} />
           <span className="grid">
             <span>{p.title}</span>

@@ -1,10 +1,10 @@
-// The kit's purchase dialog with real depth (.cz-purchase in components.css, its Liquid Glass half in glass.css, drawn in 2D
+// The kit's purchase dialog with real depth (.gz-purchase in components.css, its Liquid Glass half in glass.css, drawn in 2D
 // by PurchaseDialog in src/components/ui/purchase-dialog.tsx): the confirm step of a purchase, on the kit's dialog. It shows
 // the item, a quantity stepper (a held stepper repeats: the 2D long press), the total as price tags, the balance before and
 // after, what is missing with a Get more button, and the busy, success and error states. It charges nothing: onConfirm does.
 // Its rows are the dialog's rows (useSpatialDialogFlow); the dialog, its scrim and its open state are SpatialDialog's.
 import * as React from "react";
-import type { CozySpatialMaterial, SpatialSurfaceState } from "../material";
+import type { GoozzSpatialMaterial, SpatialSurfaceState } from "../material";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
@@ -14,7 +14,7 @@ import { PRICE_FONT, layoutPrice, priceParts, type PriceTagSize } from "../price
 import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useOpenState } from "../use-open";
 import type { Currency } from "@/components/ui/economy-core";
 import { formatAmount, type Price, type Wallet } from "../economy-state";
@@ -100,14 +100,14 @@ export type SpatialPurchaseDialogProps<T = unknown> = {
   className?: string;
   /** How far in front of the camera the board stands, in metres: farther, the whole of a long purchase is in view. Default: the dialog's own. */
   distance?: number;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** The text style of the rule's words: a size and weight in px, and a line height. */
 const style = (size: number, weight: number, lineHeight: number): SpatialTextStyle => ({ size, weight, lineHeight });
 
 /** The icon of the item: an image URL, or a node the app gives. */
-function ItemIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: CozySpatialMaterial }) {
+function ItemIcon({ icon, size, at, material }: { icon: unknown; size: number; at: { x: number; y: number }; material?: GoozzSpatialMaterial }) {
   if (icon == null || icon === "") return null;
   if (typeof icon === "string") return <SpatialImage src={icon} fit="contain" size={{ width: size, height: size }} />;
   return <SpatialIcon icon={icon as React.ReactNode} size={size} at={at} lift={1} material={material} />;
@@ -122,10 +122,10 @@ function StepButton({ id, label, glyph, disabled, onStep, box, material }: {
   disabled: boolean;
   onStep: (delta: number) => void;
   box: SpatialBox;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const dir = glyph === "plus" ? 1 : -1;
   // The steps a held press has already paid for; the release of such a press pays nothing more.
   const paid = React.useRef(0);
@@ -192,9 +192,9 @@ function StepButton({ id, label, glyph, disabled, onStep, box, material }: {
 }
 
 /** A flat face of the dialog's rows, at a box of the board (the rule's border, radius and tone; no depth of its own). */
-function Face({ box, tone, radius, border, material }: { box: SpatialBox; tone: "surface" | "sunken" | "tint-danger" | "danger"; radius: number; border: number; material?: CozySpatialMaterial }) {
+function Face({ box, tone, radius, border, material }: { box: SpatialBox; tone: "surface" | "sunken" | "tint-danger" | "danger"; radius: number; border: number; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   if (!frame || box.height <= 0) return null;
   return (
     <group position={frame.place(box)}>
@@ -230,10 +230,10 @@ function PurchaseRows<T>({
   onConfirm: () => void;
   onCancel: () => void;
   onGetMore?: (currencyId: string, missing: number) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const flow = useSpatialDialogFlow();
-  const { tokens } = useCozySpatialTheme(material);
+  const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const material_ = material;
   if (!flow) return null;

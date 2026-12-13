@@ -33,7 +33,7 @@ const DEFAULT_LABELS: DayClockLabels = {
 };
 const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
-const O = "var(--cz-outline)";
+const O = "var(--gz-outline)";
 const common = { strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 type IconProps = React.SVGProps<SVGSVGElement>;
 
@@ -182,13 +182,13 @@ function DayClock({
 
   if (variant === "chip") {
     return (
-      <div role="group" aria-label={`${L.clock}: ${spoken}`} data-slot="day-clock" data-variant="chip" data-size={size} data-night={night || undefined} data-weather={weather} data-season={season} className={cn("cz-clock", className)} {...props}>
-        <SeasonIcon season={season} className="cz-clock__icon" />
-        <span className="cz-clock__chiptext" aria-hidden>
-          <span className="cz-clock__day">{weekday ? `${weekday} ` : ""}{dayText}</span>
-          <span className="cz-clock__time">{time}</span>
+      <div role="group" aria-label={`${L.clock}: ${spoken}`} data-slot="day-clock" data-variant="chip" data-size={size} data-night={night || undefined} data-weather={weather} data-season={season} className={cn("gz-clock", className)} {...props}>
+        <SeasonIcon season={season} className="gz-clock__icon" />
+        <span className="gz-clock__chiptext" aria-hidden>
+          <span className="gz-clock__day">{weekday ? `${weekday} ` : ""}{dayText}</span>
+          <span className="gz-clock__time">{time}</span>
         </span>
-        <WeatherIcon weather={weather} night={night} className="cz-clock__icon" />
+        <WeatherIcon weather={weather} night={night} className="gz-clock__icon" />
       </div>
     );
   }
@@ -200,51 +200,51 @@ function DayClock({
   const [hillA, hillB] = HILLS[season];
   const dim = (1 - light) * 0.4;
   return (
-    <div role="group" aria-label={`${L.clock}: ${spoken}`} data-slot="day-clock" data-variant="dial" data-size={size} data-night={night || undefined} data-weather={weather} data-season={season} className={cn("cz-clock", className)} {...props}>
-      <div className="cz-clock__sky" style={{ background: `linear-gradient(180deg, ${top}, ${bottom})` }} aria-hidden>
+    <div role="group" aria-label={`${L.clock}: ${spoken}`} data-slot="day-clock" data-variant="dial" data-size={size} data-night={night || undefined} data-weather={weather} data-season={season} className={cn("gz-clock", className)} {...props}>
+      <div className="gz-clock__sky" style={{ background: `linear-gradient(180deg, ${top}, ${bottom})` }} aria-hidden>
         <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
           <g opacity={stars}>
-            {STARS.map(([x, y, r], i) => <circle key={i} className="cz-clock__star" cx={x} cy={y} r={r} fill="#FFF6D6" style={{ animationDelay: `${i * 0.37}s` }} />)}
+            {STARS.map(([x, y, r], i) => <circle key={i} className="gz-clock__star" cx={x} cy={y} r={r} fill="#FFF6D6" style={{ animationDelay: `${i * 0.37}s` }} />)}
           </g>
           <path d={`M${ARC.cx - ARC.rx} ${ARC.cy}A${ARC.rx} ${ARC.ry} 0 0 1 ${ARC.cx + ARC.rx} ${ARC.cy}`} fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" />
-          <g className="cz-clock__body" style={{ translate: `${sun.x}px ${sun.y}px`, opacity: sun.visible ? 1 : 0 }}>
+          <g className="gz-clock__body" style={{ translate: `${sun.x}px ${sun.y}px`, opacity: sun.visible ? 1 : 0 }}>
             <circle r="19" fill="#FFE9A0" opacity=".35" /><circle r="14.5" fill="#FFE9A0" opacity=".5" />
             <circle r="10.5" fill="#F6C453" stroke={O} strokeWidth="2.6" /><path d="M-5-4c1.5-2.5 4-3.5 6.5-3.5" fill="none" stroke="#FFF3CF" strokeWidth="2" strokeLinecap="round" />
           </g>
-          <g className="cz-clock__body" style={{ translate: `${moon.x}px ${moon.y}px`, opacity: moon.visible ? 1 : 0 }}>
+          <g className="gz-clock__body" style={{ translate: `${moon.x}px ${moon.y}px`, opacity: moon.visible ? 1 : 0 }}>
             <circle r="16" fill="#DCE7FF" opacity=".22" />
             <path d="M3-10a10.5 10.5 0 1 0 8 14A8.5 8.5 0 0 1 3-10Z" transform="translate(-2 1)" fill="#F3E7B4" stroke={O} strokeWidth="2.4" strokeLinejoin="round" />
           </g>
-          <g className="cz-clock__clouds" style={{ filter: `brightness(${1 - (1 - light) * 0.45})` }}>
+          <g className="gz-clock__clouds" style={{ filter: `brightness(${1 - (1 - light) * 0.45})` }}>
             {CLOUDS[weather].map(([x, y, s], i) => (
               <g key={`${weather}${i}`} style={{ translate: `${x}px ${y}px` }}>
-                <g className="cz-clock__cloud" style={{ animationDuration: `${26 + i * 7}s`, animationDelay: `${-i * 6}s` }}>
+                <g className="gz-clock__cloud" style={{ animationDuration: `${26 + i * 7}s`, animationDelay: `${-i * 6}s` }}>
                   <path d={CLOUD} transform={`scale(${s * 0.55}) translate(-24 -26)`} fill={CLOUD_COLOR[weather]} stroke={O} strokeWidth={1.6 / (s * 0.55)} strokeOpacity=".85" strokeLinejoin="round" />
                 </g>
               </g>
             ))}
           </g>
           {(weather === "rain" || weather === "storm") && (
-            <g className="cz-clock__rain">{Array.from({ length: 16 }, (_, i) => <path key={i} d="M0 0l-2 7" transform={`translate(${6 + i * 12.2} ${(i * 37) % 60})`} stroke="#DDEBFA" strokeWidth="1.6" strokeLinecap="round" opacity=".85" />)}</g>
+            <g className="gz-clock__rain">{Array.from({ length: 16 }, (_, i) => <path key={i} d="M0 0l-2 7" transform={`translate(${6 + i * 12.2} ${(i * 37) % 60})`} stroke="#DDEBFA" strokeWidth="1.6" strokeLinecap="round" opacity=".85" />)}</g>
           )}
           {weather === "snow" && (
-            <g className="cz-clock__snow">{Array.from({ length: 18 }, (_, i) => <circle key={i} cx={4 + i * 11} cy={(i * 29) % 70} r={i % 3 ? 1.4 : 2} fill="#fff" />)}</g>
+            <g className="gz-clock__snow">{Array.from({ length: 18 }, (_, i) => <circle key={i} cx={4 + i * 11} cy={(i * 29) % 70} r={i % 3 ? 1.4 : 2} fill="#fff" />)}</g>
           )}
           <path d="M-5 120V98C26 80 56 90 82 96s56-14 80-8c14 3 28 8 43 8v24Z" fill={hillA} stroke={O} strokeWidth="2.6" strokeLinejoin="round" />
           <path d="M-5 120v-10c30-10 62-14 100-8s72 4 110-4v22Z" fill={hillB} stroke={O} strokeWidth="2.6" strokeLinejoin="round" />
           <rect x="-5" y="70" width="210" height="52" fill="#0B1030" opacity={dim} />
-          {weather === "storm" && <rect className="cz-clock__flash" x="-5" y="-5" width="210" height="130" fill="#fff" />}
+          {weather === "storm" && <rect className="gz-clock__flash" x="-5" y="-5" width="210" height="130" fill="#fff" />}
         </svg>
       </div>
-      <div className="cz-clock__readout" aria-hidden>
-        <span className="cz-clock__time">{time}</span>
-        <span className="cz-clock__line">
-          <span className="cz-clock__day">{weekday ? `${weekday} · ` : ""}{dayText}</span>
-          {yearText && <span className="cz-clock__year">{yearText}</span>}
+      <div className="gz-clock__readout" aria-hidden>
+        <span className="gz-clock__time">{time}</span>
+        <span className="gz-clock__line">
+          <span className="gz-clock__day">{weekday ? `${weekday} · ` : ""}{dayText}</span>
+          {yearText && <span className="gz-clock__year">{yearText}</span>}
         </span>
-        <span className="cz-clock__tags">
-          <span className="cz-clock__tag" data-kind="season"><SeasonIcon season={season} />{seasonName}</span>
-          <span className="cz-clock__tag" data-kind="weather"><WeatherIcon weather={weather} night={night} />{weatherName}</span>
+        <span className="gz-clock__tags">
+          <span className="gz-clock__tag" data-kind="season"><SeasonIcon season={season} />{seasonName}</span>
+          <span className="gz-clock__tag" data-kind="weather"><WeatherIcon weather={weather} night={night} />{weatherName}</span>
         </span>
       </div>
     </div>
@@ -354,26 +354,26 @@ function SeasonCalendar<T = unknown>({
   const baseId = React.useId();
 
   return (
-    <div data-slot="season-calendar" data-season={season} className={cn("cz-cal", className)} {...props}>
+    <div data-slot="season-calendar" data-season={season} className={cn("gz-cal", className)} {...props}>
       {(heading != null || season) && (
-        <div className="cz-cal__head">
-          {season && <SeasonIcon season={season} className="cz-cal__season" />}
-          {heading != null && <strong className="cz-cal__title">{heading}</strong>}
+        <div className="gz-cal__head">
+          {season && <SeasonIcon season={season} className="gz-cal__season" />}
+          {heading != null && <strong className="gz-cal__title">{heading}</strong>}
         </div>
       )}
-      <div role="grid" aria-label={L.calendar} className="cz-cal__grid">
-        <div role="row" className="cz-cal__row cz-cal__weekdays">
-          {weekdays.slice(0, 7).map((w, i) => <span key={i} role="columnheader" className="cz-cal__weekday">{w}</span>)}
+      <div role="grid" aria-label={L.calendar} className="gz-cal__grid">
+        <div role="row" className="gz-cal__row gz-cal__weekdays">
+          {weekdays.slice(0, 7).map((w, i) => <span key={i} role="columnheader" className="gz-cal__weekday">{w}</span>)}
         </div>
         {rows.map((row, r) => (
-          <div role="row" key={r} className="cz-cal__row">
+          <div role="row" key={r} className="gz-cal__row">
             {row.map((d, c) => {
-              if (d == null) return <span key={c} role="gridcell" className="cz-cal__blank" aria-hidden />;
+              if (d == null) return <span key={c} role="gridcell" className="gz-cal__blank" aria-hidden />;
               const list = byDay.get(d) ?? [];
               const isToday = d === day;
               const name = [fill(L.day, { day: d }), isToday ? L.today : null, ...list.map((e) => e.label)].filter(Boolean).join(", ");
               return (
-                <span key={c} role="gridcell" aria-selected={selected === d} className="cz-cal__cell">
+                <span key={c} role="gridcell" aria-selected={selected === d} className="gz-cal__cell">
                   <button
                     type="button"
                     ref={(el) => { if (el) refs.current.set(d, el); else refs.current.delete(d); }}
@@ -384,20 +384,20 @@ function SeasonCalendar<T = unknown>({
                     data-past={d < day || undefined}
                     data-selected={selected === d || undefined}
                     data-events={list.length || undefined}
-                    className="cz-cal__day"
+                    className="gz-cal__day"
                     onClick={() => choose(d)}
                     onFocus={() => setFocus(d)}
                     onKeyDown={(e) => onKeyDown(e, d)}
                   >
-                    <span className="cz-cal__num" aria-hidden>{d}</span>
+                    <span className="gz-cal__num" aria-hidden>{d}</span>
                     {list.length > 0 && (
-                      <span className="cz-cal__marks" aria-hidden>
+                      <span className="gz-cal__marks" aria-hidden>
                         {list.slice(0, 2).map((e, i) => (
-                          <span key={i} className="cz-cal__mark" data-kind={["festival", "birthday", "market"].includes(e.kind ?? "") ? e.kind : "other"}>
+                          <span key={i} className="gz-cal__mark" data-kind={["festival", "birthday", "market"].includes(e.kind ?? "") ? e.kind : "other"}>
                             {e.icon != null ? <GameIcon icon={e.icon} alt="" /> : null}
                           </span>
                         ))}
-                        {list.length > 2 && <span className="cz-cal__more">+{list.length - 2}</span>}
+                        {list.length > 2 && <span className="gz-cal__more">+{list.length - 2}</span>}
                       </span>
                     )}
                   </button>
@@ -408,13 +408,13 @@ function SeasonCalendar<T = unknown>({
         ))}
       </div>
       {showList && selected != null && (
-        <div className="cz-cal__list" role="region" aria-label={fill(L.events, { day: selected })} aria-live="polite" id={`${baseId}-list`}>
-          <strong className="cz-cal__listhead">{fill(L.day, { day: selected })}{selected === day ? ` · ${L.today}` : ""}</strong>
-          {picked.length === 0 ? <span className="cz-cal__empty">{L.empty}</span> : (
-            <ul className="cz-cal__items">
+        <div className="gz-cal__list" role="region" aria-label={fill(L.events, { day: selected })} aria-live="polite" id={`${baseId}-list`}>
+          <strong className="gz-cal__listhead">{fill(L.day, { day: selected })}{selected === day ? ` · ${L.today}` : ""}</strong>
+          {picked.length === 0 ? <span className="gz-cal__empty">{L.empty}</span> : (
+            <ul className="gz-cal__items">
               {picked.map((e, i) => (
-                <li key={i} className="cz-cal__item" data-kind={["festival", "birthday", "market"].includes(e.kind ?? "") ? e.kind : "other"}>
-                  <span className="cz-cal__itemicon" aria-hidden>{e.icon != null ? <GameIcon icon={e.icon} alt="" /> : null}</span>
+                <li key={i} className="gz-cal__item" data-kind={["festival", "birthday", "market"].includes(e.kind ?? "") ? e.kind : "other"}>
+                  <span className="gz-cal__itemicon" aria-hidden>{e.icon != null ? <GameIcon icon={e.icon} alt="" /> : null}</span>
                   {e.label}
                 </li>
               ))}

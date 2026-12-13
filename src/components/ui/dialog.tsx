@@ -17,7 +17,7 @@ function DialogClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) 
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
-  return <DialogPrimitive.Overlay data-slot="dialog-overlay" className={cn("cz-overlay", className)} {...props} />;
+  return <DialogPrimitive.Overlay data-slot="dialog-overlay" className={cn("gz-overlay", className)} {...props} />;
 }
 function DialogContent({
   className,
@@ -37,11 +37,11 @@ function DialogContent({
           onOpenAutoFocus?.(e);
         }}
         tabIndex={-1}
-        data-slot="dialog-content" className={cn("cz-dialog", className)} {...props}>
+        data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="cz-dialog__close" aria-label="Close">
+            <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
               <CloseGlyph />
             </Button>
           </DialogPrimitive.Close>
@@ -57,10 +57,10 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="dialog-footer" className={cn("flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)} {...props} />;
 }
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title data-slot="dialog-title" className={cn("cz-dialog__title", className)} {...props} />;
+  return <DialogPrimitive.Title data-slot="dialog-title" className={cn("gz-dialog__title", className)} {...props} />;
 }
 function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("cz-dialog__description", className)} {...props} />;
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("gz-dialog__description", className)} {...props} />;
 }
 
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger };

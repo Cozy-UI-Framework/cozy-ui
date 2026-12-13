@@ -1,4 +1,4 @@
-// The arithmetic of the kit's item card (.cz-iteminfo in components.css, its Liquid Glass half in glass.css,
+// The arithmetic of the kit's item card (.gz-iteminfo in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/item-info.tsx on the shared pieces of game-core.tsx): the numbers its rule
 // lays its three variants out with, the words it paints itself and its icon tile, stats block, rarity chip and
 // compare deltas with, the colours of the rarities, and the layout of the whole board from the measures of its
@@ -74,120 +74,120 @@ export type ItemInfoSpec = {
   actions?: ItemInfoAction[];
 };
 
-/** .cz-iteminfo and its three variants, as the rule lays them out (lengths in design px). */
+/** .gz-iteminfo and its three variants, as the rule lays them out (lengths in design px). */
 export const ITEMINFO = {
   card: { width: 340, padding: 16, gap: 12, icon: 56 },
-  /** compact: width 260px, padding var(--cz-space-3), gap var(--cz-space-2), icon 44px. */
+  /** compact: width 260px, padding var(--gz-space-3), gap var(--gz-space-2), icon 44px. */
   compact: { width: 260, padding: 12, gap: 8, icon: 44 },
   /** panel: as card, but no width of its own — it fills its container. */
   panel: { width: 340, padding: 16, gap: 12, icon: 56 },
-  /** .cz-iteminfo__icon > *: the icon fills 76% of its tile. */
+  /** .gz-iteminfo__icon > *: the icon fills 76% of its tile. */
   iconFill: 0.76,
-  /** .cz-iteminfo__head: gap var(--cz-space-3) between the icon and the titles. */
+  /** .gz-iteminfo__head: gap var(--gz-space-3) between the icon and the titles. */
   headGap: 12,
-  /** .cz-iteminfo__titles: gap 4px between the name and the meta line. */
+  /** .gz-iteminfo__titles: gap 4px between the name and the meta line. */
   titlesGap: 4,
-  /** .cz-iteminfo__meta: gap 6px 8px — one row here, so the 8px column gap stands, the 6px row gap has nothing to separate. */
+  /** .gz-iteminfo__meta: gap 6px 8px — one row here, so the 8px column gap stands, the 6px row gap has nothing to separate. */
   metaGapX: 8,
-  /** .cz-iteminfo__stats: padding var(--cz-space-2) var(--cz-space-3), and gap 4px between its rows. */
+  /** .gz-iteminfo__stats: padding var(--gz-space-2) var(--gz-space-3), and gap 4px between its rows. */
   statsPadX: 12,
   statsPadY: 8,
   statsRowGap: 4,
-  /** .cz-iteminfo__stat: gap var(--cz-space-3) between the label and the value. */
+  /** .gz-iteminfo__stat: gap var(--gz-space-3) between the label and the value. */
   statGap: 12,
-  /** .cz-iteminfo__delta: margin-left 6px before it. */
+  /** .gz-iteminfo__delta: margin-left 6px before it. */
   deltaMargin: 6,
-  /** .cz-iteminfo__foot and __actions: gap var(--cz-space-2). */
+  /** .gz-iteminfo__foot and __actions: gap var(--gz-space-2). */
   footGap: 8,
   actionsGap: 8,
-  /** The action buttons: .cz-button--sm, min-height var(--cz-size-control-sm), padding 0 var(--cz-space-3). */
+  /** The action buttons: .gz-button--sm, min-height var(--gz-size-control-sm), padding 0 var(--gz-space-3). */
   buttonHeight: 36,
   actionPadX: 12,
-  /** The room each action keeps under itself (.cz-button--sm margin-bottom), which makes the row as tall as it is. */
+  /** The room each action keeps under itself (.gz-button--sm margin-bottom), which makes the row as tall as it is. */
   buttonMargin: 8,
-  /** .cz-rarity: height 22px, padding 0 8px. */
+  /** .gz-rarity: height 22px, padding 0 8px. */
   rarityHeight: 22,
   rarityPadX: 8,
-  /** .cz-iteminfo__name: font-size var(--cz-font-size-md) on a line the rule fixes at 1.25 (the kit has no token for it). */
+  /** .gz-iteminfo__name: font-size var(--gz-font-size-md) on a line the rule fixes at 1.25 (the kit has no token for it). */
   nameLine: 1.25,
-  /** .cz-iteminfo__qty: " ×24", on the name's own line. */
+  /** .gz-iteminfo__qty: " ×24", on the name's own line. */
   quantityPrefix: "×",
-  /** .cz-iteminfo__meta: "Lv 8". */
+  /** .gz-iteminfo__meta: "Lv 8". */
   levelPrefix: "Lv",
   /** The 2D component's own formatValue: item.value as "{value} coins". */
   valueSuffix: " coins",
 } as const;
 
 /**
- * What .cz-iteminfo paints itself with in plastic, as its rule writes it: the rarity wash fading into the
+ * What .gz-iteminfo paints itself with in plastic, as its rule writes it: the rarity wash fading into the
  * surface 46px down, the 4px band of rarity along its top edge, and the 4px drop of outline under it.
  */
 export const ITEMINFO_LOOK = {
   background:
-    "linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--cz-surface-top)) 18%, var(--cz-surface-top)) 0, var(--cz-surface) 46px)",
-  boxShadow: "inset 0 4px 0 color-mix(in srgb, var(--rarity, var(--cz-outline-soft)) 70%, transparent), 0 4px 0 var(--cz-outline)",
+    "linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 18%, var(--gz-surface-top)) 0, var(--gz-surface) 46px)",
+  boxShadow: "inset 0 4px 0 color-mix(in srgb, var(--rarity, var(--gz-outline-soft)) 70%, transparent), 0 4px 0 var(--gz-outline)",
   /** The solid drop the box-shadow throws under the card. */
   drop: 4,
 } as const;
 
 /**
- * What .cz-iteminfo paints itself with under Liquid Glass: the sheen over the surface at --cz-glass-board,
+ * What .gz-iteminfo paints itself with under Liquid Glass: the sheen over the surface at --gz-glass-board,
  * and the box-shadow the cascade leaves — for card and panel the shared glass board's (glass.css, the rule
- * for `.cz-iteminfo:not([data-variant="compact"])`), for compact its own (glass.css, `.cz-iteminfo`), which
+ * for `.gz-iteminfo:not([data-variant="compact"])`), for compact its own (glass.css, `.gz-iteminfo`), which
  * keeps the 4px band of rarity the board's does not. The backdrop blur of both has nothing to blur in a 3D
  * scene, and is not carried.
  */
 export const ITEMINFO_GLASS = {
-  background: "var(--cz-glass-sheen), color-mix(in srgb, var(--cz-surface) var(--cz-glass-board), transparent)",
-  boardBoxShadow: "var(--cz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
+  background: "var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)",
+  boardBoxShadow: "var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06)",
   compactBoxShadow:
-    "var(--cz-glass-rim), inset 0 4px 0 color-mix(in srgb, var(--rarity, transparent) 60%, transparent), 0 18px 36px -16px rgb(0 0 0 / 0.3)",
+    "var(--gz-glass-rim), inset 0 4px 0 color-mix(in srgb, var(--rarity, transparent) 60%, transparent), 0 18px 36px -16px rgb(0 0 0 / 0.3)",
 } as const;
 
 /**
- * .cz-iteminfo__icon, as its rule writes it — the same under Liquid Glass, which says nothing of it: the
+ * .gz-iteminfo__icon, as its rule writes it — the same under Liquid Glass, which says nothing of it: the
  * sunken face, the well's shadows, and a thin border of the rarity pulled toward the outline.
  */
 export const ITEMINFO_ICON = {
-  background: "var(--cz-surface-sunken)",
-  boxShadow: "var(--cz-shadow-well)",
-  border: "color-mix(in srgb, var(--rarity, var(--cz-outline-soft)) 80%, var(--cz-outline))",
+  background: "var(--gz-surface-sunken)",
+  boxShadow: "var(--gz-shadow-well)",
+  border: "color-mix(in srgb, var(--rarity, var(--gz-outline-soft)) 80%, var(--gz-outline))",
 } as const;
 
-/** .cz-iteminfo__stats in plastic: the sunken face, no shadow of its own. */
+/** .gz-iteminfo__stats in plastic: the sunken face, no shadow of its own. */
 export const ITEMINFO_STATS = {
-  background: "var(--cz-surface-sunken)",
+  background: "var(--gz-surface-sunken)",
 } as const;
 
-/** .cz-iteminfo__stats under Liquid Glass (glass.css): the sunken face at half, and the glass rim. */
+/** .gz-iteminfo__stats under Liquid Glass (glass.css): the sunken face at half, and the glass rim. */
 export const ITEMINFO_STATS_GLASS = {
-  background: "color-mix(in srgb, var(--cz-surface-sunken) 50%, transparent)",
-  boxShadow: "var(--cz-glass-rim)",
+  background: "color-mix(in srgb, var(--gz-surface-sunken) 50%, transparent)",
+  boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .cz-rarity, the chip in the meta line: the rarity washed over the surface, and a thin border of it. */
+/** .gz-rarity, the chip in the meta line: the rarity washed over the surface, and a thin border of it. */
 export const ITEMINFO_RARITY_CHIP = {
-  background: "color-mix(in srgb, var(--rarity, var(--cz-surface)) 24%, var(--cz-surface))",
-  border: "color-mix(in srgb, var(--rarity, var(--cz-outline)) 75%, var(--cz-outline))",
+  background: "color-mix(in srgb, var(--rarity, var(--gz-surface)) 24%, var(--gz-surface))",
+  border: "color-mix(in srgb, var(--rarity, var(--gz-outline)) 75%, var(--gz-outline))",
 } as const;
 
 /**
- * The colour of a compare delta, as its two rules write it: danger pulled toward the text (--cz-danger-ink,
+ * The colour of a compare delta, as its two rules write it: danger pulled toward the text (--gz-danger-ink,
  * defined at the root of the sheet), and for one that moved the better way the success the kit's surfaces
- * read (--cz-success-text-on-surface, falling back on --cz-success).
+ * read (--gz-success-text-on-surface, falling back on --gz-success).
  */
 export const ITEMINFO_DELTA = {
-  ink: "var(--cz-danger-ink)",
-  good: "var(--cz-success-text-on-surface, var(--cz-success))",
+  ink: "var(--gz-danger-ink)",
+  good: "var(--gz-success-text-on-surface, var(--gz-success))",
 } as const;
 
 /** The five rarities of game-core's DEFAULT_RARITIES, as the sheet defines their colours at its root. */
 export const ITEMINFO_RARITY_COLOUR: Record<string, string> = {
-  common: "var(--cz-rarity-common)",
-  uncommon: "var(--cz-rarity-uncommon)",
-  rare: "var(--cz-rarity-rare)",
-  epic: "var(--cz-rarity-epic)",
-  legendary: "var(--cz-rarity-legendary)",
+  common: "var(--gz-rarity-common)",
+  uncommon: "var(--gz-rarity-uncommon)",
+  rare: "var(--gz-rarity-rare)",
+  epic: "var(--gz-rarity-epic)",
+  legendary: "var(--gz-rarity-legendary)",
 };
 
 /** The five rarities' labels, as game-core's DEFAULT_RARITIES gives them. */
@@ -240,14 +240,14 @@ export type ItemInfoMetrics = {
   buttonHeight: number;
   actionPadX: number;
   buttonMargin: number;
-  /** How wide an action's border is, in design px: --cz-border-thick in plastic, none under Liquid Glass (a capsule). */
+  /** How wide an action's border is, in design px: --gz-border-thick in plastic, none under Liquid Glass (a capsule). */
   buttonBorder: number;
   rarityHeight: number;
   rarityPadX: number;
 };
 
 /**
- * The variant's own lengths: what .cz-iteminfo and its [data-variant] rule lay out. `buttonBorder` is how wide
+ * The variant's own lengths: what .gz-iteminfo and its [data-variant] rule lay out. `buttonBorder` is how wide
  * the action buttons' border is where they stand: the kit's own in plastic (the default), none under Liquid Glass.
  */
 export function itemInfoMetrics(variant: ItemInfoVariant, buttonBorder: number = BUTTON.border): ItemInfoMetrics {
@@ -275,7 +275,7 @@ export function itemInfoMetrics(variant: ItemInfoVariant, buttonBorder: number =
   };
 }
 
-/** One stat row: the muted label at the left, the value and its delta at the right (.cz-iteminfo__stat). */
+/** One stat row: the muted label at the left, the value and its delta at the right (.gz-iteminfo__stat). */
 export type ItemInfoRow = {
   label: LayoutBox;
   value: LayoutBox;
@@ -315,7 +315,7 @@ export type ItemInfoLayout = {
 /**
  * Lays a board of `width` design px out at kit sizes: the head (icon, name with its ×n, the rarity chip and
  * the meta line), the description, the sunken block of stats with their deltas, and the foot (the value at
- * the left, the actions from the right), the blocks a grid gap apart as .cz-iteminfo lays them. The name and
+ * the left, the actions from the right), the blocks a grid gap apart as .gz-iteminfo lays them. The name and
  * the description wrap at the room they are given; nothing is ever squeezed. Nothing fits inside a foot of
  * value and actions that together run wider than the board: the 2D foot wraps, this one keeps its row, and
  * the component says so.
@@ -332,7 +332,7 @@ export function layoutItemInfo(width: number, spec: ItemInfoSpec, m: ItemInfoMet
     return top;
   };
 
-  // ---- the head: icon at the left, the titles beside it, both centred in the row (.cz-iteminfo__head)
+  // ---- the head: icon at the left, the titles beside it, both centred in the row (.gz-iteminfo__head)
   const titlesX = m.padding + (spec.icon ? m.icon + m.headGap : 0);
   const room = Math.max(0, inner - (spec.icon ? m.icon + m.headGap : 0));
   const nameText = measure(spec.name, "name", room);

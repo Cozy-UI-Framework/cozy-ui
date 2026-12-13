@@ -39,7 +39,7 @@ type Lit = { color: THREE.Color; written: THREE.Color };
 
 /**
  * Scales the colour of every coloured material under a group to `brightness` of its own, on the frame loop, as
- * filter: brightness(b) brightens a 2D element (cz-glint). The colour is scaled where the material multiplies
+ * filter: brightness(b) brightens a 2D element (gz-glint). The colour is scaled where the material multiplies
  * it, in linear light, so what lands on the screen scales as the CSS filter scales it. A brightness of 1 gives
  * every material back what was its own.
  */

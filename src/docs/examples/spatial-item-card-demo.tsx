@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialItemCard, type SpatialCardData } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Fish, Pumpkin, Sprout } from "@/docs/art";
 import { Gem, Lantern } from "@/docs/art/game";
@@ -13,7 +13,7 @@ const cardHeight = (width: number) => (width * 7) / 5;
 
 /** The cards of the row, each at its width in design px: the 2D demo's four, and the unowned silhouette at its end. */
 const ROW = [240, 240, 240, 320, 160];
-/** The gap the 2D demo keeps between its cards (.flex gap-6: --cz-space-6), in design px. */
+/** The gap the 2D demo keeps between its cards (.flex gap-6: --gz-space-6), in design px. */
 const GAP = 24;
 /** The row as one board, in design px: as wide as its cards and their gaps, as tall as its tallest card. */
 const ROW_WIDTH = ROW.reduce((sum, one) => sum + one, 0) + (ROW.length - 1) * GAP;
@@ -114,7 +114,7 @@ export default function SpatialItemCardDemo() {
       target={STAGE.target}
       orbit={STAGE.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The village set, its states side by side: the epic lantern chosen (its reward ring and its 8px rise, its
          holo foil over the face), the legendary moon gem turned to its back, the rare pumpkin at lg — every part of
          it scaled by its width — and, at the end, the corn sprout's silhouette for a card that is not collected

@@ -1,9 +1,9 @@
 import * as React from "react";
 import * as THREE from "three";
 import { BUTTON, type ButtonSize } from "../button-state";
-import type { CozySpatialMaterial, SpatialSurfaceState, SpatialTone } from "../material";
+import type { GoozzSpatialMaterial, SpatialSurfaceState, SpatialTone } from "../material";
 import { useSpatialControl } from "../input";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { fitText, type LayoutBox } from "../layout";
 import { SpatialLoop } from "../pose-group";
 import { makeSpinnerTexture } from "../texture";
@@ -13,7 +13,7 @@ import { SpatialUnlitMaterial } from "../materials";
 
 export type SpatialButtonVariant = "primary" | "reward" | "success" | "secondary" | "destructive" | "outline";
 
-/** The text a button's label is set in, by size: .cz-button at size-md, .cz-button--sm at size-sm, both on .cz-button's own line. */
+/** The text a button's label is set in, by size: .gz-button at size-md, .gz-button--sm at size-sm, both on .gz-button's own line. */
 const LABEL_VARIANT = { md: "label", sm: "label-sm" } as const;
 
 export type SpatialButtonProps = {
@@ -24,13 +24,13 @@ export type SpatialButtonProps = {
   label: string;
   variant?: SpatialButtonVariant;
   /**
-   * The 2D Button's size: md by default, or sm (.cz-button--sm — 36px tall at least, standing --cz-depth-lift-sm
-   * off its wall, its label at size-sm in --cz-space-3 of room either side). How big the button is, and where,
+   * The 2D Button's size: md by default, or sm (.gz-button--sm — 36px tall at least, standing --gz-depth-lift-sm
+   * off its wall, its label at size-sm in --gz-space-3 of room either side). How big the button is, and where,
    * is for `box` or for `width` and `height` to say, as for the md one.
    */
   size?: ButtonSize;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * Where the button stands in the frame around it (useSpatialFrame: a board, a window that scrolls), in
    * design px, and how big it is there: the way a button is sized and placed on a board, as it is in 2D.
@@ -47,7 +47,7 @@ export type SpatialButtonProps = {
   height?: number;
   /**
    * How far the block sinks along its local -Z axis when pressed (plastic mode), in scene units. Default:
-   * --cz-depth-lift minus --cz-depth-press, so a pressed block keeps exactly the wall the kit leaves it.
+   * --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it.
    */
   travel?: number;
   disabled?: boolean;
@@ -64,32 +64,32 @@ const TONE = {
   success: "success",
   secondary: "secondary",
   destructive: "danger",
-  // .cz-button--outline: the face is --cz-surface on its --cz-surface-wall
+  // .gz-button--outline: the face is --gz-surface on its --gz-surface-wall
   outline: "surface",
 } as const satisfies Record<SpatialButtonVariant, SpatialTone>;
 
 /**
- * The shade a tinted button's label throws under itself, as its rule writes it (.cz-button--primary,
+ * The shade a tinted button's label throws under itself, as its rule writes it (.gz-button--primary,
  * --success, --destructive); a secondary, a reward or an outline one throws none. Glass.css gives every button
  * text-shadow: none, as components.css does a disabled one, so it is painted in plastic alone.
  */
 const LABEL_SHADOW: Partial<Record<SpatialButtonVariant, string>> = {
-  primary: "0 1px 0 var(--cz-primary-wall)",
-  success: "0 1px 0 var(--cz-success-wall)",
-  destructive: "0 1px 0 var(--cz-danger-wall)",
+  primary: "0 1px 0 var(--gz-primary-wall)",
+  success: "0 1px 0 var(--gz-success-wall)",
+  destructive: "0 1px 0 var(--gz-danger-wall)",
 };
 
-/** .cz-spinner: a 1.1em ring, border-thick wide, three quarters drawn; cz-spin turns it once in 0.8 s. */
+/** .gz-spinner: a 1.1em ring, border-thick wide, three quarters drawn; gz-spin turns it once in 0.8 s. */
 const SPINNER = { diameterEm: 1.1, arc: Math.PI * 1.5 } as const;
 
 /**
- * The pending ring of a button (.cz-spinner): a line border-thick wide with a round, solid head whose tail
+ * The pending ring of a button (.gz-spinner): a line border-thick wide with a round, solid head whose tail
  * runs out into nothing. It is painted once, in the ink of the face, and turned as a whole, so it spins in
  * VR and AR as it does on a screen.
  */
 function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; em: number }) {
   const frame = useSpatialFrame();
-  const { tokens, px, scale } = useCozySpatialTheme();
+  const { tokens, px, scale } = useGoozzSpatialTheme();
   const order = React.useContext(SpatialOrderContext);
   const texture = React.useMemo(
     () => makeSpinnerTexture(SPINNER.diameterEm * em, tokens.border.thick, SPINNER.arc, colour, scale),
@@ -99,9 +99,9 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 
   if (!frame) return null;
   return (
-    // The ring turns about its own centre, the way 2D spins, clockwise (cz-spin).
+    // The ring turns about its own centre, the way 2D spins, clockwise (gz-spin).
     <group position={frame.place(box)}>
-      <SpatialLoop animation="cz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
         <mesh renderOrder={order + 3}>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -112,20 +112,20 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 }
 
 /**
- * The button's content on its face, as the 2D .cz-button lays it out: a pending ring before the label with
+ * The button's content on its face, as the 2D .gz-button lays it out: a pending ring before the label with
  * the button gap between, the two centred. A label never wraps. It has the width the padding and the ring
  * leave, and never less than half the face; one too wide, or too tall for the face, shrinks in both
  * directions alike, with its ring and gap, so it keeps the letterforms of the kit's font.
  */
 function ButtonFace({ label, pending, shadow, size }: { label: string; pending: boolean; shadow: string; size: ButtonSize }) {
   const frame = useSpatialFrame();
-  const { tokens, colors } = useCozySpatialTheme();
+  const { tokens, colors } = useGoozzSpatialTheme();
   const ink = React.useContext(SpatialInkContext);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const ring = pending ? SPINNER.diameterEm * tokens.font[size === "sm" ? "sizeSm" : "sizeMd"] : 0;
   const gap = ring ? tokens.space["2"] : 0;
-  // The label is set in its size's own type (.cz-button--sm: font-size var(--cz-font-size-sm)) and has the
+  // The label is set in its size's own type (.gz-button--sm: font-size var(--gz-font-size-sm)) and has the
   // padding of its size either side.
   const text = measure(label, LABEL_VARIANT[size]);
   const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size] - ring - gap);
@@ -148,8 +148,8 @@ function ButtonFace({ label, pending, shadow, size }: { label: string; pending: 
 }
 
 /**
- * 3D Cozy button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
- * Liquid Glass capsule that swells like a drop. Same anatomy as the 2D .cz-button, read from the tokens.
+ * 3D button, assembled from SpatialSurface: tactile plastic that sinks along -Z when pressed, or a
+ * Liquid Glass capsule that swells like a drop. Same anatomy as the 2D .gz-button, read from the tokens.
  */
 function SpatialButton({
   id,
@@ -173,7 +173,7 @@ function SpatialButton({
   onPress,
 }: SpatialButtonProps) {
   const controlId = id ?? `spatial-btn-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress });
   // The label's shade is thrown in plastic alone, and not by a disabled button.
   const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");
@@ -192,8 +192,8 @@ function SpatialButton({
           ? "hover"
           : "rest";
 
-  // How far the block stands on its wall at rest: what the state asks of the material, or what .cz-button--sm
-  // asks (--cz-depth-lift-sm). A small button in plastic is the one whose wall is its size's own: hovered it
+  // How far the block stands on its wall at rest: what the state asks of the material, or what .gz-button--sm
+  // asks (--gz-depth-lift-sm). A small button in plastic is the one whose wall is its size's own: hovered it
   // stands 2px higher, pending it takes the drop off its own rest. Under glass there is no wall: a capsule is a
   // slab of the thickness the material gives it, whatever its size.
   const small = size === "sm" && !colors.isGlass;
@@ -223,7 +223,7 @@ function SpatialButton({
       // Only a keyboard earns the halo (SpatialA11yMirror :focus-visible), never a hover or a pointer press.
       focus={state.focused && !disabled}
       depth={depth}
-      // The small button's corner and glint are its rule's own in plastic (.cz-button--sm: --cz-radius-sm, the bar
+      // The small button's corner and glint are its rule's own in plastic (.gz-button--sm: --gz-radius-sm, the bar
       // 3px down and 6px in); a glass capsule is round, with no glint, at either size.
       radius={small ? tokens.radius.sm : undefined}
       glint={small ? BUTTON.glintSm : undefined}

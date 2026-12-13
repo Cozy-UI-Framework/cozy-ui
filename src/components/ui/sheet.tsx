@@ -23,7 +23,7 @@ function SheetContent({
 }: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
   return (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="cz-overlay" />
+      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
       <SheetPrimitive.Content
         onOpenAutoFocus={(e) => {
           // keep keyboard focus inside, but don't jump into (and select) the first field
@@ -32,11 +32,11 @@ function SheetContent({
           onOpenAutoFocus?.(e);
         }}
         tabIndex={-1}
-        data-slot="sheet-content" className={cn("cz-sheet", `cz-sheet--${side}`, className)} {...props}>
+        data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
         {children}
         {showCloseButton && (
           <SheetPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="cz-sheet__close" aria-label="Close">
+            <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
               <CloseGlyph />
             </Button>
           </SheetPrimitive.Close>
@@ -52,10 +52,10 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)} {...props} />;
 }
 function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
-  return <SheetPrimitive.Title data-slot="sheet-title" className={cn("cz-dialog__title", className)} {...props} />;
+  return <SheetPrimitive.Title data-slot="sheet-title" className={cn("gz-dialog__title", className)} {...props} />;
 }
 function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
-  return <SheetPrimitive.Description data-slot="sheet-description" className={cn("cz-dialog__description", className)} {...props} />;
+  return <SheetPrimitive.Description data-slot="sheet-description" className={cn("gz-dialog__description", className)} {...props} />;
 }
 
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription };

@@ -1,12 +1,12 @@
 import * as React from "react";
-import { CozySoundProvider, useCozySound, type CozySoundCue, type CozySoundMaterial } from "@/components/ui/sound";
+import { GoozzSoundProvider, useGoozzSound, type GoozzSoundCue, type GoozzSoundMaterial } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Knob } from "@/components/ui/knob";
 import { Badge } from "@/components/ui/badge";
 
-const CUES: { cue: CozySoundCue; label: string }[] = [
+const CUES: { cue: GoozzSoundCue; label: string }[] = [
   { cue: "press", label: "Press" },
   { cue: "release", label: "Release" },
   { cue: "panelOpen", label: "Panel open" },
@@ -18,21 +18,21 @@ const CUES: { cue: CozySoundCue; label: string }[] = [
   { cue: "error", label: "Error" },
 ];
 
-const MATERIALS: { id: CozySoundMaterial; label: string; hint: string }[] = [
+const MATERIALS: { id: GoozzSoundMaterial; label: string; hint: string }[] = [
   { id: "plastic", label: "Plastic", hint: "a soft toy: thock, pop, bounce" },
   { id: "glass", label: "Glass", hint: "drops and thin glass" },
   { id: "paper", label: "Paper", hint: "pencil, paper and an eraser" },
 ];
 
 function SoundPlaygroundInner() {
-  const [material, setMaterial] = React.useState<CozySoundMaterial>("plastic");
+  const [material, setMaterial] = React.useState<GoozzSoundMaterial>("plastic");
   const stage = React.useRef<HTMLDivElement>(null);
-  const { muted, setMuted, volume, setVolume, play } = useCozySound();
+  const { muted, setMuted, volume, setVolume, play } = useGoozzSound();
   const [testing, setTesting] = React.useState(false);
   const [dial, setDial] = React.useState(55);
   const [log, setLog] = React.useState("Pick a material, then press any cue or control. Every sound is synthesised in code.");
 
-  const fire = (cue: CozySoundCue, from: Element) => {
+  const fire = (cue: GoozzSoundCue, from: Element) => {
     const played = play(cue, from);
     setLog(played ? `Played "${cue}" in ${material} at ${Math.round(volume * 100)}% volume` : `Muted — skipped "${cue}"`);
   };
@@ -55,10 +55,10 @@ function SoundPlaygroundInner() {
             {m.label}
           </Button>
         ))}
-        <span className="text-sm text-[var(--cz-text-muted)]">{MATERIALS.find((m) => m.id === material)?.hint}</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">{MATERIALS.find((m) => m.id === material)?.hint}</span>
       </div>
-      <div ref={stage} data-material={material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "cz-glass-backdrop" : ""}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-4">
+      <div ref={stage} data-material={material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "gz-glass-backdrop" : ""}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
         <div className="flex items-center gap-3">
           <Switch checked={!muted} onCheckedChange={(on) => setMuted(!on)} aria-label="Sound enabled" />
           <span className="text-sm font-semibold">{muted ? "Muted" : "Sound on"}</span>
@@ -84,7 +84,7 @@ function SoundPlaygroundInner() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface)] p-4">
         <Knob value={dial} min={0} max={100} step={5} unit="%" label="Detent ticks" size="sm" onValueChange={setDial} />
         <Button variant="reward" pending={testing} onClick={runAsyncAction}>
           {testing ? "Running test…" : "Test async action → success cue"}
@@ -92,15 +92,15 @@ function SoundPlaygroundInner() {
       </div>
 
       </div>
-      <p className="text-xs text-[var(--cz-text-muted)]" aria-live="polite">{log}</p>
+      <p className="text-xs text-[var(--gz-text-muted)]" aria-live="polite">{log}</p>
     </div>
   );
 }
 
 export default function Demo() {
   return (
-    <CozySoundProvider defaultVolume={0.7}>
+    <GoozzSoundProvider defaultVolume={0.7}>
       <SoundPlaygroundInner />
-    </CozySoundProvider>
+    </GoozzSoundProvider>
   );
 }

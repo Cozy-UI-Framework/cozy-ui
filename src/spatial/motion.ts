@@ -1,4 +1,4 @@
-// Easing for Cozy Spatial motion: CSS cubic-bezier() solved the way the browser solves it.
+// Easing for Goozz Spatial motion: CSS cubic-bezier() solved the way the browser solves it.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 import type { Bezier } from "./units";
 
@@ -8,8 +8,8 @@ const derivative = (a: number, b: number, t: number) =>
 
 /**
  * The CSS keyword easings, as the CSS Easing Functions specification defines them. The kit times many of its
- * rules with ease-in, ease-out, ease-in-out and linear beside its own --cz-motion-ease-* tokens: a rule that
- * says `ease-out` plays the keyword's curve, which is not the curve of the kit's --cz-motion-ease-out.
+ * rules with ease-in, ease-out, ease-in-out and linear beside its own --gz-motion-ease-* tokens: a rule that
+ * says `ease-out` plays the keyword's curve, which is not the curve of the kit's --gz-motion-ease-out.
  */
 export const SPATIAL_EASINGS: Record<string, Bezier> = {
   linear: [0, 0, 1, 1],

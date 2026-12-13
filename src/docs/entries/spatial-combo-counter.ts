@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-combo-counter",
   section: "Game kit",
   order: 84,
-  short: "3D Cozy combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
+  short: "3D combo counter: a raised badge reading COMBO ×n that pops to full size each time the count rises.",
   card: {
     what: "A combo badge that swells from 40% to full size on each rise of the count, in the font the rule gives it.",
     props: "count, changedAt, label, tone, showZero",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy combo counter, the .cz-combo of the kit: a raised badge that reads the label and the count (COMBO ×3), at 1.1em of the root size, in primary from three hits up and secondary below. Each time the count rises it pops from 40% to full size over a third of a second, as counterScale says from its clock. It draws nothing at zero unless you ask for it. It is a world piece: place it with position, or in a box of a surface.",
+    "3D combo counter, the .gz-combo of the kit: a raised badge that reads the label and the count (COMBO ×3), at 1.1em of the root size, in primary from three hits up and secondary below. Each time the count rises it pops from 40% to full size over a third of a second, as counterScale says from its clock. It draws nothing at zero unless you ask for it. It is a world piece: place it with position, or in a box of a surface.",
   examples: [
     {
       id: "spatial-combo-counter-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@0xtrou/cozy-ui/spatial"
+import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.3, 1.9], fov: 38 }}>
@@ -43,8 +43,8 @@ import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@0xtrou/cozy
     { name: "id", type: "string", default: "", description: "The name of the piece in the scene." },
   ],
   notes: [
-    "The badge is the kit's SpatialBadge, drawn at the size of `.cz-combo__badge`: its font is 1.1em of the root size (16px), so the badge is scaled from its own 14px font by 1.1 × 16 / 14. Its pop is counterScale of the clock: 0.4 at the change, springing to full over 0.35 s.",
+    "The badge is the kit's SpatialBadge, drawn at the size of `.gz-combo__badge`: its font is 1.1em of the root size (16px), so the badge is scaled from its own 14px font by 1.1 × 16 / 14. Its pop is counterScale of the clock: 0.4 at the change, springing to full over 0.35 s.",
     "Not carried: the 2D badge's own padding (0.15em 0.8em) and font weight 900. The 3D badge keeps its own padding, and its label is the kit's badge weight.",
-    "The mirror: a status while `live` and not in a CozyFrame, otherwise text. Nothing takes focus.",
+    "The mirror: a status while `live` and not in a GoozzFrame, otherwise text. Nothing takes focus.",
   ],
 };

@@ -7,7 +7,7 @@ import { Gem, Lantern, Teapot } from "@/docs/art/game";
 
 const Bolt = () => (
   <svg viewBox="0 0 32 32" aria-hidden>
-    <path d="M18 3 7 18h8l-2 11 12-17h-8Z" fill="#8DB84A" stroke="var(--cz-outline)" strokeWidth="2.6" strokeLinejoin="round" />
+    <path d="M18 3 7 18h8l-2 11 12-17h-8Z" fill="#8DB84A" stroke="var(--gz-outline)" strokeWidth="2.6" strokeLinejoin="round" />
     <path d="M17 8l-6 9" stroke="#E4F2C4" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );

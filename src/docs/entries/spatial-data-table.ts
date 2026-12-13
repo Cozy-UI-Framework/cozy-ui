@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-data-table",
   section: "Data display",
   order: 6,
-  short: "3D Cozy data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on cz-rise, and the pager.",
+  short: "3D data table: search and facets, the board with its sticky head and sortable columns, row selection with the bulk-action bar rising in on gz-rise, and the pager.",
   card: {
     what: "The full list screen with real depth: sortable heads, search and facets, row selection with bulk actions, paging, and honest loading, empty and error states.",
     props: "label, columns, data, facets, bulkActions",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy data table, the `.cz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `cz-rise`. The pager: the range, Rows per page, the page and the four steps.",
+    "3D data table, the `.gz-dt` of the kit with real depth, on plain columns and rows — no TanStack Table, no dependency beyond the kit. The toolbar: the search field, one faceted filter per fixed-value column (its dashed button and its board of checkboxes and counts), the ghost Reset, the count and the Columns menu. The board: the sticky head with a sort button on every column, rows one line of 52px each with their checkboxes, and the selection bar rising in on `gz-rise`. The pager: the range, Rows per page, the page and the four steps.",
   examples: [
     {
       id: "spatial-data-table-demo",
@@ -26,7 +26,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialDataTable } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialDataTable } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 1.4, 2.6], fov: 38 }}>
@@ -61,12 +61,12 @@ import { SpatialProvider, SpatialDataTable } from "@0xtrou/cozy-ui/spatial"
     { name: "width / material / position / rotation / scale", type: "", default: "", description: "The table's width in design px; the rest as every Spatial control takes them." },
   ],
   notes: [
-    "Built from the same numbers as the 2D `.cz-dt__*`: the search field at 320px with its 18px glyph on the 40px field, the facet button 40px tall on 12px of padding with its 16px glyph, the chips on --cz-secondary at 20px of line, the facet board 260px wide with its 38px find field and its 260px list of 40px options, the selection bar 48px tall on the reward tint, the rows-per-page select at 78×38, and the state box at its 160px of min-height.",
-    "The rows are the table package's (.cz-table--data): the cells' own face over the board, the hovered --cz-secondary and chosen --cz-reward tints, the 2px rule under every row but the last, and the ring of .is-clickable:focus-visible inside a row the keyboard is on. The rows are a SpatialList in the board's own window, the header standing at its top where the 2D sticky header stands.",
-    "The selection bar comes in on the rule's own cz-rise (animation: cz-rise var(--cz-motion-base) var(--cz-motion-ease-out)), once each time it appears.",
-    "Not carried from the 2D one: the URL state (sort, search, filters, page and size mirrored in the query string — a 3D scene has no page to address); the frozen columns (pin, and the narrow-board layout that drops all but the first left pin — the whole body scrolls, no column is pinned); `toolbarEnd`; `lastGood` beside the error; the cell renderers (a cell is the words its accessor reads — the 2D badges and the actions column of icon buttons are not carried); the row's own hover tint of .cz-dt__pop-item in the facet board (the checkbox is the row's one control there); the select-all checkbox's indeterminate mark (the kit's checkbox is on or off); the ghost variant of the toolbar Reset and the facet's Clear filter is carried as the rule paints it, but the 2D sm button's 4px drop is the icon actions' alone.",
+    "Built from the same numbers as the 2D `.gz-dt__*`: the search field at 320px with its 18px glyph on the 40px field, the facet button 40px tall on 12px of padding with its 16px glyph, the chips on --gz-secondary at 20px of line, the facet board 260px wide with its 38px find field and its 260px list of 40px options, the selection bar 48px tall on the reward tint, the rows-per-page select at 78×38, and the state box at its 160px of min-height.",
+    "The rows are the table package's (.gz-table--data): the cells' own face over the board, the hovered --gz-secondary and chosen --gz-reward tints, the 2px rule under every row but the last, and the ring of .is-clickable:focus-visible inside a row the keyboard is on. The rows are a SpatialList in the board's own window, the header standing at its top where the 2D sticky header stands.",
+    "The selection bar comes in on the rule's own gz-rise (animation: gz-rise var(--gz-motion-base) var(--gz-motion-ease-out)), once each time it appears.",
+    "Not carried from the 2D one: the URL state (sort, search, filters, page and size mirrored in the query string — a 3D scene has no page to address); the frozen columns (pin, and the narrow-board layout that drops all but the first left pin — the whole body scrolls, no column is pinned); `toolbarEnd`; `lastGood` beside the error; the cell renderers (a cell is the words its accessor reads — the 2D badges and the actions column of icon buttons are not carried); the row's own hover tint of .gz-dt__pop-item in the facet board (the checkbox is the row's one control there); the select-all checkbox's indeterminate mark (the kit's checkbox is on or off); the ghost variant of the toolbar Reset and the facet's Clear filter is carried as the rule paints it, but the 2D sm button's 4px drop is the icon actions' alone.",
     "The \"Columns\" menu closes after each column is toggled, where the 2D one keeps itself open (onSelect preventDefault) — the kit's menu board closes on a choice.",
-    "The icon actions of the toolbar, the selection bar and the pager are not SpatialButton pieces: SpatialButton's face carries a label alone, where the 2D IconAction draws a glyph on .cz-button--icon .cz-button--sm. Their outline ones wear the surface's own button anatomy (the finish of .cz-button, cut --cz-radius-sm, a capsule under Liquid Glass); their ghost ones wear .cz-button--ghost as the rule paints it — nothing until touched, the --cz-secondary tint lying behind the glyph, the well of :active under it.",
-    "The facet board leans on its trigger's left edge, as PopoverContent's align=\"start\" leans it in 2D. Its options' checkboxes take no group on the mirror, where the 2D list is role=\"group\" named by the facet's title (the kit's checkbox carries no group); the \"Columns\" menu leans where .cz-menu leans (start), where the 2D content aligns it end; and the board says nothing of aria-busy while loading — the bars themselves are the loading.",
+    "The icon actions of the toolbar, the selection bar and the pager are not SpatialButton pieces: SpatialButton's face carries a label alone, where the 2D IconAction draws a glyph on .gz-button--icon .gz-button--sm. Their outline ones wear the surface's own button anatomy (the finish of .gz-button, cut --gz-radius-sm, a capsule under Liquid Glass); their ghost ones wear .gz-button--ghost as the rule paints it — nothing until touched, the --gz-secondary tint lying behind the glyph, the well of :active under it.",
+    "The facet board leans on its trigger's left edge, as PopoverContent's align=\"start\" leans it in 2D. Its options' checkboxes take no group on the mirror, where the 2D list is role=\"group\" named by the facet's title (the kit's checkbox carries no group); the \"Columns\" menu leans where .gz-menu leans (start), where the 2D content aligns it end; and the board says nothing of aria-busy while loading — the bars themselves are the loading.",
   ],
 };

@@ -41,7 +41,7 @@ export default function Demo() {
 
   return (
     <div className="grid w-full gap-6">
-      <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">Coins: <strong>{coins}</strong></p>
+      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">Coins: <strong>{coins}</strong></p>
       {line ? (
         <div className="pt-4">
           <DialogueBox
@@ -58,7 +58,7 @@ export default function Demo() {
         </div>
       ) : (
         <div className="flex items-center gap-3">
-          <span className="text-sm text-[var(--cz-text-muted)]">The conversation ended.</span>
+          <span className="text-sm text-[var(--gz-text-muted)]">The conversation ended.</span>
           <Button size="sm" onClick={() => setNode("hello")}>Talk again</Button>
         </div>
       )}

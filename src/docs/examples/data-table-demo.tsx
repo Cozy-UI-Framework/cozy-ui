@@ -16,7 +16,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
     ["Crop", plot.crop], ["Owner", plot.owner], ["Area", `${plot.area} tiles`], ["Planted", plot.planted], ["Yield", `${fmt.format(plot.yield)} coins`],
   ];
   return (
-    <div className="cz-motion-rise grid gap-4">
+    <div className="gz-motion-rise grid gap-4">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={onBack}>Plots</button></BreadcrumbLink></BreadcrumbItem>
@@ -28,7 +28,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
         <h3 className="m-0 text-2xl font-normal">{plot.name}</h3>
         <Badge variant={statusTone[plot.status]}>{plot.status}</Badge>
       </div>
-      <dl className="cz-card m-0 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <dl className="gz-card m-0 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {fields.map(([k, v]) => (
           <div key={k} className="grid gap-1"><dt className="text-xs text-text-muted">{k}</dt><dd className="m-0">{v}</dd></div>
         ))}
@@ -81,11 +81,11 @@ export default function DataTableDemo() {
       id: "actions", size: 100, enableSorting: false, enableHiding: false, meta: { title: "Actions", align: "end", skeleton: "60px" },
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
-        <div className="cz-dt__row-actions">
+        <div className="gz-dt__row-actions">
           <IconAction label="Open" onClick={() => setOpen(row.original)}><OpenGlyph /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="cz-button cz-button--ghost cz-button--icon cz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><DropGlyph className="size-4" /> Water</DropdownMenuItem>

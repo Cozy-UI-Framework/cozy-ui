@@ -1,4 +1,4 @@
-// The ring of a buff (.cz-buffs__ring) and of a timer (.cz-timer__ring) as src/spatial/ring-paint.ts paints it, held
+// The ring of a buff (.gz-buffs__ring) and of a timer (.gz-timer__ring) as src/spatial/ring-paint.ts paints it, held
 // against their rules and the 2D components that draw them, and the clock hook of a countdown held against game-core's.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-ring-paint.test.mjs
 import { test } from "node:test";
@@ -21,14 +21,14 @@ const BUFF = { side: 52, view: 40, radius: 17, stroke: 4.5, fraction: 0.25, trac
 test("the rings are the circles the 2D components draw, in the units of their viewBox", () => {
   assert.ok(source("../src/components/ui/buff-bar.tsx").includes('viewBox="0 0 40 40"') && source("../src/components/ui/buff-bar.tsx").includes('r="17"'));
   assert.ok(source("../src/components/ui/growth-timer.tsx").includes('viewBox="0 0 44 44"') && source("../src/components/ui/growth-timer.tsx").includes('r="18"'));
-  plastic.declares(".cz-buffs__ring circle", "fill: none", "stroke-width: 4.5");
-  plastic.declares(".cz-timer__ring circle", "fill: none", "stroke-width: 5");
-  plastic.declares(".cz-buffs__arc", "stroke: var(--tone)", "stroke-linecap: round");
-  plastic.declares(".cz-timer__arc", "stroke: var(--cz-success)", "stroke-linecap: round");
-  plastic.declares('.cz-buffs__buff[data-permanent] .cz-buffs__arc', "stroke-dasharray: 3 4.5");
-  plastic.declares('.cz-timer[data-paused] .cz-timer__arc', "stroke-dasharray: 4 3.2");
-  plastic.declares(".cz-buffs__ring", "rotate: -90deg");
-  plastic.declares(".cz-timer__ring", "rotate: -90deg");
+  plastic.declares(".gz-buffs__ring circle", "fill: none", "stroke-width: 4.5");
+  plastic.declares(".gz-timer__ring circle", "fill: none", "stroke-width: 5");
+  plastic.declares(".gz-buffs__arc", "stroke: var(--tone)", "stroke-linecap: round");
+  plastic.declares(".gz-timer__arc", "stroke: var(--gz-success)", "stroke-linecap: round");
+  plastic.declares('.gz-buffs__buff[data-permanent] .gz-buffs__arc', "stroke-dasharray: 3 4.5");
+  plastic.declares('.gz-timer[data-paused] .gz-timer__arc', "stroke-dasharray: 4 3.2");
+  plastic.declares(".gz-buffs__ring", "rotate: -90deg");
+  plastic.declares(".gz-timer__ring", "rotate: -90deg");
 });
 
 test("a ring scales with the element it fills", () => {

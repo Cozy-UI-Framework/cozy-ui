@@ -1,5 +1,5 @@
 // The keyframes of the kit as its stylesheet writes them, read for the scene. A component names the `animation:`
-// its rule plays, exactly as components.css has it ("cz-stripes 900ms linear infinite"), and the body of the
+// its rule plays, exactly as components.css has it ("gz-stripes 900ms linear infinite"), and the body of the
 // @keyframes it names, and readSpatialKeyframes makes what spatialPoseAt samples: there is no number to retype,
 // and a test holds the two strings against the stylesheet. kitAnimation() (kit-keyframes.ts) brings the body by
 // its name, so a component writes the shorthand alone. A pure module (nothing imported but the tokens and the
@@ -27,22 +27,22 @@ function splitTop(text: string, separator: RegExp): string[] {
   return parts.map((part) => part.trim()).filter(Boolean);
 }
 
-/** A time as the shorthand writes it: 900ms, 1.4s, a bare 0, or one of the kit's --cz-motion-instant, -fast, -base and -slow. */
+/** A time as the shorthand writes it: 900ms, 1.4s, a bare 0, or one of the kit's --gz-motion-instant, -fast, -base and -slow. */
 function readTime(token: string, tokens: SpatialTokens): number | null {
   if (token === "0") return 0;
   const time = token.match(/^(\d*\.?\d+)(ms|s)$/);
   if (time) return Number(time[1]) * (time[2] === "s" ? 1000 : 1);
-  const named = token.match(/^var\(--cz-motion-(instant|fast|base|slow)\)$/);
+  const named = token.match(/^var\(--gz-motion-(instant|fast|base|slow)\)$/);
   return named ? tokens.motion[named[1] as "instant" | "fast" | "base" | "slow"] : null;
 }
 
-/** A token of an `animation:` shorthand as an easing: a CSS keyword, a cubic-bezier(), or one of the kit's --cz-motion-ease-* tokens. */
+/** A token of an `animation:` shorthand as an easing: a CSS keyword, a cubic-bezier(), or one of the kit's --gz-motion-ease-* tokens. */
 function easingOf(token: string, tokens: SpatialTokens): Bezier | null {
   if (Object.hasOwn(SPATIAL_EASINGS, token)) return SPATIAL_EASINGS[token];
   const number = String.raw`-?\d*\.?\d+`;
   const bezier = token.match(new RegExp(`^cubic-bezier\\(\\s*(${number})\\s*,\\s*(${number})\\s*,\\s*(${number})\\s*,\\s*(${number})\\s*\\)$`));
   if (bezier) return [Number(bezier[1]), Number(bezier[2]), Number(bezier[3]), Number(bezier[4])];
-  const named = token.match(/^var\(--cz-motion-(ease-[a-z-]+)\)$/);
+  const named = token.match(/^var\(--gz-motion-(ease-[a-z-]+)\)$/);
   if (named) {
     const key = named[1].replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
     const value = (tokens.motion as unknown as Record<string, unknown>)[key];
@@ -243,7 +243,7 @@ function readStop(at: number, declarations: string): Stop {
         stop.positions = splitTop(value, /,/).map((layer) => splitTop(layer, /\s/));
         break;
       case "filter": {
-        // The kit's filters animate brightness alone (cz-glint); any other function is not a pose's to carry.
+        // The kit's filters animate brightness alone (gz-glint); any other function is not a pose's to carry.
         const brightness = value.match(/^brightness\(\s*(\d*\.?\d+)\s*\)$/);
         if (brightness) key.brightness = Number(brightness[1]);
         else miss();
@@ -262,7 +262,7 @@ const OWN = ["0", "0"];
 /**
  * The layer of a background whose position the keyframes move. A stop that says nothing about it leaves the layer
  * where the rule's own background has it, 0 0; so the layer that moves is the first whose place differs between
- * the first stop that says and the last, or from 0 0 when only one of them says (cz-stripes names only its end).
+ * the first stop that says and the last, or from 0 0 when only one of them says (gz-stripes names only its end).
  */
 function movingLayer(stops: Stop[]): number {
   const said = stops.filter((stop) => stop.positions);
@@ -279,14 +279,14 @@ function movingLayer(stops: Stop[]): number {
 
 /**
  * An animation of the kit from the two strings its rule is written in: the value of its `animation:` shorthand
- * ("cz-stripes 900ms linear infinite") and the @keyframes it names, as the stylesheet writes the rule
- * ("@keyframes cz-stripes { to { background-position: 0 0, 22.63px 0, 0 0; } }") or only what stands inside its
+ * ("gz-stripes 900ms linear infinite") and the @keyframes it names, as the stylesheet writes the rule
+ * ("@keyframes gz-stripes { to { background-position: 0 0, 22.63px 0, 0 0; } }") or only what stands inside its
  * outer braces. Every stop is a key: from and to are the start and the end, a stop written for two moments is two,
  * and a missing stop at either end is one that declares nothing; two stops at one moment are read as one, the
  * later declarations over the earlier. What a stop declares for opacity, scale, translate, rotate, transform, a
  * filter's brightness and a background's position is read; the rest (a height, a box-shadow, a dash's offset) is
  * named in `unsupported` for the caller to see. Duration, delay, easing, fill and direction come from the
- * shorthand: a CSS keyword easing, a cubic-bezier() or one of the kit's --cz-motion-* tokens read from `tokens`.
+ * shorthand: a CSS keyword easing, a cubic-bezier() or one of the kit's --gz-motion-* tokens read from `tokens`.
  */
 export function readSpatialKeyframes(animation: string, keyframes: string, tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS): SpatialKeyframes {
   const unsupported: string[] = [];

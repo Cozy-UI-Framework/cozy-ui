@@ -1,4 +1,4 @@
-// The kit's table (table-state.ts, table-paint.ts) held against the rules that draw it (.cz-table__* in
+// The kit's table (table-state.ts, table-paint.ts) held against the rules that draw it (.gz-table__* in
 // components.css and glass.css) and the 2D component (src/components/ui/table.tsx): the lengths its rules
 // write, how a head's sort button cycles, how the columns share the board, the face a row paints, and the
 // parts the 3D one is assembled from. Run: pnpm test
@@ -47,60 +47,60 @@ function recorder() {
   };
 }
 
-test("the numbers are the ones .cz-table and its rules are drawn with", () => {
-  // The board: .cz-table-wrap, on its wall and the outline band, cut radius-lg.
-  plastic.declares(".cz-table-wrap", "border: var(--cz-border-thick) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)", "background: var(--cz-surface)");
+test("the numbers are the ones .gz-table and its rules are drawn with", () => {
+  // The board: .gz-table-wrap, on its wall and the outline band, cut radius-lg.
+  plastic.declares(".gz-table-wrap", "border: var(--gz-border-thick) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)", "background: var(--gz-surface)");
   assert.ok(
-    plastic.declaration(".cz-table-wrap", "box-shadow").includes("0 var(--cz-depth-lift-sm) 0 var(--cz-surface-wall)"),
-    "the board stands --cz-depth-lift-sm off what is behind it",
+    plastic.declaration(".gz-table-wrap", "box-shadow").includes("0 var(--gz-depth-lift-sm) 0 var(--gz-surface-wall)"),
+    "the board stands --gz-depth-lift-sm off what is behind it",
   );
-  // The table sets the small text of the kit; the cells pad by --cz-space-3.
-  assert.equal(cssPx(plastic.declaration(".cz-table", "font-size"), theme), tokens.font.sizeSm);
-  plastic.declares(".cz-table__cell", "padding: var(--cz-space-3)", "vertical-align: middle");
+  // The table sets the small text of the kit; the cells pad by --gz-space-3.
+  assert.equal(cssPx(plastic.declaration(".gz-table", "font-size"), theme), tokens.font.sizeSm);
+  plastic.declares(".gz-table__cell", "padding: var(--gz-space-3)", "vertical-align: middle");
   // The plain row stands one line of that small text tall, on the cell's padding.
   assert.equal(tableRowHeight(tokens), 2 * tokens.space["3"] + tokens.font.sizeSm * tokens.font.lineHeight);
   // The heads: 44px tall, muted at size-xs, on the 2px outline rule.
-  plastic.declares(".cz-table__head", "height: 44px", "padding: 0 var(--cz-space-3)", "border-bottom: 2px solid var(--cz-outline)", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-xs)");
+  plastic.declares(".gz-table__head", "height: 44px", "padding: 0 var(--gz-space-3)", "border-bottom: 2px solid var(--gz-outline)", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   assert.deepEqual([TABLE.headHeight, TABLE.headBorder], [44, 2]);
   // The sort button: 4px by 6px of padding, swung -6px over the head's own padding, its arrow 14px.
-  plastic.declares(".cz-table__sort", "gap: 4px", "padding: 4px 6px", "margin-left: -6px", "border-radius: var(--cz-radius-sm)");
-  plastic.declares(".cz-table__sort svg", "width: 14px", "transition: rotate var(--cz-motion-base) var(--cz-motion-ease-bounce)");
-  plastic.declares(".cz-table__sort[data-dir=\"desc\"] svg", "rotate: 180deg");
-  plastic.declares(".cz-table__sort[data-dir=\"none\"] svg", "display: none");
-  plastic.declares(".cz-table__head.is-num .cz-table__sort", "margin-left: 0", "margin-right: -6px");
+  plastic.declares(".gz-table__sort", "gap: 4px", "padding: 4px 6px", "margin-left: -6px", "border-radius: var(--gz-radius-sm)");
+  plastic.declares(".gz-table__sort svg", "width: 14px", "transition: rotate var(--gz-motion-base) var(--gz-motion-ease-bounce)");
+  plastic.declares(".gz-table__sort[data-dir=\"desc\"] svg", "rotate: 180deg");
+  plastic.declares(".gz-table__sort[data-dir=\"none\"] svg", "display: none");
+  plastic.declares(".gz-table__head.is-num .gz-table__sort", "margin-left: 0", "margin-right: -6px");
   assert.deepEqual([TABLE.sortGap, TABLE.sortPadY, TABLE.sortPadX, TABLE.sortMargin, TABLE.sortGlyph, TABLE.sortMarginNum], [4, 4, 6, -6, 14, 6]);
   // The rows: the 2px rule under each, on sunken at 80%.
-  plastic.declares(".cz-table__row", "border-bottom: 2px solid color-mix(in srgb, var(--cz-surface-sunken) 80%, transparent)");
-  plastic.declares(".cz-table__body .cz-table__row:last-child", "border-bottom: 0");
+  plastic.declares(".gz-table__row", "border-bottom: 2px solid color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent)");
+  plastic.declares(".gz-table__body .gz-table__row:last-child", "border-bottom: 0");
   assert.equal(TABLE.rowBorder, 2);
   // The data variant's cells: 52px tall, one line each.
-  plastic.declares(".cz-table--data .cz-table__cell", "height: 52px", "padding-block: 6px", "white-space: nowrap");
+  plastic.declares(".gz-table--data .gz-table__cell", "height: 52px", "padding-block: 6px", "white-space: nowrap");
   assert.equal(TABLE.dataCellHeight, 52);
   // A clickable row carries the kit's ring inside itself.
-  plastic.declares(".cz-table--data .cz-table__row.is-clickable:focus-visible", "outline: 3px solid var(--cz-ring)", "outline-offset: -3px");
+  plastic.declares(".gz-table--data .gz-table__row.is-clickable:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: -3px");
   assert.deepEqual([TABLE.focusOutline, TABLE.focusOffset], [3, 3]);
 });
 
 test("the words the rows paint themselves with are the rule's own, in plastic and under Liquid Glass", () => {
-  assert.equal(TABLE_PAINT.rowHover, plastic.declaration(".cz-table__body .cz-table__row:hover", "background"));
-  assert.equal(TABLE_PAINT.rowSelected, plastic.declaration(".cz-table__row[data-state=\"selected\"]", "background"));
-  assert.equal(TABLE_PAINT.rowBorder, plastic.declaration(".cz-table__row", "border-bottom").replace("2px solid ", ""));
-  assert.equal(TABLE_PAINT.sortHover, plastic.declaration(".cz-table__sort:hover", "background"));
-  assert.equal(TABLE_PAINT.headBorder, plastic.declaration(".cz-table__head", "border-bottom").replace("2px solid ", ""));
-  assert.equal(TABLE_PAINT.footer, plastic.declaration(".cz-table__footer", "background"));
-  assert.ok(plastic.declaration(".cz-table__footer", "box-shadow").includes("inset 0 2px 0 var(--cz-outline)"), "the footer carries the rule's light line");
+  assert.equal(TABLE_PAINT.rowHover, plastic.declaration(".gz-table__body .gz-table__row:hover", "background"));
+  assert.equal(TABLE_PAINT.rowSelected, plastic.declaration(".gz-table__row[data-state=\"selected\"]", "background"));
+  assert.equal(TABLE_PAINT.rowBorder, plastic.declaration(".gz-table__row", "border-bottom").replace("2px solid ", ""));
+  assert.equal(TABLE_PAINT.sortHover, plastic.declaration(".gz-table__sort:hover", "background"));
+  assert.equal(TABLE_PAINT.headBorder, plastic.declaration(".gz-table__head", "border-bottom").replace("2px solid ", ""));
+  assert.equal(TABLE_PAINT.footer, plastic.declaration(".gz-table__footer", "background"));
+  assert.ok(plastic.declaration(".gz-table__footer", "box-shadow").includes("inset 0 2px 0 var(--gz-outline)"), "the footer carries the rule's light line");
   // The data variant tints the cells, not the row, and over the cells' own face.
-  assert.equal(TABLE_DATA_PAINT.cell, plastic.declaration(".cz-table--data .cz-table__cell", "background"));
-  assert.equal(TABLE_DATA_PAINT.cellHover, plastic.declaration(".cz-table--data .cz-table__body .cz-table__row:hover .cz-table__cell", "background"));
-  assert.equal(TABLE_DATA_PAINT.cellSelected, plastic.declaration(".cz-table--data .cz-table__row[data-state=\"selected\"] .cz-table__cell", "background"));
-  assert.equal(TABLE_DATA_PAINT.cellBorder, plastic.declaration(".cz-table--data .cz-table__cell", "border-bottom").replace("2px solid ", ""));
+  assert.equal(TABLE_DATA_PAINT.cell, plastic.declaration(".gz-table--data .gz-table__cell", "background"));
+  assert.equal(TABLE_DATA_PAINT.cellHover, plastic.declaration(".gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell", "background"));
+  assert.equal(TABLE_DATA_PAINT.cellSelected, plastic.declaration(".gz-table--data .gz-table__row[data-state=\"selected\"] .gz-table__cell", "background"));
+  assert.equal(TABLE_DATA_PAINT.cellBorder, plastic.declaration(".gz-table--data .gz-table__cell", "border-bottom").replace("2px solid ", ""));
   // Under Liquid Glass the head strip and its rule go clear, on a quarter of the outline.
-  glass.declares(".cz-table__header", "background: transparent");
-  glass.declares(".cz-table__head", "background: transparent", "border-bottom-color: color-mix(in srgb, var(--cz-outline) 25%, transparent)");
-  assert.equal(TABLE_GLASS_PAINT.headBorder, glass.declaration(".cz-table__head", "border-bottom-color"));
+  glass.declares(".gz-table__header", "background: transparent");
+  glass.declares(".gz-table__head", "background: transparent", "border-bottom-color: color-mix(in srgb, var(--gz-outline) 25%, transparent)");
+  assert.equal(TABLE_GLASS_PAINT.headBorder, glass.declaration(".gz-table__head", "border-bottom-color"));
   // The boards of the tables are the panels' clear glass.
-  glass.declares(".cz-table-wrap", "border-width: 0");
-  glass.declares(".cz-dt__board", "border-width: 0");
+  glass.declares(".gz-table-wrap", "border-width: 0");
+  glass.declares(".gz-dt__board", "border-width: 0");
 });
 
 test("the sort cycles ascending, descending, off, and the arrow swings with it", () => {
@@ -130,7 +130,7 @@ test("the columns share the room, the fills equally and the fixed ones whole", (
 });
 
 test("a row's face paints the tint the rule gives and the 2px rule under it", () => {
-  // Hovered: --cz-secondary at 22% over the board, the whole row, then the rule on sunken at 80% at the foot.
+  // Hovered: --gz-secondary at 22% over the board, the whole row, then the rule on sunken at 80% at the foot.
   const hover = recorder();
   paintTableRow(hover.ctx, 4, 100, 44, { tint: TABLE_PAINT.rowHover, border: TABLE_PAINT.rowBorder, ring: null }, theme);
   assert.deepEqual(hover.fills[0], { style: "rgba(233, 199, 126, 0.22)", x: 0, y: 0, w: 400, h: 176 }, JSON.stringify(hover.fills));
@@ -141,7 +141,7 @@ test("a row's face paints the tint the rule gives and the 2px rule under it", ()
   assert.deepEqual(rest.fills, [], "a plain row at rest keeps the board's face");
   // The keyboard's ring runs 3px in, along all four edges, as the rule's -3px offset puts it.
   const ring = recorder();
-  paintTableRow(ring.ctx, 4, 100, 44, { tint: null, border: null, ring: "var(--cz-ring)" }, theme);
+  paintTableRow(ring.ctx, 4, 100, 44, { tint: null, border: null, ring: "var(--gz-ring)" }, theme);
   const bands = ring.fills.map((fill) => [fill.x, fill.y, fill.w, fill.h]);
   assert.deepEqual(bands, [
     [12, 12, 376, 12],

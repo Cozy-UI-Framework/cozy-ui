@@ -15,7 +15,7 @@ export default function Select() {
         onAdd={(id) => toast(`Get more ${CURRENCIES[id].label}`)}
         addable={["gem"]}
       />
-      <p className="text-sm" style={{ color: "var(--cz-text-muted)" }}>{picked ? `You selected ${CURRENCIES[picked].label}` : "Chips are buttons here. Only gems have a + button."}</p>
+      <p className="text-sm" style={{ color: "var(--gz-text-muted)" }}>{picked ? `You selected ${CURRENCIES[picked].label}` : "Chips are buttons here. Only gems have a + button."}</p>
     </div>
   );
 }

@@ -25,7 +25,7 @@ export default function Demo() {
       <Crafting recipes={RECIPES} have={have} categories={CRAFT_CATEGORIES} defaultSelectedId="dumpling" onCraft={craft} queue={queue} onCollect={collect} />
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setHave((h) => ({ ...h, wood: (h.wood ?? 0) + 5, scrap: (h.scrap ?? 0) + 5, gem: (h.gem ?? 0) + 2 }))}>Gather materials</Button>
-        <p className="text-sm text-[var(--cz-text-muted)]" aria-live="polite">{log || "Pick a recipe, set a quantity and press Craft."}</p>
+        <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Pick a recipe, set a quantity and press Craft."}</p>
       </div>
     </div>
   );

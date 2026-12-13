@@ -16,7 +16,7 @@ export function makeCanvasTexture(canvas: HTMLCanvasElement): THREE.CanvasTextur
 /* ------------------------------------------------------------------ spinners */
 
 /**
- * The kit's pending ring (.cz-spinner) as a texture: `arc` radians of a circle `diameter` design px across
+ * The kit's pending ring (.gz-spinner) as a texture: `arc` radians of a circle `diameter` design px across
  * the outside of the line, drawn `border` design px wide in `colour`, for a theme at `scale`. The head of the
  * arc is round and solid; from there the line runs out evenly towards its tail, so the eye is carried round
  * the turn. Where a canvas has no conic gradient the arc is simply solid.

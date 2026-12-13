@@ -1,17 +1,17 @@
-// The kit's gallery with real depth (.cz-gallery in components.css, its Liquid Glass half in glass.css, drawn
+// The kit's gallery with real depth (.gz-gallery in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/gallery.tsx on the shared pieces of game-core.tsx): the shared game board — the
 // one rule names it with the bag and the character sheet, and whose words inventory-state keeps once — with the
-// head (the title and the found/total progress of .cz-gallery__progress on .cz-statbar's track and fill,
-// filled in --cz-reward on the rule's own slow bounce) and the tools row the gallery shows with the bag's —
+// head (the title and the found/total progress of .gz-gallery__progress on .gz-statbar's track and fill,
+// filled in --gz-reward on the rule's own slow bounce) and the tools row the gallery shows with the bag's —
 // SpatialInventoryTools, the tabs in their tray and the search — over the grid. The grid is a list (PLAYBOOK
 // section 4): rows of cards in a SpatialList in a SpatialScroller on the board, from the first row, whatever
 // the length, the columns as many cards of at least --card as the width fills, each at its 1fr share, the rows
-// as tall as the tallest card of the row. A card is the 2D .cz-gallery__card: the rarity wash fading into the
+// as tall as the tallest card of the row. A card is the 2D .gz-gallery__card: the rarity wash fading into the
 // surface (the sunken face on a locked one), the light along its top edge, the 4px drop of outline it stands
 // on, rising 3px under the pointer on the rule's own fast bounce and sinking 2px while held, the art at --art
 // of the card, the name on its 1.25 line, the caption, the reward badge in its corner — locked ones the rule's
 // silhouette at brightness(0). Opening an entry shows the viewer: the dialog's own board with the stage's halo
-// round the art (popping on the rule's cz-pop), the name, the rarity chip with the caption, the description,
+// round the art (popping on the rule's gz-pop), the name, the rarity chip with the caption, the description,
 // and the nav of prev, count and next that steps over what opens. Every number and colour is read once from
 // the rule in gallery-state.ts; the filter of the tabs and the search and the viewer's step are the 2D
 // arithmetic, held line for line.
@@ -54,7 +54,7 @@ import {
 } from "../gallery-state";
 import { ITEMINFO_RARITY_CHIP, rarityColour, rarityLabel } from "../item-info-state";
 import { SpatialGroupContext, useOptionalSpatialContext, useSpatialControl, useSpatialGroup } from "../input";
-import { colorWithAlpha, type CozySpatialMaterial } from "../material";
+import { colorWithAlpha, type GoozzSpatialMaterial } from "../material";
 import { drawRoundedRect, measureTextBlock, paintTextBlock, type TextBlock } from "../paint";
 import { paintBackground } from "../gradient";
 import { paintInsetShadows } from "../shadows";
@@ -65,7 +65,7 @@ import { SpatialPaint } from "../paint-plane";
 import { SpatialList } from "../list";
 import { SpatialScroller } from "../scroller";
 import { centredFrame, innerFrame, SPATIAL_PLANE_GAP, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { SpatialText } from "../text";
 import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
 import { SpatialPoseGroup } from "../pose-group";
@@ -113,7 +113,7 @@ export type SpatialGalleryProps = {
   onOpenChange?: (id: string | null, entry: SpatialGalleryEntry | null) => void;
   /** The muted line when nothing stands in the grid. Default "Nothing here yet", the 2D emptyText is. */
   emptyText?: string;
-  /** The board's title, in the head with the progress beside it (.cz-gallery__head). */
+  /** The board's title, in the head with the progress beside it (.gz-gallery__head). */
   title?: string;
   /** The accessible name of the board. Default the title, or "Gallery", as the 2D label is. */
   label?: string;
@@ -132,7 +132,7 @@ export type SpatialGalleryProps = {
    */
   viewerDistance?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -141,7 +141,7 @@ export type SpatialGalleryProps = {
 /** The ink a rule's word names, read whole; what cannot be read is named, never guessed. */
 function inkOf(words: string, reads: CssRead, what: string): string {
   const ink = cssColorText(words, reads);
-  if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as ${what}`);
+  if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as ${what}`);
   return ink;
 }
 
@@ -159,7 +159,7 @@ function borderInk(word: string): string {
 /** The rule's own outer shadows, resolved through `reads`, as SpatialCast takes one. */
 function castOf(words: string, reads: CssRead): string {
   const shadows = cssOuterShadows(words, reads);
-  if (!shadows) throw new Error(`Cozy Spatial: "${words}" cannot be read as a shadow of the gallery`);
+  if (!shadows) throw new Error(`Goozz Spatial: "${words}" cannot be read as a shadow of the gallery`);
   return shadows.map(({ x, y, blur, spread, color, alpha }) => `${x}px ${y}px ${blur}px ${spread}px ${colorWithAlpha(color, alpha)}`).join(", ");
 }
 
@@ -178,7 +178,7 @@ function cardSpecOf(entry: GalleryEntry, lockedName: string) {
 /** The measure every piece of the gallery reads its lines with: the kit's own sizes, the card name on the
    rule's own 1.25 line, the viewer's name at the kit's own xl, the badge at its 11px. Whoever frames the
    viewer before it stands (the docs demo) measures its board with the same. */
-export function galleryMeasureOf(tokens: ReturnType<typeof useCozySpatialTheme>["tokens"], family: string): GalleryMeasure {
+export function galleryMeasureOf(tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"], family: string): GalleryMeasure {
   return (text: string, role: Parameters<GalleryMeasure>[1], maxWidth?: number) => {
     const style =
       role === "title"
@@ -215,7 +215,7 @@ function LinePaint({
   align?: "left" | "center";
 }) {
   const frame = useSpatialFrame();
-  const { tokens } = useCozySpatialTheme();
+  const { tokens } = useGoozzSpatialTheme();
   if (!frame) return null;
   const wide = align === "center" ? box.width : block.width;
   const at = align === "center" ? (wide - block.width) / 2 : 0;
@@ -230,7 +230,7 @@ function LinePaint({
 }
 
 /**
- * 3D Cozy gallery, the .cz-gallery of the kit with real depth: the shared game board with its head and the
+ * 3D gallery, the .gz-gallery of the kit with real depth: the shared game board with its head and the
  * bag's tools over the grid of cards, a list in a window on the board from the first row, whatever the length.
  * A filter of the tabs or the search re-lays the grid; opening an entry shows the viewer in the dialog's own
  * board, stepping prev and next over what opens.
@@ -266,7 +266,7 @@ function SpatialGallery({
   const controlId = id ?? `spatial-gallery-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
   const inherited = material ?? parentMaterial;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const glass = colors.isGlass;
   const name = label ?? title ?? "Gallery";
@@ -303,7 +303,7 @@ function SpatialGallery({
   // The lengths of the rule, read through the theme: what cannot be read is an error that names it, never a guess.
   const padding = cssPx(GALLERY_PADDING, read);
   const gap = cssPx(GALLERY_GAP, read);
-  if (padding === null || gap === null) throw new Error(`Cozy Spatial: the padding or the gap of the gallery cannot be read as a length`);
+  if (padding === null || gap === null) throw new Error(`Goozz Spatial: the padding or the gap of the gallery cannot be read as a length`);
 
   // The board: the head and the tools laid out already, the cards at their 1fr of the row, the rows as tall as
   // the tallest card of the row (or --card-h, where the app gives one).
@@ -355,7 +355,7 @@ function SpatialGallery({
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: board.height * k - 2 * line };
       paintBackground(ctx, GALLERY_BOARD.background, read, face, k);
       const light = cssInsetShadows(GALLERY_BOARD.boxShadow, read);
-      if (!light) throw new Error(`Cozy Spatial: "${GALLERY_BOARD.boxShadow}" cannot be read as the light of the gallery board`);
+      if (!light) throw new Error(`Goozz Spatial: "${GALLERY_BOARD.boxShadow}" cannot be read as the light of the gallery board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
     },
     [glass, read, boardWidth, board.height, tokens.radius.lg, tokens.border.thick],
@@ -396,7 +396,7 @@ function SpatialGallery({
           paint={paintBoard}
         >
           {board.empty ? (
-            // .cz-inventory__empty: the rule's own line where the grid would stand.
+            // .gz-inventory__empty: the rule's own line where the grid would stand.
             <SpatialText variant="small" tone="muted" align="center" box={board.empty}>
               {emptyText}
             </SpatialText>
@@ -436,7 +436,7 @@ function SpatialGallery({
             </SpatialGroupContext.Provider>
             </SpatialScroller>
           )}
-          {/* The head: the title and the found/total progress of .cz-gallery__progress. */}
+          {/* The head: the title and the found/total progress of .gz-gallery__progress. */}
           {board.head && head && (head.title || head.track) && (
             <GalleryHeadRow box={board.head} head={head} title={title} fraction={fraction} tokens={tokens} measure={measure} material={material} />
           )}
@@ -468,7 +468,7 @@ function SpatialGallery({
 }
 
 /**
- * One card of the grid: the 2D .cz-gallery__card — a button on the mirror — the rarity wash over the surface,
+ * One card of the grid: the 2D .gz-gallery__card — a button on the mirror — the rarity wash over the surface,
  * the light along its top edge, the drop it stands on, its art, its name, its caption and its badge.
  */
 function GalleryCard({
@@ -493,13 +493,13 @@ function GalleryCard({
   layout: ReturnType<typeof layoutGalleryCard>;
   reads: CssRead;
   glass: boolean;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   measure: GalleryMeasure;
   onOpen?: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { px, colors } = useCozySpatialTheme(material);
+  const { px, colors } = useGoozzSpatialTheme(material);
   const isLocked = !galleryUnlocked(entry);
   // The 2D aria-label, word for word: "Not found yet, locked" where it cannot open, the plain name where it can.
   const label = isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : galleryPlain(entry);
@@ -521,12 +521,12 @@ function GalleryCard({
       paintBackground(ctx, look.background, reads, { x: 0, y: 0, w: wide, h: tall }, k);
       ctx.restore();
       // The light along the top edge, or the locked card's well — the rule's own box-shadows, laid on the padding
-      // box from its edge and clipped there, as a browser lays an inset one (the card's border is --cz-border-thick).
+      // box from its edge and clipped there, as a browser lays an inset one (the card's border is --gz-border-thick).
       const line = tokens.border.thick * k;
       const insets = cssInsetShadows(look.boxShadow, reads);
-      if (!insets) throw new Error(`Cozy Spatial: "${look.boxShadow}" cannot be read as the light of a gallery card`);
+      if (!insets) throw new Error(`Goozz Spatial: "${look.boxShadow}" cannot be read as the light of a gallery card`);
       paintInsetShadows(ctx, insets, { x: line, y: line, w: wide - 2 * line, h: tall - 2 * line }, k, (radius - tokens.border.thick) * k);
-      // The rarity-tinted edge (--cz-border-thick), the same word under glass where the rule says nothing new.
+      // The rarity-tinted edge (--gz-border-thick), the same word under glass where the rule says nothing new.
       ctx.lineWidth = line;
       ctx.strokeStyle = inkOf(look.border, reads, "the border of a gallery card");
       drawRoundedRect(ctx, line / 2, line / 2, wide - line, tall - line, (radius - tokens.border.thick / 2) * k);
@@ -571,7 +571,7 @@ function GalleryCard({
           block={measure(isLocked ? lockedName : galleryPlain(entry), "name", layout.name.width)}
           style={{ size: tokens.font.sizeSm, lineHeight: GALLERY.nameLine }}
           family={tokens.font.family}
-          ink={inkOf("var(--cz-text)", reads, "the ink of a gallery card")}
+          ink={inkOf("var(--gz-text)", reads, "the ink of a gallery card")}
         />
         {layout.caption && entry.caption != null && !isLocked && (
           <LinePaint
@@ -579,7 +579,7 @@ function GalleryCard({
             block={measure(entry.caption, "meta", layout.caption.width)}
             style={{ size: tokens.font.sizeXs, lineHeight: tokens.font.lineHeight }}
             family={tokens.font.family}
-            ink={inkOf("var(--cz-text-muted)", reads, "the caption's ink")}
+            ink={inkOf("var(--gz-text-muted)", reads, "the caption's ink")}
           />
         )}
         {layout.badge && entry.badge != null && !isLocked && <BadgePaint box={layout.badge} badge={entry.badge} reads={reads} tokens={tokens} measure={measure} />}
@@ -588,7 +588,7 @@ function GalleryCard({
   );
 }
 
-/** .cz-gallery__badge: the reward chip in the card's corner, its mark at the rule's own 11px. */
+/** .gz-gallery__badge: the reward chip in the card's corner, its mark at the rule's own 11px. */
 function BadgePaint({
   box,
   badge,
@@ -599,7 +599,7 @@ function BadgePaint({
   box: SpatialBox;
   badge: string;
   reads: CssRead;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   measure: GalleryMeasure;
 }) {
   const frame = useSpatialFrame();
@@ -640,12 +640,12 @@ function GalleryHeadRow({
   head: GalleryHeadLayout;
   title?: string;
   fraction: number;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   measure: GalleryMeasure;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
-  const { read } = useCozySpatialTheme(material);
+  const { read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   // The title and the progress are laid out from the head's own top-left corner: the frame of the head places
   // them, once (PLAYBOOK section 3) — a group at the head's box round them set each twice as far up the board.
@@ -658,7 +658,7 @@ function GalleryHeadRow({
             block={measure(title, "title")}
             style={{ size: tokens.font.sizeLg, lineHeight: tokens.font.lineHeight }}
             family={tokens.font.family}
-            ink={inkOf("var(--cz-text)", read, "the title's ink")}
+            ink={inkOf("var(--gz-text)", read, "the title's ink")}
             align="left"
           />
         )}
@@ -669,7 +669,7 @@ function GalleryHeadRow({
               block={measure(head.progressText, "small")}
               style={{ size: tokens.font.sizeSm, lineHeight: tokens.font.lineHeight }}
               family={tokens.font.family}
-              ink={inkOf("var(--cz-text-muted)", read, "the progress label's ink")}
+              ink={inkOf("var(--gz-text-muted)", read, "the progress label's ink")}
               align="left"
             />
             {head.track && <ProgressTrack box={head.track} fraction={fraction} tokens={tokens} material={material} />}
@@ -680,7 +680,7 @@ function GalleryHeadRow({
   );
 }
 
-/** .cz-gallery__progress's track and fill: the well, the thin border, and the reward filling to found/total on
+/** .gz-gallery__progress's track and fill: the well, the thin border, and the reward filling to found/total on
    the rule's own slow bounce. */
 function ProgressTrack({
   box,
@@ -690,10 +690,10 @@ function ProgressTrack({
 }: {
   box: SpatialBox;
   fraction: number;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
-  material?: CozySpatialMaterial;
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
+  material?: GoozzSpatialMaterial;
 }) {
-  const { colors, read } = useCozySpatialTheme(material);
+  const { colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const fill = useSpatialTween(fraction, tokens.motion.slow, tokens.motion.easeBounce);
   const frame = useSpatialFrame();
@@ -749,7 +749,7 @@ function ToolsRow({
   onGroup: (id: string) => void;
   query: string;
   onQuery: (value: string) => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
@@ -772,7 +772,7 @@ function ToolsRow({
   );
 }
 
-/** The viewer's own width: .cz-gallery__viewer's max-width, inside the dialog the rule gives it. */
+/** The viewer's own width: .gz-gallery__viewer's max-width, inside the dialog the rule gives it. */
 const VIEWER_WIDTH = GALLERY.viewerWidth;
 
 /**
@@ -808,7 +808,7 @@ function GalleryViewer({
   onStep: (direction: number) => void;
   onClose: () => void;
   open: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   // The 2D viewer's words: the locked one "Not found yet. Keep exploring!" under the lockedName.
   const name = entry ? (locked ? lockedName : galleryPlain(entry)) : "";
@@ -843,7 +843,7 @@ function GalleryViewer({
   );
 }
 
-/** .cz-rarity, the chip of the viewer's meta line: the rarity washed over the surface, in a thin border of it,
+/** .gz-rarity, the chip of the viewer's meta line: the rarity washed over the surface, in a thin border of it,
    its label in the kit's own ink — the same chip the item card shows. */
 function RarityChip({
   box,
@@ -856,7 +856,7 @@ function RarityChip({
   box: SpatialBox;
   label: string;
   reads: CssRead;
-  tokens: ReturnType<typeof useCozySpatialTheme>["tokens"];
+  tokens: ReturnType<typeof useGoozzSpatialTheme>["tokens"];
   measure: GalleryMeasure;
   ink: string;
 }) {
@@ -909,12 +909,12 @@ function ViewerBody({
   onStep: (direction: number) => void;
   description: string;
   open: boolean;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
   // Where the board's own rows begin, and how wide the room is: the dialog board's answer.
   const flow = useSpatialDialogFlow();
-  const { tokens, colors, read } = useCozySpatialTheme(material);
+  const { tokens, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
   const fontsReady = useSpatialFontsReady(tokens.font.family, [tokens.font.weightRegular, tokens.font.weightStrong, tokens.font.weightThin]);
   const measure = React.useMemo(() => galleryMeasureOf(tokens, tokens.font.family), [tokens, fontsReady]);
@@ -938,12 +938,12 @@ function ViewerBody({
     [flow, locked, entry, rarities, description, count, measure, glass],
   );
   // The stage's art pops on the rule's own animation, when the viewer shows it and again when another entry
-  // takes its place, as the 2D animation on .cz-gallery__stage > * runs each time the viewer opens.
+  // takes its place, as the 2D animation on .gz-gallery__stage > * runs each time the viewer opens.
   const pop = useKitAnimation(GALLERY_STAGE.animation);
   const pose = useSpatialPose(pop, entry.id, open, layout ? { width: layout.stageArt.width, height: layout.stageArt.height } : undefined);
   const stageReads = withVars(read, rarityVar(entry.rarity, rarities));
-  const ink = inkOf("var(--cz-text)", stageReads, "the ink of the viewer");
-  const muted = inkOf("var(--cz-text-muted)", stageReads, "the muted ink of the viewer");
+  const ink = inkOf("var(--gz-text)", stageReads, "the ink of the viewer");
+  const muted = inkOf("var(--gz-text-muted)", stageReads, "the muted ink of the viewer");
   const rarityLabelText = !locked && entry.rarity ? rarityLabel(entry.rarity, rarities) ?? null : null;
   if (!frame || !flow || !layout) return null;
   // Where a row stands: under the board's own title, at the place its layout says.
@@ -956,7 +956,7 @@ function ViewerBody({
   const art: SpatialBox = { x: layout.stageArt.x - layout.stage.x, y: layout.stageArt.y - layout.stage.y, width: layout.stageArt.width, height: layout.stageArt.height };
   return (
     <group name={`${id}-viewer`}>
-      {/* .cz-gallery__stage: the rarity's halo, and the art at 78% of it, popping in. */}
+      {/* .gz-gallery__stage: the rarity's halo, and the art at 78% of it, popping in. */}
       <group position={frame.place(stage)}>
         <SpatialPaint
           size={{ width: layout.stage.width, height: layout.stage.height }}
@@ -975,7 +975,7 @@ function ViewerBody({
           </SpatialSurfaceFrameContext.Provider>
         </SpatialPoseGroup>
       </group>
-      {/* .cz-gallery__vmeta: the rarity chip of the kit, the caption after it. */}
+      {/* .gz-gallery__vmeta: the rarity chip of the kit, the caption after it. */}
       {layout.rarity && rarityLabelText && (
         <RarityChip box={place(layout.rarity)} label={rarityLabelText} reads={stageReads} tokens={tokens} measure={measure} ink={ink} />
       )}
@@ -997,7 +997,7 @@ function ViewerBody({
           ink={muted}
         />
       )}
-      {/* .cz-gallery__vnav: prev, the count, next — the kit's own small outline buttons. The board wears the
+      {/* .gz-gallery__vnav: prev, the count, next — the kit's own small outline buttons. The board wears the
          kit's close control of its own (SpatialDialog's showCloseButton). */}
       <SpatialButton id={`${id}-prev`} label="‹ Prev" variant="outline" size="sm" disabled={!canStep} onPress={() => onStep(-1)} box={place(layout.prev)} material={material} />
       {layout.count && count && (

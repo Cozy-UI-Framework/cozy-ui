@@ -1,4 +1,4 @@
-// The game shell's state (src/spatial/game-shell-state.ts) held against the rule that draws it (.cz-gameshell in
+// The game shell's state (src/spatial/game-shell-state.ts) held against the rule that draws it (.gz-gameshell in
 // components.css, glass.css) and the 2D component it copies (src/components/ui/game-shell.tsx, src/lib/layer-stack.ts):
 // the declarations of the panels, the overlays and the HUD, the numbers of the layers, the layer stack, Escape and
 // the return of focus to the stage.
@@ -42,30 +42,30 @@ const tokenValue = (group, key) => JSON.parse(source("../src/tokens/tokens.json"
 
 const shellStateSource = source("../src/spatial/game-shell-state.ts");
 
-test("the board of the shell and its panels and overlays are drawn with the declarations of .cz-gameshell", () => {
-  plastic.declares(".cz-gameshell", ...GAME_SHELL_RULE.root);
-  plastic.declares(".cz-gameshell__hud", ...GAME_SHELL_RULE.hud);
-  plastic.declares(".cz-gameshell__backdrop", ...GAME_SHELL_RULE.backdrop);
-  plastic.declares(".cz-gameshell__panel--right", ...GAME_SHELL_RULE.panelRight);
-  plastic.declares(".cz-gameshell__panel--left", ...GAME_SHELL_RULE.panelLeft);
-  plastic.declares(".cz-gameshell__panel--bottom", ...GAME_SHELL_RULE.panelBottom);
-  plastic.declares(".cz-gameshell__grab", ...GAME_SHELL_RULE.grab);
-  plastic.declares(".cz-gameshell__panel-head", ...GAME_SHELL_RULE.head);
-  plastic.declares(".cz-gameshell__overlay-head", ...GAME_SHELL_RULE.head);
-  plastic.declares(".cz-gameshell__panel-title", ...GAME_SHELL_RULE.title);
-  plastic.declares(".cz-gameshell__overlay-title", ...GAME_SHELL_RULE.title);
-  plastic.declares(".cz-gameshell__panel-desc", ...GAME_SHELL_RULE.desc);
-  plastic.declares(".cz-gameshell__panel-body", ...GAME_SHELL_RULE.body);
-  plastic.declares(".cz-gameshell__overlay-body", ...GAME_SHELL_RULE.body);
-  plastic.declares(".cz-gameshell__overlay", ...GAME_SHELL_RULE.overlay);
-  plastic.declares(".cz-gameshell__overlay--sm", GAME_SHELL_RULE.overlaySm);
-  plastic.declares(".cz-gameshell__overlay--md", GAME_SHELL_RULE.overlayMd);
-  plastic.declares(".cz-gameshell__overlay--lg", GAME_SHELL_RULE.overlayLg);
+test("the board of the shell and its panels and overlays are drawn with the declarations of .gz-gameshell", () => {
+  plastic.declares(".gz-gameshell", ...GAME_SHELL_RULE.root);
+  plastic.declares(".gz-gameshell__hud", ...GAME_SHELL_RULE.hud);
+  plastic.declares(".gz-gameshell__backdrop", ...GAME_SHELL_RULE.backdrop);
+  plastic.declares(".gz-gameshell__panel--right", ...GAME_SHELL_RULE.panelRight);
+  plastic.declares(".gz-gameshell__panel--left", ...GAME_SHELL_RULE.panelLeft);
+  plastic.declares(".gz-gameshell__panel--bottom", ...GAME_SHELL_RULE.panelBottom);
+  plastic.declares(".gz-gameshell__grab", ...GAME_SHELL_RULE.grab);
+  plastic.declares(".gz-gameshell__panel-head", ...GAME_SHELL_RULE.head);
+  plastic.declares(".gz-gameshell__overlay-head", ...GAME_SHELL_RULE.head);
+  plastic.declares(".gz-gameshell__panel-title", ...GAME_SHELL_RULE.title);
+  plastic.declares(".gz-gameshell__overlay-title", ...GAME_SHELL_RULE.title);
+  plastic.declares(".gz-gameshell__panel-desc", ...GAME_SHELL_RULE.desc);
+  plastic.declares(".gz-gameshell__panel-body", ...GAME_SHELL_RULE.body);
+  plastic.declares(".gz-gameshell__overlay-body", ...GAME_SHELL_RULE.body);
+  plastic.declares(".gz-gameshell__overlay", ...GAME_SHELL_RULE.overlay);
+  plastic.declares(".gz-gameshell__overlay--sm", GAME_SHELL_RULE.overlaySm);
+  plastic.declares(".gz-gameshell__overlay--md", GAME_SHELL_RULE.overlayMd);
+  plastic.declares(".gz-gameshell__overlay--lg", GAME_SHELL_RULE.overlayLg);
 });
 
 test("under Liquid Glass the panels and overlays lose their border and take the glass rim", () => {
-  glass.declares(".cz-gameshell__panel", ...GAME_SHELL_GLASS.board);
-  glass.declares(".cz-gameshell__overlay", ...GAME_SHELL_GLASS.board);
+  glass.declares(".gz-gameshell__panel", ...GAME_SHELL_GLASS.board);
+  glass.declares(".gz-gameshell__overlay", ...GAME_SHELL_GLASS.board);
 });
 
 test("the numbers are the rule's own, in design px", () => {
@@ -92,22 +92,22 @@ test("the numbers are the rule's own, in design px", () => {
 });
 
 test("the numbers the state keeps are the ones the stylesheet writes", () => {
-  // .cz-gameshell__panel--right: width min(380px, calc(100% - var(--cz-space-6)))
-  assert.ok(css.includes("width: min(380px, calc(100% - var(--cz-space-6)))"));
-  // --cz-space-3 is 12px, --cz-space-6 24px (tokens.json): the inset of a panel from the view's edge
+  // .gz-gameshell__panel--right: width min(380px, calc(100% - var(--gz-space-6)))
+  assert.ok(css.includes("width: min(380px, calc(100% - var(--gz-space-6)))"));
+  // --gz-space-3 is 12px, --gz-space-6 24px (tokens.json): the inset of a panel from the view's edge
   assert.equal(tokenValue("space", "3"), "12px");
   assert.equal(tokenValue("space", "6"), "24px");
-  // .cz-gameshell__grab { width: 44px; height: 5px }
+  // .gz-gameshell__grab { width: 44px; height: 5px }
   assert.ok(css.includes("width: 44px;\n    height: 5px;"));
-  // .cz-gameshell__overlay--sm / --md / --lg
-  assert.ok(css.includes(".cz-gameshell__overlay--sm { max-width: 360px; }"));
-  assert.ok(css.includes(".cz-gameshell__overlay--md { max-width: 480px; }"));
-  assert.ok(css.includes(".cz-gameshell__overlay--lg { max-width: 660px; }"));
-  // .cz-gameshell__panel-body { padding: var(--cz-space-4) } and the head's top and bottom
-  assert.ok(css.includes("padding: var(--cz-space-4) var(--cz-space-4) var(--cz-space-3);"));
-  // .cz-gameshell__backdrop { backdrop-filter: blur(3px) }
+  // .gz-gameshell__overlay--sm / --md / --lg
+  assert.ok(css.includes(".gz-gameshell__overlay--sm { max-width: 360px; }"));
+  assert.ok(css.includes(".gz-gameshell__overlay--md { max-width: 480px; }"));
+  assert.ok(css.includes(".gz-gameshell__overlay--lg { max-width: 660px; }"));
+  // .gz-gameshell__panel-body { padding: var(--gz-space-4) } and the head's top and bottom
+  assert.ok(css.includes("padding: var(--gz-space-4) var(--gz-space-4) var(--gz-space-3);"));
+  // .gz-gameshell__backdrop { backdrop-filter: blur(3px) }
   assert.ok(css.includes("backdrop-filter: blur(3px);"));
-  // .cz-gameshell__panel--bottom { max-height: 82% }
+  // .gz-gameshell__panel--bottom { max-height: 82% }
   assert.ok(css.includes("max-height: 82%;"));
   assert.equal(GAME_SHELL_LABELS.close, "Close");
   assert.equal(GAME_SHELL_LABELS.stageLabel, "Playable viewport");

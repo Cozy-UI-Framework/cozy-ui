@@ -1,4 +1,4 @@
-// The kit's progress bar (progress-state.ts) held against the rule that draws it (.cz-progress) and the 2D
+// The kit's progress bar (progress-state.ts) held against the rule that draws it (.gz-progress) and the 2D
 // component that fills it (src/components/ui/progress.tsx): its numbers, the three layers of its fill, the
 // animations its rules play and what each state cascades to; and the two strokes the fill is finished with
 // (paint.ts): the edge it throws before it in plastic, and the inner light it wears under Liquid Glass.
@@ -38,57 +38,57 @@ function recorder() {
   return { ctx, calls };
 };
 
-test("the numbers are the ones .cz-progress is drawn with, in plastic and under Liquid Glass", () => {
+test("the numbers are the ones .gz-progress is drawn with, in plastic and under Liquid Glass", () => {
   plastic.declares(
-    ".cz-progress",
+    ".gz-progress",
     "height: 22px",
     "overflow: hidden",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-surface-sunken)",
-    "box-shadow: var(--cz-shadow-well)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-surface-sunken)",
+    "box-shadow: var(--gz-shadow-well)",
   );
   plastic.declares(
-    ".cz-progress__fill",
-    "--fill: var(--cz-reward)",
+    ".gz-progress__fill",
+    "--fill: var(--gz-reward)",
     "width: 100%",
     "height: 100%",
     "border-radius: inherit",
-    "box-shadow: 2px 0 0 var(--cz-outline)",
-    "transition: transform var(--cz-motion-slow) var(--cz-motion-ease-bounce)",
-    "animation: cz-stripes 900ms linear infinite",
+    "box-shadow: 2px 0 0 var(--gz-outline)",
+    "transition: transform var(--gz-motion-slow) var(--gz-motion-ease-bounce)",
+    "animation: gz-stripes 900ms linear infinite",
   );
-  plastic.declares(".cz-progress--success .cz-progress__fill", "--fill: var(--cz-success-bright)");
-  plastic.declares(".cz-progress--primary .cz-progress__fill", "--fill: var(--cz-primary)");
-  plastic.declares(".cz-progress--danger .cz-progress__fill", "--fill: var(--cz-danger)");
-  plastic.declares(".cz-progress--sm", "height: 14px", "border-width: var(--cz-border-thin)");
-  plastic.declares(".cz-progress[data-complete=\"true\"] .cz-progress__fill", "animation: cz-stripes 900ms linear infinite, cz-glint 1.4s ease-in-out infinite");
-  plastic.declares(".cz-progress[data-pending=\"true\"] .cz-progress__fill", "width: 45%", "animation: cz-stripes 700ms linear infinite, cz-indeterminate 1.4s var(--cz-motion-ease-out) infinite");
+  plastic.declares(".gz-progress--success .gz-progress__fill", "--fill: var(--gz-success-bright)");
+  plastic.declares(".gz-progress--primary .gz-progress__fill", "--fill: var(--gz-primary)");
+  plastic.declares(".gz-progress--danger .gz-progress__fill", "--fill: var(--gz-danger)");
+  plastic.declares(".gz-progress--sm", "height: 14px", "border-width: var(--gz-border-thin)");
+  plastic.declares(".gz-progress[data-complete=\"true\"] .gz-progress__fill", "animation: gz-stripes 900ms linear infinite, gz-glint 1.4s ease-in-out infinite");
+  plastic.declares(".gz-progress[data-pending=\"true\"] .gz-progress__fill", "width: 45%", "animation: gz-stripes 700ms linear infinite, gz-indeterminate 1.4s var(--gz-motion-ease-out) infinite");
   plastic.declares(
-    ".cz-progress[data-error=\"true\"]",
-    "border-color: var(--cz-danger)",
-    "box-shadow: var(--cz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--cz-danger) 24%, transparent)",
+    ".gz-progress[data-error=\"true\"]",
+    "border-color: var(--gz-danger)",
+    "box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-danger) 24%, transparent)",
   );
-  glass.declares(".cz-progress", "border-color: color-mix(in srgb, var(--cz-outline) 30%, transparent)", "box-shadow: var(--cz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)");
-  glass.declares(".cz-progress__fill", `box-shadow: ${GLASS_RUN_LIGHT}`);
-  glass.declares(".cz-slider__range", `box-shadow: ${GLASS_RUN_LIGHT}`);
+  glass.declares(".gz-progress", "border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent)", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.12)");
+  glass.declares(".gz-progress__fill", `box-shadow: ${GLASS_RUN_LIGHT}`);
+  glass.declares(".gz-slider__range", `box-shadow: ${GLASS_RUN_LIGHT}`);
   assert.deepEqual(
     [PROGRESS.height, PROGRESS.smallHeight, PROGRESS.pendingShare, PROGRESS.errorRing, PROGRESS.errorAlpha, PROGRESS.width],
     [22, 14, 0.45, 3, 0.24, 384],
   );
   // The ring of an error is read from the rule's own words: 3px of danger at 24%.
-  const ring = plastic.declaration('.cz-progress[data-error="true"]', "box-shadow").match(/0 0 0 (\d+)px color-mix\(in srgb, var\(--cz-danger\) (\d+)%, transparent\)/);
-  assert.ok(ring, ".cz-progress[data-error] throws a ring of danger");
+  const ring = plastic.declaration('.gz-progress[data-error="true"]', "box-shadow").match(/0 0 0 (\d+)px color-mix\(in srgb, var\(--gz-danger\) (\d+)%, transparent\)/);
+  assert.ok(ring, ".gz-progress[data-error] throws a ring of danger");
   assert.deepEqual([Number(ring[1]), Number(ring[2]) / 100], [PROGRESS.errorRing, PROGRESS.errorAlpha]);
   // The edge the fill throws before it is the rule's own box-shadow, kept as the rule writes it.
-  assert.equal(plastic.declaration(".cz-progress__fill", "box-shadow"), PROGRESS_PAINT.edge);
-  assert.equal(plastic.declaration(".cz-progress[data-pending=\"true\"] .cz-progress__fill", "width"), `${PROGRESS.pendingShare * 100}%`);
+  assert.equal(plastic.declaration(".gz-progress__fill", "box-shadow"), PROGRESS_PAINT.edge);
+  assert.equal(plastic.declaration(".gz-progress[data-pending=\"true\"] .gz-progress__fill", "width"), `${PROGRESS.pendingShare * 100}%`);
   // A bar on its own is as wide as the kit's own demos give one: the full width of a max-w-sm block (24rem, 384px).
   assert.ok(source("../src/docs/examples/progress-demo.tsx").includes("max-w-sm"), "the 2D demo's block is max-w-sm");
 });
 
 test("the fill's background is three layers, and each is read where the component reads it", () => {
-  const background = plastic.declaration(".cz-progress__fill", "background");
+  const background = plastic.declaration(".gz-progress__fill", "background");
   // Top: the gloss, the rule's own words, kept once in PROGRESS_PAINT and read by cssGradient.
   const gloss = PROGRESS_PAINT.gloss;
   // Middle: the stripes, on a tile as large as the rule's background-size.
@@ -99,22 +99,22 @@ test("the fill's background is three layers, and each is read where the componen
   // --fill by tone: reward is the fill's own, and each other tone is a class of the bar. The colour of each is
   // the one spatialAccent gives its accent.
   assert.deepEqual(
-    [".cz-progress__fill", ".cz-progress--success .cz-progress__fill", ".cz-progress--primary .cz-progress__fill", ".cz-progress--danger .cz-progress__fill"].map(
+    [".gz-progress__fill", ".gz-progress--success .gz-progress__fill", ".gz-progress--primary .gz-progress__fill", ".gz-progress--danger .gz-progress__fill"].map(
       (selector) => plastic.declaration(selector, "--fill"),
     ),
-    ["var(--cz-reward)", "var(--cz-success-bright)", "var(--cz-primary)", "var(--cz-danger)"],
+    ["var(--gz-reward)", "var(--gz-success-bright)", "var(--gz-primary)", "var(--gz-danger)"],
   );
   assert.deepEqual(
     ["reward", "success", "primary", "danger"].map((tone) => progressState(1, 1, false, false, tone).tone),
     ["reward", "success", "primary", "danger"],
   );
   for (const [tone, colour] of [["reward", palette.reward], ["success", palette.successBright], ["primary", palette.primary], ["danger", palette.danger]]) {
-    assert.equal(spatialAccent(palette, tone), colour, `.cz-progress--${tone} fills with ${colour}`);
+    assert.equal(spatialAccent(palette, tone), colour, `.gz-progress--${tone} fills with ${colour}`);
   }
   // One tile is two periods of the stripes across the diagonal of a square (the rule rounds it to a hundredth of
   // a px): the tile repeats without a seam.
   assert.ok(Math.abs(tile - (clear + band) * Math.SQRT2) < 0.005, `the tile is a whole number of periods across: ${tile} is not ${(clear + band) * Math.SQRT2}`);
-  assert.equal(tile, Number(plastic.declaration(".cz-progress__fill", "background").match(/0 0 \/ ([\d.]+)px [\d.]+px/)[1]), "the tile is as large as the rule's background-size");
+  assert.equal(tile, Number(plastic.declaration(".gz-progress__fill", "background").match(/0 0 \/ ([\d.]+)px [\d.]+px/)[1]), "the tile is as large as the rule's background-size");
   // What the reader makes of the gloss: five stops, a white band to 22%, easing out by 60%, a shade at the bottom.
   assert.deepEqual(
     cssGradient(PROGRESS_PAINT.gloss, theme).stops.map((stop) => [stop.color, stop.at.percent]),
@@ -128,20 +128,20 @@ test("each animation is the rule's own shorthand, and a state plays the ones its
   for (const material of ["plastic", "glass"]) {
     for (const shorthand of Object.values(PROGRESS_ANIMATION)) kitPlays(shorthand, { material });
   }
-  const PENDING = '.cz-progress[data-pending="true"] .cz-progress__fill';
-  const COMPLETE = '.cz-progress[data-complete="true"] .cz-progress__fill';
+  const PENDING = '.gz-progress[data-pending="true"] .gz-progress__fill';
+  const COMPLETE = '.gz-progress[data-complete="true"] .gz-progress__fill';
   const of = (selector) => plastic.declaration(selector, "animation");
   // Several animations of one declaration are listed with a comma; kit-css reads a declaration whole.
-  assert.equal(of(".cz-progress__fill"), progressAnimations(false, false).join(", "));
+  assert.equal(of(".gz-progress__fill"), progressAnimations(false, false).join(", "));
   assert.equal(of(COMPLETE), progressAnimations(false, true).join(", "));
   assert.equal(of(PENDING), progressAnimations(true, false).join(", "));
   // Pending comes last in the sheet, so it wins over complete: a full bar that turns pending sweeps, and does not glint.
   assert.equal(progressState(100, 100, true).complete, false);
   assert.deepEqual(progressState(100, 100, true).animations, [PROGRESS_ANIMATION.stripesPending, PROGRESS_ANIMATION.indeterminate]);
   // The transition of the transform: the kit's own duration and easing.
-  assert.equal(plastic.declaration(".cz-progress__fill", "transition"), "transform var(--cz-motion-slow) var(--cz-motion-ease-bounce)");
+  assert.equal(plastic.declaration(".gz-progress__fill", "transition"), "transform var(--gz-motion-slow) var(--gz-motion-ease-bounce)");
   // …which the component gives its tween from the tokens: 360ms, on the kit's ease-bounce.
-  assert.ok(spatial.includes("tokens.motion.slow, tokens.motion.easeBounce"), "the fill slides on --cz-motion-slow with ease-bounce");
+  assert.ok(spatial.includes("tokens.motion.slow, tokens.motion.easeBounce"), "the fill slides on --gz-motion-slow with ease-bounce");
   assert.deepEqual([tokens.motion.slow, tokens.motion.easeBounce], [360, [0.34, 1.56, 0.64, 1]]);
 });
 
@@ -182,7 +182,7 @@ test("the stripes slide one tile a round, a pending fill sweeps the tube, and a 
   const fill = { width: inner.width * PROGRESS.pendingShare, height: inner.height };
   const tile = { width: PROGRESS.stripe.tile, height: PROGRESS.stripe.tile };
 
-  // cz-stripes: the stripe layer of the background (the second of three) goes 22.63px right over 900ms, at an even pace.
+  // gz-stripes: the stripe layer of the background (the second of three) goes 22.63px right over 900ms, at an even pace.
   const stripes = kitPlays(PROGRESS_ANIMATION.stripes);
   const extent = { width: inner.width, height: inner.height, image: tile };
   const slid = [0, 0.25, 0.5, 1].map((share) => spatialPoseAt(stripes, share * stripes.durationMs, extent).flowX);
@@ -195,7 +195,7 @@ test("the stripes slide one tile a round, a pending fill sweeps the tube, and a 
     [700, 900],
   );
 
-  // cz-indeterminate: translate in % of the fill's own width, from 110% of it out on the left to 240% on the right,
+  // gz-indeterminate: translate in % of the fill's own width, from 110% of it out on the left to 240% on the right,
   // so the fill is whole out of the tube at both ends of a round.
   const sweep = kitPlays(PROGRESS_ANIMATION.indeterminate);
   assert.deepEqual(
@@ -209,13 +209,13 @@ test("the stripes slide one tile a round, a pending fill sweeps the tube, and a 
   const halfway = spatialPoseAt(sweep, sweep.durationMs / 2, fill).x;
   assert.ok(halfway > (-1.1 * fill.width + 2.4 * fill.width) / 2, `halfway: ${halfway}`);
 
-  // cz-glint: brightness 1, 1.18 at half, and back.
+  // gz-glint: brightness 1, 1.18 at half, and back.
   const glint = kitPlays(PROGRESS_ANIMATION.glint);
   assert.deepEqual([0, 0.5, 1].map((share) => spatialPoseAt(glint, share * glint.durationMs).brightness), [1, 1.18, 1]);
 });
 
 test("the edge a pill throws is the crescent its right end uncovers, and the pill itself is cut out of it", () => {
-  // The edge is the rule's own box-shadow, read whole: 2px of --cz-outline, thrown straight to the right.
+  // The edge is the rule's own box-shadow, read whole: 2px of --gz-outline, thrown straight to the right.
   assert.deepEqual(cssOuterShadows(PROGRESS_PAINT.edge, theme), [{ x: 2, y: 0, blur: 0, spread: 0, color: palette.outline.toLowerCase(), alpha: 1 }]);
   // A canvas as wide as the pill's half height plus the 2px edge: 8 + 2 design px, 16 tall, at 3 canvas px each.
   const { ctx, calls } = recorder();
@@ -256,13 +256,13 @@ test("the edge a pill throws is the crescent its right end uncovers, and the pil
     assert.deepEqual(none.calls, [], `radius ${radius}, shadow ${JSON.stringify(shadow)}, height ${height}`);
   }
   // The component reads the edge from the rule, and paints it in plastic alone.
-  assert.ok(spatial.includes("cssOuterShadows(PROGRESS_PAINT.edge, read)"), "the edge is read from .cz-progress__fill's own box-shadow");
+  assert.ok(spatial.includes("cssOuterShadows(PROGRESS_PAINT.edge, read)"), "the edge is read from .gz-progress__fill's own box-shadow");
   assert.ok(spatial.includes("glass ? null :"), "under Liquid Glass the fill throws no edge");
 });
 
 test("under Liquid Glass a filled run wears an inner light 1px down from its top edge", () => {
   // What the rule says, read by the kit's own reader: an inset of 1px, white at 60%.
-  const light = glass.declaration(".cz-progress__fill", "box-shadow");
+  const light = glass.declaration(".gz-progress__fill", "box-shadow");
   assert.equal(light, GLASS_RUN_LIGHT);
   // Painted into a box: the pill's shape is clipped first, then the band along its top.
   const { ctx, calls } = recorder();

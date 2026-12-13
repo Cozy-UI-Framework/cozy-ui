@@ -6,7 +6,7 @@ export const doc: ComponentDoc = {
   file: "spatial-game-shell",
   section: "Game kit",
   order: 70,
-  short: "3D Cozy game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
+  short: "3D game shell: the playable stage, a HUD over it, side panels that slide in, and a centred overlay over a dimmed stage.",
   card: {
     what: "The game's frame in depth: a stage with a HUD over it, side panels that slide in from an edge, and an overlay that bounces in.",
     props: "panels, overlay, hud, onLayersChange, onStageFocus, mobileBreakpoint",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}>

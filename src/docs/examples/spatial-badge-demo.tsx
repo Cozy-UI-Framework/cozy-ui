@@ -1,5 +1,5 @@
 import { SpatialBadge } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Where the columns of chips have their centres, in metres. */
 const COLUMNS = [-0.63, -0.21, 0.21, 0.63];
@@ -15,7 +15,7 @@ export default function SpatialBadgeDemo() {
       target={[0, 0.26, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The variants of the chip, as the 2D demo lays them out. */}
       <SpatialBadge label="Reward" position={AT(0, 0)} />
       <SpatialBadge label="New" variant="primary" position={AT(1, 0)} />

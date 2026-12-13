@@ -1,6 +1,6 @@
 // The pieces of the wallet bar's chip that stand apart from the bar's own layout (spatial-currency-bar.tsx): the
-// amount counting to its new value on the frame loop, the delta pill that rises off a chip (.cz-currency__delta,
-// cz-currency-rise), the green "+" of a chip (.cz-currency__add), `At`, which stands what it holds at a box of the
+// amount counting to its new value on the frame loop, the delta pill that rises off a chip (.gz-currency__delta,
+// gz-currency-rise), the green "+" of a chip (.gz-currency__add), `At`, which stands what it holds at a box of the
 // face it is on, and `ChipBody`, the chip's face and everything that stands on it. Every length and word is the rule's,
 // read once in currency-bar-state.ts.
 import * as React from "react";
@@ -30,7 +30,7 @@ import { SpatialIcon } from "./icon";
 import { SpatialImage } from "./image";
 import { SpatialCast } from "./cast";
 import { useSpatialControl } from "./input";
-import { prefersReducedMotion, type CozySpatialMaterial } from "./material";
+import { prefersReducedMotion, type GoozzSpatialMaterial } from "./material";
 import { drawRoundedRect } from "./paint";
 import { SpatialPaint } from "./paint-plane";
 import { SpatialPoseGroup } from "./pose-group";
@@ -38,7 +38,7 @@ import { paintInsetShadows } from "./shadows";
 import { SPATIAL_PLANE_GAP, SpatialSurface, useSpatialFrame, type SpatialBox } from "./surface";
 import { SpatialText, useSpatialMeasure } from "./text";
 import type { SpatialTextStyle } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { useKitAnimation, useSpatialPose } from "./use-motion";
 
 export function useCount(target: number): number {
@@ -70,9 +70,9 @@ export function useCount(target: number): number {
   return shown;
 }
 
-/** A delta pill that rises off a chip and fades (.cz-currency__delta, cz-currency-rise). */
-export function DeltaPill({ delta, compact, size, chipHeight, material }: { delta: CurrencyDelta; compact: boolean; size: CurrencyBarSize; chipHeight: number; material?: CozySpatialMaterial }) {
-  const { tokens, px } = useCozySpatialTheme(material);
+/** A delta pill that rises off a chip and fades (.gz-currency__delta, gz-currency-rise). */
+export function DeltaPill({ delta, compact, size, chipHeight, material }: { delta: CurrencyDelta; compact: boolean; size: CurrencyBarSize; chipHeight: number; material?: GoozzSpatialMaterial }) {
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const r = CURRENCY_RULE;
   const u = CURRENCY_FONT[size] * r.deltaEm;
@@ -83,7 +83,7 @@ export function DeltaPill({ delta, compact, size, chipHeight, material }: { delt
   const height = block.height + 2 * r.deltaPadY + 2 * r.deltaBorder;
   const rise = useSpatialPose(useKitAnimation(CURRENCY_ANIMATION.rise), delta.key);
   return (
-    // .cz-currency__deltas: centred on the chip, its bottom edge on the chip's top.
+    // .gz-currency__deltas: centred on the chip, its bottom edge on the chip's top.
     <group position={[0, (chipHeight / 2 + height / 2) * px(1), 6 * SPATIAL_PLANE_GAP]}>
       <SpatialPoseGroup pose={rise} unit={px(1)}>
         <SpatialSurface
@@ -112,9 +112,9 @@ export function At({ box, lift = 1, children }: { box: SpatialBox; lift?: number
   return frame ? <group position={frame.place(box, lift)}>{children}</group> : null;
 }
 
-/** The green "+" of a chip (.cz-currency__add): a round block on its drop, which sinks when pressed. */
-export function AddButton({ id, label, box, onPress, size, material }: { id: string; label: string; box: SpatialBox; onPress: () => void; size: CurrencyBarSize; material?: CozySpatialMaterial }) {
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+/** The green "+" of a chip (.gz-currency__add): a round block on its drop, which sinks when pressed. */
+export function AddButton({ id, label, box, onPress, size, material }: { id: string; label: string; box: SpatialBox; onPress: () => void; size: CurrencyBarSize; material?: GoozzSpatialMaterial }) {
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const { state, pointerHandlers } = useSpatialControl({ id, label, onPress });
   if (!frame) return null;
@@ -160,13 +160,13 @@ export type ChipProps = {
   layout: ChipLayout;
   /** Where the chip's centre stands in the bar, in metres. */
   at: [number, number, number];
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 };
 
 /** The face and what stands on it, for a chip that is a button or not (its controls are the callers'). */
 export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDelta[]; handlers?: React.ComponentProps<typeof SpatialSurface>["handlers"]; phase?: "rest" | "hovered" | "pressed"; focused?: boolean }) {
   const { barId, id, currency, cap, compact, size, alert, canAdd, onAdd, labels, layout, at, material, shown, deltas, handlers, phase = "rest", focused = false } = props;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const r = CURRENCY_RULE;
   const u = CURRENCY_FONT[size];
   const glass = colors.isGlass && alert === null;
@@ -184,7 +184,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
       if (glass) return;
       const pad = { x: border * k, y: border * k, w: (layout.width - 2 * border) * k, h: (layout.height - 2 * border) * k };
       const shadows = cssInsetShadows(alert === null ? r.wellShadow : r.alertShadow, read);
-      if (!shadows) throw new Error(`Cozy Spatial: "${alert === null ? r.wellShadow : r.alertShadow}" cannot be read as the shadow of a chip`);
+      if (!shadows) throw new Error(`Goozz Spatial: "${alert === null ? r.wellShadow : r.alertShadow}" cannot be read as the shadow of a chip`);
       paintInsetShadows(ctx, shadows, pad, k, Math.max(0, radius - border) * k);
     },
     [glass, alert, border, layout.width, layout.height, radius, read, r.wellShadow, r.alertShadow],
@@ -193,7 +193,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
     (ctx: CanvasRenderingContext2D, k: number) => {
       const words = phase === "pressed" ? r.pressWash : r.hoverWash;
       const fill = cssColorText(words, read);
-      if (!fill) throw new Error(`Cozy Spatial: "${words}" cannot be read as the wash of a chip`);
+      if (!fill) throw new Error(`Goozz Spatial: "${words}" cannot be read as the wash of a chip`);
       drawRoundedRect(ctx, 0, 0, (layout.width - 2 * border) * k, (layout.height - 2 * border) * k, (radius - border) * k);
       ctx.fillStyle = fill;
       ctx.fill();
@@ -202,7 +202,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
   );
 
   const capColours = React.useMemo(() => {
-    const fillWords = cap != null && props.value >= cap ? "var(--cz-success-bright)" : (currency.color ?? "var(--cz-reward)");
+    const fillWords = cap != null && props.value >= cap ? "var(--gz-success-bright)" : (currency.color ?? "var(--gz-reward)");
     const reads = withVars(read, {});
     return { outline: colors.outline, track: colors.surface, fill: cssColorText(fillWords, reads) ?? colors.reward };
   }, [cap, props.value, currency.color, read, colors]);
@@ -219,7 +219,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
   return (
     <group position={at} name={chipId} userData={{ spatialLabel: text }}>
       <SpatialPoseGroup pose={shake} unit={each}>
-        {/* glass.css: box-shadow var(--cz-glass-rim), var(--cz-glass-float): the rim is the surface's own, the float falls behind the capsule. */}
+        {/* glass.css: box-shadow var(--gz-glass-rim), var(--gz-glass-float): the rim is the surface's own, the float falls behind the capsule. */}
         {glass && <SpatialCast size={[layout.width * each, layout.height * each]} radius={radius} shadow={GLASS_FLOAT} />}
         <SpatialSurface
           size={[layout.width * each, layout.height * each]}
@@ -227,7 +227,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
           material={material}
           finish="plain"
           relief={glass ? "flat" : "raised"}
-          // .cz-currency: 0 3px 0 var(--cz-outline) under the well; the drop is the outline, as on every block whose wall it names.
+          // .gz-currency: 0 3px 0 var(--gz-outline) under the well; the drop is the outline, as on every block whose wall it names.
           depth={r.drop}
           wall={colors.outline}
           band={0}
@@ -239,7 +239,7 @@ export function ChipBody(props: ChipProps & { shown: number; deltas: CurrencyDel
           handlers={handlers}
           hitPadding={0}
         >
-          {/* button.cz-currency__main:hover and :active: a wash of the ink over the chip */}
+          {/* button.gz-currency__main:hover and :active: a wash of the ink over the chip */}
           {(phase === "hovered" || phase === "pressed") && handlers && (
             <SpatialPaint size={{ width: layout.width - 2 * border, height: layout.height - 2 * border }} radius={radius - border} paint={wash} unit={each} />
           )}

@@ -20,10 +20,10 @@ export default function Cards() {
   const [done, setDone] = React.useState<string[]>([]);
   return (
     <div className="grid w-full gap-4">
-      <p className="m-0 text-sm text-[var(--cz-text-muted)]" aria-live="polite">Gems: {gems}{done.length ? ` · Finished: ${done.join(", ")}` : ""}</p>
+      <p className="m-0 text-sm text-[var(--gz-text-muted)]" aria-live="polite">Gems: {gems}{done.length ? ` · Finished: ${done.join(", ")}` : ""}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {jobs.map((j) => (
-          <div key={j.id} className="grid gap-3 rounded-[var(--cz-radius-lg)] border-[length:var(--cz-border-thick)] border-[var(--cz-outline)] bg-[var(--cz-surface)] p-3">
+          <div key={j.id} className="grid gap-3 rounded-[var(--gz-radius-lg)] border-[length:var(--gz-border-thick)] border-[var(--gz-outline)] bg-[var(--gz-surface)] p-3">
             <GrowthTimer
               variant="bar"
               label={j.name}

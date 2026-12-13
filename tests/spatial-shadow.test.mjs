@@ -1,4 +1,4 @@
-// The inset shadows of Cozy Spatial (shadows.ts): the kit's --cz-shadow-* tokens are read whole, a shadow is a
+// The inset shadows of Goozz Spatial (shadows.ts): the kit's --gz-shadow-* tokens are read whole, a shadow is a
 // band from the padding edge as a browser draws it, and each piece wears what its 2D rule lists. Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -147,11 +147,11 @@ test("both spellings of a zero are read, a spread is read, and what carries no a
   assert.deepEqual(parseInsetShadows("inset 0 8px 14px -4px rgb(0 0 0 / 0.15)"), [{ x: 0, y: 8, blur: 14, spread: -4, color: "rgb(0 0 0 / 0.15)", alpha: 0.15 }]);
   assert.deepEqual(parseInsetShadows("inset -2px 4px 6px 2px rgba(10, 20, 30, 0.5)"), [{ x: -2, y: 4, blur: 6, spread: 2, color: "rgba(10, 20, 30, 0.5)", alpha: 0.5 }]);
   assert.deepEqual(parseInsetShadows("inset 0 2px 0 #fff"), [{ x: 0, y: 2, blur: 0, spread: 0, color: "#fff", alpha: 1 }]);
-  // .cz-card names a color-mix: there is no alpha to fade, and the card paints it where it paints its own rule.
-  assert.deepEqual(parseInsetShadows("inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 88%, #fff), inset 0 8px 14px -8px rgb(255 255 255 / 0.24)"), [
+  // .gz-card names a color-mix: there is no alpha to fade, and the card paints it where it paints its own rule.
+  assert.deepEqual(parseInsetShadows("inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 88%, #fff), inset 0 8px 14px -8px rgb(255 255 255 / 0.24)"), [
     { x: 0, y: 8, blur: 14, spread: -8, color: "rgb(255 255 255 / 0.24)", alpha: 0.24 },
   ]);
-  assert.deepEqual(parseInsetShadows("0 4px 0 var(--cz-outline)"), [], "an outer shadow is no inset");
+  assert.deepEqual(parseInsetShadows("0 4px 0 var(--gz-outline)"), [], "an outer shadow is no inset");
   assert.deepEqual(parseInsetShadows(null), []);
   assert.deepEqual(parseInsetShadows(undefined), []);
 });
@@ -165,7 +165,7 @@ test("a shadow without blur is a solid band from the edge of the box it is given
 });
 
 test("where a context rounds its rectangles, a shadow without blur is the box's own shape less the same shape moved by the offset: the band, and the crescents at its corners", () => {
-  // The bug this holds: painted as a plain band along the top, the rim light of .cz-button had no crescent down
+  // The bug this holds: painted as a plain band along the top, the rim light of .gz-button had no crescent down
   // the sides of its corners, which in 2D it has (27 levels lighter there than the rest of the row 3px in).
   const { ctx, calls } = blurring();
   paintInsetShadows(ctx, [{ x: 0, y: 2, blur: 0, spread: 0, color: "rgb(255 255 255 / 0.65)", alpha: 0.65 }], { x: 0, y: 0, w: 96, h: 42 }, 1, 9);
@@ -243,7 +243,7 @@ test("where a context blurs what it draws, a blurred shadow is the browser's own
 
 test("an inset shadow is clipped to the box it is given, as a browser clips one to the padding box: nothing of it shows past the edge the offset points away from", () => {
   // The bug this holds: a solid shadow is the box less the same moved by the offset, filled as one path, evenodd.
-  // What the moved box covers outside the first was filled with it — under .cz-iteminfo's "inset 0 4px 0" a
+  // What the moved box covers outside the first was filled with it — under .gz-iteminfo's "inset 0 4px 0" a
   // 4px band along the card's bottom edge, with square corners past its rounded ones, where the rule draws a
   // band along the top alone. A rim written "inset 1px 0 0 …, inset -1px 0 0 …" (the glass rim) came out along
   // both sides from either entry. And a blurred one is a field with the moved box cut out of it: the field
@@ -269,7 +269,7 @@ test("an inset shadow is clipped to the box it is given, as a browser clips one 
   const soft = blurring();
   paintInsetShadows(soft.ctx, [{ x: 0, y: 8, blur: 14, spread: -4, color: "rgb(0 0 0 / 0.15)", alpha: 0.15 }], moved, 2, 10);
   assertClippedTo(soft.calls, soft.calls.filter((call) => call.type === "fill"), moved, 10);
-  // A rim along the left edge alone, as --cz-glass-rim writes one ("inset 1px 0 0"): the moved box reaches 1px
+  // A rim along the left edge alone, as --gz-glass-rim writes one ("inset 1px 0 0"): the moved box reaches 1px
   // past the right edge, and none of it is shown there.
   const rim = blurring();
   paintInsetShadows(rim.ctx, [{ x: 1, y: 0, blur: 0, spread: 0, color: "rgb(255 255 255 / 0.35)", alpha: 0.35 }], box, 1, 13);
@@ -292,11 +292,11 @@ test("an inset shadow is clipped to the box it is given, as a browser clips one 
 /* ------------------------------------------------------------------ what each piece wears */
 
 test("an outer shadow is read apart from the inset ones, and painted as the piece's own shape grown, moved and blurred, behind it", () => {
-  // .cz-input: box-shadow: var(--cz-shadow-well), 0 2px 0 color-mix(in srgb, var(--cz-surface-top) 70%, transparent);
-  assert.match(rule(components, ".cz-input"), /box-shadow: var\(--cz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--cz-surface-top\) 70%, transparent\);/);
+  // .gz-input: box-shadow: var(--gz-shadow-well), 0 2px 0 color-mix(in srgb, var(--gz-surface-top) 70%, transparent);
+  assert.match(rule(components, ".gz-input"), /box-shadow: var\(--gz-shadow-well\), 0 2px 0 color-mix\(in srgb, var\(--gz-surface-top\) 70%, transparent\);/);
   assert.deepEqual(parseOuterShadows("inset 0 3px 0 rgb(0 0 0 / 0.16), 0 2px 0 rgb(255 250 240 / 0.7)"), [{ x: 0, y: 2, blur: 0, spread: 0, color: "rgb(255 250 240 / 0.7)", alpha: 0.7 }]);
-  assert.deepEqual(parseOuterShadows("0 4px 0 var(--cz-outline)"), [], "a colour nothing can fade is not drawn");
-  // .cz-badge: 0 7px 8px -4px var(--cz-contact)
+  assert.deepEqual(parseOuterShadows("0 4px 0 var(--gz-outline)"), [], "a colour nothing can fade is not drawn");
+  // .gz-badge: 0 7px 8px -4px var(--gz-contact)
   assert.deepEqual(parseOuterShadows("0 7px 8px -4px rgb(59 38 24 / 0.38)"), [{ x: 0, y: 7, blur: 8, spread: -4, color: "rgb(59 38 24 / 0.38)", alpha: 0.38 }]);
 
   const hard = blurring();
@@ -327,11 +327,11 @@ test("a button wears the rim and the bevel, pressed the well in their place, and
 
 test("a field and every sunken piece sit in the well; a toggle, a checked checkbox and a toast take the rim alone; the round pieces none", () => {
   assert.deepEqual(plasticRecipe("field", "sunken", "rest"), { dome: false, insets: ["well"] });
-  assert.deepEqual(plasticRecipe("field", "sunken", "disabled"), { dome: false, insets: ["well"] }, ".cz-input:disabled keeps the shadows of .cz-input");
+  assert.deepEqual(plasticRecipe("field", "sunken", "disabled"), { dome: false, insets: ["well"] }, ".gz-input:disabled keeps the shadows of .gz-input");
   assert.deepEqual(plasticRecipe("plain", "sunken", "rest"), { dome: false, insets: ["well"] });
-  assert.deepEqual(plasticRecipe("well", "raised", "rest"), { dome: true, insets: ["well"] }, ".cz-toggle[data-state=\"on\"]");
+  assert.deepEqual(plasticRecipe("well", "raised", "rest"), { dome: true, insets: ["well"] }, ".gz-toggle[data-state=\"on\"]");
   assert.deepEqual(plasticRecipe("plastic", "raised", "rest"), { dome: true, insets: ["rim"] });
-  assert.deepEqual(plasticRecipe("plastic", "raised", "disabled"), { dome: true, insets: ["rim"] }, ".cz-toggle:disabled keeps its face and takes opacity");
+  assert.deepEqual(plasticRecipe("plastic", "raised", "disabled"), { dome: true, insets: ["rim"] }, ".gz-toggle:disabled keeps its face and takes opacity");
   assert.deepEqual(plasticRecipe("toast", "raised", "rest"), { dome: true, insets: ["rim"] });
   assert.deepEqual(plasticRecipe("jewel", "raised", "rest"), { dome: false, insets: [] }, "the thumbs and the radio dot paint their radial gradient");
   assert.deepEqual(plasticRecipe("card", "raised", "rest"), { dome: false, insets: [] }, "a card carries the three shadows of its own rule");
@@ -342,25 +342,25 @@ test("a field and every sunken piece sit in the well; a toggle, a checked checkb
 test("what the recipe gives is what the 2D rules list, piece by piece", () => {
   const listed = (selector) => {
     const shadow = rule(components, selector).match(/box-shadow:([^;]*);/)?.[1] ?? "";
-    return [...shadow.matchAll(/var\(--cz-shadow-(well|rim|bevel)\)|\binset [^,]+/g)].map((m) => m[1] ?? "own");
+    return [...shadow.matchAll(/var\(--gz-shadow-(well|rim|bevel)\)|\binset [^,]+/g)].map((m) => m[1] ?? "own");
   };
-  assert.deepEqual(listed(".cz-button"), ["rim", "bevel"]);
-  assert.deepEqual(listed('.cz-button[data-force="active"]'), ["well"]);
-  assert.ok(!/\binset/.test(rule(components, '.cz-button:disabled:not([data-loading="true"]):not([data-pending="true"])')), ".cz-button:disabled has no inset shadow");
-  assert.deepEqual(listed(".cz-input"), ["well"]);
-  assert.deepEqual(listed(".cz-switch"), ["well"]);
-  assert.deepEqual(listed(".cz-slider__track"), ["well"]);
-  assert.deepEqual(listed(".cz-radio"), ["well"]);
-  assert.deepEqual(listed(".cz-toggle"), ["rim"]);
-  assert.deepEqual(listed('.cz-toggle[data-state="on"]'), ["well"]);
-  assert.deepEqual(listed('.cz-checkbox[data-state="checked"]'), ["rim", "own"]);
-  assert.deepEqual(listed(".cz-toast"), ["rim", "own"]);
+  assert.deepEqual(listed(".gz-button"), ["rim", "bevel"]);
+  assert.deepEqual(listed('.gz-button[data-force="active"]'), ["well"]);
+  assert.ok(!/\binset/.test(rule(components, '.gz-button:disabled:not([data-loading="true"]):not([data-pending="true"])')), ".gz-button:disabled has no inset shadow");
+  assert.deepEqual(listed(".gz-input"), ["well"]);
+  assert.deepEqual(listed(".gz-switch"), ["well"]);
+  assert.deepEqual(listed(".gz-slider__track"), ["well"]);
+  assert.deepEqual(listed(".gz-radio"), ["well"]);
+  assert.deepEqual(listed(".gz-toggle"), ["rim"]);
+  assert.deepEqual(listed('.gz-toggle[data-state="on"]'), ["well"]);
+  assert.deepEqual(listed('.gz-checkbox[data-state="checked"]'), ["rim", "own"]);
+  assert.deepEqual(listed(".gz-toast"), ["rim", "own"]);
 });
 
 test("a piece sunk into Liquid Glass wears the shade of glass.css in place of the well: 12% on a switch, a track and a progress, 10% on the trays, 8% on a field", () => {
-  declares(glass, ".cz-switch, .cz-slider__track, .cz-progress", "inset 0 2px 6px rgb(0 0 0 / 0.12);");
-  declares(glass, ".cz-tabs__list, .cz-toggle-group", "inset 0 2px 6px rgb(0 0 0 / 0.1);");
-  declares(glass, ".cz-input:where(:not(:disabled)), .cz-menu__search, .cz-dt__facet", "inset 0 2px 6px rgb(0 0 0 / 0.08);");
+  declares(glass, ".gz-switch, .gz-slider__track, .gz-progress", "inset 0 2px 6px rgb(0 0 0 / 0.12);");
+  declares(glass, ".gz-tabs__list, .gz-toggle-group", "inset 0 2px 6px rgb(0 0 0 / 0.1);");
+  declares(glass, ".gz-input:where(:not(:disabled)), .gz-menu__search, .gz-dt__facet", "inset 0 2px 6px rgb(0 0 0 / 0.08);");
   assert.deepEqual([GLASS_INSET.y, GLASS_INSET.blur, GLASS_INSET.track, GLASS_INSET.tray, GLASS_INSET.field], [2, 6, 0.12, 0.1, 0.08]);
   assert.deepEqual(parseInsetShadows(glassInset(GLASS_INSET.track)).map(({ y, blur, spread, alpha }) => [y, blur, spread, alpha]), [[2, 6, 0, 0.12]]);
   for (const [file, piece] of [
@@ -396,7 +396,7 @@ test("a surface paints its inset shadows from the padding edge with the face's c
   const lip = surface.indexOf("ctx.fillRect(padding.x, padding.y + padding.h - depth, padding.w, depth);");
   assert.ok(lip > painted, "the lip is an inset shadow of its own: inside the border, after the tokens");
   assert.match(surface, /const padding = paddingBox\(face, anatomy\.border\);/);
-  assert.match(surface, /const x = padding\.x \+ glint\.left \* k;/, ".cz-button::before is placed from the padding edge");
+  assert.match(surface, /const x = padding\.x \+ glint\.left \* k;/, ".gz-button::before is placed from the padding edge");
   assert.match(surface, /const y = padding\.y \+ glint\.top \* k;/);
 });
 
@@ -404,7 +404,7 @@ test("a gradient token is handed to a canvas the way CSS interpolates it, in pre
   // The stops as [where, colour], with the stops it came with in their own spelling.
   const stops = (token) =>
     premultipliedStops(parseLinearGradient(token).stops).map(({ at, color }) => [Math.round(at * 1e6) / 1e6, color]);
-  // --cz-shadow-plastic: the whites are left alone (a colour that only thins reads the same either way); the run into black is cut where its chords' readings come within half a level.
+  // --gz-shadow-plastic: the whites are left alone (a colour that only thins reads the same either way); the run into black is cut where its chords' readings come within half a level.
   assert.deepEqual(stops(tokens.shadow.plastic), [
     [0, "rgb(255 255 255 / 0.4)"],
     [0.32, "rgb(255 255 255 / 0.12)"],
@@ -414,7 +414,7 @@ test("a gradient token is handed to a canvas the way CSS interpolates it, in pre
     [0.78, "rgba(39, 39, 39, 0.065)"],
     [1, "rgb(0 0 0 / 0.11)"],
   ]);
-  // --cz-shadow-specular: the glint's tail is a white that thins, never the grey a canvas would read into transparent.
+  // --gz-shadow-specular: the glint's tail is a white that thins, never the grey a canvas would read into transparent.
   assert.deepEqual(stops(tokens.shadow.specular), [
     [0, "rgb(255 255 255 / 0.72)"],
     [0.72, "rgb(255 255 255 / 0.36)"],
@@ -455,7 +455,7 @@ test("a gradient token is handed to a canvas the way CSS interpolates it, in pre
   // Every gradient a face takes from a rule goes through it: the straight ones and the round ones.
   assert.ok(paint.includes("for (const stop of premultipliedStops(stops)) gradient.addColorStop(clamp01(stop.at), stop.color);"));
   assert.ok(paint.includes("for (const stop of premultipliedStops(jewel.stops)) gradient.addColorStop(clamp01(stop.at), adjust(stop.color));"));
-  // The rounds of a repeating gradient too (.cz-progress__fill's stripes).
+  // The rounds of a repeating gradient too (.gz-progress__fill's stripes).
   assert.ok(paint.includes("for (const stop of premultipliedStops(rounds)) gradient.addColorStop(clamp01(stop.at), stop.color);"));
   // The rest are of one colour each (a glow, a jewel's catchlight, a mask): nothing to interpolate but the alpha.
   // The pending ring's mask is four of them: its texture is made in texture.ts, apart from the painters.
@@ -495,7 +495,7 @@ test("every piece hands paintInsetShadows and paintBackground their box in canva
   // light along a kth of the top edge, at the left), and corners a kth as round as the piece's in twelve more
   // (the crescents of a band, the corners of a well). To paintBackground: the item card's head and body, whose
   // backgrounds were painted into a kth of the panel at its corner, so that the head showed its drop and the
-  // body the card's own colour, where the rule gives both a face of --cz-surface.
+  // body the card's own colour, where the rule gives both a face of --gz-surface.
   const files = readdirSync(new URL("../src/spatial", import.meta.url), { recursive: true }).filter((path) => /\.tsx?$/.test(path));
   const sites = [];
   for (const path of files) {

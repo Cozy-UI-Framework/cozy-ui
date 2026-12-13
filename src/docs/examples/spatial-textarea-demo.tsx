@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialTextarea, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Size of the field, in metres: 384px wide (max-w-sm), and 192px tall: four lines of the kit's 96px least. */
 const SIZE = { width: 1.44, height: 0.72 };
@@ -38,7 +38,7 @@ export default function SpatialTextareaDemo() {
       target={[0, 0.19, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <FieldRows notes={notes} invalid={invalid} disabled={disabled} onNotes={setNotes} />
     </SpatialDemoFrame>
   );

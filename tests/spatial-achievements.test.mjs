@@ -1,5 +1,5 @@
 // The kit's achievements (achievements-state.ts) held against the 2D component (src/components/ui/achievements.tsx) and the
-// rules it names (.cz-ach* in components.css and glass.css). Run: pnpm test
+// rules it names (.gz-ach* in components.css and glass.css). Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,8 +13,8 @@ const board = source("../src/components/ui/achievements.tsx");
 const component = source("../src/spatial/components/spatial-achievements.tsx");
 
 test("the rules the badges name are in the stylesheet", () => {
-  plastic.declares(".cz-ach__badge", "min-height: 128px", "padding: 12px 8px 10px", "border-radius: var(--cz-radius-lg)");
-  plastic.declares(".cz-ach__prog", "height: 7px", "width: 78%", "border-radius: 99px");
+  plastic.declares(".gz-ach__badge", "min-height: 128px", "padding: 12px 8px 10px", "border-radius: var(--gz-radius-lg)");
+  plastic.declares(".gz-ach__prog", "height: 7px", "width: 78%", "border-radius: 99px");
 });
 
 test("the 2D file's lines this file copies", () => {

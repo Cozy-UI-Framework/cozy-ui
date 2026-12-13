@@ -1,4 +1,4 @@
-// The arithmetic of the kit's crafting workbench (.cz-craft in components.css, drawn in 2D by
+// The arithmetic of the kit's crafting workbench (.gz-craft in components.css, drawn in 2D by
 // src/components/ui/crafting.tsx): the lengths its rules write, the declarations its tabs, recipes, bench, ingredient
 // slots and queue are drawn with (held to the stylesheet by tests/spatial-crafting.test.mjs), the 2D helpers that decide
 // what a recipe can make, which tab and recipe a key reaches, what a queued job shows, and the labels. Dependency-free:
@@ -36,79 +36,79 @@ export const CRAFTING_LABELS: CraftingLabels = {
 };
 
 /**
- * The numbers .cz-craft writes, in design px (a rem is 16px). The 2D workbench is as wide as its container; here the
+ * The numbers .gz-craft writes, in design px (a rem is 16px). The 2D workbench is as wide as its container; here the
  * board is CRAFT.width wide, and the two columns of the book and the bench are the grid's 5fr and 6fr below it.
  */
 export const CRAFT = {
   /** The board's width in design px: over the container breakpoint, so the book and the bench stand side by side. */
   width: 560,
-  /** @container cz-craft (max-width: 519px): one column under it. */
+  /** @container gz-craft (max-width: 519px): one column under it. */
   columnsBelow: 520,
-  /** .cz-craft { gap: var(--cz-space-4) }, .cz-craft__main { gap: var(--cz-space-4); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) } */
+  /** .gz-craft { gap: var(--gz-space-4) }, .gz-craft__main { gap: var(--gz-space-4); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) } */
   gap: 16,
   bookFr: 5,
   benchFr: 6,
-  /** .cz-craft__book { gap: var(--cz-space-2) } */
+  /** .gz-craft__book { gap: var(--gz-space-2) } */
   bookGap: 8,
-  /** .cz-craft__search { min-height: 44px } */
+  /** .gz-craft__search { min-height: 44px } */
   search: 44,
-  /** .cz-craft__tabs { gap: 4px; padding: 4px } */
+  /** .gz-craft__tabs { gap: 4px; padding: 4px } */
   tabsGap: 4,
   tabsPad: 4,
-  /** .cz-craft__tab { min-height: 36px; padding: 0 var(--cz-space-3); font-size: var(--cz-font-size-sm) } */
+  /** .gz-craft__tab { min-height: 36px; padding: 0 var(--gz-space-3); font-size: var(--gz-font-size-sm) } */
   tabHeight: 36,
   tabPadX: 12,
-  /** .cz-craft__list { gap: 8px; max-height: 440px; padding: 4px 4px 6px } */
+  /** .gz-craft__list { gap: 8px; max-height: 440px; padding: 4px 4px 6px } */
   listGap: 8,
   listMaxHeight: 440,
   listPadX: 4,
   listPadTop: 4,
   listPadBottom: 6,
-  /** .cz-craft__recipe { min-height: 56px; padding: 6px var(--cz-space-3) 6px 6px; gap: var(--cz-space-3); border 3px } */
+  /** .gz-craft__recipe { min-height: 56px; padding: 6px var(--gz-space-3) 6px 6px; gap: var(--gz-space-3); border 3px } */
   recipeMin: 56,
   recipePadY: 6,
   recipePadLeft: 6,
   recipePadRight: 12,
   recipeGap: 12,
-  /** .cz-craft__recipe-icon, .cz-craft__job-icon { width: 44px; height: 44px; padding: 4px } */
+  /** .gz-craft__recipe-icon, .gz-craft__job-icon { width: 44px; height: 44px; padding: 4px } */
   recipeIcon: 44,
   iconPad: 4,
-  /** .cz-craft__ready { padding: 1px 8px; font-size: 12px } */
+  /** .gz-craft__ready { padding: 1px 8px; font-size: 12px } */
   readyFont: 12,
-  /** .cz-craft__bench { gap: var(--cz-space-4); padding: var(--cz-space-4); border: var(--cz-border-thick) solid } */
+  /** .gz-craft__bench { gap: var(--gz-space-4); padding: var(--gz-space-4); border: var(--gz-border-thick) solid } */
   benchGap: 16,
   benchPad: 16,
   benchBorder: 3,
-  /** .cz-craft__title-icon { width: 52px; height: 52px }, .cz-craft__name { font-size: var(--cz-font-size-lg); line-height: 1.2 } */
+  /** .gz-craft__title-icon { width: 52px; height: 52px }, .gz-craft__name { font-size: var(--gz-font-size-lg); line-height: 1.2 } */
   titleIcon: 52,
   nameSize: 20,
   nameLineHeight: 1.2,
-  /** .cz-craft__ings { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px } */
+  /** .gz-craft__ings { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 8px } */
   ingsMin: 150,
   ingsGap: 8,
   /** The ingredient and output slot: ItemSlot at 52px, as the 2D one gives it. */
   slot: 52,
-  /** .cz-craft__heading { font-size: var(--cz-font-size-xs); letter-spacing: 0.04em } */
+  /** .gz-craft__heading { font-size: var(--gz-font-size-xs); letter-spacing: 0.04em } */
   headingSize: 12,
-  /** .cz-craft__stepper .cz-button { min-width: 44px; min-height: 44px }, .cz-craft__go { min-width: 140px; min-height: 44px } */
+  /** .gz-craft__stepper .gz-button { min-width: 44px; min-height: 44px }, .gz-craft__go { min-width: 140px; min-height: 44px } */
   stepper: 44,
   goMinWidth: 140,
   goHeight: 44,
-  /** .cz-craft__qty { min-width: 2.2ch; font-size: var(--cz-font-size-lg) } */
+  /** .gz-craft__qty { min-width: 2.2ch; font-size: var(--gz-font-size-lg) } */
   qtyMinCh: 2.2,
-  /** .cz-craft__queue { gap: var(--cz-space-2) }, .cz-craft__jobs { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 8px } */
+  /** .gz-craft__queue { gap: var(--gz-space-2) }, .gz-craft__jobs { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 8px } */
   queueGap: 8,
   jobsMin: 280,
   jobsGap: 8,
-  /** .cz-craft__job { gap: var(--cz-space-3); padding: 6px var(--cz-space-3) 6px 6px } */
+  /** .gz-craft__job { gap: var(--gz-space-3); padding: 6px var(--gz-space-3) 6px 6px } */
   jobGap: 12,
   jobPadY: 6,
   jobPadLeft: 6,
   jobPadRight: 12,
-  /** .cz-craft__job-bar { height: 12px }, .cz-craft__job-btn { min-height: 40px } */
+  /** .gz-craft__job-bar { height: 12px }, .gz-craft__job-btn { min-height: 40px } */
   jobBar: 12,
   jobBtn: 40,
-  /** .cz-craft__job-body { gap: 6px } */
+  /** .gz-craft__job-body { gap: 6px } */
   jobBodyGap: 6,
 } as const;
 
@@ -117,49 +117,49 @@ export const CRAFT = {
  * stands in a list of selectors is held on its own.
  */
 export const CRAFT_RULE = {
-  root: ["display: grid", "gap: var(--cz-space-4)", "color: var(--cz-text)"],
-  main: ["display: grid", "grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)", "gap: var(--cz-space-4)", "align-items: start"],
-  book: ["display: grid", "gap: var(--cz-space-2)", "min-width: 0"],
+  root: ["display: grid", "gap: var(--gz-space-4)", "color: var(--gz-text)"],
+  main: ["display: grid", "grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)", "gap: var(--gz-space-4)", "align-items: start"],
+  book: ["display: grid", "gap: var(--gz-space-2)", "min-width: 0"],
   search: ["min-height: 44px"],
-  tabs: ["display: flex", "gap: 4px", "padding: 4px", "border-radius: var(--cz-radius-md)", "background: var(--cz-surface-sunken)", "box-shadow: var(--cz-shadow-well)"],
-  tab: ["min-height: 36px", "padding: 0 var(--cz-space-3)", "border-radius: var(--cz-radius-sm)", "color: var(--cz-text-muted)", "font-size: var(--cz-font-size-sm)"],
-  tabSelected: ["border-color: var(--cz-outline)", "color: var(--cz-text)", "box-shadow: 0 2px 0 var(--cz-outline)"],
+  tabs: ["display: flex", "gap: 4px", "padding: 4px", "border-radius: var(--gz-radius-md)", "background: var(--gz-surface-sunken)", "box-shadow: var(--gz-shadow-well)"],
+  tab: ["min-height: 36px", "padding: 0 var(--gz-space-3)", "border-radius: var(--gz-radius-sm)", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)"],
+  tabSelected: ["border-color: var(--gz-outline)", "color: var(--gz-text)", "box-shadow: 0 2px 0 var(--gz-outline)"],
   list: ["display: grid", "gap: 8px", "max-height: 440px", "padding: 4px 4px 6px"],
   recipe: [
     "min-height: 56px",
-    "padding: 6px var(--cz-space-3) 6px 6px",
-    "gap: var(--cz-space-3)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 3px 0 var(--cz-outline)",
+    "padding: 6px var(--gz-space-3) 6px 6px",
+    "gap: var(--gz-space-3)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 3px 0 var(--gz-outline)",
   ],
-  recipeLocked: ["background: var(--cz-surface-sunken)", "box-shadow: none"],
-  recipeIcon: ["width: 44px", "height: 44px", "padding: 4px", "border-radius: var(--cz-radius-md)", "box-shadow: var(--cz-shadow-well)"],
-  ready: ["padding: 1px 8px", "border-radius: var(--cz-radius-full)", "font-size: 12px"],
+  recipeLocked: ["background: var(--gz-surface-sunken)", "box-shadow: none"],
+  recipeIcon: ["width: 44px", "height: 44px", "padding: 4px", "border-radius: var(--gz-radius-md)", "box-shadow: var(--gz-shadow-well)"],
+  ready: ["padding: 1px 8px", "border-radius: var(--gz-radius-full)", "font-size: 12px"],
   bench: [
-    "gap: var(--cz-space-4)",
-    "padding: var(--cz-space-4)",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--cz-outline)",
+    "gap: var(--gz-space-4)",
+    "padding: var(--gz-space-4)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--gz-outline)",
   ],
   titleIcon: ["width: 52px", "height: 52px"],
-  name: ["font-size: var(--cz-font-size-lg)", "line-height: 1.2"],
-  section: ["display: grid", "gap: var(--cz-space-2)"],
-  heading: ["font-size: var(--cz-font-size-xs)", "letter-spacing: 0.04em", "text-transform: uppercase"],
+  name: ["font-size: var(--gz-font-size-lg)", "line-height: 1.2"],
+  section: ["display: grid", "gap: var(--gz-space-2)"],
+  heading: ["font-size: var(--gz-font-size-xs)", "letter-spacing: 0.04em", "text-transform: uppercase"],
   ings: ["grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr))", "gap: 8px"],
   stepperButton: ["min-width: 44px", "min-height: 44px"],
-  qty: ["min-width: 2.2ch", "font-size: var(--cz-font-size-lg)"],
+  qty: ["min-width: 2.2ch", "font-size: var(--gz-font-size-lg)"],
   go: ["flex: 1", "min-width: 140px", "min-height: 44px"],
-  hint: ["font-size: var(--cz-font-size-sm)"],
-  queue: ["display: grid", "gap: var(--cz-space-2)"],
+  hint: ["font-size: var(--gz-font-size-sm)"],
+  queue: ["display: grid", "gap: var(--gz-space-2)"],
   jobs: ["grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr))", "gap: 8px"],
-  job: ["gap: var(--cz-space-3)", "padding: 6px var(--cz-space-3) 6px 6px", "border: var(--cz-border-thin) solid var(--cz-outline)", "border-radius: var(--cz-radius-lg)"],
+  job: ["gap: var(--gz-space-3)", "padding: 6px var(--gz-space-3) 6px 6px", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: var(--gz-radius-lg)"],
   jobBody: ["gap: 6px"],
-  jobBar: ["height: 12px", "border-radius: var(--cz-radius-full)"],
-  jobFill: ["background: var(--cz-info)", "transition: width 500ms linear"],
-  jobFillDone: ["background: var(--cz-success)"],
-  jobTime: ["font-size: var(--cz-font-size-xs)"],
+  jobBar: ["height: 12px", "border-radius: var(--gz-radius-full)"],
+  jobFill: ["background: var(--gz-info)", "transition: width 500ms linear"],
+  jobFillDone: ["background: var(--gz-success)"],
+  jobTime: ["font-size: var(--gz-font-size-xs)"],
   jobBtn: ["min-height: 40px"],
 } as const;
 

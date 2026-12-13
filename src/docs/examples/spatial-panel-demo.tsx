@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialButton, SpatialPanel, useCozySpatialColors, type SpatialPanelMetric } from "@/spatial";
+import { SpatialButton, SpatialPanel, useGoozzSpatialColors, type SpatialPanelMetric } from "@/spatial";
 import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function PanelScene({
@@ -21,7 +21,7 @@ function PanelScene({
   onClose: () => void;
   onMarket: () => void;
 }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />

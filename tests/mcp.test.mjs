@@ -1,6 +1,6 @@
-// Checks for packages/cozy-ui-mcp/data.json and the stdio MCP server.
+// Checks for packages/goozz-ui-mcp/data.json and the stdio MCP server.
 // Static data.json checks always run (no node_modules needed); stdio protocol tests run when
-// packages/cozy-ui-mcp/node_modules is installed.
+// packages/goozz-ui-mcp/node_modules is installed.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const mcpDir = join(root, "packages/cozy-ui-mcp");
+const mcpDir = join(root, "packages/goozz-ui-mcp");
 const data = JSON.parse(readFileSync(join(mcpDir, "data.json"), "utf8"));
 const mcpPkg = JSON.parse(readFileSync(join(mcpDir, "package.json"), "utf8"));
 const serverMeta = JSON.parse(readFileSync(join(mcpDir, "server.json"), "utf8"));
@@ -29,14 +29,14 @@ test("MCP data.json exports are valid identifiers and not truncated", () => {
     for (const ty of c.types ?? []) {
       assert.match(ty, IDENT, `${c.slug} has invalid type identifier: "${ty}"`);
     }
-    const npmLine = c.markdown.match(/npm: `import \{ ([^}]+) \} from "@0xtrou\/cozy-ui(?:\/spatial)?"`/);
+    const npmLine = c.markdown.match(/npm: `import \{ ([^}]+) \} from "@0xtrou\/goozz-ui(?:\/spatial)?"`/);
     assert.ok(npmLine, `${c.slug} markdown missing npm import line`);
     if (c.slug.startsWith("spatial-")) {
-      assert.ok(c.markdown.includes('from "@0xtrou/cozy-ui/spatial"'), `${c.slug} must import from @0xtrou/cozy-ui/spatial`);
+      assert.ok(c.markdown.includes('from "@0xtrou/goozz-ui/spatial"'), `${c.slug} must import from @0xtrou/goozz-ui/spatial`);
       assert.equal(c.subpath, "/spatial", `${c.slug} missing subpath=/spatial`);
     }
     assert.ok(!npmLine[1].includes(" as "), `${c.slug} markdown contains aliased import: ${npmLine[1]}`);
-    assert.ok(c.markdown.includes("@0xtrou/cozy-ui/fonts.css"), `${c.slug} markdown missing fonts.css`);
+    assert.ok(c.markdown.includes("@0xtrou/goozz-ui/fonts.css"), `${c.slug} markdown missing fonts.css`);
   }
 
   for (const [slug, sym] of [
@@ -70,12 +70,12 @@ test("MCP data.json matches registry.json and has no stale URLs", () => {
   }
   for (const item of registry.items) {
     for (const dep of item.registryDependencies ?? []) {
-      assert.ok(!dep.startsWith("@cozy/"), `${item.name} uses legacy ${dep} instead of Cozy-UI-Framework/cozy-ui/... GitHub Registry address`);
-      if (dep.includes("/")) assert.ok(dep.startsWith("Cozy-UI-Framework/cozy-ui/"), `${item.name} uses a non-canonical registry address ${dep}`);
+      assert.ok(!dep.startsWith("@goozz/"), `${item.name} uses legacy ${dep} instead of goozz-ui/goozz-ui/... GitHub Registry address`);
+      if (dep.includes("/")) assert.ok(dep.startsWith("goozz-ui/goozz-ui/"), `${item.name} uses a non-canonical registry address ${dep}`);
     }
   }
   const raw = JSON.stringify(data);
-  assert.doesNotMatch(raw, /cozy-ui\.solo\.engineer|frameworks\.solo\.engineer|localhost:5173/i);
+  assert.doesNotMatch(raw, /goozz-ui\.solo\.engineer|frameworks\.solo\.engineer|localhost:5173/i);
   assert.equal(serverMeta.version, mcpPkg.version, "server.json version must match package.json");
   assert.equal(serverMeta.packages[0].version, mcpPkg.version, "server.json package version must match package.json");
 });
@@ -114,7 +114,7 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
       capabilities: {},
       clientInfo: { name: "mcp-test", version: "1.0.0" },
     });
-    assert.equal(init.result.serverInfo.name, "cozy-ui");
+    assert.equal(init.result.serverInfo.name, "goozz-ui");
     assert.equal(init.result.serverInfo.version, mcpPkg.version);
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized", params: {} }) + "\n");
 
@@ -129,9 +129,9 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
 
     const resources = (await rpc("resources/list")).result.resources;
     assert.equal(resources.length, 4 + data.guides.length + data.components.length);
-    const tokensRes = await rpc("resources/read", { uri: "cozy-ui://tokens.json" });
+    const tokensRes = await rpc("resources/read", { uri: "goozz-ui://tokens.json" });
     assert.ok(JSON.parse(tokensRes.result.contents[0].text).palettes.village);
-    const missingRes = await rpc("resources/read", { uri: "cozy-ui://components/nope.md" });
+    const missingRes = await rpc("resources/read", { uri: "goozz-ui://components/nope.md" });
     assert.equal(missingRes.error?.code, -32602);
 
     // Component lookup: slug, title, file, PascalCase, underscore, exported symbols
@@ -147,14 +147,14 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
       ["QuestTracker", "# Quest Log"],
       ["CardHand", "# Item Card"],
       ["DialogTrigger", "# Dialog"],
-      ["@cozy/plot-grid", "# Plot Grid"],
-      ["Cozy-UI-Framework/cozy-ui/plot-grid", "# Plot Grid"],
-      ["Cozy-UI-Framework/cozy-ui/plot-grid#v0.7.2", "# Plot Grid"],
-      ["0xtrou/cozy-ui/plot-grid", "# Plot Grid"],
-      ["cozy-ui://components/plot-grid.md", "# Plot Grid"],
+      ["@goozz/plot-grid", "# Plot Grid"],
+      ["goozz-ui/goozz-ui/plot-grid", "# Plot Grid"],
+      ["goozz-ui/goozz-ui/plot-grid#v0.7.2", "# Plot Grid"],
+      ["0xtrou/goozz-ui/plot-grid", "# Plot Grid"],
+      ["goozz-ui://components/plot-grid.md", "# Plot Grid"],
       ["SpatialButton", "# Spatial Button"],
       ["spatial-gauge", "# Spatial Gauge"],
-      ["Cozy-UI-Framework/cozy-ui/spatial-panel", "# Spatial Panel"],
+      ["goozz-ui/goozz-ui/spatial-panel", "# Spatial Panel"],
     ]) {
       const r = await rpc("tools/call", { name: "get_component", arguments: { name: input } });
       assert.notEqual(r.result.isError, true, `get_component(${input}) errored`);
@@ -165,14 +165,14 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
 
     // Guide lookup: slug, title, PascalCase, aliases, error
     for (const [input, heading] of [
-      ["game-ui", "# Cozy Game Kit"],
-      ["GameUi", "# Cozy Game Kit"],
-      ["game_ui", "# Cozy Game Kit"],
-      ["Game Kit", "# Cozy Game Kit"],
+      ["game-ui", "# Goozz Game Kit"],
+      ["GameUi", "# Goozz Game Kit"],
+      ["game_ui", "# Goozz Game Kit"],
+      ["Game Kit", "# Goozz Game Kit"],
       ["install", "# Installation"],
       ["intro", "# Introduction"],
       ["liquid-glass", "# Materials"],
-      ["cozy-ui://guides/materials.md", "# Materials"],
+      ["goozz-ui://guides/materials.md", "# Materials"],
     ]) {
       const r = await rpc("tools/call", { name: "get_guide", arguments: { name: input } });
       assert.notEqual(r.result.isError, true, `get_guide(${input}) errored`);
@@ -182,20 +182,20 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
     assert.equal(badGuide.result.isError, true);
 
     // Search: no duplicate install/palettes hits
-    for (const query of ["--cz-accent", "cz-button", "dark palette", "farming game plots"]) {
+    for (const query of ["--gz-accent", "gz-button", "dark palette", "farming game plots"]) {
       const r = await rpc("tools/call", { name: "search_docs", arguments: { query, limit: 5 } });
       const text = r.result.content[0].text;
-      const uris = [...text.matchAll(/^cozy-ui:\/\/\S+/gm)].map((m) => m[0]);
+      const uris = [...text.matchAll(/^goozz-ui:\/\/\S+/gm)].map((m) => m[0]);
       assert.ok(uris.length > 0, `no search hits for ${query}`);
       assert.equal(new Set(uris).size, uris.length, `duplicate URIs in search(${query}): ${uris.join(", ")}`);
-      assert.ok(!uris.includes("cozy-ui://palettes.md"), `duplicate palettes.md in search(${query})`);
-      assert.ok(!uris.includes("cozy-ui://install.md"), `duplicate install.md in search(${query})`);
+      assert.ok(!uris.includes("goozz-ui://palettes.md"), `duplicate palettes.md in search(${query})`);
+      assert.ok(!uris.includes("goozz-ui://install.md"), `duplicate install.md in search(${query})`);
     }
 
     // Install command: complete exports, valid identifiers, fonts.css, dedupe, error
     const shopNpm = (await rpc("tools/call", { name: "get_install_command", arguments: { components: ["shop", "dialog", "toast"], method: "npm" } })).result.content[0].text;
-    assert.ok(shopNpm.includes('import "@0xtrou/cozy-ui/fonts.css";'));
-    assert.ok(shopNpm.includes('import "@0xtrou/cozy-ui/styles.css";'));
+    assert.ok(shopNpm.includes('import "@0xtrou/goozz-ui/fonts.css";'));
+    assert.ok(shopNpm.includes('import "@0xtrou/goozz-ui/styles.css";'));
     assert.ok(shopNpm.includes("DEFAULT_SHOP_LABELS"));
     assert.ok(!shopNpm.includes("DEFAULT_LABELS as"));
     assert.ok(shopNpm.includes("DialogTrigger"));
@@ -208,15 +208,15 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
     assert.equal(new Set(importList).size, importList.length, `duplicate npm imports: ${importList.join(", ")}`);
 
     const dedupeShadcn = (await rpc("tools/call", { name: "get_install_command", arguments: { components: ["Button", "button", "Toaster", "sonner"], method: "shadcn" } })).result.content[0].text;
-    assert.equal(dedupeShadcn.match(/Cozy-UI-Framework\/cozy-ui\/button/g).length, 1);
-    assert.equal(dedupeShadcn.match(/Cozy-UI-Framework\/cozy-ui\/sonner/g).length, 1);
-    assert.ok(dedupeShadcn.includes("Cozy-UI-Framework/cozy-ui/cozy-theme"), "shadcn install starts from cozy-theme");
+    assert.equal(dedupeShadcn.match(/goozz-ui\/goozz-ui\/button/g).length, 1);
+    assert.equal(dedupeShadcn.match(/goozz-ui\/goozz-ui\/sonner/g).length, 1);
+    assert.ok(dedupeShadcn.includes("goozz-ui/goozz-ui/goozz-theme"), "shadcn install starts from goozz-theme");
     assert.ok(!dedupeShadcn.includes('"registries"'), "shadcn install needs no components.json registries entry");
 
     const spatialNpm = (await rpc("tools/call", { name: "get_install_command", arguments: { components: ["SpatialButton", "button"], method: "npm" } })).result.content[0].text;
     assert.ok(spatialNpm.includes("three @react-three/fiber @react-three/xr"), "spatial npm install includes 3D/XR peers");
-    assert.ok(spatialNpm.includes('import { Button } from "@0xtrou/cozy-ui";'));
-    assert.ok(spatialNpm.includes('import { SpatialButton } from "@0xtrou/cozy-ui/spatial";'));
+    assert.ok(spatialNpm.includes('import { Button } from "@0xtrou/goozz-ui";'));
+    assert.ok(spatialNpm.includes('import { SpatialButton } from "@0xtrou/goozz-ui/spatial";'));
 
     const badInstall = await rpc("tools/call", { name: "get_install_command", arguments: { components: ["nope"] } });
     assert.equal(badInstall.result.isError, true);

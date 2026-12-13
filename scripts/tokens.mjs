@@ -1,5 +1,5 @@
 // Pure token generators, shared by scripts/build-tokens.mjs and tests/spatial-tokens.test.mjs (drift gate).
-// tokens.json is the single source of truth: the CSS and the Cozy Spatial defaults below are both derived from it.
+// tokens.json is the single source of truth: the CSS and the Goozz Spatial defaults below are both derived from it.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +10,7 @@ export const loadTokens = () => JSON.parse(readFileSync(join(root, "src/tokens/t
 
 export const camelCase = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 
-/** Maps a token value to how Cozy Spatial reads it: [kind, TypeScript literal]. */
+/** Maps a token value to how Goozz Spatial reads it: [kind, TypeScript literal]. */
 export function spatialValue(raw) {
   const v = raw.trim();
   let m;
@@ -52,19 +52,19 @@ export function renderSpatialTokens(tokens) {
   const out = [];
 
   out.push(
-    "// Cozy Spatial token defaults. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs — do not edit.",
-    "// Cozy Spatial paints from the live --cz-* custom properties (readSpatialTokens, readCozySpatialColors), so every",
+    "// Goozz Spatial token defaults. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs — do not edit.",
+    "// Goozz Spatial paints from the live --gz-* custom properties (readSpatialTokens, readGoozzSpatialColors), so every",
     "// palette and theme pack applies. These values are the fallback for SSR and for runtimes that cannot read CSS.",
     "// Dependency-free on purpose: the PR workflow runs the tests without node_modules.",
     "",
     'export type SpatialScheme = "light" | "dark";',
     "",
-    "/** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--cz-surface-top -> surfaceTop). */",
+    "/** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--gz-surface-top -> surfaceTop). */",
     "export type SpatialPalette = {",
     ...roles.map((r) => `  readonly ${camelCase(r)}: string;`),
     "};",
     "",
-    "/** Colour roles in tokens.json order. readCozySpatialColors walks this list against the live --cz-* properties. */",
+    "/** Colour roles in tokens.json order. readGoozzSpatialColors walks this list against the live --gz-* properties. */",
     `export const SPATIAL_PALETTE_ROLES = [${roles.map(camelCase).map((r) => JSON.stringify(r)).join(", ")}] as const;`,
     "",
   );
@@ -100,7 +100,7 @@ export function renderSpatialTokens(tokens) {
     "",
     'export type SpatialTokenKind = "px" | "ms" | "percent" | "number" | "bezier" | "raw";',
     "",
-    "/** Every base token as [css suffix, kind], in tokens.json order. --cz-<suffix> is the live property. */",
+    "/** Every base token as [css suffix, kind], in tokens.json order. --gz-<suffix> is the live property. */",
     "export const SPATIAL_TOKEN_ENTRIES = [",
     ...entries.map((e) => `  [${JSON.stringify(e[0])}, ${JSON.stringify(e[3])}],`),
     "] as const;",
@@ -114,6 +114,6 @@ export function renderSpatialTokens(tokens) {
 export function parseTokensCss(css) {
   const block = css.slice(css.indexOf(":root {") + ":root {".length, css.indexOf("}"));
   return Object.fromEntries(
-    [...block.matchAll(/--cz-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s*\/\*.*?\*\/\s*/g, "").trim()]),
+    [...block.matchAll(/--gz-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s*\/\*.*?\*\/\s*/g, "").trim()]),
   );
 }

@@ -1,4 +1,4 @@
-// Unit tests for Cozy Spatial materials: plastic skins, Liquid Glass recipes, colour math, and their parity
+// Unit tests for Goozz Spatial materials: plastic skins, Liquid Glass recipes, colour math, and their parity
 // with src/styles (the 2D kit) and with WCAG AA over every palette.
 // Run: pnpm test
 import { test } from "node:test";
@@ -23,7 +23,7 @@ import { SPATIAL_TOKEN_DEFAULTS as t } from "../src/spatial/tokens.ts";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const tokens = JSON.parse(read("../src/tokens/tokens.json"));
 const camel = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-/** A palette from tokens.json as CozySpatialColors, in Liquid Glass. */
+/** A palette from tokens.json as GoozzSpatialColors, in Liquid Glass. */
 const palette = (name, extra = {}) => ({
   ...Object.fromEntries(Object.entries(tokens.palettes[name].colors).map(([k, v]) => [camel(k), v])),
   material: "glass",
@@ -119,8 +119,8 @@ test("brightnessInLinearLight: what a material multiplies its colour by to read 
 test("a raised block's wall stands on its outline band, and a surface's hit volume ends a border past its face", () => {
   const surface = read("../src/spatial/surface.tsx");
   // The bug this holds: the wall's back face and the band's back face lay on one plane, in two colours — the
-  // wall's and --cz-outline — and seen from behind the board they fought over depth, in a dark and tan checker.
-  // The band covers the whole footprint under the wall (.cz-button: 0 3px var(--cz-outline)), so the wall stands
+  // wall's and --gz-outline — and seen from behind the board they fought over depth, in a dark and tan checker.
+  // The band covers the whole footprint under the wall (.gz-button: 0 3px var(--gz-outline)), so the wall stands
   // on it, and only the band's back is seen from behind.
   assert.ok(surface.includes("position={[0, 0, wallBack(frontM)]} scale={[1, 1, wallDepth(frontM)]}"), "the wall begins where the band ends");
   assert.ok(surface.includes("wallRef.current.scale.set(1, 1, wallDepth(front));") && surface.includes("wallRef.current.position.z = wallBack(front);"), "and goes on doing so as the block lifts and sinks");
@@ -138,7 +138,7 @@ test("a raised block's wall stands on its outline band, and a surface's hit volu
   assert.ok(wallBack(0) + wallDepth(0) <= 0, `a block with no depth keeps its wall behind its face (its front end: ${wallBack(0) + wallDepth(0)})`);
   assert.equal(wallBack(0.03), footM, "a lifted block's wall stands on the band");
   assert.ok(Math.abs(wallBack(0.03) + wallDepth(0.03) - (0.03 - capM)) < 1e-12, "and ends under its cap");
-  // The band itself stood over that face too: it covers the whole footprint and is --cz-depth-press thick, and a
+  // The band itself stood over that face too: it covers the whole footprint and is --gz-depth-press thick, and a
   // block with no depth has its face a hair in front of the ground. It is never thicker than the block is deep.
   const bandRule = rule("bandDepth");
   assert.ok(bandRule, "the band's depth is one rule");
@@ -148,14 +148,14 @@ test("a raised block's wall stands on its outline band, and a surface's hit volu
   assert.equal(bandDepth(footM), 1, "a block a pixel deep has its band whole");
   assert.equal(bandDepth(0.03), 1, "and so has a lifted one");
   assert.ok(surface.includes("footRef.current.scale.set(1, 1, bandDepth(front));") && surface.includes("scale={[1, 1, bandDepth(frontM)]}"), "and it goes on doing so as the block lifts and sinks");
-  // The other bugs this holds: every surface's hit volume stood --cz-space-6 off the ground, far in front of its
+  // The other bugs this holds: every surface's hit volume stood --gz-space-6 off the ground, far in front of its
   // face. A row of a table lies on one face with the scrollbar beside it, and seen a little from the side the
   // row's deep volume stood in front of the scrollbar's and took the presses meant for its thumb: the thumb could
   // not be dragged at all. And the board of a menu or a toast, which has handlers of its own, stood over the flat
   // rows and faces it holds, which no pointer could reach. A volume ends a border's width past the face now:
   // whatever lies on a face begins at the face, and is never behind the volume of what it lies on.
-  assert.ok(surface.includes("const hitM = frontM + thickM;"), "the hit volume runs from the ground to --cz-border-thick past the face");
-  assert.ok(!surface.includes("px(raised ? tokens.space"), "and no longer --cz-space-6 in front of it");
+  assert.ok(surface.includes("const hitM = frontM + thickM;"), "the hit volume runs from the ground to --gz-border-thick past the face");
+  assert.ok(!surface.includes("px(raised ? tokens.space"), "and no longer --gz-space-6 in front of it");
   assert.equal(t.border.thick, 3);
 });
 
@@ -179,7 +179,7 @@ test("resolveSpatialFeedback: plastic sinks and squashes, glass swells and has n
   assert.equal(resolveSpatialFeedback("glass", "pressed", themed).scaleX, 1.2);
 });
 
-test("resolveSpatialSkin follows the .cz-button anatomy for every state", () => {
+test("resolveSpatialSkin follows the .gz-button anatomy for every state", () => {
   const colors = { ...SPATIAL_FALLBACK_COLORS };
   const rest = resolveSpatialSkin(colors, "primary", "rest");
   assert.deepEqual(rest, {
@@ -220,7 +220,7 @@ test("resolveSpatialSkin follows the .cz-button anatomy for every state", () => 
 
 test("computeSpatialGlassSwatch follows glass.css: board, deepened prominent, soft reward and secondary", () => {
   const primary = computeSpatialGlassSwatch(light, "primary");
-  assert.equal(primary.tintHex, mixHexColors(light.primary, light.text, 0.7), "deepened toward --cz-text so the label stays AA");
+  assert.equal(primary.tintHex, mixHexColors(light.primary, light.text, 0.7), "deepened toward --gz-text so the label stays AA");
   assert.equal(primary.fillRgba, colorWithAlpha(primary.tintHex, 0.82));
   assert.equal(primary.fg, light.primaryText);
 
@@ -278,35 +278,35 @@ test("spatialAccent and spatialInk read the palette roles", () => {
     [c.ring, c.primary, c.reward, c.successBright, c.danger, c.info],
   );
   assert.equal(spatialInk(c, "surface"), c.text);
-  assert.equal(spatialInk(c, "danger"), mixHexColors(c.danger, c.text, 0.78), "danger is the kit's --cz-danger-ink");
+  assert.equal(spatialInk(c, "danger"), mixHexColors(c.danger, c.text, 0.78), "danger is the kit's --gz-danger-ink");
   assert.ok(
-    read("../src/styles/components.css").includes("--cz-danger-ink: color-mix(in srgb, var(--cz-danger) 78%, var(--cz-text))"),
-    "components.css changed --cz-danger-ink",
+    read("../src/styles/components.css").includes("--gz-danger-ink: color-mix(in srgb, var(--gz-danger) 78%, var(--gz-text))"),
+    "components.css changed --gz-danger-ink",
   );
 });
 
-test("src/styles takes the same numbers from tokens.json that Cozy Spatial reads", () => {
+test("src/styles takes the same numbers from tokens.json that Goozz Spatial reads", () => {
   const glass = read("../src/styles/glass.css");
   for (const key of Object.keys(tokens.base.glass)) {
-    assert.ok(glass.includes(`var(--cz-glass-${key})`), `glass.css no longer reads --cz-glass-${key}`);
+    assert.ok(glass.includes(`var(--gz-glass-${key})`), `glass.css no longer reads --gz-glass-${key}`);
   }
   for (const literal of [
-    "var(--face) 62%", "var(--face) 70%", "var(--cz-success) 70%", "surface-sunken) 45%", "radius-lg) + 6px",
-    "255 255 255 / 0.32)", " 0) 55%", "--cz-glass-tint: 82%", "--cz-glass-board: 72%", "scale: 1.06;", "brightness(1.12)",
+    "var(--face) 62%", "var(--face) 70%", "var(--gz-success) 70%", "surface-sunken) 45%", "radius-lg) + 6px",
+    "255 255 255 / 0.32)", " 0) 55%", "--gz-glass-tint: 82%", "--gz-glass-board: 72%", "scale: 1.06;", "brightness(1.12)",
     "255 255 255 / 0.2)", "12 10 20 / 0.28)",
   ]) {
     assert.ok(!glass.includes(literal), `glass.css still hard-codes "${literal}"`);
   }
   const components = read("../src/styles/components.css");
   for (const rule of [
-    "brightness(var(--cz-feedback-hover-brightness)) saturate(var(--cz-feedback-hover-saturate))",
-    "scale: var(--cz-feedback-press-squash-x) var(--cz-feedback-press-squash-y)",
-    "brightness(var(--cz-feedback-press-brightness))",
-    "saturate(var(--cz-feedback-pending-saturate))",
-    "calc(var(--cz-depth-lift) - var(--cz-feedback-pending-drop))",
-    "translate: 0 var(--cz-feedback-pending-drop)",
+    "brightness(var(--gz-feedback-hover-brightness)) saturate(var(--gz-feedback-hover-saturate))",
+    "scale: var(--gz-feedback-press-squash-x) var(--gz-feedback-press-squash-y)",
+    "brightness(var(--gz-feedback-press-brightness))",
+    "saturate(var(--gz-feedback-pending-saturate))",
+    "calc(var(--gz-depth-lift) - var(--gz-feedback-pending-drop))",
+    "translate: 0 var(--gz-feedback-pending-drop)",
   ]) {
-    assert.ok(components.includes(rule), `.cz-button no longer reads: ${rule}`);
+    assert.ok(components.includes(rule), `.gz-button no longer reads: ${rule}`);
   }
 });
 
@@ -368,13 +368,13 @@ test("status ink is AA on every surface a panel is made of, in every palette, an
   }
 });
 
-test("a sunken strip is --cz-surface-sunken in plastic and a glass track over it in Liquid Glass", () => {
+test("a sunken strip is --gz-surface-sunken in plastic and a glass track over it in Liquid Glass", () => {
   const plastic = resolveSpatialSurface({ ...light, isGlass: false }, "sunken", "rest");
   assert.deepEqual([plastic.face, plastic.wall, plastic.fg, plastic.glint], [light.surfaceSunken, light.surfaceWall, light.text, false]);
 
   const track = resolveSpatialSurface(light, "sunken", "rest");
   assert.equal(track.material, "glass");
-  assert.equal(track.face, light.surfaceSunken, "a track is not deepened toward --cz-text");
+  assert.equal(track.face, light.surfaceSunken, "a track is not deepened toward --gz-text");
   assert.equal(track.fg, light.text);
   assert.deepEqual([track.fillRgba, track.fillAlpha], [colorWithAlpha(light.surfaceSunken, t.glass.track), t.glass.track]);
   assert.equal(computeSpatialGlassSwatch(light, "track", t).tintHex, light.surfaceSunken);
@@ -383,19 +383,19 @@ test("a sunken strip is --cz-surface-sunken in plastic and a glass track over it
 test("the numbers the surfaces and the dial restate are still the 2D kit's", () => {
   const css = read("../src/styles/components.css");
   for (const text of [
-    // the well of a sunken field (.cz-input)
-    "background: linear-gradient(180deg, var(--cz-surface-sunken) 0, var(--cz-surface) 14px);",
+    // the well of a sunken field (.gz-input)
+    "background: linear-gradient(180deg, var(--gz-surface-sunken) 0, var(--gz-surface) 14px);",
     // the face of a card
-    "background: linear-gradient(180deg, var(--cz-surface-top) 0%, var(--cz-surface) 38%, var(--cz-surface-bottom) 100%);",
-    // the glint of a raised block (.cz-button::before)
+    "background: linear-gradient(180deg, var(--gz-surface-top) 0%, var(--gz-surface) 38%, var(--gz-surface-bottom) 100%);",
+    // the glint of a raised block (.gz-button::before)
     "top: 4px;\n    left: 10px;\n    width: min(38%, 38px);\n    height: 4px;",
-    // the dial (.cz-gauge): a 14-wide track, zones at 0.42, an 8-wide value arc, 2-wide ticks
-    ".cz-gauge__track { fill: none; stroke: var(--cz-surface-sunken); stroke-width: 14; stroke-linecap: round; }",
-    ".cz-gauge__zone { fill: none; stroke-width: 14; stroke-linecap: butt; opacity: 0.42; }",
-    ".cz-gauge__value-arc { fill: none; stroke: var(--gauge-tone); stroke-width: 8; stroke-linecap: round; }",
-    ".cz-gauge__tick { stroke: var(--cz-outline); stroke-width: 2; stroke-linecap: round; }",
-    ".cz-gauge__hub { fill: var(--cz-surface-top); stroke: var(--cz-outline); stroke-width: 2.5; }",
-    ".cz-gauge__label { font-size: var(--cz-font-size-sm); color: var(--cz-text-muted); }",
+    // the dial (.gz-gauge): a 14-wide track, zones at 0.42, an 8-wide value arc, 2-wide ticks
+    ".gz-gauge__track { fill: none; stroke: var(--gz-surface-sunken); stroke-width: 14; stroke-linecap: round; }",
+    ".gz-gauge__zone { fill: none; stroke-width: 14; stroke-linecap: butt; opacity: 0.42; }",
+    ".gz-gauge__value-arc { fill: none; stroke: var(--gauge-tone); stroke-width: 8; stroke-linecap: round; }",
+    ".gz-gauge__tick { stroke: var(--gz-outline); stroke-width: 2; stroke-linecap: round; }",
+    ".gz-gauge__hub { fill: var(--gz-surface-top); stroke: var(--gz-outline); stroke-width: 2.5; }",
+    ".gz-gauge__label { font-size: var(--gz-font-size-sm); color: var(--gz-text-muted); }",
   ]) {
     assert.ok(css.includes(text), `components.css no longer contains: ${text}`);
   }
@@ -408,11 +408,11 @@ test("the numbers the surfaces and the dial restate are still the 2D kit's", () 
     "const p1 = polar(cx, cy, r - 11, deg);",
     "const p2 = polar(cx, cy, r - 3, deg);",
     "const pt = polar(cx, cy, r - 22, deg);",
-    '<polygon points={`${cx - 4},${cy + 8} ${cx + 4},${cy + 8} ${cx},${cy - r + 10}`} className="cz-gauge__needle-blade" />',
-    '<circle cx={cx} cy={cy} r="9" className="cz-gauge__hub" />',
-    '<circle cx={cx} cy={cy} r="3.5" className="cz-gauge__hub-dot" />',
+    '<polygon points={`${cx - 4},${cy + 8} ${cx + 4},${cy + 8} ${cx},${cy - r + 10}`} className="gz-gauge__needle-blade" />',
+    '<circle cx={cx} cy={cy} r="9" className="gz-gauge__hub" />',
+    '<circle cx={cx} cy={cy} r="3.5" className="gz-gauge__hub-dot" />',
     "ticks = 5,",
-    "{label != null && <div className=\"cz-gauge__label\">{label}</div>}",
+    "{label != null && <div className=\"gz-gauge__label\">{label}</div>}",
   ]) {
     assert.ok(gauge.includes(text), `gauge.tsx no longer contains: ${text}`);
   }

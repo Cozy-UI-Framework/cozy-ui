@@ -1,4 +1,4 @@
-// The kit's season calendar with real depth (.cz-cal in components.css, glass.css, drawn in 2D by SeasonCalendar in
+// The kit's season calendar with real depth (.gz-cal in components.css, glass.css, drawn in 2D by SeasonCalendar in
 // src/components/ui/day-clock.tsx): a board of a month grid, four weeks of days by default, with today and the days
 // past dimmed, the festivals, birthdays and markets marked on their days, the season's glyph and its title above, and
 // the events of the selected day in a list under the grid. A day is a control: press it to select it, and the list
@@ -15,12 +15,12 @@ import { REM } from "../day-clock-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
-import type { CozySpatialMaterial, SpatialTone } from "../material";
+import type { GoozzSpatialMaterial, SpatialTone } from "../material";
 import { SpatialList } from "../list";
 import { SpatialScroller } from "../scroller";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 
 /** One event of a day: a label, an icon (a node, or an image URL), a kind that picks its colour, and your own data. */
 export type SpatialCalendarEvent<T = unknown> = {
@@ -65,7 +65,7 @@ export type SpatialSeasonCalendarProps<T = unknown> = {
   /** Season and year words for the default title. */
   clockLabels?: { spring?: string; summer?: string; autumn?: string; winter?: string; year?: string };
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -201,7 +201,7 @@ function DayCell<T>({
 }
 
 /**
- * 3D Cozy season calendar: a month grid of the season with today and the past days, the marks of the festivals,
+ * 3D season calendar: a month grid of the season with today and the past days, the marks of the festivals,
  * birthdays and markets, and the events of the selected day in a list.
  */
 function SpatialSeasonCalendar<T = unknown>({
@@ -227,7 +227,7 @@ function SpatialSeasonCalendar<T = unknown>({
   box,
   lift = 0,
 }: SpatialSeasonCalendarProps<T>) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L: SeasonCalendarSpatialLabels = { ...SEASON_CALENDAR_LABELS, ...labelsProp };
   const CL = { ...SEASON_WORDS, ...clockLabels };

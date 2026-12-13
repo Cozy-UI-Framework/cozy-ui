@@ -5,7 +5,7 @@ export const doc: ComponentDoc = {
   description: "A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.",
   examples: [
     { id: "cut-in-demo", description: "Two cut-ins: PETAL BURST! from the left, then MOON DASH from the right with mirrored content. Replay runs both." },
-    { id: "cut-in-scrub", title: "Scrub with a CozyFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
+    { id: "cut-in-scrub", title: "Scrub with a GoozzFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
   ],
   usage: `import { CutIn } from "@/components/ui/cut-in"\nimport { CharacterPortrait } from "@/components/ui/character-portrait"\nimport { Badge } from "@/components/ui/badge"\n\n<div className="relative aspect-video overflow-hidden">\n  <CutIn\n    at={0.3}\n    title="PETAL BURST!"\n    badges={<Badge variant="secondary">COMBO ×1</Badge>}\n    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" label="Hero with a sprout" />}\n  />\n</div>\n\n<CutIn at={1.8} side="right" tone="info" title="MOON DASH" />`,
   props: [
@@ -24,9 +24,9 @@ export const doc: ComponentDoc = {
   ],
   notes: [
     "`at` is the clock time in seconds the cut-in starts; it slides in over `slideIn`, holds, and leaves at `at + hold`.",
-    "Inside a CozyFrame it is drawn from the frame time. Live, it runs from mount and removes itself after leaving.",
-    "Under `prefers-reduced-motion` a live cut-in stays on screen, held. A CozyFrame ignores the setting so renders stay identical.",
-    "It fills the nearest positioned parent and sizes itself in container units, so the parent must be `position: relative` (a CozyFrame is).",
+    "Inside a GoozzFrame it is drawn from the frame time. Live, it runs from mount and removes itself after leaving.",
+    "Under `prefers-reduced-motion` a live cut-in stays on screen, held. A GoozzFrame ignores the setting so renders stay identical.",
+    "It fills the nearest positioned parent and sizes itself in container units, so the parent must be `position: relative` (a GoozzFrame is).",
     "Titles do not wrap: keep them short.",
   ],
 };

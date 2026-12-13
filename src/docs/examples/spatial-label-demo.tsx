@@ -1,6 +1,6 @@
 import * as React from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialLabel, useCozySpatialColors, type SpatialLabelFacing, type SpatialLabelOcclusion } from "@/spatial";
+import { SpatialLabel, useGoozzSpatialColors, type SpatialLabelFacing, type SpatialLabelOcclusion } from "@/spatial";
 import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function LabelScene({
@@ -14,7 +14,7 @@ function LabelScene({
   selected: string;
   onSelect: (id: string) => void;
 }) {
-  const colors = useCozySpatialColors();
+  const colors = useGoozzSpatialColors();
   return (
     <>
       <color attach="background" args={[colors.page]} />

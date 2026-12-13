@@ -31,6 +31,6 @@ export const doc: ComponentDoc = {
   notes: [
     "The Buy button reads \"Buy\" with the price shown above it. Real-money prices and free items put the price (or \"Free\") on the button instead, so a pack always says what it will charge.",
     "Cards use a roving tabindex: Tab enters the grid once, arrow keys, Home and End move between cards, Enter buys or selects. Sold-out and owned cards say so to screen readers. Announcing a purchase (toast, aria-live) is up to your game.",
-    "Cozy UI never charges real money. For `{ real: \"$4.99\" }` items, call your store SDK (App Store, Google Play, Stripe) from `onBuy`.",
+    "Goozz UI never charges real money. For `{ real: \"$4.99\" }` items, call your store SDK (App Store, Google Play, Stripe) from `onBuy`.",
   ],
 };

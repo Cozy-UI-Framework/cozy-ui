@@ -1,7 +1,7 @@
 import * as React from "react";
 import { SpatialSkillTree, type SpatialSkillBranch, type SpatialSkillNode } from "@/spatial";
 import { spentPoints } from "@/spatial/skill-tree-state";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Fish, Grain, Pumpkin, Sprout, Sun, Tools, Tree } from "@/docs/art";
 import { Gem, Lantern, StrawHat, WateringCan } from "@/docs/art/game";
@@ -38,7 +38,7 @@ export default function SpatialSkillTreeDemo() {
 
   return (
     <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
-      <CozyConsole />
+      <GoozzConsole />
       <group position={FRAME.position} scale={FRAME.scale}>
         <SpatialSkillTree
           id="demo-skill-tree"

@@ -1,4 +1,4 @@
-// The round tree of Cozy Spatial held against its foundation and its page: the component assembles the kit's materials
+// The round tree of Goozz Spatial held against its foundation and its page: the component assembles the kit's materials
 // and decides no colour of its own, its defaults are the ones the page states, every prop has a row on the page, the
 // sway reads time only when it is on, and the three tones give three greens. The page is read as text, as the other
 // Spatial tests read theirs, so this file stays dependency-free.

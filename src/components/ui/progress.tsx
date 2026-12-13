@@ -24,12 +24,12 @@ function Progress({ className, value, max = 100, tone = "reward", size = "defaul
       aria-invalid={error || undefined}
       value={pending ? null : value == null ? value : Math.min(max, Math.max(0, value))}
       max={max}
-      className={cn("cz-progress", resolvedTone !== "reward" && `cz-progress--${resolvedTone}`, size === "sm" && "cz-progress--sm", className)}
+      className={cn("gz-progress", resolvedTone !== "reward" && `gz-progress--${resolvedTone}`, size === "sm" && "gz-progress--sm", className)}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className="cz-progress__fill"
+        className="gz-progress__fill"
         style={pending ? undefined : { transform: `translateX(-${100 - pct}%)` }}
       />
     </ProgressPrimitive.Root>

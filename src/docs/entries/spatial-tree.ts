@@ -6,14 +6,14 @@ export const doc: ComponentDoc = {
   file: "spatial-tree",
   section: "Props & camera",
   order: 20,
-  short: "3D Cozy tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
+  short: "3D tree: a round green crown on a short trunk in three greens from the palette, with an optional breeze.",
   card: {
-    what: "A round, cozy tree for the background of a scene, in three palette greens, with an optional breeze.",
+    what: "A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.",
     props: "tone, sway, scale, position, t",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "A cozy tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.",
+    "A snug tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.",
   examples: [
     {
       id: "spatial-tree-demo",
@@ -21,7 +21,7 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialTree } from "@0xtrou/cozy-ui/spatial"
+import { SpatialTree } from "@0xtrou/goozz-ui/spatial"
 
 <Canvas shadows camera={{ position: [0, 3, 8], fov: 38 }}>
   <ambientLight intensity={0.6} />
@@ -40,7 +40,7 @@ import { SpatialTree } from "@0xtrou/cozy-ui/spatial"
   notes: [
     "The three tones wrap: tone 3 is tone 0, and -1 is tone 2. Each tone is a different share of the palette's success and bright success.",
     "With sway 0 the tree needs no clock and nothing re-renders. Only a tree with sway above 0 reads time.",
-    "Inside a video, pass t or wrap the scene in SpatialClock: a CozyFrame's time does not cross a Canvas.",
+    "Inside a video, pass t or wrap the scene in SpatialClock: a GoozzFrame's time does not cross a Canvas.",
     "Under prefers-reduced-motion a swaying tree without t stands still.",
     "Plastic only: Liquid Glass changes nothing on a tree. It is decorative and is not on the SpatialA11yMirror.",
   ],

@@ -1,4 +1,4 @@
-// Reading design tokens and turning design px into scene metres for Cozy Spatial.
+// Reading design tokens and turning design px into scene metres for Goozz Spatial.
 // Dependency-free (only ./tokens): the PR workflow runs the tests without node_modules.
 import {
   SPATIAL_TOKEN_DEFAULTS,
@@ -16,7 +16,7 @@ export const SPATIAL_METERS_PER_PX = 0.00375;
  */
 export const SPATIAL_TEXTURE_PX_PER_METER = 1280;
 
-/** Longest canvas side Cozy Spatial allocates for one face. */
+/** Longest canvas side Goozz Spatial allocates for one face. */
 /** Canvas px per metre for glyph edges and fine strokes: twice a face, which only needs resolution for its border. */
 export const SPATIAL_FINE_PX_PER_METER = SPATIAL_TEXTURE_PX_PER_METER * 2;
 
@@ -75,7 +75,7 @@ const splitTopLevel = (text: string) => {
 };
 
 /**
- * Parses the linear gradients the kit's --cz-shadow-* tokens hold:
+ * Parses the linear gradients the kit's --gz-shadow-* tokens hold:
  * "linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%)" -> stops at 0 and 0.32.
  * Positions a stop leaves out are spread between its neighbours, as CSS does. Returns null for anything else.
  */
@@ -146,7 +146,7 @@ function parseToken(kind: SpatialTokenKind, raw: string, fallback: TokenValue): 
 const camelCase = (name: string) => name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 /**
- * Reads every base token through `read("--cz-<name>")`, falling back to the tokens.json defaults property by
+ * Reads every base token through `read("--gz-<name>")`, falling back to the tokens.json defaults property by
  * property. Pass a getter backed by getComputedStyle(...).getPropertyValue for the live theme.
  */
 export function readSpatialTokens(read: (property: string) => string): SpatialTokens {
@@ -156,7 +156,7 @@ export function readSpatialTokens(read: (property: string) => string): SpatialTo
     const dash = name.indexOf("-");
     const group = name.slice(0, dash);
     const key = camelCase(name.slice(dash + 1));
-    const raw = read(`--cz-${name}`).trim();
+    const raw = read(`--gz-${name}`).trim();
     ((out[group] ??= {})[key] = raw ? parseToken(kind, raw, defaults[group][key]) : defaults[group][key]);
   }
   return out as unknown as SpatialTokens;

@@ -1,4 +1,4 @@
-// The kit's crafting workbench with real depth (.cz-craft in components.css, drawn in 2D by src/components/ui/crafting.tsx):
+// The kit's crafting workbench with real depth (.gz-craft in components.css, drawn in 2D by src/components/ui/crafting.tsx):
 // a recipe book (a search, the category tabs and the recipes in a list) beside a bench (the picked recipe's title, its
 // ingredients with what the player has, what it makes and how long, a quantity stepper and Craft), and under them a queue
 // of running jobs with a progress bar and a timer each, and Collect when a job is done. The board is a surface that gives
@@ -6,14 +6,14 @@
 // owns the inventory (`have`) and the queue: `onCraft` starts a job, `onCollect` hands the output over. The arithmetic of
 // the layout, the labels and the helpers are crafting-state.ts's.
 import * as React from "react";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
 import { SpatialScroller } from "../scroller";
-import { useCozySpatialTheme } from "../theme";
+import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { formatDuration } from "../game-time";
 import { CRAFT, CRAFTING_LABELS, craftColumns, filterRecipes, fill, ingredientShort, ingredientsPerRow, jobProgress, jobsPerRow, listHeight, maxCraftable, quantityFor, recipeState, tabsOf, type CraftingLabels } from "../crafting-state";
@@ -80,17 +80,17 @@ export type SpatialCraftingProps<T = unknown, J = unknown> = {
   /** Largest quantity the stepper allows. Default 99. */
   maxQty?: number;
   labels?: Partial<CraftingLabels>;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
 };
 
-/** The bench's inner padding, in design px (.cz-craft__bench padding: var(--cz-space-4)). */
+/** The bench's inner padding, in design px (.gz-craft__bench padding: var(--gz-space-4)). */
 const PAD = CRAFT.benchPad;
-/** The stepper's buttons, square (.cz-craft__stepper .cz-button: 44px). */
+/** The stepper's buttons, square (.gz-craft__stepper .gz-button: 44px). */
 const STEP = CRAFT.stepper;
-/** The bench's height when no recipe is picked (.cz-craft__bench[data-empty]: min-height 160px). */
+/** The bench's height when no recipe is picked (.gz-craft__bench[data-empty]: min-height 160px). */
 const EMPTY_BENCH = 160;
 
 /** The mirror state a control's surface wears: pressed while held, hover over it, else at rest. */
@@ -99,7 +99,7 @@ function surfaceStateOf(phase: string): "pressed" | "hover" | "rest" {
 }
 
 /** One tab of the book: a control of the tablist, the chosen one raised on its outline as the 2D tab is. */
-/** A category tab's icon: 20px, with 6px between it and the label (.cz-craft__tab-icon, gap 6px). */
+/** A category tab's icon: 20px, with 6px between it and the label (.gz-craft__tab-icon, gap 6px). */
 const TAB_ICON = 20;
 const TAB_ICON_GAP = 6;
 
@@ -115,16 +115,16 @@ function CraftTab({
   width: number;
   chosen: boolean;
   onPress: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const { state, pointerHandlers } = useSpatialControl({ id, label, role: "tab", checked: chosen, onPress });
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const height = CRAFT.tabHeight;
   const textH = measure(label, "small", width).height;
-  // The tab's icon and label stand together in the middle of it, as .cz-craft__tab lays them out (a 20px icon, 6px apart).
+  // The tab's icon and label stand together in the middle of it, as .gz-craft__tab lays them out (a 20px icon, 6px apart).
   const textW = measure(label, "small").width;
   const group = icon != null ? TAB_ICON + TAB_ICON_GAP + textW : textW;
   const start = (width - group) / 2;
@@ -158,7 +158,7 @@ function recipeSub(recipe: SpatialRecipe<unknown>): string {
 /** A small chip of the rule's tag face: the success lamp that says "Ready". */
 function SurfaceChip({ box, label }: { box: SpatialBox; label: string }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   const measure = useSpatialMeasure();
   if (!frame) return null;
   const textH = measure(label, "label-sm").height;
@@ -183,10 +183,10 @@ function CraftRecipe({
   chosen: boolean;
   box: SpatialBox;
   onSelect: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const { state, pointerHandlers } = useSpatialControl({ id, label, role: "option", checked: chosen, onPress: onSelect });
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], px(1));
   if (!placed.size) return null;
@@ -219,7 +219,7 @@ function CraftRecipe({
       position={placed.at}
       name={id}
     >
-      {/* .cz-craft__recipe-icon: 44px, the art inside it. */}
+      {/* .gz-craft__recipe-icon: 44px, the art inside it. */}
       {icon != null && <SpatialIcon icon={icon} size={CRAFT.recipeIcon - 2 * CRAFT.iconPad} at={{ x: CRAFT.recipePadLeft + CRAFT.recipeIcon / 2, y: iconY + CRAFT.recipeIcon / 2 }} />}
       <SpatialText variant="small" box={{ x: textX, y: textTop, width: textWidth, height: nameH }} maxWidth={textWidth}>
         {recipe.name}
@@ -235,7 +235,7 @@ function CraftRecipe({
 /** One ingredient or output slot: a 52px well with the item's icon in it (the 2D ItemSlot). */
 function IngredientSlot({ at, icon }: { at: { x: number; y: number }; icon?: React.ReactNode }) {
   const frame = useSpatialFrame();
-  const { px } = useCozySpatialTheme();
+  const { px } = useGoozzSpatialTheme();
   if (!frame) return null;
   return (
     <SpatialSurface size={[CRAFT.slot * px(1), CRAFT.slot * px(1)]} tone="sunken" finish="well" relief="sunken" animate={false} hitPadding={0} position={frame.place({ x: at.x, y: at.y, width: CRAFT.slot, height: CRAFT.slot }, 0)}>
@@ -260,7 +260,7 @@ function BenchRows({
   inner: number;
   onQty: (n: number) => void;
   onCraft: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
   const measure = useSpatialMeasure();
@@ -393,9 +393,9 @@ function BenchFace({
   hintH: number;
   onQty: (n: number) => void;
   onCraft: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
 }) {
-  const { px, tokens } = useCozySpatialTheme(material);
+  const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const placed = useSpatialPlacement(box, 0, [0, 0, 0], px(1));
   if (!placed.size) return null;
@@ -434,10 +434,10 @@ function JobRow({
   box: SpatialBox;
   now: number;
   onCollect: () => void;
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   L: CraftingLabels;
 }) {
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const { pct, left, finished } = jobProgress(job, now);
   const name = recipe?.output.name ?? job.recipeId;
@@ -471,7 +471,7 @@ function JobRow({
 }
 
 /**
- * 3D Cozy crafting workbench: the recipe book (a search, the category tabs, the recipes in a list) beside the bench, and
+ * 3D crafting workbench: the recipe book (a search, the category tabs, the recipes in a list) beside the bench, and
  * under them the queue. Pick a recipe; the stepper sets how many; Craft starts it when the player has everything; a job
  * that is done is collected. The board is 560 design px wide: the book and the bench side by side, as the 2D one is from
  * its 520px container breakpoint.
@@ -497,7 +497,7 @@ function SpatialCrafting<T = unknown, J = unknown>({
 }: SpatialCraftingProps<T, J>) {
   const L: CraftingLabels = { ...CRAFTING_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-crafting-${React.useId()}`;
-  const { px } = useCozySpatialTheme(material);
+  const { px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const [category, setCategory] = React.useState("all");
   const [query, setQuery] = React.useState("");

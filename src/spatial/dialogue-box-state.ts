@@ -1,4 +1,4 @@
-// The arithmetic of the kit's conversation box (.cz-dialogue in components.css, its Liquid Glass half in glass.css,
+// The arithmetic of the kit's conversation box (.gz-dialogue in components.css, its Liquid Glass half in glass.css,
 // drawn in 2D by src/components/ui/dialogue-box.tsx): how many characters of a line are shown at a time, what a
 // click or a key does to the line (finish it, advance, choose, skip), which tone a speaker's plate takes, and the
 // lengths its rule writes, with the declarations held to the stylesheet by tests/spatial-dialogue-box.test.mjs.
@@ -13,7 +13,7 @@ export const DIALOGUE_BOX_LABELS: DialogueBoxLabels = { box: "Conversation", nex
 export const DIALOGUE_SPEED = 40;
 
 /**
- * The numbers .cz-dialogue writes, in design px (a rem is 16px). The box is as wide as the room it is given, at most
+ * The numbers .gz-dialogue writes, in design px (a rem is 16px). The box is as wide as the room it is given, at most
  * 960px (its rule's max-width); its text is 1.05rem on a 1.5 line; its speaker portrait is 96px and its plate sits
  * 16px above the frame.
  */
@@ -25,44 +25,44 @@ export const DIALOGUE = {
   padX: 20,
   padBottom: 20,
   gap: 16,
-  /** .cz-dialogue font-size 1.05rem (16.8px) on a 1.5 line; sm 0.95rem and --pad 12px; lg 1.25rem and --pad 20px. */
+  /** .gz-dialogue font-size 1.05rem (16.8px) on a 1.5 line; sm 0.95rem and --pad 12px; lg 1.25rem and --pad 20px. */
   text: { md: 16.8, sm: 15.2, lg: 20 },
   line: 1.5,
   pads: { md: 16, sm: 12, lg: 20 },
-  /** .cz-dialogue__portrait: 96px square, 4px down (72 small, 120 large, 64 under 520px). */
+  /** .gz-dialogue__portrait: 96px square, 4px down (72 small, 120 large, 64 under 520px). */
   portrait: { md: 96, sm: 72, lg: 120, narrow: 64 },
   portraitTop: 4,
-  /** .cz-dialogue__name: top -(frame) - 16px; left 28px; padding 3px 16px 4px; 0.9em on a 1.4 line; 28px in from the right when it speaks from the right. */
+  /** .gz-dialogue__name: top -(frame) - 16px; left 28px; padding 3px 16px 4px; 0.9em on a 1.4 line; 28px in from the right when it speaks from the right. */
   nameLeft: 28,
   nameTop: 16,
   namePadX: 16,
   nameSize: 0.9,
   nameLine: 1.4,
-  /** .cz-dialogue__text { padding-right: 36px }: the room the Next control keeps. */
+  /** .gz-dialogue__text { padding-right: 36px }: the room the Next control keeps. */
   textPadRight: 36,
-  /** .cz-dialogue__main { gap: 8px; min-height: 4.5em } */
+  /** .gz-dialogue__main { gap: 8px; min-height: 4.5em } */
   mainGap: 8,
   mainMinEm: 4.5,
-  /** .cz-dialogue__choices { gap: 10px; margin-top: 6px } */
+  /** .gz-dialogue__choices { gap: 10px; margin-top: 6px } */
   choicesGap: 10,
   choicesTop: 6,
-  /** .cz-dialogue__choice: min-height 48px; padding 6px 14px 6px 8px; gap 12px; the key 30px. */
+  /** .gz-dialogue__choice: min-height 48px; padding 6px 14px 6px 8px; gap 12px; the key 30px. */
   choiceMinHeight: 48,
   choicePadY: 6,
   choicePadRight: 14,
   choicePadLeft: 8,
   choiceGap: 12,
   keySize: 30,
-  /** .cz-dialogue__skip.cz-button: min-height 36px, 8px in from the top and the right. */
+  /** .gz-dialogue__skip.gz-button: min-height 36px, 8px in from the top and the right. */
   skipHeight: 36,
   skipInset: 8,
   skipTop: 6,
-  /** .cz-dialogue__next: 44px round, 10px in from the right and 6px up from the bottom; its svg 28px. */
+  /** .gz-dialogue__next: 44px round, 10px in from the right and 6px up from the bottom; its svg 28px. */
   nextSide: 44,
   nextRight: 10,
   nextBottom: 6,
   nextGlyph: 28,
-  /** .cz-dialogue__choice: the choice travels 2px up at rest and 3px up under the pointer. */
+  /** .gz-dialogue__choice: the choice travels 2px up at rest and 3px up under the pointer. */
   choiceRest: 2,
   choiceHover: 3,
   /** The narrow box (under 520px): the gap is 12px and the portrait 64px. */
@@ -70,20 +70,20 @@ export const DIALOGUE = {
   narrowGap: 12,
 } as const;
 
-/** The declarations of .cz-dialogue and its parts, as the stylesheet writes them (plastic). */
+/** The declarations of .gz-dialogue and its parts, as the stylesheet writes them (plastic). */
 export const DIALOGUE_RULE = {
   root: [
-    "--speaker: var(--cz-reward)",
+    "--speaker: var(--gz-reward)",
     "--pad: 16px",
     "gap: 16px",
     "padding: calc(var(--pad) + 8px) calc(var(--pad) + 4px) calc(var(--pad) + 4px)",
-    "border: var(--cz-border-frame) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-xl)",
-    "background: linear-gradient(180deg, var(--cz-surface-top) 0, var(--cz-page) 60%, var(--cz-surface-bottom) 100%)",
-    "box-shadow: inset 0 0 0 3px var(--cz-outline-soft), inset 0 6px 0 3px rgb(255 255 255 / 0.22), 0 8px 0 var(--cz-outline), 0 20px 24px -8px var(--cz-contact)",
+    "border: var(--gz-border-frame) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-xl)",
+    "background: linear-gradient(180deg, var(--gz-surface-top) 0, var(--gz-page) 60%, var(--gz-surface-bottom) 100%)",
+    "box-shadow: inset 0 0 0 3px var(--gz-outline-soft), inset 0 6px 0 3px rgb(255 255 255 / 0.22), 0 8px 0 var(--gz-outline), 0 20px 24px -8px var(--gz-contact)",
     "font-size: 1.05rem",
     "line-height: 1.5",
-    "animation: cz-bounce-in-up var(--cz-motion-slow) var(--cz-motion-ease-out) both",
+    "animation: gz-bounce-in-up var(--gz-motion-slow) var(--gz-motion-ease-out) both",
   ],
   sm: ["font-size: 0.95rem", "--pad: 12px"],
   lg: ["font-size: 1.25rem", "--pad: 20px"],
@@ -91,21 +91,21 @@ export const DIALOGUE_RULE = {
     "width: 96px",
     "height: 96px",
     "margin-top: 4px",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-lg)",
-    "box-shadow: var(--cz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--speaker) 55%, transparent)",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-lg)",
+    "box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--speaker) 55%, transparent)",
   ],
   portraitSmall: ["width: 72px", "height: 72px"],
   portraitLarge: ["width: 120px", "height: 120px"],
   name: [
     "padding: 3px 16px 4px",
-    "border: var(--cz-border-thick) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-full)",
-    "background: var(--cz-shadow-plastic), color-mix(in srgb, var(--speaker) 45%, var(--cz-surface-top))",
+    "border: var(--gz-border-thick) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-full)",
+    "background: var(--gz-shadow-plastic), color-mix(in srgb, var(--speaker) 45%, var(--gz-surface-top))",
     "font-size: 0.9em",
     "font-weight: 700",
     "line-height: 1.4",
-    "box-shadow: var(--cz-shadow-rim), 0 3px 0 var(--cz-outline)",
+    "box-shadow: var(--gz-shadow-rim), 0 3px 0 var(--gz-outline)",
   ],
   text: ["padding-right: 36px", "white-space: pre-wrap", "overflow-wrap: anywhere"],
   main: ["gap: 8px", "min-height: 4.5em"],
@@ -114,22 +114,22 @@ export const DIALOGUE_RULE = {
     "min-height: 48px",
     "padding: 6px 14px 6px 8px",
     "gap: 12px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "border-radius: var(--cz-radius-md)",
-    "box-shadow: var(--cz-shadow-rim), 0 4px 0 var(--cz-outline)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "border-radius: var(--gz-radius-md)",
+    "box-shadow: var(--gz-shadow-rim), 0 4px 0 var(--gz-outline)",
     "translate: 0 -2px",
   ],
-  choiceHover: "box-shadow: var(--cz-shadow-rim), 0 5px 0 var(--cz-outline)",
-  choiceDisabled: ["opacity: 0.6", "border-style: dashed", "box-shadow: var(--cz-shadow-well)"],
+  choiceHover: "box-shadow: var(--gz-shadow-rim), 0 5px 0 var(--gz-outline)",
+  choiceDisabled: ["opacity: 0.6", "border-style: dashed", "box-shadow: var(--gz-shadow-well)"],
   key: [
     "width: 30px",
     "height: 30px",
-    "border: var(--cz-border-thin) solid var(--cz-outline)",
-    "background: var(--cz-reward)",
-    "color: var(--cz-reward-text)",
+    "border: var(--gz-border-thin) solid var(--gz-outline)",
+    "background: var(--gz-reward)",
+    "color: var(--gz-reward-text)",
     "font-weight: 800",
   ],
-  next: ["right: 10px", "bottom: 6px", "width: 44px", "height: 44px", "color: var(--cz-outline)"],
+  next: ["right: 10px", "bottom: 6px", "width: 44px", "height: 44px", "color: var(--gz-outline)"],
   nextGlyph: ["width: 28px", "height: 28px"],
   skip: ["top: 6px", "right: 8px", "min-height: 36px"],
   narrow: ["gap: 12px"],
@@ -140,7 +140,7 @@ export const DIALOGUE_TONES = ["success", "info", "reward", "primary", "danger"]
 
 export function speakerColour(tone: string | undefined): string {
   const named = tone ?? "reward";
-  return (DIALOGUE_TONES as readonly string[]).includes(named) ? `var(--cz-${named})` : named;
+  return (DIALOGUE_TONES as readonly string[]).includes(named) ? `var(--gz-${named})` : named;
 }
 
 /** The characters of `text` shown after `elapsedMs` at `charsPerSecond`: the whole line when the speed is 0 or less, else the count reached so far. */

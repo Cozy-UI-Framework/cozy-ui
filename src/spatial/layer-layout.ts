@@ -107,7 +107,7 @@ export type SpatialLayerViewOptions = {
   /** How the layer lines up inside the room on the axes it does not fill. Default "center". */
   align?: SpatialLayerAlign;
   /**
-   * Whether the layer runs the whole length of the frame edge it stands along, as a sheet does (.cz-sheet--right:
+   * Whether the layer runs the whole length of the frame edge it stands along, as a sheet does (.gz-sheet--right:
    * top 8px, right 8px, bottom 8px). Off for a toast, which keeps its own size. Default false.
    */
   stretch?: boolean;

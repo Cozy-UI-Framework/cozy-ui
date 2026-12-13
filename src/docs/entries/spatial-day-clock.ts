@@ -6,17 +6,17 @@ export const doc: ComponentDoc = {
   file: "spatial-day-clock",
   section: "Game kit",
   order: 62,
-  short: "3D Cozy day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
+  short: "3D day clock: the game's time of day as a sky with the sun and the moon crossing it, the day, the season and the weather.",
   card: {
     what: "The kit's in-game time HUD in depth: a sky dial drawn from the 2D component's own svg, the time in big figures, and the season and weather tags.",
     props: "minutes, day, weekday, season, weather, year, variant, use24h, size, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
-    "3D Cozy day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.",
+    "3D day clock, the in-game time HUD of the kit: a sky dial, 5 by 3, with the sun and the moon crossing it as the game's minutes pass, the sky coloured by the hour and the weather, the time in large figures, the day and the year, and tags for the season and the weather. The chip variant is one row for a corner of the screen. The game owns the time: pass `minutes` and the clock draws it; nothing here advances it.",
   examples: [{ id: "spatial-day-clock-demo", description: "The clock at dawn, with buttons that move the time forward, change the weather and the season, and a chip beside the dial." }],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/cozy-ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/goozz-ui/spatial"
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
@@ -41,7 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@0xtrou/coz
   notes: [
     "The sky is the 2D component's own `<svg viewBox=\"0 0 200 120\">`, drawn through SpatialIcon with its height (the 5 by 3 box of the rule): the sun and moon, the clouds, the hills and the dimming are the 2D drawing, as it is for the icon of any other svg.",
     "Not carried: the animations of the sky (the stars' twinkle, the clouds' drift, the rain, the snow and the storm's lightning). The sky is a still picture, redrawn when `minutes` or the weather changes. Under `prefers-reduced-motion` the 2D sky does not move either.",
-    "The readout is the rule's: the time at 1.9rem (1.5 and 2.4 on sm and lg) at weight 800, the line at --cz-font-size-sm, and the tags as pills 30px high with a 22px glyph. The year is on the same line as the day, not in its muted colour.",
+    "The readout is the rule's: the time at 1.9rem (1.5 and 2.4 on sm and lg) at weight 800, the line at --gz-font-size-sm, and the tags as pills 30px high with a 22px glyph. The year is on the same line as the day, not in its muted colour.",
     "On the SpatialA11yMirror the clock is one `group` named \"Game clock: Mon, Day 12, Spring, 7:30 AM, Sunny\" (the 2D group's name). It is not a control and takes no keyboard focus.",
   ],
 };

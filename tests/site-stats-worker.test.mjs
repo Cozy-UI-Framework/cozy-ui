@@ -1,4 +1,4 @@
-// The cozy-ui-stats Worker (workers/site-stats): one business metric per endpoint, pinned scope, fixed outputs,
+// The goozz-ui-stats Worker (workers/site-stats): one business metric per endpoint, pinned scope, fixed outputs,
 // edge cache with a stale fallback, and the page-side payload check.
 // Run: pnpm test
 import { test } from "node:test";
@@ -56,14 +56,14 @@ const get = (name, opts = {}) => handle(new Request(opts.url ?? at(name), opts.i
 
 // ---- scope: what each endpoint may read and show
 
-test("every metric's queries carry the Cozy UI docs scope", () => {
+test("every metric's queries carry the Goozz UI docs scope", () => {
   for (const [name, m] of Object.entries(METRICS)) {
     assert.ok(m.queries.length > 0, name);
     for (const q of m.queries) assert.ok(q.includes(`WHERE ${DOCS_PAGEVIEWS}`), `${name} query is not scoped`);
   }
-  assert.match(DOCS_PAGEVIEWS, /properties\.app = 'cozy-ui'/);
+  assert.match(DOCS_PAGEVIEWS, /properties\.app IN \('goozz-ui', 'cozy-ui'\)/);
   assert.match(DOCS_PAGEVIEWS, /properties\.\$host = 'framework\.solo\.engineer'/);
-  assert.match(DOCS_PAGEVIEWS, /startsWith\(properties\.\$pathname, '\/cozy-ui\/'\)/);
+  assert.match(DOCS_PAGEVIEWS, /startsWith\(properties\.\$pathname, '\/goozz-ui\/'\) OR startsWith\(properties\.\$pathname, '\/cozy-ui\/'\)/);
   assert.match(DOCS_PAGEVIEWS, /event = '\$pageview'/);
   assert.match(DOCS_PAGEVIEWS, /NOT isLikelyBot/);
 });
@@ -147,10 +147,10 @@ test("channelOf", () => {
 // ---- routing
 
 test("routing: index, metrics with or without a trailing slash, 404 for the rest", async () => {
-  assert.equal(route("/cozy-ui/api/"), "");
-  assert.equal(route("/cozy-ui/api/stats"), "stats");
-  assert.equal(route("/cozy-ui/api/stats/"), "stats");
-  for (const p of ["/cozy-ui/api/nope", "/cozy-ui/api/__proto__", "/cozy-ui/api/constructor", "/cozy-ui/api/stats/x", "/cozy-ui/", "/cozy-ui/api"]) assert.equal(route(p), null, p);
+  assert.equal(route("/goozz-ui/api/"), "");
+  assert.equal(route("/goozz-ui/api/stats"), "stats");
+  assert.equal(route("/goozz-ui/api/stats/"), "stats");
+  for (const p of ["/goozz-ui/api/nope", "/goozz-ui/api/__proto__", "/goozz-ui/api/constructor", "/goozz-ui/api/stats/x", "/goozz-ui/", "/goozz-ui/api"]) assert.equal(route(p), null, p);
 
   const ph = fakePostHog();
   const idx = await get("", { ph });

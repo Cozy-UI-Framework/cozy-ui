@@ -75,14 +75,14 @@ export default function BopTheMole() {
               onPointerDown={(e) => { e.preventDefault(); bop(i); }}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && bop(i)}
               aria-label={out ? `Hole ${i + 1}: mole! Bop it` : `Hole ${i + 1}: empty`}
-              className={cn("relative aspect-square overflow-hidden rounded-[22px] border-3 border-outline p-0", bopped === i && "cz-motion-shake")}
-              style={{ background: "radial-gradient(ellipse at 50% 78%, #3B2618 0 30%, #6E4A33 31% 40%, #8DB84A 41%)", boxShadow: "inset 0 4px 0 rgb(255 255 255 / .3), 0 5px 0 var(--cz-outline)", cursor: playing ? "pointer" : "default" }}
+              className={cn("relative aspect-square overflow-hidden rounded-[22px] border-3 border-outline p-0", bopped === i && "gz-motion-shake")}
+              style={{ background: "radial-gradient(ellipse at 50% 78%, #3B2618 0 30%, #6E4A33 31% 40%, #8DB84A 41%)", boxShadow: "inset 0 4px 0 rgb(255 255 255 / .3), 0 5px 0 var(--gz-outline)", cursor: playing ? "pointer" : "default" }}
             >
               <Mole
                 className="absolute bottom-[-6%] left-1/2 w-3/4 -translate-x-1/2"
-                style={{ translate: `0 ${out ? "0%" : "110%"}`, transition: "translate 180ms var(--cz-motion-ease-bounce)" }}
+                style={{ translate: `0 ${out ? "0%" : "110%"}`, transition: "translate 180ms var(--gz-motion-ease-bounce)" }}
               />
-              {bopped === i && <span className="cz-motion-pop absolute left-1/2 top-2 -translate-x-1/2 cz-badge">+1</span>}
+              {bopped === i && <span className="gz-motion-pop absolute left-1/2 top-2 -translate-x-1/2 gz-badge">+1</span>}
             </button>
           );
         })}

@@ -1,14 +1,14 @@
 import * as React from "react";
 import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectOption } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStageUnderTrigger } from "@/docs/spatial/stage-fit";
 import { SPATIAL_METERS_PER_PX } from "@/spatial/units";
 
-/** A trigger of the demo, 0.46 m wide: 123 design px. The two stand side by side, a --cz-space-6 apart. */
+/** A trigger of the demo, 0.46 m wide: 123 design px. The two stand side by side, a --gz-space-6 apart. */
 const TRIGGER = 123;
 const GAP = 32;
 /**
- * How tall the crop board is with its rows, each by its rule: two labels (29px), six rows (.cz-menu__item, 40px), a
+ * How tall the crop board is with its rows, each by its rule: two labels (29px), six rows (.gz-menu__item, 40px), a
  * separator (10px), the rule's padding and its 3px outline. It is never narrower than the rule's 180px.
  */
 const BOARD = 2 * 29 + 6 * 40 + 10 + 4 + 6;
@@ -42,7 +42,7 @@ export default function SpatialSelectDemo() {
       target={STAGE.target}
       orbit={STAGE.orbit}
     >
-      <CozyConsole />
+      <GoozzConsole />
       {/* The crop select is open from the start, so the page shows the board before anyone presses the trigger:
           the groups of the 2D demo as the menu's label and separator rows, and the check stamped into the chosen one.
           The triggers stand at the head of the column at the stage's scale: a board takes the scale of its trigger. */}

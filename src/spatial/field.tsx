@@ -1,10 +1,10 @@
-// SpatialField: a field you write in, on a face of the kit (the .cz-input well). What it shows (the text, the
+// SpatialField: a field you write in, on a face of the kit (the .gz-input well). What it shows (the text, the
 // caret, the selection) is painted to a canvas texture; what it is is a real <input>, or a <textarea> for several
 // lines, in the DOM mirror. The browser types, pastes, undoes and composes through that field as it does for the
 // 2D one, and the scene paints what it holds. SpatialInput and SpatialTextarea are this, on one line and on several.
 import * as React from "react";
 import * as THREE from "three";
-import { colorWithAlpha, resolveSpatialKeyframes, type CozySpatialMaterial, type SpatialFeedback, type SpatialSurfaceState } from "./material";
+import { colorWithAlpha, resolveSpatialKeyframes, type GoozzSpatialMaterial, type SpatialFeedback, type SpatialSurfaceState } from "./material";
 import { SpatialLayerMirrorContext, useOptionalSpatialContext, useSpatialPointerVoice, type SpatialFieldHandle } from "./input";
 import { wheelScroll } from "./scroll-state";
 import { useSpatialValue } from "./state";
@@ -13,14 +13,14 @@ import { SpatialCast } from "./cast";
 import { caretAnchor, caretEdge, caretTo, fieldWheel, lineCaretStep, moveCaret, offsetAtPoint, SPATIAL_CARET_PX, wordAround, type SpatialCaret, type SpatialCaretStep } from "./text-state";
 import { SpatialTextEntry, type SpatialFieldView } from "./text-entry";
 import { lineHeightPx } from "./text-style";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { useSpatialPose } from "./use-motion";
 import { useSpatialWheel } from "./wheel";
 
 /**
- * .cz-input, as the kit writes it: --cz-size-control-md tall at the least; --cz-space-2 above and below its text
- * and --cz-space-4 on either side, inside a --cz-border-thick border; a flush 3px ring of --cz-danger at 25%
- * while it is invalid; under Liquid Glass --cz-surface-top kept at 88% with the focus (glass.css). A textarea is
+ * .gz-input, as the kit writes it: --gz-size-control-md tall at the least; --gz-space-2 above and below its text
+ * and --gz-space-4 on either side, inside a --gz-border-thick border; a flush 3px ring of --gz-danger at 25%
+ * while it is invalid; under Liquid Glass --gz-surface-top kept at 88% with the focus (glass.css). A textarea is
  * 96px tall at the least. The demos of the kit give a field max-w-sm: 384px.
  */
 export const FIELD = {
@@ -28,13 +28,13 @@ export const FIELD = {
   padding: { x: "4", y: "2" },
   invalidAlpha: 0.25,
   focusKeep: SPATIAL_FIELD_FOCUS_KEEP,
-  /** The light line under a field (.cz-input: 0 2px 0 color-mix(in srgb, var(--cz-surface-top) 70%, transparent)). */
+  /** The light line under a field (.gz-input: 0 2px 0 color-mix(in srgb, var(--gz-surface-top) 70%, transparent)). */
   light: { y: 2, keep: 0.7 },
   minHeight: 96,
   width: 384,
 } as const;
 
-/** .cz-input changes its face with the pointer and the focus, never its shape: no lift and no filter in any state. */
+/** .gz-input changes its face with the pointer and the focus, never its shape: no lift and no filter in any state. */
 const STILL: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
 
 /** Where a line's ends are reached with Cmd: a Mac. Home and End only scroll there. */
@@ -100,7 +100,7 @@ export function useSpatialField({
   required = false,
   maxLength,
 }: UseSpatialFieldOptions): SpatialFieldState {
-  const { px, tokens } = useCozySpatialTheme();
+  const { px, tokens } = useGoozzSpatialTheme();
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
@@ -302,14 +302,14 @@ export type SpatialFieldProps = {
   masked?: boolean;
   placeholder?: string;
   disabled?: boolean;
-  /** The text can be read and selected, not changed (.cz-input[readonly] is the field as it rests). */
+  /** The text can be read and selected, not changed (.gz-input[readonly] is the field as it rests). */
   readOnly?: boolean;
-  /** Marks the field invalid (.cz-input[aria-invalid="true"]): a --cz-danger border, a flush 3px ring at 25%, and a shake when it turns so. */
+  /** Marks the field invalid (.gz-input[aria-invalid="true"]): a --gz-danger border, a flush 3px ring at 25%, and a shake when it turns so. */
   invalid?: boolean;
   required?: boolean;
   maxLength?: number;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   /**
    * Where the field stands in the frame around it (useSpatialFrame: a board, a window that scrolls), in design
    * px, the way it is sized and placed on a board in 2D. `width`, `height` and `position` are then not read.
@@ -322,7 +322,7 @@ export type SpatialFieldProps = {
   scale?: number;
   /** Physical width in metres when `box` does not place it. Default: the 384px (max-w-sm) the kit's own field demos are given. */
   width?: number;
-  /** Physical height in metres when `box` does not place it. Default: 48px, --cz-size-control-md; 96px for several lines (textarea.cz-input). */
+  /** Physical height in metres when `box` does not place it. Default: 48px, --gz-size-control-md; 96px for several lines (textarea.gz-input). */
   height?: number;
   /** Drawn on the face after the text: an icon, which the text makes room for with `inset`. */
   children?: React.ReactNode;
@@ -332,8 +332,8 @@ export type SpatialFieldProps = {
 };
 
 /**
- * A field you write in, the .cz-input of the kit with its well cut into the face: tactile plastic that lightens
- * when hovered and takes --cz-primary for its rim with the focus, or Liquid Glass. Press in it to put the caret
+ * A field you write in, the .gz-input of the kit with its well cut into the face: tactile plastic that lightens
+ * when hovered and takes --gz-primary for its rim with the focus, or Liquid Glass. Press in it to put the caret
  * there and type, drag to select, double click for a word; Tab reaches it and the screen reader reads it as the
  * field it is. With `multiline` it wraps its lines and moves the caret by them with Up and Down.
  */
@@ -364,14 +364,14 @@ function SpatialField({
   name,
 }: SpatialFieldProps) {
   const controlId = id ?? `spatial-field-${React.useId()}`;
-  const { tokens, px, colors } = useCozySpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   // On a board the field is as big and as far along as its box says, in design px of the board.
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(multiline ? FIELD.minHeight : tokens.size[FIELD.height])];
   const field = useSpatialField({ id: controlId, label, value, defaultValue, onValueChange, multiline, masked, placeholder, disabled, readOnly, invalid, required, maxLength });
 
   const glass = colors.isGlass && !disabled;
-  // The content box of the field, where its text is written: inside its border and its padding (.cz-input).
+  // The content box of the field, where its text is written: inside its border and its padding (.gz-input).
   const border = spatialBorderPx("field", glass, tokens);
   const across = border + tokens.space[FIELD.padding.x];
   const tall = size[1] / px(1);
@@ -386,14 +386,14 @@ function SpatialField({
     height: Math.max(0, tall - 2 * down),
   };
 
-  // .cz-input:hover:not(:disabled): the well runs out at --cz-surface-top.
+  // .gz-input:hover:not(:disabled): the well runs out at --gz-surface-top.
   const state: SpatialSurfaceState = disabled ? "disabled" : field.hovered ? "hover" : "rest";
-  // .cz-input[aria-invalid="true"]: cz-shake, once, each time the field turns invalid.
+  // .gz-input[aria-invalid="true"]: gz-shake, once, each time the field turns invalid.
   const shake = useSpatialPose(invalid ? resolveSpatialKeyframes("shake", tokens) : null, invalid);
 
   return (
     <group ref={field.root} position={placed.at} rotation={rotation} scale={scale} name={name ?? controlId} userData={{ spatialLabel: label }}>
-      {/* The light line under a field of plastic. .cz-input:focus and .cz-input[aria-invalid] replace it with their own shadow, and glass.css leaves it out. */}
+      {/* The light line under a field of plastic. .gz-input:focus and .gz-input[aria-invalid] replace it with their own shadow, and glass.css leaves it out. */}
       {!glass && !field.focused && !invalid && (
         <SpatialCast size={size} radius={tokens.radius.md} shadow={`0 ${FIELD.light.y}px 0 ${colorWithAlpha(colors.surfaceTop, FIELD.light.keep)}`} />
       )}
@@ -410,7 +410,7 @@ function SpatialField({
         band={0}
         invalid={invalid}
         invalidAlpha={FIELD.invalidAlpha}
-        // Any focus shows, from the keyboard or from a press: the rim changes, and there is no ring (.cz-input:focus).
+        // Any focus shows, from the keyboard or from a press: the rim changes, and there is no ring (.gz-input:focus).
         focus={field.focused && !disabled}
         pose={shake}
         handlers={field.handlers}

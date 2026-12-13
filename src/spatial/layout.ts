@@ -1,4 +1,4 @@
-// Single-line layout for Cozy Spatial faces: rows and columns measured in design px, the unit the tokens use.
+// Single-line layout for Goozz Spatial faces: rows and columns measured in design px, the unit the tokens use.
 // Dependency-free: the PR workflow runs the tests without node_modules.
 
 export type LayoutItem = {
@@ -100,9 +100,9 @@ export type GridTrack = number | { min: number; fr: number };
 
 /** One thing a grid places. */
 export type GridItem = {
-  /** The column it goes to, from 0, in the row the items before it left off (.cz-alert__description: grid-column: 2). */
+  /** The column it goes to, from 0, in the row the items before it left off (.gz-alert__description: grid-column: 2). */
   column?: number;
-  /** How many columns it takes; one unless said (.cz-inventory__empty: grid-column: 1 / -1). */
+  /** How many columns it takes; one unless said (.gz-inventory__empty: grid-column: 1 / -1). */
   span?: number;
   /** Its own size, for when it is not stretched to its cell. */
   width?: number;
@@ -252,25 +252,25 @@ export type CardRow = { label: string; value: string };
 export type CardMetrics = {
   /** Size of a text in a role, in design px, as it will be drawn. */
   measure: (text: string, role: CardRole) => { width: number; height: number };
-  /** Space around the content (.cz-card padding). */
+  /** Space around the content (.gz-card padding). */
   padding: number;
   /** Space between the title and its description (the card header's gap). */
   headerGap: number;
-  /** Space between the header, the divider and the block of rows (.cz-card gap). */
+  /** Space between the header, the divider and the block of rows (.gz-card gap). */
   gap: number;
-  /** Space between two rows (.cz-iteminfo__stats gap). */
+  /** Space between two rows (.gz-iteminfo__stats gap). */
   rowGap: number;
-  /** Space between a label and its value (.cz-iteminfo__stat gap). */
+  /** Space between a label and its value (.gz-iteminfo__stat gap). */
   labelGap: number;
-  /** Space inside the block of rows, across and down (.cz-iteminfo__stats padding). */
+  /** Space inside the block of rows, across and down (.gz-iteminfo__stats padding). */
   statsPadding: { x: number; y: number };
-  /** Thickness of the header divider (.cz-separator). */
+  /** Thickness of the header divider (.gz-separator). */
   divider: number;
   /** Side of the square control set in the top right corner of the header. The header is never shorter than it. */
   reserve: number;
 };
 
-/** A row: a muted label at the left, its value at the right (.cz-iteminfo__stat). */
+/** A row: a muted label at the left, its value at the right (.gz-iteminfo__stat). */
 export type CardRowLayout = { label: LayoutBox; value: LayoutBox };
 
 export type CardLayout = {
@@ -279,7 +279,7 @@ export type CardLayout = {
   title: LayoutBox;
   subtitle: LayoutBox | null;
   divider: LayoutBox | null;
-  /** The sunken block that holds every row (.cz-iteminfo__stats). */
+  /** The sunken block that holds every row (.gz-iteminfo__stats). */
   stats: LayoutBox | null;
   /** Each row, measured from the top-left corner of the card. */
   rows: CardRowLayout[];

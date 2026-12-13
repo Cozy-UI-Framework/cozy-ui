@@ -1,4 +1,4 @@
-// Materials for Cozy Spatial: palette roles, tactile plastic skins and Liquid Glass recipes.
+// Materials for Goozz Spatial: palette roles, tactile plastic skins and Liquid Glass recipes.
 // Every number comes from src/tokens/tokens.json through ./tokens, the same source as the 2D stylesheets.
 // Dependency-free (only ./tokens, ./motion and ./units): the PR workflow runs the tests without node_modules.
 import {
@@ -12,16 +12,16 @@ import {
 import { easeProgress, SPATIAL_EASINGS } from "./motion";
 import type { Bezier } from "./units";
 
-export type CozySpatialMaterial = "plastic" | "glass" | "paper";
+export type GoozzSpatialMaterial = "plastic" | "glass" | "paper";
 /** Kept for the public API: the scheme of the active palette. */
-export type CozySpatialScheme = SpatialScheme;
+export type GoozzSpatialScheme = SpatialScheme;
 
 /** Every palette role from tokens.json plus the resolved material. */
-export type CozySpatialColors = SpatialPalette & {
+export type GoozzSpatialColors = SpatialPalette & {
   /** Requested material from prop / SpatialProvider / nearest [data-material] attribute. */
-  material: CozySpatialMaterial;
+  material: GoozzSpatialMaterial;
   /** Active light or dark palette scheme. */
-  scheme: CozySpatialScheme;
+  scheme: GoozzSpatialScheme;
   /** True when prefers-reduced-transparency: reduce or prefers-contrast: more is active. */
   reducedTransparency: boolean;
   /** True when translucent Liquid Glass rendering should be active (material === "glass" && !reducedTransparency). */
@@ -30,8 +30,8 @@ export type CozySpatialColors = SpatialPalette & {
   isPaper?: boolean;
 };
 
-/** The default palette from tokens.json, used before the --cz-* variables are readable (SSR, no DOM). */
-export const SPATIAL_FALLBACK_COLORS: CozySpatialColors = {
+/** The default palette from tokens.json, used before the --gz-* variables are readable (SSR, no DOM). */
+export const SPATIAL_FALLBACK_COLORS: GoozzSpatialColors = {
   ...SPATIAL_DEFAULT_PALETTE,
   material: "plastic",
   scheme: SPATIAL_DEFAULT_SCHEME,
@@ -53,19 +53,19 @@ export function prefersReducedTransparency(): boolean {
 }
 
 export function resolveSpatialMaterial(opts: {
-  override?: CozySpatialMaterial;
-  contextMaterial?: CozySpatialMaterial;
+  override?: GoozzSpatialMaterial;
+  contextMaterial?: GoozzSpatialMaterial;
   domMaterial?: string | null;
   reducedTransparency?: boolean;
 }): {
-  requested: CozySpatialMaterial;
-  effective: CozySpatialMaterial;
+  requested: GoozzSpatialMaterial;
+  effective: GoozzSpatialMaterial;
   isGlass: boolean;
   isPaper: boolean;
 } {
-  const fromDom: CozySpatialMaterial =
+  const fromDom: GoozzSpatialMaterial =
     opts.domMaterial === "glass" ? "glass" : opts.domMaterial === "paper" ? "paper" : "plastic";
-  const requested: CozySpatialMaterial = opts.override ?? opts.contextMaterial ?? fromDom;
+  const requested: GoozzSpatialMaterial = opts.override ?? opts.contextMaterial ?? fromDom;
   const isGlass = requested === "glass" && !opts.reducedTransparency;
   const isPaper = requested === "paper";
   return {
@@ -160,17 +160,17 @@ export function brightnessInLinearLight(brightness: number): number {
 
 /**
  * What a surface is cut from. Five are the button variants; "surface" is the default face; "sunken" a well
- * (.cz-input); "tooltip" the tag of .cz-tooltip; the tint ones are the pale faces a rule lays under `--tone`
- * (.cz-toast--success: --tone: var(--cz-tint-success), the alert and the destructive and info toasts with it);
- * "info" and "accent" the faces of the badge variants that have no button counterpart (.cz-badge--info,
- * .cz-badge--accent, --cz-avatar's --cz-accent disc).
+ * (.gz-input); "tooltip" the tag of .gz-tooltip; the tint ones are the pale faces a rule lays under `--tone`
+ * (.gz-toast--success: --tone: var(--gz-tint-success), the alert and the destructive and info toasts with it);
+ * "info" and "accent" the faces of the badge variants that have no button counterpart (.gz-badge--info,
+ * .gz-badge--accent, --gz-avatar's --gz-accent disc).
  */
 export type SpatialTone = "surface" | "sunken" | "primary" | "secondary" | "success" | "reward" | "danger" | "tooltip" | "tint-success" | "tint-info" | "tint-danger" | "info" | "accent";
 
 /** Status colours: label dots, selected rings, gauge zones. */
 export type SpatialAccent = "surface" | "primary" | "reward" | "success" | "danger" | "info";
 
-function toneColours(colors: CozySpatialColors, tone: SpatialTone) {
+function toneColours(colors: GoozzSpatialColors, tone: SpatialTone) {
   switch (tone) {
     case "primary":
       return { face: colors.primary, wall: colors.primaryWall, fg: colors.primaryText };
@@ -184,19 +184,19 @@ function toneColours(colors: CozySpatialColors, tone: SpatialTone) {
       return { face: colors.danger, wall: colors.dangerWall, fg: colors.dangerText };
     case "sunken":
       return { face: colors.surfaceSunken, wall: colors.surfaceWall, fg: colors.text };
-    // .cz-tooltip: its tag on the outline colour it stands on (0 4px 0 var(--cz-outline)), its words in --cz-tooltip-text.
+    // .gz-tooltip: its tag on the outline colour it stands on (0 4px 0 var(--gz-outline)), its words in --gz-tooltip-text.
     case "tooltip":
       return { face: colors.tooltip, wall: colors.outline, fg: colors.tooltipText };
-    // A tint face (.cz-toast--success and the like, --tone: var(--cz-tint-*)): the satin dome of the rule lies
-    // over the pale tint, and the words stay --cz-text on it.
+    // A tint face (.gz-toast--success and the like, --tone: var(--gz-tint-*)): the satin dome of the rule lies
+    // over the pale tint, and the words stay --gz-text on it.
     case "tint-success":
       return { face: colors.tintSuccess, wall: colors.outline, fg: colors.text };
     case "tint-info":
       return { face: colors.tintInfo, wall: colors.outline, fg: colors.text };
     case "tint-danger":
       return { face: colors.tintDanger, wall: colors.outline, fg: colors.text };
-    // .cz-badge--info, .cz-badge--accent and the --cz-avatar disc: the palette keeps no wall of their own, and
-    // the rule that draws such a face throws its solid drop in the outline (.cz-badge: 0 3px 0 var(--cz-outline)),
+    // .gz-badge--info, .gz-badge--accent and the --gz-avatar disc: the palette keeps no wall of their own, and
+    // the rule that draws such a face throws its solid drop in the outline (.gz-badge: 0 3px 0 var(--gz-outline)),
     // so the outline is their wall.
     case "info":
       return { face: colors.info, wall: colors.outline, fg: colors.infoText };
@@ -208,7 +208,7 @@ function toneColours(colors: CozySpatialColors, tone: SpatialTone) {
 }
 
 /** The full-strength colour of a status tone ("surface" takes the focus ring colour, as a neutral accent). */
-export function spatialAccent(colors: CozySpatialColors, accent: SpatialAccent): string {
+export function spatialAccent(colors: GoozzSpatialColors, accent: SpatialAccent): string {
   switch (accent) {
     case "primary":
       return colors.primary;
@@ -243,18 +243,18 @@ function relativeLuminance(color: string): number | null {
   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
 }
 
-/** The share of --cz-danger the kit keeps in --cz-danger-ink (components.css). */
+/** The share of --gz-danger the kit keeps in --gz-danger-ink (components.css). */
 const DANGER_INK_SHARE = 0.78;
 
 /** Text is read on these faces of the kit: the card face and the wells cut into it. */
 const INK_SURFACES = ["surfaceTop", "surface", "surfaceSunken"] as const;
 
 /**
- * Text colour for a status tone written on a face. As the kit's --cz-danger-ink does, the tone is mixed toward
- * --cz-text until it reads as text: danger keeps the kit's share, and every other tone takes the most colourful
- * share that is still WCAG AA (4.5:1) on each card surface. "surface" is --cz-text itself.
+ * Text colour for a status tone written on a face. As the kit's --gz-danger-ink does, the tone is mixed toward
+ * --gz-text until it reads as text: danger keeps the kit's share, and every other tone takes the most colourful
+ * share that is still WCAG AA (4.5:1) on each card surface. "surface" is --gz-text itself.
  */
-export function spatialInk(colors: CozySpatialColors, accent: SpatialAccent): string {
+export function spatialInk(colors: GoozzSpatialColors, accent: SpatialAccent): string {
   if (accent === "surface") return colors.text;
   const full =
     accent === "danger" ? colors.danger
@@ -286,10 +286,10 @@ export type SpatialFeedback = {
 
 /**
  * The feedback of `state` for `material`, read from the motion/depth/feedback/glass tokens the 2D rules use:
- * plastic sinks to --cz-depth-press and squashes, glass swells to --cz-glass-press-scale.
+ * plastic sinks to --gz-depth-press and squashes, glass swells to --gz-glass-press-scale.
  */
 export function resolveSpatialFeedback(
-  material: CozySpatialMaterial,
+  material: GoozzSpatialMaterial,
   state: SpatialSurfaceState,
   tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS,
 ): SpatialFeedback {
@@ -314,11 +314,11 @@ export function resolveSpatialFeedback(
   return { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: tokens.depth.lift };
 }
 
-/** What .cz-slider__thumb does when it is used. */
+/** What .gz-slider__thumb does when it is used. */
 const THUMB = { hover: 1.1, dragScaleX: 1.12, dragScaleY: 0.92, dragDrop: 2 } as const;
 
 /**
- * The feedback of a slider thumb (.cz-slider__thumb): scale 1.1 while hovered, 1.12 by 0.92 while it is dragged.
+ * The feedback of a slider thumb (.gz-slider__thumb): scale 1.1 while hovered, 1.12 by 0.92 while it is dragged.
  * It never lifts or brightens; its wall is its own depth.
  */
 export function resolveSpatialThumbFeedback(state: SpatialSurfaceState): SpatialFeedback {
@@ -327,10 +327,10 @@ export function resolveSpatialThumbFeedback(state: SpatialSurfaceState): Spatial
   return { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
 }
 
-/** How far a thumb sinks while it is dragged (.cz-slider__thumb:active, translate: 0 2px), in design px. */
+/** How far a thumb sinks while it is dragged (.gz-slider__thumb:active, translate: 0 2px), in design px. */
 export const SPATIAL_THUMB_DRAG_DROP = THUMB.dragDrop;
 
-/** A press that only scales, as .cz-checkbox:active does (scale: 0.9): no sink, no filter. */
+/** A press that only scales, as .gz-checkbox:active does (scale: 0.9): no sink, no filter. */
 export function scaledSpatialFeedback(scale: number): SpatialFeedback {
   return { brightness: 1, saturate: 1, scaleX: scale, scaleY: scale, lift: null };
 }
@@ -419,11 +419,11 @@ export type SpatialKeyframes = {
 export const SPATIAL_EASE_IN: Bezier = SPATIAL_EASINGS["ease-in"];
 
 /**
- * The one-shot animations components.css defines: @keyframes cz-jelly (a checkbox and a radio dot when they
- * are chosen), cz-squish (the switch thumb landing), cz-stamp (the check mark appearing), cz-shake (an invalid
- * switch), and those that bring a floating layer in and out: cz-pop (.cz-popover, .cz-menu, .cz-toast), cz-bounce-in
- * (.cz-dialog), cz-drop-out (a dialog closing), cz-fade-in (.cz-overlay), cz-fade-out (a popover, a menu or a
- * tooltip closing) and cz-swing (.cz-tooltip).
+ * The one-shot animations components.css defines: @keyframes gz-jelly (a checkbox and a radio dot when they
+ * are chosen), gz-squish (the switch thumb landing), gz-stamp (the check mark appearing), gz-shake (an invalid
+ * switch), and those that bring a floating layer in and out: gz-pop (.gz-popover, .gz-menu, .gz-toast), gz-bounce-in
+ * (.gz-dialog), gz-drop-out (a dialog closing), gz-fade-in (.gz-overlay), gz-fade-out (a popover, a menu or a
+ * tooltip closing) and gz-swing (.gz-tooltip).
  */
 export type SpatialAnimation = "jelly" | "squish" | "stamp" | "shake" | "pop" | "bounce-in" | "drop-out" | "fade-in" | "fade-out" | "swing";
 
@@ -449,24 +449,24 @@ const KEYS: Record<SpatialAnimation, SpatialKey[]> = {
 
 /** How long and on what easing the first rule of the kit plays each animation. */
 const TIMING: Record<SpatialAnimation, (motion: SpatialTokens["motion"]) => { durationMs: number; ease: Bezier }> = {
-  // cz-jelly, .cz-checkbox[data-state="checked"], and cz-shake: --cz-motion-slow on ease-out
+  // gz-jelly, .gz-checkbox[data-state="checked"], and gz-shake: --gz-motion-slow on ease-out
   jelly: (m) => ({ durationMs: m.slow, ease: m.easeOut }),
-  // cz-squish, .cz-switch__thumb: --cz-motion-base on ease-out
+  // gz-squish, .gz-switch__thumb: --gz-motion-base on ease-out
   squish: (m) => ({ durationMs: m.base, ease: m.easeOut }),
-  // cz-stamp, .cz-checkbox__check: --cz-motion-base on ease-bounce
+  // gz-stamp, .gz-checkbox__check: --gz-motion-base on ease-bounce
   stamp: (m) => ({ durationMs: m.base, ease: m.easeBounce }),
   shake: (m) => ({ durationMs: m.slow, ease: m.easeOut }),
-  // .cz-popover, .cz-menu: --cz-motion-base on ease-out
+  // .gz-popover, .gz-menu: --gz-motion-base on ease-out
   pop: (m) => ({ durationMs: m.base, ease: m.easeOut }),
-  // .cz-dialog: --cz-motion-slow on ease-out
+  // .gz-dialog: --gz-motion-slow on ease-out
   "bounce-in": (m) => ({ durationMs: m.slow, ease: m.easeOut }),
-  // .cz-dialog[data-state="closed"]: --cz-motion-base on ease-in
+  // .gz-dialog[data-state="closed"]: --gz-motion-base on ease-in
   "drop-out": (m) => ({ durationMs: m.base, ease: SPATIAL_EASE_IN }),
-  // .cz-overlay: --cz-motion-base on the keyword ease-out, not on the kit's --cz-motion-ease-out
+  // .gz-overlay: --gz-motion-base on the keyword ease-out, not on the kit's --gz-motion-ease-out
   "fade-in": (m) => ({ durationMs: m.base, ease: SPATIAL_EASINGS["ease-out"] }),
-  // .cz-popover[data-state="closed"]: --cz-motion-fast on ease-in
+  // .gz-popover[data-state="closed"]: --gz-motion-fast on ease-in
   "fade-out": (m) => ({ durationMs: m.fast, ease: SPATIAL_EASE_IN }),
-  // .cz-tooltip: --cz-motion-slow on ease-out
+  // .gz-tooltip: --gz-motion-slow on ease-out
   swing: (m) => ({ durationMs: m.slow, ease: m.easeOut }),
 };
 
@@ -475,18 +475,18 @@ export function resolveSpatialKeyframes(name: SpatialAnimation, tokens: SpatialT
   return { keys: KEYS[name], ...TIMING[name](tokens.motion) };
 }
 
-/** How far a sheet slides in from, and out to: its own size and a tenth more (cz-slide-r, -l, -t, -b). */
+/** How far a sheet slides in from, and out to: its own size and a tenth more (gz-slide-r, -l, -t, -b). */
 const SHEET_TRAVEL = 1.1;
 
 /**
  * How a floating layer comes in and goes out, as the rule of each times it:
- * - popover and menu: cz-pop on --cz-motion-base, and cz-fade-out on --cz-motion-fast when closed;
- * - tooltip: cz-swing on --cz-motion-slow, and cz-fade-out on --cz-motion-fast when closed;
- * - dialog: cz-bounce-in on --cz-motion-slow, and cz-drop-out on --cz-motion-base on ease-in when closed;
- * - overlay: cz-fade-in on --cz-motion-base, and cz-fade-out on --cz-motion-base on ease-in when closed;
- * - toast: cz-pop on --cz-motion-slow, where 2D plays cz-toast-in (it squashes the width only, for sonner measures a
+ * - popover and menu: gz-pop on --gz-motion-base, and gz-fade-out on --gz-motion-fast when closed;
+ * - tooltip: gz-swing on --gz-motion-slow, and gz-fade-out on --gz-motion-fast when closed;
+ * - dialog: gz-bounce-in on --gz-motion-slow, and gz-drop-out on --gz-motion-base on ease-in when closed;
+ * - overlay: gz-fade-in on --gz-motion-base, and gz-fade-out on --gz-motion-base on ease-in when closed;
+ * - toast: gz-pop on --gz-motion-slow, where 2D plays gz-toast-in (it squashes the width only, for sonner measures a
  *   toast as it mounts; a 3D board has no such measure). sonner closes a toast its own way;
- * - a sheet: cz-slide-r, -l, -t or -b on --cz-motion-slow on ease-bounce, and its -out on --cz-motion-base on
+ * - a sheet: gz-slide-r, -l, -t or -b on --gz-motion-slow on ease-bounce, and its -out on --gz-motion-base on
  *   ease-in, over `size` design px: the slide is 110% of the sheet's own size.
  * Every closing rule plays its animation `forwards`, so what a layer leaves at the end of its exit it keeps
  * until the layer is gone: a sheet closed stays out of sight, a popover stays transparent.
@@ -499,8 +499,8 @@ export function resolveSpatialLayerMotion(
   size: { width: number; height: number } = { width: 0, height: 0 },
 ): { enter: SpatialKeyframes; exit: SpatialKeyframes } {
   const m = tokens.motion;
-  // A closing rule plays its animation forwards (.cz-popover[data-state="closed"], .cz-tooltip, .cz-dialog,
-  // .cz-overlay, .cz-sheet--*), so what the layer ends its exit on it keeps until it is gone.
+  // A closing rule plays its animation forwards (.gz-popover[data-state="closed"], .gz-tooltip, .gz-dialog,
+  // .gz-overlay, .gz-sheet--*), so what the layer ends its exit on it keeps until it is gone.
   const play = (animation: SpatialAnimation, closing = false, durationMs = TIMING[animation](m).durationMs): SpatialKeyframes => ({
     keys: KEYS[animation],
     durationMs,
@@ -643,11 +643,11 @@ export type SpatialPlasticSkin = {
 };
 
 /**
- * Colours of a tactile plastic block (.cz-button anatomy): face, wall, border, the disabled dashed look and
+ * Colours of a tactile plastic block (.gz-button anatomy): face, wall, border, the disabled dashed look and
  * the feedback of its state. Everything is full strength; a surface applies `feedback` with adjustColor.
  */
 export function resolveSpatialSkin(
-  colors: CozySpatialColors,
+  colors: GoozzSpatialColors,
   tone: SpatialTone,
   state: SpatialSurfaceState,
   tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS,
@@ -688,7 +688,7 @@ export function resolveSpatialSkin(
 
 /** ------------------------------------------------------------------ Liquid Glass */
 
-/** "track" is a sunken glass well: the trays of segmented controls and tab lists; the tint ones a board keeps its --tone at --cz-glass-board (glass.css, .cz-toast under glass). */
+/** "track" is a sunken glass well: the trays of segmented controls and tab lists; the tint ones a board keeps its --tone at --gz-glass-board (glass.css, .gz-toast under glass). */
 export type SpatialGlassVariant = "primary" | "reward" | "success" | "secondary" | "destructive" | "surface" | "track" | "tint-success" | "tint-info" | "tint-danger" | "info" | "accent";
 
 export type SpatialGlassSwatch = {
@@ -712,19 +712,19 @@ export type SpatialGlassSwatch = {
  */
 const GLASS_MESH_OPACITY = { prominent: 0.76, soft: 0.66, board: 0.72 } as const;
 
-/** The ink a dark palette dims with instead of the white veil (glass.css, --cz-glass-fill). */
+/** The ink a dark palette dims with instead of the white veil (glass.css, --gz-glass-fill). */
 const GLASS_VEIL_INK = "#0c0a14";
 
 export type SpatialGlassFill = {
   /** Tint of the glass before transparency. */
   tintHex: string;
-  /** Share of the tint the face keeps (--cz-glass-board, -tint or -tint-soft); 1 when transparency is reduced. */
+  /** Share of the tint the face keeps (--gz-glass-board, -tint or -tint-soft); 1 when transparency is reduced. */
   alpha: number;
   /** Label colour, AA over the fill. */
   fg: string;
 };
 
-/** The --cz-glass-* share each variant is cut with. */
+/** The --gz-glass-* share each variant is cut with. */
 const GLASS_KEEP = {
   surface: "board",
   primary: "tint",
@@ -733,11 +733,11 @@ const GLASS_KEEP = {
   reward: "tintSoft",
   secondary: "tintSoft",
   track: "track",
-  // A tint board under glass keeps its --tone at --cz-glass-board (glass.css: color-mix(in srgb, var(--tone) var(--cz-glass-board), transparent)).
+  // A tint board under glass keeps its --tone at --gz-glass-board (glass.css: color-mix(in srgb, var(--tone) var(--gz-glass-board), transparent)).
   "tint-success": "board",
   "tint-info": "board",
   "tint-danger": "board",
-  // .cz-badge--info, .cz-badge--accent (glass.css: the badge set deepened to --cz-glass-tint, the rest at --cz-glass-tint-soft)
+  // .gz-badge--info, .gz-badge--accent (glass.css: the badge set deepened to --gz-glass-tint, the rest at --gz-glass-tint-soft)
   info: "tint",
   accent: "tintSoft",
 } as const;
@@ -752,7 +752,7 @@ const GLASS_VARIANT: Record<SpatialTone, SpatialGlassVariant> = {
   reward: "reward",
   danger: "destructive",
   tooltip: "surface",
-  // A tint board keeps its --tone at --cz-glass-board (glass.css, .cz-toast), its words in --cz-text.
+  // A tint board keeps its --tone at --gz-glass-board (glass.css, .gz-toast), its words in --gz-text.
   "tint-success": "tint-success",
   "tint-info": "tint-info",
   "tint-danger": "tint-danger",
@@ -762,26 +762,26 @@ const GLASS_VARIANT: Record<SpatialTone, SpatialGlassVariant> = {
 
 /** The face of one Liquid Glass variant, before the rim and the mesh body. */
 export function spatialGlassFill(
-  colors: CozySpatialColors,
+  colors: GoozzSpatialColors,
   variant: SpatialGlassVariant,
   tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS,
 ): SpatialGlassFill {
   const g = tokens.glass;
   const { face, fg } = variant === "track" ? { face: colors.surfaceSunken, fg: colors.text } : toneColours(colors, variant === "destructive" ? "danger" : variant);
-  // Prominent glass is deepened toward --cz-text first, so its light label stays AA (glass.css, --cz-glass-deepen).
+  // Prominent glass is deepened toward --gz-text first, so its light label stays AA (glass.css, --gz-glass-deepen).
   const tintHex = GLASS_KEEP[variant] === "tint" ? mixHexColors(face, colors.text, g.deepen) : face;
-  // .cz-badge--info keeps --cz-glass-tint-info, more colour than the deepened set, to stay AA (glass.css:189).
+  // .gz-badge--info keeps --gz-glass-tint-info, more colour than the deepened set, to stay AA (glass.css:189).
   const alpha = colors.reducedTransparency ? 1 : variant === "info" ? g.tintInfo : g[GLASS_KEEP[variant]];
   return { tintHex, alpha, fg };
 }
 
 /**
- * Liquid Glass colours for 3D controls, matching src/styles/glass.css: boards keep --cz-surface at
- * --cz-glass-board, prominent actions are deepened toward --cz-text and kept at --cz-glass-tint, reward and
- * secondary at --cz-glass-tint-soft.
+ * Liquid Glass colours for 3D controls, matching src/styles/glass.css: boards keep --gz-surface at
+ * --gz-glass-board, prominent actions are deepened toward --gz-text and kept at --gz-glass-tint, reward and
+ * secondary at --gz-glass-tint-soft.
  */
 export function computeSpatialGlassSwatch(
-  colors: CozySpatialColors,
+  colors: GoozzSpatialColors,
   variant: SpatialGlassVariant,
   tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS,
 ): SpatialGlassSwatch {
@@ -806,22 +806,22 @@ export function computeSpatialGlassSwatch(
  */
 export type SpatialShade = { stops: { at: number; color: string }[]; angle: number };
 
-/** Where --cz-page sits in the background gradient of a floating board (.cz-dialog, .cz-sheet). */
+/** Where --gz-page sits in the background gradient of a floating board (.gz-dialog, .gz-sheet). */
 const BOARD_PAGE_AT = { dialog: 0.52, sheet: 0.4 } as const;
-/** .cz-popover and .cz-menu: --cz-surface halfway down their background gradient. */
+/** .gz-popover and .gz-menu: --gz-surface halfway down their background gradient. */
 const POPOVER_FACE_MID = 0.5;
-/** .cz-tooltip: its top is --cz-tooltip mixed 82% with white, and the plain colour from 60%. */
+/** .gz-tooltip: its top is --gz-tooltip mixed 82% with white, and the plain colour from 60%. */
 const TAG_TOP = { share: 0.82, at: 0.6 } as const;
 
 /**
  * The shades the kit paints: the track of a checked switch, the filled range of a slider, the surface gradient
- * of a floating board (.cz-popover, .cz-menu), the boards of a dialog and a sheet, and the tag of a tooltip. A
+ * of a floating board (.gz-popover, .gz-menu), the boards of a dialog and a sheet, and the tag of a tooltip. A
  * shade of any other rule is read from the rule's own words (cssGradient, paintGradient).
  */
 export type SpatialShadeName = "switch-on" | "range" | "popover" | "dialog" | "sheet" | "tag";
 
-/** The shades, as .cz-switch[data-state="checked"], .cz-slider__range, .cz-popover, .cz-dialog, .cz-sheet and .cz-tooltip write them; the white and black are the rule's own. */
-const SHADES: Record<SpatialShadeName, (colors: CozySpatialColors) => SpatialShade> = {
+/** The shades, as .gz-switch[data-state="checked"], .gz-slider__range, .gz-popover, .gz-dialog, .gz-sheet and .gz-tooltip write them; the white and black are the rule's own. */
+const SHADES: Record<SpatialShadeName, (colors: GoozzSpatialColors) => SpatialShade> = {
   "switch-on": (colors) => ({
     angle: 180,
     stops: [
@@ -850,13 +850,13 @@ const SHADES: Record<SpatialShadeName, (colors: CozySpatialColors) => SpatialSha
   }),
 };
 
-/** linear-gradient(180deg, var(--cz-surface-top) 0, var(--cz-page) <at>, var(--cz-surface-bottom) 100%) */
-function board(colors: CozySpatialColors, pageAt: number): SpatialShade {
+/** linear-gradient(180deg, var(--gz-surface-top) 0, var(--gz-page) <at>, var(--gz-surface-bottom) 100%) */
+function board(colors: GoozzSpatialColors, pageAt: number): SpatialShade {
   return { angle: 180, stops: [{ at: 0, color: colors.surfaceTop }, { at: pageAt, color: colors.page }, { at: 1, color: colors.surfaceBottom }] };
 }
 
 /** One of the kit's shades over a face, for a palette. */
-export function resolveSpatialShade(colors: CozySpatialColors, shade: SpatialShadeName): SpatialShade {
+export function resolveSpatialShade(colors: GoozzSpatialColors, shade: SpatialShadeName): SpatialShade {
   return SHADES[shade](colors);
 }
 
@@ -865,14 +865,14 @@ export type SpatialJewel = { at: { x: number; y: number }; stops: { at: number; 
 
 /**
  * The backgrounds of the kit's round pieces:
- * - "surface", .cz-switch__thumb and .cz-slider__thumb in plastic: the light at 35% 28%, a white catchlight
- *   to 18%, --cz-surface from 42% and --cz-surface-sunken at the rim.
- * - "success", .cz-radio__dot: the light at 35% 30%, --cz-success-bright 40% toward white to 20%,
- *   --cz-success-bright from 60% and --cz-success at the rim.
+ * - "surface", .gz-switch__thumb and .gz-slider__thumb in plastic: the light at 35% 28%, a white catchlight
+ *   to 18%, --gz-surface from 42% and --gz-surface-sunken at the rim.
+ * - "success", .gz-radio__dot: the light at 35% 30%, --gz-success-bright 40% toward white to 20%,
+ *   --gz-success-bright from 60% and --gz-success at the rim.
  * - "highlight", the same thumbs under Liquid Glass (glass.css): a white catchlight at 90% to 14%, run out
  *   by 42%, over the clear veil the face is filled with.
  */
-export function resolveSpatialJewel(colors: CozySpatialColors, tone: "surface" | "success" | "highlight"): SpatialJewel {
+export function resolveSpatialJewel(colors: GoozzSpatialColors, tone: "surface" | "success" | "highlight"): SpatialJewel {
   if (tone === "success") {
     const highlight = mixHexColors(colors.successBright, "#ffffff", 0.4);
     return { at: { x: 0.35, y: 0.3 }, stops: [{ at: 0, color: highlight }, { at: 0.2, color: highlight }, { at: 0.6, color: colors.successBright }, { at: 1, color: colors.success }] };
@@ -887,12 +887,12 @@ export function resolveSpatialJewel(colors: CozySpatialColors, tone: "surface" |
 export type SpatialGlassVeil = SpatialGlassFill & { meshOpacity: number };
 
 /**
- * A clear glass veil: --cz-glass-fill, or --cz-glass-fill-hover for "hover" (glass.css). White over the backdrop
- * in a light palette; in a dark one --cz-glass-fill is the ink that dims instead, and the hover veil a faint
+ * A clear glass veil: --gz-glass-fill, or --gz-glass-fill-hover for "hover" (glass.css). White over the backdrop
+ * in a light palette; in a dark one --gz-glass-fill is the ink that dims instead, and the hover veil a faint
  * white. With transparency reduced both are the opaque surfaces the 2D rule falls back to. The 3D body keeps the
  * veil's own share: a clear control stays clear.
  */
-export function resolveSpatialGlassVeil(colors: CozySpatialColors, veil: "fill" | "hover", tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS): SpatialGlassVeil {
+export function resolveSpatialGlassVeil(colors: GoozzSpatialColors, veil: "fill" | "hover", tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS): SpatialGlassVeil {
   if (colors.reducedTransparency) {
     return { tintHex: veil === "fill" ? colors.surface : colors.surfaceTop, alpha: 1, fg: colors.text, meshOpacity: 1 };
   }
@@ -907,7 +907,7 @@ export function resolveSpatialGlassVeil(colors: CozySpatialColors, veil: "fill" 
 
 /** Everything SpatialSurface needs to paint one face, in one shape for both materials. */
 export type SpatialSurfaceLook = {
-  material: CozySpatialMaterial;
+  material: GoozzSpatialMaterial;
   /** Plastic: face colour. Glass: tint colour of the mesh body. */
   face: string;
   /** Label colour on the face. */
@@ -934,7 +934,7 @@ export type SpatialSurfaceLook = {
  * material is glass. Colours are full strength here; the surface applies `feedback` when it paints.
  */
 export function resolveSpatialSurface(
-  colors: CozySpatialColors,
+  colors: GoozzSpatialColors,
   tone: SpatialTone,
   state: SpatialSurfaceState,
   tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS,

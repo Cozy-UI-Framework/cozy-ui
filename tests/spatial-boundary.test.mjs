@@ -1,4 +1,4 @@
-// The boundaries of Cozy Spatial. A component assembles surfaces, text and parts and decides no look of its
+// The boundaries of Goozz Spatial. A component assembles surfaces, text and parts and decides no look of its
 // own: the look of every material, colour, shadow and shape is decided once in the foundation modules, so a
 // component that paints its own drifts from the kit. And the registry carries every foundation file, so what a
 // project installs is what the components import.
@@ -71,6 +71,6 @@ test("the registry carries each foundation file, and every Spatial page is insta
     const name = file.replace(/\.ts$/, "");
     const item = registry.items.find((candidate) => candidate.name === name);
     assert.ok(item, `${name} has no registry item (run: pnpm spatial:collect)`);
-    assert.ok(item.registryDependencies.includes("Cozy-UI-Framework/cozy-ui/spatial-core"), `${name} does not depend on spatial-core`);
+    assert.ok(item.registryDependencies.includes("goozz-ui/goozz-ui/spatial-core"), `${name} does not depend on spatial-core`);
   }
 });

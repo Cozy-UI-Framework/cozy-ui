@@ -5,7 +5,7 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "declarationMap": false,
-    "outDir": "packages/cozy-ui/dist/types",
+    "outDir": "packages/goozz-ui/dist/types",
     "rootDir": "src",
     "types": ["vite/client"]
   },

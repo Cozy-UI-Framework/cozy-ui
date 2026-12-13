@@ -57,7 +57,7 @@ const CLEAR = [255, 255, 255, 0];
 const STRIPE = [255, 255, 255, 0.18];
 const same = (actual, expected, what) => assert.ok(actual && actual.every((v, i) => Math.abs(v - expected[i]) < 1e-9), `${what}: ${actual}`);
 
-test("a repeating gradient stripes the way the kit's rule does: .cz-progress__fill's -45deg bands, 8px clear and 8px white", () => {
+test("a repeating gradient stripes the way the kit's rule does: .gz-progress__fill's -45deg bands, 8px clear and 8px white", () => {
   // One tile of it, 22.63px square in design px, painted 109 canvas px wide: the canvas shares of the line.
   const { ctx, gradient } = recorder();
   const tile = 109;
@@ -88,7 +88,7 @@ test("a repeating gradient stripes the way the kit's rule does: .cz-progress__fi
 });
 
 test("a repeating gradient over a box lays its rounds from where the box's gradient line starts, as the 2D rule does", () => {
-  // .cz-plot-something's hatch and the scanlines of the kit: 180deg, 4px dark and 7px clear, round of 11px.
+  // .gz-plot-something's hatch and the scanlines of the kit: 180deg, 4px dark and 7px clear, round of 11px.
   const { ctx, gradient } = recorder();
   assert.equal(paintRepeatingGradient(ctx, [{ at: 0, color: "rgba(0, 0, 0, 0.28)" }, { at: 4, color: "rgba(0, 0, 0, 0.28)" }, { at: 4, color: "rgba(0, 0, 0, 0)" }, { at: 11, color: "rgba(0, 0, 0, 0)" }], 180, { x: 20, y: 30, w: 200, h: 50 }), true);
   const made = gradient();

@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const commit = (message) => {
-  const dir = mkdtempSync(join(tmpdir(), "cozy-commit-"));
+  const dir = mkdtempSync(join(tmpdir(), "goozz-commit-"));
   const file = join(dir, "msg");
   writeFileSync(file, message);
   try {
@@ -47,7 +47,7 @@ test("check-commit accepts Conventional Commits and rejects anything else", () =
 });
 
 test("Git-written merge and revert subjects pass", () => {
-  assert.equal(commit("Merge pull request #16 from Cozy-UI-Framework/feat/playground-and-fullscreen").status, 0);
+  assert.equal(commit("Merge pull request #16 from goozz-ui/feat/playground-and-fullscreen").status, 0);
   assert.equal(commit('Revert "feat(spatial): add SpatialGauge"').status, 0);
   assert.equal(commit('Revert "x"').status, 0, "a malformed revert is still left to Git");
   assert.equal(commit("Revert feat(spatial): add SpatialGauge").status, 1, "only the quoted form is Git's");

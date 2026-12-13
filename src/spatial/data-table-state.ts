@@ -1,62 +1,62 @@
-// The arithmetic of the kit's data table (.cz-dt__* in components.css and glass.css, drawn in 2D by
+// The arithmetic of the kit's data table (.gz-dt__* in components.css and glass.css, drawn in 2D by
 // src/components/ui/data-table.tsx on TanStack Table): the lengths its rules write, what the search and the
 // facets leave on the rows, how the pages count and cut, and what a facet button says it holds. The Spatial
 // one takes plain columns and rows and imports no package; this module is dependency-free, as the PR workflow
 // runs the tests without node_modules.
 
-/** The lengths of .cz-dt__* in design px, as components.css writes them. */
+/** The lengths of .gz-dt__* in design px, as components.css writes them. */
 export const DT = {
-  /** .cz-dt: gap var(--cz-space-3) between the toolbar, the board and the pager. */
-  /** .cz-dt__search: flex 1 1 220px, max-width 320px; svg 18px at left 12px; .cz-input min-height 40px, padding-left 38px. */
+  /** .gz-dt: gap var(--gz-space-3) between the toolbar, the board and the pager. */
+  /** .gz-dt__search: flex 1 1 220px, max-width 320px; svg 18px at left 12px; .gz-input min-height 40px, padding-left 38px. */
   searchWidth: 320,
   searchGlyph: 18,
   searchGlyphLeft: 12,
   searchFieldHeight: 40,
   searchPadLeft: 38,
-  /** .cz-dt__facet: gap 6px; min-height 40px; padding 0 12px; svg 16px; :hover translate 0 -1px; [data-active] box-shadow 0 3px 0. */
+  /** .gz-dt__facet: gap 6px; min-height 40px; padding 0 12px; svg 16px; :hover translate 0 -1px; [data-active] box-shadow 0 3px 0. */
   facetGap: 6,
   facetHeight: 40,
   facetPadX: 12,
   facetGlyph: 16,
   facetHoverLift: 1,
   facetActiveDrop: 3,
-  /** .cz-dt__facet-values: gap 4px, padding-left 6px, border-left 2px. */
+  /** .gz-dt__facet-values: gap 4px, padding-left 6px, border-left 2px. */
   facetValuesGap: 4,
   facetValuesPad: 6,
   facetValuesBorder: 2,
-  /** .cz-dt__chip: padding 0 6px; border-radius 6px; line-height 20px. */
+  /** .gz-dt__chip: padding 0 6px; border-radius 6px; line-height 20px. */
   chipPadX: 6,
   chipRadius: 6,
   chipLine: 20,
-  /** .cz-dt__pop: width 260px, padding var(--cz-space-2); .cz-dt__pop-search min-height 38px; .cz-dt__pop-list max-height 260px; .cz-dt__pop-item min-height 40px. */
+  /** .gz-dt__pop: width 260px, padding var(--gz-space-2); .gz-dt__pop-search min-height 38px; .gz-dt__pop-list max-height 260px; .gz-dt__pop-item min-height 40px. */
   popWidth: 260,
   popPad: 8,
   popSearchHeight: 38,
   popListHeight: 260,
   popItemHeight: 40,
-  /** .cz-dt__pop-foot: margin-top var(--cz-space-2); padding-top var(--cz-space-2); border-top 2px. */
+  /** .gz-dt__pop-foot: margin-top var(--gz-space-2); padding-top var(--gz-space-2); border-top 2px. */
   popFootBorder: 2,
-  /** .cz-dt__select-bar: min-height 48px; padding 2px var(--cz-space-2) 0 var(--cz-space-4); border-bottom 2px. */
+  /** .gz-dt__select-bar: min-height 48px; padding 2px var(--gz-space-2) 0 var(--gz-space-4); border-bottom 2px. */
   selectBarHeight: 48,
   selectBarPadTop: 2,
   selectBarBorder: 2,
-  /** .cz-dt__action.cz-button: margin-bottom 4px. */
+  /** .gz-dt__action.gz-button: margin-bottom 4px. */
   actionMargin: 4,
-  /** .cz-button--sm, the toolbar's Reset and the facet board's Clear filter: min-height var(--cz-size-control-sm), margin-bottom calc(var(--cz-depth-lift-sm) + 3px). */
+  /** .gz-button--sm, the toolbar's Reset and the facet board's Clear filter: min-height var(--gz-size-control-sm), margin-bottom calc(var(--gz-depth-lift-sm) + 3px). */
   smallButtonMargin: 3,
-  /** .cz-dt__board: margin-bottom calc(var(--cz-depth-lift-sm) + 4px), room for the wall under its shadow; it stands between the board and the pager, on top of the grid's gap. */
+  /** .gz-dt__board: margin-bottom calc(var(--gz-depth-lift-sm) + 4px), room for the wall under its shadow; it stands between the board and the pager, on top of the grid's gap. */
   boardMargin: 4,
-  /** .cz-dt__size-trigger.cz-select: width 78px; min-height 38px. */
+  /** .gz-dt__size-trigger.gz-select: width 78px; min-height 38px. */
   sizeTriggerWidth: 78,
   sizeTriggerHeight: 38,
-  /** .cz-dt__state: min-height 160px; .cz-dt__state--error svg: 24px. */
+  /** .gz-dt__state: min-height 160px; .gz-dt__state--error svg: 24px. */
   stateMinHeight: 160,
   errorGlyph: 24,
-  /** The selection column the 2D one adds (data-table.tsx: size 52), its checkbox 24px (.cz-table--data .cz-checkbox). */
+  /** The selection column the 2D one adds (data-table.tsx: size 52), its checkbox 24px (.gz-table--data .gz-checkbox). */
   selectColumn: 52,
   /** The loading bar of a selection cell (data-table.tsx draws Skeleton with width 22px there). */
   loadingSelect: 22,
-  /** The columns menu opens from the 44px square of .cz-button--icon .cz-button--sm; its glyph 1.15em of size-sm. */
+  /** The columns menu opens from the 44px square of .gz-button--icon .gz-button--sm; its glyph 1.15em of size-sm. */
   iconButton: 44,
   /** The loading rows the 2D one draws (data-table.tsx: Math.min(pagination.pageSize, 8)). */
   loadingRows: 8,
@@ -65,10 +65,10 @@ export const DT = {
   pageSizes: [10, 20, 50],
 } as const;
 
-/** The animation the selection bar comes in with, as .cz-dt__select-bar plays it. */
-export const DT_ANIMATION = { selectBar: "cz-rise var(--cz-motion-base) var(--cz-motion-ease-out)" } as const;
+/** The animation the selection bar comes in with, as .gz-dt__select-bar plays it. */
+export const DT_ANIMATION = { selectBar: "gz-rise var(--gz-motion-base) var(--gz-motion-ease-out)" } as const;
 
-/** The tokens .cz-dt is laid out with: its gaps, the small lift under its boards, and the sizes its buttons stand. */
+/** The tokens .gz-dt is laid out with: its gaps, the small lift under its boards, and the sizes its buttons stand. */
 export type DataTableLineTokens = {
   border: { thick: number };
   depth: { liftSm: number };
@@ -76,7 +76,7 @@ export type DataTableLineTokens = {
   size: { controlSm: number; touch: number };
 };
 
-/** One flex line of .cz-dt: how tall it stands, and where what it holds stands in it. */
+/** One flex line of .gz-dt: how tall it stands, and where what it holds stands in it. */
 export type DataTableLine = {
   /** How tall the line stands: as tall as the tallest margin box in it. */
   height: number;
@@ -85,10 +85,10 @@ export type DataTableLine = {
 };
 
 /**
- * Where the toolbar, the board and the pager of .cz-dt stand, in design px from the top of the table, as the
+ * Where the toolbar, the board and the pager of .gz-dt stand, in design px from the top of the table, as the
  * grid and its flex lines lay them out. A flex line stands as tall as the tallest margin box in it, and what a
- * line holds is centred in it by its margin box: an icon action (.cz-button--icon.cz-button--sm, 44px, with the
- * 4px .cz-dt__action puts under it) fills the 48px line from its top, and the 40px search is centred beside it.
+ * line holds is centred in it by its margin box: an icon action (.gz-button--icon.gz-button--sm, 44px, with the
+ * 4px .gz-dt__action puts under it) fills the 48px line from its top, and the 40px search is centred beside it.
  * The grid's gap stands between the margin boxes of two rows, so the board's own margin-bottom (lift-sm + 4px)
  * comes on top of the gap before the pager.
  */
@@ -100,13 +100,13 @@ export function dataTableLines(
     const height = tallest + margin;
     return { height, top: (box, under = 0) => (height - box - under) / 2 };
   };
-  // .cz-dt__toolbar and .cz-dt__pager: the tallest thing in each is an icon action, 44px and 4px under it. The search
-  // and a facet (40px) and .cz-button--sm (36px and lift-sm + 3px under it: 44px) fit under that.
+  // .gz-dt__toolbar and .gz-dt__pager: the tallest thing in each is an icon action, 44px and 4px under it. The search
+  // and a facet (40px) and .gz-button--sm (36px and lift-sm + 3px under it: 44px) fit under that.
   const toolbar = line(tokens.size.touch, DT.actionMargin);
   const pager = line(tokens.size.touch, DT.actionMargin);
   const gap = tokens.space["3"];
   const boardMargin = tokens.depth.liftSm + DT.boardMargin;
-  // .cz-dt__board: its border, the selection bar while rows are chosen, the head and the scrolling body.
+  // .gz-dt__board: its border, the selection bar while rows are chosen, the head and the scrolling body.
   const board = 2 * border + selectBar + headHeight + bodyHeight;
   const boardTop = toolbar.height + gap;
   const pagerTop = boardTop + board + boardMargin + gap;
@@ -118,39 +118,39 @@ export function dataTableLines(
     boardMargin,
     pagerTop,
     height: pagerTop + pager.height,
-    /** What stands under .cz-button--sm: the toolbar's Reset and the facet board's Clear filter. */
+    /** What stands under .gz-button--sm: the toolbar's Reset and the facet board's Clear filter. */
     smallButtonMargin: tokens.depth.liftSm + DT.smallButtonMargin,
   };
 }
 
 /** What the data table's own pieces paint themselves with in plastic, as their rules write them. */
 export const DT_PAINT = {
-  /** .cz-dt__select-bar: background color-mix(in srgb, var(--cz-reward) 30%, var(--cz-surface)); border-bottom 2px solid var(--cz-outline). */
-  selectBar: "color-mix(in srgb, var(--cz-reward) 30%, var(--cz-surface))",
-  selectBarRule: "var(--cz-outline)",
-  /** .cz-dt__facet: border var(--cz-border-thin) dashed var(--cz-outline-soft), background var(--cz-surface); :hover border-color var(--cz-outline). */
-  facetFace: "var(--cz-surface)",
-  facetBorder: "var(--cz-outline-soft)",
-  facetBorderHover: "var(--cz-outline)",
-  /** .cz-dt__facet[data-active]: border-style solid, border-color var(--cz-outline), box-shadow 0 3px 0 var(--cz-outline). */
-  facetBorderActive: "var(--cz-outline)",
-  facetDrop: "0 3px 0 var(--cz-outline)",
-  /** .cz-dt__facet-values: border-left 2px solid var(--cz-surface-sunken). */
-  facetValuesRule: "var(--cz-surface-sunken)",
-  /** .cz-dt__chip: background var(--cz-secondary), color var(--cz-secondary-text). */
-  chip: "var(--cz-secondary)",
-  /** .cz-dt__pop-item:hover: background color-mix(in srgb, var(--cz-secondary) 35%, transparent). */
-  popItemHover: "color-mix(in srgb, var(--cz-secondary) 35%, transparent)",
-  /** .cz-dt__pop-foot: border-top 2px solid var(--cz-surface-sunken). */
-  popFootRule: "var(--cz-surface-sunken)",
-  /** .cz-dt__state: border var(--cz-border-thin) dashed var(--cz-outline-soft); --error border-color var(--cz-danger). */
-  stateBorder: "var(--cz-outline-soft)",
-  stateBorderError: "var(--cz-danger)",
+  /** .gz-dt__select-bar: background color-mix(in srgb, var(--gz-reward) 30%, var(--gz-surface)); border-bottom 2px solid var(--gz-outline). */
+  selectBar: "color-mix(in srgb, var(--gz-reward) 30%, var(--gz-surface))",
+  selectBarRule: "var(--gz-outline)",
+  /** .gz-dt__facet: border var(--gz-border-thin) dashed var(--gz-outline-soft), background var(--gz-surface); :hover border-color var(--gz-outline). */
+  facetFace: "var(--gz-surface)",
+  facetBorder: "var(--gz-outline-soft)",
+  facetBorderHover: "var(--gz-outline)",
+  /** .gz-dt__facet[data-active]: border-style solid, border-color var(--gz-outline), box-shadow 0 3px 0 var(--gz-outline). */
+  facetBorderActive: "var(--gz-outline)",
+  facetDrop: "0 3px 0 var(--gz-outline)",
+  /** .gz-dt__facet-values: border-left 2px solid var(--gz-surface-sunken). */
+  facetValuesRule: "var(--gz-surface-sunken)",
+  /** .gz-dt__chip: background var(--gz-secondary), color var(--gz-secondary-text). */
+  chip: "var(--gz-secondary)",
+  /** .gz-dt__pop-item:hover: background color-mix(in srgb, var(--gz-secondary) 35%, transparent). */
+  popItemHover: "color-mix(in srgb, var(--gz-secondary) 35%, transparent)",
+  /** .gz-dt__pop-foot: border-top 2px solid var(--gz-surface-sunken). */
+  popFootRule: "var(--gz-surface-sunken)",
+  /** .gz-dt__state: border var(--gz-border-thin) dashed var(--gz-outline-soft); --error border-color var(--gz-danger). */
+  stateBorder: "var(--gz-outline-soft)",
+  stateBorderError: "var(--gz-danger)",
 } as const;
 
-/** What they paint themselves with under Liquid Glass (glass.css: .cz-dt__select-bar). */
+/** What they paint themselves with under Liquid Glass (glass.css: .gz-dt__select-bar). */
 export const DT_GLASS_PAINT = {
-  selectBar: "color-mix(in srgb, var(--cz-reward) 24%, transparent)",
+  selectBar: "color-mix(in srgb, var(--gz-reward) 24%, transparent)",
 } as const;
 
 /**

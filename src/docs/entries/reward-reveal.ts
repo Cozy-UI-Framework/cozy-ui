@@ -23,7 +23,7 @@ export const doc: ComponentDoc = {
     { name: "labels", type: "Partial<RewardRevealLabels>", default: "English", description: "rewards, received (\"You received {items}.\"), claim, none." },
   ],
   notes: [
-    "Built on the Cozy Dialog parts (Radix Dialog): focus is trapped, Escape closes, and focus lands on Claim so Enter collects.",
+    "Built on the Goozz Dialog parts (Radix Dialog): focus is trapped, Escape closes, and focus lands on Claim so Enter collects.",
     "Screen readers hear \"You received 250 × Coins (Common), ...\" in a live region when the modal opens.",
     "Reduced motion shows everything at once: no stagger, no bounce, no spinning rays, and the chest is already open.",
     "The component never gives anything. `onClaim` is your cue to update the game state.",

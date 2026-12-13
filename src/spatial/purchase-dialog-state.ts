@@ -1,4 +1,4 @@
-// The purchase dialog's rule words and arithmetic (.cz-purchase in components.css, its Liquid Glass half in glass.css, drawn
+// The purchase dialog's rule words and arithmetic (.gz-purchase in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/purchase-dialog.tsx). Dependency-free apart from the economy state module: the labels, the
 // fill of a template, the totals of a quantity, the held stepper's count, and the stacking of the dialog's rows.
 import { canAfford, isCurrencyPrice, type Price, type Wallet } from "./economy-state";
@@ -107,21 +107,21 @@ export function stackRows(heights: readonly number[], gap: number): { tops: numb
   return { tops, end: heights.length ? y - gap : 0 };
 }
 
-/** .cz-purchase and its parts, the numbers the rule writes (px unless it says em, or a token in the component). */
+/** .gz-purchase and its parts, the numbers the rule writes (px unless it says em, or a token in the component). */
 export const PURCHASE_RULE = {
-  /** .cz-purchase: max-width 420px. */
+  /** .gz-purchase: max-width 420px. */
   maxWidth: 420,
-  /** .cz-purchase__head: padding-right 48px, so the title stays clear of the close control. */
+  /** .gz-purchase__head: padding-right 48px, so the title stays clear of the close control. */
   headPadRight: 48,
-  /** .cz-purchase__item: padding var(--cz-space-3), gap var(--cz-space-3). */
+  /** .gz-purchase__item: padding var(--gz-space-3), gap var(--gz-space-3). */
   itemPadToken: "3",
-  /** .cz-purchase__icon, .cz-purchase__pop: 64px, padding 6px. */
+  /** .gz-purchase__icon, .gz-purchase__pop: 64px, padding 6px. */
   icon: 64,
   iconPad: 6,
-  /** .cz-purchase__pop: 96px, padding 10px. */
+  /** .gz-purchase__pop: 96px, padding 10px. */
   pop: 96,
   popPad: 10,
-  /** .cz-purchase__units: margin-left 0.5em, padding 1px 0.5em, border 2px, font-size 0.7em, weight 800, vertical-align 0.15em. */
+  /** .gz-purchase__units: margin-left 0.5em, padding 1px 0.5em, border 2px, font-size 0.7em, weight 800, vertical-align 0.15em. */
   unitsMarginEm: 0.5,
   unitsPadYPx: 1,
   unitsPadXEm: 0.5,
@@ -129,27 +129,27 @@ export const PURCHASE_RULE = {
   unitsFontEm: 0.7,
   unitsWeight: 800,
   unitsValignEm: 0.15,
-  /** .cz-purchase__name: line-height 1.25 at size-lg. */
+  /** .gz-purchase__name: line-height 1.25 at size-lg. */
   nameLineHeight: 1.25,
-  /** .cz-purchase__qty: min-width 2.2ch, weight 800. */
+  /** .gz-purchase__qty: min-width 2.2ch, weight 800. */
   qtyMinWidthCh: 2.2,
   qtyWeight: 800,
-  /** .cz-purchase__total: padding var(--cz-space-2) var(--cz-space-3). */
+  /** .gz-purchase__total: padding var(--gz-space-2) var(--gz-space-3). */
   totalPadYToken: "2",
   totalPadXToken: "3",
-  /** .cz-purchase__free: 19px, weight 800. */
+  /** .gz-purchase__free: 19px, weight 800. */
   freePx: 19,
   freeWeight: 800,
-  /** .cz-purchase__cur-icon: 22px. */
+  /** .gz-purchase__cur-icon: 22px. */
   curIcon: 22,
-  /** .cz-purchase__need: padding var(--cz-space-2) var(--cz-space-3). */
+  /** .gz-purchase__need: padding var(--gz-space-2) var(--gz-space-3). */
   needPadYToken: "2",
   needPadXToken: "3",
-  /** .cz-purchase__error: padding var(--cz-space-2) var(--cz-space-3), weight 700. */
+  /** .gz-purchase__error: padding var(--gz-space-2) var(--gz-space-3), weight 700. */
   errorWeight: 700,
-  /** .cz-purchase__success-text: size-lg, weight 800. */
+  /** .gz-purchase__success-text: size-lg, weight 800. */
   successWeight: 800,
-  /** .cz-purchase__success: padding var(--cz-space-3) 0. */
+  /** .gz-purchase__success: padding var(--gz-space-3) 0. */
   successPadToken: "3",
   /** The stepper's glyph: an svg of 16px with a 3px stroke, as the 2D buttons draw it (round caps). */
   glyphPx: 16,
@@ -158,15 +158,15 @@ export const PURCHASE_RULE = {
 
 /** The rule's words the component keeps: the item's rarity edge, the gradient of the total and the need. */
 export const PURCHASE_PAINT = {
-  item: "radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 60%), var(--cz-surface)",
-  icon: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--cz-surface-sunken)",
-  total: "var(--cz-surface-sunken)",
-  need: "color-mix(in srgb, var(--cz-danger) 14%, color-mix(in srgb, var(--cz-surface-top) var(--cz-glass-board), transparent))",
-  error: "var(--cz-danger)",
+  item: "radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 60%), var(--gz-surface)",
+  icon: "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--rarity, transparent) 22%, transparent), transparent 70%), var(--gz-surface-sunken)",
+  total: "var(--gz-surface-sunken)",
+  need: "color-mix(in srgb, var(--gz-danger) 14%, color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent))",
+  error: "var(--gz-danger)",
 } as const;
 
-/** The pop of the success icon (cz-purchase-pop, 0.6s, the spring): the rule's own words; reduced motion shows it settled. */
+/** The pop of the success icon (gz-purchase-pop, 0.6s, the spring): the rule's own words; reduced motion shows it settled. */
 export const PURCHASE_ANIMATION = {
-  pop: "cz-purchase-pop 0.6s var(--cz-motion-ease-spring) both",
+  pop: "gz-purchase-pop 0.6s var(--gz-motion-ease-spring) both",
   popDuration: 600,
 } as const;

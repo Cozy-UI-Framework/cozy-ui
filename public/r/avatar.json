@@ -8,12 +8,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "Cozy-UI-Framework/cozy-ui/cozy-theme"
+    "goozz-ui/goozz-ui/goozz-theme"
   ],
   "files": [
     {
       "path": "src/components/ui/avatar.tsx",
-      "content": "import * as React from \"react\";\nimport { Avatar as AvatarPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Avatar({ className, size = \"default\", ...props }: React.ComponentProps<typeof AvatarPrimitive.Root> & { size?: \"sm\" | \"default\" | \"lg\" }) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      className={cn(\"cz-avatar\", size !== \"default\" && `cz-avatar--${size}`, className)}\n      {...props}\n    />\n  );\n}\nfunction AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {\n  return <AvatarPrimitive.Image data-slot=\"avatar-image\" className={cn(className)} {...props} />;\n}\nfunction AvatarFallback({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {\n  return <AvatarPrimitive.Fallback data-slot=\"avatar-fallback\" className={cn(\"cz-avatar__fallback\", className)} {...props} />;\n}\n\nexport { Avatar, AvatarImage, AvatarFallback };\n",
+      "content": "import * as React from \"react\";\nimport { Avatar as AvatarPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Avatar({ className, size = \"default\", ...props }: React.ComponentProps<typeof AvatarPrimitive.Root> & { size?: \"sm\" | \"default\" | \"lg\" }) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      className={cn(\"gz-avatar\", size !== \"default\" && `gz-avatar--${size}`, className)}\n      {...props}\n    />\n  );\n}\nfunction AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {\n  return <AvatarPrimitive.Image data-slot=\"avatar-image\" className={cn(className)} {...props} />;\n}\nfunction AvatarFallback({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {\n  return <AvatarPrimitive.Fallback data-slot=\"avatar-fallback\" className={cn(\"gz-avatar__fallback\", className)} {...props} />;\n}\n\nexport { Avatar, AvatarImage, AvatarFallback };\n",
       "type": "registry:ui"
     }
   ],

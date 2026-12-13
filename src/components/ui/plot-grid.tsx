@@ -92,7 +92,7 @@ type PlotGridProps<T = unknown> = Omit<React.ComponentProps<"div">, "children" |
   labels?: Partial<PlotGridLabels>;
 };
 
-const DROP_EVENTS = ["cz-item-drag", "cz-item-drop", "cz-item-dragend"] as const;
+const DROP_EVENTS = ["gz-item-drag", "gz-item-drop", "gz-item-dragend"] as const;
 
 /** Elapsed share of a growing plot, 0 to 1. */
 export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: number): number {
@@ -101,25 +101,25 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
 }
 
 const Lock = () => (
-  <svg className="cz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+  <svg className="gz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
 );
 const Seed = () => (
-  <svg className="cz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--cz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
+  <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
 );
 const Drops = () => (
-  <svg className="cz-plot__drops" viewBox="0 0 24 24" aria-hidden>
-    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--cz-outline)" strokeWidth="1.2" />)}
+  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden>
+    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--gz-outline)" strokeWidth="1.2" />)}
   </svg>
 );
 const Spark = () => (
-  <svg className="cz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--cz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+  <svg className="gz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
 );
 
 function ProgressRing({ value }: { value: number }) {
   return (
-    <svg className="cz-plot__ring" viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="9.5" className="cz-plot__ring-bg" />
-      <circle cx="12" cy="12" r="9.5" className="cz-plot__ring-fg" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - value * 100} />
+    <svg className="gz-plot__ring" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" className="gz-plot__ring-bg" />
+      <circle cx="12" cy="12" r="9.5" className="gz-plot__ring-fg" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - value * 100} />
     </svg>
   );
 }
@@ -182,7 +182,7 @@ function TileView<T>({ tile, index, now, state, L, focus, selected, painting, dr
       aria-label={bits.join(", ")}
       aria-disabled={state === "locked" || undefined}
       aria-current={selected || undefined}
-      className="cz-plot__tile"
+      className="gz-plot__tile"
       onPointerDown={(e) => onPointerDown(e, tile)}
       onClick={(e) => onClick(e, tile)}
       onKeyDown={(e) => onKeyDown(e, tile, index)}
@@ -191,21 +191,21 @@ function TileView<T>({ tile, index, now, state, L, focus, selected, painting, dr
       onDrop={(e) => onHtmlDrop(e, tile)}
     >
       {state === "locked" && <Lock />}
-      {state === "tilled" && <span className="cz-plot__furrows" aria-hidden />}
-      {state === "planted" && (stages?.length ? <span className="cz-plot__crop" data-stage={0}><GameIcon icon={stages[0]} alt="" /></span> : <Seed />)}
+      {state === "tilled" && <span className="gz-plot__furrows" aria-hidden />}
+      {state === "planted" && (stages?.length ? <span className="gz-plot__crop" data-stage={0}><GameIcon icon={stages[0]} alt="" /></span> : <Seed />)}
       {state === "growing" && (
         <>
-          <span className="cz-plot__crop" data-stage={stages?.length ? Math.min(stages.length - 1, Math.floor(progress * stages.length)) : undefined} style={stages?.length ? undefined : ({ "--grow": 0.45 + progress * 0.55 } as React.CSSProperties)}>
+          <span className="gz-plot__crop" data-stage={stages?.length ? Math.min(stages.length - 1, Math.floor(progress * stages.length)) : undefined} style={stages?.length ? undefined : ({ "--grow": 0.45 + progress * 0.55 } as React.CSSProperties)}>
             <GameIcon icon={stage ?? ripeIcon} alt="" />
           </span>
           <ProgressRing value={progress} />
         </>
       )}
-      {state === "ready" && <span className="cz-plot__crop cz-plot__crop--ready"><GameIcon icon={ripeIcon} alt="" /></span>}
-      {state === "withered" && <span className="cz-plot__crop cz-plot__crop--withered"><GameIcon icon={stages?.[0] ?? ripeIcon} alt="" /></span>}
+      {state === "ready" && <span className="gz-plot__crop gz-plot__crop--ready"><GameIcon icon={ripeIcon} alt="" /></span>}
+      {state === "withered" && <span className="gz-plot__crop gz-plot__crop--withered"><GameIcon icon={stages?.[0] ?? ripeIcon} alt="" /></span>}
       {tile.watered && state !== "locked" && <Drops />}
       {tile.fertilized && state !== "locked" && <Spark />}
-      {pop && <span key={pop.n} className="cz-plot__pop" aria-hidden><GameIcon icon={pop.icon} alt="" /></span>}
+      {pop && <span key={pop.n} className="gz-plot__pop" aria-hidden><GameIcon icon={pop.icon} alt="" /></span>}
     </button>
   );
 }
@@ -323,10 +323,10 @@ function PlotGrid<T = unknown>({
   React.useEffect(() => {
     const handler = (e: Event) => {
       const { item, x, y } = (e as CustomEvent<{ item: GameItem; x: number; y: number }>).detail;
-      if (e.type === "cz-item-dragend") { setOver(null); return; }
+      if (e.type === "gz-item-dragend") { setOver(null); return; }
       const tile = tileAtPoint(x, y);
       const ok = tile && tile.state !== "locked" && !!live.current.onDropItem;
-      if (e.type === "cz-item-drag") { setOver(ok ? tile.id : null); return; }
+      if (e.type === "gz-item-drag") { setOver(ok ? tile.id : null); return; }
       setOver(null);
       if (ok) live.current.onDropItem?.(tile, item);
     };
@@ -348,11 +348,11 @@ function PlotGrid<T = unknown>({
       data-slot="plot-grid"
       data-painting={stroke.length > 1 || undefined}
       data-paint={paint || undefined}
-      className={cn("cz-plot", className)}
+      className={cn("gz-plot", className)}
       style={{ "--tile": `${tileSize}px`, "--cols": columns, ...style } as React.CSSProperties}
       {...props}
     >
-      <div role="group" aria-label={L.grid} aria-describedby={`${baseId}-help`} className="cz-plot__grid">
+      <div role="group" aria-label={L.grid} aria-describedby={`${baseId}-help`} className="gz-plot__grid">
         {tiles.map((tile, i) => (
           <TileView
             key={tile.id}
@@ -374,8 +374,8 @@ function PlotGrid<T = unknown>({
           />
         ))}
       </div>
-      <span id={`${baseId}-help`} className="cz-sr-only">{L.help}</span>
-      <span className="cz-sr-only" role="status" aria-live="polite">{announce}</span>
+      <span id={`${baseId}-help`} className="gz-sr-only">{L.help}</span>
+      <span className="gz-sr-only" role="status" aria-live="polite">{announce}</span>
     </div>
   );
 }

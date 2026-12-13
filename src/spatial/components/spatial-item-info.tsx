@@ -1,4 +1,4 @@
-// The kit's item card with real depth (.cz-iteminfo in components.css, its Liquid Glass half in glass.css, drawn
+// The kit's item card with real depth (.gz-iteminfo in components.css, its Liquid Glass half in glass.css, drawn
 // in 2D by src/components/ui/item-info.tsx on the shared pieces of game-core.tsx): the head — the icon in its
 // sunken tile, the name with the ×n of a stack, the rarity chip and the meta line — the description, the sunken
 // block of stats with the +/- a compare item gives them, and the foot of value and action buttons. The board is
@@ -32,12 +32,12 @@ import {
 } from "../item-info-state";
 import { useOptionalSpatialContext } from "../input";
 import { BUTTON } from "../button-state";
-import type { CozySpatialMaterial } from "../material";
+import type { GoozzSpatialMaterial } from "../material";
 import { drawRoundedRect, measureTextBlock, paintTextBlock } from "../paint";
 import { SpatialPaint } from "../paint-plane";
 import { paintInsetShadows } from "../shadows";
 import { offsetFrame, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
-import { SpatialMaterialContext, useCozySpatialTheme } from "../theme";
+import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialButton } from "./spatial-button";
 
@@ -88,7 +88,7 @@ export type SpatialItemInfoProps = {
   /** What each rarity is called and what colour it is; the five defaults of game-core when not given. */
   rarities?: Record<string, RarityConfig>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
-  material?: CozySpatialMaterial;
+  material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -119,18 +119,18 @@ type ItemFaceProps = {
 /** The board's content on its face: the head, the description, the stats and the foot. */
 function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }: ItemFaceProps) {
   const frame = useSpatialFrame();
-  const { tokens, colors, read, px } = useCozySpatialTheme();
+  const { tokens, colors, read, px } = useGoozzSpatialTheme();
   // Every colour is the rule's own, read through the theme; what the reader cannot read is named, never guessed.
   const inkOf = (words: string): string => {
     const ink = cssColorText(words, reads);
-    if (!ink) throw new Error(`Cozy Spatial: "${words}" cannot be read as a colour of the item card`);
+    if (!ink) throw new Error(`Goozz Spatial: "${words}" cannot be read as a colour of the item card`);
     return ink;
   };
   if (!frame) return null;
   const family = tokens.font.family;
-  // .cz-iteminfo__name: the rule's own size (md) on its own line (1.25), the ×n after it in --cz-text-muted.
+  // .gz-iteminfo__name: the rule's own size (md) on its own line (1.25), the ×n after it in --gz-text-muted.
   const nameStyle = { size: tokens.font.sizeMd, weight: tokens.font.weightRegular, lineHeight: ITEMINFO.nameLine };
-  // The board's small text: .cz-iteminfo's font-size (sm) on the kit's own line, what variant "small" resolves to.
+  // The board's small text: .gz-iteminfo's font-size (sm) on the kit's own line, what variant "small" resolves to.
   const smallStyle = { size: tokens.font.sizeSm, weight: tokens.font.weightRegular, lineHeight: tokens.font.lineHeight };
   const qtyText = layout.qty ? `${ITEMINFO.quantityPrefix}${item.quantity}` : null;
   const qtyBlock = qtyText ? measureTextBlock(qtyText, nameStyle, family) : null;
@@ -140,7 +140,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
 
   return (
     <>
-      {/* .cz-iteminfo__icon: the sunken tile, its well, and its thin border of the rarity — the same under glass, which says nothing of it. The icon fills 76% of it. */}
+      {/* .gz-iteminfo__icon: the sunken tile, its well, and its thin border of the rarity — the same under glass, which says nothing of it. The icon fills 76% of it. */}
       {layout.icon && (
         <group position={frame.place(layout.icon)}>
           <SpatialSurface
@@ -160,7 +160,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
               drawRoundedRect(ctx, 0, 0, wide, wide, tokens.radius.md * k);
               ctx.clip();
               const well = cssInsetShadows(ITEMINFO_ICON.boxShadow, read);
-              if (!well) throw new Error(`Cozy Spatial: "${ITEMINFO_ICON.boxShadow}" cannot be read as the well of the icon tile`);
+              if (!well) throw new Error(`Goozz Spatial: "${ITEMINFO_ICON.boxShadow}" cannot be read as the well of the icon tile`);
               paintInsetShadows(ctx, well, { x: 0, y: 0, w: wide, h: wide }, k, tokens.radius.md * k);
               ctx.restore();
               const line = tokens.border.thin * k;
@@ -178,7 +178,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
           </SpatialSurface>
         </group>
       )}
-      {/* .cz-iteminfo__name and __qty: one line, the name in --cz-text and the ×n after it in --cz-text-muted. */}
+      {/* .gz-iteminfo__name and __qty: one line, the name in --gz-text and the ×n after it in --gz-text-muted. */}
       <group position={frame.place({ x: layout.name.x - 1, y: layout.name.y - 1, width: layout.name.width + 2, height: layout.name.height + 2 })}>
         <SpatialPaint
           size={{ width: layout.name.width + 2, height: layout.name.height + 2 }}
@@ -188,7 +188,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
           }}
         />
       </group>
-      {/* .cz-rarity: the pill of the rarity washed over the surface, in a thin border of it, its label in --cz-text. */}
+      {/* .gz-rarity: the pill of the rarity washed over the surface, in a thin border of it, its label in --gz-text. */}
       {layout.rarity && rarityLabelText && (
         <group position={frame.place(layout.rarity)}>
           <SpatialPaint
@@ -216,19 +216,19 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
           {rarityLabelText}
         </SpatialText>
       )}
-      {/* .cz-iteminfo__meta: the type and the level after the chip, in --cz-text-muted at the xs size. */}
+      {/* .gz-iteminfo__meta: the type and the level after the chip, in --gz-text-muted at the xs size. */}
       {layout.meta.map((box, i) => (
         <SpatialText key={`${box.x}-${i}`} variant="tiny" tone="muted" box={box}>
           {meta[i]}
         </SpatialText>
       ))}
-      {/* .cz-iteminfo__desc, wrapped across the board, in --cz-text-muted. */}
+      {/* .gz-iteminfo__desc, wrapped across the board, in --gz-text-muted. */}
       {layout.desc && item.description != null && (
         <SpatialText variant="small" tone="muted" box={layout.desc} maxWidth={layout.rooms.desc}>
           {item.description}
         </SpatialText>
       )}
-      {/* .cz-iteminfo__stats: the sunken block, and under Liquid Glass the rule's own translucent face over the glass. */}
+      {/* .gz-iteminfo__stats: the sunken block, and under Liquid Glass the rule's own translucent face over the glass. */}
       {layout.stats && (
         <group position={frame.place(layout.stats)}>
           <SpatialSurface
@@ -268,14 +268,14 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
                   <SpatialText variant="small" box={row.value}>
                     {stat.value}
                   </SpatialText>
-                  {/* .cz-iteminfo__delta: the +/- in --cz-danger-ink, or in the success the kit's surfaces read. */}
+                  {/* .gz-iteminfo__delta: the +/- in --gz-danger-ink, or in the success the kit's surfaces read. */}
                   {row.delta && (
                     <group position={inStats!.place(row.delta)}>
                       <SpatialPaint
                         size={{ width: row.delta.width + 2, height: row.delta.height + 2 }}
                         paint={(ctx, k) => {
                           const ink = cssColorText(row.good ? ITEMINFO_DELTA.good : ITEMINFO_DELTA.ink, reads);
-                          if (!ink) throw new Error(`Cozy Spatial: cannot read the colour of a compare delta`);
+                          if (!ink) throw new Error(`Goozz Spatial: cannot read the colour of a compare delta`);
                           paintTextBlock(ctx, measureTextBlock(row.text, smallStyle, family), smallStyle, family, ink, { x: k, y: k }, "left", k);
                         }}
                       />
@@ -288,7 +288,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
           </SpatialSurface>
         </group>
       )}
-      {/* .cz-iteminfo__foot: the value at the left in --cz-text. */}
+      {/* .gz-iteminfo__foot: the value at the left in --gz-text. */}
       {layout.value && (
         <SpatialText variant="small" box={layout.value}>
           {item.valueText ?? `${item.value}${ITEMINFO.valueSuffix}`}
@@ -312,7 +312,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
 }
 
 /**
- * 3D Cozy item card, the .cz-iteminfo of the kit with real depth: the rarity wash and the 4px band of it along
+ * 3D item card, the .gz-iteminfo of the kit with real depth: the rarity wash and the 4px band of it along
  * the top edge, the icon in its sunken tile, the name with its ×n, the rarity chip and the meta line, the
  * description, the stats with the +/- a compare item gives them, and the value and the actions of the foot.
  * The card grows with its content, as the 2D one does. Under Liquid Glass it is the glass board the rule makes
@@ -334,7 +334,7 @@ function SpatialItemInfo({
   const controlId = id ?? `spatial-item-info-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
   const inherited = material ?? parentMaterial;
-  const { tokens, px, colors, read } = useCozySpatialTheme(material);
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const measureBase = useSpatialMeasure();
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -372,7 +372,7 @@ function SpatialItemInfo({
     (text: string, role: "name" | "small" | "meta" | "button", maxWidth?: number) => {
       // The name is the rule's own size on its own line; small and meta are the kit's variants of the same
       // numbers (sm and xs on the kit's line); button is the label SpatialButton itself sets its width by, the
-      // small button's (.cz-button--sm).
+      // small button's (.gz-button--sm).
       if (role === "name") return measureTextBlock(text, { size: tokens.font.sizeMd, weight: tokens.font.weightRegular, lineHeight: ITEMINFO.nameLine }, tokens.font.family, maxWidth);
       return measureBase(text, role === "small" ? "small" : role === "meta" ? "tiny" : "label-sm", maxWidth);
     },
@@ -394,7 +394,7 @@ function SpatialItemInfo({
       // What cannot be read is named, never dropped: a band the reader cannot read throws, as a background does.
       const insetsOf = (words: string, what: string) => {
         const insets = cssInsetShadows(words, reads);
-        if (!insets) throw new Error(`Cozy Spatial: "${words}" cannot be read as ${what}`);
+        if (!insets) throw new Error(`Goozz Spatial: "${words}" cannot be read as ${what}`);
         return insets;
       };
       if (glass) {

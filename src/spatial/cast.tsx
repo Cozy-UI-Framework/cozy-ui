@@ -1,7 +1,7 @@
 // SpatialCast: the outer box shadow of a flat piece of the kit, the way its 2D rule draws it: the piece's own
 // shape, grown by the spread, moved by the offset and blurred by its blur, on a plane just behind the piece. A
 // piece that stands on a wall (a raised block) has its band and the shadow the block really casts instead; this
-// is for what is painted on a face, as a field is: .cz-input, 0 2px 0 color-mix(in srgb, var(--cz-surface-top)
+// is for what is painted on a face, as a field is: .gz-input, 0 2px 0 color-mix(in srgb, var(--gz-surface-top)
 // 70%, transparent), the light line under it.
 import * as React from "react";
 import { castLayout, parseOuterShadows, paintOuterShadows } from "./shadows";
@@ -10,7 +10,7 @@ import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SpatialUnlitMaterial } from "./materials";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext, type SpatialFaceShape } from "./surface";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 
 export type SpatialCastProps = {
   /** The size of the piece whose shadow it is, in metres. The plane is as big, with room all round for the shadow. */
@@ -29,7 +29,7 @@ export type SpatialCastProps = {
 };
 
 function SpatialCast({ size, radius = 0, shape = "rect", shadow, position = [0, 0, SPATIAL_PLANE_GAP / 2] }: SpatialCastProps) {
-  const { px, scale } = useCozySpatialTheme();
+  const { px, scale } = useGoozzSpatialTheme();
   const order = React.useContext(SpatialOrderContext);
   const shadows = React.useMemo(() => parseOuterShadows(shadow), [shadow]);
   const [width, height] = size;

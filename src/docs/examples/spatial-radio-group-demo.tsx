@@ -1,8 +1,8 @@
 import * as React from "react";
 import { SpatialRadioGroup, SpatialRadioGroupItem, SpatialText, useSpatialMeasure } from "@/spatial";
-import { CozyConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
-/** .cz-radio-group keeps 12px between two options, a 28px circle each. */
+/** .gz-radio-group keeps 12px between two options, a 28px circle each. */
 /** Radio to radio down the column: the circle, and the gap under it. */
 const STEP = (28 + 12) * 0.00375;
 /** Where the column of options stands. */
@@ -61,7 +61,7 @@ export default function SpatialRadioGroupDemo() {
       target={[0.06, 0.34, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
-      <CozyConsole />
+      <GoozzConsole />
       <RadioRows speed={speed} drive={drive} disabled={disabled} onSpeed={setSpeed} onDrive={setDrive} />
     </SpatialDemoFrame>
   );

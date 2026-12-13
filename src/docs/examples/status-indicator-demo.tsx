@@ -28,7 +28,7 @@ export default function Demo() {
         <StatusIndicator variant="dot" status="error" label="Error dot" />
       </div>
 
-      <div className="grid gap-3 rounded-2xl border-2 border-[var(--cz-outline-soft)] bg-[var(--cz-surface-sunken)] p-4">
+      <div className="grid gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <strong className="text-sm">Standardized control states</strong>
           <div className="flex flex-wrap gap-1.5">

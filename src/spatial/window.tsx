@@ -1,5 +1,5 @@
-// A window that clips what it holds to its rounded box: the overflow: hidden of a track (.cz-progress), of a stage
-// of slides (.cz-gallery__stage), of a strip that scrolls. A mask of the box is painted once, and every unlit
+// A window that clips what it holds to its rounded box: the overflow: hidden of a track (.gz-progress), of a stage
+// of slides (.gz-gallery__stage), of a strip that scrolls. A mask of the box is painted once, and every unlit
 // material under the window (a face, a text, a glyph, a flowing layer) reads it where that piece stands in the
 // window's own frame, frame by frame: what leaves the box is not drawn, corners and all, however it moves.
 import * as React from "react";
@@ -8,7 +8,7 @@ import { useFrame } from "@react-three/fiber";
 import { traceFace } from "./geometry";
 import { createCanvas } from "./paint";
 import { makeCanvasTexture } from "./texture";
-import { useCozySpatialTheme } from "./theme";
+import { useGoozzSpatialTheme } from "./theme";
 import { canvasSizeFor } from "./units";
 
 export type SpatialWindowProps = {
@@ -33,7 +33,7 @@ type Extent = { width: number; height: number };
  * with a border-radius. The box is centred on the group's origin.
  */
 function SpatialWindow({ size, radius = 0, unit, children }: SpatialWindowProps) {
-  const theme = useCozySpatialTheme();
+  const theme = useGoozzSpatialTheme();
   const each = unit ?? theme.px(1);
   const width = size.width * each;
   const height = size.height * each;

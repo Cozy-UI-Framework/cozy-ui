@@ -8,8 +8,8 @@ import type { BoxShadow } from "./shadows";
 import { SPATIAL_TOKEN_ENTRIES, type SpatialPalette, type SpatialTokenKind, type SpatialTokens } from "./tokens";
 
 /**
- * Reads a custom property by its name, as its value is written: "--cz-outline" is a colour, "--cz-space-2" is
- * "8px", "--cz-shadow-well" is a box-shadow. Nothing (undefined) when no rule defines it. `cqw` is the width, in
+ * Reads a custom property by its name, as its value is written: "--gz-outline" is a colour, "--gz-space-2" is
+ * "8px", "--gz-shadow-well" is a box-shadow. Nothing (undefined) when no rule defines it. `cqw` is the width, in
  * design px, that one cqw is a hundredth of; without it a cqw cannot be read. `scheme` is the colour scheme in
  * effect, which decides what a light-dark() stands for; without it its light colour is read.
  */
@@ -135,7 +135,7 @@ export function cssColorString([r, g, b, a]: CssColor): string {
 function mixColours(parts: string[], read: CssRead, depth: number): CssColor | null {
   const weighed: { color: CssColor; weight: number | null }[] = [];
   for (const part of parts) {
-    // A weight is a percentage, written so or through a custom property (var(--cz-glass-board)).
+    // A weight is a percentage, written so or through a custom property (var(--gz-glass-board)).
     const listed = words(part);
     const last = listed.length > 1 ? cssAmount(listed[listed.length - 1], read, depth + 1) : null;
     const weight = last && last.px === 0 && last.deg === 0 && last.scalar === 0 ? last.percent : null;
@@ -166,8 +166,8 @@ function mixColours(parts: string[], read: CssRead, depth: number): CssColor | n
 
 /**
  * A colour of the kit, read: "#fff", "#fff8", "rgb(255 255 255 / 0.55)", "rgba(0, 0, 0, 0.12)", "transparent",
- * "var(--cz-surface-top)" (with its fallback: "var(--rarity, transparent)"), "color-mix(in srgb, …)" of any of
- * these, and "light-dark(a, b)" as the scheme in effect picks it (glass.css's --cz-glass-fill). Null for what the
+ * "var(--gz-surface-top)" (with its fallback: "var(--rarity, transparent)"), "color-mix(in srgb, …)" of any of
+ * these, and "light-dark(a, b)" as the scheme in effect picks it (glass.css's --gz-glass-fill). Null for what the
  * kit's painters do not read: currentColor, a colour space but srgb.
  */
 export function cssColor(text: string, read: CssRead, depth = 0): CssColor | null {
@@ -191,7 +191,7 @@ export function cssColor(text: string, read: CssRead, depth = 0): CssColor | nul
       }
       case "rgb":
       case "rgba": {
-        // Each channel, and the alpha, may be written as a custom property (rgb(255 255 255 / var(--cz-glass-sheen-alpha))).
+        // Each channel, and the alpha, may be written as a custom property (rgb(255 255 255 / var(--gz-glass-sheen-alpha))).
         const numbers = call[2]
           .split(/[\s,/]+/)
           .filter(Boolean)
@@ -375,8 +375,8 @@ export function cssPx(text: string, read: CssRead): number | null {
 type ShadowEntry = { inset: boolean; shadow: BoxShadow };
 
 /**
- * The entries of a box-shadow as its rule writes it ("0 4px 10px -4px color-mix(in srgb, var(--cz-contact) 55%,
- * transparent)", "inset 0 3px 0 color-mix(in srgb, var(--cz-surface-top) 88%, #fff)", or a token that holds them),
+ * The entries of a box-shadow as its rule writes it ("0 4px 10px -4px color-mix(in srgb, var(--gz-contact) 55%,
+ * transparent)", "inset 0 3px 0 color-mix(in srgb, var(--gz-surface-top) 88%, #fff)", or a token that holds them),
  * each with its colour read whole, in the order the rule lists them. Null when an entry cannot be read (a colour
  * the kit's painters do not take, a length that is not px): a shadow is never cut where a colour has a comma in
  * it, and none is dropped in silence.
@@ -431,7 +431,7 @@ export function cssOuterShadows(text: string, read: CssRead): BoxShadow[] | null
 export type CssTextStroke = { width: number; color: string | null };
 
 /**
- * Reads -webkit-text-stroke as its rule writes it: "4px var(--cz-map-halo)" (a width and a colour, in either
+ * Reads -webkit-text-stroke as its rule writes it: "4px var(--gz-map-halo)" (a width and a colour, in either
  * order), or "0" where a rule takes the stroke away (then the width is 0 and there is no colour). Null when it
  * cannot be read.
  */
@@ -452,7 +452,7 @@ export function cssTextStroke(text: string, read: CssRead): CssTextStroke | null
 }
 
 /**
- * The shadows a rule lays under its letters (text-shadow: "0 1px 0 var(--cz-primary-wall)"), read as a
+ * The shadows a rule lays under its letters (text-shadow: "0 1px 0 var(--gz-primary-wall)"), read as a
  * box-shadow's are: never inset, and with no spread. Null when one cannot be read; "none" is an empty list.
  */
 export function cssTextShadows(text: string, read: CssRead): BoxShadow[] | null {
@@ -563,7 +563,7 @@ function geometryOf(shape: CssGradient["shape"], head: string, read: CssRead): G
 }
 
 /**
- * A gradient as its rule writes it, or null: "linear-gradient(180deg, var(--cz-surface-top) 0%, …)",
+ * A gradient as its rule writes it, or null: "linear-gradient(180deg, var(--gz-surface-top) 0%, …)",
  * "radial-gradient(circle at 35% 28%, …)", "repeating-linear-gradient(-45deg, …)", "repeating-conic-gradient(from 0deg, …)".
  */
 export function cssGradient(text: string, read: CssRead, depth = 0): CssGradient | null {
@@ -605,8 +605,8 @@ const REPEATS: Record<string, boolean> = { "no-repeat": false, repeat: true, "re
 
 /**
  * The background of a rule as it is written: its layers in the order the rule lists them, the first on top
- * ("radial-gradient(circle at 50% 38%, …), var(--cz-surface-sunken)", "linear-gradient(100deg, …) 0 0 / 300% 100%,
- * var(--cz-surface-sunken)", or a token that holds them). Null when a layer cannot be read.
+ * ("radial-gradient(circle at 50% 38%, …), var(--gz-surface-sunken)", "linear-gradient(100deg, …) 0 0 / 300% 100%,
+ * var(--gz-surface-sunken)", or a token that holds them). Null when a layer cannot be read.
  */
 export function cssBackground(text: string, read: CssRead, depth = 0): CssLayer[] | null {
   const parts = expanded(text, read, depth);
@@ -655,7 +655,7 @@ export function cssBackground(text: string, read: CssRead, depth = 0): CssLayer[
 
 const camelCase = (name: string) => name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
-/** A token as its custom property says it: --cz-space-2 is "8px", --cz-motion-fast "140ms", --cz-shadow-well what it holds. */
+/** A token as its custom property says it: --gz-space-2 is "8px", --gz-motion-fast "140ms", --gz-shadow-well what it holds. */
 function tokenText(kind: SpatialTokenKind, value: unknown): string | undefined {
   if (value === undefined || value === null) return undefined;
   if (kind === "bezier") return Array.isArray(value) ? `cubic-bezier(${value.join(", ")})` : undefined;
@@ -668,7 +668,7 @@ const TOKEN_KINDS = new Map<string, SpatialTokenKind>(SPATIAL_TOKEN_ENTRIES);
 
 /**
  * Reads the kit's custom properties from a palette and its tokens, by the names the rules give them
- * (--cz-surface-top, --cz-space-2, --cz-motion-ease-bounce, --cz-shadow-well). `extra` stands for the properties
+ * (--gz-surface-top, --gz-space-2, --gz-motion-ease-bounce, --gz-shadow-well). `extra` stands for the properties
  * a rule sets on its own element (--rarity, --glow, --tone), read first; `other` answers for the rest and is
  * asked last, and without a DOM there is nothing else to ask, which is what the tests run on. `containerWidth`
  * is the width, in design px, that a cqw of the rule is a share of.
@@ -682,7 +682,7 @@ export function cssReadFrom(
 ): CssRead {
   const read: CssRead = (name) => {
     if (owns(extra, name)) return extra[name];
-    if (!name.startsWith("--cz-")) return other?.(name);
+    if (!name.startsWith("--gz-")) return other?.(name);
     const suffix = name.slice(5);
     const role = camelCase(suffix) as keyof SpatialPalette;
     if (owns(palette, role)) return palette[role];

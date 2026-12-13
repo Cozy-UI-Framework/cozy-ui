@@ -55,7 +55,7 @@ export default function Demo() {
           </Button>
         ))}
       </div>
-      <p className="text-center text-xs text-[var(--cz-text-muted)]" aria-live="polite">{log}</p>
+      <p className="text-center text-xs text-[var(--gz-text-muted)]" aria-live="polite">{log}</p>
     </div>
   );
 }

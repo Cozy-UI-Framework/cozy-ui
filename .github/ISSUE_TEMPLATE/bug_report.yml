@@ -5,7 +5,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report! Please check the [open issues](https://github.com/Cozy-UI-Framework/cozy-ui/issues) first.
+      value: Thanks for the report! Please check the [open issues](https://github.com/goozz-ui/goozz-ui/issues) first.
   - type: input
     id: component
     attributes:
@@ -27,7 +27,7 @@ body:
       label: Steps to reproduce
       description: The smallest steps or code that show the bug. A link to a CodeSandbox or StackBlitz helps a lot.
       placeholder: |
-        1. Install @cozy/slider
+        1. Install @goozz/slider
         2. Render <Slider defaultValue={[50]} />
         3. Drag the thumb on a phone
     validations:
