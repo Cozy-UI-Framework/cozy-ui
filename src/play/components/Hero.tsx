@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tags } from "./Tags";
 import { SHELVES, type PlayItem } from "../data/inventory";
-import { heroArt } from "../art";
+import { heroArt, SIZES } from "../art";
 import { PlayLink } from "../router";
 import { Cover } from "./Cover";
 import { LaunchVideo, isYouTubeFilm } from "./LaunchVideo";
@@ -58,7 +58,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
           return (
             <div key={item.id} className="pl-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${item.title}`} hidden={i !== index} data-tone={item.art.tone}>
               <div className="pl-slide__bg" aria-hidden>
-                {art ? <img src={art.src} alt="" width={1920} height={620} loading={i === 0 ? "eager" : "lazy"} decoding="async" /> : <span className="pl-slide__scene" />}
+                {art ? <img src={art.src} srcSet={art.srcSet} sizes={SIZES.hero} alt="" width={1920} height={620} loading={i === 0 ? "eager" : "lazy"} decoding="async" /> : <span className="pl-slide__scene" />}
               </div>
               <Card className="pl-slide__copy">
                 <p className="pl-eyebrow">{video ? "Featured film" : `Featured · ${shelf.short}`}</p>
@@ -71,7 +71,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
                 </div>
               </Card>
               <div className="pl-slide__media">
-                {video ? <LaunchVideoSlot id={item.id as "launch-film"} onPlay={() => setPlaying(true)} /> : <Cover item={item} variant="capsule" eager={i === 0} />}
+                {video ? <LaunchVideoSlot id={item.id as "launch-film"} onPlay={() => setPlaying(true)} /> : <Cover item={item} size="slide" eager={i === 0} />}
               </div>
             </div>
           );
@@ -101,5 +101,5 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
 
 /** The film poster inside the hero; its press also stops the carousel for good. */
 function LaunchVideoSlot({ id, onPlay }: { id: "launch-film" | "aegon-film"; onPlay: () => void }) {
-  return <div onClickCapture={onPlay}><LaunchVideo id={id} /></div>;
+  return <div onClickCapture={onPlay}><LaunchVideo id={id} size="slide" /></div>;
 }

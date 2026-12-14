@@ -31,8 +31,8 @@ export const AEGON_VIDEO = {
   title: "Aegon conquest Westeros - created with Goozz UI",
   channel: "Solo Engineer",
   channelUrl: "https://www.youtube.com/@solo_engineer_bruh",
-  /** The poster served from this site: the thumbnail of the owner's own video (a coloured-pencil card), on a matching paper background. */
-  poster: "/play/art/aegon-film@2x.webp",
+  /** The poster served from this site: the thumbnail of the owner's own video (a coloured-pencil card), unchanged. */
+  poster: "/play/art/aegon-film-poster.jpg",
   summary: "A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled \"The Targaryen Conquest\".",
 } as const;
 
