@@ -1,15 +1,25 @@
 # Goozz UI
 
-> Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+> Goozz UI is an open-source (MIT) React UI kit: 148 chunky, toy-like components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, 160 matching icons, 5 palettes and 3 materials. Install with npm, the shadcn GitHub Registry or plain CSS.
 
-Every docs page below links to its Markdown version (`<page>.md`). The HTML page is the same URL without `.md`, with a trailing slash. License: MIT. Source: https://github.com/goozz-ui/goozz-ui
+Facts:
+
+- What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.23.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.8 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 148 components (39 core UI and simulation, 34 Game Kit, 75 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 12 store items on 5 shelves.
+- Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
+- Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
+- License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
+- Key links: [docs](https://www.goozz.io/docs.md), [llms-full.txt](https://www.goozz.io/llms-full.txt), [store](https://www.goozz.io/play.md) (and its [catalog.json](https://www.goozz.io/play/catalog.json)), [registry](https://www.goozz.io/r/registry.json), [source](https://github.com/goozz-ui/goozz-ui).
+
+Every page below links to its Markdown version (`<page>.md`). The HTML page is the same URL without `.md`, with a trailing slash.
 
 Quick install:
 
 - npm (React 18 or 19, no Tailwind needed): `npm install @goozz-ui/ui`, then in the root entry file `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"` (on Tailwind CSS v4 import `@goozz-ui/ui/goozz.css` instead of `styles.css`). Components: `import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@goozz-ui/ui"`; 3D / VR / AR Spatial: `npm install three @react-three/fiber @react-three/xr` and `import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@goozz-ui/ui/spatial"`. Mount `<Toaster />` once for `toast`; wrap the app in `<TooltipProvider>` for tooltips.
 - shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/<component>` (including `game-shell`, `knob`, `gauge`, `sound`, `spatial-button`, `spatial-gauge`, `spatial-label`, `spatial-panel`) and `npm install @goozz-ui/ui` (for the font files), then in the global CSS after the shadcn variables: `@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";`.
 - CSS only (any stack): `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />` and `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />`, then classes such as `gz-button gz-button--reward`.
-- Palettes: `data-palette="village|meadow|lotus|river|lantern"` on `<html>` or on a section. Three materials, set with `data-material` on the page or a section: Plastic (the default, no attribute), Liquid Glass (`glass`) and Paper (`paper`).
+- Palettes: `data-palette="village|meadow|lotus|river|lantern"` on `<html>` or on a section. 3 materials, set with `data-material` on the page or a section: Plastic (the default, no attribute), Liquid Glass (`glass`), Paper (`paper`).
 - Icons (`npm install @goozz-ui/icons`, 160 icons, MIT): lucide-react names and props on Lucide's grid (swap the import line), small details dropped below 20 px, with a tint layer in four colour roles (`colors` prop, then `--gz-icon-primary|secondary|accent|soft` on an ancestor, then the icon's own colour). Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Docs: https://www.goozz.io/docs/icons.md
 - MCP server: `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp`, or `{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }` in other clients.
 
@@ -32,7 +42,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
-Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ~~~~
 
@@ -56,7 +66,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
    - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
-   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. A soft tint is on by default; tint={false} gives a plain line.
+   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
@@ -98,6 +108,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
 
 ## Docs
 
+- [Goozz UI home](https://www.goozz.io/index.md): the summary, the facts and the FAQ of the home page.
 - [Introduction](https://www.goozz.io/docs.md): What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial.
 - [Installation](https://www.goozz.io/docs/installation.md): One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens.
 - [Palettes](https://www.goozz.io/docs/palettes.md): Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute.
@@ -113,6 +124,25 @@ The steps an agent follows after reading the prompt (new or existing project, an
 - [Fonts](https://www.goozz.io/docs/fonts.md): The Goozz font kit: Goozz Sans, Goozz Paper. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.
 - [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans.md): Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, with a true italic for every weight, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.
 - [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper.md): Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, each with a true italic, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.
+
+## Goozz Play (the store)
+
+https://www.goozz.io/play/ is a game-store style showcase of the finished games, apps, 3D scenes, films and artworks made with Goozz UI (the library pieces they are made from are on https://www.goozz.io/showcase): 12 items on 5 shelves (Games, Apps and HUDs, 3D and Parallax, Films, Artworks), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free and open source (MIT); no ratings, download counts or third-party projects. "Your collection" (https://www.goozz.io/play/collection/) is the visitor's own progress on their device: it is not indexed and not listed here.
+
+- [Goozz Play (Markdown)](https://www.goozz.io/play.md): the whole catalog as Markdown, the same text as [catalog.md](https://www.goozz.io/play/catalog.md); [catalog.json](https://www.goozz.io/play/catalog.json) is the machine-readable version. Each item has its pitch, tags, what is inside, install command, code samples and source.
+- [How to use Goozz](https://www.goozz.io/play/how-to.md): install paths (npm, shadcn registry, CSS, icons, MCP, the one-prompt setup), a 7-step quest, theming and the agent prompt.
+- [Tiny Farm](https://www.goozz.io/play/tiny-farm.md): A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up. (Games)
+- [Memory Match](https://www.goozz.io/play/memory-match.md): Flip cards to find the pairs. (Games)
+- [Bop the Mole](https://www.goozz.io/play/bop-the-mole.md): Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog. (Games)
+- [Pump Station](https://www.goozz.io/play/pump-station.md): Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes. (Apps and HUDs)
+- [Village Shop](https://www.goozz.io/play/village-shop.md): An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short. (Apps and HUDs)
+- [Character Screen](https://www.goozz.io/play/character-screen.md): A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab. (Apps and HUDs)
+- [Village HUD](https://www.goozz.io/play/village-hud.md): A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. (Apps and HUDs)
+- [Parallax](https://www.goozz.io/play/parallax.md): An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper. (3D and Parallax)
+- [Spatial Parallax](https://www.goozz.io/play/spatial-parallax.md): The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. (3D and Parallax)
+- [Goozz UI launch video](https://www.goozz.io/play/launch-film.md): A 37-second, 1920 by 1080 launch film. (Films)
+- [Goozz Paper video](https://www.goozz.io/play/paper-film.md): A 40-second tour of the Paper material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. (Films)
+- [Village scene](https://www.goozz.io/play/village-scene.md): A finished illustration drawn for Goozz UI: a toy village under one light, painted in all three materials. (Artworks)
 
 ## Components
 
@@ -352,7 +382,9 @@ The steps an agent follows after reading the prompt (new or existing project, an
 
 - [Full text for LLMs](https://www.goozz.io/llms-full.txt): every component with install command, usage, props, an example and source.
 - [Registry index](https://www.goozz.io/r/registry.json)
-- [Playground (playground)](https://www.goozz.io/playground.md): Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode.
+- [Sitemap](https://www.goozz.io/sitemap.xml): every indexed page with its last-modified date.
+- [Library showcase](https://www.goozz.io/showcase.md): The parts of Goozz UI that games and apps are made from: Game Kit, Spatial, materials, palettes, fonts, icons, sound, the Playground, Unity and the AI agent tools, each with its docs page and source. Finished games, apps, films and artworks are in the Made with Goozz store.
+- [Playground](https://www.goozz.io/playground.md): Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode.
 - [Parallax (camera, depth and paper tear) (demo)](https://www.goozz.io/demos/parallax.md): An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper.
 - [Spatial Parallax (3D / VR / AR) (demo)](https://www.goozz.io/demos/spatial-parallax.md): The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays.
 - [Pump Station (3D / VR / AR) (demo)](https://www.goozz.io/demos/pump-station.md): Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.

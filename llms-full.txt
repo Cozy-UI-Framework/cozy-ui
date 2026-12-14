@@ -1,6 +1,16 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+
+Facts:
+
+- What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.23.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.8 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 148 components (39 core UI and simulation, 34 Game Kit, 75 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 12 store items on 5 shelves.
+- Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
+- Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
+- License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
+- Key links: [docs](https://www.goozz.io/docs.md), [llms-full.txt](https://www.goozz.io/llms-full.txt), [store](https://www.goozz.io/play.md) (and its [catalog.json](https://www.goozz.io/play/catalog.json)), [registry](https://www.goozz.io/r/registry.json), [source](https://github.com/goozz-ui/goozz-ui).
 
 Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). License: MIT.
 
@@ -49,7 +59,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
-Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ~~~~
 
@@ -71,7 +81,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
-   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. A soft tint is on by default; tint={false} gives a plain line.
+   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
@@ -127,7 +137,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Five palettes & three materials**: Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
 
-**Goozz Icons**: 160 cozy line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. [Browse the gallery](https://www.goozz.io/docs/icons/).
+**Goozz Icons**: 160 cozy line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. [Browse the gallery](https://www.goozz.io/docs/icons/).
 
 ### How it is built
 
@@ -178,7 +188,7 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 
 ### Icon colours
 
-Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. `--gz-icon-tint: 0` turns the tint off for a plain line.
+Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 | Palette | Icons | primary | secondary | accent | soft |
 |---|---|---|---|---|---|
@@ -252,7 +262,11 @@ my-palette.css:
 }
 ```
 
-- ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
+### Customize it for your brand
+
+Your colours, type, material and the components your product needs, tuned and contrast-checked.
+
+[DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
 ### Colour roles
 
@@ -507,7 +521,7 @@ Docs: https://www.goozz.io/docs/palettes/
 
 Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
 
-[**Plastic**Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
 
 ### Turn it on
 
@@ -793,7 +807,11 @@ The same part, in each material:
 - Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
 
-- ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
+### Customize it for your brand
+
+Your colours, type, material and the components your product needs, tuned and contrast-checked.
+
+[DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
 Docs: https://www.goozz.io/docs/materials/
 
@@ -1020,7 +1038,7 @@ Tint colours
 
 Tint
 
-Click an icon to copy its import.
+Click an icon to copy its import and see its code.
 
 #### Actions
 
@@ -1360,7 +1378,7 @@ Docs: https://www.goozz.io/docs/sound/
 
 ## Goozz Spatial (3D / VR / AR)
 
-@goozz-ui/ui/spatialthree.js r159+ · React Three Fiber v9 · WebXRPlastic & Liquid Glass
+@goozz-ui/ui/spatial three.js r159+ · React Three Fiber v9 · WebXR Plastic & Liquid Glass
 
 3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
@@ -1376,175 +1394,475 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 #### Components
 
-- **SpatialButton**3D / XR: 3D plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional GoozzSound click.: `label``variant``position``rotation``travel``pending``disabled``onPress`
+**SpatialButton** 3D / XR
 
-- **SpatialLabel**3D / XR: High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.: `text``subtitle``position``facing``occlusion``selected``tone`
+3D plastic button mesh + dedicated hit area that depresses physically along its local -Z axis on press, with hover/focus rim, pending 3D spinner, disabled state and optional GoozzSound click.
 
-- **SpatialPanel**3D / XR: Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.: `title``subtitle``metrics``size``anchor``facing``open``onClose``interactive``onPress`
+`label`, `variant`, `position`, `rotation`, `travel`, `pending`, `disabled`, `onPress`
 
-- **SpatialGauge**3D / XR: 3D beveled circular dial with high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout and a spring-driven 3D needle.: `label``value``min``max``unit``zones``position``radius`
+**SpatialLabel** 3D / XR
+
+High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.
+
+`text`, `subtitle`, `position`, `facing`, `occlusion`, `selected`, `tone`
+
+**SpatialPanel** 3D / XR
+
+Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.
+
+`title`, `subtitle`, `metrics`, `size`, `anchor`, `facing`, `open`, `onClose`, `interactive`, `onPress`
+
+**SpatialGauge** 3D / XR
+
+3D beveled circular dial with high-contrast scale ticks, threshold colour zones, oblique-readable numeric readout and a spring-driven 3D needle.
+
+`label`, `value`, `min`, `max`, `unit`, `zones`, `position`, `radius`
 
 #### Forms
 
-- **SpatialCheckbox**3D / XR: The kit's checkbox with real depth: a well that turns into a raised success block carrying the check mark, with the kit's jelly and stamp animations.: `label``checked``defaultChecked``onCheckedChange``disabled``size`
+**SpatialCheckbox** 3D / XR
 
-- **SpatialSwitch**3D / XR: The kit's switch with real depth: a jewel thumb sliding across its well, with pending, error and disabled states.: `label``checked``onCheckedChange``pending``error``disabled``size`
+The kit's checkbox with real depth: a well that turns into a raised success block carrying the check mark, with the kit's jelly and stamp animations.
 
-- **SpatialRadioGroup**3D / XR: Round wells in a row or a column, the chosen one holding the success jewel. One keyboard tab stop with arrow keys.: `label``value``onValueChange``orientation``gap``disabled`
+`label`, `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `size`
 
-- **SpatialToggleGroup**3D / XR: A sunken tray of keys that stay pressed in while chosen: one choice or several, laid out from their labels.: `label``type``value``onValueChange``gap``disabled`
+**SpatialSwitch** 3D / XR
 
-- **SpatialSlider**3D / XR: A sunken track with a reward-coloured run and a jewel thumb to drag, click or step with the keyboard.: `label``value``min``max``step``onValueChange``pending``error``disabled``width`
+The kit's switch with real depth: a jewel thumb sliding across its well, with pending, error and disabled states.
 
-- **SpatialInput**3D / XR: A field of one line to type in: press in it, drag to select, double click for a word.: `label``value``defaultValue``onValueChange``placeholder``masked``invalid``disabled``width`
+`label`, `checked`, `onCheckedChange`, `pending`, `error`, `disabled`, `size`
 
-- **SpatialTextarea**3D / XR: A field of several lines: the text wraps, Up and Down move by lines, a wheel scrolls it when it is full.: `label``value``defaultValue``onValueChange``placeholder``invalid``disabled``width``height`
+**SpatialRadioGroup** 3D / XR
 
-- **SpatialCalendar**3D / XR: The kit's calendar in depth: a board whose days lift, sink and stand chosen on their own walls.: `mode``selected``month``marked``disabled``weekStartsOn`
+Round wells in a row or a column, the chosen one holding the success jewel. One keyboard tab stop with arrow keys.
 
-- **SpatialSelect**3D / XR: The kit's select in depth: a trigger pressed in on the well while its board of menu rows stands under it, a check stamped into the chosen row.: `label``children``value``multiple``placeholder`
+`label`, `value`, `onValueChange`, `orientation`, `gap`, `disabled`
+
+**SpatialToggleGroup** 3D / XR
+
+A sunken tray of keys that stay pressed in while chosen: one choice or several, laid out from their labels.
+
+`label`, `type`, `value`, `onValueChange`, `gap`, `disabled`
+
+**SpatialSlider** 3D / XR
+
+A sunken track with a reward-coloured run and a jewel thumb to drag, click or step with the keyboard.
+
+`label`, `value`, `min`, `max`, `step`, `onValueChange`, `pending`, `error`, `disabled`, `width`
+
+**SpatialInput** 3D / XR
+
+A field of one line to type in: press in it, drag to select, double click for a word.
+
+`label`, `value`, `defaultValue`, `onValueChange`, `placeholder`, `masked`, `invalid`, `disabled`, `width`
+
+**SpatialTextarea** 3D / XR
+
+A field of several lines: the text wraps, Up and Down move by lines, a wheel scrolls it when it is full.
+
+`label`, `value`, `defaultValue`, `onValueChange`, `placeholder`, `invalid`, `disabled`, `width`, `height`
+
+**SpatialCalendar** 3D / XR
+
+The kit's calendar in depth: a board whose days lift, sink and stand chosen on their own walls.
+
+`mode`, `selected`, `month`, `marked`, `disabled`, `weekStartsOn`
+
+**SpatialSelect** 3D / XR
+
+The kit's select in depth: a trigger pressed in on the well while its board of menu rows stands under it, a check stamped into the chosen row.
+
+`label`, `children`, `value`, `multiple`, `placeholder`
 
 #### Simulation & controls
 
-- **SpatialKnob**3D / XR: The kit's rotary dial with real depth: a cap that turns from -135° to 135° over the arc it paints.: `label``value``min``max``step``ticks``size``tone``pending``error``disabled`
+**SpatialKnob** 3D / XR
 
-- **SpatialTimeSeriesChart**3D / XR: A card telemetry board with the 2D chart's plot painted in it: grid, thresholds, series lines and areas, scrubber and tooltip.: `series``thresholds``title``unit``min``max``height``selectedId``onSelectSeries``pending``error``emptyText`
+The kit's rotary dial with real depth: a cap that turns from -135° to 135° over the arc it paints.
 
-- **SpatialStatusIndicator**3D / XR: The kit's status lamp with real depth: a glowing jewel in the shape its kind draws, on the pill of the kit.: `status``label``variant``pulse``selected`
+`label`, `value`, `min`, `max`, `step`, `ticks`, `size`, `tone`, `pending`, `error`, `disabled`
+
+**SpatialTimeSeriesChart** 3D / XR
+
+A card telemetry board with the 2D chart's plot painted in it: grid, thresholds, series lines and areas, scrubber and tooltip.
+
+`series`, `thresholds`, `title`, `unit`, `min`, `max`, `height`, `selectedId`, `onSelectSeries`, `pending`, `error`, `emptyText`
+
+**SpatialStatusIndicator** 3D / XR
+
+The kit's status lamp with real depth: a glowing jewel in the shape its kind draws, on the pill of the kit.
+
+`status`, `label`, `variant`, `pulse`, `selected`
 
 #### Layout
 
-- **SpatialAccordion**3D / XR: The kit's accordion with real depth: rows that open alone (or each on its own), the open one's content unfolding while the rows below follow the fold, and the chevron turning down to up.: `items``type``collapsible``value`
+**SpatialAccordion** 3D / XR
 
-- **SpatialSeparator**3D / XR: The kit's groove with real depth: 2px of --gz-outline-soft and the light line its rule throws beside it.: `orientation``length`
+The kit's accordion with real depth: rows that open alone (or each on its own), the open one's content unfolding while the rows below follow the fold, and the chevron turning down to up.
+
+`items`, `type`, `collapsible`, `value`
+
+**SpatialSeparator** 3D / XR
+
+The kit's groove with real depth: 2px of --gz-outline-soft and the light line its rule throws beside it.
+
+`orientation`, `length`
 
 #### Overlays
 
-- **SpatialDialog**3D / XR: The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.: `trigger``title``description``open`
+**SpatialDialog** 3D / XR
 
-- **SpatialSheet**3D / XR: The kit's sheet in depth: a board along an edge of the view, sliding in on gz-slide-r, -l, -t or -b.: `trigger``side``title``description``open`
+The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.
 
-- **SpatialPopover**3D / XR: The kit's popover in depth: a framed board that pops in under its control, with an arrow to it.: `trigger``label``side``align``open``width`
+`trigger`, `title`, `description`, `open`
 
-- **SpatialTooltip**3D / XR: The kit's tooltip in depth: a wooden tag with a real pointer, standing off what it explains.: `content``side``open``delay`
+**SpatialSheet** 3D / XR
 
-- **SpatialDropdownMenu**3D / XR: The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a highlight that lifts.: `label``children``open``width`
+The kit's sheet in depth: a board along an edge of the view, sliding in on gz-slide-r, -l, -t or -b.
+
+`trigger`, `side`, `title`, `description`, `open`
+
+**SpatialPopover** 3D / XR
+
+The kit's popover in depth: a framed board that pops in under its control, with an arrow to it.
+
+`trigger`, `label`, `side`, `align`, `open`, `width`
+
+**SpatialTooltip** 3D / XR
+
+The kit's tooltip in depth: a wooden tag with a real pointer, standing off what it explains.
+
+`content`, `side`, `open`, `delay`
+
+**SpatialDropdownMenu** 3D / XR
+
+The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a highlight that lifts.
+
+`label`, `children`, `open`, `width`
 
 #### Feedback
 
-- **SpatialAlert**3D / XR: The kit's notice board with real depth: four variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.: `title``description``glyph``variant`
+**SpatialAlert** 3D / XR
 
-- **SpatialProgress**3D / XR: The kit's progress with real depth: a fill that springs along a sunken tube, stripes rolling across it.: `label``value``max``tone``size``pending``error`
+The kit's notice board with real depth: four variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.
 
-- **SpatialSkeleton**3D / XR: The kit's placeholder with real depth: a sunken well and the sheen of its rule sliding across it.: `width``height``radius`
+`title`, `description`, `glyph`, `variant`
 
-- **SpatialToaster**3D / XR: The kit's toast in depth: pale boards on a 6px drop, hung at the top of the view, a gap apart, each closing itself.: `toast()``toast.dismiss()``material`
+**SpatialProgress** 3D / XR
+
+The kit's progress with real depth: a fill that springs along a sunken tube, stripes rolling across it.
+
+`label`, `value`, `max`, `tone`, `size`, `pending`, `error`
+
+**SpatialSkeleton** 3D / XR
+
+The kit's placeholder with real depth: a sunken well and the sheen of its rule sliding across it.
+
+`width`, `height`, `radius`
+
+**SpatialToaster** 3D / XR
+
+The kit's toast in depth: pale boards on a 6px drop, hung at the top of the view, a gap apart, each closing itself.
+
+`toast()`, `toast.dismiss()`, `material`
 
 #### Data display
 
-- **SpatialTable**3D / XR: The kit's table with real depth: the board of the rule, grey sentence-case heads, and the rows scrolling under the header while the window mounts only what it shows.: `label``columns``rows``width`
+**SpatialTable** 3D / XR
 
-- **SpatialDataTable**3D / XR: The full list screen with real depth: sortable heads, search and facets, row selection with bulk actions, paging, and honest loading, empty and error states.: `label``columns``data``facets``bulkActions`
+The kit's table with real depth: the board of the rule, grey sentence-case heads, and the rows scrolling under the header while the window mounts only what it shows.
 
-- **SpatialBadge**3D / XR: The kit's chip with real depth: nine variants on their faces (reward and default share one), a drop of outline under each, and a bob that draws the eye.: `label``variant``bounce`
+`label`, `columns`, `rows`, `width`
 
-- **SpatialAvatar**3D / XR: The kit's disc with real depth: a picture fitted to the circle, a fallback painted as the rule paints it, and the tilt of :hover.: `src``fallback``size`
+**SpatialDataTable** 3D / XR
+
+The full list screen with real depth: sortable heads, search and facets, row selection with bulk actions, paging, and honest loading, empty and error states.
+
+`label`, `columns`, `data`, `facets`, `bulkActions`
+
+**SpatialBadge** 3D / XR
+
+The kit's chip with real depth: nine variants on their faces (reward and default share one), a drop of outline under each, and a bob that draws the eye.
+
+`label`, `variant`, `bounce`
+
+**SpatialAvatar** 3D / XR
+
+The kit's disc with real depth: a picture fitted to the circle, a fallback painted as the rule paints it, and the tilt of :hover.
+
+`src`, `fallback`, `size`
 
 #### Navigation
 
-- **SpatialBreadcrumb**3D / XR: The trail of links behind the current page, the kit's chevron between neighbours, wrapped as the 2D trail wraps.: `crumbs``page``label`
+**SpatialBreadcrumb** 3D / XR
 
-- **SpatialPagination**3D / XR: The pages around the current one as the kit's own square buttons, a step back and forth, the dots where pages hide.: `page``pageCount``onPageChange`
+The trail of links behind the current page, the kit's chevron between neighbours, wrapped as the 2D trail wraps.
 
-- **SpatialTabs**3D / XR: A sunken tray of triggers, the rule's one indicator sliding beneath the active one, the panel rising in as a tab takes its turn.: `label``value``onValueChange`
+`crumbs`, `page`, `label`
+
+**SpatialPagination** 3D / XR
+
+The pages around the current one as the kit's own square buttons, a step back and forth, the dots where pages hide.
+
+`page`, `pageCount`, `onPageChange`
+
+**SpatialTabs** 3D / XR
+
+A sunken tray of triggers, the rule's one indicator sliding beneath the active one, the panel rising in as a tab takes its turn.
+
+`label`, `value`, `onValueChange`
 
 #### Motion & video
 
-- **SpatialDisplayText**3D / XR: Big outlined lettering for titles, callouts and game moments, with the kit's face, outline and wall drawn in depth.: `children``size``tone`
+**SpatialDisplayText** 3D / XR
 
-- **SpatialGoozzFrame**3D / XR: A clock for a scene: the pieces below it draw at the time you give, one frame at a time, as a GoozzFrame does in 2D.: `time``children`
+Big outlined lettering for titles, callouts and game moments, with the kit's face, outline and wall drawn in depth.
+
+`children`, `size`, `tone`
+
+**SpatialGoozzFrame** 3D / XR
+
+A clock for a scene: the pieces below it draw at the time you give, one frame at a time, as a GoozzFrame does in 2D.
+
+`time`, `children`
 
 #### Game kit
 
-- **SpatialGameMap**3D / XR: The kit's map in depth: regions, routes, clouds, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.: `mapWidth``mapHeight``regions``paths``markers``kinds``player``waypoint``selectedId`
+**SpatialGameMap** 3D / XR
 
-- **SpatialItemInfo**3D / XR: The kit's item card in depth: three variants, five rarities, the +/- of a compare item, and the actions of the foot.: `item``compareTo``variant``rarities``width`
+The kit's map in depth: regions, routes, clouds, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.
 
-- **SpatialCharacterInfo**3D / XR: The kit's character sheet in depth: full and compact, the bars of the kit's own progress, the chips of the kit's own badges, and the slots of .gz-slot.: `character``variant``rarities``slotSize``selectedEquipment``onEquipmentSelect``actions`
+`mapWidth`, `mapHeight`, `regions`, `paths`, `markers`, `kinds`, `player`, `waypoint`, `selectedId`
 
-- **SpatialPerkPicker**3D / XR: The level-up choice in depth: perk cards with rarity edges, one chosen and confirmed.: `perks``value``onValueChange``onConfirm``rerolls``onReroll``onSkip``variant``labels`
+**SpatialItemInfo** 3D / XR
 
-- **SpatialSkillTree**3D / XR: A talent tree in depth: learn ranks of nodes that need others, pan and zoom the stage, and read what each node does.: `nodes``branches``ranks``onRanksChange``points``level``allowRefund``onSelect`
+The kit's item card in depth: three variants, five rarities, the +/- of a compare item, and the actions of the foot.
 
-- **SpatialBuffBar**3D / XR: The kit's buff bar in depth: round chips on a 3px drop with a ring that runs down, a time pill, a count and a tag.: `buffs``onExpire``onSelect``max``size``orientation``sort``emptyText``labels`
+`item`, `compareTo`, `variant`, `rarities`, `width`
 
-- **SpatialInventory**3D / XR: The kit's bag in depth: the head and the tools over the grid of .gz-slot tiles, items that drag and merge, and each item's own card beside its tile.: `items``onItemsChange``movable``stacking``canMove``title``categories``search``sorts``tooltip``selected``onSelect`
+**SpatialCharacterInfo** 3D / XR
 
-- **SpatialItemCard**3D / XR: The kit's collectible card in depth: two faces on one mesh, the flip and the tilt of the rule, the foil painted into the face, one width scaling the whole.: `card``size``flipped``flipOnClick``tilt``owned``selected``onSelect``elements``rarities`
+The kit's character sheet in depth: full and compact, the bars of the kit's own progress, the chips of the kit's own badges, and the slots of .gz-slot.
 
-- **SpatialGallery**3D / XR: The kit's collection book in depth: the shared board, the found/total bar, the bag's tools over the grid of cards, and the dialog viewer that steps through what opens.: `entries``groups``search``showProgress``cardSize``cardHeight``artScale``lockedName``openLocked``openId``onOpenChange`
+`character`, `variant`, `rarities`, `slotSize`, `selectedEquipment`, `onEquipmentSelect`, `actions`
 
-- **SpatialQuestLog**3D / XR: The kit's quest journal in depth: two tabs, a list of quests with how far each has got, and the details of the one picked.: `quests``selectedId``onSelect``filter``onClaim``onTrack``onAbandon``labels`
+**SpatialPerkPicker** 3D / XR
 
-- **SpatialAchievements**3D / XR: The kit's achievements board in depth: a grid of badges, the unlocked and the locked ones with their progress, and the details of the one picked.: `achievements``selectedId``onSelect``filter``onFilterChange``hideHeader``labels`
+The level-up choice in depth: perk cards with rarity edges, one chosen and confirmed.
 
-- **SpatialDailyReward**3D / XR: The kit's login calendar in depth: its days as tiles, today's reward ready to claim, the streak, and the countdown to the next one.: `days``claimedDays``currentDay``streak``canClaim``nextClaimAt``onClaim`
+`perks`, `value`, `onValueChange`, `onConfirm`, `rerolls`, `onReroll`, `onSkip`, `variant`, `labels`
 
-- **SpatialPlotGrid**3D / XR: The farm plots in depth: tiles in their states, crops at their stages, items dropped on a plot and strokes painted across them.: `tiles``columns``tool``onTileAction``onTilesAction``onDropItem``onTileReady`
+**SpatialSkillTree** 3D / XR
 
-- **SpatialGrowthTimer**3D / XR: The kit's countdown in depth: a ring that runs round as the time passes, a bar, or a chip, each with its time and a speed-up at a price.: `startedAt``endsAt``variant``size``paused``label``icon``format``onComplete``speedUp``onSpeedUp``wallet``currencies`
+A talent tree in depth: learn ranks of nodes that need others, pan and zoom the stage, and read what each node does.
 
-- **SpatialDayClock**3D / XR: The kit's in-game time HUD in depth: a sky dial drawn from the 2D component's own svg, the time in big figures, and the season and weather tags.: `minutes``day``weekday``season``weather``year``variant``use24h``size``labels`
+`nodes`, `branches`, `ranks`, `onRanksChange`, `points`, `level`, `allowRefund`, `onSelect`
 
-- **SpatialSeasonCalendar**3D / XR: The kit's season calendar in depth: a grid of the season's days, the marks of its events, and a list of the selected day's events.: `day``season``year``daysInSeason``weekdays``startWeekday``events``selectedDay``defaultSelectedDay``onSelectDay``title``showList``labels`
+**SpatialBuffBar** 3D / XR
 
-- **SpatialGameShell**3D / XR: The game's frame in depth: a stage with a HUD over it, side panels that slide in from an edge, and an overlay that bounces in.: `panels``overlay``hud``onLayersChange``onStageFocus``mobileBreakpoint`
+The kit's buff bar in depth: round chips on a 3px drop with a ring that runs down, a time pill, a count and a tag.
 
-- **SpatialDialogueBox**3D / XR: The NPC conversation box in depth: a typed line, a speaker's plate and portrait, and numbered choices.: `line``speed``onAdvance``onChoose``onSkip``size``keys`
+`buffs`, `onExpire`, `onSelect`, `max`, `size`, `orientation`, `sort`, `emptyText`, `labels`
 
-- **SpatialRewardReveal**3D / XR: The kit's celebration in depth: a hero, the rewards popping in with a rarity, and the Claim button.: `open``title``rewards``variant``onClaim`
+**SpatialInventory** 3D / XR
 
-- **SpatialGameMenu**3D / XR: The pause menu in depth: a board of big buttons over the dimmed game, and a settings view built from data.: `open``items``settings``values``onAction``onValueChange``settingsLayout``escapeToOpen`
+The kit's bag in depth: the head and the tools over the grid of .gz-slot tiles, items that drag and merge, and each item's own card beside its tile.
 
-- **SpatialGameMoments**3D / XR: One clock for a whole game moment: cut-ins, a skill charge, a flash, a combo and a victory banner, drawn at one time.: `time``children``distance``scale`
+`items`, `onItemsChange`, `movable`, `stacking`, `canMove`, `title`, `categories`, `search`, `sorts`, `tooltip`, `selected`, `onSelect`
 
-- **SpatialCutIn**3D / XR: A diagonal banner for a game moment: a tilted band with streaks, an outline and a wall, a big title and badges, sliding in and out from its clock.: `title``badges``portrait``tone``side``y``at``hold``slideIn``slideOut`
+**SpatialItemCard** 3D / XR
 
-- **SpatialSkillCharge**3D / XR: A special-move panel: an iris over a reward wash with speed lines, the move's name, and a power bar that fills to 100% while the panel shakes.: `name``portrait``to``from``until``nameAt``label`
+The kit's collectible card in depth: two faces on one mesh, the flip and the tilt of the rule, the foil painted into the face, one width scaling the whole.
 
-- **SpatialVictoryBanner**3D / XR: A victory callout: display letters that rise and bob in turn over an outlined confetti burst, with a slot under them for a result.: `text``at``stagger``confetti``scale``children`
+`card`, `size`, `flipped`, `flipOnClick`, `tilt`, `owned`, `selected`, `onSelect`, `elements`, `rarities`
 
-- **SpatialComboCounter**3D / XR: A combo badge that swells from 40% to full size on each rise of the count, in the font the rule gives it.: `count``changedAt``label``tone``showZero`
+**SpatialGallery** 3D / XR
 
-- **SpatialScoreboard**3D / XR: A score card for a game: two names in capitals and two scores between a separator, each score bumping when it changes.: `home``away``separator``live`
+The kit's collection book in depth: the shared board, the found/total bar, the bag's tools over the grid of cards, and the dialog viewer that steps through what opens.
 
-- **SpatialCharacterPortrait**3D / XR: The kit's character face in depth: a round head with cheeks and eyes, a mood, a topper, and a framed badge.: `mood``topper``skin``hair``topperColor``framed``size``label`
+`entries`, `groups`, `search`, `showProgress`, `cardSize`, `cardHeight`, `artScale`, `lockedName`, `openLocked`, `openId`, `onOpenChange`
 
-- **SpatialSpeedLines**3D / XR: Action lines for a game moment: rays from the centre of the view or streaks across it, in the surface colour at 55%.: `kind``count``speed``color``at`
+**SpatialQuestLog** 3D / XR
 
-- **SpatialScreenFlash**3D / XR: An impact flash over the whole view, peaking at the times you name, in the surface or the reward colour.: `at``width``peak``tone`
+The kit's quest journal in depth: two tabs, a list of quests with how far each has got, and the details of the one picked.
 
-- **SpatialCurrencyBar**3D / XR: The kit's wallet in depth: sunken pill chips on a 3px drop, the amount counting up while a delta pill rises off the chip.: `wallet``currencies``caps``onAdd``onCurrencySelect``highlight``compact``size``orientation``maxWidth`
+`quests`, `selectedId`, `onSelect`, `filter`, `onClaim`, `onTrack`, `onAbandon`, `labels`
 
-- **SpatialShop**3D / XR: The kit's shop in depth: tabs for the categories, a grid of cards to buy, and a price that goes red when the wallet cannot cover it.: `items``wallet``currencies``categories``category``onBuy``onSelect``title``cardSize``columns``lowStock``sort``labels`
+**SpatialAchievements** 3D / XR
 
-- **SpatialPurchaseDialog**3D / XR: The kit's purchase dialog in depth: the item, a stepper that a held press repeats, the total as price tags, the balances, and Buy.: `item``wallet``maxQuantity``onConfirm``onGetMore``status`
+The kit's achievements board in depth: a grid of badges, the unlocked and the locked ones with their progress, and the details of the one picked.
 
-- **SpatialCrafting**3D / XR: The workbench in depth: pick a recipe, see what it takes and what the player has, craft, and collect the job when its timer runs out.: `recipes``have``queue``onCraft``onCollect``onSelectedChange``categories`
+`achievements`, `selectedId`, `onSelect`, `filter`, `onFilterChange`, `hideHeader`, `labels`
 
-- **SpatialOrderBoard**3D / XR: The kit's order board in depth: tilted paper notes on pins, each with a countdown, the items it needs as have over need, its reward, and a Deliver button.: `orders``have``onDeliver``onDiscard``refreshAt``onRefresh``urgentBelow``title``cardSize``labels`
+**SpatialDailyReward** 3D / XR
 
-- **SpatialLeaderboard**3D / XR: The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.: `entries``currentPlayerId``periods``period``onPeriodChange``formatScore``loading``hasMore``onLoadMore``onSelect``podium``title`
+The kit's login calendar in depth: its days as tiles, today's reward ready to claim, the streak, and the countdown to the next one.
+
+`days`, `claimedDays`, `currentDay`, `streak`, `canClaim`, `nextClaimAt`, `onClaim`
+
+**SpatialPlotGrid** 3D / XR
+
+The farm plots in depth: tiles in their states, crops at their stages, items dropped on a plot and strokes painted across them.
+
+`tiles`, `columns`, `tool`, `onTileAction`, `onTilesAction`, `onDropItem`, `onTileReady`
+
+**SpatialGrowthTimer** 3D / XR
+
+The kit's countdown in depth: a ring that runs round as the time passes, a bar, or a chip, each with its time and a speed-up at a price.
+
+`startedAt`, `endsAt`, `variant`, `size`, `paused`, `label`, `icon`, `format`, `onComplete`, `speedUp`, `onSpeedUp`, `wallet`, `currencies`
+
+**SpatialDayClock** 3D / XR
+
+The kit's in-game time HUD in depth: a sky dial drawn from the 2D component's own svg, the time in big figures, and the season and weather tags.
+
+`minutes`, `day`, `weekday`, `season`, `weather`, `year`, `variant`, `use24h`, `size`, `labels`
+
+**SpatialSeasonCalendar** 3D / XR
+
+The kit's season calendar in depth: a grid of the season's days, the marks of its events, and a list of the selected day's events.
+
+`day`, `season`, `year`, `daysInSeason`, `weekdays`, `startWeekday`, `events`, `selectedDay`, `defaultSelectedDay`, `onSelectDay`, `title`, `showList`, `labels`
+
+**SpatialGameShell** 3D / XR
+
+The game's frame in depth: a stage with a HUD over it, side panels that slide in from an edge, and an overlay that bounces in.
+
+`panels`, `overlay`, `hud`, `onLayersChange`, `onStageFocus`, `mobileBreakpoint`
+
+**SpatialDialogueBox** 3D / XR
+
+The NPC conversation box in depth: a typed line, a speaker's plate and portrait, and numbered choices.
+
+`line`, `speed`, `onAdvance`, `onChoose`, `onSkip`, `size`, `keys`
+
+**SpatialRewardReveal** 3D / XR
+
+The kit's celebration in depth: a hero, the rewards popping in with a rarity, and the Claim button.
+
+`open`, `title`, `rewards`, `variant`, `onClaim`
+
+**SpatialGameMenu** 3D / XR
+
+The pause menu in depth: a board of big buttons over the dimmed game, and a settings view built from data.
+
+`open`, `items`, `settings`, `values`, `onAction`, `onValueChange`, `settingsLayout`, `escapeToOpen`
+
+**SpatialGameMoments** 3D / XR
+
+One clock for a whole game moment: cut-ins, a skill charge, a flash, a combo and a victory banner, drawn at one time.
+
+`time`, `children`, `distance`, `scale`
+
+**SpatialCutIn** 3D / XR
+
+A diagonal banner for a game moment: a tilted band with streaks, an outline and a wall, a big title and badges, sliding in and out from its clock.
+
+`title`, `badges`, `portrait`, `tone`, `side`, `y`, `at`, `hold`, `slideIn`, `slideOut`
+
+**SpatialSkillCharge** 3D / XR
+
+A special-move panel: an iris over a reward wash with speed lines, the move's name, and a power bar that fills to 100% while the panel shakes.
+
+`name`, `portrait`, `to`, `from`, `until`, `nameAt`, `label`
+
+**SpatialVictoryBanner** 3D / XR
+
+A victory callout: display letters that rise and bob in turn over an outlined confetti burst, with a slot under them for a result.
+
+`text`, `at`, `stagger`, `confetti`, `scale`, `children`
+
+**SpatialComboCounter** 3D / XR
+
+A combo badge that swells from 40% to full size on each rise of the count, in the font the rule gives it.
+
+`count`, `changedAt`, `label`, `tone`, `showZero`
+
+**SpatialScoreboard** 3D / XR
+
+A score card for a game: two names in capitals and two scores between a separator, each score bumping when it changes.
+
+`home`, `away`, `separator`, `live`
+
+**SpatialCharacterPortrait** 3D / XR
+
+The kit's character face in depth: a round head with cheeks and eyes, a mood, a topper, and a framed badge.
+
+`mood`, `topper`, `skin`, `hair`, `topperColor`, `framed`, `size`, `label`
+
+**SpatialSpeedLines** 3D / XR
+
+Action lines for a game moment: rays from the centre of the view or streaks across it, in the surface colour at 55%.
+
+`kind`, `count`, `speed`, `color`, `at`
+
+**SpatialScreenFlash** 3D / XR
+
+An impact flash over the whole view, peaking at the times you name, in the surface or the reward colour.
+
+`at`, `width`, `peak`, `tone`
+
+**SpatialCurrencyBar** 3D / XR
+
+The kit's wallet in depth: sunken pill chips on a 3px drop, the amount counting up while a delta pill rises off the chip.
+
+`wallet`, `currencies`, `caps`, `onAdd`, `onCurrencySelect`, `highlight`, `compact`, `size`, `orientation`, `maxWidth`
+
+**SpatialShop** 3D / XR
+
+The kit's shop in depth: tabs for the categories, a grid of cards to buy, and a price that goes red when the wallet cannot cover it.
+
+`items`, `wallet`, `currencies`, `categories`, `category`, `onBuy`, `onSelect`, `title`, `cardSize`, `columns`, `lowStock`, `sort`, `labels`
+
+**SpatialPurchaseDialog** 3D / XR
+
+The kit's purchase dialog in depth: the item, a stepper that a held press repeats, the total as price tags, the balances, and Buy.
+
+`item`, `wallet`, `maxQuantity`, `onConfirm`, `onGetMore`, `status`
+
+**SpatialCrafting** 3D / XR
+
+The workbench in depth: pick a recipe, see what it takes and what the player has, craft, and collect the job when its timer runs out.
+
+`recipes`, `have`, `queue`, `onCraft`, `onCollect`, `onSelectedChange`, `categories`
+
+**SpatialOrderBoard** 3D / XR
+
+The kit's order board in depth: tilted paper notes on pins, each with a countdown, the items it needs as have over need, its reward, and a Deliver button.
+
+`orders`, `have`, `onDeliver`, `onDiscard`, `refreshAt`, `onRefresh`, `urgentBelow`, `title`, `cardSize`, `labels`
+
+**SpatialLeaderboard** 3D / XR
+
+The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.
+
+`entries`, `currentPlayerId`, `periods`, `period`, `onPeriodChange`, `formatScore`, `loading`, `hasMore`, `onLoadMore`, `onSelect`, `podium`, `title`
 
 #### Props & camera
 
-- **SpatialTree**3D / XR: A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.: `tone``sway``scale``position``t`
+**SpatialTree** 3D / XR
 
-- **SpatialCameraPath**3D / XR: A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.: `keys``t``shakes``portrait``loop``enabled`
+A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.
 
-- **SpatialParallax**3D / XR: Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.: `camera``path``t``handheld``shakes``tilt``size``distance``position`
+`tone`, `sway`, `scale`, `position`, `t`
 
-- **SpatialPaperTear**3D / XR: A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.: `at``duration``progress``t``direction``seed``size``position`
+**SpatialCameraPath** 3D / XR
+
+A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.
+
+`keys`, `t`, `shakes`, `portrait`, `loop`, `enabled`
+
+**SpatialParallax** 3D / XR
+
+Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.
+
+`camera`, `path`, `t`, `handheld`, `shakes`, `tilt`, `size`, `distance`, `position`
+
+**SpatialPaperTear** 3D / XR
+
+A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.
+
+`at`, `duration`, `progress`, `t`, `direction`, `seed`, `size`, `position`
 
 ### Three modes, one callback
 
@@ -1594,7 +1912,7 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Game Kit25 2D components · 3 full screens · 3D / VR / AR Spatial ready
+Game Kit 25 2D components · 3 full screens · 3D / VR / AR Spatial ready
 
 Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -1602,127 +1920,201 @@ Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / 
 
 #### Items
 
-- Inventory: A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled.
+Inventory
 
-- Item Info: The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel.
+A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled.
 
-- Item Card: Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder.
+Item Info
 
-- Gallery: A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.
+The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel.
+
+Item Card
+
+Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder.
+
+Gallery
+
+A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.
 
 #### Characters and progression
 
-- Character Info: A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list.
+Character Info
 
-- Perk Picker: A "Level up! Pick one" screen: a few perk cards pop in, the player chooses one and confirms. Rarity colours the card edge, upgrades show "Lv 2 → 3" or "New", and the game can offer rerolls and a skip. Cards are a row on wide containers and a vertical list on narrow ones. Controlled or uncontrolled, with radiogroup keyboard support.
+A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list.
 
-- Skill Tree: A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed.
+Perk Picker
 
-- Buff Bar: Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times.
+A "Level up! Pick one" screen: a few perk cards pop in, the player chooses one and confirms. Rarity colours the card edge, upgrades show "Lv 2 → 3" or "New", and the game can offer rerolls and a skip. Cards are a row on wide containers and a vertical list on narrow ones. Controlled or uncontrolled, with radiogroup keyboard support.
+
+Skill Tree
+
+A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed.
+
+Buff Bar
+
+Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times.
 
 #### Quests and goals
 
-- Quest LogNew: A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
+Quest Log New
 
-- AchievementsNew: A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge.
+A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
 
-- Daily RewardNew: A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
+Achievements New
+
+A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge.
+
+Daily Reward New
+
+A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
 
 #### World
 
-- Game Map: A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
+Game Map
+
+A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
 
 #### Farm and time
 
-- Plot GridNew: A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots.
+Plot Grid New
 
-- Growth TimerNew: A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
+A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots.
 
-- Day ClockNew: In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it.
+Growth Timer New
+
+A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
+
+Day Clock New
+
+In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it.
 
 #### Story and screens
 
-- Game ShellNew: Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration.
+Game Shell New
 
-- Dialogue BoxNew: An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
+Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration.
 
-- Reward RevealNew: A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2".
+Dialogue Box New
 
-- Game MenuNew: The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
+An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
+
+Reward Reveal New
+
+A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2".
+
+Game Menu New
+
+The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
 
 #### Moments
 
-- Game MomentsNew: Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
+Game Moments New
 
-- Cut-inNew: A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
+Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
 
-- Skill chargeNew: A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
+Cut-in New
 
-- Victory bannerNew: A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
+A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
-- Combo counterNew: A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier.
+Skill charge New
 
-- ScoreboardNew: A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
+A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
 
-- Character PortraitNew: A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
+Victory banner New
 
-- Speed LinesNew: Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
+A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
 
-- Screen FlashNew: A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
+Combo counter New
+
+A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier.
+
+Scoreboard New
+
+A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
+
+Character Portrait New
+
+A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
+
+Speed Lines New
+
+Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
+
+Screen Flash New
+
+A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
 #### Economy
 
-- Currency Bar: The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it.
+Currency Bar
 
-- Shop: An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event.
+The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it.
 
-- Purchase Dialog: The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.
+Shop
 
-- CraftingNew: A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
+An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event.
 
-- Order BoardNew: A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
+Purchase Dialog
+
+The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.
+
+Crafting New
+
+A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
+
+Order Board New
+
+A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
 
 #### Social
 
-- LeaderboardNew: A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
+Leaderboard New
+
+A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
 
 #### Full-screen blocks
 
-- Village Shop: An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
+Village Shop
 
-- Character Screen: A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.
+An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
 
-- Village HUD: A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
+Character Screen
+
+A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.
+
+Village HUD
+
+A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
 
 ### Quick reference
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open``onOpenChange``onStageFocus` |
-| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items``onItemsChange(next``change)` |
-| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item``compareTo``actions` |
-| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character``onEquipmentSelect` |
-| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries``onOpenChange` |
-| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card``onSelect``owned` |
-| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet``onAdd``highlight` |
-| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items``wallet``onBuy` |
-| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item``wallet``onConfirm` |
-| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks``onConfirm``onReroll` |
-| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes``ranks``onRanksChange``points` |
-| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs``onExpire` |
-| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes``have``onCraft` |
-| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders``have``onDeliver` |
-| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries``currentPlayerId``onSelect` |
-| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line``onAdvance``onChoose` |
-| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards``onClaim` |
-| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items``settings``values``onAction` |
-| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles``tool``onTileAction` |
-| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt``endsAt``onComplete` |
-| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes``day``season``weather` |
-| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests``onClaim``onTrack` |
-| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements``onSelect` |
-| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days``claimedDays``onClaim` |
-| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers``regions``player``onMarkerSelect` |
+| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open`, `onOpenChange`, `onStageFocus` |
+| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items`, `onItemsChange(next`, `change)` |
+| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item`, `compareTo`, `actions` |
+| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character`, `onEquipmentSelect` |
+| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries`, `onOpenChange` |
+| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card`, `onSelect`, `owned` |
+| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet`, `onAdd`, `highlight` |
+| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items`, `wallet`, `onBuy` |
+| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item`, `wallet`, `onConfirm` |
+| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks`, `onConfirm`, `onReroll` |
+| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes`, `ranks`, `onRanksChange`, `points` |
+| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs`, `onExpire` |
+| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes`, `have`, `onCraft` |
+| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders`, `have`, `onDeliver` |
+| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries`, `currentPlayerId`, `onSelect` |
+| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line`, `onAdvance`, `onChoose` |
+| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards`, `onClaim` |
+| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items`, `settings`, `values`, `onAction` |
+| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles`, `tool`, `onTileAction` |
+| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt`, `endsAt`, `onComplete` |
+| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes`, `day`, `season`, `weather` |
+| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests`, `onClaim`, `onTrack` |
+| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements`, `onSelect` |
+| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days`, `claimedDays`, `onClaim` |
+| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers`, `regions`, `player`, `onMarkerSelect` |
 
 ### Install
 
@@ -1933,7 +2325,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: installation, palettes, materials (Plastic, Liquid Glass, Paper), motion, tokens, sound, spatial (3D / VR / AR), game UI, Unity, MCP |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ### Tools
@@ -2010,7 +2402,7 @@ The Goozz font kit: typefaces drawn for Goozz UI, free to download and use. Each
 
 A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials.
 
-UI sans, Text and Display2 optical sizes9 weightswith italics2856 charactersOFL 1.1
+UI sans, Text and Display 2 optical sizes 9 weights with italics 2856 characters OFL 1.1
 
 [Open Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/)[Download .zip](https://www.goozz.io/fonts/goozz-sans.zip)
 
@@ -2020,7 +2412,7 @@ UI sans, Text and Display2 optical sizes9 weightswith italics2856 charactersOFL 
 
 An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material.
 
-Rounded UI sans9 weightswith italics496 charactersOFL 1.1
+Rounded UI sans 9 weights with italics 496 characters OFL 1.1
 
 [Open Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://www.goozz.io/fonts/goozz-paper.zip)
 
@@ -2036,7 +2428,7 @@ A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plas
 
 Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1.
 
-UI sans, Text and Display2 optical sizes9 weights9 italics2,856 charactersOFL 1.1
+UI sans, Text and Display 2 optical sizes 9 weights 9 italics 2,856 characters OFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-sans.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
@@ -4405,7 +4797,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-sans/
 
 An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, each with a true italic, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
-Rounded UI sans9 weights9 italics496 charactersOFL 1.1
+Rounded UI sans 9 weights 9 italics 496 characters OFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
@@ -5072,7 +5464,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 148 components (core UI, Game Kit, simulation controls), procedural Web Audio sound, Goozz Spatial controls on React Three Fiber + WebXR, five palettes, Liquid Glass and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 148 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, three materials (Plastic, Liquid Glass and Paper) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -5088,11 +5480,11 @@ Yes. Any React 18 or 19 project set up for shadcn/ui with Tailwind CSS v4 works.
 
 ### Which materials does it have?
 
-Three: Original (soft plastic, the default), Liquid Glass (clear capsules and frosted boards) and Paper (a coloured-pencil sketch; the draw-on animation is opt-in). Switch with data-material="plastic", "glass" or "paper" on the page or on one section; every component has all three looks, in 2D and in Goozz Spatial.
+Three: Plastic (soft plastic, the default; the material picker on the home page labels it Original), Liquid Glass (clear capsules and frosted boards) and Paper (a coloured-pencil sketch; the draw-on animation is opt-in). Switch with data-material="plastic", "glass" or "paper" on the page or on one section; every component has all three looks, in 2D and in Goozz Spatial.
 
 ### Which icons does it use?
 
-Goozz Icons (npm install @goozz-ui/icons, MIT): 160 original line icons on Lucide's grid with lucide-react names and props, so moving over is one import line. A soft tint sits under the line by default in four colour roles (--gz-icon-primary, secondary, accent, soft) that follow your palette or take your own colours through the colors prop; tint={false} gives a plain line. Small details drop out below 20 px, and Goozz Spatial paints the same paths in 3D. Browse them at /docs/icons.
+Goozz Icons (npm install @goozz-ui/icons, MIT): 160 original line icons on Lucide's grid with lucide-react names and props, so moving over is one import line. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. The tint has four colour roles (--gz-icon-primary, secondary, accent, soft) that follow your palette or take your own colours through the colors prop. Small details drop out below 20 px, and Goozz Spatial paints the same paths in 3D. Browse them at /docs/icons.
 
 ### Is there a dark mode?
 
@@ -57413,3 +57805,413 @@ function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, 
 
 export { SpatialPaperTear };
 ```
+
+## Goozz Play: catalog
+
+A game-store style showcase of finished things made with Goozz UI: 12 games, apps, 3D scenes, films and artworks, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+
+Store: https://www.goozz.io/play/
+How to use Goozz: https://www.goozz.io/play/how-to/
+Machine-readable: https://www.goozz.io/play/catalog.json
+
+### Games
+
+Small games you can play right now, built only from kit parts.
+
+#### Tiny Farm
+
+A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up.
+
+- Store page: https://www.goozz.io/play/tiny-farm/
+- Play: https://www.goozz.io/demos/tiny-farm/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-farm.tsx
+- Shelf: Games
+- Tags: game, idle, 2D
+- License: MIT
+
+##### What is inside
+
+- Plant, wait, harvest
+- Upgrades in a sheet
+- A pick-a-reward card when you level up
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Button, Progress, Sheet, Dialog, ToggleGroup } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Memory Match
+
+Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars.
+
+- Store page: https://www.goozz.io/play/memory-match/
+- Play: https://www.goozz.io/demos/memory-match/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-memory.tsx
+- Shelf: Games
+- Tags: game, cards, 2D
+- License: MIT
+
+##### What is inside
+
+- Cards flip in 3D
+- Matches wobble
+- A dialog scores you with stars
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Button, Dialog, Select, Badge } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Bop the Mole
+
+Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog.
+
+- Store page: https://www.goozz.io/play/bop-the-mole/
+- Play: https://www.goozz.io/demos/bop-the-mole/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mole.tsx
+- Shelf: Games
+- Tags: game, arcade, 2D
+- License: MIT
+
+##### What is inside
+
+- 30 seconds a round
+- Three difficulties
+- A timer bar and a score dialog
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Button, Progress, Dialog, ToggleGroup } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+### Apps and HUDs
+
+Full game screens and a 3D control room: open them, read them, copy them.
+
+#### Pump Station
+
+Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.
+
+- Store page: https://www.goozz.io/play/pump-station/
+- Launch: https://www.goozz.io/demos/pump-station/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-pump-station.tsx
+- Shelf: Apps and HUDs
+- Tags: 3D, VR, AR, simulation
+- License: MIT
+
+##### What is inside
+
+- Synced 2D and 3D valve selection
+- 3D buttons and gauges mounted on the pump body
+- A live time-series chart
+- Desktop 3D, VR and AR modes
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui three @react-three/fiber @react-three/xr
+```
+
+Parts this one is built from:
+
+```tsx
+import { Knob, Gauge, StatusIndicator, GoozzSoundProvider } from "@goozz-ui/ui";
+import { SpatialProvider, SpatialA11yMirror } from "@goozz-ui/ui/spatial";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Village Shop
+
+An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and "get more" when the player is short.
+
+- Store page: https://www.goozz.io/play/village-shop/
+- Play: https://www.goozz.io/blocks/village-shop/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-village-shop.tsx
+- Shelf: Apps and HUDs
+- Tags: screen, economy
+- License: MIT
+
+##### What is inside
+
+- A wallet with animated amounts
+- Shelves with tabs, deals and stock
+- Gem packs and a purchase dialog with quantity
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Shop, PurchaseDialog, CurrencyBar } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Character Screen
+
+A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.
+
+- Store page: https://www.goozz.io/play/character-screen/
+- Play: https://www.goozz.io/blocks/character-screen/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-character-screen.tsx
+- Shelf: Apps and HUDs
+- Tags: screen, inventory
+- License: MIT
+
+##### What is inside
+
+- A character sheet with equipment
+- A drag-and-drop backpack
+- Item details with equip and sell
+- A collection tab
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { CharacterInfo, Inventory, ItemInfo, Gallery } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Village HUD
+
+A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
+
+- Store page: https://www.goozz.io/play/village-hud/
+- Play: https://www.goozz.io/blocks/village-hud/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-village-hud.tsx
+- Shelf: Apps and HUDs
+- Tags: screen, HUD
+- License: MIT
+
+##### What is inside
+
+- Resource chips
+- A minimap that opens the village map
+- A floating harvest button
+- A pick-one-of-three level-up sheet
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameMap, MiniMap, Progress, Dialog } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+### 3D and Parallax
+
+Scenes with depth: a camera over layered paper, and the same village in 3D, VR and AR.
+
+#### Parallax
+
+An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper.
+
+- Store page: https://www.goozz.io/play/parallax/
+- Play: https://www.goozz.io/demos/parallax/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-parallax.tsx
+- Shelf: 3D and Parallax
+- Tags: 2D, camera, parallax
+- License: MIT
+
+##### What is inside
+
+- A layered village under one camera
+- Drag to pan, scroll to zoom
+- A keyframed camera path with a cut and an impact shake
+- A Next scene button that tears the paper
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { ParallaxScene, ParallaxLayer, PaperTear, Slider } from "@goozz-ui/ui";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+#### Spatial Parallax
+
+The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays.
+
+- Store page: https://www.goozz.io/play/spatial-parallax/
+- Launch: https://www.goozz.io/demos/spatial-parallax/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-spatial-parallax.tsx
+- Shelf: 3D and Parallax
+- Tags: 3D, VR, AR, camera
+- License: MIT
+
+##### What is inside
+
+- The same village as layers at real depths
+- A camera path with a cut and an impact shake
+- Hand-held drift and tilt
+- Orbit the diorama while it plays
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui three @react-three/fiber @react-three/xr
+```
+
+Parts this one is built from:
+
+```tsx
+import { SpatialParallax, SpatialPaperTear, SpatialClock } from "@goozz-ui/ui/spatial";
+```
+
+The full source of this scene is the file below: read it, copy it, change it.
+
+### Films
+
+Films made with the kit itself, frame by frame.
+
+#### Goozz UI launch video
+
+The launch film, rendered frame by frame from the kit's real CSS. Loads from YouTube only when you press play.
+
+A 37-second, 1920 by 1080 launch film. Every component on screen is the real kit CSS (public/r/goozz.css), driven frame by frame with Remotion, and every sound is synthesized in code, so there are no samples or music licences. Source: video/ (the GoozzLaunch composition).
+
+- Store page: https://www.goozz.io/play/launch-film/
+- Watch: https://www.goozz.io/play/launch-film/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/video/src/GoozzLaunch.tsx
+- On YouTube: https://youtu.be/eufvzhyC2jE
+- Shelf: Films
+- Tags: film, Remotion, 1080p
+- License: MIT
+
+##### What is inside
+
+- 37 seconds, 1920 by 1080
+- Every component is the real kit CSS
+- Every sound synthesized in code
+
+##### Get it
+
+A film, not a package: the composition that renders it is in video/ and uses the same CSS as the kit.
+
+#### Goozz Paper video
+
+The Paper material in motion, drawn by the kit's own pencil painter. Served from this site, no third party.
+
+A 40-second tour of the Paper material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/paper), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.
+
+- Store page: https://www.goozz.io/play/paper-film/
+- Watch: https://www.goozz.io/play/paper-film/
+- About Paper: https://www.goozz.io/docs/materials/
+- Source: https://github.com/goozz-ui/goozz-ui/tree/main/video/src/paper
+- Shelf: Films
+- Tags: film, Paper, pencil
+- License: MIT
+
+##### What is inside
+
+- 40 seconds, rendered at 2x
+- Three ways components appear
+- Switching material and palette
+
+##### Get it
+
+index.html:
+
+```html
+<!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->
+<html data-material="glass" data-palette="lantern">
+```
+
+The painter in this film is the one the Paper material ships.
+
+### Artworks
+
+Finished pictures drawn for the kit, in all three materials.
+
+#### Village scene
+
+The kit's illustrated village scene, 1600 by 900, painted once for each material: Plastic, Glass and Paper.
+
+A finished illustration drawn for Goozz UI: a toy village under one light, painted in all three materials. It is the home picture of the Spatial world-map demo, and ships in the repository as WebP files you can open, reuse and restyle (MIT, like the rest of the kit).
+
+- Store page: https://www.goozz.io/play/village-scene/
+- View: https://www.goozz.io/play/village-scene/
+- Source: https://github.com/goozz-ui/goozz-ui/tree/main/public/art
+- Shelf: Artworks
+- Tags: illustration, WebP, MIT
+- License: MIT
+
+##### What is inside
+
+- 1600 by 900 pixels
+- One file per material: plastic, glass and paper
+- Served from this site at /art/<material>/village-scene.webp
+
+##### Get it
+
+Nothing to install: the pictures are plain files in public/art/<material>/. Copy them from the repository.
+

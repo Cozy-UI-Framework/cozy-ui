@@ -2,7 +2,7 @@
 
 Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
 
-[**Plastic**Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
 
 ## Turn it on
 
@@ -288,6 +288,10 @@ The same part, in each material:
 - Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
 
-- ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
+## Customize it for your brand
+
+Your colours, type, material and the components your product needs, tuned and contrast-checked.
+
+[DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
 Docs: https://www.goozz.io/docs/materials/

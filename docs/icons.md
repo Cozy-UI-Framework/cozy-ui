@@ -18,7 +18,7 @@ Tint colours
 
 Tint
 
-Click an icon to copy its import.
+Click an icon to copy its import and see its code.
 
 ### Actions
 

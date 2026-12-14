@@ -2,7 +2,7 @@
 
 An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, each with a true italic, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
-Rounded UI sans9 weights9 italics496 charactersOFL 1.1
+Rounded UI sans 9 weights 9 italics 496 characters OFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 

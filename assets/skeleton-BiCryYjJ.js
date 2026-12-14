@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{Fn as e,Pn as t,Un as n}from"./index-KydHt_9I.js";n();var r=e();function i({className:e,...n}){return(0,r.jsx)(`div`,{"data-slot":`skeleton`,"aria-hidden":!0,className:t(`gz-skeleton`,e),...n})}export{i as t};

@@ -10,7 +10,7 @@ The Goozz font kit: typefaces drawn for Goozz UI, free to download and use. Each
 
 A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials.
 
-UI sans, Text and Display2 optical sizes9 weightswith italics2856 charactersOFL 1.1
+UI sans, Text and Display 2 optical sizes 9 weights with italics 2856 characters OFL 1.1
 
 [Open Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/)[Download .zip](https://www.goozz.io/fonts/goozz-sans.zip)
 
@@ -20,7 +20,7 @@ UI sans, Text and Display2 optical sizes9 weightswith italics2856 charactersOFL 
 
 An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material.
 
-Rounded UI sans9 weightswith italics496 charactersOFL 1.1
+Rounded UI sans 9 weights with italics 496 characters OFL 1.1
 
 [Open Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/)[Download .zip](https://www.goozz.io/fonts/goozz-paper.zip)
 

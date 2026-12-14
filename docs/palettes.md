@@ -33,7 +33,7 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 
 ## Icon colours
 
-Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. `--gz-icon-tint: 0` turns the tint off for a plain line.
+Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 | Palette | Icons | primary | secondary | accent | soft |
 |---|---|---|---|---|---|
@@ -107,7 +107,11 @@ my-palette.css:
 }
 ```
 
-- ## Customize it for your brand Your colours, type, material and the components your product needs, tuned and contrast-checked.: [DM @_solo_engineer on X](https://x.com/_solo_engineer)
+## Customize it for your brand
+
+Your colours, type, material and the components your product needs, tuned and contrast-checked.
+
+[DM @_solo_engineer on X](https://x.com/_solo_engineer)
 
 ## Colour roles
 

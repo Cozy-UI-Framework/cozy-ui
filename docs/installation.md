@@ -21,7 +21,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
-Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 
@@ -139,6 +139,8 @@ components.json:
 
 Then copy component files from each page's **Manual** tab. They need `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge` (and `sonner` for toasts).
 
+styles/goozz.css: the full file is published at https://www.goozz.io/r/goozz.css
+
 ## 3D, VR & AR: Goozz Spatial
 
 Goozz Spatial ships inside `@goozz-ui/ui` under the `@goozz-ui/ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
@@ -192,7 +194,7 @@ Everything below is included in `@goozz-ui/ui` (and individually installable fro
 
 ## Icons: Goozz Icons
 
-The kit draws its icons with [Goozz Icons](https://www.goozz.io/docs/icons/), a package of its own: `@goozz-ui/ui` and the registry components that use icons install it for you. Add it yourself to use the icons in your app. They take lucide-react's names and props (`size`, `color`, `strokeWidth`, `absoluteStrokeWidth`), so a shadcn/ui project moves over by changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it.
+The kit draws its icons with [Goozz Icons](https://www.goozz.io/docs/icons/), a package of its own: `@goozz-ui/ui` and the registry components that use icons install it for you. Add it yourself to use the icons in your app. They take lucide-react's names and props (`size`, `color`, `strokeWidth`, `absoluteStrokeWidth`), so a shadcn/ui project moves over by changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 ```bash
 npm install @goozz-ui/icons

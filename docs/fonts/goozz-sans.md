@@ -4,7 +4,7 @@ A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plas
 
 Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1.
 
-UI sans, Text and Display2 optical sizes9 weights9 italics2,856 charactersOFL 1.1
+UI sans, Text and Display 2 optical sizes 9 weights 9 italics 2,856 characters OFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-sans.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
