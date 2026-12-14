@@ -2,7 +2,7 @@
 // search, the sitemap and the Markdown twins all read this list, so a new family is one entry here plus its files
 // in public/fonts/<slug>/ (run `pnpm fonts:pack`). Dependency-free: tests read it directly.
 
-export type FontWeight = { name: string; weight: number; file: string };
+export type FontWeight = { name: string; weight: number; file: string; /** true: the italic of that weight (its own file, drawn, not a slant). */ italic?: true };
 /** A block of the character set: inclusive code point ranges, read from the font's cmap. */
 export type FontCoverage = { id: string; label: string; ranges: [number, number][]; /** false: counted, not drawn on the page (private use). */ draw?: false };
 /** An optical size of a family (Goozz Sans Text, Goozz Sans Display): its own CSS family name and files. */
@@ -17,11 +17,13 @@ export type FontFamily = {
   /** Meta description of the family page. */
   description: string;
   designer: string;
-  /** reservedName null: the licence declares no Reserved Font Name. */
+  /** reservedName null: the licence declares no Reserved Font Name; a name: it declares that Reserved Font Name. */
   license: { name: string; version: string; reservedName: string | null; file: string };
   /** Where the design comes from, shown on the family page (a family made from another font credits it here). */
   credit?: string;
-  /** The weights of the family (of its first optical size when it has several). */
+  /** true: every weight also has an italic (`<file>Italic`; Regular's is `<family>-Italic`), listed by `faceItalics`. */
+  italic?: true;
+  /** The upright weights of the family (of its first optical size when it has several). */
   weights: FontWeight[];
   /** Optical sizes, when the family has more than one; each is its own CSS family with its own files. */
   faces?: FontOpticalSize[];
@@ -39,6 +41,14 @@ export type FontFamily = {
 const weights = (family: string, list: [string, number][]): FontWeight[] =>
   list.map(([name, weight]) => ({ name, weight, file: `${family}-${name}` }));
 
+/** The italic of a weight: the same weight, its own file (`GoozzPaper-ThinItalic`, and `GoozzPaper-Italic` for Regular). */
+export const italicOf = (w: FontWeight): FontWeight => ({
+  name: w.name === "Regular" ? "Italic" : `${w.name} Italic`,
+  weight: w.weight,
+  file: w.name === "Regular" ? w.file.replace(/-Regular$/, "-Italic") : `${w.file}Italic`,
+  italic: true,
+});
+
 const NINE: [string, number][] = [["Thin", 100], ["ExtraLight", 200], ["Light", 300], ["Regular", 400], ["Medium", 500], ["SemiBold", 600], ["Bold", 700], ["ExtraBold", 800], ["Black", 900]];
 const sansText = weights("GoozzSansText", NINE);
 
@@ -48,10 +58,11 @@ export const FONT_FAMILIES: FontFamily[] = [
     name: "Goozz Sans",
     kind: "UI sans, Text and Display",
     summary: "A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials.",
-    description: "Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.",
+    description: "Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, with a true italic for every weight, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.",
     designer: "Goozz (Solo Engineer)",
     credit: "Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1",
-    license: { name: "SIL Open Font License", version: "1.1", reservedName: null, file: "OFL.txt" },
+    license: { name: "SIL Open Font License", version: "1.1", reservedName: "Goozz Sans", file: "OFL.txt" },
+    italic: true,
     weights: sansText,
     faces: [
       { id: "text", name: "Text", family: "Goozz Sans Text", use: "Body copy, labels and controls, up to about 24px.", weights: sansText },
@@ -83,7 +94,7 @@ export const FONT_FAMILIES: FontFamily[] = [
       package: "@goozz-ui/ui",
       stylesheet: "@goozz-ui/ui/fonts.css",
       subsetOf: "goozz-paper",
-      note: "The kit ships both optical sizes as WOFF2, cut to the same 496 characters as Goozz Paper (Latin, Latin Extended-A and full Vietnamese); the downloads below are the full font.",
+      note: "The kit ships both optical sizes, upright and italic, as WOFF2, cut to the same 496 characters as Goozz Paper (Latin, Latin Extended-A and full Vietnamese); the downloads below are the full font.",
     },
   },
   {
@@ -91,9 +102,10 @@ export const FONT_FAMILIES: FontFamily[] = [
     name: "Goozz Paper",
     kind: "Rounded UI sans",
     summary: "An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material.",
-    description: "Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.",
+    description: "Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, each with a true italic, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.",
     designer: "Goozz (Solo Engineer)",
     license: { name: "SIL Open Font License", version: "1.1", reservedName: "Goozz Paper", file: "OFL.txt" },
+    italic: true,
     weights: weights("GoozzPaper", NINE),
     coverage: [
       { id: "basic-latin", label: "Basic Latin", ranges: [[0x20, 0x7e]] },
@@ -112,7 +124,7 @@ export const FONT_FAMILIES: FontFamily[] = [
       latin: "Pack my box with five dozen liquor jugs.",
       latinLong: "Sphinx of black quartz, judge my vow. Crème brûlée, façade, Łódź, Ångström.",
     },
-    inKit: { package: "@goozz-ui/ui", stylesheet: "@goozz-ui/ui/fonts.css", note: "The kit ships every weight as WOFF2, the same files as the downloads below." },
+    inKit: { package: "@goozz-ui/ui", stylesheet: "@goozz-ui/ui/fonts.css", note: "The kit ships every weight, upright and italic, as WOFF2, the same files as the downloads below." },
   },
 ];
 
@@ -122,8 +134,12 @@ export type FontFormat = (typeof FONT_FORMATS)[number];
 export const fontFamily = (slug: string) => FONT_FAMILIES.find((f) => f.slug === slug);
 /** The optical sizes of a family; a family with one size is one face named after the family. */
 export const familyFaces = (f: FontFamily): FontOpticalSize[] => f.faces ?? [{ id: "regular", name: "", family: f.name, use: "", weights: f.weights }];
-/** Every font file of a family (each weight of each optical size), without the extension. */
-export const familyFiles = (f: FontFamily): FontWeight[] => familyFaces(f).flatMap((x) => x.weights);
+/** The italics of one optical size (none for a family without `italic`). */
+export const faceItalics = (f: FontFamily, face: FontOpticalSize): FontWeight[] => (f.italic ? face.weights.map(italicOf) : []);
+/** The uprights and then the italics of one optical size. */
+export const faceStyles = (f: FontFamily, face: FontOpticalSize): FontWeight[] => [...face.weights, ...faceItalics(f, face)];
+/** Every font file of a family (each weight of each optical size, upright and italic), without the extension. */
+export const familyFiles = (f: FontFamily): FontWeight[] => familyFaces(f).flatMap((x) => faceStyles(f, x));
 /** Path of a file of a family, under the site root (public/): `/fonts/goozz-paper/GoozzPaper-Regular.woff2`. */
 export const fontFilePath = (f: FontFamily, file: string) => `/fonts/${f.slug}/${file}`;
 export const fontWeightPath = (f: FontFamily, w: FontWeight, format: FontFormat) => fontFilePath(f, `${w.file}.${format}`);
@@ -136,7 +152,7 @@ export const coverageCodePoints = (c: FontCoverage): number[] => c.ranges.flatMa
 export const familyCharacterCount = (f: FontFamily) => f.coverage.reduce((n, c) => n + coverageCodePoints(c).length, 0);
 /** `@font-face` rules for every weight, from a base URL; `family` is the CSS family name (an optical size's). */
 export const fontFaceCss = (f: FontFamily, baseUrl: string, only?: FontWeight[], family = familyFaces(f)[0].family) =>
-  (only ?? f.weights).map((w) => `@font-face {\n  font-family: "${family}";\n  src: url("${baseUrl}/${w.file}.woff2") format("woff2");\n  font-weight: ${w.weight};\n  font-style: normal;\n  font-display: swap;\n}`).join("\n\n");
+  (only ?? f.weights).map((w) => `@font-face {\n  font-family: "${family}";\n  src: url("${baseUrl}/${w.file}.woff2") format("woff2");\n  font-weight: ${w.weight};\n  font-style: ${w.italic ? "italic" : "normal"};\n  font-display: swap;\n}`).join("\n\n");
 
 /** The family names a page sets text in: the kit's face first, then (for a family the kit ships cut down) the full
  *  download files under their own name, which the browser loads only for a character the kit's files lack. */

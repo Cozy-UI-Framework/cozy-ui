@@ -28,6 +28,7 @@ export function Fonts() {
               <Badge variant="primary">{f.kind}</Badge>
               {faces.length > 1 && <Badge>{faces.length} optical sizes</Badge>}
               <Badge>{f.weights.length} weights</Badge>
+              {f.italic && <Badge>with italics</Badge>}
               <Badge>{familyCharacterCount(f)} characters</Badge>
               <Badge variant="success">OFL 1.1</Badge>
             </div>
@@ -42,6 +43,7 @@ export function Fonts() {
       <h2 className="doc-h2" id="licence">Licence</h2>
       <p className="doc-p">
         Every family in the kit is released under the SIL Open Font License 1.1 unless its page says otherwise. The licence file is in each download and on each family page.
+        Goozz Sans and Goozz Paper each declare a Reserved Font Name: a modified version, including a subset someone else makes, must use another name.
         Families are listed here as they are added.
       </p>
     </article>

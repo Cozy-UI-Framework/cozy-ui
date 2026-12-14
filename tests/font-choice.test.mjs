@@ -50,10 +50,14 @@ test("data-font wins over the material, on <html> or a section, the nearest one 
 test("fonts.css registers Goozz Sans Text, Goozz Sans Display and Goozz Paper, 100 to 900, swap", () => {
   const fonts = read("src/styles/fonts.css");
   for (const [family, file] of [["Goozz Sans Text", "GoozzSansText"], ["Goozz Sans Display", "GoozzSansDisplay"], ["Goozz Paper", "GoozzPaper"]]) {
-    const faces = fonts.split("\n").filter((l) => l.includes(`font-family: "${family}";`));
-    assert.equal(faces.length, 9, family);
-    assert.deepEqual(faces.map((l) => Number(l.match(/font-weight: (\d+)/)[1])), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
-    for (const l of faces) { assert.match(l, new RegExp(`\\.\\./fonts/${file}-\\w+\\.woff2`)); assert.match(l, /font-display: swap;/); }
+    const all = fonts.split("\n").filter((l) => l.includes(`font-family: "${family}";`));
+    assert.equal(all.length, 18, `${family}: 9 upright and 9 italic faces`);
+    for (const [style, tag] of [["normal", ""], ["italic", "Italic"]]) {
+      const faces = all.filter((l) => l.includes(`font-style: ${style};`));
+      assert.equal(faces.length, 9, `${family} ${style}`);
+      assert.deepEqual(faces.map((l) => Number(l.match(/font-weight: (\d+)/)[1])), [100, 200, 300, 400, 500, 600, 700, 800, 900]);
+      for (const l of faces) { assert.match(l, new RegExp(`\\.\\./fonts/${file}-\\w+\\.woff2`)); assert.match(l, /font-display: swap;/); if (tag) assert.match(l, /Italic\.woff2/); else assert.doesNotMatch(l, /Italic/); }
+    }
   }
   const pack = read("scripts/pack-assets.mjs");
   assert.match(pack, /"OFL-GoozzSans\.txt"/, "the package ships the Goozz Sans licence");
