@@ -1,1 +1,0 @@
-import{Un as e}from"./index-Cv-945_6.js";var t=e(`clock`,[`M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0`,`M12 7.5V12l3 2`],[[`secondary`,`#F4D98B`,`M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0`]]);export{t};

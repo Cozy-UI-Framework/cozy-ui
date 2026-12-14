@@ -5,8 +5,8 @@ Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.24.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.12 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 148 components (39 core UI and simulation, 34 Game Kit, 75 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 7 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.25.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.13 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 148 components (39 core UI and simulation, 34 Game Kit, 75 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 8 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -1278,13 +1278,13 @@ Docs: https://www.goozz.io/docs/icons/
 
 ## UI Sound & Theme Packs
 
-Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass, Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files, no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
+Lotus Drops gives buttons a soft pop, drops a wooden bounce and upgrades a rising bell chord. Enable sound with GoozzSoundProvider. Adjust volume, mute the mix or override individual cues.
 
 ### Try every cue
 
 ### Sound design language
 
-A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm saturation round it off. Goozz sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+The default pack uses Web Audio to layer short, pitched voices. A press falls in pitch and the release springs back up. Repeated taps vary slightly. Duck Siege uses the same voices for combos, victory music and item reveals. The optional material packs below use cached samples synthesised on demand.
 
 | Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
 |---|---|---|---|
@@ -1303,7 +1303,7 @@ A sound is part of the material, like its light and its edge. Each cue is render
 - **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
 - **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
 
-The default pack, `goozz`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
+Both `goozz` and `lotus-drops` select Lotus Drops. The previous default, `preset="material"`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
 
 ### Add sound to your app
 
@@ -58200,7 +58200,7 @@ export { SpatialPaperTear };
 
 ## Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 7 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 8 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -58209,6 +58209,39 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ### Games
 
 Small games you can play right now, built only from kit parts.
+
+#### Duck Siege
+
+Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
+
+- Store page: https://www.goozz.io/play/duck-siege/
+- Play: https://www.goozz.io/play/duck-siege/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-duck-siege.tsx
+- Shelf: Games
+- Tags: game, strategy, 2D
+- License: MIT
+
+##### What is inside
+
+- Seven machines and twelve build sites
+- A boss every five waves
+- Lotus Drops sound and local run records
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, Inventory, PerkPicker, RewardReveal, GameMenu, CurrencyBar } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 #### Tiny Farm
 

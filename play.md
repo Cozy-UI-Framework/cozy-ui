@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 7 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 8 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -9,6 +9,39 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ## Games
 
 Small games you can play right now, built only from kit parts.
+
+### Duck Siege
+
+Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
+
+- Store page: https://www.goozz.io/play/duck-siege/
+- Play: https://www.goozz.io/play/duck-siege/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-duck-siege.tsx
+- Shelf: Games
+- Tags: game, strategy, 2D
+- License: MIT
+
+#### What is inside
+
+- Seven machines and twelve build sites
+- A boss every five waves
+- Lotus Drops sound and local run records
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, Inventory, PerkPicker, RewardReveal, GameMenu, CurrencyBar } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 ### Tiny Farm
 

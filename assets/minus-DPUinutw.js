@@ -1,1 +1,0 @@
-import{Un as e}from"./index-Cv-945_6.js";var t=e(`minus`,[`M5 12h14`]);export{t};

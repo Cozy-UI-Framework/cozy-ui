@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 7 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 8 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -12,6 +12,7 @@
       "title": "Games",
       "description": "Small games you can play right now, built only from kit parts.",
       "items": [
+        "duck-siege",
         "tiny-farm",
         "memory-match",
         "bop-the-mole"
@@ -37,6 +38,44 @@
     }
   ],
   "items": [
+    {
+      "id": "duck-siege",
+      "title": "Duck Siege",
+      "shelf": "Games",
+      "tagline": "Endless tower defense",
+      "pitch": "Defend Lotus Gate along a winding road.",
+      "description": "Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.",
+      "tags": [
+        "game",
+        "strategy",
+        "2D"
+      ],
+      "inside": [
+        "Seven machines and twelve build sites",
+        "A boss every five waves",
+        "Lotus Drops sound and local run records"
+      ],
+      "url": "https://www.goozz.io/play/duck-siege/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/duck-siege/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-duck-siege.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-duck-siege.tsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, Inventory, PerkPicker, RewardReveal, GameMenu, CurrencyBar } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
     {
       "id": "tiny-farm",
       "title": "Tiny Farm",

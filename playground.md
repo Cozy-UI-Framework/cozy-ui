@@ -1,6 +1,6 @@
 # Playground
 
-9 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
+10 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
@@ -33,6 +33,12 @@ An original layered village under one camera: drag to pan, scroll to zoom, slide
 Play →
 
 ## Playable Games
+
+**Duck Siege** Game
+
+Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
+
+Play →
 
 **Tiny Farm** Game
 

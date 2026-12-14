@@ -1,12 +1,12 @@
 # UI Sound & Theme Packs
 
-Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass, Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files, no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
+Lotus Drops gives buttons a soft pop, drops a wooden bounce and upgrades a rising bell chord. Enable sound with GoozzSoundProvider. Adjust volume, mute the mix or override individual cues.
 
 ## Try every cue
 
 ## Sound design language
 
-A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air), then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm saturation round it off. Goozz sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed, so pressing the same button twice never sounds identical.
+The default pack uses Web Audio to layer short, pitched voices. A press falls in pitch and the release springs back up. Repeated taps vary slightly. Duck Siege uses the same voices for combos, victory music and item reveals. The optional material packs below use cached samples synthesised on demand.
 
 | Cue | Plastic: toys you can press | Glass: drops and glass | Paper: pencil on paper |
 |---|---|---|---|
@@ -25,7 +25,7 @@ A sound is part of the material, like its light and its edge. Each cue is render
 - **Glass** is high and clear: the press is a drop (a bubble's pitch rises as it closes, like the swell on screen) and its edges are light, thin, slightly detuned glass partials with a breath of air.
 - **Paper** is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.
 
-The default pack, `goozz`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
+Both `goozz` and `lotus-drops` select Lotus Drops. The previous default, `preset="material"`, follows the material of the piece that made the sound (the nearest `data-material`), so one page can mix all three. To fix one, pass `preset="plastic"`, `"glass"` or `"paper"`. When you play a cue yourself, pass the element: `play("success", buttonRef.current)`.
 
 ## Add sound to your app
 
