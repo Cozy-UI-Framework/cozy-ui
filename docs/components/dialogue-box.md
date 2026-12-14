@@ -132,6 +132,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
 import { Button } from "./button";
+import { DialogueNext } from "@goozz-ui/icons";
 
 /* NPC conversation box: one line at a time with a typewriter reveal, a speaker
    plate with a portrait, and numbered choices. The game owns the script (a tree,
@@ -356,10 +357,10 @@ function DialogueBox<T = unknown>({
                   aria-label={`${i < 9 ? `${i + 1}. ` : ""}${plain(c)}${c.hint != null && typeof c.hint === "string" ? `, ${c.hint}` : ""}`}
                   onClick={() => { if (!c.disabled) onChoose?.(c, line); }}
                 >
-                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
+                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>{" "}
                   <span className="gz-dialogue__label" aria-hidden>
                     {c.label}
-                    {c.hint != null && <small>{c.hint}</small>}
+                    {c.hint != null && <>{" "}<small>{c.hint}</small></>}
                   </span>
                 </button>
               </li>
@@ -372,7 +373,7 @@ function DialogueBox<T = unknown>({
       )}
       {done && !choices && (
         <button type="button" className="gz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 7 6-7z" fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /></svg>
+          <DialogueNext size={28} colors={{ secondary: "var(--gz-reward)" }} />
         </button>
       )}
     </div>

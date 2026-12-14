@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{d as t,ln as n,tn as r}from"./index-D_1EalPu.js";var i=e(n(),1),a=r();function o(){let[e,n]=(0,i.useState)(!1);return(0,a.jsx)(t,{variant:`success`,loading:e,onClick:()=>{n(!0),setTimeout(()=>n(!1),1600)},children:e?`Threshing…`:`Thresh rice`})}export{o as default};

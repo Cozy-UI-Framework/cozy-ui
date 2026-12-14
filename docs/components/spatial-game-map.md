@@ -68,7 +68,7 @@ A pin is a SpatialPaint of its own: the teardrop of `--kc` turned -45° (three 1
 
 The pins gather into bubbles and their labels take the side of the pin that touches nothing, the layout `useLayout` makes, read pure in `mapMarkerLayout`; the region names come after the pins' room, as they do in the 2D component. A bubble is the pill of `--kc` with its 4px halo and the count in it; a label is 13.5px with its 3.5px halo (15px at the top when chosen), and a hidden one rises on hover in the pill of `--gz-surface-top` the rule gives it.
 
-The player and the waypoint are the 2D component's own `<svg>` shapes, kept in `map-path.ts` as they are written there (MAP_SHAPES), with their drop-shadows of no blur painted as the offset copies they are. The player turns about the place it stands at, as `rotate(var(--heading))` does about its 0 0 origin; its ring is a `SpatialLoop` of `gz-map-ping 2s ease-out infinite`.
+The player and the waypoint are the Goozz Icons the 2D component draws (`navigation-vertical` and `flag`, an outline line over a strong tint), painted from the icons' own line and tint data (MAP_SHAPES in `map-path.ts`, generated into the glyph table), with their drop-shadows of no blur painted as the offset copies they are. The player turns about the place it stands at, as `rotate(var(--heading))` does about its 0 0 origin; its ring is a `SpatialLoop` of `gz-map-ping 2s ease-out infinite`.
 
 On the mirror a pin is the 2D component's own button with `aria-pressed` (kind "toggle"), named as the 2D aria-label is; a bubble is its button; and the player and the flag are `role="img"` pictures — a new kind of mirror item ("image"), added as the playbook says and held by the map's test.
 
@@ -233,7 +233,7 @@ import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK,
 import type { MapView } from "../game-map-state";
 import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
-import { mapRegionAt, MAP_SHAPES } from "../map-path";
+import { mapRegionAt } from "../map-path";
 import { SpatialCast } from "../cast";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
@@ -704,7 +704,7 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
     // rule's translate(-25%, -96%) puts it.
     (ctx: CanvasRenderingContext2D, k: number) => {
       ctx.translate(3 * k, 3 * k);
-      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width, poleWidth: MAP_SHAPES.flag.pole.width });
+      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width });
     },
     [look.flagFill, look.flagStroke, look.flagShadow, mark.width],
   );

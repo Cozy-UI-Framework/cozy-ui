@@ -21,6 +21,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 
@@ -33,6 +34,7 @@ One installation guide for every Goozz UI surface — React apps, 2D web games, 
 | Project already on shadcn/ui | [shadcn GitHub Registry](https://www.goozz.io/docs/installation/#shadcn) | Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial. |
 | 3D, VR or AR scene (R3F + WebXR) | [Goozz Spatial](https://www.goozz.io/docs/installation/#spatial) | 3D controls mounted on objects via @goozz-ui/ui/spatial with shared versioning. |
 | Game HUDs, telemetry & tactile audio | [GameShell, controls & sound](https://www.goozz.io/docs/installation/#games-and-sound) | LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues. |
+| Icons for your app (or moving off lucide-react) | [Goozz Icons](https://www.goozz.io/docs/installation/#icons) | lucide-react names and props; swap the import line and get a tint in your palette. |
 | Any other stack (Vue, Svelte, plain HTML) | [CSS only](https://www.goozz.io/docs/installation/#css) | Plain CSS classes in one file; no React required. |
 | Team using an AI coding assistant | [MCP server](https://www.goozz.io/docs/installation/#ai) | Reads live component docs, props and install commands directly. |
 | Game team on Unity | [Unity guide](https://www.goozz.io/docs/installation/#unity) | Same tokens and class names mapped to USS. |
@@ -187,6 +189,27 @@ Everything below is included in `@goozz-ui/ui` (and individually installable fro
 - **Viewport & layer stack:** wrap playable 2D/3D stages in [GameShell](https://www.goozz.io/docs/components/game-shell/) for HUD slots, desktop docked panels that turn into mobile touch bottom sheets, and LIFO `Escape` focus return.
 - **Simulation controls & shared selection:** combine `SelectionProvider` with [Knob](https://www.goozz.io/docs/components/knob/), [Gauge](https://www.goozz.io/docs/components/gauge/), [StatusIndicator](https://www.goozz.io/docs/components/status-indicator/) and [TimeSeriesChart](https://www.goozz.io/docs/components/time-series-chart/) so your 3D scene, 2D schematic, chart and inspector stay synced on one `selectedId` with standard `pending` / `error` / `disabled` states.
 - **Tactile Web Audio sound:** wrap any screen in `GoozzSoundProvider` for zero-asset procedural press, panel, tick, drag/drop, success and error cues with mute, volume and per-cue overrides. See [UI Sound & Theme Packs](https://www.goozz.io/docs/sound/).
+
+## Icons: Goozz Icons
+
+The kit draws its icons with [Goozz Icons](https://www.goozz.io/docs/icons/), a package of its own: `@goozz-ui/ui` and the registry components that use icons install it for you. Add it yourself to use the icons in your app. They take lucide-react's names and props (`size`, `color`, `strokeWidth`, `absoluteStrokeWidth`), so a shadcn/ui project moves over by changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it.
+
+```bash
+npm install @goozz-ui/icons
+```
+
+Moving off lucide-react:
+
+```text
+- import { Search, Settings, X } from "lucide-react";
++ import { Search, Settings, X } from "@goozz-ui/icons";
+
+<Search />                     // the soft tint is on by default
+<Search tint={false} />        // a plain line, as lucide-react draws it
+<Coin colors={{ secondary: "#f2c14e" }} />  // your own colour for a role
+```
+
+The tint follows your palette's four icon roles (`--gz-icon-primary`, secondary, accent, soft): see [Palettes: icon colours](https://www.goozz.io/docs/palettes/#icons). Without Goozz UI's styles the icons use their own soft colours.
 
 ## Any stack: CSS only
 

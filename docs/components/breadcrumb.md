@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { DotsGlyph, DropGlyph, OpenGlyph, RiceGlyph, TrashGlyph } from "@/components/ui/glyphs";
+import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
 import { plots, statusTone, type Plot } from "./data-table-plots";
 
@@ -99,16 +99,16 @@ export default function DataTableDemo() {
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
         <div className="gz-dt__row-actions">
-          <IconAction label="Open" onClick={() => setOpen(row.original)}><OpenGlyph /></IconAction>
+          <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><DropGlyph className="size-4" /> Water</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><RiceGlyph className="size-4" /> Harvest</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><Rice className="size-4" /> Harvest</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><TrashGlyph className="size-4" /> Clear plot</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><Trash className="size-4" /> Clear plot</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -133,8 +133,8 @@ export default function DataTableDemo() {
       onRowClick={setOpen}
       bulkActions={(rows, clear) => (
         <>
-          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><DropGlyph /></IconAction>
-          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><RiceGlyph /></IconAction>
+          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><Droplet /></IconAction>
+          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><Rice /></IconAction>
         </>
       )}
     />

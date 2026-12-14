@@ -102,6 +102,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "./dialog";
 import { CloseGlyph } from "./glyphs";
+import { ArrowBigUp, RewardStar } from "@goozz-ui/icons";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
 
 /* A celebration modal: a chest or level-up hero, then the rewards pop in one by
@@ -163,20 +164,20 @@ function Chest() {
   );
 }
 
-function Star({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+// The stars and the level arrow are Goozz Icons in the line hand: an outline line over the palette's reward gold
+// (a strong tint, never a solid fill). `size` is the px each is drawn at, so the star's shine shows from 20 px up.
+// The hero stars (110 and 132 px) take a lighter line, 1.4 of the 24 grid (7 to 8 px), so the outline stays an
+// outline at that size and the shine stands clear of it; the sparks keep the standard 2.
+function Star({ className, size }: { className?: string; size: number }) {
+  return <RewardStar className={className} size={size} strokeWidth={size > 48 ? 1.4 : 2} color="var(--gz-outline)" colors={{ secondary: "var(--gz-reward)" }} />;
 }
 
 function LevelUp({ level }: { level?: React.ReactNode }) {
   return (
     <div className="gz-reward__badge" aria-hidden>
-      <Star className="gz-reward__badge-star" />
+      <Star className="gz-reward__badge-star" size={132} />
       {level != null ? <span className="gz-reward__badge-level">{level}</span> : (
-        <svg className="gz-reward__badge-arrow" viewBox="0 0 24 24"><path d="M12 5l7 8h-4.5v6h-5v-6H5z" fill="var(--gz-outline)" /></svg>
+        <ArrowBigUp className="gz-reward__badge-arrow" size={44} color="var(--gz-outline)" colors={{ secondary: "#FFF6DA" }} />
       )}
     </div>
   );
@@ -239,10 +240,10 @@ function RewardReveal<T = unknown>({
         >
           <div className="gz-reward__hero" aria-hidden>
             <div className="gz-reward__rays" />
-            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" />)}
-            <Star className="gz-reward__spark gz-reward__spark--a" />
-            <Star className="gz-reward__spark gz-reward__spark--b" />
-            <Star className="gz-reward__spark gz-reward__spark--c" />
+            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
+            <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
+            <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
+            <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
           </div>
           <div className="gz-reward__head">
             <DialogTitle className="gz-reward__title">{title}</DialogTitle>

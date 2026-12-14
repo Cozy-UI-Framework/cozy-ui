@@ -49,6 +49,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ~~~~
 
@@ -70,6 +71,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
+   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. A soft tint is on by default; tint={false} gives a plain line.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):
@@ -125,12 +127,15 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Five palettes & three materials**: Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
 
+**Goozz Icons**: 160 cozy line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. [Browse the gallery](https://www.goozz.io/docs/icons/).
+
 ### How it is built
 
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
 - **Type** is [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default (Plastic, Glass) and [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/) in the Paper material; [`data-font`](https://www.goozz.io/docs/materials/#typeface) picks one over the material.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
 - **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://www.goozz.io/docs/sound/).
+- **Icons** are [Goozz Icons](https://www.goozz.io/docs/icons/) (`@goozz-ui/icons`): the kit's components draw with them, and your app can too. They take lucide-react's names and props, so a shadcn/ui project swaps one import line.
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
 - The class names map one-to-one to [Unity UI Toolkit (USS)](https://www.goozz.io/docs/unity/), for games that share the look across web and native engines.
 
@@ -170,6 +175,26 @@ Morning river and sky: clear blues with sandy banks.
 ### Lantern · dark
 
 Dark. An evening lit by an oil lamp: deep indigo, warm amber.
+
+### Icon colours
+
+Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. `--gz-icon-tint: 0` turns the tint off for a plain line.
+
+| Palette | Icons | primary | secondary | accent | soft |
+|---|---|---|---|---|---|
+| Village |  | #F3C6A6 | #F2D68E | #F2BDB8 | #BFE3EE |
+| Meadow |  | #CFE3B4 | #E6EDB2 | #F2C7B6 | #CFE8D8 |
+| Lotus |  | #F2C2CF | #F5D79A | #F3B7C3 | #CFE6D2 |
+| River |  | #BCD7EA | #EEDCB0 | #F2C8C0 | #C6E6D9 |
+| Lantern |  | #6F5634 | #64583A | #6E4540 | #3D5470 |
+
+```text
+/* recolour the icons of one section */
+.shop { --gz-icon-primary: #f6c9a8; --gz-icon-soft: #cfe6f2; }
+
+/* or one icon */
+<Coin colors={{ secondary: "#f2c14e" }} />
+```
 
 ### Make your own
 
@@ -977,13 +1002,13 @@ Docs: https://www.goozz.io/docs/tokens/
 
 ## Icons
 
-Goozz Icons (`@goozz-ui/icons`) are 158 original line icons drawn on Lucide's grid: 24 × 24, stroke 2, round caps and joins, `currentColor`, and the names and props of lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons (close, check, chevrons, arrows) are plain lines; the others tell a small story.
+Goozz Icons (`@goozz-ui/icons`) are 160 original line icons drawn on Lucide's grid: 24 × 24, stroke 2, round caps and joins, `currentColor`, and the names and props of lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons (close, check, chevrons, arrows) are plain lines; the others tell a small story.
 
 Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 ### Gallery
 
-Search 158 icons by name, alias or tag
+Search 160 icons by name, alias or tag
 
 Size
 
@@ -1169,6 +1194,8 @@ Click an icon to copy its import.
 
 #### Goozz extras (games)
 
+- 
+- 
 - 
 - 
 - 
@@ -5063,6 +5090,10 @@ Yes. Any React 18 or 19 project set up for shadcn/ui with Tailwind CSS v4 works.
 
 Three: Original (soft plastic, the default), Liquid Glass (clear capsules and frosted boards) and Paper (a coloured-pencil sketch; the draw-on animation is opt-in). Switch with data-material="plastic", "glass" or "paper" on the page or on one section; every component has all three looks, in 2D and in Goozz Spatial.
 
+### Which icons does it use?
+
+Goozz Icons (npm install @goozz-ui/icons, MIT): 160 original line icons on Lucide's grid with lucide-react names and props, so moving over is one import line. A soft tint sits under the line by default in four colour roles (--gz-icon-primary, secondary, accent, soft) that follow your palette or take your own colours through the colors prop; tint={false} gives a plain line. Small details drop out below 20 px, and Goozz Spatial paints the same paths in 3D. Browse them at /docs/icons.
+
 ### Is there a dark mode?
 
 Yes. The Lantern palette is dark and is used automatically when the system is in dark mode, unless you pin a palette with data-palette.
@@ -6672,7 +6703,7 @@ import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { DotsGlyph, DropGlyph, OpenGlyph, RiceGlyph, TrashGlyph } from "@/components/ui/glyphs";
+import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
 import { plots, statusTone, type Plot } from "./data-table-plots";
 
@@ -6749,16 +6780,16 @@ export default function DataTableDemo() {
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
         <div className="gz-dt__row-actions">
-          <IconAction label="Open" onClick={() => setOpen(row.original)}><OpenGlyph /></IconAction>
+          <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><DropGlyph className="size-4" /> Water</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><RiceGlyph className="size-4" /> Harvest</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><Rice className="size-4" /> Harvest</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><TrashGlyph className="size-4" /> Clear plot</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><Trash className="size-4" /> Clear plot</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -6783,8 +6814,8 @@ export default function DataTableDemo() {
       onRowClick={setOpen}
       bulkActions={(rows, clear) => (
         <>
-          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><DropGlyph /></IconAction>
-          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><RiceGlyph /></IconAction>
+          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><Droplet /></IconAction>
+          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><Rice /></IconAction>
         </>
       )}
     />
@@ -8266,7 +8297,7 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-gro
 
 ```tsx
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { RainGlyph } from "@/components/ui/glyphs";
+import { CloudRain } from "@goozz-ui/icons";
 
 export default function ToggleGroupDemo() {
   return (
@@ -8282,7 +8313,7 @@ export default function ToggleGroupDemo() {
         <ToggleGroupItem value="fish">Fish</ToggleGroupItem>
         <ToggleGroupItem value="friends">Friends</ToggleGroupItem>
       </ToggleGroup>
-      <Toggle aria-label="Rain forecast"><RainGlyph /> Rain forecast</Toggle>
+      <Toggle aria-label="Rain forecast"><CloudRain /> Rain forecast</Toggle>
     </div>
   );
 }
@@ -8332,15 +8363,15 @@ import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
 
 ```tsx
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph } from "@/components/ui/glyphs";
+import { CloudRain, Info, Rice, X } from "@goozz-ui/icons";
 
 export default function AlertDemo() {
   return (
     <div className="grid w-full max-w-md gap-3">
-      <Alert><InfoGlyph /><AlertTitle>Market day tomorrow</AlertTitle><AlertDescription>Prices for bananas go up by 10%.</AlertDescription></Alert>
-      <Alert variant="success"><RiceGlyph /><AlertTitle>Good harvest</AlertTitle><AlertDescription>Your paddies produced 20% more grain this season.</AlertDescription></Alert>
-      <Alert variant="info"><RainGlyph /><AlertTitle>Rain this afternoon</AlertTitle><AlertDescription>Bring the drying rice inside before 3 pm.</AlertDescription></Alert>
-      <Alert variant="destructive"><CloseGlyph /><AlertTitle>Couldn’t save</AlertTitle><AlertDescription>You’re offline. We’ll try again when you’re back.</AlertDescription></Alert>
+      <Alert><Info /><AlertTitle>Market day tomorrow</AlertTitle><AlertDescription>Prices for bananas go up by 10%.</AlertDescription></Alert>
+      <Alert variant="success"><Rice /><AlertTitle>Good harvest</AlertTitle><AlertDescription>Your paddies produced 20% more grain this season.</AlertDescription></Alert>
+      <Alert variant="info"><CloudRain /><AlertTitle>Rain this afternoon</AlertTitle><AlertDescription>Bring the drying rice inside before 3 pm.</AlertDescription></Alert>
+      <Alert variant="destructive"><X /><AlertTitle>Couldn’t save</AlertTitle><AlertDescription>You’re offline. We’ll try again when you’re back.</AlertDescription></Alert>
     </div>
   );
 }
@@ -8548,7 +8579,7 @@ import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { DotsGlyph, DropGlyph, OpenGlyph, RiceGlyph, TrashGlyph } from "@/components/ui/glyphs";
+import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
 import { plots, statusTone, type Plot } from "./data-table-plots";
 
@@ -8625,16 +8656,16 @@ export default function DataTableDemo() {
       header: () => <span className="sr-only">Actions</span>,
       cell: ({ row }) => (
         <div className="gz-dt__row-actions">
-          <IconAction label="Open" onClick={() => setOpen(row.original)}><OpenGlyph /></IconAction>
+          <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><DotsGlyph /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><DropGlyph className="size-4" /> Water</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><RiceGlyph className="size-4" /> Harvest</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><Rice className="size-4" /> Harvest</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><TrashGlyph className="size-4" /> Clear plot</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><Trash className="size-4" /> Clear plot</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -8659,8 +8690,8 @@ export default function DataTableDemo() {
       onRowClick={setOpen}
       bulkActions={(rows, clear) => (
         <>
-          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><DropGlyph /></IconAction>
-          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><RiceGlyph /></IconAction>
+          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><Droplet /></IconAction>
+          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><Rice /></IconAction>
         </>
       )}
     />
@@ -10227,7 +10258,7 @@ export default function GameMapDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
-import { LocateFixed, Search } from "@goozz-ui/icons";
+import { Flag as FlagIcon, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
 
 /* A world map and a HUD minimap that share one set of data, laid out like a
    modern maps app: small pins with labels that make room for each other,
@@ -10473,21 +10504,17 @@ function useLayout<T>(opts: {
 
 /* ---------- shared drawing layer ---------- */
 
+// The player arrow and the waypoint flag are Goozz Icons in the line hand: an outline line over a strong tint
+// (the palette's reward gold, its danger red), never a solid fill, so they stand out on any map art.
 function PlayerArrow() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden>
-      <path d="M16 3 27 27 16 21 5 27Z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  );
+  return <NavigationVertical size={34} strokeWidth={2.4} color="var(--gz-outline)" colors={{ secondary: "var(--gz-reward)" }} />;
 }
 
+// The flag keeps the old marker's 32 x 40 box and its anchor (the foot of the pole at 25% across, 96% down: see
+// .gz-map__waypoint): the icon's 24 grid is framed so its pole lands there, the pennant's tip just past the frame.
+const FLAG_FRAME = "0.5 -0.6 18 22.5";
 function Flag() {
-  return (
-    <svg viewBox="0 0 32 40" aria-hidden>
-      <path d="M8 38V4" stroke="var(--gz-outline)" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M9 5h17l-4 6 4 6H9Z" fill="var(--gz-danger)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  );
+  return <FlagIcon size={40} viewBox={FLAG_FRAME} width={32} height={40} overflow="visible" color="var(--gz-outline)" colors={{ accent: "var(--gz-danger)" }} />;
 }
 
 type LayerProps<T> = MapData<T> & {
@@ -12170,7 +12197,7 @@ const [wallet, setWallet] = useState({ coin: 1250, gem: 40 })
 | lowStock | `number` | `5` | Shows "3 left" when `stock` is at or below this. |
 | sort | `(a, b) => number` | `items order` | Sort function for the featured row and the grid. |
 | renderItem | `(item, state) => ReactNode` | – | Replace the inside of the card body. `state` is { soldOut, owned, affordable, canBuy, lowStock, featured }. Keep it non-interactive; the price and Buy button stay. |
-| labels | `Partial<ShopLabels>` | `English` | buy, soldOut, owned, all, free, left(n), newStockIn(time), endsIn(time), bonus(bonus), discount(percent), notEnough. |
+| labels | `Partial<ShopLabels>` | `English` | buy, soldOut, owned, all, free, left(n), newStockIn(time), endsIn(time), bonus(bonus), discount(percent), notEnough, was. |
 | emptyText / rarities / label | `ReactNode / Record<string, RarityConfig> / string` | `"Nothing for sale right now"` | Empty message, your own rarity set, and the accessible name of the list (defaults to the title). |
 
 The Buy button reads "Buy" with the price shown above it. Real-money prices and free items put the price (or "Free") on the button instead, so a pack always says what it will charge.
@@ -12333,6 +12360,8 @@ export type ShopLabels = {
   discount: (percent: number) => string;
   /** Screen reader text when the wallet is short. Default "not enough". */
   notEnough: string;
+  /** Screen reader word before a struck-out old real-money price. Default "was". */
+  was: string;
 };
 
 const DEFAULT_LABELS: ShopLabels = {
@@ -12347,6 +12376,7 @@ const DEFAULT_LABELS: ShopLabels = {
   bonus: (b) => <>{b} bonus</>,
   discount: (n) => `${n}% off`,
   notEnough: "not enough",
+  was: "was",
 };
 
 type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "onSelect"> & {
@@ -12575,7 +12605,9 @@ function Shop<T = unknown>({
                   className="gz-shop__buy"
                   disabled={!canBuy}
                   tabIndex={roving}
-                  aria-label={`${L.buy} ${n}, ${priceText}${!affordable ? `, ${L.notEnough}` : ""}`}
+                  // The name holds the button's visible text in its order (WCAG 2.5.3, label in name): the struck-out old
+                  // price, then the price, as "was $6.99, $4.99".
+                  aria-label={`${L.buy} ${n}, ${real?.was != null ? `${L.was} ${real.was}, ` : ""}${priceText}${!affordable ? `, ${L.notEnough}` : ""}`}
                   onClick={buyHere}
                 >
                   {real?.was != null && <s className="gz-shop__was">{real.was}</s>}
@@ -15573,6 +15605,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
 import { Button } from "./button";
+import { DialogueNext } from "@goozz-ui/icons";
 
 /* NPC conversation box: one line at a time with a typewriter reveal, a speaker
    plate with a portrait, and numbered choices. The game owns the script (a tree,
@@ -15797,10 +15830,10 @@ function DialogueBox<T = unknown>({
                   aria-label={`${i < 9 ? `${i + 1}. ` : ""}${plain(c)}${c.hint != null && typeof c.hint === "string" ? `, ${c.hint}` : ""}`}
                   onClick={() => { if (!c.disabled) onChoose?.(c, line); }}
                 >
-                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
+                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>{" "}
                   <span className="gz-dialogue__label" aria-hidden>
                     {c.label}
-                    {c.hint != null && <small>{c.hint}</small>}
+                    {c.hint != null && <>{" "}<small>{c.hint}</small></>}
                   </span>
                 </button>
               </li>
@@ -15813,7 +15846,7 @@ function DialogueBox<T = unknown>({
       )}
       {done && !choices && (
         <button type="button" className="gz-dialogue__next" aria-label={L.next} onClick={(e) => { e.stopPropagation(); onAdvance?.(); }}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 7 6-7z" fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" /></svg>
+          <DialogueNext size={28} colors={{ secondary: "var(--gz-reward)" }} />
         </button>
       )}
     </div>
@@ -15928,6 +15961,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "./dialog";
 import { CloseGlyph } from "./glyphs";
+import { ArrowBigUp, RewardStar } from "@goozz-ui/icons";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
 
 /* A celebration modal: a chest or level-up hero, then the rewards pop in one by
@@ -15989,20 +16023,20 @@ function Chest() {
   );
 }
 
-function Star({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6 6 20.9l1.3-6.7-5-4.7 6.8-.8z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
-    </svg>
-  );
+// The stars and the level arrow are Goozz Icons in the line hand: an outline line over the palette's reward gold
+// (a strong tint, never a solid fill). `size` is the px each is drawn at, so the star's shine shows from 20 px up.
+// The hero stars (110 and 132 px) take a lighter line, 1.4 of the 24 grid (7 to 8 px), so the outline stays an
+// outline at that size and the shine stands clear of it; the sparks keep the standard 2.
+function Star({ className, size }: { className?: string; size: number }) {
+  return <RewardStar className={className} size={size} strokeWidth={size > 48 ? 1.4 : 2} color="var(--gz-outline)" colors={{ secondary: "var(--gz-reward)" }} />;
 }
 
 function LevelUp({ level }: { level?: React.ReactNode }) {
   return (
     <div className="gz-reward__badge" aria-hidden>
-      <Star className="gz-reward__badge-star" />
+      <Star className="gz-reward__badge-star" size={132} />
       {level != null ? <span className="gz-reward__badge-level">{level}</span> : (
-        <svg className="gz-reward__badge-arrow" viewBox="0 0 24 24"><path d="M12 5l7 8h-4.5v6h-5v-6H5z" fill="var(--gz-outline)" /></svg>
+        <ArrowBigUp className="gz-reward__badge-arrow" size={44} color="var(--gz-outline)" colors={{ secondary: "#FFF6DA" }} />
       )}
     </div>
   );
@@ -16065,10 +16099,10 @@ function RewardReveal<T = unknown>({
         >
           <div className="gz-reward__hero" aria-hidden>
             <div className="gz-reward__rays" />
-            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" />)}
-            <Star className="gz-reward__spark gz-reward__spark--a" />
-            <Star className="gz-reward__spark gz-reward__spark--b" />
-            <Star className="gz-reward__spark gz-reward__spark--c" />
+            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
+            <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
+            <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
+            <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
           </div>
           <div className="gz-reward__head">
             <DialogTitle className="gz-reward__title">{title}</DialogTitle>
@@ -17508,7 +17542,7 @@ export default function Demo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, useNow, formatDuration, type GameItem } from "./game-core";
-import { Lock as LockIcon } from "@goozz-ui/icons";
+import { Droplet, Lock as LockIcon, Seed as SeedIcon, Sparkle } from "@goozz-ui/icons";
 
 /* A field of tiles for farming and building games: locked, empty, tilled,
    planted, growing, ready and withered plots. The game owns every tile and
@@ -17609,17 +17643,19 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
 }
 
 const Lock = () => <LockIcon className="gz-plot__lock" size="36%" strokeWidth={2.6} tint={false} />;
-const Seed = () => (
-  <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
-);
+// The plot's markers are Goozz Icons in the line hand: an outline line over a strong game tint (seed gold, water
+// blue, feed green) that keeps its colour in every palette.
+const Seed = () => <SeedIcon className="gz-plot__seed" color="var(--gz-outline)" colors={{ primary: "#E2A93A" }} />;
+// Four small drops scattered over the tile, as before: each a Droplet at the old drop's place and size (9.6 of the
+// tile's 24 grid), so its own line comes out near the standard 2 px on a ~70 px tile.
 const Drops = () => (
-  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden>
-    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--gz-outline)" strokeWidth="1.2" />)}
+  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden focusable="false">
+    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => (
+      <Droplet key={i} x={x - 4.8} y={y - 1.4} size={9.6} color="var(--gz-outline)" colors={{ soft: "#8CC8EE" }} />
+    ))}
   </svg>
 );
-const Spark = () => (
-  <svg className="gz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
-);
+const Spark = () => <Sparkle className="gz-plot__spark" size={22} color="var(--gz-outline)" colors={{ secondary: "#9BD25C" }} />;
 
 function ProgressRing({ value }: { value: number }) {
   return (
@@ -18099,7 +18135,7 @@ function GrowthTimer({
       onClick={() => { if (!short) onSpeedUp?.(); }}
     >
       <ChevronsGlyph width={16} height={16} aria-hidden />
-      {variant !== "chip" && <span>{speedUp.label ?? L.speedUp}</span>}
+      {variant !== "chip" && <span>{speedUp.label ?? L.speedUp}</span>}{" "}
       <PriceTag price={speedUp.cost} currencies={currencies} wallet={wallet} size="sm" className="gz-timer__cost" />
     </Button>
   );
@@ -20348,7 +20384,7 @@ import { Button } from "./button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { CheckGlyph } from "./glyphs";
-import { ChevronLeft } from "@goozz-ui/icons";
+import { ChevronLeft, MapPin } from "@goozz-ui/icons";
 
 /* A quest journal: a list with Active / Completed tabs and a details panel,
    plus a small HUD tracker. The game owns every quest and its status; this
@@ -20471,15 +20507,6 @@ function Bar({ value, target, label, labels }: { value: number; target: number; 
   );
 }
 
-function Pin(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="currentColor" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="12" cy="10" r="2.4" fill="var(--gz-surface-top)" />
-    </svg>
-  );
-}
-
 function Giver({ giver, fallback }: { giver?: Quest["giver"]; fallback: string }) {
   return (
     <span className="gz-quests__giver" aria-hidden>
@@ -20592,7 +20619,7 @@ function QuestLog<T = unknown>({
             <span className="gz-quests__row-bar" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
           </span>
           <span className="gz-quests__row-tags">
-            {q.tracked && isOpen(q) && <Pin className="gz-quests__pin" />}
+            {q.tracked && isOpen(q) && <MapPin className="gz-quests__pin" size={20} color="var(--gz-outline)" colors={{ accent: "currentColor" }} />}
             {status && <span className="gz-quests__tag" data-status={q.status}>{status}</span>}
           </span>
         </button>
@@ -20649,7 +20676,7 @@ function QuestLog<T = unknown>({
           {q.status === "complete" && onClaim && <Button variant="reward" onClick={() => onClaim(q)}>{L.claim}</Button>}
           {isOpen(q) && onTrack && (
             <Button variant="secondary" aria-pressed={!!q.tracked} onClick={() => onTrack(q, !q.tracked)}>
-              <Pin className="gz-quests__btn-pin" />{q.tracked ? L.tracking : L.track}
+              <MapPin className="gz-quests__btn-pin" size={18} />{q.tracked ? L.tracking : L.track}
             </Button>
           )}
           {q.status === "active" && onAbandon && <Button variant="outline" onClick={() => setConfirm(q)}>{L.abandon}</Button>}
@@ -21206,6 +21233,7 @@ import { DEFAULT_CURRENCIES, type Currency } from "./economy-core";
 import { RewardChip, isRewardValue, rewardLabel, type Reward } from "./reward-core";
 import { Button } from "./button";
 import { CheckGlyph } from "./glyphs";
+import { Flame } from "@goozz-ui/icons";
 
 /* A login calendar: N days of rewards with claimed, today, missed and
    upcoming states, a streak, and a countdown to the next claim. The game owns
@@ -21284,13 +21312,9 @@ type DailyRewardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children
   labels?: Partial<DailyRewardLabels>;
 };
 
-function Flame(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.3 2-4.3.2 1.5.8 2.3 1.6 2.6C10 8 10.5 5 12 2.5Z" fill="#F2A33A" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M12 12.5c1.6 1.3 2.4 2.4 2.4 3.6a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-3.6Z" fill="#FFE08A" />
-    </svg>
-  );
+/** The streak's flame (20px): the Flame icon, an outline line over a strong fire tint that keeps its colour in every palette. Goozz Spatial draws the same one. */
+function DailyStreakFlame() {
+  return <Flame size={20} color="var(--gz-outline)" colors={{ secondary: "#F2A33A", accent: "#FFE08A" }} />;
 }
 
 /** Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. */
@@ -21339,7 +21363,7 @@ function DailyReward<T = unknown>({
         <div className="gz-daily__head">
           {!bare && <h3 className="gz-daily__title">{L.title}</h3>}
           {streak != null && streak > 0 && (
-            <span className="gz-daily__streak"><Flame />{fill(L.streak, { count: streak })}</span>
+            <span className="gz-daily__streak"><DailyStreakFlame />{fill(L.streak, { count: streak })}</span>
           )}
         </div>
       )}
@@ -21394,7 +21418,7 @@ function DailyReward<T = unknown>({
   );
 }
 
-export { DailyReward };
+export { DailyReward, DailyStreakFlame };
 export type { DailyRewardProps };
 ```
 
@@ -37770,7 +37794,7 @@ A pin is a SpatialPaint of its own: the teardrop of `--kc` turned -45° (three 1
 
 The pins gather into bubbles and their labels take the side of the pin that touches nothing, the layout `useLayout` makes, read pure in `mapMarkerLayout`; the region names come after the pins' room, as they do in the 2D component. A bubble is the pill of `--kc` with its 4px halo and the count in it; a label is 13.5px with its 3.5px halo (15px at the top when chosen), and a hidden one rises on hover in the pill of `--gz-surface-top` the rule gives it.
 
-The player and the waypoint are the 2D component's own `<svg>` shapes, kept in `map-path.ts` as they are written there (MAP_SHAPES), with their drop-shadows of no blur painted as the offset copies they are. The player turns about the place it stands at, as `rotate(var(--heading))` does about its 0 0 origin; its ring is a `SpatialLoop` of `gz-map-ping 2s ease-out infinite`.
+The player and the waypoint are the Goozz Icons the 2D component draws (`navigation-vertical` and `flag`, an outline line over a strong tint), painted from the icons' own line and tint data (MAP_SHAPES in `map-path.ts`, generated into the glyph table), with their drop-shadows of no blur painted as the offset copies they are. The player turns about the place it stands at, as `rotate(var(--heading))` does about its 0 0 origin; its ring is a `SpatialLoop` of `gz-map-ping 2s ease-out infinite`.
 
 On the mirror a pin is the 2D component's own button with `aria-pressed` (kind "toggle"), named as the 2D aria-label is; a bubble is its button; and the player and the flag are `role="img"` pictures — a new kind of mirror item ("image"), added as the playbook says and held by the map's test.
 
@@ -37935,7 +37959,7 @@ import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK,
 import type { MapView } from "../game-map-state";
 import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
-import { mapRegionAt, MAP_SHAPES } from "../map-path";
+import { mapRegionAt } from "../map-path";
 import { SpatialCast } from "../cast";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
@@ -38406,7 +38430,7 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
     // rule's translate(-25%, -96%) puts it.
     (ctx: CanvasRenderingContext2D, k: number) => {
       ctx.translate(3 * k, 3 * k);
-      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width, poleWidth: MAP_SHAPES.flag.pole.width });
+      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width });
     },
     [look.flagFill, look.flagStroke, look.flagShadow, mark.width],
   );
@@ -47765,6 +47789,7 @@ export default function SpatialDailyRewardDemo() {
 // draws the board and reports the tap. The arithmetic and the rule's words are in daily-reward-state.ts.
 import * as React from "react";
 import type { Currency } from "@/components/ui/economy-core";
+import { DailyStreakFlame } from "@/components/ui/daily-reward";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialRewardChip, type RewardChipCurrency } from "../reward-chip";
@@ -48062,6 +48087,8 @@ function SpatialDailyReward<T = unknown>({
             {streakText && (
               <>
                 <SpatialSurface size={[streakW * px(1), streakH * px(1)]} tone="reward" relief="flat" finish="plain" depth={0} border={tokens.border.thin} radius={tokens.radius.full} band={0} animate={false} material={material} position={own.place({ x: board.width - pad - streakW, y: pad + (headH - streakH) / 2, width: streakW, height: streakH }, 1)} />
+                {/* The streak's flame, the 2D component's own: the Flame icon, an outline line over its fire colours. */}
+                <SpatialIcon icon={<DailyStreakFlame />} size={DAILY_RULE.streakFlame} at={{ x: board.width - pad - streakW + DAILY_RULE.streakPadLeft + DAILY_RULE.streakFlame / 2, y: pad + headH / 2 }} lift={2} material={material} />
                 <SpatialText variant={streakStyle} box={{ x: board.width - pad - streakW + DAILY_RULE.streakPadLeft + DAILY_RULE.streakFlame + DAILY_RULE.streakGap, y: pad + headH / 2 }} lift={2} material={material}>
                   {streakText}
                 </SpatialText>
@@ -50361,7 +50388,7 @@ Not carried yet: the surface's gradient (the rule's background is drawn as the k
 ```tsx
 import * as React from "react";
 import { SpatialDialogueBox, type SpatialDialogueLine } from "@/spatial";
-import { RiceGlyph } from "@/components/ui/glyphs";
+import { Rice } from "@goozz-ui/icons";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
@@ -50371,12 +50398,12 @@ const FRAME = fitStage(960, 300, { distance: 1.9 });
 const LINES: SpatialDialogueLine<string>[] = [
   {
     id: "greeting",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Good morning, farmer! The rain came early this year, so the paddies are full.",
   },
   {
     id: "offer",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Will you buy seeds for the north field?",
     choices: [
       { id: "yes", label: "Yes, buy the seeds", hint: "Costs 20 coins" },
@@ -50386,7 +50413,7 @@ const LINES: SpatialDialogueLine<string>[] = [
   },
   {
     id: "thanks",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Thank you. The field will be ready by spring.",
   },
   { id: "lane", text: "The lane goes quiet as the rain eases off." },
@@ -54864,7 +54891,7 @@ import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 import { Barn, Grain, Tools, Tree } from "@/docs/art";
 import { Gem, Lantern, Teapot } from "@/docs/art/game";
-import { DropGlyph } from "@/components/ui/glyphs";
+import { Droplet } from "@goozz-ui/icons";
 
 /**
  * The board is 560 design px wide; its height is the book or the bench, whichever is taller, and the queue under them:
@@ -54875,7 +54902,7 @@ const FRAME = fitStage(560, 470);
 
 const RECIPES: SpatialRecipe[] = [
   { id: "cake", name: "Rice cake", category: "food", icon: <Grain />, ingredients: [{ id: "rice", name: "Rice", qty: 2, icon: <Grain /> }], output: { name: "Rice cake", icon: <Grain />, qty: 1 }, time: 3000 },
-  { id: "wine", name: "Rice wine", category: "food", icon: <Teapot />, ingredients: [{ id: "rice", name: "Rice", qty: 3, icon: <Grain /> }, { id: "water", name: "Water", qty: 1, icon: <DropGlyph /> }], output: { name: "Rice wine", icon: <Teapot />, qty: 1 }, time: 8000 },
+  { id: "wine", name: "Rice wine", category: "food", icon: <Teapot />, ingredients: [{ id: "rice", name: "Rice", qty: 3, icon: <Grain /> }, { id: "water", name: "Water", qty: 1, icon: <Droplet /> }], output: { name: "Rice wine", icon: <Teapot />, qty: 1 }, time: 8000 },
   { id: "fence", name: "Bamboo fence", category: "build", icon: <Barn />, ingredients: [{ id: "bamboo", name: "Bamboo", qty: 3, icon: <Tree /> }, { id: "scrap", name: "Iron scrap", qty: 1, icon: <Tools /> }], output: { name: "Fence", icon: <Barn />, qty: 1 }, time: 6000 },
   { id: "lantern", name: "Paper lantern", category: "build", icon: <Lantern />, ingredients: [{ id: "bamboo", name: "Bamboo", qty: 2, icon: <Tree /> }, { id: "gem", name: "Moon gem", qty: 1, icon: <Gem /> }], output: { name: "Lantern", icon: <Lantern />, qty: 1 }, locked: { reason: "Not known yet" } },
 ];

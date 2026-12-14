@@ -1,0 +1,1 @@
+import"./rolldown-runtime-BLXQ4ufn.js";import{en as e,ln as t,tn as n}from"./index-D_1EalPu.js";t();var r=n();function i({className:t,type:n,...i}){return(0,r.jsx)(`input`,{type:n,"data-slot":`input`,className:e(`gz-input`,t),...i})}export{i as t};

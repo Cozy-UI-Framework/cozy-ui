@@ -207,7 +207,7 @@ function GrowthTimer({
       onClick={() => { if (!short) onSpeedUp?.(); }}
     >
       <ChevronsGlyph width={16} height={16} aria-hidden />
-      {variant !== "chip" && <span>{speedUp.label ?? L.speedUp}</span>}
+      {variant !== "chip" && <span>{speedUp.label ?? L.speedUp}</span>}{" "}
       <PriceTag price={speedUp.cost} currencies={currencies} wallet={wallet} size="sm" className="gz-timer__cost" />
     </Button>
   );

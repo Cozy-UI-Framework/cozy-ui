@@ -1,12 +1,12 @@
 # Icons
 
-Goozz Icons (`@goozz-ui/icons`) are 158 original line icons drawn on Lucide's grid: 24 × 24, stroke 2, round caps and joins, `currentColor`, and the names and props of lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons (close, check, chevrons, arrows) are plain lines; the others tell a small story.
+Goozz Icons (`@goozz-ui/icons`) are 160 original line icons drawn on Lucide's grid: 24 × 24, stroke 2, round caps and joins, `currentColor`, and the names and props of lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons (close, check, chevrons, arrows) are plain lines; the others tell a small story.
 
 Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
 
 ## Gallery
 
-Search 158 icons by name, alias or tag
+Search 160 icons by name, alias or tag
 
 Size
 
@@ -192,6 +192,8 @@ Click an icon to copy its import.
 
 ### Goozz extras (games)
 
+- 
+- 
 - 
 - 
 - 

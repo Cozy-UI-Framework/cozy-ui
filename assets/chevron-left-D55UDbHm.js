@@ -1,0 +1,1 @@
+import{Yt as e}from"./index-D_1EalPu.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};

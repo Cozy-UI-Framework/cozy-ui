@@ -1,0 +1,1 @@
+import{Yt as e}from"./index-D_1EalPu.js";var t=e(`minus`,[`M5 12h14`]);export{t};

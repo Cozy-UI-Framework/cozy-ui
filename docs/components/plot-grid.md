@@ -150,7 +150,7 @@ export default function Demo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, useNow, formatDuration, type GameItem } from "./game-core";
-import { Lock as LockIcon } from "@goozz-ui/icons";
+import { Droplet, Lock as LockIcon, Seed as SeedIcon, Sparkle } from "@goozz-ui/icons";
 
 /* A field of tiles for farming and building games: locked, empty, tilled,
    planted, growing, ready and withered plots. The game owns every tile and
@@ -251,17 +251,19 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
 }
 
 const Lock = () => <LockIcon className="gz-plot__lock" size="36%" strokeWidth={2.6} tint={false} />;
-const Seed = () => (
-  <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
-);
+// The plot's markers are Goozz Icons in the line hand: an outline line over a strong game tint (seed gold, water
+// blue, feed green) that keeps its colour in every palette.
+const Seed = () => <SeedIcon className="gz-plot__seed" color="var(--gz-outline)" colors={{ primary: "#E2A93A" }} />;
+// Four small drops scattered over the tile, as before: each a Droplet at the old drop's place and size (9.6 of the
+// tile's 24 grid), so its own line comes out near the standard 2 px on a ~70 px tile.
 const Drops = () => (
-  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden>
-    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => <path key={i} d={`M${x} ${y}c1.6 2 2.4 3.2 2.4 4.200a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-4.200Z`} fill="#8CC8EE" stroke="var(--gz-outline)" strokeWidth="1.2" />)}
+  <svg className="gz-plot__drops" viewBox="0 0 24 24" aria-hidden focusable="false">
+    {[[5, 6], [15, 4], [19, 13], [8, 15]].map(([x, y], i) => (
+      <Droplet key={i} x={x - 4.8} y={y - 1.4} size={9.6} color="var(--gz-outline)" colors={{ soft: "#8CC8EE" }} />
+    ))}
   </svg>
 );
-const Spark = () => (
-  <svg className="gz-plot__spark" viewBox="0 0 24 24" aria-hidden><path d="M12 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z" fill="#9BD25C" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" /></svg>
-);
+const Spark = () => <Sparkle className="gz-plot__spark" size={22} color="var(--gz-outline)" colors={{ secondary: "#9BD25C" }} />;
 
 function ProgressRing({ value }: { value: number }) {
   return (

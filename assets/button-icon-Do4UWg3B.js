@@ -1,0 +1,1 @@
+import{Jt as e,Wt as t,d as n,tn as r}from"./index-D_1EalPu.js";var i=r();function a(){return(0,i.jsxs)(`div`,{className:`flex flex-wrap justify-center gap-3`,children:[(0,i.jsxs)(n,{variant:`success`,children:[(0,i.jsx)(e,{}),` Ready`]}),(0,i.jsxs)(n,{variant:`outline`,children:[(0,i.jsx)(t,{}),` Find a friend`]})]})}export{a as default};

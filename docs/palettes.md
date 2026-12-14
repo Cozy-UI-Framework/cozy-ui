@@ -31,6 +31,26 @@ Morning river and sky: clear blues with sandy banks.
 
 Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 
+## Icon colours
+
+Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. `--gz-icon-tint: 0` turns the tint off for a plain line.
+
+| Palette | Icons | primary | secondary | accent | soft |
+|---|---|---|---|---|---|
+| Village |  | #F3C6A6 | #F2D68E | #F2BDB8 | #BFE3EE |
+| Meadow |  | #CFE3B4 | #E6EDB2 | #F2C7B6 | #CFE8D8 |
+| Lotus |  | #F2C2CF | #F5D79A | #F3B7C3 | #CFE6D2 |
+| River |  | #BCD7EA | #EEDCB0 | #F2C8C0 | #C6E6D9 |
+| Lantern |  | #6F5634 | #64583A | #6E4540 | #3D5470 |
+
+```text
+/* recolour the icons of one section */
+.shop { --gz-icon-primary: #f6c9a8; --gz-icon-soft: #cfe6f2; }
+
+/* or one icon */
+<Coin colors={{ secondary: "#f2c14e" }} />
+```
+
 ## Make your own
 
 Add a block to `tokens.json` under `palettes` and run `pnpm tokens`, or write the variables by hand. Every role must be set; walls are the face colour about one step darker. `pnpm contrast` checks every text pair against WCAG AA (4.5:1).
