@@ -10,6 +10,7 @@ import {
 import { SPATIAL_DEFAULT_PALETTE, SPATIAL_DEFAULT_SCHEME, SPATIAL_PALETTE_ROLES, SPATIAL_TOKEN_DEFAULTS, type SpatialPalette } from "./tokens";
 import { cssReadFrom, withScheme, type CssRead } from "./css";
 import { pxToMeters, readSpatialTokens } from "./units";
+import { spatialFontChoice, spatialTypeface, type GoozzSpatialFont } from "./typeface";
 import type { SpatialTokens } from "./tokens";
 
 // Material types, resolution and Liquid Glass colour math live in ./material (dependency-free, unit-tested without node_modules).
@@ -74,6 +75,8 @@ export type SpatialPaletteState = SpatialPalette & {
   reducedTransparency: boolean;
   /** data-material on <html>: what a control uses when neither a prop nor a provider says otherwise. */
   domMaterial: GoozzSpatialMaterial;
+  /** data-font on <html> ("sans" | "paper"): a typeface chosen over the material's, or null. */
+  domFont: GoozzSpatialFont | null;
 };
 
 export type SpatialThemeState = { palette: SpatialPaletteState; tokens: SpatialTokens };
@@ -83,6 +86,7 @@ const SERVER_PALETTE: SpatialPaletteState = {
   scheme: SPATIAL_DEFAULT_SCHEME,
   reducedTransparency: false,
   domMaterial: "plastic",
+  domFont: null,
 };
 
 function readPaletteFor(el: Element | null): SpatialPaletteState {
@@ -91,7 +95,7 @@ function readPaletteFor(el: Element | null): SpatialPaletteState {
   const colors = Object.fromEntries(
     SPATIAL_PALETTE_ROLES.map((role) => [role, readCssColor(style, `--gz-${kebabCase(role)}`, FALLBACK_COLORS[role])]),
   ) as SpatialPalette;
-  return { ...colors, scheme: readScheme(style), reducedTransparency: prefersReducedTransparency(), domMaterial: readDomMaterial(el) };
+  return { ...colors, scheme: readScheme(style), reducedTransparency: prefersReducedTransparency(), domMaterial: readDomMaterial(el), domFont: spatialFontChoice(document.documentElement.getAttribute("data-font")) };
 }
 
 /** Every base token as the active theme defines it, read from <html> or `el`. The tokens.json defaults without a DOM. */
@@ -112,7 +116,7 @@ function withMaterial(
     domMaterial: palette.domMaterial,
     reducedTransparency: palette.reducedTransparency,
   });
-  const { domMaterial, ...colors } = palette;
+  const { domMaterial, domFont, ...colors } = palette;
   return { ...colors, material: resolved.requested, isGlass: resolved.isGlass, isPaper: resolved.isPaper };
 }
 
@@ -142,7 +146,7 @@ function observe() {
   const obs = new MutationObserver(refresh);
   obs.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-palette", "data-theme", "data-material", "style", "class"],
+    attributeFilter: ["data-palette", "data-theme", "data-material", "data-font", "style", "class"],
   });
   const mqls =
     typeof window !== "undefined" && window.matchMedia
@@ -233,7 +237,13 @@ function readFromDocument(name: string): string | undefined {
 /** One subscription for everything a surface paints with: the palette, the tokens and the scale. */
 export function useGoozzSpatialTheme(overrideMaterial?: GoozzSpatialMaterial): SpatialTheme {
   const colors = useGoozzSpatialColors(overrideMaterial);
-  const tokens = useGoozzSpatialTokens();
+  const liveTokens = useGoozzSpatialTokens();
+  const palette = React.useSyncExternalStore(subscribeSpatialTheme, () => getTheme().palette, () => SERVER_PALETTE);
+  // The typeface follows the control's own material (Goozz Paper under Paper), unless <html> has a data-font choice.
+  const tokens = React.useMemo(
+    () => spatialTypeface(liveTokens, { material: colors.material, domMaterial: palette.domMaterial, domFont: palette.domFont }),
+    [liveTokens, colors.material, palette.domMaterial, palette.domFont],
+  );
   const scale = useSpatialScale();
   const px = React.useCallback((value: number) => pxToMeters(value, scale), [scale]);
   // Read in the scheme in effect: a light-dark() of the sheet (glass.css's --gz-glass-fill) is one colour in light and another in dark.

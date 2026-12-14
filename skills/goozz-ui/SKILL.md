@@ -33,7 +33,7 @@ Never overwrite a file that differs locally (no `--overwrite`); on a conflict, s
 
 | Path | When | Command |
 |---|---|---|
-| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button`, then `npm i @goozz-ui/ui` (Goozz Paper font files) |
+| shadcn registry | `components.json` exists and Tailwind CSS v4 | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button`, then `npm i @goozz-ui/ui` (font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material) |
 | npm package | any other React 18 or 19 | `@goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `styles.css` (or `goozz.css` on Tailwind v4) |
 | CSS only | no React | `fonts.css` and `goozz.css` from `https://unpkg.com/@goozz-ui/ui/dist/` |
 

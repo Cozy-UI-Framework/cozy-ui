@@ -88,7 +88,7 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Goozz Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the Goozz Paper font files). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 

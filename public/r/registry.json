@@ -2457,6 +2457,11 @@
           "path": "src/spatial/parallax-state.ts",
           "type": "registry:file",
           "target": "spatial/parallax-state.ts"
+        },
+        {
+          "path": "src/spatial/typeface.ts",
+          "type": "registry:file",
+          "target": "spatial/typeface.ts"
         }
       ]
     },

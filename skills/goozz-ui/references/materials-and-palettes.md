@@ -26,6 +26,10 @@ import `@goozz-ui/ui/paper.css`.
 Glass honours `prefers-reduced-transparency`; motion respects `prefers-reduced-motion`.
 Goozz Spatial reads `data-material` automatically, or takes a `material` prop on `SpatialProvider` or a single piece.
 
+Type follows the material: Goozz Sans by default (Plastic, Glass), Goozz Sans Display for headings of 24px and up
+(`--gz-font-family-display`), and Goozz Paper in the Paper material. `data-font="sans"` or `data-font="paper"` on `<html>`
+or a section picks one over the material (the nearest wins); Goozz Spatial follows `data-font` on `<html>`.
+
 ## Palettes
 
 Five share one set of colour roles: `village`, `meadow`, `lotus`, `river`, `lantern` (dark). Set `data-palette` on
@@ -36,6 +40,7 @@ defined on `:root` only).
 ## Tokens
 
 Use `var(--gz-*)` custom properties, never hard-coded colours: `--gz-page`, `--gz-surface`, `--gz-text`,
-`--gz-text-muted`, `--gz-outline`, `--gz-primary`, `--gz-reward`, `--gz-success`, `--gz-danger`, `--gz-font-family`.
+`--gz-text-muted`, `--gz-outline`, `--gz-primary`, `--gz-reward`, `--gz-success`, `--gz-danger`, `--gz-font-family`,
+`--gz-font-family-display`.
 The full list is the MCP resource `tokens.json` (also `@goozz-ui/ui/tokens.json`). Source of truth in the repo:
 `src/tokens/tokens.json`; `public/r/goozz.css` is generated.

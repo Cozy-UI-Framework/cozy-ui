@@ -740,7 +740,7 @@
   }
   .gz-dialog[data-state="closed"] { animation: gz-drop-out var(--gz-motion-base) ease-in forwards; }
   .gz-dialog--static { position: relative; z-index: 0; left: auto; top: auto; width: 100%; translate: none; animation: none; }
-  .gz-dialog__title { margin: 0; font-size: var(--gz-font-size-xl); line-height: var(--gz-font-line-height-heading); }
+  .gz-dialog__title { margin: 0; font-family: var(--gz-font-family-display); font-size: var(--gz-font-size-xl); line-height: var(--gz-font-line-height-heading); }
   .gz-dialog__description { margin: 0; color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
   .gz-dialog__close { position: absolute; top: 10px; right: 10px; }
 
@@ -962,6 +962,9 @@
   .gz-select[data-state="open"] { translate: 0 3px; box-shadow: var(--gz-shadow-well), 0 1px 0 var(--gz-surface-wall), 0 0 0 var(--gz-border-thick) var(--gz-outline); }
   .gz-select[data-placeholder] { color: var(--gz-text-muted); }
   .gz-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* One-line truncated text clips at its padding box, and stacked Vietnamese marks on capitals (Ấ Ẫ Ử) rise above a tight line:
+     the clip box grows by 0.2em each way, the layout does not (the margin takes it back). Zero specificity: a rule's own padding wins. */
+  :where(.gz-select > span, .gz-tcard__name, .gz-tcard__set, .gz-craft__recipe-sub, .gz-craft__job-name, .gz-orders__customer, .gz-orders__item-name, .gz-ranks__sub, .gz-ranks__row .gz-ranks__name) { padding-block: 0.2em; margin-block: -0.2em; }
   .gz-select svg { width: 18px; height: 18px; flex-shrink: 0; rotate: 90deg; transition: rotate var(--gz-motion-base) var(--gz-motion-ease-bounce); }
   .gz-select[data-state="open"] svg { rotate: -90deg; }
   .gz-select:disabled { opacity: 0.55; border-style: dashed; cursor: not-allowed; }
@@ -2734,7 +2737,7 @@
   .gz-reward__spark--b { right: 20%; top: 26%; width: 16px; height: 16px; animation-delay: 500ms; }
   .gz-reward__spark--c { left: 30%; bottom: 8%; width: 14px; height: 14px; animation-delay: 1000ms; }
   .gz-reward__head { display: grid; gap: 4px; }
-  .gz-reward__title { font-size: var(--gz-font-size-2xl); line-height: 1.15; animation: gz-rise var(--gz-motion-slow) var(--gz-motion-ease-out) 200ms both; }
+  .gz-reward__title { font-family: var(--gz-font-family-display); font-size: var(--gz-font-size-2xl); line-height: 1.15; animation: gz-rise var(--gz-motion-slow) var(--gz-motion-ease-out) 200ms both; }
   .gz-reward__subtitle { animation: gz-rise var(--gz-motion-slow) var(--gz-motion-ease-out) 280ms both; }
   .gz-reward__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 120px)); justify-content: center; gap: 14px 12px; margin: 4px 0 0; padding: 0; list-style: none; }
   .gz-reward__item {
@@ -2780,7 +2783,7 @@
   .gz-gamemenu { max-width: 420px; gap: var(--gz-space-4); padding-top: var(--gz-space-5); }
   .gz-gamemenu[data-view="settings"] { max-width: 680px; }
   .gz-gamemenu__head { display: grid; gap: 4px; text-align: center; }
-  .gz-gamemenu__title { margin: 0; font-size: var(--gz-font-size-2xl); line-height: 1.15; }
+  .gz-gamemenu__title { margin: 0; font-family: var(--gz-font-family-display); font-size: var(--gz-font-size-2xl); line-height: 1.15; }
   .gz-gamemenu__subtitle { margin: 0; color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
   .gz-gamemenu__list { display: grid; gap: 14px; padding-bottom: 6px; }
   .gz-gamemenu__item.gz-button { width: 100%; justify-content: flex-start; min-height: 56px; height: auto; padding-block: 8px; text-align: left; }

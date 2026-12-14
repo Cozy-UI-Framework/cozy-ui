@@ -53,6 +53,7 @@ export function Introduction() {
       <h2 className="doc-h2">How it is built</h2>
       <ul>
         <li><strong className="font-normal">Tokens</strong> in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.</li>
+        <li><strong className="font-normal">Type</strong> is <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default (Plastic, Glass) and <Link to="/docs/fonts/goozz-paper">Goozz Paper</Link> in the Paper material; <Link to="/docs/materials#typeface"><code className="doc-inline">data-font</code></Link> picks one over the material.</li>
         <li><strong className="font-normal">Skins</strong> are plain classes (<code className="doc-inline">gz-button</code>, <code className="doc-inline">gz-card</code>) in one stylesheet, <code className="doc-inline">goozz.css</code>. Tailwind is optional.</li>
         <li><strong className="font-normal">Components</strong> follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via <Link to="/docs/sound">GoozzSoundProvider</Link>.</li>
         <li><strong className="font-normal">Goozz Spatial</strong> lives at <code className="doc-inline">@goozz-ui/ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>

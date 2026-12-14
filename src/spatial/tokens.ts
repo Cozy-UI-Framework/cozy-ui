@@ -148,6 +148,8 @@ export type SpatialTokens = {
   };
   readonly font: {
     readonly family: string;
+    readonly familyDisplay: string;
+    readonly familyPaper: string;
     readonly weightRegular: number;
     readonly weightThin: number;
     readonly weightStrong: number;
@@ -253,7 +255,9 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     controlLg: 56,
   },
   font: {
-    family: "\"Goozz Paper\", ui-rounded, system-ui, sans-serif",
+    family: "\"Goozz Sans Text\", ui-sans-serif, system-ui, sans-serif",
+    familyDisplay: "\"Goozz Sans Display\", \"Goozz Sans Text\", ui-sans-serif, system-ui, sans-serif",
+    familyPaper: "\"Goozz Paper\", ui-rounded, system-ui, sans-serif",
     weightRegular: 400,
     weightThin: 200,
     weightStrong: 700,
@@ -349,6 +353,8 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["size-control-md", "px"],
   ["size-control-lg", "px"],
   ["font-family", "raw"],
+  ["font-family-display", "raw"],
+  ["font-family-paper", "raw"],
   ["font-weight-regular", "number"],
   ["font-weight-thin", "number"],
   ["font-weight-strong", "number"],

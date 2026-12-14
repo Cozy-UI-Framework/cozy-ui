@@ -17,7 +17,7 @@ package manager (from the lock file) for every install.
 ```
 npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button
 ```
-Then install `@goozz-ui/ui` (it ships the Goozz Paper font files) and add to the global CSS file:
+Then install `@goozz-ui/ui` (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material) and add to the global CSS file:
 ```
 @import "@goozz-ui/ui/fonts.css";
 @import "<relative path to the goozz.css the CLI wrote, usually styles/goozz.css>";

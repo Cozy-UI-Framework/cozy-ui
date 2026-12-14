@@ -44,7 +44,7 @@ Docs and live demos: **https://www.goozz.io/**
 
 **Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://www.goozz.io/docs/materials/)
 
-**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone. For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
+**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone; it is set in Goozz Paper (the other materials in Goozz Sans; `data-font="sans|paper"` picks one). For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
 
 ```tsx
 import "@goozz-ui/ui/paper.css";   // with styles.css; goozz.css already includes Paper
@@ -114,7 +114,7 @@ npm install three @react-three/fiber @react-three/xr
 
 ```tsx
 // once, in your root entry file (src/main.tsx, app/layout.tsx, pages/_app.tsx or app/root.tsx)
-import "@goozz-ui/ui/fonts.css";  // Goozz Paper (optional)
+import "@goozz-ui/ui/fonts.css";  // fonts (optional): Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material
 import "@goozz-ui/ui/styles.css"; // tokens, palettes, components, motion
 
 import { Button, Card, CardTitle, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";
@@ -162,4 +162,4 @@ Components are client components (`"use client"`), so they work in the Next.js A
 
 ## License
 
-MIT. Goozz Paper is under the SIL Open Font License 1.1.
+MIT. The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1 (`dist/fonts/OFL-GoozzSans.txt`, `dist/fonts/OFL.txt`).
