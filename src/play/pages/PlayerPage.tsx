@@ -64,10 +64,10 @@ export function PlayerPage({ id }: { id: string }) {
             </Button>
             <h1 className="pl-player__title">{item.title}</h1>
             <div className="pl-player__tools">
-              <Button variant="outline" size="icon" aria-pressed={!muted} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
+              <Button variant="outline" size="icon-sm" aria-pressed={!muted} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
                 {muted ? <VolumeX size={20} tint={false} aria-hidden /> : <Volume2 size={20} tint={false} aria-hidden />}
               </Button>
-              <Button variant="outline" size="icon" aria-pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} title={on ? "Exit fullscreen" : "Fullscreen"} onClick={() => void playerFullscreen.toggle()}>
+              <Button variant="outline" size="icon-sm" aria-pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} title={on ? "Exit fullscreen" : "Fullscreen"} onClick={() => void playerFullscreen.toggle()}>
                 <FullscreenIcon exit={on} />
               </Button>
               <PlayLink to="/collection" className="gz-card gz-card--interactive pl-chip pl-player__chip">
