@@ -26,7 +26,7 @@ export type GoozzSoundContextValue = {
   setVolume: (volume: number) => void;
   preset: string;
   setPreset: (preset: string) => void;
-  /** Play a cue. Pass the element that made it so the default pack can match its material. */
+  /** Play a cue. Pass the element that made it so the material preset can match its material. */
   play: (cue: GoozzSoundCue, target?: Element | null) => boolean;
 };
 
@@ -39,7 +39,7 @@ export type GoozzSoundProviderProps = {
   volume?: number;
   defaultVolume?: number;
   onVolumeChange?: (volume: number) => void;
-  /** Sound pack: "goozz" (default: each cue follows the material of the piece that made it), "plastic", "glass", "paper", or one added with registerSoundPreset. */
+  /** Sound pack: "goozz" (default: Lotus Drops), "plastic", "glass", "paper", or one added with registerSoundPreset. */
   preset?: string;
   /** Override individual cues with custom Web Audio synth functions or audio file URLs. */
   overrides?: Partial<Record<GoozzSoundCue, SoundCueSource>>;
@@ -54,13 +54,13 @@ function GoozzSoundProvider({
   volume: controlledVolume,
   defaultVolume = 0.7,
   onVolumeChange,
-  preset: presetProp = "goozz",
+  preset: presetProp,
   overrides,
   children,
 }: GoozzSoundProviderProps) {
   const [innerMuted, setInnerMuted] = React.useState(defaultMuted);
   const [innerVolume, setInnerVolume] = React.useState(defaultVolume);
-  const [innerPreset, setInnerPreset] = React.useState(presetProp);
+  const [innerPreset, setInnerPreset] = React.useState(presetProp ?? "goozz");
 
   const muted = controlledMuted !== undefined ? controlledMuted : innerMuted;
   const volume = controlledVolume !== undefined ? controlledVolume : innerVolume;
@@ -148,4 +148,5 @@ export {
   renderGoozzSound,
   soundMaterialFor,
 };
+export { createLotusDrops, LOTUS_REWARD_STAGGER, LOTUS_DROPS_SOUND_PRESET } from "@/lib/lotus-drops";
 export type { GoozzSoundCue, GoozzSoundMaterial, GoozzThemePack, SoundCueSource, SoundPreset };

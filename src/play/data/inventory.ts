@@ -94,6 +94,8 @@ const clip = (text: string, n: number) => (text.length <= n ? text : `${text.sli
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
+  "duck-siege": { tagline: "Endless tower defense", art: { icon: "Gamepad2", tone: "reward", kit: "barn" }, tags: ["game", "strategy", "2D"], parts: ["GameShell", "Inventory", "PerkPicker", "RewardReveal", "GameMenu", "CurrencyBar"],
+    inside: ["Seven machines and twelve build sites", "A boss every five waves", "Lotus Drops sound and local run records"] },
   "tiny-farm": { tagline: "Idle farming game", art: { icon: "Sprout", tone: "success", kit: "sprout" }, tags: ["game", "idle", "2D"], parts: ["Button", "Progress", "Sheet", "Dialog", "ToggleGroup"],
     inside: ["Plant, wait, harvest", "Upgrades in a sheet", "A pick-a-reward card when you level up"] },
   "memory-match": { tagline: "Flip and match", art: { icon: "Gamepad2", tone: "reward", kit: "card-back" }, tags: ["game", "cards", "2D"], parts: ["Button", "Dialog", "Select", "Badge"],
@@ -108,7 +110,7 @@ const partsSample = (names: readonly string[]): CodeSample => {
 };
 
 /** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
-export const STORE_DEMOS = ["tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
+export const STORE_DEMOS = ["duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
 const appCategory = (slug: string): PlayCategory => (slug === "pump-station" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
@@ -122,7 +124,7 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
       tags: m?.tags ?? ["demo"], inside: m?.inside ?? [],
       art: m?.art ?? { icon: "Gamepad2", tone: "primary" },
-      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial }, source: `src/docs/examples/${d.example}.tsx`,
+      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "duck-siege" }, source: `src/docs/examples/${d.example}.tsx`,
       parts: m?.parts,
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,

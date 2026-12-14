@@ -102,6 +102,8 @@ const ACT = {
 /** The Goozz Play art: one capsule (616x353, written at 1x, 2x and 3x) and, for the featured items, one hero backdrop
  *  (1920x620, at 1x and 2x, in `heroPalette`). `scene` is a harness scene, played with `actions`; `frames` are real frames of a film. */
 const STORE = [
+  { id: "duck-siege", title: ["Defend", "Lotus Gate."], scene: "duck-siege", size: { w: 1180, h: 800 }, actions: [{ click: "Frost" }, { button: "Bend 4" }, { button: "Start wave 1" }, { mouse: [5,5] }, { wait: 4800 }], ...PLASTIC,
+    float: { scene: "score", q: "text=Wave 1" }, alt: "Duck Siege in play with machines defending the winding path to Lotus Gate." },
   { id: "tiny-farm", heroPalette: "meadow", title: ["Grow a", "tiny farm."], scene: "tiny-farm", size: { w: 1100, h: 720 }, actions: ACT.farm, ...PLASTIC,
     float: { scene: "card", q: "card=7" }, hero: true, alt: "Tiny Farm mid-game: ripe rice ready to harvest, young corn growing and the coin count, under the words Grow a tiny farm." },
   { id: "memory-match", title: ["Flip and", "match."], scene: "memory-match", size: { w: 1000, h: 760 }, actions: ACT.memory, ...PLASTIC,
@@ -136,7 +138,7 @@ const server = await createServer({ root, logLevel: "error", server: { port: 519
 await server.listen();
 const base = `http://localhost:${server.config.server.port}/shots.html`;
 // swiftshader lets headless Chromium draw the WebGL of the spatial scenes
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
 async function act(p, a) {
   if (a.click) await p.getByText(a.click, { exact: true }).first().click();

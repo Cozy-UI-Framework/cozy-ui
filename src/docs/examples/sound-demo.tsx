@@ -7,6 +7,7 @@ import { Knob } from "@/components/ui/knob";
 import { Badge } from "@/components/ui/badge";
 
 const CUES: { cue: GoozzSoundCue; label: string }[] = [
+  { cue: "hover", label: "Hover" },
   { cue: "press", label: "Press" },
   { cue: "release", label: "Release" },
   { cue: "panelOpen", label: "Panel open" },
@@ -18,19 +19,20 @@ const CUES: { cue: GoozzSoundCue; label: string }[] = [
   { cue: "error", label: "Error" },
 ];
 
-const MATERIALS: { id: GoozzSoundMaterial; label: string; hint: string }[] = [
+const MATERIALS: { id: GoozzSoundMaterial | "goozz"; label: string; hint: string }[] = [
+  { id: "goozz", label: "Lotus Drops", hint: "default • soft pops and bells" },
   { id: "plastic", label: "Plastic", hint: "a soft toy: thock, pop, bounce" },
   { id: "glass", label: "Glass", hint: "drops and thin glass" },
   { id: "paper", label: "Paper", hint: "pencil, paper and an eraser" },
 ];
 
 function SoundPlaygroundInner() {
-  const [material, setMaterial] = React.useState<GoozzSoundMaterial>("plastic");
+  const [material, setMaterial] = React.useState<GoozzSoundMaterial | "goozz">("goozz");
   const stage = React.useRef<HTMLDivElement>(null);
-  const { muted, setMuted, volume, setVolume, play } = useGoozzSound();
+  const { muted, setMuted, volume, setVolume, setPreset, play } = useGoozzSound();
   const [testing, setTesting] = React.useState(false);
   const [dial, setDial] = React.useState(55);
-  const [log, setLog] = React.useState("Pick a material, then press any cue or control. Every sound is synthesised in code.");
+  const [log, setLog] = React.useState("Pick a sound pack, then press any cue or control. Every sound is synthesised in code.");
 
   const fire = (cue: GoozzSoundCue, from: Element) => {
     const played = play(cue, from);
@@ -49,15 +51,15 @@ function SoundPlaygroundInner() {
 
   return (
     <div className="grid w-full gap-4">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Material">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sound pack">
         {MATERIALS.map((m) => (
-          <Button key={m.id} size="sm" variant={material === m.id ? "default" : "outline"} aria-pressed={material === m.id} sound={false} onClick={() => setMaterial(m.id)}>
+          <Button key={m.id} size="sm" variant={material === m.id ? "default" : "outline"} aria-pressed={material === m.id} sound={false} onClick={() => {setMaterial(m.id); setPreset(m.id)}}>
             {m.label}
           </Button>
         ))}
         <span className="text-sm text-[var(--gz-text-muted)]">{MATERIALS.find((m) => m.id === material)?.hint}</span>
       </div>
-      <div ref={stage} data-material={material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "gz-glass-backdrop" : ""}`}>
+      <div ref={stage} data-material={material === "goozz" ? "plastic" : material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "gz-glass-backdrop" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
         <div className="flex items-center gap-3">
           <Switch checked={!muted} onCheckedChange={(on) => setMuted(!on)} aria-label="Sound enabled" />

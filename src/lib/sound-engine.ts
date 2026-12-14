@@ -1,3 +1,4 @@
+import { LOTUS_DROPS_SOUND_PRESET } from "./lotus-drops";
 // Procedural Web Audio sound engine for Goozz UI tactile feedback.
 // Every cue is synthesised in code from small physical models (no audio files, no MIDI, no oscillator beeps);
 // runs offline and silently no-ops under SSR or when muted.
@@ -381,11 +382,13 @@ export const PLASTIC_SOUND_PRESET: SoundPreset = presetFor("plastic");
 export const GLASS_SOUND_PRESET: SoundPreset = presetFor("glass");
 /** Paper: pencil on paper. */
 export const PAPER_SOUND_PRESET: SoundPreset = presetFor("paper");
-/** The default pack: each cue sounds like the material of the piece that made it (plastic, glass or paper). */
-export const GOOZZ_SOUND_PRESET: SoundPreset = presetFor("auto");
+/** Lotus Drops is the default. Use the material preset to follow data-material. */
+export const GOOZZ_SOUND_PRESET: SoundPreset = LOTUS_DROPS_SOUND_PRESET;
 
 const presetRegistry = new Map<string, SoundPreset>([
   ["goozz", GOOZZ_SOUND_PRESET],
+  ["lotus-drops", LOTUS_DROPS_SOUND_PRESET],
+  ["material", presetFor("auto")],
   ["plastic", PLASTIC_SOUND_PRESET],
   ["glass", GLASS_SOUND_PRESET],
   ["paper", PAPER_SOUND_PRESET],
@@ -411,7 +414,7 @@ export type SoundEngineOptions = {
 };
 
 export type SoundEngine = {
-  /** Play a cue. Pass the element that made it so the default pack can match its material. */
+  /** Play a cue. Pass the element that made it so the material preset can match its material. */
   play: (cue: GoozzSoundCue, target?: Element | null) => boolean;
   isMuted: () => boolean;
   setMuted: (muted: boolean) => void;
