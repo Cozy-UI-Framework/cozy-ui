@@ -88,6 +88,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { DEFAULT_CURRENCIES, formatAmount, type Currency, type Wallet } from "./economy-core";
 import { GameIcon } from "./game-core";
+import { Plus } from "@goozz-ui/icons";
 
 /* The HUD wallet: one chip per currency with its icon and amount. Amounts
    count up and down, a small delta floats off the chip, and screen readers
@@ -276,7 +277,7 @@ function Chip({ id, currency, value, cap, compact, alert, instant, canAdd, onAdd
       )}
       {canAdd && (
         <button type="button" className="gz-currency__add" aria-label={fill(labels.add, { currency: currency.label })} onClick={() => onAdd?.(id)}>
-          <svg viewBox="0 0 16 16" aria-hidden><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+          <Plus size="0.85em" strokeWidth={4.5} />
         </button>
       )}
       <span className="gz-currency__deltas" aria-hidden>

@@ -1,0 +1,1 @@
+import{Zt as e}from"./index-EDnKbMY8.js";var t=e(`minus`,[`M5 12h14`]);export{t};

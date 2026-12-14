@@ -4,7 +4,8 @@
   "title": "Checkbox",
   "description": "Checkbox with a jelly wobble and stamped tick.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

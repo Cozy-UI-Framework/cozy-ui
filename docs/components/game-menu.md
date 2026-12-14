@@ -130,6 +130,7 @@ import { Slider } from "./slider";
 import { Switch } from "./switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+import { ChevronLeft } from "@goozz-ui/icons";
 
 /* Pause menu: a list of big buttons (Resume, Settings, Save, Quit...) and a
    settings screen built from data. The game owns every value; this shows the
@@ -372,7 +373,7 @@ function GameMenu<T = unknown>({
             <div className="gz-gamemenu__settings">
               <div className="gz-gamemenu__bar">
                 <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <ChevronLeft size={20} strokeWidth={3.2} />
                 </Button>
                 <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
               </div>

@@ -81,6 +81,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { GameIcon, RarityBadge, rarityStyle, type ItemStat, type Rarity, type RarityConfig } from "./game-core";
+import { Check } from "@goozz-ui/icons";
 
 /* "Level up! Pick one": a reveal of a few perk cards, one is chosen and
    confirmed. The game owns the offers and the rules; this only shows them. */
@@ -194,7 +195,7 @@ type PerkPickerProps<T = unknown> = Omit<React.ComponentProps<"div">, "title" | 
 function CheckMark() {
   return (
     <span className="gz-perks__check" aria-hidden>
-      <svg viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <Check size={16} strokeWidth={3.6} />
     </span>
   );
 }

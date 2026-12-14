@@ -3,7 +3,9 @@
   "name": "pagination",
   "title": "Pagination",
   "description": "Page links as blocks.",
-  "dependencies": [],
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
   "registryDependencies": [
     "utils",
     "goozz-ui/goozz-ui/goozz-theme",

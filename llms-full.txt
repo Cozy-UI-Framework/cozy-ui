@@ -220,6 +220,10 @@ my-palette.css:
   --gz-contact: rgb(59 38 24 / 0.38);
   --gz-tooltip: #5A3A28;
   --gz-tooltip-text: #F3E7C9;
+  --gz-icon-primary: #F3C6A6;
+  --gz-icon-secondary: #F2D68E;
+  --gz-icon-accent: #F2BDB8;
+  --gz-icon-soft: #BFE3EE;
 }
 ```
 
@@ -271,6 +275,10 @@ Default. Terracotta tiles, warm lime-washed walls, rice gold and bamboo green.
 - `--gz-contact`: rgb(59 38 24 / 0.38)
 - `--gz-tooltip`: #5A3A28
 - `--gz-tooltip-text`: #F3E7C9
+- `--gz-icon-primary`: #F3C6A6
+- `--gz-icon-secondary`: #F2D68E
+- `--gz-icon-accent`: #F2BDB8
+- `--gz-icon-soft`: #BFE3EE
 
 #### Meadow (`meadow`, light)
 
@@ -316,6 +324,10 @@ Young rice and banana leaves after rain.
 - `--gz-contact`: rgb(38 48 26 / 0.36)
 - `--gz-tooltip`: #3B4724
 - `--gz-tooltip-text`: #E9F0D2
+- `--gz-icon-primary`: #CFE3B4
+- `--gz-icon-secondary`: #E6EDB2
+- `--gz-icon-accent`: #F2C7B6
+- `--gz-icon-soft`: #CFE8D8
 
 #### Lotus (`lotus`, light)
 
@@ -361,6 +373,10 @@ Lotus pond in early summer: petal pink, leaf green, warm cream.
 - `--gz-contact`: rgb(61 31 40 / 0.36)
 - `--gz-tooltip`: #5B2E3C
 - `--gz-tooltip-text`: #F8E4E4
+- `--gz-icon-primary`: #F2C2CF
+- `--gz-icon-secondary`: #F5D79A
+- `--gz-icon-accent`: #F3B7C3
+- `--gz-icon-soft`: #CFE6D2
 
 #### River (`river`, light)
 
@@ -406,6 +422,10 @@ Morning river and sky: clear blues with sandy banks.
 - `--gz-contact`: rgb(28 44 54 / 0.34)
 - `--gz-tooltip`: #2B4150
 - `--gz-tooltip-text`: #E2EEF2
+- `--gz-icon-primary`: #BCD7EA
+- `--gz-icon-secondary`: #EEDCB0
+- `--gz-icon-accent`: #F2C8C0
+- `--gz-icon-soft`: #C6E6D9
 
 #### Lantern (`lantern`, dark)
 
@@ -451,6 +471,10 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-contact`: rgb(0 0 0 / 0.5)
 - `--gz-tooltip`: #F3E7C9
 - `--gz-tooltip-text`: #1B1828
+- `--gz-icon-primary`: #6F5634
+- `--gz-icon-secondary`: #64583A
+- `--gz-icon-accent`: #6E4540
+- `--gz-icon-soft`: #3D5470
 
 Docs: https://www.goozz.io/docs/palettes/
 
@@ -950,6 +974,262 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 | `--gz-paper-label-floor` | `5` | 3D: no texel under a label gets worse than this ratio |
 
 Docs: https://www.goozz.io/docs/tokens/
+
+## Icons
+
+Goozz Icons (`@goozz-ui/icons`) are 158 original line icons drawn on Lucide's grid: 24 × 24, stroke 2, round caps and joins, `currentColor`, and the names and props of lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons (close, check, chevrons, arrows) are plain lines; the others tell a small story.
+
+Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
+
+### Gallery
+
+Search 158 icons by name, alias or tag
+
+Size
+
+Stroke
+
+Material
+
+Tint colours
+
+Tint
+
+Click an icon to copy its import.
+
+#### Actions
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Arrows
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Status
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Files and layout
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### People and comms
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Commerce and data
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Media and devices
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### World
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+#### Goozz extras (games)
+
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+
+### Usage
+
+Install `@goozz-ui/icons` and import icons by their Lucide names. `XIcon`, `CheckIcon` and Lucide's aliases (`Home` for `House`) work too, so a shadcn/ui component changes only its import line.
+
+Terminal:
+
+```bash
+npm install @goozz-ui/icons
+```
+
+app.tsx:
+
+```tsx
+import { House, Search, XIcon } from "@goozz-ui/icons";
+
+<House />                                        // tint on, in the palette's colours
+<House colors={{ primary: "#F0B48C" }} />        // one icon
+<House tint={false} />                           // line only, like Lucide
+<Search size={16} strokeWidth={2.5} title="Search" />
+```
+
+styles.css:
+
+```css
+/* every icon inside */
+.my-app { --gz-icon-primary: #F0B48C; --gz-icon-soft: #BFE3EE; }
+/* plain line icons in one region */
+.toolbar { --gz-icon-tint: 0; }
+```
+
+Small sizes stay clean: fine details (the coin's star, the sun's face, the mail's seal) carry a `minSize` of 20 and are left out when `size` is a number below 20. An icon sized in CSS (`size="1em"`) keeps its details.
+
+### Colour roles
+
+Every tint path belongs to one of four roles. A role's colour comes from the `colors` prop first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the five palettes sets the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads.
+
+| Role | CSS variable | Used for |
+|---|---|---|
+| `primary` | `--gz-icon-primary` | The main body: the house wall, the envelope, a handle. |
+| `secondary` | `--gz-icon-secondary` | The second part: the door, the bell, the sun, the coin. |
+| `accent` | `--gz-icon-accent` | Small highlights: hearts and seals. |
+| `soft` | `--gz-icon-soft` | Calm backgrounds: the lens, the cloud, water and leaves. |
+
+### Materials and accessibility
+
+An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw the line clean, and Paper's filter wobbles the icon with its component. An icon is `aria-hidden` by default; give it a `title` (or an `aria-label`) and it becomes `role="img"` with a `<title>`. It is never focusable.
+
+Docs: https://www.goozz.io/docs/icons/
 
 ## UI Sound & Theme Packs
 
@@ -9872,6 +10152,7 @@ export default function GameMapDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
+import { LocateFixed, Search } from "@goozz-ui/icons";
 
 /* A world map and a HUD minimap that share one set of data, laid out like a
    modern maps app: small pins with labels that make room for each other,
@@ -10691,7 +10972,7 @@ function GameMap<T = unknown>({
         <div ref={topRef} className="gz-map__top">
           {search ? (
             <div className="gz-map__search">
-              <svg viewBox="0 0 24 24" aria-hidden className="gz-map__search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+              <Search className="gz-map__search-icon" size={20} strokeWidth={2.6} tint={false} />
               <input
                 type="search"
                 role="combobox"
@@ -10783,7 +11064,7 @@ function GameMap<T = unknown>({
       {controls && (
         <div className="gz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
           <button type="button" className="gz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
-            <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" /><circle cx="12" cy="12" r="2.4" fill="currentColor" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+            <LocateFixed strokeWidth={2.4} />
           </button>
           <div className="gz-map__zoom" role="group" aria-label="Zoom">
             <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
@@ -10999,6 +11280,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { DEFAULT_CURRENCIES, formatAmount, type Currency, type Wallet } from "./economy-core";
 import { GameIcon } from "./game-core";
+import { Plus } from "@goozz-ui/icons";
 
 /* The HUD wallet: one chip per currency with its icon and amount. Amounts
    count up and down, a small delta floats off the chip, and screen readers
@@ -11187,7 +11469,7 @@ function Chip({ id, currency, value, cap, compact, alert, instant, canAdd, onAdd
       )}
       {canAdd && (
         <button type="button" className="gz-currency__add" aria-label={fill(labels.add, { currency: currency.label })} onClick={() => onAdd?.(id)}>
-          <svg viewBox="0 0 16 16" aria-hidden><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+          <Plus size="0.85em" strokeWidth={4.5} />
         </button>
       )}
       <span className="gz-currency__deltas" aria-hidden>
@@ -11366,6 +11648,7 @@ import {
   type Currency, type Price, type Wallet,
 } from "./economy-core";
 import { GameIcon, RarityBadge, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
+import { Minus, Plus } from "@goozz-ui/icons";
 
 /* The confirm step of any purchase. Shows the item, a quantity stepper, the
    total, the balance before and after, and what is missing when the wallet
@@ -11667,11 +11950,11 @@ function PurchaseDialog<T = unknown>({
                 <span className="gz-purchase__row-label" aria-hidden>{labels.quantity}</span>
                 <span className="gz-purchase__stepper">
                   <Button variant="outline" size="icon-sm" aria-label={labels.decrease} disabled={busy || quantity <= 1} onClick={(e) => step(-1, e)} {...longPress(-1)}>
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <Minus size={16} strokeWidth={3} absoluteStrokeWidth />
                   </Button>
                   <output className="gz-purchase__qty" aria-live="polite">{quantity}</output>
                   <Button variant="outline" size="icon-sm" aria-label={labels.increase} disabled={busy || quantity >= max} onClick={(e) => step(1, e)} {...longPress(1)}>
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <Plus size={16} strokeWidth={3} absoluteStrokeWidth />
                   </Button>
                 </span>
               </div>
@@ -11872,6 +12155,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { canAfford, formatAmount, isRealPrice, priceLabel, PriceTag, DEFAULT_CURRENCIES, type Currency, type Price, type Wallet } from "./economy-core";
 import { formatDuration, GameIcon, RarityBadge, rarityStyle, useNow, type Rarity, type RarityConfig } from "./game-core";
+import { Check, Clock } from "@goozz-ui/icons";
 
 /* An in-game store: a grid of item cards with category tabs, featured deals,
    countdowns, discounts, sold-out / owned states and currency packs. It only
@@ -12039,12 +12323,7 @@ type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "on
 
 const plain = (i: ShopItem<unknown>) => i.label ?? (typeof i.name === "string" ? i.name : i.id);
 
-const ClockIcon = () => (
-  <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <circle cx="8" cy="8" r="6" />
-    <path d="M8 4.5V8l2.2 1.5" />
-  </svg>
-);
+const ClockIcon = () => <Clock size="1em" strokeWidth={2.6} tint={false} />;
 
 /** Text that counts down to `endsAt` on its own (only this node re-renders). Renders nothing once the time has passed. */
 function Countdown({ endsAt, format, className }: { endsAt: number; format: (time: string) => React.ReactNode; className?: string }) {
@@ -12205,7 +12484,7 @@ function Shop<T = unknown>({
               <span className="gz-shop__state" data-state="sold-out">{L.soldOut}</span>
             ) : owned ? (
               <span className="gz-shop__state" data-state="owned">
-                <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+                <Check size="1em" strokeWidth={3.2} />
                 {L.owned}
               </span>
             ) : (
@@ -12372,6 +12651,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { GameIcon, RarityBadge, rarityStyle, type ItemStat, type Rarity, type RarityConfig } from "./game-core";
+import { Check } from "@goozz-ui/icons";
 
 /* "Level up! Pick one": a reveal of a few perk cards, one is chosen and
    confirmed. The game owns the offers and the rules; this only shows them. */
@@ -12485,7 +12765,7 @@ type PerkPickerProps<T = unknown> = Omit<React.ComponentProps<"div">, "title" | 
 function CheckMark() {
   return (
     <span className="gz-perks__check" aria-hidden>
-      <svg viewBox="0 0 24 24"><path d="m5.5 12.8 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <Check size={16} strokeWidth={3.6} />
     </span>
   );
 }
@@ -13117,6 +13397,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { GameIcon } from "@/components/ui/game-core";
+import { Lock, Minus, Plus, Scan, Star } from "@goozz-ui/icons";
 
 /* Skill tree: a talent tree on a grid. Nodes are learned with points the game hands out,
    lines show prerequisites. Data in, events out: the game owns ranks and points, or lets the
@@ -13377,19 +13658,16 @@ const sizeFactor = (k?: SkillNodeKind) => (k === "keystone" ? 0.86 : k === "nota
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const clampAxis = (p: number, content: number, view: number) => (content <= view ? (view - content) / 2 : clamp(p, view - content - EDGE_PAD, EDGE_PAD));
 
-function Glyph({ d, size = 18 }: { d: string; size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
-    </svg>
-  );
+/** The zoom keys' glyphs (Goozz Icons, plain at the keys' stroke 3); Goozz Spatial draws the same (SKILL_TREE_ZOOM_GLYPHS). */
+const ZOOM_ICONS = { in: Plus, out: Minus, fit: Scan } as const;
+function ZoomGlyph({ k, size = 18 }: { k: keyof typeof ZOOM_ICONS; size?: number }) {
+  const Icon = ZOOM_ICONS[k];
+  return <Icon size={size} strokeWidth={3} tint={false} />;
 }
-const LockIcon = () => (
-  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0v2Z" /></svg>
-);
-const StarIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden fill="currentColor" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" /></svg>
-);
+/** The locked node's badge: a padlock, plain at 12 px (its keyhole is a detail, left out at that size). */
+const LockIcon = () => <Lock size={12} strokeWidth={3} tint={false} />;
+/** A node with no icon of its own: the cozy star, sized by its tile. */
+const StarIcon = () => <Star size="100%" strokeWidth={2.2} />;
 
 function useControlled<V>(value: V | undefined, defaultValue: V): [V, (v: V) => void, boolean] {
   const [inner, setInner] = React.useState(defaultValue);
@@ -13914,9 +14192,9 @@ function SkillTree<T = unknown>({
           </div>
           {pannable && !empty && (
             <div className="gz-skill__zoom" role="group" aria-label="Zoom">
-              <button type="button" aria-label={L.zoomIn} disabled={z >= MAX_ZOOM} onClick={() => setZoomAt(1.25)}><Glyph d="M12 5v14M5 12h14" /></button>
-              <button type="button" aria-label={L.zoomOut} disabled={z <= MIN_ZOOM} onClick={() => setZoomAt(0.8)}><Glyph d="M5 12h14" /></button>
-              <button type="button" aria-label={L.fit} disabled={zoom === 1 && pan.x === 0 && pan.y === 0} onClick={fit}><Glyph d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" size={16} /></button>
+              <button type="button" aria-label={L.zoomIn} disabled={z >= MAX_ZOOM} onClick={() => setZoomAt(1.25)}><ZoomGlyph k="in" /></button>
+              <button type="button" aria-label={L.zoomOut} disabled={z <= MIN_ZOOM} onClick={() => setZoomAt(0.8)}><ZoomGlyph k="out" /></button>
+              <button type="button" aria-label={L.fit} disabled={zoom === 1 && pan.x === 0 && pan.y === 0} onClick={fit}><ZoomGlyph k="fit" size={16} /></button>
             </div>
           )}
           {sheetOpen && selNode && (
@@ -14066,6 +14344,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatDuration, GameIcon, ItemSlot, useNow } from "./game-core";
+import { Lock } from "@goozz-ui/icons";
 
 /* A recipe book with a workbench: a searchable list of recipes with category
    tabs, the selected recipe's ingredients (have / need), its output, a
@@ -14306,7 +14585,7 @@ function Crafting<T = unknown, J = unknown>({
                 </span>
                 {!r.locked && n > 0 && <span className="gz-craft__ready">{L.ready}</span>}
                 {r.locked && (
-                  <svg className="gz-craft__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+                  <Lock className="gz-craft__lock" size={18} strokeWidth={2.6} tint={false} />
                 )}
               </button>
             );
@@ -14506,6 +14785,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_CURRENCIES, PriceTag, type Currency, type Wallet } from "./economy-core";
 import { formatDuration, GameIcon, ItemSlot, useNow } from "./game-core";
+import { X } from "@goozz-ui/icons";
 
 /* A board of delivery orders pinned like paper notes: who asked, what they
    need (have / need per item), what they pay, how long is left, and a Deliver
@@ -14681,7 +14961,7 @@ function OrderBoard<T = unknown>({
                 <span className="gz-orders__pin" aria-hidden />
                 {onDiscard && status !== "delivered" && (
                   <button type="button" className="gz-orders__discard" aria-label={fill(L.discard, { name })} onClick={() => onDiscard(o)}>
-                    <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <X strokeWidth={3} />
                   </button>
                 )}
                 <div className="gz-orders__who">
@@ -15890,6 +16170,7 @@ import { Slider } from "./slider";
 import { Switch } from "./switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+import { ChevronLeft } from "@goozz-ui/icons";
 
 /* Pause menu: a list of big buttons (Resume, Settings, Save, Quit...) and a
    settings screen built from data. The game owns every value; this shows the
@@ -16132,7 +16413,7 @@ function GameMenu<T = unknown>({
             <div className="gz-gamemenu__settings">
               <div className="gz-gamemenu__bar">
                 <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <ChevronLeft size={20} strokeWidth={3.2} />
                 </Button>
                 <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
               </div>
@@ -17152,6 +17433,7 @@ export default function Demo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, useNow, formatDuration, type GameItem } from "./game-core";
+import { Lock as LockIcon } from "@goozz-ui/icons";
 
 /* A field of tiles for farming and building games: locked, empty, tilled,
    planted, growing, ready and withered plots. The game owns every tile and
@@ -17251,9 +17533,7 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
   return Math.max(0, Math.min(1, (now - tile.plantedAt) / Math.max(1, tile.endsAt - tile.plantedAt)));
 }
 
-const Lock = () => (
-  <svg className="gz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
-);
+const Lock = () => <LockIcon className="gz-plot__lock" size="36%" strokeWidth={2.6} tint={false} />;
 const Seed = () => (
   <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
 );
@@ -19993,6 +20273,7 @@ import { Button } from "./button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { CheckGlyph } from "./glyphs";
+import { ChevronLeft } from "@goozz-ui/icons";
 
 /* A quest journal: a list with Active / Completed tabs and a details panel,
    plus a small HUD tracker. The game owns every quest and its status; this
@@ -20253,7 +20534,7 @@ function QuestLog<T = unknown>({
     return (
       <div className="gz-quests__detail-body" key={q.id}>
         <button type="button" className="gz-quests__back" onClick={() => select(null)}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <ChevronLeft strokeWidth={3} />
           {L.back}
         </button>
         <header className="gz-quests__head">
@@ -33256,7 +33537,7 @@ function Face({ item, glyph, material, onHover, onClose, onMeasure, onForget }: 
   const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const frame = useSpatialFrame();
-  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (glyphs.tsx: gz-spin 0.9s linear infinite).
+  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (.gz-icon-spin in components.css: gz-spin 0.9s linear infinite).
   const spin = useSpatialLoop(kitAnimation("gz-spin 0.9s linear infinite"), undefined, item.variant === "loading");
   const laid = frame ? layOut(frame.width, item, glyph, tokens, measure) : null;
   const ownHeight = laid ? boardHeight(laid.row, spatialBorderPx("toast", colors.isGlass, tokens)) : 0;
@@ -41055,6 +41336,10 @@ import {
   type SkillNodeStatus,
 } from "../skill-tree-state";
 import { SpatialButton } from "./spatial-button";
+import { Minus, Plus, Scan } from "@goozz-ui/icons";
+
+/** The Goozz Icons the zoom keys draw, by the names SKILL_TREE_ZOOM_GLYPHS gives them. */
+const ZOOM_ICONS = { plus: Plus, minus: Minus, scan: Scan } as const;
 
 /** A node, as the 2D SkillNode carries it: its name, icon, description and rank text are what the details and the face show. */
 export type SpatialSkillNode<T = unknown> = Omit<SkillNode<T>, "name" | "icon" | "description" | "rankText"> & { name: string; icon?: React.ReactNode; description?: string; rankText?: (rank: number) => string };
@@ -41420,9 +41705,10 @@ function ZoomControls({ stageW, keys }: { stageW: number; keys: { id: string; ke
           <SpatialIcon
             key={k.id}
             icon={
-              <svg viewBox="0 0 24 24" width={k.size} height={k.size} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={SKILL_TREE_ZOOM_GLYPHS[k.key]} />
-              </svg>
+              (() => {
+                const Icon = ZOOM_ICONS[SKILL_TREE_ZOOM_GLYPHS[k.key]];
+                return <Icon size={k.size} strokeWidth={3} tint={false} />;
+              })()
             }
             size={k.size}
             at={{ x: border + key / 2, y: border + key / 2 + i * key }}

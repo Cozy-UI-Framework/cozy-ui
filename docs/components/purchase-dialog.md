@@ -109,6 +109,7 @@ import {
   type Currency, type Price, type Wallet,
 } from "./economy-core";
 import { GameIcon, RarityBadge, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
+import { Minus, Plus } from "@goozz-ui/icons";
 
 /* The confirm step of any purchase. Shows the item, a quantity stepper, the
    total, the balance before and after, and what is missing when the wallet
@@ -410,11 +411,11 @@ function PurchaseDialog<T = unknown>({
                 <span className="gz-purchase__row-label" aria-hidden>{labels.quantity}</span>
                 <span className="gz-purchase__stepper">
                   <Button variant="outline" size="icon-sm" aria-label={labels.decrease} disabled={busy || quantity <= 1} onClick={(e) => step(-1, e)} {...longPress(-1)}>
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <Minus size={16} strokeWidth={3} absoluteStrokeWidth />
                   </Button>
                   <output className="gz-purchase__qty" aria-live="polite">{quantity}</output>
                   <Button variant="outline" size="icon-sm" aria-label={labels.increase} disabled={busy || quantity >= max} onClick={(e) => step(1, e)} {...longPress(1)}>
-                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <Plus size={16} strokeWidth={3} absoluteStrokeWidth />
                   </Button>
                 </span>
               </div>

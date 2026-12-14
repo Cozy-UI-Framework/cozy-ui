@@ -80,6 +80,10 @@ my-palette.css:
   --gz-contact: rgb(59 38 24 / 0.38);
   --gz-tooltip: #5A3A28;
   --gz-tooltip-text: #F3E7C9;
+  --gz-icon-primary: #F3C6A6;
+  --gz-icon-secondary: #F2D68E;
+  --gz-icon-accent: #F2BDB8;
+  --gz-icon-soft: #BFE3EE;
 }
 ```
 
@@ -131,6 +135,10 @@ Default. Terracotta tiles, warm lime-washed walls, rice gold and bamboo green.
 - `--gz-contact`: rgb(59 38 24 / 0.38)
 - `--gz-tooltip`: #5A3A28
 - `--gz-tooltip-text`: #F3E7C9
+- `--gz-icon-primary`: #F3C6A6
+- `--gz-icon-secondary`: #F2D68E
+- `--gz-icon-accent`: #F2BDB8
+- `--gz-icon-soft`: #BFE3EE
 
 ### Meadow (`meadow`, light)
 
@@ -176,6 +184,10 @@ Young rice and banana leaves after rain.
 - `--gz-contact`: rgb(38 48 26 / 0.36)
 - `--gz-tooltip`: #3B4724
 - `--gz-tooltip-text`: #E9F0D2
+- `--gz-icon-primary`: #CFE3B4
+- `--gz-icon-secondary`: #E6EDB2
+- `--gz-icon-accent`: #F2C7B6
+- `--gz-icon-soft`: #CFE8D8
 
 ### Lotus (`lotus`, light)
 
@@ -221,6 +233,10 @@ Lotus pond in early summer: petal pink, leaf green, warm cream.
 - `--gz-contact`: rgb(61 31 40 / 0.36)
 - `--gz-tooltip`: #5B2E3C
 - `--gz-tooltip-text`: #F8E4E4
+- `--gz-icon-primary`: #F2C2CF
+- `--gz-icon-secondary`: #F5D79A
+- `--gz-icon-accent`: #F3B7C3
+- `--gz-icon-soft`: #CFE6D2
 
 ### River (`river`, light)
 
@@ -266,6 +282,10 @@ Morning river and sky: clear blues with sandy banks.
 - `--gz-contact`: rgb(28 44 54 / 0.34)
 - `--gz-tooltip`: #2B4150
 - `--gz-tooltip-text`: #E2EEF2
+- `--gz-icon-primary`: #BCD7EA
+- `--gz-icon-secondary`: #EEDCB0
+- `--gz-icon-accent`: #F2C8C0
+- `--gz-icon-soft`: #C6E6D9
 
 ### Lantern (`lantern`, dark)
 
@@ -311,5 +331,9 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-contact`: rgb(0 0 0 / 0.5)
 - `--gz-tooltip`: #F3E7C9
 - `--gz-tooltip-text`: #1B1828
+- `--gz-icon-primary`: #6F5634
+- `--gz-icon-secondary`: #64583A
+- `--gz-icon-accent`: #6E4540
+- `--gz-icon-soft`: #3D5470
 
 Docs: https://www.goozz.io/docs/palettes/

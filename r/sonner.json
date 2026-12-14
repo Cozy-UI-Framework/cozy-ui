@@ -4,7 +4,8 @@
   "title": "Sonner",
   "description": "Toasts in the goozz skin.",
   "dependencies": [
-    "sonner"
+    "sonner",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

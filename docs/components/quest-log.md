@@ -111,6 +111,7 @@ import { Button } from "./button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { CheckGlyph } from "./glyphs";
+import { ChevronLeft } from "@goozz-ui/icons";
 
 /* A quest journal: a list with Active / Completed tabs and a details panel,
    plus a small HUD tracker. The game owns every quest and its status; this
@@ -371,7 +372,7 @@ function QuestLog<T = unknown>({
     return (
       <div className="gz-quests__detail-body" key={q.id}>
         <button type="button" className="gz-quests__back" onClick={() => select(null)}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <ChevronLeft strokeWidth={3} />
           {L.back}
         </button>
         <header className="gz-quests__head">

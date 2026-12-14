@@ -97,6 +97,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_CURRENCIES, PriceTag, type Currency, type Wallet } from "./economy-core";
 import { formatDuration, GameIcon, ItemSlot, useNow } from "./game-core";
+import { X } from "@goozz-ui/icons";
 
 /* A board of delivery orders pinned like paper notes: who asked, what they
    need (have / need per item), what they pay, how long is left, and a Deliver
@@ -272,7 +273,7 @@ function OrderBoard<T = unknown>({
                 <span className="gz-orders__pin" aria-hidden />
                 {onDiscard && status !== "delivered" && (
                   <button type="button" className="gz-orders__discard" aria-label={fill(L.discard, { name })} onClick={() => onDiscard(o)}>
-                    <svg viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
+                    <X strokeWidth={3} />
                   </button>
                 )}
                 <div className="gz-orders__who">

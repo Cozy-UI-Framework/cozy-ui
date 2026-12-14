@@ -104,6 +104,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { canAfford, formatAmount, isRealPrice, priceLabel, PriceTag, DEFAULT_CURRENCIES, type Currency, type Price, type Wallet } from "./economy-core";
 import { formatDuration, GameIcon, RarityBadge, rarityStyle, useNow, type Rarity, type RarityConfig } from "./game-core";
+import { Check, Clock } from "@goozz-ui/icons";
 
 /* An in-game store: a grid of item cards with category tabs, featured deals,
    countdowns, discounts, sold-out / owned states and currency packs. It only
@@ -271,12 +272,7 @@ type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "on
 
 const plain = (i: ShopItem<unknown>) => i.label ?? (typeof i.name === "string" ? i.name : i.id);
 
-const ClockIcon = () => (
-  <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <circle cx="8" cy="8" r="6" />
-    <path d="M8 4.5V8l2.2 1.5" />
-  </svg>
-);
+const ClockIcon = () => <Clock size="1em" strokeWidth={2.6} tint={false} />;
 
 /** Text that counts down to `endsAt` on its own (only this node re-renders). Renders nothing once the time has passed. */
 function Countdown({ endsAt, format, className }: { endsAt: number; format: (time: string) => React.ReactNode; className?: string }) {
@@ -437,7 +433,7 @@ function Shop<T = unknown>({
               <span className="gz-shop__state" data-state="sold-out">{L.soldOut}</span>
             ) : owned ? (
               <span className="gz-shop__state" data-state="owned">
-                <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+                <Check size="1em" strokeWidth={3.2} />
                 {L.owned}
               </span>
             ) : (

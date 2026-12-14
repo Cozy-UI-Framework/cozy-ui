@@ -4,7 +4,8 @@
   "title": "Sheet",
   "description": "Board that slides in from an edge.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

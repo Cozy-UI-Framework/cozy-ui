@@ -307,7 +307,7 @@ function Face({ item, glyph, material, onHover, onClose, onMeasure, onForget }: 
   const { tokens, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const frame = useSpatialFrame();
-  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (glyphs.tsx: gz-spin 0.9s linear infinite).
+  // The loading glyph turns about its own centre, as the 2D SpinnerGlyph does (.gz-icon-spin in components.css: gz-spin 0.9s linear infinite).
   const spin = useSpatialLoop(kitAnimation("gz-spin 0.9s linear infinite"), undefined, item.variant === "loading");
   const laid = frame ? layOut(frame.width, item, glyph, tokens, measure) : null;
   const ownHeight = laid ? boardHeight(laid.row, spatialBorderPx("toast", colors.isGlass, tokens)) : 0;

@@ -4,7 +4,8 @@
   "title": "Table",
   "description": "Semantic table on a board.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",
