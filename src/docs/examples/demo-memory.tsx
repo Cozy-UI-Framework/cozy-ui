@@ -1,3 +1,4 @@
+import { useLandscapePhone } from "../game-phone";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,8 @@ export default function MemoryMatch() {
   const [started, setStarted] = useState(false);
   const [best, setBest] = useState<number | null>(null);
   const won = cards.length > 0 && cards.every((c) => c.done);
-  const phone = useGameShellMobile();
+  const landscape = useLandscapePhone();
+  const phone = useGameShellMobile() || landscape;
 
   useEffect(() => {
     try { const b = localStorage.getItem(`gz-memory-${pairs}`); setBest(b ? Number(b) : null); } catch { /* no storage */ }
@@ -117,7 +119,7 @@ export default function MemoryMatch() {
         </GameShellHud>
         <GameShellStage label="Memory board">
           <div className="demo-board" style={{ perspective: 800 }}>
-            <div className="demo-board__grid" style={{ ["--cols" as string]: 4, ["--rows" as string]: Math.ceil(cards.length / 4), ["--cell-ratio" as string]: 4 / 3, ["--gap" as string]: "8px" }}>
+            <div className="demo-board__grid" style={{ ["--cols" as string]: landscape ? pairs : 4, ["--rows" as string]: landscape ? 2 : Math.ceil(cards.length / 4), ["--cell-ratio" as string]: landscape ? 1.12 : 4 / 3, ["--gap" as string]: "8px" }}>
               {cards.map(cardButton)}
             </div>
           </div>

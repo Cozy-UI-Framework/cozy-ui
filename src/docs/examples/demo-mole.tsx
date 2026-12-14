@@ -1,3 +1,4 @@
+import { useLandscapePhone } from "../game-phone";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,8 @@ export default function BopTheMole() {
   const [up, setUp] = useState<number[]>([]);
   const [bopped, setBopped] = useState<number | null>(null);
   const [over, setOver] = useState(false);
-  const phone = useGameShellMobile();
+  const landscape = useLandscapePhone();
+  const phone = useGameShellMobile() || landscape;
   const upRef = useRef<number[]>([]);
   upRef.current = up;
 
