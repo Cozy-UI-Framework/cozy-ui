@@ -1,12 +1,12 @@
 # Goozz Paper
 
-An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
+An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, each with a true italic, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
-Rounded UI sans9 weights496 charactersOFL 1.1
+Rounded UI sans9 weights9 italics496 charactersOFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
-The zip has every weight as TTF and WOFF2, and the licence (19 files).
+The zip has every weight, upright and italic, as TTF and WOFF2, and the licence (37 files).
 
 ## Try it
 
@@ -14,11 +14,15 @@ Your text
 
 Size: 56 px
 
+Style: Upright
+
 Weight: Regular 400
 
 Ăn quả nhớ kẻ trồng cây
 
 ## Weights
+
+Style: Upright
 
 Thin · 100Ăn quả nhớ kẻ trồng cây
 
@@ -563,7 +567,7 @@ Sphinx of black quartz, judge my vow. Crème brûlée, façade, Łódź, Ångstr
 
 ### In Goozz UI
 
-Goozz Paper is already included when you install `@goozz-ui/ui`. Import the stylesheet once and every weight is available. The kit ships every weight as WOFF2, the same files as the downloads below.
+Goozz Paper is already included when you install `@goozz-ui/ui`. Import the stylesheet once and every weight is available. The kit ships every weight, upright and italic, as WOFF2, the same files as the downloads below.
 
 main.tsx:
 
@@ -579,7 +583,7 @@ font-family: "Goozz Paper", system-ui, sans-serif;
 
 ### From the site, in any project
 
-Load the WOFF2 files from this site. Add a rule for each weight you use; the file names are `GoozzPaper-Thin.woff2` to `GoozzPaper-Black.woff2`.
+Load the WOFF2 files from this site. Add a rule for each weight you use; the file names are `GoozzPaper-Thin.woff2` to `GoozzPaper-Black.woff2`, and `GoozzPaper-ThinItalic.woff2` to `GoozzPaper-BlackItalic.woff2` for the italics (set `font-style: italic`).
 
 fonts.css:
 
@@ -597,6 +601,22 @@ fonts.css:
   src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goozz Paper";
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goozz Paper";
+  src: url("https://www.goozz.io/fonts/goozz-paper/GoozzPaper-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -620,6 +640,15 @@ To serve them yourself, download the zip and copy the WOFF2 files next to your C
 | 700 | Bold | [GoozzPaper-Bold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.ttf) | [GoozzPaper-Bold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Bold.woff2) |
 | 800 | ExtraBold | [GoozzPaper-ExtraBold.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.ttf) | [GoozzPaper-ExtraBold.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBold.woff2) |
 | 900 | Black | [GoozzPaper-Black.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.ttf) | [GoozzPaper-Black.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Black.woff2) |
+| 100 | Thin Italic | [GoozzPaper-ThinItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ThinItalic.ttf) | [GoozzPaper-ThinItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ThinItalic.woff2) |
+| 200 | ExtraLight Italic | [GoozzPaper-ExtraLightItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLightItalic.ttf) | [GoozzPaper-ExtraLightItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraLightItalic.woff2) |
+| 300 | Light Italic | [GoozzPaper-LightItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-LightItalic.ttf) | [GoozzPaper-LightItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-LightItalic.woff2) |
+| 400 | Italic | [GoozzPaper-Italic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Italic.ttf) | [GoozzPaper-Italic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-Italic.woff2) |
+| 500 | Medium Italic | [GoozzPaper-MediumItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-MediumItalic.ttf) | [GoozzPaper-MediumItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-MediumItalic.woff2) |
+| 600 | SemiBold Italic | [GoozzPaper-SemiBoldItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBoldItalic.ttf) | [GoozzPaper-SemiBoldItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-SemiBoldItalic.woff2) |
+| 700 | Bold Italic | [GoozzPaper-BoldItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-BoldItalic.ttf) | [GoozzPaper-BoldItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-BoldItalic.woff2) |
+| 800 | ExtraBold Italic | [GoozzPaper-ExtraBoldItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBoldItalic.ttf) | [GoozzPaper-ExtraBoldItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-ExtraBoldItalic.woff2) |
+| 900 | Black Italic | [GoozzPaper-BlackItalic.ttf](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-BlackItalic.ttf) | [GoozzPaper-BlackItalic.woff2](https://www.goozz.io/fonts/goozz-paper/GoozzPaper-BlackItalic.woff2) |
 
 [Download everything (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)
 
@@ -629,7 +658,7 @@ Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open
 
 - You may use it in any project, personal or commercial, in print, on the web and in apps.
 - You may embed it, copy it and pass it on, with the licence file.
-- You may modify it, but a modified version must not use the Reserved Font Name “Goozz Paper”.
+- You may modify it, but a modified version, including a subset someone else makes, must use another name: the Reserved Font Name “Goozz Paper” is not theirs to use.
 - The font may not be sold on its own.
 
 This is a short summary; the licence text is what applies: [OFL.txt](https://www.goozz.io/fonts/goozz-paper/OFL.txt).

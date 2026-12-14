@@ -1,14 +1,14 @@
 # Goozz Sans
 
-A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials. Two optical sizes (Text and Display), each in 9 weights from Thin 100 to Black 900, 2,856 characters including full Vietnamese, free under the SIL Open Font License 1.1.
+A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials. Two optical sizes (Text and Display), each in 9 weights from Thin 100 to Black 900, each with a true italic, 2,856 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
 Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1.
 
-UI sans, Text and Display2 optical sizes9 weights2,856 charactersOFL 1.1
+UI sans, Text and Display2 optical sizes9 weights9 italics2,856 charactersOFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-sans.zip)[All fonts](https://www.goozz.io/docs/fonts/)
 
-The zip has every weight of both optical sizes as TTF and WOFF2, and the licence (37 files).
+The zip has every weight of both optical sizes, upright and italic, as TTF and WOFF2, and the licence (73 files).
 
 ## Try it
 
@@ -18,11 +18,15 @@ Size: 56 px
 
 Optical size: Text
 
+Style: Upright
+
 Weight: Regular 400
 
 Ăn quả nhớ kẻ trồng cây
 
 ## Weights
+
+Style: Upright
 
 ### Goozz Sans Text Body copy, labels and controls, up to about 24px.
 
@@ -2229,7 +2233,7 @@ These 745 characters are not drawn here.
 
 ### In Goozz UI
 
-Goozz Sans is already included when you install `@goozz-ui/ui`. Import the stylesheet once and every weight is available. The kit ships both optical sizes as WOFF2, cut to the same 496 characters as Goozz Paper (Latin, Latin Extended-A and full Vietnamese); the downloads below are the full font.
+Goozz Sans is already included when you install `@goozz-ui/ui`. Import the stylesheet once and every weight is available. The kit ships both optical sizes, upright and italic, as WOFF2, cut to the same 496 characters as Goozz Paper (Latin, Latin Extended-A and full Vietnamese); the downloads below are the full font.
 
 main.tsx:
 
@@ -2245,7 +2249,7 @@ font-family: "Goozz Sans Text", system-ui, sans-serif;
 
 ### From the site, in any project
 
-Load the WOFF2 files from this site. Add a rule for each weight you use; the file names are `GoozzSansText-Thin.woff2` to `GoozzSansDisplay-Black.woff2`.
+Load the WOFF2 files from this site. Add a rule for each weight you use; the file names are `GoozzSansText-Thin.woff2` to `GoozzSansText-Black.woff2`, and `GoozzSansText-ThinItalic.woff2` to `GoozzSansText-BlackItalic.woff2` for the italics (set `font-style: italic`).
 
 fonts.css:
 
@@ -2267,10 +2271,34 @@ fonts.css:
 }
 
 @font-face {
+  font-family: "Goozz Sans Text";
+  src: url("https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goozz Sans Text";
+  src: url("https://www.goozz.io/fonts/goozz-sans/GoozzSansText-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Goozz Sans Display";
   src: url("https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Goozz Sans Display";
+  src: url("https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -2298,6 +2326,15 @@ To serve them yourself, download the zip and copy the WOFF2 files next to your C
 | Text | 700 | Bold | [GoozzSansText-Bold.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Bold.ttf) | [GoozzSansText-Bold.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Bold.woff2) |
 | Text | 800 | ExtraBold | [GoozzSansText-ExtraBold.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraBold.ttf) | [GoozzSansText-ExtraBold.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraBold.woff2) |
 | Text | 900 | Black | [GoozzSansText-Black.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Black.ttf) | [GoozzSansText-Black.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Black.woff2) |
+| Text | 100 | Thin Italic | [GoozzSansText-ThinItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ThinItalic.ttf) | [GoozzSansText-ThinItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ThinItalic.woff2) |
+| Text | 200 | ExtraLight Italic | [GoozzSansText-ExtraLightItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraLightItalic.ttf) | [GoozzSansText-ExtraLightItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraLightItalic.woff2) |
+| Text | 300 | Light Italic | [GoozzSansText-LightItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-LightItalic.ttf) | [GoozzSansText-LightItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-LightItalic.woff2) |
+| Text | 400 | Italic | [GoozzSansText-Italic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Italic.ttf) | [GoozzSansText-Italic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-Italic.woff2) |
+| Text | 500 | Medium Italic | [GoozzSansText-MediumItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-MediumItalic.ttf) | [GoozzSansText-MediumItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-MediumItalic.woff2) |
+| Text | 600 | SemiBold Italic | [GoozzSansText-SemiBoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-SemiBoldItalic.ttf) | [GoozzSansText-SemiBoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-SemiBoldItalic.woff2) |
+| Text | 700 | Bold Italic | [GoozzSansText-BoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-BoldItalic.ttf) | [GoozzSansText-BoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-BoldItalic.woff2) |
+| Text | 800 | ExtraBold Italic | [GoozzSansText-ExtraBoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraBoldItalic.ttf) | [GoozzSansText-ExtraBoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-ExtraBoldItalic.woff2) |
+| Text | 900 | Black Italic | [GoozzSansText-BlackItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-BlackItalic.ttf) | [GoozzSansText-BlackItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansText-BlackItalic.woff2) |
 | Display | 100 | Thin | [GoozzSansDisplay-Thin.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Thin.ttf) | [GoozzSansDisplay-Thin.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Thin.woff2) |
 | Display | 200 | ExtraLight | [GoozzSansDisplay-ExtraLight.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraLight.ttf) | [GoozzSansDisplay-ExtraLight.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraLight.woff2) |
 | Display | 300 | Light | [GoozzSansDisplay-Light.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Light.ttf) | [GoozzSansDisplay-Light.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Light.woff2) |
@@ -2307,16 +2344,25 @@ To serve them yourself, download the zip and copy the WOFF2 files next to your C
 | Display | 700 | Bold | [GoozzSansDisplay-Bold.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Bold.ttf) | [GoozzSansDisplay-Bold.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Bold.woff2) |
 | Display | 800 | ExtraBold | [GoozzSansDisplay-ExtraBold.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraBold.ttf) | [GoozzSansDisplay-ExtraBold.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraBold.woff2) |
 | Display | 900 | Black | [GoozzSansDisplay-Black.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Black.ttf) | [GoozzSansDisplay-Black.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Black.woff2) |
+| Display | 100 | Thin Italic | [GoozzSansDisplay-ThinItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ThinItalic.ttf) | [GoozzSansDisplay-ThinItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ThinItalic.woff2) |
+| Display | 200 | ExtraLight Italic | [GoozzSansDisplay-ExtraLightItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraLightItalic.ttf) | [GoozzSansDisplay-ExtraLightItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraLightItalic.woff2) |
+| Display | 300 | Light Italic | [GoozzSansDisplay-LightItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-LightItalic.ttf) | [GoozzSansDisplay-LightItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-LightItalic.woff2) |
+| Display | 400 | Italic | [GoozzSansDisplay-Italic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Italic.ttf) | [GoozzSansDisplay-Italic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-Italic.woff2) |
+| Display | 500 | Medium Italic | [GoozzSansDisplay-MediumItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-MediumItalic.ttf) | [GoozzSansDisplay-MediumItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-MediumItalic.woff2) |
+| Display | 600 | SemiBold Italic | [GoozzSansDisplay-SemiBoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-SemiBoldItalic.ttf) | [GoozzSansDisplay-SemiBoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-SemiBoldItalic.woff2) |
+| Display | 700 | Bold Italic | [GoozzSansDisplay-BoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-BoldItalic.ttf) | [GoozzSansDisplay-BoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-BoldItalic.woff2) |
+| Display | 800 | ExtraBold Italic | [GoozzSansDisplay-ExtraBoldItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraBoldItalic.ttf) | [GoozzSansDisplay-ExtraBoldItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-ExtraBoldItalic.woff2) |
+| Display | 900 | Black Italic | [GoozzSansDisplay-BlackItalic.ttf](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-BlackItalic.ttf) | [GoozzSansDisplay-BlackItalic.woff2](https://www.goozz.io/fonts/goozz-sans/GoozzSansDisplay-BlackItalic.woff2) |
 
 [Download everything (.zip)](https://www.goozz.io/fonts/goozz-sans.zip)
 
 ## Licence
 
-Goozz Sans is designed by Goozz (Solo Engineer) and licensed under the SIL Open Font License, Version 1.1. The licence declares no Reserved Font Name. Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1.
+Goozz Sans is designed by Goozz (Solo Engineer) and licensed under the SIL Open Font License, Version 1.1. The Reserved Font Name is “Goozz Sans”. Made by Goozz from Inter (The Inter Project Authors), SIL OFL 1.1.
 
 - You may use it in any project, personal or commercial, in print, on the web and in apps.
 - You may embed it, copy it and pass it on, with the licence file.
-- You may modify it; a modified version stays under the same licence and keeps its copyright notices.
+- You may modify it, but a modified version, including a subset someone else makes, must use another name: the Reserved Font Name “Goozz Sans” is not theirs to use.
 - The font may not be sold on its own.
 
 This is a short summary; the licence text is what applies: [OFL.txt](https://www.goozz.io/fonts/goozz-sans/OFL.txt).

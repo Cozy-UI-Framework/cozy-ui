@@ -1,0 +1,1 @@
+import{$t as e}from"./index-yT7e3trL.js";var t=e(`minus`,[`M5 12h14`]);export{t};

@@ -109,8 +109,8 @@ The steps an agent follows after reading the prompt (new or existing project, an
 - [MCP server](https://www.goozz.io/docs/mcp.md): Give AI assistants the Goozz UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens.
 - [Unity UI Toolkit](https://www.goozz.io/docs/unity.md): How Goozz UI tokens and class names map to Unity UI Toolkit (USS).
 - [Fonts](https://www.goozz.io/docs/fonts.md): The Goozz font kit: Goozz Sans, Goozz Paper. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.
-- [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans.md): Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.
-- [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper.md): Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.
+- [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans.md): Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, with a true italic for every weight, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.
+- [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper.md): Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, each with a true italic, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.
 
 ## Components
 

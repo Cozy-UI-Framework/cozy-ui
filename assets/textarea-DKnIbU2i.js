@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{dn as e,nn as t,rn as n}from"./index-EDnKbMY8.js";e();var r=n();function i({className:e,...n}){return(0,r.jsx)(`textarea`,{"data-slot":`textarea`,className:t(`gz-input`,e),...n})}export{i as t};
