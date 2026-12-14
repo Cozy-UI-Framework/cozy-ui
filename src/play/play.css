@@ -41,20 +41,20 @@
 .pl-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--gz-text); text-decoration: none; }
 .pl-brand__name { font-family: var(--gz-font-family-display); font-size: 22px; font-weight: var(--gz-font-weight-heavy); }
 .pl-brand__play { padding: 1px 12px 3px; border-radius: 999px; background: var(--gz-reward); color: var(--gz-reward-text); font-family: var(--gz-font-family-display); font-size: 18px; font-weight: var(--gz-font-weight-heavy); box-shadow: 0 3px 0 var(--gz-reward-wall); }
-.pl-search { position: relative; display: flex; align-items: center; flex: 1 1 220px; max-width: 440px; min-width: 0; gap: 8px; height: 44px; padding: 0 14px; border: 2px solid var(--gz-outline); border-radius: 999px; background: var(--gz-surface); box-shadow: var(--gz-shadow-well); }
-.pl-search:focus-within { outline: 3px solid var(--gz-ring); outline-offset: 2px; }
-.pl-search .pl-search__input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--gz-text); font: inherit; outline: none; }
-.pl-search__input::placeholder { color: var(--gz-text-muted); opacity: 1; }
+/* The kit Input owns the chrome in every material (Plastic, Glass, Paper); the wrapper only places the icon in its padding, like the data table's search. */
+.pl-search { position: relative; flex: 1 1 220px; max-width: 440px; min-width: 0; }
+.pl-search > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; color: var(--gz-text-muted); pointer-events: none; z-index: 1; }
+.pl-search .pl-search__input { width: 100%; min-height: 44px; padding-left: 42px; }
 .pl-top__tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.pl-chip { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 3px; padding: 6px 14px 7px 10px; border: 2px solid var(--gz-outline); border-radius: 16px; background: var(--gz-surface); color: var(--gz-text); text-decoration: none; font-size: 13px; box-shadow: var(--gz-shadow-well); }
-.pl-chip:hover { background: var(--gz-surface-top, var(--gz-surface)); }
+/* The chip is a kit Card (gz-card): the kit owns border, surface and shadow in every material; only the layout is ours. */
+.pl-chip.gz-card { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 3px; padding: 6px 14px 7px 10px; font-size: 13px; text-decoration: none; }
 .pl-chip__text { white-space: nowrap; }
 .pl-chip__bar { grid-column: 1 / -1; }
 .pl-toplink { padding: 8px 10px; border-radius: 10px; color: var(--gz-text); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .pl-toplink:hover { background: var(--gz-surface-sunken); }
-.pl-toplink--docs { border: 2px solid var(--gz-outline); background: var(--gz-surface); }
-.pl-tabs { max-width: 1440px; margin: 0 auto; padding: 0 var(--pl-pad) 10px; overflow-x: auto; scrollbar-width: none; }
-.pl-tabs__group { display: flex; width: max-content; gap: 6px; }
+/* Room around the group: the scroll box would otherwise clip the glass edge, the depth and the Paper frame. */
+.pl-tabs { max-width: 1440px; margin: 0 auto; padding: 8px calc(var(--pl-pad) + 8px) 22px; margin-bottom: -10px; overflow-x: auto; scrollbar-width: none; }
+.pl-tabs__group { display: flex; width: max-content; gap: 6px; margin-left: -8px; }
 
 /* ---------- capsule art ---------- */
 .pl-cover { position: relative; aspect-ratio: 616 / 353; overflow: hidden; border-radius: var(--gz-radius-lg); background: color-mix(in srgb, var(--tone, var(--gz-primary)) 40%, var(--gz-surface)); isolation: isolate; }
@@ -161,6 +161,9 @@
   linear-gradient(135deg, color-mix(in srgb, var(--gz-info) 30%, var(--gz-surface)), color-mix(in srgb, var(--gz-primary) 30%, var(--gz-surface-sunken))); }
 .pl-video__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pl-video__poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--gz-text) 35%, transparent)); }
+/* The Aegon poster has its card on the left and paper on the right: the play button, title and note sit on the paper. */
+.pl-video--aegon-film .pl-video__poster { padding-left: 56%; }
+.pl-video--aegon-film .pl-video__poster::after { display: none; }   /* the paper stays clean: no shade over the poster */
 .pl-video__play { position: relative; z-index: 1; display: grid; place-items: center; width: 88px; height: 88px; border: 3px solid var(--gz-outline); border-radius: 999px; background: var(--gz-reward); color: var(--gz-reward-text); box-shadow: 0 6px 0 var(--gz-reward-wall); transition: scale var(--gz-motion-base) var(--gz-motion-ease-spring); }
 .pl-video__poster:hover .pl-video__play, .pl-video__poster:focus-visible .pl-video__play { scale: 1.08; }
 .pl-video__title { position: relative; z-index: 1; padding: 2px 12px; border-radius: 999px; background: color-mix(in srgb, var(--gz-surface) 90%, transparent); font-family: var(--gz-font-family-display); font-size: clamp(16px, 2vw, 22px); font-weight: var(--gz-font-weight-heavy); }
@@ -268,4 +271,34 @@
 @media (prefers-reduced-motion: reduce) {
   .play *, .play *::before, .play *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .pl-tile__media { transform: none !important; }
+}
+
+/* ---------- player (/play/<id>/play): a game inside a GameShell, filling the viewport ---------- */
+.play[data-player] > main { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; outline: none; }
+.pl-player { --pl-player-pad: clamp(8px, 1.6vw, 18px); flex: 1 1 auto; display: flex; min-height: 0; height: 100dvh; padding: var(--pl-player-pad); background: var(--gz-page); }
+/* Fullscreen, native or the CSS fallback: one fixed full-viewport layout, no frame. */
+.pl-player[data-fullscreen] { position: fixed; inset: 0; z-index: 90; height: auto; padding: 0; }
+.pl-player__shell.gz-gameshell { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+.pl-player[data-fullscreen] .pl-player__shell.gz-gameshell { border: 0; border-radius: 0; box-shadow: none; }
+.pl-player__bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; min-width: 0; padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 2px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 3px solid var(--gz-outline); background: var(--gz-surface); }
+.pl-player__title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; font-family: var(--gz-font-family-display); font-size: clamp(16px, 2.4vw, 22px); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.pl-player__tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pl-player__chip.gz-card { box-sizing: border-box; height: var(--gz-size-touch); align-content: center; padding: 0 10px 0 8px; }
+/* One row height for every control in the bar: Back, the icon buttons and the chip share the touch size and the small lift, so faces line up. */
+.pl-player__bar > .gz-button, .pl-player__tools > .gz-button { min-height: var(--gz-size-touch); }
+.pl-player__bar > .gz-button, .pl-player__tools > * { margin-block: 0 calc(var(--gz-depth-lift-sm) + 3px); }
+.pl-player .gz-gameshell__stage.pl-player__stage { min-height: 0; overflow: auto; }
+.pl-player__game { min-height: 100%; outline: none; display: flex; flex-direction: column; }
+.pl-player__game > .doc-stage { flex: 1 1 auto; border: 0; border-radius: 0; min-height: 0; }
+.pl-player__game > .doc-stage--flush { display: flex; flex-direction: column; }
+.pl-player__game > .doc-stage--flush > * { flex: 1 1 auto; min-height: 0; }
+.pl-player__loading { display: grid; place-items: center; min-height: 240px; color: var(--gz-text-muted); }
+.pl-player__start { display: grid; place-items: center; min-height: 100%; padding: 16px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gz-reward) 22%, transparent), transparent 60%), var(--gz-page); }
+.pl-player__card { display: grid; justify-items: center; gap: 10px; max-width: 460px; padding: clamp(20px, 4vw, 32px); text-align: center; }
+.pl-player__card .pl-h2 { justify-content: center; }
+.pl-player__card .pl-muted { margin: 0; }
+@media (max-width: 560px) {
+  .pl-player__bar { gap: 6px; padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px)); }
+  .pl-player__chip .pl-chip__bar, .pl-player__chip svg { display: none; }
+  .pl-player__tools { gap: 6px; }
 }

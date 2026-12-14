@@ -4,21 +4,55 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
+import { AEGON_VIDEO, STORE_DEMOS, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
 import { playMeta, playRoutes } from "../src/play/meta.ts";
 import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
 
-test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typed here) and all appear", () => {
+test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typed here): the store keeps only the complete products, the Playground keeps everything", () => {
   assert.ok(demos.length >= 6 && blocks.length >= 3, `${demos.length} demos, ${blocks.length} blocks`);
-  for (const d of demos) assert.ok(items.some((e) => e.id === d.slug && e.play.to === `/demos/${d.slug}`), d.slug);
-  for (const b of blocks) assert.ok(items.some((e) => e.id === b.slug && e.play.to === `/blocks/${b.slug}`), b.slug);
+  // the store: the three games and the 3D control room, each played in the store's own player
+  assert.deepEqual([...STORE_DEMOS], ["tiny-farm", "memory-match", "bop-the-mole", "pump-station"]);
+  for (const slug of STORE_DEMOS) {
+    const d = demos.find((x) => x.slug === slug);
+    const e = items.find((x) => x.id === slug);
+    assert.ok(d && e, slug);
+    assert.deepEqual(e.play, { to: `/${slug}/play`, label: slug === "pump-station" ? "Launch" : "Play", store: true }, `${slug} plays in the store`);
+    assert.deepEqual(e.game, { example: d.example, flush: spatialDemos.has(slug) }, `${slug} is the docs example itself (one source)`);
+    assert.ok(existsSync(new URL(`src/docs/examples/${d.example}.tsx`, root)), `${slug}: the example file`);
+  }
+  // not in the store: demo scenes and game screens
+  for (const gone of ["village-shop", "character-screen", "village-hud", "parallax", "spatial-parallax", "village-scene"]) assert.ok(!store.some((e) => e.id === gone), `${gone} is not in the store`);
   for (const f of FONT_FAMILIES) assert.ok(items.some((e) => e.id === f.slug && e.play.to === `/docs/fonts/${f.slug}`), f.slug);
-  assert.deepEqual(items.filter((e) => e.category === "spatial").map((e) => e.id).sort(), ["parallax", "spatial-parallax"]);
+});
+
+test("everything removed from the store is in the Playground (/playground, /demos/*, /blocks/*), and the showcase points there", () => {
+  const playground = read("src/docs/pages/Playground.tsx");
+  // the page lists every demo and every block of content.ts, linking each route
+  assert.match(playground, /spatialDemos\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
+  assert.match(playground, /motionDemos\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
+  assert.match(playground, /gameDemos\.filter\(\(d\) => d\.slug !== "parallax"\)\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
+  assert.match(playground, /blocks\.map\(\(b\) =>[\s\S]*?to=\{`\/blocks\/\$\{b\.slug\}`\}/);
+  const slugs = (list) => list.map((x) => x.slug);
+  for (const slug of ["parallax", "spatial-parallax", "pump-station"]) assert.ok(slugs(demos).includes(slug), `${slug} is a demo`);
+  for (const slug of ["village-shop", "character-screen", "village-hud"]) assert.ok(slugs(blocks).includes(slug), `${slug} is a block`);
+  // the three groups of demos on the page cover every demo exactly once
+  const spatialSet = [...spatialDemos];
+  const motion = demos.filter((d) => d.slug === "parallax").map((d) => d.slug);
+  const games = demos.filter((d) => !spatialSet.includes(d.slug) && d.slug !== "parallax").map((d) => d.slug);
+  assert.deepEqual([...spatialSet, ...motion, ...games].sort(), slugs(demos).sort());
+  // the village-scene illustration, in all three materials
+  assert.match(playground, /village-scene\.webp/);
+  for (const m of ["plastic", "glass", "paper"]) assert.ok(existsSync(new URL(`public/art/${m}/village-scene.webp`, root)), `${m} village scene`);
+  assert.match(playground, /id="illustrations"/);
+  // the docs routes exist for each
+  assert.match(read("src/docs/App.tsx"), /\/demos\/\$\{d\.slug\}|demos\.some/);
+  assert.match(read("src/docs/pages/Showcase.tsx"), /to="\/playground"/);
+  assert.match(read("src/docs/pages/Showcase.tsx"), /Playground/);
 });
 
 test("every item is complete, unique, in a known shelf, and the shelves are the owner's list", () => {
-  assert.deepEqual(SHELVES.map((s) => s.id), ["games", "apps", "spatial", "films", "art"]);
+  assert.deepEqual(SHELVES.map((s) => s.id), ["games", "apps", "films"]);
   assert.equal(new Set(items.map((e) => e.id)).size, items.length);
   const cats = new Set([...SHELVES.map((c) => c.id), ...LIBRARY_GROUPS.map((c) => c.id)]);
   for (const e of items) {
@@ -29,22 +63,20 @@ test("every item is complete, unique, in a known shelf, and the shelves are the 
     assert.ok(e.tagline.length <= 34, `${e.id}: the capsule line fits (${e.tagline.length})`);
     assert.ok(e.pitch.length <= 160, `${e.id}: ${e.pitch.length}`);
     assert.ok(e.play.to.startsWith("/"), e.id);
+    assert.ok(!e.play.store || e.game || ["films"].includes(e.category) , `${e.id}: a store item plays in the player or is a film`);
     assert.ok(e.art.icon && e.art.tone, e.id);
   }
   for (const shelf of SHELVES) assert.ok(groupsOf(store)[shelf.id].length > 0, `shelf ${shelf.id} is not empty`);
   assert.deepEqual(groupsOf(store).games.sort(), ["bop-the-mole", "memory-match", "tiny-farm"]);
-  assert.deepEqual(groupsOf(store).apps.sort(), ["character-screen", "pump-station", "village-hud", "village-shop"]);
-  assert.deepEqual(groupsOf(store).spatial.sort(), ["parallax", "spatial-parallax"]);
-  assert.deepEqual(groupsOf(store).films.sort(), ["launch-film", "paper-film"]);
-  assert.deepEqual(groupsOf(store).art, ["village-scene"]);
+  assert.deepEqual(groupsOf(store).apps.sort(), ["pump-station"]);
+  assert.deepEqual(groupsOf(store).films.sort(), ["aegon-film", "launch-film", "paper-film"]);
 });
 
-test("the store sells only finished games, apps, scenes, films and artworks; the library pieces go to the docs showcase", () => {
-  assert.equal(store.length, 12);
+test("the store sells only complete products (games, apps, films); the library pieces go to the docs showcase", () => {
+  assert.equal(store.length, 7);
   assert.deepEqual(library.map((e) => e.id).sort(), ["agent-prompt", "game-kit", "goozz-paper", "goozz-sans", "icons", "materials", "mcp", "palettes", "playground", "skills", "sound", "spatial", "unity"]);
   for (const g of LIBRARY_GROUPS) assert.ok(library.some((e) => e.category === g.id), g.id);
   assert.equal(store.length + library.length, items.length);
-  assert.ok(existsSync(new URL("public/art/plastic/village-scene.webp", root)), "the artwork is a real file");
 });
 
 test("every source path exists in the repo", () => {
@@ -60,7 +92,7 @@ test("every link of an item is a real route of the docs site or of the store", (
   for (const e of items) {
     for (const link of [e.play, e.docs]) {
       if (!link) continue;
-      if (link.store) { assert.ok(items.some((i) => `/${i.id}` === link.to), `${e.id}: store page ${link.to}`); continue; }
+      if (link.store) { assert.ok(items.some((i) => `/${i.id}` === link.to || (i.game && `/${i.id}/play` === link.to)), `${e.id}: store page ${link.to}`); continue; }
       assert.ok(routes.has(link.to.split("#")[0]), `${e.id}: ${link.to}`);
     }
   }
@@ -103,6 +135,11 @@ test("the videos are real: the YouTube id is the launch video's and the Paper vi
   assert.equal(LAUNCH_VIDEO.id, "eufvzhyC2jE");
   assert.equal(LAUNCH_VIDEO.url, "https://youtu.be/eufvzhyC2jE");
   assert.equal(LAUNCH_VIDEO.embed, "https://www.youtube-nocookie.com/embed/eufvzhyC2jE", "privacy-friendly host");
+  assert.equal(AEGON_VIDEO.id, "aN1HLmfZhbU");
+  assert.equal(AEGON_VIDEO.url, "https://www.youtube.com/watch?v=aN1HLmfZhbU");
+  assert.equal(AEGON_VIDEO.embed, "https://www.youtube-nocookie.com/embed/aN1HLmfZhbU", "privacy-friendly host");
+  assert.ok(existsSync(new URL(`public${AEGON_VIDEO.poster}`, root)), "its poster is served from this site");
+  assert.ok(!("seconds" in AEGON_VIDEO) && !("uploaded" in AEGON_VIDEO), "the length and the upload date are not known, so they are not stored");
   assert.ok(existsSync(new URL(`public${PAPER_VIDEO.mp4}`, root)) && existsSync(new URL(`public${PAPER_VIDEO.poster}`, root)));
   const readme = read("video/README.md");
   assert.match(readme, /37 s, 1920×1080/);
@@ -120,13 +157,13 @@ test("kit art that a capsule names exists for every material", () => {
 test("the art pipeline: every item and featured hero has a prompt with alt text; the manifest lists only files that exist", () => {
   const prompts = JSON.parse(read("src/play/art/prompts.json"));
   const manifest = JSON.parse(read("src/play/art/manifest.json"));
-  for (const e of store.filter((x) => x.category !== "art")) { // an artwork is its own cover: no generated capsule
+  for (const e of store) {
     const p = prompts.items[e.id];
     assert.ok(p?.subject && p.alt, `${e.id} has a prompt and alt text`);
     assert.ok(p.alt.length <= 125, `${e.id}: alt text is short`);
   }
   for (const id of Object.keys(prompts.items)) assert.ok(store.some((e) => e.id === id), `prompt ${id} is a store item`);
-  for (const id of ["launch-film", "tiny-farm", "spatial-parallax"]) assert.ok(prompts.heroes[id]?.alt, `hero ${id}`);
+  for (const id of ["launch-film", "tiny-farm", "aegon-film", "pump-station"]) assert.ok(prompts.heroes[id]?.alt, `hero ${id}`);
   assert.deepEqual(prompts.capsule.size, [616, 353]);
   assert.deepEqual(prompts.hero.size, [1920, 620]);
   assert.match(prompts.style, /No text/);
@@ -139,7 +176,7 @@ test("the art pipeline: every item and featured hero has a prompt with alt text;
 
 test("nothing is invented: no third-party entry, no rating, no download count", () => {
   for (const e of items) {
-    assert.ok(!e.external || e.external.href === LAUNCH_VIDEO.url, e.id);
+    assert.ok(!e.external || [LAUNCH_VIDEO.url, AEGON_VIDEO.url].includes(e.external.href), e.id);
     assert.doesNotMatch(`${e.title} ${e.pitch} ${e.description} ${e.inside.join(" ")}`, /testimonial|customer|trusted by|case study|\b\d+k?\s+(downloads|reviews|ratings|stars)\b|★/i);
   }
 });

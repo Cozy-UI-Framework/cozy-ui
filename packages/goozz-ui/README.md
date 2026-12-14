@@ -59,7 +59,7 @@ function App() {
 
 ## Goozz Spatial (3D, VR & AR)
 
-Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: `SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://www.goozz.io/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://www.goozz.io/demos/pump-station/).
+Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: spatial twins of the 2D components (`SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, and the many more listed above) plus the foundation, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://www.goozz.io/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://www.goozz.io/demos/pump-station/).
 
 ## Built-in game kit
 
@@ -92,6 +92,7 @@ Goozz UI ships ready-made game screens and simulation widgets, not just buttons.
 | [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid with locked, hidden and unlocked states, progress, points, filter and an unlock toast |
 | [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
 | [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
+| [Game Moments](https://www.goozz.io/docs/components/game-moments/) | Full-screen beats for game feel: a cut-in, skill charge, victory banner, combo counter, scoreboard, character portrait, speed lines and screen flash, or all together with `GameMoments` |
 
 ```tsx
 import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
@@ -103,7 +104,7 @@ import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
 <GameMap {...world} search onMarkerSelect={(place) => travel(place)} />
 ```
 
-See them together in the [Character Screen](https://www.goozz.io/blocks/character-screen/), [Village HUD](https://www.goozz.io/blocks/village-hud/) and [Village Shop](https://www.goozz.io/blocks/village-shop/) blocks.
+Play finished games, apps and films made with it in the [Goozz Play store](https://www.goozz.io/play/). See the parts together in the [Character Screen](https://www.goozz.io/blocks/character-screen/), [Village HUD](https://www.goozz.io/blocks/village-hud/) and [Village Shop](https://www.goozz.io/blocks/village-shop/) blocks.
 
 ## Install
 
@@ -155,7 +156,7 @@ With no attribute the page follows the system: Village in light mode, Lantern in
 
 ## What's inside
 
-Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Data Table, Dialog, Dropdown Menu (with `DropdownMenuSearch`), Gauge, Input, Knob, Label, Pagination, Popover, Progress, Radio Group, Select, SelectionProvider, Separator, Sheet, Skeleton, Slider, StatusIndicator, Switch, Table, Tabs, Textarea, TimeSeriesChart, Toast (sonner), Toggle Group, Tooltip, GoozzSoundProvider, the full Game Kit (starting with `GameShell`), and `@goozz-ui/ui/spatial` for 3D / VR / AR (`SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`), plus `cn`, `toast` and a set of glyphs. Design tokens: `@goozz-ui/ui/tokens.json`.
+Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Data Table, Dialog, Dropdown Menu (with `DropdownMenuSearch`), Gauge, Input, Knob, Label, Pagination, Popover, Progress, Radio Group, Select, SelectionProvider, Separator, Sheet, Skeleton, Slider, StatusIndicator, Switch, Table, Tabs, Textarea, TimeSeriesChart, Toast (sonner), Toggle Group, Tooltip, GoozzSoundProvider, the full Game Kit (starting with `GameShell`), and `@goozz-ui/ui/spatial` for 3D / VR / AR (`SpatialButton`, `SpatialPanel`, `SpatialGauge` and more), plus `cn`, `toast` and a set of glyphs. Design tokens: `@goozz-ui/ui/tokens.json`.
 
 Tree-shakable: each component is its own module, and 2D root imports pull zero Three.js or WebXR code. You can also import one directly: `import { Button } from "@goozz-ui/ui/button"`.
 

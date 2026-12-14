@@ -13,7 +13,7 @@ const ICONS: Record<string, GoozzIcon> = { Activity, Camera, Code, Droplet, File
 
 /**
  * The library showcase (/showcase): the pieces of Goozz UI that the games and apps in the store are made from, in the docs
- * layout. The finished games, apps, 3D scenes, films and artworks live in the Goozz Play store (src/play), which this page
+ * layout. The finished games, apps and films live in the Goozz Play store (src/play), which this page
  * links to. The entries come from the same inventory as the store (src/play/data), so nothing is typed twice.
  */
 export function Showcase() {
@@ -22,7 +22,7 @@ export function Showcase() {
       <h1 className="doc-h1">Library showcase</h1>
       <p className="doc-lead">
         The parts of Goozz UI that games and apps are made from: the Game Kit, Spatial, materials and palettes, fonts, icons, sound and the tools for AI agents, each with its docs page and its source.
-        The finished games, apps, 3D scenes, films and artworks made with them are in the <a href={STORE}>Made with Goozz store</a>.
+        The complete games, apps and films made with them are in the <a href={STORE}>Made with Goozz store</a>; every demo, 3D scene, game screen and illustration is in the <Link to="/playground">Playground</Link>.
       </p>
       <p className="doc-p">
         <Button asChild variant="reward"><a href={STORE}>Open Made with Goozz</a></Button>{" "}
@@ -61,7 +61,7 @@ export function Showcase() {
       })}
       <h2 className="doc-h2">Made something with it?</h2>
       <p className="doc-p">
-        The store lists only what lives in this repository. If you built a game, app, film or artwork with Goozz UI, tell us on{" "}
+        The store lists only what lives in this repository. If you built a game, app or film with Goozz UI, tell us on{" "}
         <a href="https://github.com/goozz-ui/goozz-ui/issues/new/choose" rel="noopener">GitHub</a>; the store is at <a href={STORE}>{PLAY_BASE}</a>.
       </p>
     </div>

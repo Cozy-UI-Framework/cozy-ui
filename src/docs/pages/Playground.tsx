@@ -36,7 +36,7 @@ export function Playground() {
         <Badge variant="outline">2D Games · 3D / VR / AR Spatial · Fullscreen ready</Badge>
       </div>
       <p className="doc-lead">
-        Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene and interactive screen block in one place.
+        Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place.
         Every preview includes live source code, Replay and a Fullscreen toggle.
       </p>
 
@@ -128,6 +128,29 @@ export function Playground() {
             <span className="mt-1 text-sm font-semibold text-[var(--gz-text)]">Open screen →</span>
           </Link>
         ))}
+      </div>
+
+      <h2 className="doc-h2" id="illustrations">Illustrations</h2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="gz-card" style={{ gap: "var(--gz-space-2)", padding: "var(--gz-space-4)" }}>
+          <div className="flex items-center justify-between gap-2">
+            <strong className="text-base text-[var(--gz-text)]">Village scene</strong>
+            <Badge variant="outline">Illustration</Badge>
+          </div>
+          <p className="m-0 text-sm leading-relaxed text-[var(--gz-text-muted)]">
+            The kit&rsquo;s illustrated village, 1600 by 900, painted once for each material. It is the home picture of the Spatial world-map demo. Plain WebP files, MIT like the rest of the kit.
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {(["plastic", "glass", "paper"] as const).map((m) => (
+              <li key={m} className="min-w-0 flex-1">
+                <a href={`/art/${m}/village-scene.webp`} className="block no-underline" style={{ color: "inherit", textDecoration: "none" }}>
+                  <img src={`/art/${m}/village-scene.webp`} alt={`The village scene illustration in the ${m} material`} width={1600} height={900} loading="lazy" decoding="async" className="block h-auto w-full rounded-[var(--gz-radius-md)] border-2 border-[var(--gz-outline)]" />
+                  <span className="mt-1 block text-xs font-semibold capitalize text-[var(--gz-text)]">{m}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <h2 className="doc-h2" id="sandboxes">Interactive Sandboxes</h2>

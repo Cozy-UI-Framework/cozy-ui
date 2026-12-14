@@ -13,8 +13,8 @@ import { Hero } from "../components/Hero";
 import { Shelf } from "../components/Shelf";
 import { Tile } from "../components/Tile";
 
-/** The featured slots, in order: the launch film first. */
-const FEATURED = ["launch-film", "tiny-farm", "spatial-parallax"];
+/** The featured slots, in order: the launch film first, then a game, a film and a 3D scene. */
+const FEATURED = ["launch-film", "tiny-farm", "aegon-film", "pump-station"];
 
 export function StorePage() {
   const { items, results, shelf, q } = useStore();
@@ -60,7 +60,7 @@ export function StorePage() {
   }
   return (
     <div className="pl-page">
-      <h1 className="gz-sr-only">Goozz Play: games, apps, films and artworks made with Goozz</h1>
+      <h1 className="gz-sr-only">Goozz Play: games, apps and films made with Goozz</h1>
       <Hero slides={slides} />
 
       <div id="catalogue">

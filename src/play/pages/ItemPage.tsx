@@ -12,7 +12,7 @@ import { PlayLink } from "../router";
 import { useProgress } from "../progress";
 import { useStore } from "../store";
 import { Cover } from "../components/Cover";
-import { LaunchVideo } from "../components/LaunchVideo";
+import { LaunchVideo, isYouTubeFilm } from "../components/LaunchVideo";
 import { PlayButton } from "../components/PlayButton";
 import { Tile } from "../components/Tile";
 import { NotFound } from "./NotFound";
@@ -20,7 +20,7 @@ import { NotFound } from "./NotFound";
 const MATERIAL_NAMES = [["plastic", "Plastic"], ["glass", "Glass"], ["paper", "Paper"]] as const;
 
 function Media({ item, onFilm }: { item: PlayItem; onFilm: () => void }) {
-  if (item.id === "launch-film") return <LaunchVideo className="pl-video--page" />;
+  if (isYouTubeFilm(item.id)) return <LaunchVideo id={item.id} className="pl-video--page" />;
   if (item.id === "paper-film") {
     return (
       <video className="pl-video__file" src={PAPER_VIDEO.mp4} poster={PAPER_VIDEO.poster} width={1280} height={720} controls preload="none" playsInline onPlay={onFilm}
@@ -84,7 +84,7 @@ export function ItemPage({ id }: { id: string }) {
             {item.get.note && <p className="pl-prose">{item.get.note}</p>}
             {item.get.install && <CodeBlock title="Terminal" code={item.get.install} />}
             {item.get.samples.map((s) => <CodeBlock key={s.title + s.code} title={s.title} code={s.code} />)}
-            <p className="pl-muted">Free and open source (MIT). <a href={sourceUrl(item.source)} rel="noopener">Source: <code>{item.source}</code></a></p>
+            <p className="pl-muted">{item.terms ?? "Free and open source (MIT)."} <a href={sourceUrl(item.source)} rel="noopener">Source: <code>{item.source}</code></a></p>
           </Card>
         </div>
         <aside className="pl-item__side" aria-label="Open this item">
@@ -94,8 +94,7 @@ export function ItemPage({ id }: { id: string }) {
             <PlayButton item={item} size="lg" className="pl-buybox__play" />
             <ul className="pl-links">
               {item.docs && <li><a href={docsUrl(item.docs.to)}>{item.docs.label}</a></li>}
-              {!item.play.store && <li><a href={docsUrl(item.play.to)}>Docs page</a></li>}
-              {item.external && <li><a href={item.external.href} rel="noopener">{item.external.label} <ExternalLink size={14} aria-hidden /></a></li>}
+                            {item.external && <li><a href={item.external.href} rel="noopener">{item.external.label} <ExternalLink size={14} aria-hidden /></a></li>}
               <li><a href={sourceUrl(item.source)} rel="noopener">Source on GitHub</a></li>
               <li><a href={playUrl(`/${item.id}`)}>Permanent link</a></li>
             </ul>

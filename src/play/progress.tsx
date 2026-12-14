@@ -1,7 +1,7 @@
 // The visitor's saved progress (localStorage on this device only: no account, nothing is sent anywhere), as a React
 // context. The first render, on the server and on the client, is the empty state, so every page hydrates cleanly.
 import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Compass, Gem, Gamepad2, Globe, InventoryBag, Map as MapIcon, Palette, Play, QuestScroll, RewardStar, Sparkles, Trophy, type GoozzIcon } from "@goozz-ui/icons";
+import { Compass, Gem, Gamepad2, InventoryBag, Map as MapIcon, Palette, Play, QuestScroll, RewardStar, Sparkles, Trophy, type GoozzIcon } from "@goozz-ui/icons";
 import { achievementToast } from "@/components/ui/achievements";
 import { ACHIEVEMENT_RULES, collect, emptyState, evaluate, isComplete, parseState, points, rankFor, serializeState, STORAGE_KEY, toggleStep, tryLook, type Context, type MadeState } from "./data/progress";
 import { groupsOf, type PlayItem } from "./data/inventory";
@@ -11,7 +11,7 @@ import { MATERIALS, PALETTES } from "./theme";
 const RewardReveal = lazy(() => import("@/components/ui/reward-reveal").then((m) => ({ default: m.RewardReveal })));
 
 export const ACHIEVEMENT_ICONS: Record<string, GoozzIcon> = {
-  "first-find": Compass, explorer: MapIcon, collector: InventoryBag, "all-games": Gamepad2, "all-apps": InventoryBag, "all-spatial": Globe, "all-films": Play, "all-art": Palette,
+  "first-find": Compass, explorer: MapIcon, collector: InventoryBag, "all-games": Gamepad2, "all-apps": InventoryBag, "all-films": Play,
   "all-materials": Sparkles, "all-palettes": Palette, "film-buff": Play, "quest-started": QuestScroll, "quest-complete": Gem, completionist: Trophy,
 };
 
