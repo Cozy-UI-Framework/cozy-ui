@@ -1,27 +1,31 @@
 import { useState } from "react";
 import { capsuleArt } from "../art";
-import { LAUNCH_VIDEO } from "../data/inventory";
+import { YOUTUBE_FILMS } from "../data/videos";
 import { useProgress } from "../progress";
 import { Play } from "./icons";
 
-/** The launch film. YouTube is not contacted until the visitor presses the poster, and then only youtube-nocookie.com. */
-export function LaunchVideo({ className = "" }: { className?: string }) {
+/** The ids of the films that load from YouTube on a press. */
+export const isYouTubeFilm = (id: string): id is keyof typeof YOUTUBE_FILMS => id in YOUTUBE_FILMS;
+
+/** A film hosted on YouTube (the launch film, the Aegon film). YouTube is not contacted until the visitor presses the poster, and then only youtube-nocookie.com. */
+export function LaunchVideo({ id = "launch-film", className = "" }: { id?: keyof typeof YOUTUBE_FILMS; className?: string }) {
   const [loaded, setLoaded] = useState(false);
   const progress = useProgress();
-  const art = capsuleArt("launch-film");
+  const { video, label, note } = YOUTUBE_FILMS[id];
+  const art = capsuleArt(id);
   return (
-    <div className={`pl-video ${className}`}>
+    <div className={`pl-video pl-video--${id} ${className}`}>
       {loaded ? (
         <iframe
-          className="pl-video__frame" title={LAUNCH_VIDEO.title} src={`${LAUNCH_VIDEO.embed}?autoplay=1&rel=0`}
+          className="pl-video__frame" title={video.title} src={`${video.embed}?autoplay=1&rel=0`}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
         <button type="button" className="pl-video__poster" onClick={() => { setLoaded(true); progress.video(); }}>
           {art ? <img className="pl-video__img" src={art.src} srcSet={art.srcSet} alt="" width={616} height={353} decoding="async" /> : <span className="pl-video__scene" aria-hidden />}
           <span className="pl-video__play"><Play size={40} tint={false} aria-hidden /></span>
-          <span className="pl-video__title">Watch the launch film</span>
-          <span className="pl-video__note">37 seconds. Nothing is requested from YouTube until you press this.</span>
+          <span className="pl-video__title">{label}</span>
+          <span className="pl-video__note">{note}</span>
         </button>
       )}
     </div>

@@ -14,7 +14,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
@@ -265,7 +265,7 @@ const catalogItem = (i) => {
     ...(i.docs ? { docs: { label: i.docs.label, url: siteAbs(i.docs.to) } } : {}),
     source: { path: i.source, url: playSourceUrl(i.source) },
     ...(i.external ? { external: { label: i.external.label, url: i.external.href } } : {}),
-    license: "MIT",
+    ...(i.terms ? { terms: i.terms } : { license: "MIT" }),
     get: { ...(i.get.install ? { install: i.get.install } : {}), samples: i.get.samples.map((x) => ({ title: x.title, code: x.code })), ...(i.get.note ? { note: i.get.note } : {}) },
   };
 };
@@ -287,7 +287,7 @@ const itemMd = (i, h) => {
     ...(i.pitch.endsWith("…") || i.description.startsWith(i.pitch) ? [] : [i.pitch]), // the pitch is a clipped line of the description when it ends in an ellipsis
     i.description,
     ...(i.fact ? [i.fact] : []),
-    [`- Store page: ${c.url}`, `- ${c.play.label}: ${c.play.url}`, ...(c.docs ? [`- ${c.docs.label}: ${c.docs.url}`] : []), `- Source: ${c.source.url}`, ...(c.external ? [`- ${c.external.label}: ${c.external.url}`] : []), `- Shelf: ${c.shelf}`, `- Tags: ${i.tags.join(", ")}`, `- License: MIT`].join("\n"),
+    [`- Store page: ${c.url}`, `- ${c.play.label}: ${c.play.url}`, ...(c.docs ? [`- ${c.docs.label}: ${c.docs.url}`] : []), `- Source: ${c.source.url}`, ...(c.external ? [`- ${c.external.label}: ${c.external.url}`] : []), `- Shelf: ${c.shelf}`, `- Tags: ${i.tags.join(", ")}`, i.terms ? `- Terms: ${i.terms}` : `- License: MIT`].join("\n"),
     `${h}# What is inside\n\n${i.inside.map((x) => `- ${x}`).join("\n")}`,
     `${h}# Get it\n\n${[i.get.install ? fenced({ title: "Install", code: i.get.install }) : "", ...i.get.samples.map(fenced), i.get.note ?? ""].filter(Boolean).join("\n\n")}`,
   ].join("\n\n");
@@ -302,6 +302,8 @@ const filmLd = (i) => {
   // VideoObject only with data we hold: the title and the summary, the length, the poster or the YouTube thumbnail, and the file or the embed.
   // The launch film has no upload date here (it lives on YouTube), so none is claimed.
   if (i.id === "launch-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: LAUNCH_VIDEO.title, description: LAUNCH_VIDEO.summary, thumbnailUrl: `https://i.ytimg.com/vi/${LAUNCH_VIDEO.id}/hqdefault.jpg`, embedUrl: LAUNCH_VIDEO.embed, url: LAUNCH_VIDEO.url, duration: `PT${LAUNCH_VIDEO.seconds}S`, width: LAUNCH_VIDEO.width, height: LAUNCH_VIDEO.height, license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true })];
+  // The Aegon film: its length and upload date are not known, so duration and uploadDate are left out (nothing is invented), and no licence is claimed for the video.
+  if (i.id === "aegon-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: AEGON_VIDEO.title, description: AEGON_VIDEO.summary, thumbnailUrl: `${SITE.url}${AEGON_VIDEO.poster}`, embedUrl: AEGON_VIDEO.embed, url: AEGON_VIDEO.url, author: { "@type": "Organization", name: AEGON_VIDEO.channel, url: AEGON_VIDEO.channelUrl }, isAccessibleForFree: true })];
   if (i.id === "paper-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: PAPER_VIDEO.title, description: PAPER_VIDEO.summary, thumbnailUrl: `${SITE.url}${PAPER_VIDEO.poster}`, contentUrl: `${SITE.url}${PAPER_VIDEO.mp4}`, uploadDate: PAPER_VIDEO.uploaded, duration: `PT${PAPER_VIDEO.seconds}S`, width: PAPER_VIDEO.width, height: PAPER_VIDEO.height, encodingFormat: "video/mp4", license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true })];
   return [];
 };
@@ -312,7 +314,7 @@ for (const path of playPaths) {
   const crumbs = [{ name: "Goozz Play", path: PLAY_BASE }, ...(rel === "/" ? [] : [{ name: item ? item.title : rel === "/how-to" ? "How to use Goozz" : "Your collection", path }])];
   const ld = rel === "/"
     ? [json({ "@context": "https://schema.org", "@type": "CollectionPage", name: m.title, description: m.description, url: url(path), hasPart: PLAY_ITEMS.map((i) => ({ "@type": "CreativeWork", name: i.title, description: i.pitch, url: playAbs(`${PLAY_BASE}/${i.id}`) })) })]
-    : item ? [json({ "@context": "https://schema.org", "@type": "CreativeWork", name: item.title, description: item.pitch, url: url(path), isPartOf: { "@type": "CollectionPage", name: "Goozz Play", url: url(PLAY_BASE) }, license: "https://opensource.org/licenses/MIT", codeRepository: SITE.repo }), ...filmLd(item)]
+    : item ? [json({ "@context": "https://schema.org", "@type": "CreativeWork", name: item.title, description: item.pitch, url: url(path), isPartOf: { "@type": "CollectionPage", name: "Goozz Play", url: url(PLAY_BASE) }, ...(item.terms ? {} : { license: "https://opensource.org/licenses/MIT", codeRepository: SITE.repo }) }), ...filmLd(item)]
     : [];
   // /play/collection is the visitor's own progress, saved on their device: noindex, and no sitemap entry or Markdown twin (SITEMAP_EXCLUDED).
   const noindex = SITEMAP_EXCLUDED[path] !== undefined;

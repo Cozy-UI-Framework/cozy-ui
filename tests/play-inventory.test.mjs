@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
+import { AEGON_VIDEO, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
 import { playMeta, playRoutes } from "../src/play/meta.ts";
 import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
@@ -35,12 +35,12 @@ test("every item is complete, unique, in a known shelf, and the shelves are the 
   assert.deepEqual(groupsOf(store).games.sort(), ["bop-the-mole", "memory-match", "tiny-farm"]);
   assert.deepEqual(groupsOf(store).apps.sort(), ["character-screen", "pump-station", "village-hud", "village-shop"]);
   assert.deepEqual(groupsOf(store).spatial.sort(), ["parallax", "spatial-parallax"]);
-  assert.deepEqual(groupsOf(store).films.sort(), ["launch-film", "paper-film"]);
+  assert.deepEqual(groupsOf(store).films.sort(), ["aegon-film", "launch-film", "paper-film"]);
   assert.deepEqual(groupsOf(store).art, ["village-scene"]);
 });
 
 test("the store sells only finished games, apps, scenes, films and artworks; the library pieces go to the docs showcase", () => {
-  assert.equal(store.length, 12);
+  assert.equal(store.length, 13);
   assert.deepEqual(library.map((e) => e.id).sort(), ["agent-prompt", "game-kit", "goozz-paper", "goozz-sans", "icons", "materials", "mcp", "palettes", "playground", "skills", "sound", "spatial", "unity"]);
   for (const g of LIBRARY_GROUPS) assert.ok(library.some((e) => e.category === g.id), g.id);
   assert.equal(store.length + library.length, items.length);
@@ -103,6 +103,11 @@ test("the videos are real: the YouTube id is the launch video's and the Paper vi
   assert.equal(LAUNCH_VIDEO.id, "eufvzhyC2jE");
   assert.equal(LAUNCH_VIDEO.url, "https://youtu.be/eufvzhyC2jE");
   assert.equal(LAUNCH_VIDEO.embed, "https://www.youtube-nocookie.com/embed/eufvzhyC2jE", "privacy-friendly host");
+  assert.equal(AEGON_VIDEO.id, "aN1HLmfZhbU");
+  assert.equal(AEGON_VIDEO.url, "https://www.youtube.com/watch?v=aN1HLmfZhbU");
+  assert.equal(AEGON_VIDEO.embed, "https://www.youtube-nocookie.com/embed/aN1HLmfZhbU", "privacy-friendly host");
+  assert.ok(existsSync(new URL(`public${AEGON_VIDEO.poster}`, root)), "its poster is served from this site");
+  assert.ok(!("seconds" in AEGON_VIDEO) && !("uploaded" in AEGON_VIDEO), "the length and the upload date are not known, so they are not stored");
   assert.ok(existsSync(new URL(`public${PAPER_VIDEO.mp4}`, root)) && existsSync(new URL(`public${PAPER_VIDEO.poster}`, root)));
   const readme = read("video/README.md");
   assert.match(readme, /37 s, 1920×1080/);
@@ -126,7 +131,7 @@ test("the art pipeline: every item and featured hero has a prompt with alt text;
     assert.ok(p.alt.length <= 125, `${e.id}: alt text is short`);
   }
   for (const id of Object.keys(prompts.items)) assert.ok(store.some((e) => e.id === id), `prompt ${id} is a store item`);
-  for (const id of ["launch-film", "tiny-farm", "spatial-parallax"]) assert.ok(prompts.heroes[id]?.alt, `hero ${id}`);
+  for (const id of ["launch-film", "tiny-farm", "aegon-film", "spatial-parallax"]) assert.ok(prompts.heroes[id]?.alt, `hero ${id}`);
   assert.deepEqual(prompts.capsule.size, [616, 353]);
   assert.deepEqual(prompts.hero.size, [1920, 620]);
   assert.match(prompts.style, /No text/);
@@ -139,7 +144,7 @@ test("the art pipeline: every item and featured hero has a prompt with alt text;
 
 test("nothing is invented: no third-party entry, no rating, no download count", () => {
   for (const e of items) {
-    assert.ok(!e.external || e.external.href === LAUNCH_VIDEO.url, e.id);
+    assert.ok(!e.external || [LAUNCH_VIDEO.url, AEGON_VIDEO.url].includes(e.external.href), e.id);
     assert.doesNotMatch(`${e.title} ${e.pitch} ${e.description} ${e.inside.join(" ")}`, /testimonial|customer|trusted by|case study|\b\d+k?\s+(downloads|reviews|ratings|stars)\b|★/i);
   }
 });

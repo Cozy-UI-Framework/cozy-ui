@@ -74,6 +74,12 @@
       "kind": "capsule",
       "subject": "a hand-drawn coloured-pencil film strip with sketched frames of buttons and a village, on cream paper.",
       "alt": "A coloured-pencil film strip on cream paper."
+    },
+    "aegon-film": {
+      "kind": "capsule",
+      "fixed": true,
+      "subject": "Not generated: the thumbnail of the owner's own YouTube video (a coloured-pencil dragon card), placed on a matching cream paper background. scripts/play-art.mjs skips items marked fixed.",
+      "alt": "A coloured-pencil card titled The Targaryen Conquest with a red-winged dragon, on cream paper."
     }
   },
   "heroes": {
@@ -91,6 +97,12 @@
       "kind": "hero",
       "subject": "a village diorama floating in mid-air with glass UI panels, gauge dials and a gentle AR-like grid, sweeping depth.",
       "alt": "A floating village with glass panels and dials."
+    },
+    "aegon-film": {
+      "kind": "hero",
+      "fixed": true,
+      "subject": "Not generated: plain cream paper (the thumbnail's own background colour) behind the poster.",
+      "alt": "Plain cream paper, the backdrop of a coloured-pencil film poster."
     }
   }
 }

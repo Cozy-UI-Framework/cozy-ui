@@ -13,8 +13,8 @@ import { Hero } from "../components/Hero";
 import { Shelf } from "../components/Shelf";
 import { Tile } from "../components/Tile";
 
-/** The featured slots, in order: the launch film first. */
-const FEATURED = ["launch-film", "tiny-farm", "spatial-parallax"];
+/** The featured slots, in order: the launch film first, then a game, a film and a 3D scene. */
+const FEATURED = ["launch-film", "tiny-farm", "aegon-film", "spatial-parallax"];
 
 export function StorePage() {
   const { items, results, shelf, q } = useStore();

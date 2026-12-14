@@ -39,7 +39,8 @@ const magick = (() => {
 const jobs = [
   ...Object.entries(prompts.items).map(([slug, j]) => ({ slug, ...j, group: "capsules", files: [[`${slug}.webp`, ...prompts.capsule.size], [`${slug}@2x.webp`, ...prompts.capsule.size2x]], frame: prompts.capsule.composition, api: "1536x1024" })),
   ...Object.entries(prompts.heroes).map(([slug, j]) => ({ slug, ...j, group: "heroes", files: [[`${slug}-hero.webp`, ...prompts.hero.size]], frame: prompts.hero.composition, api: "1536x1024" })),
-].filter((j) => only.size === 0 || only.has(j.slug) || only.has(`${j.slug}-hero`));
+].filter((j) => !j.fixed) // `fixed`: art that is not generated (the owner's own thumbnail), never made or overwritten here
+  .filter((j) => only.size === 0 || only.has(j.slug) || only.has(`${j.slug}-hero`));
 
 const save = () => writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
 

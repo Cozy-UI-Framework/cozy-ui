@@ -9,9 +9,9 @@
 // third-party projects: every item is something that is in this repository.
 import { SAMPLES, type CodeSample } from "./howto";
 import { TINT_DEFAULT_SENTENCE } from "../../../packages/goozz-ui-icons/src/roles";
-import { LAUNCH_VIDEO, PAPER_VIDEO } from "./videos";
+import { AEGON_VIDEO, LAUNCH_VIDEO, PAPER_VIDEO, YOUTUBE_FILMS } from "./videos";
 
-export { LAUNCH_VIDEO, PAPER_VIDEO };
+export { AEGON_VIDEO, LAUNCH_VIDEO, PAPER_VIDEO, YOUTUBE_FILMS };
 export type { CodeSample };
 
 /** The store's shelves hold only finished games and apps; the library pieces (Game Kit, Spatial, looks, fonts, icons, sound, agent tools) live in the docs' library showcase. */
@@ -61,6 +61,8 @@ export type PlayItem = {
   /** A repo path (file or folder) of the source. */
   source: string;
   external?: { href: string; label: string };
+  /** Replaces "Free and open source (MIT)." on the item page, for an item whose own licence is not stated here (a video published elsewhere). */
+  terms?: string;
   /** The Get panel. */
   get: { install?: string; samples: CodeSample[]; note?: string };
   /** Components a demo or block is built from; tests check each one appears in its source. */
@@ -222,6 +224,15 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       tags: ["film", "Paper", "pencil"], inside: ["40 seconds, rendered at 2x", "Three ways components appear", "Switching material and palette"],
       play: { to: "/paper-film", label: "Watch", store: true }, docs: { to: "/docs/materials", label: "About Paper" }, source: "video/src/paper",
       get: { samples: [SAMPLES.look], note: "The painter in this film is the one the Paper material ships." },
+    },
+    {
+      id: "aegon-film", category: "films", title: AEGON_VIDEO.title, tagline: "A short animated story", art: { icon: "Play", tone: "danger" },
+      pitch: "A short animated story made with Goozz UI, published by Solo Engineer. Loads from YouTube only when you press play.",
+      description: AEGON_VIDEO.summary,
+      tags: ["film", "animation", "Solo Engineer"], inside: ["Made with Goozz UI components", "Published on YouTube by Solo Engineer", "Poster is the video's own thumbnail"],
+      play: { to: "/aegon-film", label: "Watch", store: true }, source: "src/play/data/videos.ts", external: { href: AEGON_VIDEO.url, label: "Watch on YouTube" },
+      terms: "The video is published by Solo Engineer on YouTube; its licence is not stated here.",
+      get: { samples: [], note: "A film, not a package. It is a video published by Solo Engineer; nothing is requested from YouTube until you press play." },
     },
     {
       id: "village-scene", category: "art", title: "Village scene", tagline: "An illustrated village", art: { icon: "Palette", tone: "success", kit: "village-scene" },

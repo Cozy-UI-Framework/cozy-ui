@@ -304,11 +304,13 @@ test("the store: every item is in catalog.json, catalog.md, its own page and twi
     assert.ok(sitemap.includes(`https://www.goozz.io/play/${i.id}/`), `${i.id} in sitemap.xml`);
     for (const s of i.get.samples) assert.ok(read(`dist/play/${i.id}.md`).includes(s.code.trim().split("\n")[0]), `${i.id}: ${s.title} is in its twin`);
   }
-  for (const id of ["launch-film", "paper-film"]) {
+  for (const id of ["launch-film", "paper-film", "aegon-film"]) {
     const html = read(`dist/play/${id}/index.html`);
     const video = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((d) => d["@type"] === "VideoObject");
     assert.ok(video, `${id} has a VideoObject`);
-    assert.match(video.duration, /^PT\d+S$/);
+    // the Aegon film's length and upload date are unknown, so its VideoObject has neither (nothing is invented)
+    if (id === "aegon-film") assert.ok(!("duration" in video) && !("uploadDate" in video), "no invented duration or date");
+    else assert.match(video.duration, /^PT\d+S$/);
     assert.ok(video.name && video.description && video.thumbnailUrl, id);
   }
 });

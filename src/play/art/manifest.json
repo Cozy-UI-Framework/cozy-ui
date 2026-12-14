@@ -55,6 +55,11 @@
       "file": "paper-film.webp",
       "file2x": "paper-film@2x.webp",
       "alt": "A coloured-pencil film strip on cream paper."
+    },
+    "aegon-film": {
+      "file": "aegon-film.webp",
+      "file2x": "aegon-film@2x.webp",
+      "alt": "A coloured-pencil card titled The Targaryen Conquest with a red-winged dragon, on cream paper."
     }
   },
   "heroes": {
@@ -69,6 +74,10 @@
     "spatial-parallax": {
       "file": "spatial-parallax-hero.webp",
       "alt": "A floating village with glass panels and dials."
+    },
+    "aegon-film": {
+      "file": "aegon-film-hero.webp",
+      "alt": "Plain cream paper, the backdrop of a coloured-pencil film poster."
     }
   }
 }

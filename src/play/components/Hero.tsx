@@ -6,14 +6,14 @@ import { SHELVES, type PlayItem } from "../data/inventory";
 import { heroArt } from "../art";
 import { PlayLink } from "../router";
 import { Cover } from "./Cover";
-import { LaunchVideo } from "./LaunchVideo";
+import { LaunchVideo, isYouTubeFilm } from "./LaunchVideo";
 import { PlayButton } from "./PlayButton";
 import { ChevronLeft, ChevronRight, Pause, Play } from "./icons";
 
 const ROTATE_MS = 7000;
 
 /**
- * The featured carousel. The launch film is the first slide (a click-to-load poster, YouTube is not contacted before the press),
+ * The featured carousel. The launch film is the first slide (the Aegon film is a film slide too) (a click-to-load poster, YouTube is not contacted before the press),
  * then a few other items. It rotates by itself only when the visitor has not asked for reduced motion, and stops while the pointer
  * or focus is inside, while a film plays, or after the visitor presses Pause. Previous and Next name the slide they go to.
  * Every slide is in the HTML (hidden ones are `hidden`), so a reader without JavaScript or an agent sees all of them.
@@ -54,7 +54,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
         {slides.map((item, i) => {
           const shelf = SHELVES.find((s) => s.id === item.category)!;
           const art = heroArt(item.id);
-          const video = item.id === "launch-film";
+          const video = isYouTubeFilm(item.id);
           return (
             <div key={item.id} className="pl-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${item.title}`} hidden={i !== index} data-tone={item.art.tone}>
               <div className="pl-slide__bg" aria-hidden>
@@ -71,7 +71,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
                 </div>
               </Card>
               <div className="pl-slide__media">
-                {video ? <LaunchVideoSlot onPlay={() => setPlaying(true)} /> : <Cover item={item} variant="capsule" eager={i === 0} />}
+                {video ? <LaunchVideoSlot id={item.id as "launch-film"} onPlay={() => setPlaying(true)} /> : <Cover item={item} variant="capsule" eager={i === 0} />}
               </div>
             </div>
           );
@@ -100,6 +100,6 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
 }
 
 /** The film poster inside the hero; its press also stops the carousel for good. */
-function LaunchVideoSlot({ onPlay }: { onPlay: () => void }) {
-  return <div onClickCapture={onPlay}><LaunchVideo /></div>;
+function LaunchVideoSlot({ id, onPlay }: { id: "launch-film" | "aegon-film"; onPlay: () => void }) {
+  return <div onClickCapture={onPlay}><LaunchVideo id={id} /></div>;
 }
