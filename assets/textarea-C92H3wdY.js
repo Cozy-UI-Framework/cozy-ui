@@ -1,1 +1,0 @@
-import{Ht as e,Nt as t,Pt as n}from"./index-DpteW8sx.js";e();var r=n();function i({className:e,...n}){return(0,r.jsx)(`textarea`,{"data-slot":`textarea`,className:t(`gz-input`,e),...n})}export{i as t};
