@@ -62,6 +62,9 @@ More in [references/materials-and-palettes.md](references/materials-and-palettes
   `SpatialPanel`, `SpatialA11yMirror`) with the optional peers `three`, `@react-three/fiber` and `@react-three/xr`.
 - Sound: wrap the app in `GoozzSoundProvider`; controls inside it play their cues, outside it they are silent.
 - Toast: mount `<Toaster />` once. Tooltip: wrap the root in `<TooltipProvider>`.
+- Icons (preview, `@goozz-ui/icons`, not on npm yet): lucide-react names and props on Lucide's grid.
+  Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
+  Tint colours: the `colors` prop, then `--gz-icon-primary|secondary|accent|soft` on an ancestor, then the icon's own.
 
 ## Verify
 
