@@ -107,8 +107,10 @@ test("the boards come in on the rule's timing, and the layer plays it: the toast
   assert.equal(resolveSpatialLayerMotion("toast").enter.durationMs, tokens.motion.slow);
   // sonner closes a toast its own way; the kit styles no exit for it, and the layer plays the kit's fade-out.
   assert.equal(resolveSpatialLayerMotion("toast").exit.fill, "forwards");
-  // The only animation the component names itself is the loading glyph's, as the 2D SpinnerGlyph spins it.
-  assert.match(glyphs2D, /animation: "gz-spin 0\.9s linear infinite"/, "the 2D glyph spins itself");
+  // The only animation the component names itself is the loading glyph's, as the 2D SpinnerGlyph spins it: by the
+  // class gz-icon-spin, which reduced motion holds still.
+  assert.match(glyphs2D, /"gz-icon-spin"/, "the 2D glyph spins by its class");
+  plastic.declares(".gz-icon-spin", "animation: gz-spin 0.9s linear infinite");
   assert.equal(kitPlays("gz-spin 0.9s linear infinite").durationMs, 900);
   assert.deepEqual(code(spatial).match(/gz-[a-z-]+/g), ["gz-spin"], "gz-spin 0.9s linear infinite is the one shorthand the toaster names; the entrance is the layer's");
   assert.ok(code(spatial).includes('useSpatialLoop(kitAnimation("gz-spin 0.9s linear infinite"), undefined, item.variant === "loading")'), "only the loading glyph turns");

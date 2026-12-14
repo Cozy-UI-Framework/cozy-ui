@@ -54,14 +54,14 @@
     "prepare": "husky",
     "release": "node scripts/release.mjs",
     "ship": "node scripts/ship.mjs",
-    "build:package": "node scripts/build-tokens.mjs && pnpm spatial:check && vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/pack-assets.mjs",
+    "build:package": "pnpm build:icons && node scripts/build-tokens.mjs && pnpm spatial:check && vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/pack-assets.mjs",
     "deploy:check": "node scripts/deploy-docs.mjs check",
     "paper:pixels": "node scripts/check-paper-pixels.mjs",
     "paper:coverage": "node scripts/check-paper-coverage.mjs",
     "fonts:pack": "node scripts/pack-fonts.mjs",
     "ph:gallery": "node scripts/ph-gallery/run.mjs",
     "build:icons": "node --import ./tests/resolve-ts.mjs packages/goozz-ui-icons/scripts/build.mjs",
-    "icons:generate": "node --import ./tests/resolve-ts.mjs packages/goozz-ui-icons/scripts/generate.mjs",
+    "icons:generate": "node --import ./tests/resolve-ts.mjs packages/goozz-ui-icons/scripts/generate.mjs && node --import ./tests/resolve-ts.mjs scripts/build-spatial-glyphs.mjs",
     "icons:sheet": "node packages/goozz-ui-icons/scripts/contact-sheet.mjs"
   },
   "dependencies": {

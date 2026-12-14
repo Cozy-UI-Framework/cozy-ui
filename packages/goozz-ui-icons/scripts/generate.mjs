@@ -47,6 +47,8 @@ const dataFile = () => {
     (icon) => `  ${q(icon.name)}: {
     name: ${q(icon.name)},
     aliases: [${icon.aliases.map(q).join(", ")}],
+    tags: [${icon.tags.map(q).join(", ")}],
+    category: ${q(icon.category)},
     style: ${q(icon.style)},
     line: [${icon.line.map((l) => (typeof l === "string" ? `{ d: ${q(l)} }` : `{ d: ${q(l.d)}, minSize: ${l.minSize} }`)).join(", ")}],
     tint: [${icon.tint.map((t) => `{ role: ${q(t.role)}, natural: ${q(t.natural)}, d: ${q(t.d)}${t.minSize ? `, minSize: ${t.minSize}` : ""} }`).join(", ")}],
@@ -59,6 +61,10 @@ import type { TintRole } from "../roles";
 export type IconData = {
   readonly name: string;
   readonly aliases: readonly string[];
+  /** Words to find the icon by (the gallery's search). */
+  readonly tags: readonly string[];
+  /** Its group in the gallery: actions, arrows, status, files, people, commerce, media, world or goozz. */
+  readonly category: string;
   readonly style: "plain" | "cozy";
   /** Centreline paths on the 24 grid: stroke them, never fill them. One with a minSize is drawn only at that many px or more. */
   readonly line: readonly { readonly d: string; readonly minSize?: number }[];

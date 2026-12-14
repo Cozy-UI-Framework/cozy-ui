@@ -4,7 +4,8 @@
   "title": "Select",
   "description": "Raised select with a floating board of options.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

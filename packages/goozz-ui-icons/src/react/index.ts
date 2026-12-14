@@ -156,6 +156,7 @@ export { InventoryBag, InventoryBagIcon } from "./icons/inventory-bag";
 export { Mushroom, MushroomIcon } from "./icons/mushroom";
 export { QuestScroll, QuestScrollIcon } from "./icons/quest-scroll";
 export { Rice, RiceIcon } from "./icons/rice";
+export { RiceBowl, RiceBowlIcon } from "./icons/rice-bowl";
 export { Seed, SeedIcon } from "./icons/seed";
 export { SkillNode, SkillNodeIcon } from "./icons/skill-node";
 export { Teacup, TeacupIcon } from "./icons/teacup";

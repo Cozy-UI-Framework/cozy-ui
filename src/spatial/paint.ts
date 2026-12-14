@@ -7,6 +7,7 @@ import { PROGRESS } from "./progress-state";
 import { pathRoundedRect, traceDisc, traceRoundedRect } from "./geometry";
 import { parseLinearGradient, type GradientStop } from "./units";
 import { parseInsetShadows, paintInsetShadows, premultipliedStops, type BoxShadow } from "./shadows";
+import { GLYPH_TABLE } from "./glyph-table";
 
 /** Rounded rectangle path with circular corners. */
 export function drawRoundedRect(
@@ -359,73 +360,28 @@ export function paintProgressEdge(ctx: CanvasRenderingContext2D, box: { x: numbe
 /** The kit's glyphs (components/ui/glyphs.tsx): a 24-unit box and a round stroke, no fill. */
 export const GLYPH = { box: 24, stroke: 3.2 } as const;
 
-/** One shape of a glyph, as the 2D <svg> holds it: a path in its own `d`, a circle, or a rectangle with round corners. */
-export type GlyphShape = { path: string; width?: number } | { circle: readonly [number, number, number]; width?: number } | { rect: readonly [number, number, number, number]; radius?: number; width?: number };
+/**
+ * One shape of a glyph: a path in its own `d` (a Goozz Icons line path), stroked `width` units where it says so. A
+ * path with a `minSize` is a detail, painted only when the glyph is that many design px across or more, as the
+ * icon leaves it out below that size. Circles and rounded rectangles are kept for glyphs of your own.
+ */
+export type GlyphShape =
+  | { path: string; width?: number; minSize?: number }
+  | { circle: readonly [number, number, number]; width?: number }
+  | { rect: readonly [number, number, number, number]; radius?: number; width?: number };
 
 export type Glyph = {
-  /** The stroke's width in the 24-unit box: the <svg>'s own, where it says another than the kit's 3.2. */
+  /** The stroke's width in the 24-unit box: the stroke its 2D glyph is drawn with (glyphs.tsx). */
   width: number;
-  /** Its shapes in the order the 2D <svg> draws them; one that carries a `width` of its own is stroked that wide. */
+  /** Its shapes in the order the 2D icon draws them; one that carries a `width` of its own is stroked that wide. */
   shapes: readonly GlyphShape[];
 };
 
 /**
- * Every glyph of the kit, in the order components/ui/glyphs.tsx defines them, each as that <svg> draws it: its
- * `d` strings exactly as written (the canvas reads them itself, through Path2D), its circles and its rounded
- * rectangles. tests/spatial-glyph.test.mjs holds them against that file.
+ * Every glyph of the kit, by the name its component wears less "Glyph" (CloseGlyph is "close", ArrowUpGlyph is
+ * "arrow-up"): the line paths of its Goozz Icon, generated into glyph-table.ts from the icons' data, at the stroke
+ * glyphs.tsx draws it with. tests/spatial-glyph.test.mjs holds the table to the package and to glyphs.tsx.
  */
-const GLYPH_TABLE = {
-  /** CloseGlyph */
-  close: { width: 3.2, shapes: [{ path: "M6.5 6.8 17.3 17.4M17.4 6.6 6.6 17.2" }] },
-  /** CheckGlyph */
-  check: { width: 3.2, shapes: [{ path: "M5 12.6 10 17.2 19.2 7" }] },
-  /** PlusGlyph */
-  plus: { width: 3.2, shapes: [{ path: "M12 5.5v13M5.5 12h13" }] },
-  /** ChevronGlyph, pointing right */
-  chevron: { width: 3.2, shapes: [{ path: "M9 5.5 15.5 12 9 18.5" }] },
-  /** SearchGlyph */
-  search: { width: 3.2, shapes: [{ circle: [10.5, 10.5, 5.5] }, { path: "m15 15 4.5 4.5" }] },
-  /** RainGlyph: the kit's warning (cloud with rain) */
-  rain: {
-    width: 2.6,
-    shapes: [
-      { path: "M7 14.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 7 14.5Z" },
-      { path: "M9 18v1.5M13 18v1.5M17 18v1.5" },
-    ],
-  },
-  /** RiceGlyph: a ripe rice ear, success and rewards */
-  rice: {
-    width: 2.4,
-    shapes: [
-      { path: "M6 20c3-3 4.5-7 4.5-12" },
-      { path: "M10.5 8c1.8-.3 3-1.6 3.2-3.5-1.8.2-3 1.4-3.2 3.5ZM10 11.5c1.9 0 3.4-1 4-2.8-1.9 0-3.4 1-4 2.8ZM9 15c1.9.2 3.5-.6 4.3-2.3-1.9-.2-3.5.6-4.3 2.3Z" },
-    ],
-  },
-  /** InfoGlyph */
-  info: { width: 3.2, shapes: [{ circle: [12, 12, 8.5], width: 2.6 }, { path: "M12 11v5.5M12 7.6v.1" }] },
-  /** SpinnerGlyph: three quarters of a ring, turned by gz-spin */
-  spinner: { width: 3.2, shapes: [{ path: "M12 4a8 8 0 1 1-8 8" }] },
-  /** ArrowUpGlyph */
-  "arrow-up": { width: 3.2, shapes: [{ path: "M12 19V5.5M6 11l6-6 6 6" }] },
-  /** DotsGlyph */
-  dots: { width: 4, shapes: [{ path: "M6 12h.01M12 12h.01M18 12h.01" }] },
-  /** OpenGlyph: an arrow up-right */
-  open: { width: 3.2, shapes: [{ path: "M8 16 16.5 7.5M9.5 7h7.5v7.5" }] },
-  /** RefreshGlyph */
-  refresh: { width: 2.8, shapes: [{ path: "M19 12a7 7 0 1 1-2.1-5M19 4.5V9h-4.5" }] },
-  /** ChevronsGlyph: two to the right */
-  chevrons: { width: 3.2, shapes: [{ path: "M6.5 6 12.5 12l-6 6M12.5 6l6 6-6 6" }] },
-  /** FilterGlyph */
-  filter: { width: 2.6, shapes: [{ path: "M4.5 5.5h15l-5.8 7v5.3l-3.4 1.7v-7z" }] },
-  /** ColumnsGlyph */
-  columns: { width: 2.6, shapes: [{ rect: [4, 5, 16, 14], radius: 2.5 }, { path: "M9.5 5v14M14.5 5v14" }] },
-  /** DropGlyph */
-  drop: { width: 2.6, shapes: [{ path: "M12 4.5c3.2 4 5 6.8 5 9.2a5 5 0 0 1-10 0c0-2.4 1.8-5.2 5-9.2Z" }] },
-  /** TrashGlyph */
-  trash: { width: 2.6, shapes: [{ path: "M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" }] },
-} as const;
-
-/** Every glyph of the kit, by the name its component wears less "Glyph" (CloseGlyph is "close", ArrowUpGlyph is "arrow-up"). */
 export const GLYPHS: { readonly [Name in keyof typeof GLYPH_TABLE]: Glyph } = GLYPH_TABLE;
 
 export type SpatialGlyphName = keyof typeof GLYPHS;
@@ -448,6 +404,8 @@ export function paintGlyph(ctx: CanvasRenderingContext2D, k: number, glyph: Spat
   ctx.lineJoin = "round";
   ctx.strokeStyle = colour;
   for (const shape of shapes) {
+    // A detail is left out below its size, as the 2D icon leaves it out.
+    if ("minSize" in shape && shape.minSize && size < shape.minSize) continue;
     // A stroke as wide as the <svg> makes it, in its units.
     ctx.lineWidth = shape.width ?? width;
     if ("path" in shape) ctx.stroke(new Path2D(shape.path));

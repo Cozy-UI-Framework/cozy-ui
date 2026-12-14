@@ -11,8 +11,11 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const list = (path) => readdirSync(new URL(path, import.meta.url)).sort();
 
 const COMPONENTS = "../src/spatial/components/";
-/** Where a component may import from: React, three, fiber, the 2D kit's types, a foundation module, a sibling component. */
-const COMPONENT_IMPORTS = /^(react|three|@react-three\/fiber|@\/components\/ui\/[\w/-]+|\.\.\/[a-z-]+|\.\/spatial-[a-z0-9-]+)$/;
+/**
+ * Where a component may import from: React, three, fiber, Goozz Icons (the kit's glyphs, drawn as the 2D ones are),
+ * the 2D kit's types, a foundation module, a sibling component.
+ */
+const COMPONENT_IMPORTS = /^(react|three|@react-three\/fiber|@goozz-ui\/icons|@\/components\/ui\/[\w/-]+|\.\.\/[a-z-]+|\.\/spatial-[a-z0-9-]+)$/;
 
 test("a component assembles surfaces, text and parts and decides no look of its own", () => {
   const files = list(COMPONENTS).filter((file) => file.endsWith(".tsx"));

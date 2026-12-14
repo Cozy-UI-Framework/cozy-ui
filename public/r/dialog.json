@@ -4,7 +4,8 @@
   "title": "Dialog",
   "description": "Framed board that bounces in.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

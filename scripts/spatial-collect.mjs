@@ -84,6 +84,13 @@ for (let i = 1; i < docs.length; i++) {
 
 // ---- the registry
 
+/** The npm packages a component needs: what its entry names, and Goozz Icons where the component imports it. */
+const npmDependencies = (doc) => {
+  const deps = [...(doc.dependencies ?? [])];
+  if (/from "@goozz-ui\/icons"/.test(read(`src/spatial/components/${doc.file}.tsx`)) && !deps.includes("@goozz-ui/icons")) deps.push("@goozz-ui/icons");
+  return deps.length ? deps : doc.dependencies;
+};
+
 /** What a component imports from the kit: a sibling Spatial component, or a 2D module for its types or helpers. */
 const kitDependencies = (name) => {
   const source = read(`src/spatial/components/${name}.tsx`);
@@ -111,7 +118,7 @@ for (const doc of docs) {
     type: "registry:ui",
     title: doc.title,
     description: doc.short,
-    dependencies: doc.dependencies,
+    dependencies: npmDependencies(doc),
     registryDependencies: [`${REGISTRY}/spatial-core`, ...kitDependencies(doc.file).map((name) => `${REGISTRY}/${name}`)],
     files: [{ path: `src/spatial/components/${doc.file}.tsx`, type: "registry:file", target: `spatial/components/${doc.file}.tsx` }],
   });

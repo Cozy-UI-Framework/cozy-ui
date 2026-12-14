@@ -4,7 +4,8 @@
   "title": "Dropdown Menu",
   "description": "Floating action menu.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Lock } from "@goozz-ui/icons";
 
 /* Shared pieces for the game components: item and rarity types, the item slot
    tile, rarity badges and stat bars. Everything is data in, events out, so a
@@ -126,7 +127,7 @@ const ItemSlot = React.forwardRef<HTMLButtonElement, ItemSlotProps>(function Ite
       {...props}
     >
       {isLocked ? (
-        <svg className="gz-slot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+        <Lock className="gz-slot__lock" size="38%" strokeWidth={2.6} tint={false} />
       ) : item ? (
         <>
           <span className="gz-slot__icon"><GameIcon icon={item.icon} alt="" /></span>

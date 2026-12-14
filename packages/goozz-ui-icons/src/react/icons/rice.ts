@@ -2,16 +2,21 @@
 import { createIcon } from "../create-icon";
 
 /**
- * Rice (`rice`): a line icon with a soft tint under it. Tags: bowl, food, meal, eat, energy.
+ * Rice (`rice`): a line icon with a soft tint under it. Tags: harvest, success, grain, crop, paddy, reward, farm.
  */
 const Rice = createIcon("rice", [
-  "M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z",
-  "M6 12.5a6 6 0 0 1 12 0",
-  ["M10 9.5h.01", 20],
-  ["M13.5 8.8h.01", 20],
+  "M6 21c4-4 6.4-9.2 6.6-16",
+  "M12.6 7c.3-2.2 1.6-3.6 3.6-4 0 2.1-1.3 3.6-3.6 4Z",
+  "M12 11c.9-2 2.5-3 4.6-2.8-.7 2-2.4 3-4.6 2.8Z",
+  "M10.6 15c1.2-1.8 3-2.5 5-2-.9 1.9-2.8 2.6-5 2Z",
+  "M12.2 9.2C10.3 8.2 9.5 6.6 9.8 4.5c1.8.9 2.7 2.6 2.4 4.7Z",
+  "M11.2 13.2c-2-.7-3.1-2.2-3.1-4.3 2 .6 3.1 2.2 3.1 4.3Z",
 ], [
-  ["primary", "#F6C9A8", "M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z"],
-  ["secondary", "#F4D98B", "M6 12.5a6 6 0 0 1 12 0Z"],
+  ["secondary", "#F4D98B", "M12.6 7c.3-2.2 1.6-3.6 3.6-4 0 2.1-1.3 3.6-3.6 4Z"],
+  ["secondary", "#F4D98B", "M12 11c.9-2 2.5-3 4.6-2.8-.7 2-2.4 3-4.6 2.8Z"],
+  ["secondary", "#F4D98B", "M10.6 15c1.2-1.8 3-2.5 5-2-.9 1.9-2.8 2.6-5 2Z"],
+  ["secondary", "#F4D98B", "M12.2 9.2C10.3 8.2 9.5 6.6 9.8 4.5c1.8.9 2.7 2.6 2.4 4.7Z"],
+  ["secondary", "#F4D98B", "M11.2 13.2c-2-.7-3.1-2.2-3.1-4.3 2 .6 3.1 2.2 3.1 4.3Z"],
 ]);
 
 export default Rice;

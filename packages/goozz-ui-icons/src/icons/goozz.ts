@@ -14,9 +14,20 @@ const lid = "M3.5 10.5V9.5a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v1";
 /** A treasure chest with a domed lid and a lock plate (the plate from 20 px up). */
 export const chest: IconSource = c("chest", "treasure loot reward box game", [roundRect(3.5, 10.5, 17, 9.5, 2), lid, "M3.5 13.5h17", detail(roundRect(10.5, 12, 3, 3.5, 0.8))], [honey(roundRect(3.5, 10.5, 17, 9.5, 2)), clay(`${lid}Z`)], drafted);
 
+const stalk = "M6 21c4-4 6.4-9.2 6.6-16";
+const grains = [
+  "M12.6 7c.3-2.2 1.6-3.6 3.6-4 0 2.1-1.3 3.6-3.6 4Z",
+  "M12 11c.9-2 2.5-3 4.6-2.8-.7 2-2.4 3-4.6 2.8Z",
+  "M10.6 15c1.2-1.8 3-2.5 5-2-.9 1.9-2.8 2.6-5 2Z",
+  "M12.2 9.2C10.3 8.2 9.5 6.6 9.8 4.5c1.8.9 2.7 2.6 2.4 4.7Z",
+  "M11.2 13.2c-2-.7-3.1-2.2-3.1-4.3 2 .6 3.1 2.2 3.1 4.3Z",
+];
+/** A ripe rice ear bending on its stalk: harvest, success and rewards (the kit's RiceGlyph). */
+export const rice = c("rice", "harvest success grain crop paddy reward farm", [stalk, ...grains], grains.map((g) => honey(g)));
+
 const bowl = "M3.5 12.5h17a8.5 8.5 0 0 1-17 0Z";
 /** A bowl of rice with a soft mound. */
-export const rice = c("rice", "bowl food meal eat energy", [bowl, "M6 12.5a6 6 0 0 1 12 0", detail("M10 9.5h.01"), detail("M13.5 8.8h.01")], [peach(bowl), honey("M6 12.5a6 6 0 0 1 12 0Z")]);
+export const riceBowl = c("rice-bowl", "bowl food meal eat energy", [bowl, "M6 12.5a6 6 0 0 1 12 0", detail("M10 9.5h.01"), detail("M13.5 8.8h.01")], [peach(bowl), honey("M6 12.5a6 6 0 0 1 12 0Z")]);
 const seedShape = "M12 20c-3.3 0-5.5-2.8-5.5-6.3S9 7 12 5c3 2 5.5 5.2 5.5 8.7S15.3 20 12 20Z";
 export const seed = c("seed", "plant grow start sprout garden", [seedShape, "M12 9.5V16", "M12 5c0-1 .7-1.8 1.8-2"], [clay(seedShape)]);
 const heartLeft = "M12 19.5s-7.5-4.4-7.5-9.8A4.2 4.2 0 0 1 12 7.2Z";

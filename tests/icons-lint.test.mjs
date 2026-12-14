@@ -105,3 +105,13 @@ test("the generated React and data modules are up to date with the sources", () 
     assert.deepEqual(data.tint, icon.tint.map(({ role, natural, d, minSize }) => (minSize ? { role, natural, d, minSize } : { role, natural, d })));
   }
 });
+
+test("the icon count written in the README, the docs nav, llms.txt and the skill is the set's", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+  for (const file of ["../packages/goozz-ui-icons/README.md", "../src/docs/content.ts", "../scripts/prerender.mjs", "../skills/goozz-ui/SKILL.md"]) {
+    const counts = [...read(file).matchAll(/(\d+) (?:original line )?icons/g)].map((m) => Number(m[1]));
+    assert.ok(counts.length, `${file} says how many icons`);
+    for (const n of counts) assert.equal(n, ICONS.length, `${file} says ${n} icons`);
+  }
+});

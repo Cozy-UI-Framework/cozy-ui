@@ -1,8 +1,8 @@
 # Goozz Icons: inventory and checks (phase 0)
 
 Read from `main` at `77511594` on 2026-12-14. Every icon Goozz UI draws today, where, and what shape; then the checks
-against lucide-react and shadcn/ui, with source and date. Phase 2 moves these onto `@goozz-ui/icons`; nothing here is
-migrated yet.
+against lucide-react and shadcn/ui, with source and date. Phase 2 moved them onto `@goozz-ui/icons`: see section 5 for what moved
+and what stays art.
 
 Lucide names below are the target names checked against `lucide@1.91.0` (an alias in brackets where Lucide renamed
 the icon). "Extra" means Lucide has no such icon and Goozz draws its own.
@@ -134,3 +134,22 @@ Source: the published registry `https://ui.shadcn.com/r/styles/new-york-v4/<item
   Icons set `gz-icon gz-icon-<name>` only). The plan's memory was right.
 - shadcn components import `XIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronUpIcon` and `SearchIcon` from lucide-react,
   hence the `<Name>Icon` exports.
+
+## 5. Phase 2: what moved (2026-12-14)
+
+- **The 18 glyphs** (`glyphs.tsx`) are deprecated aliases of their icons (the targets of section 1; `RiceGlyph` is the
+  `rice` ear), each at the stroke the kit drew it with. Functional glyphs are plain (`tint={false}`): close, check,
+  plus, chevron, chevrons, search, arrow up, open, dots, refresh, filter, columns, trash and the spinner, because a
+  tint inside a control (a checkbox tick, a select chevron, a table action) competes with the control's own face.
+  The story glyphs of toasts and alerts keep the tint: rain, rice, info and drop. `SpinnerGlyph` turns by the class
+  `gz-icon-spin`, which `prefers-reduced-motion` holds still.
+- **Goozz Spatial** paints the same paths: `src/spatial/glyph-table.ts` is generated from the package's data by
+  `scripts/build-spatial-glyphs.mjs` (`pnpm icons:generate`), and `paintGlyph` leaves out details below their minSize.
+- **Inline icons swapped:** skill-tree zoom keys (plus, minus, scan; and its Spatial twin), lock badge and default
+  star; shop clock and owned tick; the padlocks of crafting, plot-grid and game-core; perk-picker tick; game-map
+  search and locate; game-menu and quest-log back chevrons; order-board remove; purchase-dialog minus and plus;
+  currency-bar plus.
+- **Left as art, on purpose:** the colour art icons (economy coin and gem, daily-reward flame, plot-grid seed, drops
+  and spark), reward-reveal's star and level-up arrow, the map's player arrow and flag, quest-log's filled pin and
+  dialogue-box's bouncing "more" triangle: filled, coloured game markers that are part of their component's look, not
+  line icons. Redrawing them to the line standard is a founder call.

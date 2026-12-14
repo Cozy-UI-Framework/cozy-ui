@@ -19,6 +19,8 @@ const external = [
   /^@tanstack\/react-table/,
   /^three($|\/)/,
   /^@react-three\//,
+  // Goozz Icons is a dependency of @goozz-ui/ui, not bundled into it.
+  /^@goozz-ui\/icons($|\/)/,
 ];
 
 export default defineConfig({

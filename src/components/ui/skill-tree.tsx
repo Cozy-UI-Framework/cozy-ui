@@ -2,6 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { GameIcon } from "@/components/ui/game-core";
+import { Lock, Minus, Plus, Scan, Star } from "@goozz-ui/icons";
 
 /* Skill tree: a talent tree on a grid. Nodes are learned with points the game hands out,
    lines show prerequisites. Data in, events out: the game owns ranks and points, or lets the
@@ -262,19 +263,16 @@ const sizeFactor = (k?: SkillNodeKind) => (k === "keystone" ? 0.86 : k === "nota
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const clampAxis = (p: number, content: number, view: number) => (content <= view ? (view - content) / 2 : clamp(p, view - content - EDGE_PAD, EDGE_PAD));
 
-function Glyph({ d, size = 18 }: { d: string; size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
-    </svg>
-  );
+/** The zoom keys' glyphs (Goozz Icons, plain at the keys' stroke 3); Goozz Spatial draws the same (SKILL_TREE_ZOOM_GLYPHS). */
+const ZOOM_ICONS = { in: Plus, out: Minus, fit: Scan } as const;
+function ZoomGlyph({ k, size = 18 }: { k: keyof typeof ZOOM_ICONS; size?: number }) {
+  const Icon = ZOOM_ICONS[k];
+  return <Icon size={size} strokeWidth={3} tint={false} />;
 }
-const LockIcon = () => (
-  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2.5 0h5V8a2.5 2.5 0 0 0-5 0v2Z" /></svg>
-);
-const StarIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden fill="currentColor" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" /></svg>
-);
+/** The locked node's badge: a padlock, plain at 12 px (its keyhole is a detail, left out at that size). */
+const LockIcon = () => <Lock size={12} strokeWidth={3} tint={false} />;
+/** A node with no icon of its own: the cozy star, sized by its tile. */
+const StarIcon = () => <Star size="100%" strokeWidth={2.2} />;
 
 function useControlled<V>(value: V | undefined, defaultValue: V): [V, (v: V) => void, boolean] {
   const [inner, setInner] = React.useState(defaultValue);
@@ -799,9 +797,9 @@ function SkillTree<T = unknown>({
           </div>
           {pannable && !empty && (
             <div className="gz-skill__zoom" role="group" aria-label="Zoom">
-              <button type="button" aria-label={L.zoomIn} disabled={z >= MAX_ZOOM} onClick={() => setZoomAt(1.25)}><Glyph d="M12 5v14M5 12h14" /></button>
-              <button type="button" aria-label={L.zoomOut} disabled={z <= MIN_ZOOM} onClick={() => setZoomAt(0.8)}><Glyph d="M5 12h14" /></button>
-              <button type="button" aria-label={L.fit} disabled={zoom === 1 && pan.x === 0 && pan.y === 0} onClick={fit}><Glyph d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" size={16} /></button>
+              <button type="button" aria-label={L.zoomIn} disabled={z >= MAX_ZOOM} onClick={() => setZoomAt(1.25)}><ZoomGlyph k="in" /></button>
+              <button type="button" aria-label={L.zoomOut} disabled={z <= MIN_ZOOM} onClick={() => setZoomAt(0.8)}><ZoomGlyph k="out" /></button>
+              <button type="button" aria-label={L.fit} disabled={zoom === 1 && pan.x === 0 && pan.y === 0} onClick={fit}><ZoomGlyph k="fit" size={16} /></button>
             </div>
           )}
           {sheetOpen && selNode && (

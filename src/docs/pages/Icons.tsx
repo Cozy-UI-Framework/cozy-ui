@@ -1,15 +1,24 @@
-import { Fragment, type CSSProperties } from "react";
-import * as Icons from "../../../packages/goozz-ui-icons/src/react";
+import { Fragment, useMemo, useState, type CSSProperties } from "react";
+import * as Icons from "@goozz-ui/icons";
+import { ICON_DATA, type IconData } from "../../../packages/goozz-ui-icons/src/data";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CodeBlock } from "../site/CodeBlock";
 
 const { TINT_DEFAULT_SENTENCE } = Icons;
 
-/** The twelve sample icons of the preview, in gallery order. */
-const SAMPLES: [string, Icons.GoozzIcon][] = [
-  ["x", Icons.X], ["check", Icons.Check], ["chevron-down", Icons.ChevronDown], ["search", Icons.Search],
-  ["house", Icons.House], ["heart", Icons.Heart], ["bell", Icons.Bell], ["mail", Icons.Mail],
-  ["sun", Icons.Sun], ["cloud", Icons.Cloud], ["coin", Icons.Coin], ["chest", Icons.Chest],
-];
+/** "chevron-down" → "ChevronDown": the export name, as Lucide names its components. */
+const pascal = (name: string) => name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("");
+const ALL = Object.values(ICON_DATA as Record<string, IconData>);
+const component = (name: string) => (Icons as unknown as Record<string, Icons.GoozzIcon>)[pascal(name)];
+/** The groups in gallery order: the order the data lists them in. */
+const GROUPS = [...new Set(ALL.map((icon) => icon.category))];
+const GROUP_TITLES: Record<string, string> = {
+  actions: "Actions", arrows: "Arrows", status: "Status", files: "Files and layout", people: "People and comms",
+  commerce: "Commerce and data", media: "Media and devices", world: "World", goozz: "Goozz extras (games)",
+};
 
 const roles: [string, string, string][] = [
   ["primary", "--gz-icon-primary", "The main body: the house wall, the envelope, a handle."],
@@ -18,17 +27,119 @@ const roles: [string, string, string][] = [
   ["soft", "--gz-icon-soft", "Calm backgrounds: the lens, the cloud, water and leaves."],
 ];
 
+const mix = (hex: string, t: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `#${[n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t).toString(16).padStart(2, "0")).join("")}`;
+};
+const BLUE = "#6FA8C9";
+/** The colour presets: the palette's own --gz-icon-* (what the kit sets), the icons' natural colours, one colour. */
+const PRESETS = {
+  palette: { label: "Palette", style: undefined, colors: undefined },
+  natural: {
+    label: "Natural",
+    // `initial` leaves a custom property unset, so each path falls back to its natural colour.
+    style: { "--gz-icon-primary": "initial", "--gz-icon-secondary": "initial", "--gz-icon-accent": "initial", "--gz-icon-soft": "initial" } as CSSProperties,
+    colors: undefined,
+  },
+  mono: { label: "One colour", style: undefined, colors: { primary: mix(BLUE, 0.35), secondary: mix(BLUE, 0.6), accent: mix(BLUE, 0.15), soft: mix(BLUE, 0.8) } },
+} as const;
+type Preset = keyof typeof PRESETS;
+const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" } as const;
+type Material = keyof typeof MATERIALS;
+
 /** Text with `code` spans, as the sentence is written once for Markdown and JSDoc alike. */
 function Ticked({ text }: { text: string }) {
   return <>{text.split("`").map((part, i) => (i % 2 ? <code key={i} className="doc-inline">{part}</code> : <Fragment key={i}>{part}</Fragment>))}</>;
 }
 
-function Row({ label, style, tint = true }: { label: string; style?: CSSProperties; tint?: boolean }) {
+const matches = (icon: IconData, query: string) => {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return q.split(/\s+/).every((word) => [icon.name, ...icon.aliases, ...icon.tags, icon.category].some((text) => text.includes(word)));
+};
+
+function Gallery() {
+  const [query, setQuery] = useState("");
+  const [stroke, setStroke] = useState("2");
+  const [size, setSize] = useState("32");
+  const [tint, setTint] = useState(true);
+  const [preset, setPreset] = useState<Preset>("palette");
+  const [material, setMaterial] = useState<Material>("plastic");
+  const [copied, setCopied] = useState("");
+  const found = useMemo(() => ALL.filter((icon) => matches(icon, query)), [query]);
+  const copy = async (name: string) => {
+    const line = `import { ${pascal(name)} } from "@goozz-ui/icons";`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setCopied(`Copied: ${line}`);
+    } catch {
+      setCopied(`Copy this: ${line}`);
+    }
+  };
+  const tile = (icon: IconData) => {
+    const Icon = component(icon.name);
+    const also = icon.aliases.length ? ` (also ${icon.aliases.join(", ")})` : "";
+    return (
+      <li key={icon.name}>
+        <button type="button" className="gz-icons-gallery__tile" onClick={() => copy(icon.name)} title={`${icon.name}${also}: ${icon.tags.join(", ")}`} aria-label={`Copy the import of ${pascal(icon.name)}${also}`}>
+          <Icon size={Number(size)} strokeWidth={Number(stroke)} tint={tint} colors={PRESETS[preset].colors} />
+          <span className="gz-icons-gallery__name">{icon.name}</span>
+        </button>
+      </li>
+    );
+  };
   return (
-    <div className="mt-4" style={style}>
-      <p className="doc-p" style={{ marginBottom: 8 }}>{label}</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, color: "var(--gz-text)" }}>
-        {SAMPLES.map(([name, Icon]) => <Icon key={name} size={32} tint={tint} title={name} />)}
+    <div className="gz-icons-gallery">
+      <div className="gz-icons-gallery__controls">
+        <div className="gz-icons-gallery__field gz-icons-gallery__search">
+          <Label htmlFor="icons-search">Search {ALL.length} icons by name, alias or tag</Label>
+          <Input id="icons-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="house, money, arrow…" autoComplete="off" spellCheck={false} />
+        </div>
+        <div className="gz-icons-gallery__field">
+          <Label id="icons-size-label">Size</Label>
+          <ToggleGroup type="single" value={size} onValueChange={(v) => v && setSize(v)} aria-labelledby="icons-size-label">
+            {["16", "24", "32"].map((v) => <ToggleGroupItem key={v} value={v}>{v}</ToggleGroupItem>)}
+          </ToggleGroup>
+        </div>
+        <div className="gz-icons-gallery__field">
+          <Label id="icons-stroke-label">Stroke</Label>
+          <ToggleGroup type="single" value={stroke} onValueChange={(v) => v && setStroke(v)} aria-labelledby="icons-stroke-label">
+            {["1.5", "2", "2.5", "3"].map((v) => <ToggleGroupItem key={v} value={v}>{v}</ToggleGroupItem>)}
+          </ToggleGroup>
+        </div>
+        <div className="gz-icons-gallery__field">
+          <Label id="icons-material-label">Material</Label>
+          <ToggleGroup type="single" value={material} onValueChange={(v) => v && setMaterial(v as Material)} aria-labelledby="icons-material-label">
+            {Object.entries(MATERIALS).map(([v, label]) => <ToggleGroupItem key={v} value={v}>{label}</ToggleGroupItem>)}
+          </ToggleGroup>
+        </div>
+        <div className="gz-icons-gallery__field">
+          <Label id="icons-colours-label">Tint colours</Label>
+          <ToggleGroup type="single" value={preset} onValueChange={(v) => v && setPreset(v as Preset)} aria-labelledby="icons-colours-label" disabled={!tint}>
+            {Object.entries(PRESETS).map(([v, p]) => <ToggleGroupItem key={v} value={v}>{p.label}</ToggleGroupItem>)}
+          </ToggleGroup>
+        </div>
+        <div className="gz-icons-gallery__field gz-icons-gallery__switch">
+          <Switch id="icons-tint" checked={tint} onCheckedChange={setTint} />
+          <Label htmlFor="icons-tint">Tint</Label>
+        </div>
+      </div>
+      <p className="gz-icons-gallery__status" role="status" aria-live="polite">{copied || "Click an icon to copy its import."}</p>
+      <div
+        className={material === "glass" ? "gz-icons-gallery__stage gz-glass-backdrop" : "gz-icons-gallery__stage"}
+        data-material={material === "plastic" ? undefined : material}
+        style={PRESETS[preset].style}
+      >
+        {query.trim() ? (
+          found.length ? <ul className="gz-icons-gallery__grid">{found.map(tile)}</ul> : <p className="doc-p">No icon matches “{query}”.</p>
+        ) : (
+          GROUPS.map((group) => (
+            <section key={group} aria-labelledby={`icons-group-${group}`}>
+              <h3 id={`icons-group-${group}`} className="gz-icons-gallery__group">{GROUP_TITLES[group] ?? group}</h3>
+              <ul className="gz-icons-gallery__grid">{ALL.filter((icon) => icon.category === group).map(tile)}</ul>
+            </section>
+          ))
+        )}
       </div>
     </div>
   );
@@ -37,34 +148,39 @@ function Row({ label, style, tint = true }: { label: string; style?: CSSProperti
 export function IconsPage() {
   return (
     <article>
-      <h1 className="doc-h1">Icons (preview)</h1>
+      <h1 className="doc-h1">Icons</h1>
       <p className="doc-lead">
-        Goozz Icons (<code className="doc-inline">@goozz-ui/icons</code>) are original line icons drawn on Lucide's grid: 24 × 24,
-        stroke 2, round caps and joins, <code className="doc-inline">currentColor</code>, and the names and props of lucide-react, so
-        they swap in for it. Under the line sits a soft tint layer whose colours you set. This is a preview of twelve
-        sample icons: the package is not on npm yet.
+        Goozz Icons (<code className="doc-inline">@goozz-ui/icons</code>) are {ALL.length} original line icons drawn on Lucide's grid:
+        24 × 24, stroke 2, round caps and joins, <code className="doc-inline">currentColor</code>, and the names and props of
+        lucide-react, so they swap in for it. Under the line sits a soft tint layer in your palette's colours. Functional icons
+        (close, check, chevrons, arrows) are plain lines; the others tell a small story.
       </p>
       <p className="doc-note mt-4"><Ticked text={TINT_DEFAULT_SENTENCE} /></p>
 
-      <h2 className="doc-h2">The samples</h2>
-      <Row label="Tint on (the default), natural colours" />
-      <Row label="Colour roles set on an ancestor" style={{ "--gz-icon-primary": "#F0B48C", "--gz-icon-secondary": "#E9C77E", "--gz-icon-accent": "#E58F7A", "--gz-icon-soft": "#BFE3EE" } as CSSProperties} />
-      <Row label="tint={false}: a plain line icon" tint={false} />
+      <h2 className="doc-h2">Gallery</h2>
+      <Gallery />
 
-      <h2 className="doc-h2">Install and usage</h2>
+      <h2 className="doc-h2">Usage</h2>
       <p className="doc-p">
-        Not published yet. Once it is, install <code className="doc-inline">@goozz-ui/icons</code> and import icons by their Lucide
-        names. <code className="doc-inline">XIcon</code>, <code className="doc-inline">CheckIcon</code> and Lucide's aliases (
+        Install <code className="doc-inline">@goozz-ui/icons</code> and import icons by their Lucide names.{" "}
+        <code className="doc-inline">XIcon</code>, <code className="doc-inline">CheckIcon</code> and Lucide's aliases (
         <code className="doc-inline">Home</code> for <code className="doc-inline">House</code>) work too, so a shadcn/ui component
         changes only its import line.
       </p>
-      <CodeBlock title="app.tsx" code={`import { House, Search, XIcon } from "@goozz-ui/icons";\n\n<House />                                        // tint on, natural colours\n<House colors={{ primary: "#F0B48C" }} />        // one icon\n<House tint={false} />                           // line only\n<Search size={16} strokeWidth={2.5} title="Search" />`} />
+      <CodeBlock title="Terminal" code="npm install @goozz-ui/icons" />
+      <CodeBlock title="app.tsx" code={`import { House, Search, XIcon } from "@goozz-ui/icons";\n\n<House />                                        // tint on, in the palette's colours\n<House colors={{ primary: "#F0B48C" }} />        // one icon\n<House tint={false} />                           // line only, like Lucide\n<Search size={16} strokeWidth={2.5} title="Search" />`} />
       <CodeBlock title="styles.css" code={`/* every icon inside */\n.my-app { --gz-icon-primary: #F0B48C; --gz-icon-soft: #BFE3EE; }\n/* plain line icons in one region */\n.toolbar { --gz-icon-tint: 0; }`} />
+      <p className="doc-p">
+        Small sizes stay clean: fine details (the coin's star, the sun's face, the mail's seal) carry a{" "}
+        <code className="doc-inline">minSize</code> of 20 and are left out when <code className="doc-inline">size</code> is a
+        number below 20. An icon sized in CSS (<code className="doc-inline">size="1em"</code>) keeps its details.
+      </p>
 
       <h2 className="doc-h2">Colour roles</h2>
       <p className="doc-p">
         Every tint path belongs to one of four roles. A role's colour comes from the <code className="doc-inline">colors</code> prop
-        first, then the role's CSS variable on any ancestor, then the icon's own natural colour.
+        first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the five palettes sets
+        the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads.
       </p>
       <div className="doc-table-wrap">
         <table className="doc-table">

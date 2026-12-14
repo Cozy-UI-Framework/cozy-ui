@@ -3,6 +3,9 @@
   "name": "game-shell",
   "title": "Game Shell",
   "description": "Playable viewport shell with floating HUD slots, desktop side panels that switch to touch bottom sheets on phones, stacked overlays and LIFO Escape focus restoration.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
   "registryDependencies": [
     "utils",
     "goozz-ui/goozz-ui/goozz-theme",

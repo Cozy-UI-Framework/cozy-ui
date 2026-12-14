@@ -43,6 +43,10 @@ import {
   type SkillNodeStatus,
 } from "../skill-tree-state";
 import { SpatialButton } from "./spatial-button";
+import { Minus, Plus, Scan } from "@goozz-ui/icons";
+
+/** The Goozz Icons the zoom keys draw, by the names SKILL_TREE_ZOOM_GLYPHS gives them. */
+const ZOOM_ICONS = { plus: Plus, minus: Minus, scan: Scan } as const;
 
 /** A node, as the 2D SkillNode carries it: its name, icon, description and rank text are what the details and the face show. */
 export type SpatialSkillNode<T = unknown> = Omit<SkillNode<T>, "name" | "icon" | "description" | "rankText"> & { name: string; icon?: React.ReactNode; description?: string; rankText?: (rank: number) => string };
@@ -408,9 +412,10 @@ function ZoomControls({ stageW, keys }: { stageW: number; keys: { id: string; ke
           <SpatialIcon
             key={k.id}
             icon={
-              <svg viewBox="0 0 24 24" width={k.size} height={k.size} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={SKILL_TREE_ZOOM_GLYPHS[k.key]} />
-              </svg>
+              (() => {
+                const Icon = ZOOM_ICONS[SKILL_TREE_ZOOM_GLYPHS[k.key]];
+                return <Icon size={k.size} strokeWidth={3} tint={false} />;
+              })()
             }
             size={k.size}
             at={{ x: border + key / 2, y: border + key / 2 + i * key }}

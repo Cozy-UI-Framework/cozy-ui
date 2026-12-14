@@ -4,7 +4,8 @@
   "title": "Reward Reveal",
   "description": "Celebration modal with a chest or level-up hero and staggered, rarity-glowing rewards.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

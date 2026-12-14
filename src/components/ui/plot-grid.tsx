@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, useNow, formatDuration, type GameItem } from "./game-core";
+import { Lock as LockIcon } from "@goozz-ui/icons";
 
 /* A field of tiles for farming and building games: locked, empty, tilled,
    planted, growing, ready and withered plots. The game owns every tile and
@@ -100,9 +101,7 @@ export function plotProgress(tile: Pick<PlotTile, "plantedAt" | "endsAt">, now: 
   return Math.max(0, Math.min(1, (now - tile.plantedAt) / Math.max(1, tile.endsAt - tile.plantedAt)));
 }
 
-const Lock = () => (
-  <svg className="gz-plot__lock" viewBox="0 0 24 24" aria-hidden><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
-);
+const Lock = () => <LockIcon className="gz-plot__lock" size="36%" strokeWidth={2.6} tint={false} />;
 const Seed = () => (
   <svg className="gz-plot__seed" viewBox="0 0 24 24" aria-hidden><path d="M3 19c2-5 6-7 9-7s7 2 9 7Z" fill="#7A5236" stroke="var(--gz-outline)" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="12" cy="14.5" r="1.3" fill="#E2A93A" /></svg>
 );
