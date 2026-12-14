@@ -37,7 +37,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 
 - **One kit for 2D, 3D, VR and AR.** The same components render in a React page, on 3D boards in React Three Fiber, and in WebXR headsets with controller rays and AR placement. Design once, ship on every surface.
 - **Works with three.js.** Drop Goozz controls into any three.js (r159+) scene built with React Three Fiber v9 and `@react-three/xr` v6. They are real meshes that share your camera, lights and depth.
-- **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA.
+- **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
 - **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards and 20+ more take plain data and emit events. You keep your game logic, store and checkout.
 - **It sounds like it looks.** Lofi UI sound synthesised in code for every material: no audio files to license or ship.
 - **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server gives Claude, Cursor and Copilot the real docs.
@@ -177,4 +177,4 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 ## License
 
-[MIT](LICENSE). Goozz Paper is under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).

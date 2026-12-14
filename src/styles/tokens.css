@@ -31,7 +31,9 @@
   --gz-size-control-sm: 36px;
   --gz-size-control-md: 48px;
   --gz-size-control-lg: 56px;
-  --gz-font-family: "Goozz Paper", ui-rounded, system-ui, sans-serif; /* Goozz Paper (SIL OFL 1.1): rounded sans, Latin, Latin Extended-A and full Vietnamese */
+  --gz-font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif; /* Goozz Sans Text (SIL OFL 1.1): the default face (Plastic, Liquid Glass); Latin, Latin Extended-A and full Vietnamese. Goozz Paper under data-material=paper or data-font=paper */
+  --gz-font-family-display: "Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif; /* large headings, 24px and up: Goozz Sans Display (Goozz Paper under the Paper material) */
+  --gz-font-family-paper: "Goozz Paper", ui-rounded, system-ui, sans-serif; /* Goozz Paper (SIL OFL 1.1): the hand-drawn rounded face of the Paper material */
   --gz-font-weight-regular: 400;
   --gz-font-weight-thin: 200; /* display only, 24px and up */
   --gz-font-weight-strong: 700; /* numeric readouts and small labels that must stay legible when small */
@@ -445,6 +447,36 @@
   --gz-shadow-rim: inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24);
   --gz-shadow-bevel: inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14);
   --gz-shadow-specular: linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%);
+}
+
+/* typeface per material (after :root, so it wins there; a data-font choice comes later and wins over it) */
+[data-material="paper"] {
+  --gz-font-family: var(--gz-font-family-paper);
+  --gz-font-family-display: var(--gz-font-family-paper);
+}
+:where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) {
+  --gz-font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+  --gz-font-family-display: "Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+}
+/* data-font: a typeface chosen over the material's */
+[data-font="sans"], [data-font="sans"] [data-material]:not([data-font]) {
+  --gz-font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+  --gz-font-family-display: "Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+}
+[data-font="paper"], [data-font="paper"] [data-material]:not([data-font]) {
+  --gz-font-family: var(--gz-font-family-paper);
+  --gz-font-family-display: var(--gz-font-family-paper);
+}
+[data-font="sans"] [data-font="paper"], [data-font="sans"] [data-font="paper"] [data-material]:not([data-font]) {
+  --gz-font-family: var(--gz-font-family-paper);
+  --gz-font-family-display: var(--gz-font-family-paper);
+}
+[data-font="paper"] [data-font="sans"], [data-font="paper"] [data-font="sans"] [data-material]:not([data-font]) {
+  --gz-font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+  --gz-font-family-display: "Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
+}
+@layer base {
+  :where([data-material], [data-font]) { font-family: var(--gz-font-family); }
 }
 
 :root, [data-palette], [data-theme] {

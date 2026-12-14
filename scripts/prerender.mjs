@@ -40,9 +40,10 @@ template = template.replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (
   const css = readFileSync(join(dist, href.replace(base, "")), "utf8");
   return `<style>${css}</style>`;
 });
-// Both weights are above the fold: ExtraLight for the h1 (the LCP element), Regular for everything else.
+// Both faces are above the fold in the default material: Goozz Sans Display Regular for the h1 (the LCP element), Goozz Sans
+// Text Regular for everything else. (The Paper material's Goozz Paper loads from the stylesheet when it is picked.)
 const fontPreload = readdirSync(join(dist, "assets"))
-  .filter((f) => /^GoozzPaper-(ExtraLight|Regular).*\.woff2$/.test(f))
+  .filter((f) => /^GoozzSans(Text|Display)-Regular.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join("\n    ");
 
@@ -236,7 +237,7 @@ full.push(`## Installation
 
 ### Every path
 
-New project: let the kit own the page with \`body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`.
+New project: let the kit own the page with \`body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: \`data-palette="village|meadow|lotus|river|lantern"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in the Paper material; \`data-font="sans|paper"\` picks one over the material.
 
 ### Agent install prompt
 

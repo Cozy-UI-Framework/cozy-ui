@@ -3,11 +3,13 @@ import { Button } from "@/components/ui/button";
 import { CloseGlyph, SearchGlyph } from "@/components/ui/glyphs";
 import { PaletteButton } from "./PaletteButton";
 import { MaterialButton } from "./MaterialButton";
-import { setMaterial, setPalette, useMaterial, usePalette } from "./palette";
+import { FontButton } from "./FontButton";
+import { setFont, setMaterial, setPalette, useFont, useMaterial, usePalette } from "./palette";
 
 // The palette menu pulls in Radix menu + floating-ui; load it as its own chunk.
 const PaletteMenu = lazy(() => import("./PaletteMenu"));
 const MaterialMenu = lazy(() => import("./MaterialMenu"));
+const FontMenu = lazy(() => import("./FontMenu"));
 import { GAME_COMPONENTS, NPM_URL, SITE, VERSION } from "../content";
 import { Link, useRouter, withBase } from "./router";
 
@@ -27,6 +29,7 @@ export function Header({ onSearch, menuOpen, onMenu }: {
   const { path } = useRouter();
   const palette = usePalette();
   const material = useMaterial();
+  const font = useFont();
   const compSlug = path.startsWith("/docs/components/") ? path.slice("/docs/components/".length) : "";
   const isSpatial = path === "/docs/spatial" || compSlug.startsWith("spatial-");
   const isGameKit = path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && GAME_COMPONENTS.includes(compSlug));
@@ -64,6 +67,9 @@ export function Header({ onSearch, menuOpen, onMenu }: {
           </button>
           <Suspense fallback={<MaterialButton material={material} />}>
             <MaterialMenu material={material} setMaterial={setMaterial} />
+          </Suspense>
+          <Suspense fallback={<FontButton font={font} />}>
+            <FontMenu font={font} setFont={setFont} />
           </Suspense>
           <Suspense fallback={<PaletteButton palette={palette} />}>
             <PaletteMenu palette={palette} setPalette={setPalette} />

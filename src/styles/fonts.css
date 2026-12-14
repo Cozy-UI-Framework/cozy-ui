@@ -1,5 +1,26 @@
-/* Goozz Paper (SIL OFL 1.1, src/fonts/OFL.txt), WOFF2, weights 100 to 900.
+/* Goozz Sans (SIL OFL 1.1, src/fonts/OFL-GoozzSans.txt; made by Goozz from Inter) and Goozz Paper (SIL OFL 1.1,
+   src/fonts/OFL.txt), WOFF2, weights 100 to 900. Goozz Sans Text is the default face (Plastic, Liquid Glass), Goozz Sans
+   Display is for large headings, Goozz Paper is the face of the Paper material. Each file holds the same 496 characters
+   (Latin, Latin Extended-A, full Vietnamese). A browser downloads only the faces a page uses.
    In your app: import "@goozz-ui/ui/fonts.css". */
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 @font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
 @font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
 @font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }

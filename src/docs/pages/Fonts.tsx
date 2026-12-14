@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FONT_FAMILIES, familyCharacterCount, fontZipPath } from "../fonts";
+import { FONT_FAMILIES, familyCharacterCount, familyFaces, fontZipPath } from "../fonts";
 import { Link, withBase } from "../site/router";
 
 export function Fonts() {
@@ -13,16 +13,20 @@ export function Fonts() {
       </p>
       <h2 className="doc-h2" id="families">Families</h2>
       <div className="fonts-index">
-        {FONT_FAMILIES.map((f) => (
+        {FONT_FAMILIES.map((f) => {
+          const faces = familyFaces(f);
+          const text = `"${faces[0].family}", sans-serif`, display = `"${faces[faces.length - 1].family}", sans-serif`;
+          return (
           <section key={f.slug} className="fonts-card" aria-labelledby={`font-${f.slug}`}>
-            <div className="fonts-card__specimen" style={{ fontFamily: `"${f.name}", sans-serif` }} aria-hidden lang="vi">
+            <div className="fonts-card__specimen" style={{ fontFamily: display }} aria-hidden lang="vi">
               <span style={{ fontWeight: 300 }}>Aa</span><span style={{ fontWeight: 500 }}>Aa</span><span style={{ fontWeight: 700 }}>Aa</span><span style={{ fontWeight: 900 }}>Aa</span>
             </div>
-            <h3 className="fonts-card__name" id={`font-${f.slug}`} style={{ fontFamily: `"${f.name}", sans-serif` }}>{f.name}</h3>
-            <p className="fonts-card__line" style={{ fontFamily: `"${f.name}", sans-serif` }} lang="vi">{f.samples.vietnamese}</p>
+            <h3 className="fonts-card__name" id={`font-${f.slug}`} style={{ fontFamily: display }}>{f.name}</h3>
+            <p className="fonts-card__line" style={{ fontFamily: text }} lang="vi">{f.samples.vietnamese}</p>
             <p className="fonts-card__summary">{f.summary}</p>
             <div className="fonts-facts">
               <Badge variant="primary">{f.kind}</Badge>
+              {faces.length > 1 && <Badge>{faces.length} optical sizes</Badge>}
               <Badge>{f.weights.length} weights</Badge>
               <Badge>{familyCharacterCount(f)} characters</Badge>
               <Badge variant="success">OFL 1.1</Badge>
@@ -32,7 +36,8 @@ export function Fonts() {
               <Button asChild variant="outline"><a href={withBase(fontZipPath(f))} download>Download .zip</a></Button>
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
       <h2 className="doc-h2" id="licence">Licence</h2>
       <p className="doc-p">

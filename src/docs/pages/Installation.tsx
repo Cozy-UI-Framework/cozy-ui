@@ -52,6 +52,7 @@ export function Installation() {
       <CodeBlock className="mt-3" title="app.tsx" code={`import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/styles.css";\nimport { Button, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";\n\nexport default function App() {\n  return (\n    <GoozzSoundProvider>\n      <TooltipProvider>\n        <Toaster />\n        <Button variant="reward" onClick={() => toast.success("Harvested!")}>Harvest</Button>\n      </TooltipProvider>\n    </GoozzSoundProvider>\n  );\n}`} />
       <ul className="doc-p mt-4 list-disc pl-5">
         <li>On Tailwind CSS v4: import <code className="doc-inline">@goozz-ui/ui/goozz.css</code> instead of <code className="doc-inline">styles.css</code>.</li>
+        <li><code className="doc-inline">fonts.css</code> is optional and holds the kit's faces: <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default (Plastic, Glass) and <Link to="/docs/fonts/goozz-paper">Goozz Paper</Link> in the Paper material. A browser downloads only the faces a page uses.</li>
         <li>Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: <code className="doc-inline">@goozz-ui/ui/button</code>, <code className="doc-inline">@goozz-ui/ui/game-shell</code>, <code className="doc-inline">@goozz-ui/ui/knob</code>.</li>
       </ul>
 

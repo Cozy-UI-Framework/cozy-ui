@@ -57,6 +57,28 @@ out.push('[data-material="plastic"]:not([data-theme]), [data-material="plastic"]
 for (const k of ["plastic", "rim", "bevel", "specular"]) out.push(decl(`shadow-${k}`, tokens.base.shadow[k].value));
 out.push("}", "");
 
+// The typeface: Goozz Sans on Plastic and Liquid Glass (the :root tokens), Goozz Paper under the Paper material.
+// data-font="sans" | "paper" (on <html> or any section) picks one over the material; the nearest data-font wins.
+// font-family is inherited as a computed value, so an element that changes the tokens sets font-family again.
+const font = tokens.base.font;
+const sans = [`  --gz-font-family: ${font.family.value};`, `  --gz-font-family-display: ${font["family-display"].value};`];
+const paperFace = ["  --gz-font-family: var(--gz-font-family-paper);", "  --gz-font-family-display: var(--gz-font-family-paper);"];
+const inside = (outer, inner) => `[data-font="${outer}"] [data-font="${inner}"], [data-font="${outer}"] [data-font="${inner}"] [data-material]:not([data-font])`;
+out.push(
+  "/* typeface per material (after :root, so it wins there; a data-font choice comes later and wins over it) */",
+  '[data-material="paper"] {', ...paperFace, "}",
+  ':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) {', ...sans, "}",
+  "/* data-font: a typeface chosen over the material's */",
+  '[data-font="sans"], [data-font="sans"] [data-material]:not([data-font]) {', ...sans, "}",
+  '[data-font="paper"], [data-font="paper"] [data-material]:not([data-font]) {', ...paperFace, "}",
+  `${inside("sans", "paper")} {`, ...paperFace, "}",
+  `${inside("paper", "sans")} {`, ...sans, "}",
+  "@layer base {",
+  "  :where([data-material], [data-font]) { font-family: var(--gz-font-family); }",
+  "}",
+  "",
+);
+
 out.push(":root, [data-palette], [data-theme] {");
 for (const [k, v] of Object.entries(bridge)) out.push(`  --${k}: var(--gz-${v});`);
 out.push("}", "");

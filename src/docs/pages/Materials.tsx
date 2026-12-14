@@ -35,6 +35,7 @@ const changes = [
   ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "Crayon-filled blocks with a dark pencil outline"],
   ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "Pale paper sheet with pencil hatching"],
   ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "Sunken sketched wells"],
+  ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper"],
   ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Pencil-drawn block presses to its wall, no gloss"],
   ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears"],
 ];
@@ -271,6 +272,29 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
       </p>
 
       </MaterialPanel>
+
+      <h2 className="doc-h2" id="typeface">Typeface</h2>
+      <p className="doc-p">
+        Goozz UI is set in <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default, in Plastic and Liquid Glass: Goozz Sans Text for text and
+        Goozz Sans Display (<code className="doc-inline">--gz-font-family-display</code>) for headings of 24px and up. Under the Paper material it is set in{" "}
+        <Link to="/docs/fonts/goozz-paper">Goozz Paper</Link>. Both come with <code className="doc-inline">@goozz-ui/ui/fonts.css</code>.
+      </p>
+      <p className="doc-p">
+        To pick the face yourself, whatever the material, set <code className="doc-inline">data-font</code> on the page or on one section, like{" "}
+        <code className="doc-inline">data-material</code>. Without it, the face follows the material. The nearest <code className="doc-inline">data-font</code> wins;
+        Goozz Spatial follows <code className="doc-inline">data-font</code> on <code className="doc-inline">&lt;html&gt;</code>.
+      </p>
+      <CodeBlock code={`<!-- Plastic, set in Goozz Paper -->\n<html data-font="paper">\n\n<!-- Paper, set in Goozz Sans -->\n<section data-material="paper" data-font="sans">…</section>`} />
+      <div className="doc-table-wrap mt-4">
+        <table className="doc-table">
+          <thead><tr><th>Attribute</th><th>Face</th><th>Tokens</th></tr></thead>
+          <tbody>
+            <tr><td>none (the default)</td><td>The material's: Goozz Sans, or Goozz Paper under Paper</td><td rowSpan={3}><code className="doc-inline">--gz-font-family</code>, <code className="doc-inline">--gz-font-family-display</code></td></tr>
+            <tr><td><code className="doc-inline">data-font="sans"</code></td><td>Goozz Sans Text and Display</td></tr>
+            <tr><td><code className="doc-inline">data-font="paper"</code></td><td>Goozz Paper</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="doc-h2" id="what-changes">Side by side</h2>
       <p className="doc-p">The same part, in each material:</p>
