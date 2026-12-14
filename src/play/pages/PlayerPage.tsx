@@ -1,3 +1,5 @@
+import { useLandscapePhone } from "../../docs/game-phone";
+import { requestLandscape } from "../orientation";
 import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -55,6 +57,15 @@ export function PlayerPage({ id }: { id: string }) {
   const fs = useFullscreen();
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
+  const landscape = useLandscapePhone();
+  const game = item?.category === "games";
+  const [portraitAllowed, setPortraitAllowed] = useState(false);
+  useEffect(() => {
+    if (!game || !started || fs === "off" || !window.matchMedia("(pointer: coarse) and (max-width: 540px), (pointer: coarse) and (max-height: 540px)").matches) return;
+    if (screen.orientation && "lock" in screen.orientation) return requestLandscape(screen.orientation);
+  }, [game, started, fs]);
+  // After the first rotation, never cover a running round if the phone turns back.
+  useEffect(() => { if (started && landscape) setPortraitAllowed(true); }, [started, landscape]);
   const gameRef = useRef<HTMLDivElement>(null);
   const Game = useMemo(() => (item?.game ? gameComponent(item.game.example) : null), [item?.game]);
   const open = progress.open;
@@ -75,9 +86,9 @@ export function PlayerPage({ id }: { id: string }) {
   const on = fs !== "off";
   const start = () => { void playerFullscreen.enter(); setStarted(true); };
   return (
-    <div className="pl-player" data-fullscreen={on || undefined} data-mode={fs}>
+    <div className="pl-player" data-game={game ? id : undefined} data-wide-phone={game && landscape || undefined} data-fullscreen={on || undefined} data-mode={fs}>
       <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
-        <GameShell layout="container" className="pl-player__shell">
+        <GameShell layout="container" mobileBreakpoint={game && landscape ? 1025 : undefined} className="pl-player__shell">
           <PlayerBar
             title={item.title}
             desktop={
@@ -122,6 +133,15 @@ export function PlayerPage({ id }: { id: string }) {
             }
           />
           <GameShellStage label={`${item.title}, playing area`} className="pl-player__stage">
+            {game && started && !portraitAllowed && (
+              <div className="pl-rotate">
+                <Card className="pl-player__card">
+                  <h2 className="pl-h2">Turn your phone sideways</h2>
+                  <p className="pl-muted">Rotate to landscape for a wider view and room for the controls.</p>
+                  <Button variant="outline" onClick={() => setPortraitAllowed(true)}>Play in portrait</Button>
+                </Card>
+              </div>
+            )}
             {started ? (
               <div ref={gameRef} tabIndex={-1} className="pl-player__game" data-flush={item.game?.flush || undefined}>
                 <div className={item.game?.flush ? "doc-stage doc-stage--flush" : "doc-stage"}>
