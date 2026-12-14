@@ -1,6 +1,6 @@
 # Library showcase
 
-The parts of Goozz UI that games and apps are made from: the Game Kit, Spatial, materials and palettes, fonts, icons, sound and the tools for AI agents, each with its docs page and its source. The finished games, apps, 3D scenes, films and artworks made with them are in the [Made with Goozz store](https://www.goozz.io/play/).
+The parts of Goozz UI that games and apps are made from: the Game Kit, Spatial, materials and palettes, fonts, icons, sound and the tools for AI agents, each with its docs page and its source. The complete games, apps and films made with them are in the [Made with Goozz store](https://www.goozz.io/play/); every demo, 3D scene, game screen and illustration is in the [Playground](https://www.goozz.io/playground/).
 
 [Open Made with Goozz](https://www.goozz.io/play/) [Open the Playground](https://www.goozz.io/playground/)
 
@@ -33,7 +33,7 @@ The collections and engine guides behind the games and apps.
    
    Every demo in one place
    
-   The hub of every playable game, 3D / VR / AR scene and screen block, each with live source and a fullscreen toggle.
+   The hub of every playable game, 3D / VR / AR scene, game screen and illustration, each with live source and a fullscreen toggle.
    
    [Open the Playground](https://www.goozz.io/playground/)[Source `src/docs/pages/Playground.tsx`](https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/pages/Playground.tsx)
 
@@ -112,6 +112,6 @@ The tools an AI coding agent uses to install and write Goozz UI.
 
 ## Made something with it?
 
-The store lists only what lives in this repository. If you built a game, app, film or artwork with Goozz UI, tell us on [GitHub](https://github.com/goozz-ui/goozz-ui/issues/new/choose); the store is at [/play](https://www.goozz.io/play/).
+The store lists only what lives in this repository. If you built a game, app or film with Goozz UI, tell us on [GitHub](https://github.com/goozz-ui/goozz-ui/issues/new/choose); the store is at [/play](https://www.goozz.io/play/).
 
 Docs: https://www.goozz.io/showcase/

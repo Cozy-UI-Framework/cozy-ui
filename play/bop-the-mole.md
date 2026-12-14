@@ -3,7 +3,7 @@
 Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog.
 
 - Store page: https://www.goozz.io/play/bop-the-mole/
-- Play: https://www.goozz.io/demos/bop-the-mole/
+- Play: https://www.goozz.io/play/bop-the-mole/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mole.tsx
 - Shelf: Games
 - Tags: game, arcade, 2D
@@ -29,4 +29,4 @@ Parts this one is built from:
 import { Button, Progress, Dialog, ToggleGroup } from "@goozz-ui/ui";
 ```
 
-The full source of this scene is the file below: read it, copy it, change it.
+The full source of this game is the file below: read it, copy it, change it.

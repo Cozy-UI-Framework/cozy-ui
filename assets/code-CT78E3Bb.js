@@ -1,0 +1,1 @@
+import{Un as e}from"./index-DgpHrDjB.js";var t=e(`code`,[`M8.5 7l-5 5 5 5`,`M15.5 7l5 5-5 5`]);export{t};

@@ -16,7 +16,7 @@ import {
   GameShellStage,
 } from "@/components/ui/game-shell";
 import { SelectionProvider, useSelection } from "@/components/ui/selection-core";
-import { GoozzSoundProvider, useGoozzSound } from "@/components/ui/sound";
+import { GoozzSoundProvider, useGoozzSound, useOptionalGoozzSound } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -496,15 +496,16 @@ function PumpStationInner({
 
 export default function Demo() {
   const [material, setMaterial] = React.useState<GoozzSpatialMaterial | undefined>(undefined);
-  return (
-    <GoozzSoundProvider defaultVolume={0.65}>
-      <SelectionProvider defaultSelectedId="V-102">
-        <SpatialProvider defaultMode="desktop" material={material}>
-          <PumpStationInner material={material} onMaterialChange={setMaterial} />
-        </SpatialProvider>
-      </SelectionProvider>
-    </GoozzSoundProvider>
+  // Inside the store's player the sound switch belongs to the shell: use its provider instead of a second one.
+  const outer = useOptionalGoozzSound();
+  const scene = (
+    <SelectionProvider defaultSelectedId="V-102">
+      <SpatialProvider defaultMode="desktop" material={material}>
+        <PumpStationInner material={material} onMaterialChange={setMaterial} />
+      </SpatialProvider>
+    </SelectionProvider>
   );
+  return outer ? scene : <GoozzSoundProvider defaultVolume={0.65}>{scene}</GoozzSoundProvider>;
 }
 ```
 

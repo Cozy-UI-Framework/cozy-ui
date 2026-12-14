@@ -1,1 +1,0 @@
-import{Un as e}from"./index-7g4jEc1P.js";var t=e(`code`,[`M8.5 7l-5 5 5 5`,`M15.5 7l5 5-5 5`]);export{t};

@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 12 games, apps, 3D scenes, films and artworks, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 7 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -19,22 +19,10 @@
     },
     {
       "id": "apps",
-      "title": "Apps and HUDs",
-      "description": "Full game screens and a 3D control room: open them, read them, copy them.",
+      "title": "Apps",
+      "description": "A 3D control room you can run in the browser: desktop, VR and AR.",
       "items": [
-        "pump-station",
-        "village-shop",
-        "character-screen",
-        "village-hud"
-      ]
-    },
-    {
-      "id": "spatial",
-      "title": "3D and Parallax",
-      "description": "Scenes with depth: a camera over layered paper, and the same village in 3D, VR and AR.",
-      "items": [
-        "parallax",
-        "spatial-parallax"
+        "pump-station"
       ]
     },
     {
@@ -43,138 +31,12 @@
       "description": "Films made with the kit itself, frame by frame.",
       "items": [
         "launch-film",
-        "paper-film"
-      ]
-    },
-    {
-      "id": "art",
-      "title": "Artworks",
-      "description": "Finished pictures drawn for the kit, in all three materials.",
-      "items": [
-        "village-scene"
+        "paper-film",
+        "aegon-film"
       ]
     }
   ],
   "items": [
-    {
-      "id": "parallax",
-      "title": "Parallax",
-      "shelf": "3D and Parallax",
-      "tagline": "Camera, depth, paper tear",
-      "pitch": "An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with…",
-      "description": "An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper.",
-      "tags": [
-        "2D",
-        "camera",
-        "parallax"
-      ],
-      "inside": [
-        "A layered village under one camera",
-        "Drag to pan, scroll to zoom",
-        "A keyframed camera path with a cut and an impact shake",
-        "A Next scene button that tears the paper"
-      ],
-      "url": "https://www.goozz.io/play/parallax/",
-      "play": {
-        "label": "Play",
-        "url": "https://www.goozz.io/demos/parallax/"
-      },
-      "source": {
-        "path": "src/docs/examples/demo-parallax.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-parallax.tsx"
-      },
-      "license": "MIT",
-      "get": {
-        "install": "npm install @goozz-ui/ui",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { ParallaxScene, ParallaxLayer, PaperTear, Slider } from \"@goozz-ui/ui\";"
-          }
-        ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
-      }
-    },
-    {
-      "id": "spatial-parallax",
-      "title": "Spatial Parallax",
-      "shelf": "3D and Parallax",
-      "tagline": "A village in 3D / VR / AR",
-      "pitch": "The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a s…",
-      "description": "The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays.",
-      "tags": [
-        "3D",
-        "VR",
-        "AR",
-        "camera"
-      ],
-      "inside": [
-        "The same village as layers at real depths",
-        "A camera path with a cut and an impact shake",
-        "Hand-held drift and tilt",
-        "Orbit the diorama while it plays"
-      ],
-      "url": "https://www.goozz.io/play/spatial-parallax/",
-      "play": {
-        "label": "Launch",
-        "url": "https://www.goozz.io/demos/spatial-parallax/"
-      },
-      "source": {
-        "path": "src/docs/examples/demo-spatial-parallax.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-spatial-parallax.tsx"
-      },
-      "license": "MIT",
-      "get": {
-        "install": "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { SpatialParallax, SpatialPaperTear, SpatialClock } from \"@goozz-ui/ui/spatial\";"
-          }
-        ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
-      }
-    },
-    {
-      "id": "pump-station",
-      "title": "Pump Station",
-      "shelf": "Apps and HUDs",
-      "tagline": "3D control room",
-      "pitch": "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, li…",
-      "description": "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.",
-      "tags": [
-        "3D",
-        "VR",
-        "AR",
-        "simulation"
-      ],
-      "inside": [
-        "Synced 2D and 3D valve selection",
-        "3D buttons and gauges mounted on the pump body",
-        "A live time-series chart",
-        "Desktop 3D, VR and AR modes"
-      ],
-      "url": "https://www.goozz.io/play/pump-station/",
-      "play": {
-        "label": "Launch",
-        "url": "https://www.goozz.io/demos/pump-station/"
-      },
-      "source": {
-        "path": "src/docs/examples/demo-pump-station.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-pump-station.tsx"
-      },
-      "license": "MIT",
-      "get": {
-        "install": "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { Knob, Gauge, StatusIndicator, GoozzSoundProvider } from \"@goozz-ui/ui\";\nimport { SpatialProvider, SpatialA11yMirror } from \"@goozz-ui/ui/spatial\";"
-          }
-        ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
-      }
-    },
     {
       "id": "tiny-farm",
       "title": "Tiny Farm",
@@ -195,7 +57,7 @@
       "url": "https://www.goozz.io/play/tiny-farm/",
       "play": {
         "label": "Play",
-        "url": "https://www.goozz.io/demos/tiny-farm/"
+        "url": "https://www.goozz.io/play/tiny-farm/play/"
       },
       "source": {
         "path": "src/docs/examples/demo-farm.tsx",
@@ -210,7 +72,7 @@
             "code": "import { Button, Progress, Sheet, Dialog, ToggleGroup } from \"@goozz-ui/ui\";"
           }
         ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
+        "note": "The full source of this game is the file below: read it, copy it, change it."
       }
     },
     {
@@ -233,7 +95,7 @@
       "url": "https://www.goozz.io/play/memory-match/",
       "play": {
         "label": "Play",
-        "url": "https://www.goozz.io/demos/memory-match/"
+        "url": "https://www.goozz.io/play/memory-match/play/"
       },
       "source": {
         "path": "src/docs/examples/demo-memory.tsx",
@@ -248,7 +110,7 @@
             "code": "import { Button, Dialog, Select, Badge } from \"@goozz-ui/ui\";"
           }
         ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
+        "note": "The full source of this game is the file below: read it, copy it, change it."
       }
     },
     {
@@ -271,7 +133,7 @@
       "url": "https://www.goozz.io/play/bop-the-mole/",
       "play": {
         "label": "Play",
-        "url": "https://www.goozz.io/demos/bop-the-mole/"
+        "url": "https://www.goozz.io/play/bop-the-mole/play/"
       },
       "source": {
         "path": "src/docs/examples/demo-mole.tsx",
@@ -286,120 +148,47 @@
             "code": "import { Button, Progress, Dialog, ToggleGroup } from \"@goozz-ui/ui\";"
           }
         ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
+        "note": "The full source of this game is the file below: read it, copy it, change it."
       }
     },
     {
-      "id": "village-shop",
-      "title": "Village Shop",
-      "shelf": "Apps and HUDs",
-      "tagline": "In-game store",
-      "pitch": "An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog…",
-      "description": "An in-game store from Goozz UI parts: a wallet with animated amounts, shelves with tabs, deals, stock and gem packs, and a purchase dialog with quantity, balances and \"get more\" when the player is short.",
+      "id": "pump-station",
+      "title": "Pump Station",
+      "shelf": "Apps",
+      "tagline": "3D control room",
+      "pitch": "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, li…",
+      "description": "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.",
       "tags": [
-        "screen",
-        "economy"
+        "3D",
+        "VR",
+        "AR",
+        "simulation"
       ],
       "inside": [
-        "A wallet with animated amounts",
-        "Shelves with tabs, deals and stock",
-        "Gem packs and a purchase dialog with quantity"
+        "Synced 2D and 3D valve selection",
+        "3D buttons and gauges mounted on the pump body",
+        "A live time-series chart",
+        "Desktop 3D, VR and AR modes"
       ],
-      "url": "https://www.goozz.io/play/village-shop/",
+      "url": "https://www.goozz.io/play/pump-station/",
       "play": {
-        "label": "Play",
-        "url": "https://www.goozz.io/blocks/village-shop/"
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/pump-station/play/"
       },
       "source": {
-        "path": "src/docs/examples/block-village-shop.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-village-shop.tsx"
+        "path": "src/docs/examples/demo-pump-station.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-pump-station.tsx"
       },
       "license": "MIT",
       "get": {
-        "install": "npm install @goozz-ui/ui",
+        "install": "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr",
         "samples": [
           {
             "title": "Parts this one is built from",
-            "code": "import { Shop, PurchaseDialog, CurrencyBar } from \"@goozz-ui/ui\";"
+            "code": "import { Knob, Gauge, StatusIndicator, GoozzSoundProvider } from \"@goozz-ui/ui\";\nimport { SpatialProvider, SpatialA11yMirror } from \"@goozz-ui/ui/spatial\";"
           }
         ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
-      }
-    },
-    {
-      "id": "character-screen",
-      "title": "Character Screen",
-      "shelf": "Apps and HUDs",
-      "tagline": "Gear, bag, collection",
-      "pitch": "A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sel…",
-      "description": "A full game character screen from Goozz UI parts: character sheet with equipment, a drag-and-drop backpack, item details with equip and sell, and a collection tab.",
-      "tags": [
-        "screen",
-        "inventory"
-      ],
-      "inside": [
-        "A character sheet with equipment",
-        "A drag-and-drop backpack",
-        "Item details with equip and sell",
-        "A collection tab"
-      ],
-      "url": "https://www.goozz.io/play/character-screen/",
-      "play": {
-        "label": "Play",
-        "url": "https://www.goozz.io/blocks/character-screen/"
-      },
-      "source": {
-        "path": "src/docs/examples/block-character-screen.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-character-screen.tsx"
-      },
-      "license": "MIT",
-      "get": {
-        "install": "npm install @goozz-ui/ui",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { CharacterInfo, Inventory, ItemInfo, Gallery } from \"@goozz-ui/ui\";"
-          }
-        ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
-      }
-    },
-    {
-      "id": "village-hud",
-      "title": "Village HUD",
-      "shelf": "Apps and HUDs",
-      "tagline": "HUD over a village",
-      "pitch": "A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating har…",
-      "description": "A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.",
-      "tags": [
-        "screen",
-        "HUD"
-      ],
-      "inside": [
-        "Resource chips",
-        "A minimap that opens the village map",
-        "A floating harvest button",
-        "A pick-one-of-three level-up sheet"
-      ],
-      "url": "https://www.goozz.io/play/village-hud/",
-      "play": {
-        "label": "Play",
-        "url": "https://www.goozz.io/blocks/village-hud/"
-      },
-      "source": {
-        "path": "src/docs/examples/block-village-hud.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/block-village-hud.tsx"
-      },
-      "license": "MIT",
-      "get": {
-        "install": "npm install @goozz-ui/ui",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { GameMap, MiniMap, Progress, Dialog } from \"@goozz-ui/ui\";"
-          }
-        ],
-        "note": "The full source of this scene is the file below: read it, copy it, change it."
+        "note": "The full source of this game is the file below: read it, copy it, change it."
       }
     },
     {
@@ -480,35 +269,39 @@
       }
     },
     {
-      "id": "village-scene",
-      "title": "Village scene",
-      "shelf": "Artworks",
-      "tagline": "An illustrated village",
-      "pitch": "The kit's illustrated village scene, 1600 by 900, painted once for each material: Plastic, Glass and Paper.",
-      "description": "A finished illustration drawn for Goozz UI: a toy village under one light, painted in all three materials. It is the home picture of the Spatial world-map demo, and ships in the repository as WebP files you can open, reuse and restyle (MIT, like the rest of the kit).",
+      "id": "aegon-film",
+      "title": "Aegon conquest Westeros - created with Goozz UI",
+      "shelf": "Films",
+      "tagline": "A short animated story",
+      "pitch": "A short animated story made with Goozz UI, published by Solo Engineer. Loads from YouTube only when you press play.",
+      "description": "A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled \"The Targaryen Conquest\".",
       "tags": [
-        "illustration",
-        "WebP",
-        "MIT"
+        "film",
+        "animation",
+        "Solo Engineer"
       ],
       "inside": [
-        "1600 by 900 pixels",
-        "One file per material: plastic, glass and paper",
-        "Served from this site at /art/<material>/village-scene.webp"
+        "Made with Goozz UI components",
+        "Published on YouTube by Solo Engineer",
+        "Poster is the video's own thumbnail"
       ],
-      "url": "https://www.goozz.io/play/village-scene/",
+      "url": "https://www.goozz.io/play/aegon-film/",
       "play": {
-        "label": "View",
-        "url": "https://www.goozz.io/play/village-scene/"
+        "label": "Watch",
+        "url": "https://www.goozz.io/play/aegon-film/"
       },
       "source": {
-        "path": "public/art",
-        "url": "https://github.com/goozz-ui/goozz-ui/tree/main/public/art"
+        "path": "src/play/data/videos.ts",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/play/data/videos.ts"
       },
-      "license": "MIT",
+      "external": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/watch?v=aN1HLmfZhbU"
+      },
+      "terms": "The video is published by Solo Engineer on YouTube; its licence is not stated here.",
       "get": {
         "samples": [],
-        "note": "Nothing to install: the pictures are plain files in public/art/<material>/. Copy them from the repository."
+        "note": "A film, not a package. It is a video published by Solo Engineer; nothing is requested from YouTube until you press play."
       }
     }
   ]

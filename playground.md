@@ -2,7 +2,7 @@
 
 9 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
-Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene and interactive screen block in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
+Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
 ## 3D / VR / AR & Simulation
 
@@ -71,6 +71,16 @@ Open screen →
 A game HUD over a little village scene built only from Goozz UI parts: resource chips, a minimap that opens the village map, a floating harvest button and a pick-one-of-three level-up sheet. Tap Harvest, then pick a card.
 
 Open screen →
+
+## Illustrations
+
+**Village scene** Illustration
+
+The kit’s illustrated village, 1600 by 900, painted once for each material. It is the home picture of the Spatial world-map demo. Plain WebP files, MIT like the rest of the kit.
+
+- [![The village scene illustration in the plastic material](https://www.goozz.io/art/plastic/village-scene.webp)plastic](https://www.goozz.io/art/plastic/village-scene.webp)
+- [![The village scene illustration in the glass material](https://www.goozz.io/art/glass/village-scene.webp)glass](https://www.goozz.io/art/glass/village-scene.webp)
+- [![The village scene illustration in the paper material](https://www.goozz.io/art/paper/village-scene.webp)paper](https://www.goozz.io/art/paper/village-scene.webp)
 
 ## Interactive Sandboxes
 
