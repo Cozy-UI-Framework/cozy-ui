@@ -40,3 +40,11 @@ export const GLYPH_TABLE = {
   /** TrashGlyph: Goozz Icons `trash` */
   "trash": { icon: "trash", width: 2.6, shapes: [{ path: "M4.5 7h15" }, { path: "M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7" }, { path: "M6.2 7l.9 11.6a2 2 0 0 0 2 1.9h5.8a2 2 0 0 0 2-1.9L17.8 7" }] },
 } as const;
+
+/** The markers painted whole, in the icon's 24 grid: the line paths (stroked) and the tint paths under them (filled in their role's colour). */
+export const MARKER_TABLE = {
+  /** GameMap PlayerArrow: Goozz Icons `navigation-vertical` */
+  "player-arrow": { icon: "navigation-vertical", line: [{ path: "M12 3.5l6.9 15.6a.8.8 0 0 1-1.1 1L12 17l-5.8 3.1a.8.8 0 0 1-1.1-1Z" }], tint: [{ role: "secondary", path: "M12 3.5l6.9 15.6a.8.8 0 0 1-1.1 1L12 17l-5.8 3.1a.8.8 0 0 1-1.1-1Z" }] },
+  /** GameMap Flag: Goozz Icons `flag` */
+  "flag": { icon: "flag", line: [{ path: "M5 4.5c3-1.8 5.5 1.8 8.5 0s4.5-.5 5.5 0v9c-1-.5-2.5-1.8-5.5 0s-5.5-1.8-8.5 0" }, { path: "M5 4.5V21" }], tint: [{ role: "accent", path: "M5 4.5c3-1.8 5.5 1.8 8.5 0s4.5-.5 5.5 0v9c-1-.5-2.5-1.8-5.5 0s-5.5-1.8-8.5 0Z" }] },
+} as const;

@@ -7,7 +7,7 @@ import { Button } from "./button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { CheckGlyph } from "./glyphs";
-import { ChevronLeft } from "@goozz-ui/icons";
+import { ChevronLeft, MapPin } from "@goozz-ui/icons";
 
 /* A quest journal: a list with Active / Completed tabs and a details panel,
    plus a small HUD tracker. The game owns every quest and its status; this
@@ -130,15 +130,6 @@ function Bar({ value, target, label, labels }: { value: number; target: number; 
   );
 }
 
-function Pin(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="currentColor" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
-      <circle cx="12" cy="10" r="2.4" fill="var(--gz-surface-top)" />
-    </svg>
-  );
-}
-
 function Giver({ giver, fallback }: { giver?: Quest["giver"]; fallback: string }) {
   return (
     <span className="gz-quests__giver" aria-hidden>
@@ -251,7 +242,7 @@ function QuestLog<T = unknown>({
             <span className="gz-quests__row-bar" aria-hidden><span style={{ width: `${f * 100}%` }} /></span>
           </span>
           <span className="gz-quests__row-tags">
-            {q.tracked && isOpen(q) && <Pin className="gz-quests__pin" />}
+            {q.tracked && isOpen(q) && <MapPin className="gz-quests__pin" size={20} color="var(--gz-outline)" colors={{ accent: "currentColor" }} />}
             {status && <span className="gz-quests__tag" data-status={q.status}>{status}</span>}
           </span>
         </button>
@@ -308,7 +299,7 @@ function QuestLog<T = unknown>({
           {q.status === "complete" && onClaim && <Button variant="reward" onClick={() => onClaim(q)}>{L.claim}</Button>}
           {isOpen(q) && onTrack && (
             <Button variant="secondary" aria-pressed={!!q.tracked} onClick={() => onTrack(q, !q.tracked)}>
-              <Pin className="gz-quests__btn-pin" />{q.tracked ? L.tracking : L.track}
+              <MapPin className="gz-quests__btn-pin" size={18} />{q.tracked ? L.tracking : L.track}
             </Button>
           )}
           {q.status === "active" && onAbandon && <Button variant="outline" onClick={() => setConfirm(q)}>{L.abandon}</Button>}

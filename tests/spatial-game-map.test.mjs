@@ -12,10 +12,16 @@ import { colorWithAlpha, spatialPoseAt } from "../src/spatial/material.ts";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintMapBoard, paintPanelIcon, paintPin, paintPlayerArrow, paintRing } from "../src/spatial/game-map-paint.ts";
 import { pinLabelBox } from "../src/spatial/game-map-paint.ts";
 import { fogTilesOver, mapCentroid, mapPolygonBox, mapRegionAt, MAP_FOG_TILE, MAP_SHAPES } from "../src/spatial/map-path.ts";
+import { ICON_DATA } from "../packages/goozz-ui-icons/src/data/index.ts";
 import { MAP_ANIMATION, MAP_BOARD, MAP_LAYERS, MAP_LOOK, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK, mapClusterHalo, mapLabelColour, mapLabelLineHeight, mapSheetHeight, mapLook, mapPathLook, mapRead, mapRegionLook, mapRegionNames, mapMarkerIcon, mapMarkerLayout, mapPanelDivider, visibleMarkers } from "../src/spatial/game-map-state.ts";
 import { SPATIAL_DEFAULT_PALETTE as palette, SPATIAL_TOKEN_DEFAULTS as tokens } from "../src/spatial/tokens.ts";
 import { LAYER_RULE } from "../src/spatial/layer-rule.ts";
 import { mirrorMarks } from "../src/spatial/mirror-state.ts";
+
+// The canvas reads a path's `d` itself; under node there is no Path2D, so one is stood in that keeps the string.
+globalThis.Path2D ??= class {
+  constructor(d) { this.d = d; }
+};
 
 const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const map = source("../src/components/ui/game-map.tsx");
@@ -600,15 +606,21 @@ test("the player and the waypoint are the shapes the 2D component draws itself, 
   plastic.declares(".gz-map__waypoint > svg", "filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.2))");
   assert.deepEqual([MAP_MARK.player.side, MAP_MARK.player.iconBorder, MAP_MARK.player.iconFill, MAP_MARK.player.ring, MAP_MARK.player.ringBorder], [34, 3, 0.76, 10, 3]);
   assert.deepEqual([MAP_MARK.waypoint.width, MAP_MARK.waypoint.height, MAP_MARK.waypoint.anchorX, MAP_MARK.waypoint.anchorY], [32, 40, -0.25, -0.96]);
-  // The arrow and the flag, exactly as the 2D component's own <svg>s write them.
-  assert.ok(map.includes('<path d="M16 3 27 27 16 21 5 27Z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />'), "the arrow of PlayerArrow, kept where it is drawn");
-  assert.deepEqual([...MAP_SHAPES.playerArrow.size, MAP_SHAPES.playerArrow.points.map((p) => [...p])], [32, 32, [[16, 3], [27, 27], [16, 21], [5, 27]]]);
-  assert.ok(map.includes('<path d="M8 38V4" stroke="var(--gz-outline)" strokeWidth="3.5" strokeLinecap="round" />'), "the pole of Flag");
-  assert.ok(map.includes('<path d="M9 5h17l-4 6 4 6H9Z" fill="var(--gz-danger)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />'), "the pennant of Flag");
-  assert.deepEqual([...MAP_SHAPES.flag.size], [32, 40]);
-  assert.deepEqual([...MAP_SHAPES.flag.pole.from, ...MAP_SHAPES.flag.pole.to, MAP_SHAPES.flag.pole.width], [8, 38, 8, 4, 3.5]);
-  assert.deepEqual(MAP_SHAPES.flag.pennant.points.map((p) => [...p]), [[9, 5], [26, 5], [22, 11], [26, 17], [9, 17]], "M9 5h17l-4 6 4 6H9Z");
-  assert.deepEqual([MAP_SHAPES.flag.pennant.width], [3]);
+  // The arrow and the flag: Goozz Icons in the line hand, as the 2D component draws them, line and tint from the
+  // icons' own data, framed as its <svg> frames them.
+  assert.ok(map.includes('<NavigationVertical size={34} strokeWidth={2.4} color="var(--gz-outline)" colors={{ secondary: "var(--gz-reward)" }} />'), "PlayerArrow is NavigationVertical, an outline line over --gz-reward");
+  assert.ok(map.includes('const FLAG_FRAME = "0.5 -0.6 18 22.5";') && map.includes('viewBox={FLAG_FRAME}') && map.includes('colors={{ accent: "var(--gz-danger)" }}'), "Flag is the Flag icon in its frame, an outline line over --gz-danger");
+  for (const [mark, icon] of [[MAP_SHAPES.playerArrow, "navigation-vertical"], [MAP_SHAPES.flag, "flag"]]) {
+    assert.equal(mark.icon.icon, icon);
+    assert.deepEqual(mark.icon.line.map((l) => l.path), ICON_DATA[icon].line.map((l) => l.d), `${icon}: the line, from the icons' data`);
+    assert.deepEqual(mark.icon.tint.map((t) => [t.role, t.path]), ICON_DATA[icon].tint.map((t) => [t.role, t.d]), `${icon}: the tint, from the icons' data`);
+  }
+  assert.deepEqual([[...MAP_SHAPES.playerArrow.frame], MAP_SHAPES.playerArrow.width], [[0, 0, 24, 24], 2.4]);
+  assert.deepEqual([[...MAP_SHAPES.flag.frame], MAP_SHAPES.flag.width], [[0.5, -0.6, 18, 22.5], 2]);
+  // The flag's frame keeps the old marker's anchor: the foot of the pole (5, 21) near 25% across and 96% down.
+  const [fx, fy, fw, fh] = MAP_SHAPES.flag.frame;
+  assert.ok(Math.abs((5 - fx) / fw - 0.25) < 0.01 && Math.abs((21 - fy) / fh - 0.96) < 0.01, "the pole's foot is the anchor of .gz-map__waypoint");
+  assert.equal(fw / fh, 32 / 40, "the frame has the 32 x 40 box's shape");
   // The colours of both, as the rules name them.
   const look = mapLook(theme);
   assert.deepEqual([look.playerFill, look.playerStroke, look.flagFill, look.flagStroke], [cssColorString(cssColor("var(--gz-reward)", theme)), cssColorString(cssColor("var(--gz-outline)", theme)), cssColorString(cssColor("var(--gz-danger)", theme)), palette.outline.toLowerCase()]);
@@ -789,24 +801,28 @@ test("the painter paints a bubble, the flag, the arrow and the ring as their rul
   assert.ok(cluster.calls.some(([call, x, y, r]) => call === "arc" && x === 76 && y === 20 && r === 12), "the alert stands at right -3px top -3px, unturned");
   assert.ok(cluster.calls.some(([call, value]) => call === "= lineWidth" && value === 5), "the pill's outline is 2.5px wide");
 
-  // The flag: the pole first (3.5 wide, its ends round), then the pennant of --gz-danger on its 3px outline,
-  // and the whole of it again 2px down in the shadow's own colour.
+  // The flag: its tint filled in --gz-danger, its line over it in the outline (2 units of its grid, round), in the
+  // icon's grid framed as the <svg> frames it, and the whole of it again 2px down in the shadow's own colour.
   const flag = recorder();
-  paintFlag(flag.ctx, { fill: palette.danger, stroke: palette.outline, shadow: "rgba(0, 0, 0, 0.2)", scale: 2, side: 32, poleWidth: 3.5 });
+  paintFlag(flag.ctx, { fill: palette.danger, stroke: palette.outline, shadow: "rgba(0, 0, 0, 0.2)", scale: 2, side: 32 });
   assert.ok(flag.calls.some(([call, x, y]) => call === "translate" && x === 0 && y === 4), "the shadow is the flag 2px down");
   assert.ok(flag.calls.some(([call, value]) => call === "= strokeStyle" && value === "rgba(0, 0, 0, 0.2)"), "the shadow is in its own colour");
-  assert.ok(flag.calls.some(([call, x, y]) => call === "moveTo" && x === 16 && y === 76), "the pole runs from 8, 38 at 2 canvas px to one");
-  assert.ok(flag.calls.some(([call, value]) => call === "= lineWidth" && value === 7), "the pole is 3.5px wide");
-  assert.ok(flag.calls.some(([call, value]) => call === "= fillStyle" && value === palette.danger), "the pennant takes --gz-danger");
-  assert.ok(flag.calls.some(([call, value]) => call === "= lineWidth" && value === 6), "its outline is 3px wide");
+  assert.ok(flag.calls.some(([call, x, y]) => call === "scale" && x === 64 / 18 && y === 64 / 18), "18 units of the grid across the 32px box, at 2 canvas px to one");
+  assert.ok(flag.calls.some(([call, x, y]) => call === "translate" && x === -0.5 && y === 0.6), "framed from 0.5, -0.6");
+  assert.ok(flag.calls.some(([call, value]) => call === "= fillStyle" && value === palette.danger), "the tint takes --gz-danger");
+  assert.ok(flag.calls.some(([call, path]) => call === "fill" && path.d === MAP_SHAPES.flag.icon.tint[0].path), "the pennant's tint is filled");
+  assert.deepEqual(flag.calls.filter(([call, path]) => call === "stroke" && path.d).map(([, path]) => path.d).slice(-2), MAP_SHAPES.flag.icon.line.map((l) => l.path), "then its line, pennant and pole");
+  assert.ok(flag.calls.some(([call, value]) => call === "= lineWidth" && value === 2), "the line is 2 units of its grid");
+  assert.ok(!flag.calls.some(([call, path]) => call === "fill" && path && MAP_SHAPES.flag.icon.line.some((l) => l.path === path.d)), "the line is never filled");
 
-  // The arrow: fill over its 3-unit stroke, with the shadow of its rule before it.
+  // The arrow: NavigationVertical, --gz-reward under its outline line (2.4 units of its grid), with the shadow of its rule before it.
   const arrow = recorder();
   paintPlayerArrow(arrow.ctx, { fill: palette.reward, stroke: palette.outline, shadow: "rgba(0, 0, 0, 0.25)", scale: 2, side: 34 });
   assert.ok(arrow.calls.some(([call, x, y]) => call === "translate" && x === 0 && y === 4), "the shadow is the arrow 2px down");
-  assert.ok(arrow.calls.some(([call, x, y]) => call === "moveTo" && x === 34 && y === 6.375), "the arrow starts at 16, 3 of its 32-unit box, drawn 34px wide");
+  assert.ok(arrow.calls.some(([call, x, y]) => call === "scale" && x === 68 / 24 && y === 68 / 24), "the 24 grid across its 34px box");
   assert.ok(arrow.calls.some(([call, value]) => call === "= fillStyle" && value === palette.reward), "it takes --gz-reward");
-  assert.ok(arrow.calls.some(([call, value]) => call === "= lineWidth" && value === 6.375), "its outline is 3 units of the 34px it is drawn at");
+  assert.ok(arrow.calls.some(([call, value]) => call === "= lineWidth" && value === 2.4), "its line is 2.4 units of its grid");
+  assert.ok(arrow.calls.some(([call, path]) => call === "stroke" && path.d === MAP_SHAPES.playerArrow.icon.line[0].path), "the arrow's line, from the icon");
 
   // The ring of gz-map-ping: a circle of --gz-reward, 3px wide, on the 54px the inset -10px gives it.
   const ring = recorder();

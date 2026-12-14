@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
-import { LocateFixed, Search } from "@goozz-ui/icons";
+import { Flag as FlagIcon, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
 
 /* A world map and a HUD minimap that share one set of data, laid out like a
    modern maps app: small pins with labels that make room for each other,
@@ -247,21 +247,17 @@ function useLayout<T>(opts: {
 
 /* ---------- shared drawing layer ---------- */
 
+// The player arrow and the waypoint flag are Goozz Icons in the line hand: an outline line over a strong tint
+// (the palette's reward gold, its danger red), never a solid fill, so they stand out on any map art.
 function PlayerArrow() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden>
-      <path d="M16 3 27 27 16 21 5 27Z" fill="var(--gz-reward)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  );
+  return <NavigationVertical size={34} strokeWidth={2.4} color="var(--gz-outline)" colors={{ secondary: "var(--gz-reward)" }} />;
 }
 
+// The flag keeps the old marker's 32 x 40 box and its anchor (the foot of the pole at 25% across, 96% down: see
+// .gz-map__waypoint): the icon's 24 grid is framed so its pole lands there, the pennant's tip just past the frame.
+const FLAG_FRAME = "0.5 -0.6 18 22.5";
 function Flag() {
-  return (
-    <svg viewBox="0 0 32 40" aria-hidden>
-      <path d="M8 38V4" stroke="var(--gz-outline)" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M9 5h17l-4 6 4 6H9Z" fill="var(--gz-danger)" stroke="var(--gz-outline)" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  );
+  return <FlagIcon size={40} viewBox={FLAG_FRAME} width={32} height={40} overflow="visible" color="var(--gz-outline)" colors={{ accent: "var(--gz-danger)" }} />;
 }
 
 type LayerProps<T> = MapData<T> & {

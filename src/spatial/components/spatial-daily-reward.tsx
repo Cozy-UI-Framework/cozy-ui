@@ -4,6 +4,7 @@
 // draws the board and reports the tap. The arithmetic and the rule's words are in daily-reward-state.ts.
 import * as React from "react";
 import type { Currency } from "@/components/ui/economy-core";
+import { DailyStreakFlame } from "@/components/ui/daily-reward";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialRewardChip, type RewardChipCurrency } from "../reward-chip";
@@ -301,6 +302,8 @@ function SpatialDailyReward<T = unknown>({
             {streakText && (
               <>
                 <SpatialSurface size={[streakW * px(1), streakH * px(1)]} tone="reward" relief="flat" finish="plain" depth={0} border={tokens.border.thin} radius={tokens.radius.full} band={0} animate={false} material={material} position={own.place({ x: board.width - pad - streakW, y: pad + (headH - streakH) / 2, width: streakW, height: streakH }, 1)} />
+                {/* The streak's flame, the 2D component's own: the Flame icon, an outline line over its fire colours. */}
+                <SpatialIcon icon={<DailyStreakFlame />} size={DAILY_RULE.streakFlame} at={{ x: board.width - pad - streakW + DAILY_RULE.streakPadLeft + DAILY_RULE.streakFlame / 2, y: pad + headH / 2 }} lift={2} material={material} />
                 <SpatialText variant={streakStyle} box={{ x: board.width - pad - streakW + DAILY_RULE.streakPadLeft + DAILY_RULE.streakFlame + DAILY_RULE.streakGap, y: pad + headH / 2 }} lift={2} material={material}>
                   {streakText}
                 </SpatialText>

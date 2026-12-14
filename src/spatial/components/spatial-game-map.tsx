@@ -18,7 +18,7 @@ import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK,
 import type { MapView } from "../game-map-state";
 import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
-import { mapRegionAt, MAP_SHAPES } from "../map-path";
+import { mapRegionAt } from "../map-path";
 import { SpatialCast } from "../cast";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
@@ -489,7 +489,7 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
     // rule's translate(-25%, -96%) puts it.
     (ctx: CanvasRenderingContext2D, k: number) => {
       ctx.translate(3 * k, 3 * k);
-      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width, poleWidth: MAP_SHAPES.flag.pole.width });
+      paintFlag(ctx, { fill: look.flagFill, stroke: look.flagStroke, shadow: look.flagShadow, scale: k, side: mark.width });
     },
     [look.flagFill, look.flagStroke, look.flagShadow, mark.width],
   );

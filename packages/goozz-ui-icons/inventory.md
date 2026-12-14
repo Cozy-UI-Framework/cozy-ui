@@ -152,4 +152,35 @@ Source: the published registry `https://ui.shadcn.com/r/styles/new-york-v4/<item
 - **Left as art, on purpose:** the colour art icons (economy coin and gem, daily-reward flame, plot-grid seed, drops
   and spark), reward-reveal's star and level-up arrow, the map's player arrow and flag, quest-log's filled pin and
   dialogue-box's bouncing "more" triangle: filled, coloured game markers that are part of their component's look, not
-  line icons. Redrawing them to the line standard is a founder call.
+  line icons. Redrawing them to the line standard is a founder call. *Done in section 6.*
+
+## 6. Phase 4: the game markers in the line hand (2026-12-14)
+
+The founder asked for the markers of section 5 in the approved cozy line hand. Each is now a Goozz Icon: the line in
+`var(--gz-outline)`, the tint a strong game colour through the `colors` prop (never a solid fill), so a marker keeps
+its look on a light palette and on Lantern alike. Every one keeps its component's box and placement.
+
+| Marker | Was | Now | Tint |
+| --- | --- | --- | --- |
+| Economy coin (`DEFAULT_CURRENCIES.coin`) | 32-grid gold disc | `coin` | secondary `#F2C14E` |
+| Economy gem (`DEFAULT_CURRENCIES.gem`) | 32-grid blue gem | `gem` | soft `#7FC4E0` |
+| DailyReward streak flame (`DailyStreakFlame`, 20 px) | filled flame | `flame` (inner flame from 20 px) | secondary `#F2A33A`, accent `#FFE08A` |
+| PlotGrid seed | brown mound and seed | `seed` | primary `#E2A93A` |
+| PlotGrid drops (watered) | four filled drops | four `droplet`s at the old places and size | soft `#8CC8EE` |
+| PlotGrid spark (fertilized, 22 px) | filled green star | `sparkle` | secondary `#9BD25C` |
+| RewardReveal star (badge 132, big 110, sparks 22/16/14 px) | filled star | `reward-star` (**new**; its shine from 20 px) | secondary `var(--gz-reward)` |
+| RewardReveal level-up arrow (44 px) | solid outline arrow | `arrow-big-up` | secondary `#FFF6DA` |
+| GameMap player arrow (34 px) | filled arrow | `navigation-vertical`, line 2.4 | secondary `var(--gz-reward)` |
+| GameMap waypoint flag (32 x 40) | pole and filled pennant | `flag`, framed `viewBox="0.5 -0.6 18 22.5"` so the pole's foot stays the anchor | accent `var(--gz-danger)` |
+| QuestLog tracked pin (20 px) / Track button pin (18 px) | filled pin with a hole | `map-pin` (its heart from 20 px) | accent `currentColor` (primary) / the palette's accent in the button |
+| DialogueBox "more" triangle (28 px) | solid triangle | `dialogue-next` (**new**) | the palette's secondary |
+
+- **New icons (160 in all):** `reward-star` (a fat five-point star with a shine, no face, so it can carry a level
+  number) and `dialogue-next` (a soft triangle pointing down). Both in the `goozz` group.
+- **Goozz Spatial:** the player arrow and the flag are painted from the icons' own line and tint, generated into
+  `MARKER_TABLE` of `src/spatial/glyph-table.ts` with the glyphs (`pnpm icons:generate`); `MAP_SHAPES` holds each
+  mark's icon, frame and line width. The streak pill of `SpatialDailyReward` now draws its flame (it kept the room
+  for one but drew none), rasterised from the 2D `DailyStreakFlame`. The currencies were already rasterised from
+  `currency.icon`, so they follow the 2D coin and gem. Spatial's dialogue "next" is a labelled button and has no triangle.
+- **Still art:** the reward chest of RewardReveal (an illustration, not a marker) and the docs' example art
+  (map places, crops, items), which are app content, not kit icons.

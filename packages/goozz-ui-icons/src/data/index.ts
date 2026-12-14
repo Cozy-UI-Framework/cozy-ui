@@ -1350,6 +1350,15 @@ export const ICON_DATA = {
     line: [{ d: "M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0" }, { d: "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0", minSize: 20 }, { d: "M12.00 8.90L12.94 11.01L15.23 11.25L13.52 12.79L14.00 15.05L12.00 13.90L10.00 15.05L10.48 12.79L8.77 11.25L11.06 11.01Z", minSize: 20 }, { d: "M6.8 9.5a5.8 5.8 0 0 1 2.4-2.8" }],
     tint: [{ role: "secondary", natural: "#F4D98B", d: "M3.5 12a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0" }],
   },
+  "dialogue-next": {
+    name: "dialogue-next",
+    aliases: [],
+    tags: ["dialogue", "next", "continue", "more", "talk", "story", "game"],
+    category: "goozz",
+    style: "cozy",
+    line: [{ d: "M6.6 8.5h10.8a1.3 1.3 0 0 1 1 2.1l-5.4 6.9a1.3 1.3 0 0 1-2 0L5.6 10.6a1.3 1.3 0 0 1 1-2.1Z" }],
+    tint: [{ role: "secondary", natural: "#F4D98B", d: "M6.6 8.5h10.8a1.3 1.3 0 0 1 1 2.1l-5.4 6.9a1.3 1.3 0 0 1-2 0L5.6 10.6a1.3 1.3 0 0 1 1-2.1Z" }],
+  },
   "flask-round": {
     name: "flask-round",
     aliases: [],
@@ -1394,6 +1403,15 @@ export const ICON_DATA = {
     style: "cozy",
     line: [{ d: "M17 7V18a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-1H13v1a2 2 0 0 0 2 2" }, { d: "M7 17V6a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2v1H17" }, { d: "M10 9h4", minSize: 20 }, { d: "M10 12.5h4", minSize: 20 }],
     tint: [{ role: "primary", natural: "#F6C9A8", d: "M7 4h10.5a2 2 0 0 1 2 2v1H17v11a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-1H7Z" }],
+  },
+  "reward-star": {
+    name: "reward-star",
+    aliases: [],
+    tags: ["reward", "prize", "level", "badge", "rating", "game"],
+    category: "goozz",
+    style: "cozy",
+    line: [{ d: "M12.00 2.80L14.94 8.35L21.13 9.43L16.76 13.95L17.64 20.17L12.00 17.40L6.36 20.17L7.24 13.95L2.87 9.43L9.06 8.35Z" }, { d: "M10.4 8.6l.9-1.9", minSize: 20 }],
+    tint: [{ role: "secondary", natural: "#F4D98B", d: "M12.00 2.80L14.94 8.35L21.13 9.43L16.76 13.95L17.64 20.17L12.00 17.40L6.36 20.17L7.24 13.95L2.87 9.43L9.06 8.35Z" }],
   },
   "rice": {
     name: "rice",

@@ -48,3 +48,10 @@ const cupBody = "M4.5 10h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5Z";
 export const teacup = c("teacup", "tea cup drink rest break cozy", [cupBody, "M16.5 11.5h1a2.5 2.5 0 0 1 0 5h-1.4", "M4 21h13", detail(smallHeart(10.5, 5.6, 0.8))], [sky(cupBody), rose(smallHeart(10.5, 5.6, 0.8), 20)]);
 const flaskBody = "M9.5 3.5v5.7a6.5 6.5 0 1 0 5 0V3.5";
 export const flaskRound = c("flask-round", "potion chemistry lab experiment brew", [flaskBody, "M8.5 3.5h7", "M5.6 14.5h12.8", detail("M11 17.5h.01")], [sage("M5.55 14.5h12.9A6.5 6.5 0 1 1 5.55 14.5Z")]);
+
+const fatStar = star(12, 12.4, 9.6, 5);
+/** A reward star with a shine (the shine from 20 px up): level-up badges and reward bursts. No face: it carries a number. */
+export const rewardStar = c("reward-star", "reward prize level badge rating game", [fatStar, detail("M10.4 8.6l.9-1.9")], [honey(fatStar)]);
+const nextMark = "M6.6 8.5h10.8a1.3 1.3 0 0 1 1 2.1l-5.4 6.9a1.3 1.3 0 0 1-2 0L5.6 10.6a1.3 1.3 0 0 1 1-2.1Z";
+/** The "more to read" mark of a dialogue box: a soft triangle pointing down. */
+export const dialogueNext = c("dialogue-next", "dialogue next continue more talk story game", [nextMark], [honey(nextMark)]);

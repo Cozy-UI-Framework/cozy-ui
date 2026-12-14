@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Coin, Gem } from "@goozz-ui/icons";
 import { GameIcon } from "./game-core";
 
 /* Shared money pieces for the economy components (CurrencyBar, Shop,
@@ -26,20 +27,12 @@ export type CurrencyPrice = { currency: string; amount: number; was?: number };
 export type RealPrice = { real: string; was?: string };
 export type Price = CurrencyPrice | RealPrice | "free";
 
-const coinIcon = (
-  <svg viewBox="0 0 32 32" aria-hidden>
-    <circle cx="16" cy="16" r="12.5" fill="#F2C14E" stroke="var(--gz-outline)" strokeWidth="2.6" />
-    <circle cx="16" cy="16" r="7.5" fill="none" stroke="#D49A2A" strokeWidth="2.4" />
-    <path d="M10 11a8 8 0 0 1 6-3" fill="none" stroke="#FFF3C4" strokeWidth="2.2" strokeLinecap="round" />
-  </svg>
-);
-const gemIcon = (
-  <svg viewBox="0 0 32 32" aria-hidden>
-    <path d="M9 6h14l6 8-13 13L3 14Z" fill="#7FC4E0" stroke="var(--gz-outline)" strokeWidth="2.6" strokeLinejoin="round" />
-    <path d="M3 14h26M12 6l4 21 4-21" fill="none" stroke="#4F97C7" strokeWidth="1.8" strokeLinejoin="round" />
-    <path d="M10 9l-2.5 3.5" stroke="#E6F6FC" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
+// The two default currencies are Goozz Icons in the line hand: an outline line over a strong game tint (their own
+// gold and sky, in every palette), so a coin reads as a coin on a dark Lantern panel as on a light one. The coin is
+// drawn without its details (the inner ring and star, kept from 20 px): at the 20 to 30 px a wallet or a price shows
+// it they turn a gold coin into a dark medallion. size only picks the details; the slot's CSS sizes the icon.
+const coinIcon = <Coin size={16} color="var(--gz-outline)" colors={{ secondary: "#F2C14E" }} />;
+const gemIcon = <Gem color="var(--gz-outline)" colors={{ soft: "#7FC4E0" }} />;
 
 /** Two ready-made currencies. Pass your own map to any economy component. */
 export const DEFAULT_CURRENCIES: Record<string, Currency> = {

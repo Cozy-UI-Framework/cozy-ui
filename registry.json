@@ -1194,6 +1194,9 @@
           "path": "src/components/ui/economy-core.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1413,7 +1416,9 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "@goozz-ui/icons"
+      ]
     },
     {
       "name": "reward-reveal",
@@ -1614,7 +1619,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -3511,7 +3517,8 @@
       "registryDependencies": [
         "goozz-ui/goozz-ui/spatial-core",
         "goozz-ui/goozz-ui/spatial-button",
-        "goozz-ui/goozz-ui/economy-core"
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/daily-reward"
       ],
       "files": [
         {
