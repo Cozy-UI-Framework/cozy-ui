@@ -1,6 +1,6 @@
 # Goozz Paper
 
-An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is set in. 9 weights from Thin 100 to Black 900, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
+An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 
@@ -54,7 +54,7 @@ Sphinx of black quartz, judge my vow. Crème brûlée, façade, Łódź, Ångstr
 
 ## Character set
 
-496 characters: Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, plus the marks, punctuation and symbols below. Hover a character for its code point.
+496 characters in 5 groups, listed below. Hover a character for its code point.
 
 ### Basic Latin 95
 
@@ -563,7 +563,7 @@ Sphinx of black quartz, judge my vow. Crème brûlée, façade, Łódź, Ångstr
 
 ### In Goozz UI
 
-Goozz Paper is already included when you install `@goozz-ui/ui`: it is the font the kit is set in. Import the stylesheet once and every weight is available.
+Goozz Paper is already included when you install `@goozz-ui/ui`. Import the stylesheet once and every weight is available. The kit ships every weight as WOFF2, the same files as the downloads below.
 
 main.tsx:
 

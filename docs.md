@@ -15,6 +15,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 ## How it is built
 
 - **Tokens** in one JSON file become CSS variables: base sizes, depth, motion, and colour roles per palette.
+- **Type** is [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default (Plastic, Glass) and [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/) in the Paper material; [`data-font`](https://www.goozz.io/docs/materials/#typeface) picks one over the material.
 - **Skins** are plain classes (`gz-button`, `gz-card`) in one stylesheet, `goozz.css`. Tailwind is optional.
 - **Components** follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via [GoozzSoundProvider](https://www.goozz.io/docs/sound/).
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.

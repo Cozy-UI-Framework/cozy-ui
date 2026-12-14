@@ -1,0 +1,1 @@
+import{Gt as e,Ht as t}from"./index-DpteW8sx.js";var n=e(t(),1),r=globalThis?.document?n.useLayoutEffect:()=>{};export{r as t};

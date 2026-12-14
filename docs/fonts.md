@@ -4,11 +4,21 @@ The Goozz font kit: typefaces drawn for Goozz UI, free to download and use. Each
 
 ## Families
 
+### Goozz Sans
+
+Ăn quả nhớ kẻ trồng cây
+
+A soft, round UI sans. It is the font Goozz UI is set in by default, in the Plastic and Liquid Glass materials.
+
+UI sans, Text and Display2 optical sizes9 weights2856 charactersOFL 1.1
+
+[Open Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/)[Download .zip](https://www.goozz.io/fonts/goozz-sans.zip)
+
 ### Goozz Paper
 
 Ăn quả nhớ kẻ trồng cây
 
-An original rounded UI sans drawn by Goozz. It is the font Goozz UI itself is set in.
+An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material.
 
 Rounded UI sans9 weights496 charactersOFL 1.1
 

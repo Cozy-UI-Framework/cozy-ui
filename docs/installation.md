@@ -68,6 +68,7 @@ export default function App() {
 ```
 
 - On Tailwind CSS v4: import `@goozz-ui/ui/goozz.css` instead of `styles.css`.
+- `fonts.css` is optional and holds the kit's faces: [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default (Plastic, Glass) and [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/) in the Paper material. A browser downloads only the faces a page uses.
 - Tree-shakable: each component is its own ES module, and root 2D imports pull zero Three.js or WebXR code. Import a single control directly if you like: `@goozz-ui/ui/button`, `@goozz-ui/ui/game-shell`, `@goozz-ui/ui/knob`.
 
 ## shadcn/ui project: own the code (GitHub Registry)

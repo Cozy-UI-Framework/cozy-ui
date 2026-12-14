@@ -51,7 +51,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Goozz Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.
-   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the Goozz Paper font files). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
+   - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
 
@@ -106,8 +106,9 @@ The steps an agent follows after reading the prompt (new or existing project, an
 - [Game Kit](https://www.goozz.io/docs/game-ui.md): Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard.
 - [MCP server](https://www.goozz.io/docs/mcp.md): Give AI assistants the Goozz UI docs: an MCP server for Claude, Cursor, VS Code and mcpfs, with 2D, Game Kit, simulation, sound and 3D / VR / AR Spatial docs, install commands and tokens.
 - [Unity UI Toolkit](https://www.goozz.io/docs/unity.md): How Goozz UI tokens and class names map to Unity UI Toolkit (USS).
-- [Fonts](https://www.goozz.io/docs/fonts.md): The Goozz font kit: Goozz Paper. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.
-- [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper.md): Goozz Paper, the rounded UI sans of Goozz UI: 9 weights from Thin to Black, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.
+- [Fonts](https://www.goozz.io/docs/fonts.md): The Goozz font kit: Goozz Sans, Goozz Paper. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.
+- [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans.md): Goozz Sans, the default UI sans of Goozz UI: two optical sizes (Text and Display), 9 weights each from Thin to Black, Latin, Greek, Cyrillic and full Vietnamese, under the SIL Open Font License 1.1. Made by Goozz from Inter. Free to download as TTF and WOFF2.
+- [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper.md): Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.
 
 ## Components
 

@@ -248,6 +248,26 @@ import { SpatialPaper } from "@goozz-ui/ui/spatial";
 
 `motion` takes the same values as above, and a single object can opt out with `userData.ppMotion = "none"`. Reduced motion turns it off. `active` follows the material by default, so toggling back to plastic or glass restores the solid look.
 
+## Typeface
+
+Goozz UI is set in [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default, in Plastic and Liquid Glass: Goozz Sans Text for text and Goozz Sans Display (`--gz-font-family-display`) for headings of 24px and up. Under the Paper material it is set in [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/). Both come with `@goozz-ui/ui/fonts.css`.
+
+To pick the face yourself, whatever the material, set `data-font` on the page or on one section, like `data-material`. Without it, the face follows the material. The nearest `data-font` wins; Goozz Spatial follows `data-font` on `<html>`.
+
+```html
+<!-- Plastic, set in Goozz Paper -->
+<html data-font="paper">
+
+<!-- Paper, set in Goozz Sans -->
+<section data-material="paper" data-font="sans">…</section>
+```
+
+| Attribute | Face | Tokens |
+|---|---|---|
+| none (the default) | The material's: Goozz Sans, or Goozz Paper under Paper | `--gz-font-family`, `--gz-font-family-display` |
+| `data-font="sans"` | Goozz Sans Text and Display |
+| `data-font="paper"` | Goozz Paper |
+
 ## Side by side
 
 The same part, in each material:
@@ -258,6 +278,7 @@ The same part, in each material:
 | Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline |
 | Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching |
 | Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells |
+| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper |
 | Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss |
 | 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears |
 

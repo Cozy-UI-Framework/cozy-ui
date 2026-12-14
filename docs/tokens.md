@@ -66,7 +66,9 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
-| `--gz-font-family` | `"Goozz Paper", ui-rounded, system-ui, sans-serif` | Goozz Paper (SIL OFL 1.1): rounded sans, Latin, Latin Extended-A and full Vietnamese |
+| `--gz-font-family` | `"Goozz Sans Text", ui-sans-serif, system-ui, sans-serif` | Goozz Sans Text (SIL OFL 1.1): the default face (Plastic, Liquid Glass); Latin, Latin Extended-A and full Vietnamese. Goozz Paper under data-material=paper or data-font=paper |
+| `--gz-font-family-display` | `"Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif` | large headings, 24px and up: Goozz Sans Display (Goozz Paper under the Paper material) |
+| `--gz-font-family-paper` | `"Goozz Paper", ui-rounded, system-ui, sans-serif` | Goozz Paper (SIL OFL 1.1): the hand-drawn rounded face of the Paper material |
 | `--gz-font-weight-regular` | `400` |  |
 | `--gz-font-weight-thin` | `200` | display only, 24px and up |
 | `--gz-font-weight-strong` | `700` | numeric readouts and small labels that must stay legible when small |

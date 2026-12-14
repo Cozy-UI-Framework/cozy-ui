@@ -1,0 +1,1 @@
+import{Gt as e,Ht as t,Pt as n,d as r}from"./index-DpteW8sx.js";var i=e(t(),1),a=n();function o(){let[e,t]=(0,i.useState)(!1);return(0,a.jsx)(r,{variant:`success`,loading:e,onClick:()=>{t(!0),setTimeout(()=>t(!1),1600)},children:e?`Threshing…`:`Thresh rice`})}export{o as default};
