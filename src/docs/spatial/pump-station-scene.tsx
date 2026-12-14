@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { SpatialPaper } from "@/paper/spatial-paper";
 import { paperOptionsFor, usePaperMotion } from "../site/palette";
 import type { GaugeZone } from "@/components/ui/gauge";
@@ -59,6 +59,26 @@ const CAMERA_POSITIONS: Record<"front" | "behind" | "overview", [number, number,
   behind: [0, 1.4, -3.1],
   overview: [2.2, 1.85, 2.7],
 };
+
+const ORBIT_TARGET: [number, number, number] = [0, 0.72, 0];
+/** The widest view the presets were framed for: on a narrower one (a phone in portrait) the camera backs off along its
+ *  own line, so the station keeps the same width on screen and nothing is cut off at the sides. */
+const FRAMED_ASPECT = 1.45;
+
+/** A preset's camera position, pulled back for the canvas's aspect ratio. */
+export function framedCameraPosition(preset: [number, number, number], aspect: number): [number, number, number] {
+  const k = Math.min(2.3, Math.max(1, FRAMED_ASPECT / Math.max(0.2, aspect)) ** 0.85);
+  return [0, 1, 2].map((i) => ORBIT_TARGET[i] + (preset[i] - ORBIT_TARGET[i]) * k) as [number, number, number];
+}
+
+function FramedOrbitControls({ preset }: { preset: [number, number, number] }) {
+  const { size } = useThree();
+  const aspect = size.width / Math.max(1, size.height);
+  // Re-framed only when the aspect changes enough to matter, so a resize does not keep tugging the camera.
+  const bucket = Math.round(aspect * 10) / 10;
+  const position = React.useMemo(() => framedCameraPosition(preset, bucket), [preset, bucket]);
+  return <SpatialOrbitControls target={ORBIT_TARGET} cameraPosition={position} maxDistance={12} />;
+}
 
 function ValveWheel({
   valve,
@@ -358,10 +378,7 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
         />
         </SpatialPaper>
 
-        <SpatialOrbitControls
-          target={[0, 0.72, 0]}
-          cameraPosition={CAMERA_POSITIONS[props.cameraPreset]}
-        />
+        <FramedOrbitControls preset={CAMERA_POSITIONS[props.cameraPreset]} />
       </XR>
     </Canvas>
   );

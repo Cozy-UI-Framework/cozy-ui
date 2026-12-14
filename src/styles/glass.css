@@ -48,11 +48,12 @@
         filter var(--gz-motion-fast) ease-out;
     }
     .gz-button::before { display: none; }
-    /* disabled: the same capsule (the face of the rule above, the variant tints below), dimmed by components.css, with glass's own rim instead of a plastic wall */
+    /* disabled: the same capsule, sunk into the surface: no variant tint, no sheen, muted text and only glass's own rim */
     .gz-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"]):not([data-pending="true"]):not(.gz-button--ghost) {
       border-width: 0;
       border-radius: var(--gz-radius-full);
-      background: var(--gz-glass-sheen), var(--face-glass, var(--gz-glass-fill));
+      background: color-mix(in srgb, var(--gz-surface-sunken) 62%, transparent);
+      color: var(--gz-text-muted);
       -webkit-backdrop-filter: var(--gz-glass-control-filter);
       backdrop-filter: var(--gz-glass-control-filter);
       box-shadow: var(--gz-glass-rim);
@@ -608,7 +609,7 @@
     .gz-daily__tile[data-state="missed"] { border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent); background: color-mix(in srgb, var(--gz-surface-sunken) 50%, transparent); box-shadow: none; }
 
     /* ---------- GameShell: glass panels and overlays float over the stage ---------- */
-    .gz-gameshell__panel, .gz-gameshell__overlay {
+    .gz-gameshell__panel, .gz-gameshell__overlay, .gz-gameshell__menu--card {
       border-width: 0;
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent);
       -webkit-backdrop-filter: var(--gz-glass-board-filter);

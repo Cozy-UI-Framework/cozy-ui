@@ -5,6 +5,8 @@ import * as React from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Button } from "@/components/ui/button";
+import { GameShell, GameShellHud, GameShellMenu, GameShellMenuItem, GameShellMenuLabel, GameShellPanel, GameShellStage, useGameShellMobile } from "@/components/ui/game-shell";
+import { Check, SlidersHorizontal } from "@goozz-ui/icons";
 import { GoozzSoundProvider } from "@/components/ui/sound";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
@@ -56,7 +58,7 @@ export function DemoField({ label, children }: { label: string; children: React.
 /** How the controls are driven: Desktop 3D, VR or AR, one segmented control. VR and AR then offer a real WebXR
  * session; until one is entered (and on a desktop, where there is none) the stage shows what the mode does: a
  * controller ray to point with, or a tabletop to place the controls on. */
-function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emulation: XrEmulation; onLog: (message: string) => void }) {
+function useSpatialModeActions(xr: SpatialXrApi | null, emulation: XrEmulation, onLog: (message: string) => void) {
   const { mode, setMode, arPlacement, dispatchAr } = useSpatialContext();
   const enter = (kind: "immersive-vr" | "immersive-ar") => {
     const emulated = emulation.on(kind);
@@ -86,7 +88,38 @@ function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emu
       if (kind && emulation.on(kind)) enter(kind);
     });
   };
+  const toggleVr = () => {
+    if (xr?.sessionMode === "immersive-vr") {
+      void xr.exitXR().then(() => onLog("Left the VR session."));
+      return;
+    }
+    enter("immersive-vr");
+  };
+  const toggleAr = () => {
+    if (xr?.sessionMode === "immersive-ar") {
+      void xr.exitXR().then(() => onLog("Left the AR session."));
+      return;
+    }
+    enter("immersive-ar");
+  };
+  const place = () => {
+    // Put down in the middle of the table, where the preview starts, not wherever the pointer last brushed it.
+    dispatchAr({ type: "movePreview", position: [0, 0, 0] });
+    dispatchAr({ type: "confirmPlace" });
+    onLog("Controls placed on the tabletop. Drag empty space to orbit around them.");
+  };
+  const reposition = () => {
+    dispatchAr({ type: "reposition" });
+    onLog("AR: tap the tabletop to place the controls again.");
+  };
+  return { mode, arPlacement, choose, toggleVr, toggleAr, place, reposition };
+}
 
+/** How the controls are driven: Desktop 3D, VR or AR, one segmented control. VR and AR then offer a real WebXR
+ * session; until one is entered (and on a desktop, where there is none) the stage shows what the mode does: a
+ * controller ray to point with, or a tabletop to place the controls on. */
+function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emulation: XrEmulation; onLog: (message: string) => void }) {
+  const { mode, arPlacement, choose, toggleVr, toggleAr, place, reposition } = useSpatialModeActions(xr, emulation, onLog);
   return (
     <DemoField label="Mode">
       <ToggleGroup type="single" value={mode} onValueChange={(id) => id && choose(id)} aria-label="Spatial input mode">
@@ -97,63 +130,145 @@ function SpatialModeBar({ xr, emulation, onLog }: { xr: SpatialXrApi | null; emu
         ))}
       </ToggleGroup>
       {mode === "vr" && (
-        <Button
-          size="sm"
-          variant="reward"
-          onClick={() => {
-            if (xr?.sessionMode === "immersive-vr") {
-              void xr.exitXR().then(() => onLog("Left the VR session."));
-              return;
-            }
-            enter("immersive-vr");
-          }}
-        >
+        <Button size="sm" variant="reward" onClick={toggleVr}>
           {xr?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}
         </Button>
       )}
       {mode === "ar" && (
         <>
           {arPlacement.status === "preview" ? (
-            <Button
-              size="sm"
-              variant="success"
-              onClick={() => {
-                // Put down in the middle of the table, where the preview starts, not wherever the pointer last brushed it.
-                dispatchAr({ type: "movePreview", position: [0, 0, 0] });
-                dispatchAr({ type: "confirmPlace" });
-                onLog("Controls placed on the tabletop. Drag empty space to orbit around them.");
-              }}
-            >
+            <Button size="sm" variant="success" onClick={place}>
               Place controls
             </Button>
           ) : (
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                dispatchAr({ type: "reposition" });
-                onLog("AR: tap the tabletop to place the controls again.");
-              }}
-            >
+            <Button size="sm" variant="outline" onClick={reposition}>
               Reposition
             </Button>
           )}
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              if (xr?.sessionMode === "immersive-ar") {
-                void xr.exitXR().then(() => onLog("Left the AR session."));
-                return;
-              }
-              enter("immersive-ar");
-            }}
-          >
+          <Button size="sm" variant="secondary" onClick={toggleAr}>
             {xr?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}
           </Button>
         </>
       )}
     </DemoField>
+  );
+}
+
+/**
+ * A phone's Spatial demo: the stage is the screen. One compact row over it holds what the demo is doing (its status),
+ * a button for its controls (a bottom sheet) and the "⋯" menu (mode, WebXR, the emulated headset, material and the
+ * demo's on/off options); the demo's one primary action sits in the thumb zone.
+ */
+function SpatialPhoneFrame({
+  xr,
+  setXr,
+  emulation,
+  log,
+  setLog,
+  theme,
+  setMaterial,
+  toggles,
+  controls,
+  primary,
+  status,
+  title,
+  camera,
+  target,
+  orbit,
+  mounted,
+  children,
+}: {
+  xr: SpatialXrApi | null;
+  setXr: (api: SpatialXrApi) => void;
+  emulation: XrEmulation;
+  log: string;
+  setLog: (message: string) => void;
+  theme: { material?: GoozzSpatialMaterial };
+  setMaterial: (m: GoozzSpatialMaterial) => void;
+  toggles: SpatialDemoToggle[];
+  controls?: React.ReactNode;
+  primary?: React.ReactNode;
+  status: React.ReactNode;
+  title: string;
+  camera: SpatialDemoCanvasProps["camera"];
+  target: SpatialDemoCanvasProps["target"];
+  orbit?: SpatialDemoCanvasProps["orbit"];
+  mounted: boolean;
+  children: React.ReactNode;
+}) {
+  const { mode, arPlacement, choose, toggleVr, toggleAr, place, reposition } = useSpatialModeActions(xr, emulation, setLog);
+  const [controlsOpen, setControlsOpen] = React.useState(false);
+  const check = (on: boolean) => (on ? <Check size={20} tint={false} /> : <span />);
+  const sessionMode = xr?.sessionMode ?? "none";
+  const emulated = emulation.on(sessionMode === "immersive-ar" ? "immersive-ar" : "immersive-vr");
+  return (
+    <GameShell layout="fill" data-phone-layout>
+      <GameShellStage label={`${title}: 3D stage`}>
+        <div data-slot="spatial-stage" className="relative h-full w-full bg-[var(--gz-surface-sunken)]">
+          {mounted ? (
+            <SpatialDemoCanvas camera={camera} target={target} orbit={orbit} onXrApi={setXr}>
+              {children}
+            </SpatialDemoCanvas>
+          ) : (
+            <div className="grid h-full place-items-center text-sm text-[var(--gz-text-muted)]">Loading 3D Spatial scene…</div>
+          )}
+        </div>
+      </GameShellStage>
+      <GameShellHud position="top" compact>
+        <span className="demo-hud-pill max-w-[52vw] overflow-hidden text-ellipsis text-xs" aria-live="polite">{status}</span>
+        {controls && (
+          <Button size="icon-sm" variant="outline" className="ml-auto" aria-label={`${title} controls`} aria-expanded={controlsOpen} onClick={() => setControlsOpen(true)}>
+            <SlidersHorizontal size={20} tint={false} aria-hidden />
+          </Button>
+        )}
+        <GameShellMenu title={title} className={controls ? "ml-0" : undefined}>
+          <GameShellMenuLabel>Mode</GameShellMenuLabel>
+          {MODES.map((m) => (
+            <GameShellMenuItem key={m.id} icon={check(mode === m.id)} aria-current={mode === m.id || undefined} closeOnSelect={false} onClick={() => choose(m.id)}>
+              {m.label}
+            </GameShellMenuItem>
+          ))}
+          {mode === "vr" && <GameShellMenuItem onClick={toggleVr}>{sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}</GameShellMenuItem>}
+          {mode === "ar" && (
+            <>
+              {arPlacement.status !== "preview" && <GameShellMenuItem onClick={reposition}>Reposition controls</GameShellMenuItem>}
+              <GameShellMenuItem onClick={toggleAr}>{sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}</GameShellMenuItem>
+            </>
+          )}
+          <GameShellMenuItem pressed={emulated} detail={emulated ? "On" : "Off"} onClick={() => void emulation.setOn(!emulated)}>
+            Emulated Quest 3
+          </GameShellMenuItem>
+          <GameShellMenuLabel>Material</GameShellMenuLabel>
+          {MATERIALS.map((m) => (
+            <GameShellMenuItem key={m.id} icon={check(theme.material === m.id)} aria-current={theme.material === m.id || undefined} closeOnSelect={false} onClick={() => setMaterial(m.id)}>
+              {m.label}
+            </GameShellMenuItem>
+          ))}
+          {toggles.length > 0 && <GameShellMenuLabel>Options</GameShellMenuLabel>}
+          {toggles.map((option) => (
+            <GameShellMenuItem key={option.id} pressed={option.checked} detail={option.checked ? "On" : "Off"} onClick={() => option.onChange(!option.checked)}>
+              {option.label}
+            </GameShellMenuItem>
+          ))}
+        </GameShellMenu>
+      </GameShellHud>
+      {(primary || (mode === "ar" && arPlacement.status === "preview") || sessionMode !== "none") && (
+        <GameShellHud position="bottom" compact className="justify-center">
+          {mode === "ar" && arPlacement.status === "preview" ? (
+            <Button variant="success" onClick={place}>Place controls</Button>
+          ) : (
+            primary
+          )}
+          {sessionMode !== "none" && <EmulatedQuestSwitch emulation={emulation} sessionMode={sessionMode} onExit={() => xr?.exitXR()} />}
+        </GameShellHud>
+      )}
+      {controls && (
+        <GameShellPanel layerId="spatial-demo-controls" open={controlsOpen} onOpenChange={setControlsOpen} title={`${title} controls`} description={log || undefined}>
+          <div className="grid gap-4">{controls}</div>
+        </GameShellPanel>
+      )}
+      <SpatialA11yMirror />
+    </GameShell>
   );
 }
 
@@ -216,6 +331,22 @@ function VrRayHint({ target, inSession }: { target: THREE.Vector3; inSession: bo
       </mesh>
     </group>
   );
+}
+
+/** The widest view a demo's camera is framed for; on a narrower stage (a phone in portrait) it backs off along its line. */
+const FRAMED_ASPECT = 1.45;
+
+/** The orbit, with the camera pulled back on a stage narrower than the demo was framed for, so nothing is cut at the sides. */
+function FramedOrbit({ target, position, minDistance, maxDistance = 4.8, enabled }: { target: [number, number, number]; position: [number, number, number]; minDistance?: number; maxDistance?: number; enabled: boolean }) {
+  const { size } = useThree();
+  const bucket = Math.round((size.width / Math.max(1, size.height)) * 10) / 10;
+  const k = Math.min(2.3, Math.max(1, FRAMED_ASPECT / Math.max(0.2, bucket)) ** 0.85);
+  const framed = React.useMemo(
+    () => [0, 1, 2].map((i) => target[i] + (position[i] - target[i]) * k) as [number, number, number],
+    [k, target[0], target[1], target[2], position[0], position[1], position[2]], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const reach = Math.hypot(framed[0] - target[0], framed[1] - target[1], framed[2] - target[2]);
+  return <SpatialOrbitControls target={target} cameraPosition={framed} minDistance={minDistance} maxDistance={Math.max(maxDistance, reach + 0.5)} enabled={enabled} />;
 }
 
 /** How much of its size a demo scene keeps on the AR tabletop, so it stands inside the placement ring. */
@@ -293,7 +424,7 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
           </SpatialPaper>
           </SpatialArPlacementRig>
         </SpatialSessionContext.Provider>
-        <SpatialOrbitControls target={table ? look : target} cameraPosition={table ? tabletop : camera.position} minDistance={orbit?.minDistance} maxDistance={maxDistance} enabled={orbit?.enabled ?? true} />
+        <FramedOrbit target={table ? look : target} position={table ? tabletop : camera.position} minDistance={orbit?.minDistance} maxDistance={maxDistance} enabled={orbit?.enabled ?? true} />
       </XR>
     </Canvas>
   );
@@ -343,6 +474,13 @@ export type SpatialDemoFrameProps = {
   controls?: React.ReactNode;
   /** The values the demo is holding now, in one short line on the right of the toolbar. */
   status: React.ReactNode;
+  /** On a phone: the one action that stays over the stage, in the thumb zone (the rest go in a sheet and the "⋯" menu). */
+  primary?: React.ReactNode;
+  /** On a phone: the name of the demo, for its menu and its controls sheet. */
+  title?: string;
+  /** Use the phone layout (full-screen stage, compact HUD, "⋯" menu, controls sheet) below 768 px. The playground's
+   *  demos turn it on; component demos keep the toolbar. */
+  phoneLayout?: boolean;
   camera: SpatialDemoCanvasProps["camera"];
   target: SpatialDemoCanvasProps["target"];
   orbit?: SpatialDemoCanvasProps["orbit"];
@@ -357,7 +495,7 @@ export type SpatialDemoFrameProps = {
  * SpatialProvider, so the mirror and the controls share one input mode. In fullscreen the stage takes the height
  * the toolbar leaves.
  */
-export function SpatialDemoFrame({ toggles = [], controls, status, camera, target, orbit, children }: SpatialDemoFrameProps) {
+export function SpatialDemoFrame({ toggles = [], controls, status, primary, title = "3D demo", phoneLayout = false, camera, target, orbit, children }: SpatialDemoFrameProps) {
   const [mounted, setMounted] = React.useState(false);
   const [material, setMaterial] = React.useState<GoozzSpatialMaterial | undefined>(undefined);
   const [xr, setXr] = React.useState<SpatialXrApi | null>(null);
@@ -370,10 +508,18 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
   React.useEffect(() => setMounted(true), []);
 
   const pressed = toggles.filter((option) => option.checked).map((option) => option.id);
+  const phone = useGameShellMobile() && phoneLayout;
 
   return (
     <GoozzSoundProvider>
       <SpatialProvider material={material}>
+        {phone ? (
+          <SpatialPhoneFrame
+            {...{ xr, setXr, emulation, log, setLog, theme, setMaterial, toggles, controls, primary, status, title, camera, target, orbit, mounted }}
+          >
+            {children}
+          </SpatialPhoneFrame>
+        ) : (
         <div className="flex h-full w-full flex-col gap-3">
           <div className="grid gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 shadow-sm">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -432,6 +578,7 @@ export function SpatialDemoFrame({ toggles = [], controls, status, camera, targe
           </div>
           <SpatialA11yMirror />
         </div>
+        )}
       </SpatialProvider>
     </GoozzSoundProvider>
   );

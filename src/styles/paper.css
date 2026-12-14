@@ -165,7 +165,7 @@
     /* the stages a game or a map draws in are plain frames: a pencil line, no wall */
     :is(.gz-map, .gz-gameshell) { border-color: var(--paper-line); box-shadow: none; }
     .gz-plot__crop--withered { filter: grayscale(.85); }
-    .gz-gameshell__panel { background-image: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface)); }
+    .gz-gameshell__panel, .gz-gameshell__menu--card { background-image: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface)); }
   }
 }
 

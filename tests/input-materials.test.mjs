@@ -29,13 +29,20 @@ test("paper: a disabled field fades", () => {
   assert.match(paper, /:is\(\.gz-input, \.gz-textarea\):disabled \{ opacity: 0\.6/);
 });
 
-test("a disabled button keeps its face and is dimmed, in every material", () => {
-  const rule = components.match(/\.gz-button:disabled:not\(\[data-loading="true"\]\):not\(\[data-pending="true"\]\), [^{]*\{([^}]*)\}/);
+test("a disabled button keeps its shape and sinks toward the surface, in every material and palette", () => {
+  const rule = components.match(/\.gz-button:disabled:not\(\[data-loading="true"\]\):not\(\[data-pending="true"\]\),\s*[^{]*\{([^}]*)\}/);
   assert.ok(rule);
-  assert.match(rule[1], /opacity: 0\.55/);
-  assert.match(rule[1], /saturate\(0\.6\)/);
-  assert.doesNotMatch(rule[1], /--face:|--fg:|border-style: dashed|background:/);
-  assert.match(glass, /\.gz-button:is\(:disabled, \[aria-disabled="true"\]\)[^{]*\{ border-width: 0; border-radius: var\(--gz-radius-full\); background: var\(--gz-glass-sheen\), var\(--face-glass/);
+  // The face is mostly the sunken surface (a trace of the variant), the text muted, no glow, no contrasting wall.
+  assert.match(rule[1], /background: color-mix\(in srgb, var\(--face\) 16%, var\(--gz-surface-sunken\)\);/);
+  assert.match(rule[1], /color: var\(--gz-text-muted\);/);
+  assert.match(rule[1], /--glow: transparent;/);
+  assert.match(rule[1], /box-shadow: 0 var\(--lift\) 0 color-mix\(in srgb, var\(--gz-outline\) 30%, var\(--gz-surface-sunken\)\);/);
+  assert.doesNotMatch(rule[1], /var\(--wall\)|border-style: dashed|--face:/, "no variant wall, the same shape");
+  // Glass: the same capsule with no variant tint or sheen, muted text, only the rim.
+  assert.match(glass, /\.gz-button:is\(:disabled, \[aria-disabled="true"\]\)[^{]*\{ border-width: 0; border-radius: var\(--gz-radius-full\); background: color-mix\(in srgb, var\(--gz-surface-sunken\) 62%, transparent\); color: var\(--gz-text-muted\);/);
+  // Paper's face rule is the low-specificity .gz-button:where(…), so the disabled rule above wins over it, and the painter
+  // draws the face from that computed background colour.
+  assert.match(paper, /\.gz-button:where\(:not\(\.gz-button--ghost\)\) \{ --paper-face:/);
 });
 
 test("a search field's clear button is drawn with the kit's ink, not the browser's blue", () => {
