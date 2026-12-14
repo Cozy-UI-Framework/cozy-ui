@@ -20,6 +20,7 @@ function fakeAudioContext() {
     sampleRate: 44100,
     destination: {},
     resume: () => Promise.resolve(),
+    createDynamicsCompressor: () => ({ threshold:{}, ratio:{}, attack:{}, release:{}, connect(){} }),
     createOscillator: () => ({
       type: "triangle",
       frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
@@ -113,11 +114,26 @@ test("the materials sound different: glass is brighter than plastic, paper has n
   assert.ok(renderGoozzSound("paper", "press", 48000).length < renderGoozzSound("glass", "press", 48000).length);
 });
 
-test("the default pack picks the material around the element, else the page's, else plastic", () => {
+test("the material preset picks the material around the element, else the page's, else plastic", () => {
   const el = (value) => ({ closest: () => (value ? { getAttribute: () => value } : null) });
   assert.equal(soundMaterialFor(el("glass")), "glass");
   assert.equal(soundMaterialFor(el("paper")), "paper");
   assert.equal(soundMaterialFor(el("plastic")), "plastic");
   assert.equal(soundMaterialFor(el(null)), "plastic"); // no document under node: plastic
   assert.equal(getSoundPreset("glass").press === getSoundPreset("paper").press, false);
+});
+
+test("Lotus Drops is the default across materials and every cue reaches the audio graph", () => {
+  assert.equal(getSoundPreset("lotus-drops"), GOOZZ_SOUND_PRESET);
+  assert.notEqual(getSoundPreset("material"), GOOZZ_SOUND_PRESET);
+  const ctx = fakeAudioContext();
+  let voices = 0;
+  const make = ctx.createOscillator;
+  ctx.createOscillator = () => ({ ...make(), start() { voices++; } });
+  const engine = createSoundEngine({ createContext: () => ctx });
+  for (const cue of ALL_CUES) {
+    const before = voices;
+    assert.ok(engine.play(cue), cue);
+    assert.ok(voices > before, cue);
+  }
 });

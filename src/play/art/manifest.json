@@ -42,6 +42,12 @@
       "file2x": "aegon-film@2x.webp",
       "file3x": "aegon-film@3x.webp",
       "alt": "The film's own thumbnail, a coloured-pencil card titled The Targaryen Conquest, under the words A story told in Goozz."
+    },
+    "duck-siege": {
+      "file": "duck-siege.webp",
+      "file2x": "duck-siege@2x.webp",
+      "file3x": "duck-siege@3x.webp",
+      "alt": "Duck Siege in play with machines defending the winding path to Lotus Gate."
     }
   },
   "heroes": {

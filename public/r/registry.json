@@ -1756,6 +1756,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/lib/lotus-drops.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/lib/sound-engine.ts",
           "type": "registry:lib"
         }

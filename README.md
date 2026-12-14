@@ -41,7 +41,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 - **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
 - **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards, game moments (cut-ins, combo counters, victory banners) and more take plain data and emit events. You keep your game logic, store and checkout.
 - **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. The tint uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
-- **It sounds like it looks.** Lofi UI sound synthesised in code for every material: no audio files to license or ship.
+- **Lotus Drops** is the default [UI sound pack](https://www.goozz.io/docs/sound/). Web Audio synthesises soft button pops, wooden drops and rising reward tones on demand. Use `preset="material"` for the previous material-aware sound.
 - **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server (`@goozz-ui/mcp`) gives Claude, Cursor and Copilot the real docs.
 
 **Who it is for:** casual and life-sim game studios, simulation and digital-twin teams, VR and AR product teams, and web apps that want a warmer, more playful brand.
@@ -101,6 +101,14 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 | [**Bop the Mole**](https://www.goozz.io/demos/bop-the-mole/) | [**Village HUD** (block)](https://www.goozz.io/blocks/village-hud/) |
 | [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
+
+### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
+
+[![Duck Siege on Goozz Play](public/play/art/duck-siege.webp)](https://www.goozz.io/play/duck-siege/play/)
+
+Build seven types of machines on twelve sites along a winding road. Each wave brings more enemies. Pick a blessing, collect gear and track your best run. [Play now](https://www.goozz.io/play/duck-siege/play/) · [Game source](src/docs/examples/demo-duck-siege.tsx) · [Game skill](.claude/skills/game-skill/SKILL.md)
+
+Duck Siege uses the same [Lotus Drops voices](src/lib/lotus-drops.ts) as the UI. For a custom game mix, call `createLotusDrops(audioContext)` after a user gesture. Set channel percentages with `configure({ buttons: 65, combat: 65, rewards: 80 })`. Call `finish(true, "rare", false)` when the reward screen opens and `claimSound()` to end the phrase on collection. See the [game audio adapter](src/docs/duck-siege/audio.ts) for context cleanup and background music.
 
 More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
 

@@ -68,7 +68,7 @@ test("fullscreen: the Play click leaves an intent the player page reads once, an
 
 test("the player routes: one per game or app, noindex-excluded from the sitemap with a reason, never in the indexable routes", () => {
   const players = playerRoutes(store);
-  assert.deepEqual(players.sort(), ["/bop-the-mole/play", "/memory-match/play", "/pump-station/play", "/tiny-farm/play"]);
+  assert.deepEqual(players.sort(), ["/bop-the-mole/play", "/duck-siege/play", "/memory-match/play", "/pump-station/play", "/tiny-farm/play"]);
   for (const r of players) assert.ok(!playRoutes(store).includes(r), r);
   assert.equal(playerIdOf("/tiny-farm/play"), "tiny-farm");
   assert.equal(playerIdOf("/tiny-farm"), null);

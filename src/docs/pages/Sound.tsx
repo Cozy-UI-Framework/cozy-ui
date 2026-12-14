@@ -20,9 +20,8 @@ export function Sound() {
     <article>
       <h1 className="doc-h1">UI Sound &amp; Theme Packs</h1>
       <p className="doc-lead">
-        Optional UI sounds that match the material on screen: Plastic thocks and pops, Glass drops and glass,
-        Paper pencil and paper. Every cue is synthesised in code from small physical models: no audio files,
-        no MIDI, no beeps. Completely opt-in, with mute, volume and per-cue overrides.
+        Lotus Drops gives buttons a soft pop, drops a wooden bounce and upgrades a rising bell chord.
+        Enable sound with GoozzSoundProvider. Adjust volume, mute the mix or override individual cues.
       </p>
 
       <h2 className="doc-h2" id="playground">Try every cue</h2>
@@ -30,12 +29,10 @@ export function Sound() {
 
       <h2 className="doc-h2" id="language">Sound design language</h2>
       <p className="doc-p">
-        A sound is part of the material, like its light and its edge. Each cue is rendered sample by sample from a
-        small physical model (resonant modes that ring and die away, filtered noise for contact, friction and air),
-        then passed through a small lofi "tape": the lows are cut, the top is rolled off, and a gentle flutter and warm
-        saturation round it off. Goozz sounds are bright and cheerful on purpose: nothing booms, outcomes go up in a major
-        key, and an error is a soft "oops". Each cue is kept as a buffer. A few takes of each cue are rendered and played in turn, with a slight change of speed,
-        so pressing the same button twice never sounds identical.
+        The default pack uses Web Audio to layer short, pitched voices. A press falls in pitch and
+        the release springs back up. Repeated taps vary slightly. Duck Siege uses the same voices
+        for combos, victory music and item reveals. The optional material packs below use cached samples
+        synthesised on demand.
       </p>
       <div className="doc-table-wrap">
         <table className="doc-table">
@@ -51,7 +48,7 @@ export function Sound() {
         <li><strong>Paper</strong> is matte: taps, pencil grazes, page turns and an eraser, without any ringing tone except the pencil's own small wooden knock.</li>
       </ul>
       <p className="doc-p">
-        The default pack, <code className="doc-inline">goozz</code>, follows the material of the piece that made the sound (the nearest{" "}
+        Both <code className="doc-inline">goozz</code> and <code className="doc-inline">lotus-drops</code> select Lotus Drops. The previous default, <code className="doc-inline">preset="material"</code>, follows the material of the piece that made the sound (the nearest{" "}
         <code className="doc-inline">data-material</code>), so one page can mix all three. To fix one, pass{" "}
         <code className="doc-inline">preset="plastic"</code>, <code className="doc-inline">"glass"</code> or <code className="doc-inline">"paper"</code>. When you play a cue
         yourself, pass the element: <code className="doc-inline">play("success", buttonRef.current)</code>.
