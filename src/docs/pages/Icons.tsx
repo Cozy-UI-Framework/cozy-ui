@@ -1,16 +1,18 @@
-import { Fragment, useMemo, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import * as Icons from "@goozz-ui/icons";
 import { ICON_DATA, type IconData } from "../../../packages/goozz-ui-icons/src/data";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CodeBlock } from "../site/CodeBlock";
+import { copyText, type CopyResult } from "../site/clipboard";
+import { announce, importLine, jsxLine, pascal, svgOf } from "./icon-copy";
 
 const { TINT_DEFAULT_SENTENCE } = Icons;
 
-/** "chevron-down" → "ChevronDown": the export name, as Lucide names its components. */
-const pascal = (name: string) => name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("");
 const ALL = Object.values(ICON_DATA as Record<string, IconData>);
 const component = (name: string) => (Icons as unknown as Record<string, Icons.GoozzIcon>)[pascal(name)];
 /** The groups in gallery order: the order the data lists them in. */
@@ -66,28 +68,64 @@ function Gallery() {
   const [preset, setPreset] = useState<Preset>("palette");
   const [material, setMaterial] = useState<Material>("plastic");
   const [copied, setCopied] = useState("");
+  /** The icon whose popover is open, how the automatic copy went, and the cell the popover hangs on. */
+  const [active, setActive] = useState<{ name: string; result: CopyResult | "pending" } | null>(null);
+  const [svgResult, setSvgResult] = useState<CopyResult | null>(null);
+  const anchor = useRef<HTMLElement | null>(null);
+  const focusIn = useRef(false);
+  const escaped = useRef(false);
   const found = useMemo(() => ALL.filter((icon) => matches(icon, query)), [query]);
-  const copy = async (name: string) => {
-    const line = `import { ${pascal(name)} } from "@goozz-ui/icons";`;
-    try {
-      await navigator.clipboard.writeText(line);
-      setCopied(`Copied: ${line}`);
-    } catch {
-      setCopied(`Copy this: ${line}`);
-    }
+  // A search that hides the icon the popover hangs on closes it.
+  useEffect(() => {
+    if (active && !found.some((icon) => icon.name === active.name)) setActive(null);
+  }, [found, active]);
+  // When nothing could be written, select the import line so Ctrl/Cmd+C copies it.
+  const manual = active?.result === "manual" ? active.name : "";
+  useEffect(() => {
+    if (!manual) return;
+    const code = document.querySelector(".gz-icons-pop .doc-code code");
+    if (!code) return;
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }, [manual]);
+  const choose = async (name: string, cell: HTMLElement, byKeyboard: boolean) => {
+    const line = importLine(name);
+    anchor.current = cell;
+    focusIn.current = byKeyboard;
+    setSvgResult(null);
+    setActive({ name, result: "pending" });
+    const result = await copyText(line);
+    setCopied(announce(result, line));
+    // A later click may have moved the popover on: only the icon still open takes the result.
+    setActive((now) => (now && now.name === name ? { name, result } : now));
   };
   const tile = (icon: IconData) => {
     const Icon = component(icon.name);
     const also = icon.aliases.length ? ` (also ${icon.aliases.join(", ")})` : "";
     return (
       <li key={icon.name}>
-        <button type="button" className="gz-icons-gallery__tile" onClick={() => copy(icon.name)} title={`${icon.name}${also}: ${icon.tags.join(", ")}`} aria-label={`${icon.name}: copy the import of ${pascal(icon.name)}${also}`}>
+        <button
+          type="button"
+          className="gz-icons-gallery__tile"
+          data-icon={icon.name}
+          aria-expanded={active?.name === icon.name}
+          aria-haspopup="dialog"
+          onClick={(e) => choose(icon.name, e.currentTarget, e.detail === 0)}
+          title={`${icon.name}${also}: ${icon.tags.join(", ")}`}
+          aria-label={`${icon.name}: copy the import of ${pascal(icon.name)}${also}`}
+        >
           <Icon size={Number(size)} strokeWidth={Number(stroke)} tint={tint} colors={PRESETS[preset].colors} />
           <span className="gz-icons-gallery__name">{icon.name}</span>
         </button>
       </li>
     );
   };
+  const open = active ? ALL.find((icon) => icon.name === active.name) : undefined;
+  const OpenIcon = open ? component(open.name) : undefined;
+  const titleId = useId();
   return (
     <div className="gz-icons-gallery">
       <div className="gz-icons-gallery__controls">
@@ -124,7 +162,7 @@ function Gallery() {
           <Label htmlFor="icons-tint">Tint</Label>
         </div>
       </div>
-      <p className="gz-icons-gallery__status" role="status" aria-live="polite">{copied || "Click an icon to copy its import."}</p>
+      <p className="gz-icons-gallery__status" role="status" aria-live="polite">{copied || "Click an icon to copy its import and see its code."}</p>
       <div
         className={material === "glass" ? "gz-icons-gallery__stage gz-glass-backdrop" : "gz-icons-gallery__stage"}
         data-material={material === "plastic" ? undefined : material}
@@ -141,6 +179,57 @@ function Gallery() {
           ))
         )}
       </div>
+      <Popover open={!!open} onOpenChange={(next) => !next && setActive(null)}>
+        <PopoverAnchor virtualRef={anchor as React.RefObject<HTMLElement>} />
+        {open && OpenIcon && (
+          <PopoverContent
+            className="gz-icons-pop"
+            side="bottom"
+            align="center"
+            sideOffset={10}
+            collisionPadding={12}
+            aria-labelledby={titleId}
+            onOpenAutoFocus={(e) => {
+              // A pointer click keeps focus on the cell; the keyboard moves it into the popover.
+              if (!focusIn.current) e.preventDefault();
+            }}
+            onEscapeKeyDown={() => { escaped.current = true; }}
+            onCloseAutoFocus={(e) => {
+              // There is no trigger to give focus back to, so Escape hands it to the cell by hand.
+              e.preventDefault();
+              if (escaped.current) anchor.current?.focus();
+              escaped.current = false;
+            }}
+            onInteractOutside={(e) => {
+              // Another cell is not "outside": its own click moves the popover there.
+              if ((e.target as Element | null)?.closest?.(".gz-icons-gallery__tile")) e.preventDefault();
+            }}
+          >
+            <div className="gz-icons-pop__body">
+            <div className="gz-icons-pop__head">
+              <span className="gz-icons-pop__icon"><OpenIcon size={56} strokeWidth={Number(stroke)} tint={tint} colors={PRESETS[preset].colors} /></span>
+              <div className="min-w-0">
+                <h4 id={titleId} className="gz-icons-pop__name">{open.name}</h4>
+                <p className="gz-icons-pop__state" data-result={active?.result}>
+                  {active?.result === "manual" ? "Could not copy. Press Ctrl/Cmd+C to copy the import line." : active?.result === "copied" ? "Copied" : "Copying…"}
+                </p>
+              </div>
+            </div>
+            <CodeBlock title="Import" code={importLine(open.name)} />
+            <CodeBlock title="JSX" code={jsxLine(open.name)} />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="gz-icons-pop__svg"
+              onClick={async () => setSvgResult(await copyText(svgOf(open.name, { size: Number(size), strokeWidth: Number(stroke), tint, colors: PRESETS[preset].colors })))}
+            >
+              {svgResult === "copied" ? "SVG copied" : svgResult === "manual" ? "Could not copy the SVG" : "Copy SVG"}
+            </Button>
+            </div>
+          </PopoverContent>
+        )}
+      </Popover>
     </div>
   );
 }
