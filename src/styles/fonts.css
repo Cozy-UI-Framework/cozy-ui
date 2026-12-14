@@ -1,32 +1,59 @@
 /* Goozz Sans (SIL OFL 1.1, src/fonts/OFL-GoozzSans.txt; made by Goozz from Inter) and Goozz Paper (SIL OFL 1.1,
-   src/fonts/OFL.txt), WOFF2, weights 100 to 900. Goozz Sans Text is the default face (Plastic, Liquid Glass), Goozz Sans
+   src/fonts/OFL.txt), WOFF2, weights 100 to 900, upright and italic (18 faces per family). Goozz Sans Text is the default face (Plastic, Liquid Glass), Goozz Sans
    Display is for large headings, Goozz Paper is the face of the Paper material. Each file holds the same 496 characters
-   (Latin, Latin Extended-A, full Vietnamese). A browser downloads only the faces a page uses.
+   (Latin, Latin Extended-A, full Vietnamese). Italics are real drawn faces, not a slant the browser makes. A browser downloads only the faces a page uses.
    In your app: import "@goozz-ui/ui/fonts.css". */
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Thin.woff2") format("woff2"); font-weight: 100; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraLight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ThinItalic.woff2") format("woff2"); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-ExtraBoldItalic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Text"; src: url("../fonts/GoozzSansText-BlackItalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ThinItalic.woff2") format("woff2"); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-ExtraBoldItalic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Sans Display"; src: url("../fonts/GoozzSansDisplay-BlackItalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ThinItalic.woff2") format("woff2"); font-weight: 100; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-ExtraBoldItalic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Goozz Paper"; src: url("../fonts/GoozzPaper-BlackItalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }

@@ -1,8 +1,7 @@
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-Copyright 2026 Goozz (Solo Engineer, https://solo.engineer)
+Copyright 2026 Goozz (Solo Engineer, https://solo.engineer), with Reserved Font Name "Goozz Sans".
 
 Goozz Sans (Goozz Sans Text, Goozz Sans Display) is a Modified Version of Inter 4.1.
-No Reserved Font Name is declared.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
