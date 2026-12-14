@@ -2,6 +2,8 @@
 
 An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material. 9 weights from Thin 100 to Black 900, each with a true italic, 496 characters including full Vietnamese, free under the SIL Open Font License 1.1.
 
+Drawn by Goozz; the ampersand (&) is made from Goozz Sans, from Inter (The Inter Project Authors), SIL OFL 1.1.
+
 Rounded UI sans 9 weights 9 italics 496 characters OFL 1.1
 
 [Download the family (.zip)](https://www.goozz.io/fonts/goozz-paper.zip)[All fonts](https://www.goozz.io/docs/fonts/)
@@ -654,7 +656,7 @@ To serve them yourself, download the zip and copy the WOFF2 files next to your C
 
 ## Licence
 
-Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open Font License, Version 1.1. The Reserved Font Name is “Goozz Paper”.
+Goozz Paper is designed by Goozz (Solo Engineer) and licensed under the SIL Open Font License, Version 1.1. The Reserved Font Name is “Goozz Paper”. Drawn by Goozz; the ampersand (&) is made from Goozz Sans, from Inter (The Inter Project Authors), SIL OFL 1.1.
 
 - You may use it in any project, personal or commercial, in print, on the web and in apps.
 - You may embed it, copy it and pass it on, with the licence file.
