@@ -365,6 +365,7 @@ export default function DuckSiege() {
                   <Button
                     key={name}
                     title={desc}
+                    aria-label={name + ", " + price + " coins"}
                     aria-pressed={i === choice}
                     className="blueprint"
                     variant={choice === i ? "reward" : "outline"}

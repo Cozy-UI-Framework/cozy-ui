@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-BGvsSwt9.js";var t=e(`minus`,[`M5 12h14`]);export{t};

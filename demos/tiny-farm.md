@@ -7,6 +7,7 @@ Every piece of this game is a Goozz UI component plus a few lines of state. Open
 ## Source
 
 ```tsx
+import { useLandscapePhone } from "../game-phone";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +59,8 @@ export default function TinyFarm() {
   const [luck, setLuck] = useState(0);
   const [levelUp, setLevelUp] = useState(false);
   const [now, setNow] = useState(() => Date.now());
-  const phone = useGameShellMobile();
+  const landscape = useLandscapePhone();
+  const phone = useGameShellMobile() || landscape;
   const [shopOpen, setShopOpen] = useState(false);
   const [pop, setPop] = useState<{ i: number; text: string; key: number } | null>(null);
 
@@ -152,7 +154,8 @@ export default function TinyFarm() {
   );
 
   if (phone) {
-    const rows = Math.ceil(plots.length / 3);
+    const columns = landscape ? Math.min(5, Math.ceil(plots.length / 2)) : 3;
+    const rows = Math.ceil(plots.length / columns);
     return (
       <GameShell layout="fill" data-phone-layout className="demo-farm">
         <GameShellHud position="top" compact docked>
@@ -166,7 +169,7 @@ export default function TinyFarm() {
         </GameShellHud>
         <GameShellStage label="Farm plots">
           <div className="demo-board">
-            <div className="demo-board__grid" style={{ ["--cols" as string]: 3, ["--rows" as string]: rows }}>
+            <div className="demo-board__grid" style={{ ["--cols" as string]: columns, ["--rows" as string]: rows }}>
               {plots.map((p, i) => {
                 const g = p ? growth(p) : 0;
                 const ripe = p && g >= 1;
