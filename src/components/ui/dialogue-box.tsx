@@ -227,10 +227,10 @@ function DialogueBox<T = unknown>({
                   aria-label={`${i < 9 ? `${i + 1}. ` : ""}${plain(c)}${c.hint != null && typeof c.hint === "string" ? `, ${c.hint}` : ""}`}
                   onClick={() => { if (!c.disabled) onChoose?.(c, line); }}
                 >
-                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>
+                  <span className="gz-dialogue__key" aria-hidden>{i < 9 ? i + 1 : "·"}</span>{" "}
                   <span className="gz-dialogue__label" aria-hidden>
                     {c.label}
-                    {c.hint != null && <small>{c.hint}</small>}
+                    {c.hint != null && <>{" "}<small>{c.hint}</small></>}
                   </span>
                 </button>
               </li>

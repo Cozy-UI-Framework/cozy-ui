@@ -25,7 +25,7 @@ export const doc: ComponentDoc = {
     { name: "lowStock", type: "number", default: "5", description: "Shows \"3 left\" when `stock` is at or below this." },
     { name: "sort", type: "(a, b) => number", default: "items order", description: "Sort function for the featured row and the grid." },
     { name: "renderItem", type: "(item, state) => ReactNode", default: "", description: "Replace the inside of the card body. `state` is { soldOut, owned, affordable, canBuy, lowStock, featured }. Keep it non-interactive; the price and Buy button stay." },
-    { name: "labels", type: "Partial<ShopLabels>", default: "English", description: "buy, soldOut, owned, all, free, left(n), newStockIn(time), endsIn(time), bonus(bonus), discount(percent), notEnough." },
+    { name: "labels", type: "Partial<ShopLabels>", default: "English", description: "buy, soldOut, owned, all, free, left(n), newStockIn(time), endsIn(time), bonus(bonus), discount(percent), notEnough, was." },
     { name: "emptyText / rarities / label", type: "ReactNode / Record<string, RarityConfig> / string", default: '"Nothing for sale right now"', description: "Empty message, your own rarity set, and the accessible name of the list (defaults to the title)." },
   ],
   notes: [

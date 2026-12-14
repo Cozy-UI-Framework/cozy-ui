@@ -106,6 +106,8 @@ export type ShopLabels = {
   discount: (percent: number) => string;
   /** Screen reader text when the wallet is short. Default "not enough". */
   notEnough: string;
+  /** Screen reader word before a struck-out old real-money price. Default "was". */
+  was: string;
 };
 
 const DEFAULT_LABELS: ShopLabels = {
@@ -120,6 +122,7 @@ const DEFAULT_LABELS: ShopLabels = {
   bonus: (b) => <>{b} bonus</>,
   discount: (n) => `${n}% off`,
   notEnough: "not enough",
+  was: "was",
 };
 
 type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "onSelect"> & {
@@ -348,7 +351,9 @@ function Shop<T = unknown>({
                   className="gz-shop__buy"
                   disabled={!canBuy}
                   tabIndex={roving}
-                  aria-label={`${L.buy} ${n}, ${priceText}${!affordable ? `, ${L.notEnough}` : ""}`}
+                  // The name holds the button's visible text in its order (WCAG 2.5.3, label in name): the struck-out old
+                  // price, then the price, as "was $6.99, $4.99".
+                  aria-label={`${L.buy} ${n}, ${real?.was != null ? `${L.was} ${real.was}, ` : ""}${priceText}${!affordable ? `, ${L.notEnough}` : ""}`}
                   onClick={buyHere}
                 >
                   {real?.was != null && <s className="gz-shop__was">{real.was}</s>}
