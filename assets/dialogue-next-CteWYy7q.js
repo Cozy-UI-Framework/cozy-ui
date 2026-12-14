@@ -1,0 +1,1 @@
+import{Un as e}from"./index-D_NsvVXz.js";var t=e(`dialogue-next`,[`M6.6 8.5h10.8a1.3 1.3 0 0 1 1 2.1l-5.4 6.9a1.3 1.3 0 0 1-2 0L5.6 10.6a1.3 1.3 0 0 1 1-2.1Z`],[[`secondary`,`#F4D98B`,`M6.6 8.5h10.8a1.3 1.3 0 0 1 1 2.1l-5.4 6.9a1.3 1.3 0 0 1-2 0L5.6 10.6a1.3 1.3 0 0 1 1-2.1Z`]]);export{t};
