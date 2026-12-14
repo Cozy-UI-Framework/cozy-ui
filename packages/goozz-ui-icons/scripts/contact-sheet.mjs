@@ -1,6 +1,5 @@
-// Renders the contact sheets of the icons: one PNG per material (Plastic, Liquid Glass, Paper), each with the samples
-// at 16, 24 and 32 px, tint off and three colour presets, in the kit's real CSS (packages/goozz-ui/dist, from
-// pnpm build:package). Uses the Playwright installed with the system Node (/opt/node22); never installs browsers.
+// Renders the contact sheets of the icons: one PNG per group (see sheet-html.mjs for what each holds), in the kit's
+// real CSS (packages/goozz-ui/dist, from pnpm build:package). Uses the Playwright installed with the system Node (/opt/node22); never installs browsers.
 // Run from the repository root: pnpm icons:sheet [out-dir]   (default packages/goozz-ui-icons/sheets)
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,14 +27,14 @@ const { chromium } = require("/opt/node22/lib/node_modules/playwright");
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1200, height: 900 } });
-  for (const [material, html] of Object.entries(pages)) {
-    const file = join(out, `${material}.html`);
+  for (const [group, html] of Object.entries(pages)) {
+    const file = join(out, `${group}.html`);
     writeFileSync(file, html);
     const tab = await context.newPage();
     await tab.goto(pathToFileURL(file).href);
     await tab.evaluate(() => document.fonts.ready);
     const sheet = await tab.$(".sheet");
-    const png = join(out, `goozz-icons-${material}.png`);
+    const png = join(out, `goozz-icons-${group}.png`);
     await sheet.screenshot({ path: png });
     console.log(png);
     await tab.close();

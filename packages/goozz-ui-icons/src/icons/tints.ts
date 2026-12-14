@@ -2,7 +2,7 @@
 import type { TintRole } from "../roles";
 import type { TintPath } from "../types";
 
-const tint = (role: TintRole, natural: string) => (d: string): TintPath => ({ role, natural, d });
+const tint = (role: TintRole, natural: string) => (d: string, minSize?: number): TintPath => (minSize ? { role, natural, d, minSize } : { role, natural, d });
 
 /** Peach body (house wall, mail, user's head). */
 export const peach = tint("primary", "#F6C9A8");
@@ -20,3 +20,7 @@ export const sage = tint("soft", "#C8DDB0");
 /** Where the drawings came from (RB-004 step 7). */
 export const DRAFTED_2026_12_14 =
   "Original Goozz drawing: path data written by hand in code with AI assistance (Claude), from the direction B drafts the founder approved on 2026-12-14. Not traced or copied from any icon set.";
+
+/** Provenance of the icons drawn in phase 3, in the hand of the approved drafts. */
+export const DRAWN_PHASE_3 =
+  "Original Goozz drawing: path data written by hand in code with AI assistance (Claude) on 2026-12-14, in the hand of the approved direction B drafts. Not traced or copied from any icon set.";

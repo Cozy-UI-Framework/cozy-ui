@@ -1,7 +1,7 @@
 // An icon as SVG markup: the raw files of /svg and the reference for what the React component renders.
 // Dependency-free.
 import { tintFill, TINT_VARIABLE, type GoozzIconColors } from "./roles";
-import type { IconSource } from "./types";
+import { lineD, type IconSource } from "./types";
 
 /** The root attributes every Goozz icon shares, Lucide's own: 24 grid, stroke 2, round caps and joins, no fill. */
 export const SVG_DEFAULTS = {
@@ -23,7 +23,7 @@ export type SvgOptions = { tint?: boolean; colors?: GoozzIconColors; size?: numb
 /**
  * The icon as a standalone <svg>. The tint layer comes first (under the line), each path filled by its role: the
  * `colors` given, else the role's CSS variable, else the natural colour (also written as the fill attribute, for
- * renderers that ignore style). With a title the icon is labelled (role="img"); without one it is hidden from
+ * renderers that ignore style). Details with a `minSize` above `size` are left out. With a title the icon is labelled (role="img"); without one it is hidden from
  * assistive technology.
  */
 export function iconToSvg(icon: IconSource, options: SvgOptions = {}): string {
@@ -41,11 +41,13 @@ export function iconToSvg(icon: IconSource, options: SvgOptions = {}): string {
   const attrs = Object.entries(root).map(([k, v]) => `${k}="${escape(String(v))}"`).join(" ");
   const parts: string[] = [];
   if (title) parts.push(`<title>${escape(title)}</title>`);
-  if (tint && icon.tint.length) {
+  const shown = (minSize?: number) => !minSize || size >= minSize;
+  const tints = icon.tint.filter((t) => shown(t.minSize));
+  if (tint && tints.length) {
     parts.push(`<g class="gz-icon__tint" stroke="none" style="opacity:var(${TINT_VARIABLE},1)">`);
-    for (const t of icon.tint) parts.push(`<path d="${t.d}" fill="${t.natural}" style="fill:${escape(tintFill(t.role, t.natural, colors))}"/>`);
+    for (const t of tints) parts.push(`<path d="${t.d}" fill="${t.natural}" style="fill:${escape(tintFill(t.role, t.natural, colors))}"/>`);
     parts.push("</g>");
   }
-  for (const d of icon.line) parts.push(`<path d="${d}"/>`);
+  for (const line of icon.line) if (shown(typeof line === "string" ? undefined : line.minSize)) parts.push(`<path d="${lineD(line)}"/>`);
   return `<svg ${attrs}>${parts.join("")}</svg>\n`;
 }

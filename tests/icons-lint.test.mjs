@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { ICONS, pascalName, resolveIcon } from "../packages/goozz-ui-icons/src/icons/index.ts";
 import { lintIcons } from "../packages/goozz-ui-icons/src/lint.ts";
 import { iconToSvg } from "../packages/goozz-ui-icons/src/svg.ts";
+import { lineD } from "../packages/goozz-ui-icons/src/types.ts";
 import { TINT_ROLES } from "../packages/goozz-ui-icons/src/roles.ts";
 import { staleFiles } from "../packages/goozz-ui-icons/scripts/generate.mjs";
 import { ICON_DATA } from "../packages/goozz-ui-icons/src/data/index.ts";
@@ -17,9 +18,31 @@ test("the lint passes on every icon source", () => {
   assert.deepEqual(lintIcons(ICONS), []);
 });
 
-test("phase 1 samples: twelve icons, plain and cozy mixed", () => {
-  assert.deepEqual(ICONS.map((i) => i.name), ["x", "check", "chevron-down", "search", "house", "heart", "bell", "mail", "sun", "cloud", "coin", "chest"]);
-  for (const name of ["x", "check", "chevron-down"]) assert.equal(ICONS.find((i) => i.name === name).style, "plain");
+test("the set: about 120 icons or more in nine groups, plain for function and cozy for stories", () => {
+  assert.ok(ICONS.length >= 120, `${ICONS.length} icons`);
+  const groups = new Set(ICONS.map((i) => i.category));
+  assert.deepEqual([...groups], ["actions", "arrows", "status", "files", "people", "commerce", "media", "world", "goozz"]);
+  for (const name of ["x", "check", "chevron-down", "chevron-up", "chevron-left", "chevron-right", "plus", "minus", "menu", "arrow-right", "loader-circle"]) assert.equal(resolveIcon(name)?.style, "plain", name);
+  for (const name of ["search", "house", "heart", "bell", "mail", "sun", "cloud", "coin", "chest", "map-pin"]) assert.equal(resolveIcon(name)?.style, "cozy", name);
+  // Every group of the game kit's extras is there.
+  for (const name of ["coin", "chest", "rice", "seed", "heart-half", "skill-node", "inventory-bag", "quest-scroll", "mushroom", "teacup"]) assert.ok(resolveIcon(name), name);
+});
+
+test("small sizes: details carry a minSize, and the 16 px rendering leaves them out", () => {
+  const details = (name) => resolveIcon(name).line.filter((l) => typeof l !== "string").map(lineD);
+  // The coin's star and the sun's face are details; so are the cloud's and the star's faces and the mail's seal.
+  for (const name of ["coin", "sun", "cloud", "star", "mail", "bell", "chest", "map-pin"]) assert.ok(details(name).length, `${name} has details`);
+  for (const icon of ICONS) {
+    const small = iconToSvg(icon, { size: 16 });
+    for (const d of icon.line.filter((l) => typeof l !== "string").map(lineD)) assert.ok(!small.includes(`d="${d}"`), `${icon.name}: ${d} at 16 px`);
+    const big = iconToSvg(icon, { size: 24 });
+    for (const line of icon.line) assert.ok(big.includes(`d="${lineD(line)}"`), `${icon.name} at 24 px`);
+  }
+  // The map-pin's heart is line only: no tint path draws it.
+  const pin = resolveIcon("map-pin");
+  assert.equal(pin.tint.length, 1);
+  assert.equal(pin.tint[0].role, "accent");
+  assert.ok(!pin.tint.some((t) => details("map-pin").includes(t.d)));
 });
 
 test("the lint keeps the 24 grid with 1 px clear, stroke included", () => {
@@ -67,7 +90,7 @@ test("the rendered line layer: round caps and joins, currentColor, no fill, tint
     const lines = svg.slice(svg.indexOf("</g>") + 1).match(/<path [^>]*>/g) ?? [];
     assert.equal(lines.length, icon.line.length, icon.name);
     for (const p of lines) assert.doesNotMatch(p, /fill|stroke|style/, `${icon.name}: ${p}`);
-    if (icon.tint.length) assert.ok(svg.indexOf("gz-icon__tint") < svg.indexOf(`<path d="${icon.line[0]}"/>`), `${icon.name}: the tint comes first, under the line`);
+    if (icon.tint.length) assert.ok(svg.indexOf("gz-icon__tint") < svg.indexOf(`<path d="${lineD(icon.line[0])}"/>`), `${icon.name}: the tint comes first, under the line`);
     else assert.doesNotMatch(svg, /gz-icon__tint/);
   }
   assert.match(iconToSvg(ICONS[0], { title: "Close" }), /role="img"><title>Close<\/title>/);
@@ -78,7 +101,7 @@ test("the generated React and data modules are up to date with the sources", () 
   assert.deepEqual(Object.keys(ICON_DATA), ICONS.map((i) => i.name));
   for (const icon of ICONS) {
     const data = ICON_DATA[icon.name];
-    assert.deepEqual(data.line, icon.line);
-    assert.deepEqual(data.tint, icon.tint.map(({ role, natural, d }) => ({ role, natural, d })));
+    assert.deepEqual(data.line, icon.line.map((l) => (typeof l === "string" ? { d: l } : { d: l.d, minSize: l.minSize })));
+    assert.deepEqual(data.tint, icon.tint.map(({ role, natural, d, minSize }) => (minSize ? { role, natural, d, minSize } : { role, natural, d })));
   }
 });

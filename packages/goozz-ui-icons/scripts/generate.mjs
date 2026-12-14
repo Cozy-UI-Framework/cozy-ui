@@ -20,14 +20,14 @@ export const exportNames = (icon) => [icon.name, ...icon.aliases].flatMap((n) =>
 
 const componentFile = (icon) => {
   const [main, ...others] = exportNames(icon);
-  const tint = icon.tint.map((t) => `  [${q(t.role)}, ${q(t.natural)}, ${q(t.d)}],`).join("\n");
+  const tint = icon.tint.map((t) => `  [${q(t.role)}, ${q(t.natural)}, ${q(t.d)}${t.minSize ? `, ${t.minSize}` : ""}],`).join("\n");
   return `${HEADER}import { createIcon } from "../create-icon";
 
 /**
  * ${main} (\`${icon.name}\`${icon.aliases.length ? `, alias ${icon.aliases.map((a) => `\`${a}\``).join(", ")}` : ""}): ${icon.style === "plain" ? "a plain line icon, no tint" : "a line icon with a soft tint under it"}. Tags: ${icon.tags.join(", ")}.
  */
 const ${main} = createIcon(${q(icon.name)}, [
-${icon.line.map((d) => `  ${q(d)},`).join("\n")}
+${icon.line.map((l) => (typeof l === "string" ? `  ${q(l)},` : `  [${q(l.d)}, ${l.minSize}],`)).join("\n")}
 ]${icon.tint.length ? `, [\n${tint}\n]` : ""});
 
 export default ${main};
@@ -36,8 +36,8 @@ export { ${[main, ...others.map((n) => `${main} as ${n}`)].join(", ")} };
 };
 
 const indexFile = () =>
-  `${HEADER}export { createIcon, isLabelled } from "./create-icon";
-export type { GoozzIcon, GoozzIconColors, GoozzIconProps, IconTint, TintRole } from "./create-icon";
+  `${HEADER}export { createIcon, isLabelled, renderedSize } from "./create-icon";
+export type { GoozzIcon, GoozzIconColors, GoozzIconProps, IconLine, IconTint, TintRole } from "./create-icon";
 export { TINT_DEFAULT_SENTENCE, TINT_ROLES } from "../roles";
 ${ICONS.map((icon) => `export { ${exportNames(icon).join(", ")} } from "./icons/${icon.name}";`).join("\n")}
 `;
@@ -48,8 +48,8 @@ const dataFile = () => {
     name: ${q(icon.name)},
     aliases: [${icon.aliases.map(q).join(", ")}],
     style: ${q(icon.style)},
-    line: [${icon.line.map(q).join(", ")}],
-    tint: [${icon.tint.map((t) => `{ role: ${q(t.role)}, natural: ${q(t.natural)}, d: ${q(t.d)} }`).join(", ")}],
+    line: [${icon.line.map((l) => (typeof l === "string" ? `{ d: ${q(l)} }` : `{ d: ${q(l.d)}, minSize: ${l.minSize} }`)).join(", ")}],
+    tint: [${icon.tint.map((t) => `{ role: ${q(t.role)}, natural: ${q(t.natural)}, d: ${q(t.d)}${t.minSize ? `, minSize: ${t.minSize}` : ""} }`).join(", ")}],
   },`,
   );
   return `${HEADER}// The path arrays of every icon, for Goozz Spatial (a canvas strokes the line with Path2D at width 2, round caps and
@@ -60,10 +60,10 @@ export type IconData = {
   readonly name: string;
   readonly aliases: readonly string[];
   readonly style: "plain" | "cozy";
-  /** Centreline paths on the 24 grid: stroke them, never fill them. */
-  readonly line: readonly string[];
+  /** Centreline paths on the 24 grid: stroke them, never fill them. One with a minSize is drawn only at that many px or more. */
+  readonly line: readonly { readonly d: string; readonly minSize?: number }[];
   /** Filled under the line, in the colour of the role (natural is the fallback). */
-  readonly tint: readonly { readonly role: TintRole; readonly natural: string; readonly d: string }[];
+  readonly tint: readonly { readonly role: TintRole; readonly natural: string; readonly d: string; readonly minSize?: number }[];
 };
 
 export const ICON_DATA = {

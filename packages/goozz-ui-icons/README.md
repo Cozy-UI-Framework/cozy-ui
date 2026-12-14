@@ -6,8 +6,9 @@ Original line icons for [Goozz UI](https://www.goozz.io/), drawn on Lucide's gri
 24 × 24, stroke 2, round caps and joins, `currentColor`, Lucide's kebab names and PascalCase exports, and the same
 props. Under the line sits an optional tint layer in four colour roles you set.
 
-**Status: preview (phase 1).** Twelve sample icons and the engine. Not published to npm; the package is `private` until
-the founder approves the samples and the kit moves onto it.
+157 icons in nine groups (actions, arrows, status, files, people, commerce, media, world, and Goozz extras for games:
+coin, chest, rice, seed, heart-half, skill-node and more). Functional icons (x, check, chevrons, arrows, menus) are
+plain; the others carry a small story and a tint. Browse them at <https://www.goozz.io/docs/icons>.
 
 ## Usage
 
@@ -29,7 +30,7 @@ import { House, Search, XIcon } from "@goozz-ui/icons";
 
 | Prop | Default | |
 |---|---|---|
-| `size` | `24` | width and height |
+| `size` | `24` | width and height; a number (or `"16px"`) below 20 leaves out the small details (see Small sizes) |
 | `color` | `currentColor` | the line colour |
 | `strokeWidth` | `2` | the line width, in grid units |
 | `absoluteStrokeWidth` | `false` | keep the line `strokeWidth` px wide at any size (`strokeWidth * 24 / size`, as lucide-react) |
@@ -41,6 +42,15 @@ import { House, Search, XIcon } from "@goozz-ui/icons";
 Every component is also exported with an `Icon` suffix (`XIcon`, as shadcn/ui imports from lucide-react), and under
 Lucide's aliases (`Home` for `House`). `createIcon(name, line, tint)` makes an icon of your own on the same grid.
 
+## Small sizes
+
+A line or tint path can carry a `minSize`: it is drawn only when the icon renders at that many px or more. The coin's
+star, the sun's and the cloud's faces, the mail's heart seal and other fine details carry `minSize: 20`, so at 16 px
+they are left out instead of blurring into a blob; the shape that names the icon always stays. The rendered size is
+`size` as a number (`16`, `"16px"`); a CSS size (`"1em"`, `"1.25rem"`) cannot be known before layout, so such an icon
+keeps all its details. In your own icons, pass `[d, minSize]` for a detail line and a fourth `minSize` element for a
+tint path to `createIcon`.
+
 ## Colour roles
 
 Every tint path names one role: `primary` (the main body), `secondary` (the second part), `accent` (small highlights)
@@ -51,6 +61,9 @@ or `soft` (calm backgrounds). Its colour is, most specific first:
 3. the icon's own natural colour (the `var()` fallback).
 
 `--gz-icon-tint` scales the whole tint layer: `1` by default, `0` hides it.
+
+Goozz UI's five palettes set the four variables for you (Village, Meadow, Lotus and River warm, soft and light; Lantern
+muted, so its light line still reads), each at 3:1 or more against `--gz-text`; `pnpm contrast` checks them.
 
 ## Materials
 

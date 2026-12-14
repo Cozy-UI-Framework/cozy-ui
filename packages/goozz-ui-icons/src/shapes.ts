@@ -35,3 +35,6 @@ export const rays = (count: number, from: number, to: number) =>
 
 /** A soft face for sky things only (sun, cloud, star): two dot eyes at height `y` and a small smile under them. */
 export const face = (y: number) => [`M10.3 ${n(y)}h.01`, `M13.7 ${n(y)}h.01`, `M10.9 ${n(y + 1.8)}a1.3 1.3 0 0 0 2.2 0`];
+
+/** A detail of the line, drawn only at `minSize` px and up (20 by default): below it, it would blob at stroke 2. */
+export const detail = (d: string, minSize = 20) => ({ d, minSize }) as const;

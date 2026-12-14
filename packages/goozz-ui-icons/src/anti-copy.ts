@@ -1,7 +1,7 @@
 // The anti-copy guard: is a Goozz drawing a near copy of a reference icon? Dependency-free; the reference set is
 // handed in (the package's test reads Lucide from its devDependency, so no Lucide path data lives in this repo).
 import { flatten, samplePoints, type Point } from "./path";
-import type { IconSource } from "./types";
+import { lineD, type IconSource } from "./types";
 
 /** An element of a reference icon, as Lucide's icon nodes write them: [tag, attributes]. */
 export type ReferenceNode = readonly [string, Record<string, string | number>];
@@ -68,9 +68,31 @@ export const canonical = (d: string) =>
     .map((poly) => poly.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" "))
     .join("|");
 
+/**
+ * A primitive: one dot, one straight stroke or one full ring. Hundreds of icons in any set hold the same ones (an
+ * ellipsis dot, a centred ring), so a primitive written the same is no evidence of copying; whole drawings still go
+ * through the distance checks.
+ */
+export const isPrimitive = (d: string) => {
+  const polys = flatten(d, 8);
+  if (polys.length !== 1) return false;
+  const poly = polys[0];
+  const xs = poly.map((p) => p[0]);
+  const ys = poly.map((p) => p[1]);
+  const [w, h] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+  if (w <= 0.1 && h <= 0.1) return true;
+  const [first, last] = [poly[0], poly[poly.length - 1]];
+  const chord = Math.hypot(last[0] - first[0], last[1] - first[1]);
+  const length = poly.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - poly[i][0], p[1] - poly[i][1]), 0);
+  if (length - chord < 1e-6) return true;
+  const [cx, cy] = [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2];
+  const radii = poly.map(([x, y]) => Math.hypot(x - cx, y - cy));
+  return chord < 1e-6 && Math.max(...radii) - Math.min(...radii) < 0.02;
+};
+
 export type Finding = { icon: string; reference: string; kind: "same path" | "near copy" | "contained"; mean: number; max: number };
 
-type Prepared = { name: string; points: Point[]; paths: Set<string>; box: [number, number, number, number]; grid: Map<string, Point[]> };
+type Prepared = { name: string; points: Point[]; paths: Set<string>; distinct: Set<string>; box: [number, number, number, number]; grid: Map<string, Point[]> };
 
 const CELL = 1;
 const key = (x: number, y: number) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`;
@@ -86,7 +108,8 @@ const prepare = (name: string, paths: readonly string[]): Prepared => {
     if (cell) cell.push(p);
     else grid.set(k, [p]);
   }
-  return { name, points, paths: new Set(paths.map(canonical)), box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], grid };
+  const distinct = new Set(paths.filter((d) => !isPrimitive(d)).map(canonical));
+  return { name, points, paths: new Set(paths.map(canonical)), distinct, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], grid };
 };
 
 /** Distance from a point to the nearest point of a drawing, looked up in its grid; anything past `cap` reads as `cap`. */
@@ -139,9 +162,10 @@ export function findCopies(icons: readonly IconSource[], references: Readonly<Re
   const findings: Finding[] = [];
   for (const icon of icons) {
     if (icon.name in exempt) continue;
-    const ours = prepare(icon.name, icon.line);
+    const ours = prepare(icon.name, icon.line.map(lineD));
+    const distinctOurs = prepare(icon.name, icon.line.map(lineD).filter((d) => !isPrimitive(d)));
     for (const ref of refs) {
-      if ([...ours.paths].some((p) => ref.paths.has(p))) {
+      if ([...ours.distinct].some((p) => ref.paths.has(p))) {
         findings.push({ icon: icon.name, reference: ref.name, kind: "same path", mean: 0, max: 0 });
         continue;
       }
@@ -152,8 +176,10 @@ export function findCopies(icons: readonly IconSource[], references: Readonly<Re
       }
       // Contained: the reference traced whole inside a bigger drawing. Only a reference of some substance counts,
       // so a lone stroke or dot that any icon could hold does not.
-      if (ref.points.length >= ours.points.length * 0.4) {
-        const into = oneWay(ref, ours, TOLERANCE.max);
+      // A reference made only of primitives (a minus, a plus) is not counted as contained either.
+      // Measured against our own non-primitive paths: a reference arc that lies on one of our rings is no copy.
+      if (distinctOurs.points.length && ref.points.length >= ours.points.length * 0.4) {
+        const into = oneWay(ref, distinctOurs, TOLERANCE.max);
         if (into.mean < TOLERANCE.mean / 2 && into.max < TOLERANCE.max) findings.push({ icon: icon.name, reference: ref.name, kind: "contained", ...into });
       }
     }
@@ -168,7 +194,7 @@ export function findCopies(icons: readonly IconSource[], references: Readonly<Re
 export function margins(icons: readonly IconSource[], references: Readonly<Record<string, readonly ReferenceNode[]>>, refName: (name: string) => string) {
   const out: { icon: string; reference: string; mean: number; max: number; exempt: boolean }[] = [];
   for (const icon of icons) {
-    const ours = prepare(icon.name, icon.line);
+    const ours = prepare(icon.name, icon.line.map(lineD));
     for (const name of [icon.name, ...icon.aliases]) {
       const nodes = references[refName(name)];
       if (!nodes) continue;

@@ -4,7 +4,7 @@
 import { bounds, tokenize } from "./path";
 import { TINT_ROLES } from "./roles";
 import { iconToSvg, SVG_DEFAULTS } from "./svg";
-import type { IconCategory, IconSource } from "./types";
+import { lineD, type IconCategory, type IconSource } from "./types";
 import { pascalName } from "./icons/index";
 
 /** The canvas and the clear edge every icon keeps, stroke included: with the default stroke of 2 the centreline stays in [2, 22]. */
@@ -61,7 +61,10 @@ export function lintIcons(icons: readonly IconSource[]): string[] {
         if (out) problems.push(`${at}: the ${layer} reaches ${value.toFixed(2)} on the ${edge}; keep it within [${low}, ${high}] (24 grid, ${GRID.padding} px clear, stroke ${GRID.stroke})`);
       }
     };
-    const lines = icon.line.filter((d) => parsed(d, "line"));
+    const minSizes = [...icon.line.map((l) => (typeof l === "string" ? undefined : l.minSize)), ...icon.tint.map((t) => t.minSize)];
+    for (const m of minSizes) if (m !== undefined && !(Number.isFinite(m) && m > 0 && m <= 64)) problems.push(`${at}: minSize must be a number of px between 1 and 64, not ${m}`);
+    if (icon.line.length && icon.line.every((l) => typeof l !== "string")) problems.push(`${at}: every line path is a detail; keep at least one path drawn at every size`);
+    const lines = icon.line.map(lineD).filter((d) => parsed(d, "line"));
     if (lines.length) inside(lines, "line");
     const tints = icon.tint.filter((t) => parsed(t.d, "tint"));
     if (tints.length) inside(tints.map((t) => t.d), "tint");
@@ -71,7 +74,7 @@ export function lintIcons(icons: readonly IconSource[]): string[] {
     }
 
     // What the line layer renders as: round caps and joins, stroked in currentColor, never filled.
-    const svg = iconToSvg(icon, { tint: false });
+    const svg = iconToSvg(icon, { tint: false, size: 64 });
     for (const rule of ['fill="none"', 'stroke="currentColor"', 'stroke-linecap="round"', 'stroke-linejoin="round"', 'viewBox="0 0 24 24"']) {
       if (!svg.includes(rule)) problems.push(`${at}: the rendered root lacks ${rule}`);
     }

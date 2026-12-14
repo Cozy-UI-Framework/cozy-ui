@@ -102,3 +102,21 @@ test("extra SVG props and children pass through", () => {
   assert.match(root(markup), /data-x="1"/);
   assert.match(markup, /<circle r="1"><\/circle><\/svg>$/);
 });
+
+test("small sizes: a detail with minSize 20 is left out below 20 px, kept at 20 px and for CSS sizes", () => {
+  const star = "M12.00 8.90L12.94 11.01";
+  assert.ok(html(Icons.Coin).includes(star), "24 px keeps the coin's star");
+  assert.ok(html(Icons.Coin, { size: 20 }).includes(star), "20 px keeps it");
+  assert.ok(!html(Icons.Coin, { size: 16 }).includes(star), "16 px drops it");
+  assert.ok(!html(Icons.Coin, { size: "16px" }).includes(star), "a px string counts as its number");
+  assert.ok(html(Icons.Coin, { size: "1em" }).includes(star), "a CSS size keeps the details");
+  // The rim stays at every size, and so does the tint.
+  assert.match(html(Icons.Coin, { size: 16 }), /gz-icon__tint/);
+  assert.equal(Icons.renderedSize(16), 16);
+  assert.equal(Icons.renderedSize(" 18.5px "), 18.5);
+  assert.equal(Icons.renderedSize("1.25rem"), Infinity);
+  // A detail in the tint layer goes too: the mail's seal.
+  const small = html(Icons.Mail, { size: 16 });
+  assert.equal((small.match(/<path [^>]*fill=/g) ?? []).length, 1, small);
+  assert.equal((html(Icons.Mail).match(/<path [^>]*fill=/g) ?? []).length, 2);
+});

@@ -5,8 +5,18 @@ import { tintFill, TINT_VARIABLE, type GoozzIconColors, type TintRole } from "..
 
 export type { GoozzIconColors, TintRole };
 
-/** A tint path as a component carries it: [role, natural colour, path data]. */
-export type IconTint = readonly [role: TintRole, natural: string, d: string];
+/** A tint path as a component carries it: [role, natural colour, path data, and the minSize of a detail]. */
+export type IconTint = readonly [role: TintRole, natural: string, d: string, minSize?: number];
+
+/** A line path as a component carries it: path data, or [path data, minSize] for a detail. */
+export type IconLine = string | readonly [d: string, minSize: number];
+
+/**
+ * The size an icon renders at, in px, as far as its props tell: a number, or a string of px ("20", "20px"). A size in
+ * any other unit ("1em", "100%") is set by CSS and unknown here: it reads as Infinity, so every detail is kept.
+ */
+export const renderedSize = (size: number | string) =>
+  typeof size === "number" ? size : /^\s*\d+(\.\d+)?(px)?\s*$/.test(size) ? parseFloat(size) : Infinity;
 
 export interface GoozzIconProps extends Omit<SVGProps<SVGSVGElement>, "ref"> {
   /** Width and height. Default 24. */
@@ -43,9 +53,10 @@ const displayName = (name: string) => name.split("-").map((part) => part[0].toUp
 
 /**
  * Makes an icon component: the line paths stroked in `color`, round caps and joins, no fill, with the tint layer
- * under them. Use it for an icon of your own drawn on the same 24 grid.
+ * under them. Use it for an icon of your own drawn on the same 24 grid. A path with a `minSize` is a detail, drawn
+ * only when the icon renders at that many px or more (see renderedSize).
  */
-export function createIcon(name: string, line: readonly string[], tint: readonly IconTint[] = []): GoozzIcon {
+export function createIcon(name: string, line: readonly IconLine[], tint: readonly IconTint[] = []): GoozzIcon {
   const Icon = forwardRef<SVGSVGElement, GoozzIconProps>(function GoozzIcon(
     { size = 24, color = "currentColor", strokeWidth = 2, absoluteStrokeWidth = false, className, tint: showTint = true, colors, title, children, ...rest },
     ref,
@@ -53,18 +64,23 @@ export function createIcon(name: string, line: readonly string[], tint: readonly
     const labelled = isLabelled({ title, ...rest });
     const label = title ?? (typeof rest["aria-label"] === "string" ? rest["aria-label"] : undefined);
     const width = absoluteStrokeWidth ? (Number(strokeWidth) * 24) / Number(size) : strokeWidth;
+    const px = renderedSize(size);
+    const tints = tint.filter(([, , , min]) => !min || px >= min);
     const content: ReactNode[] = [];
     if (labelled && label) content.push(createElement("title", { key: "title" }, label));
-    if (showTint && tint.length) {
+    if (showTint && tints.length) {
       content.push(
         createElement(
           "g",
           { key: "tint", className: "gz-icon__tint", stroke: "none", style: { opacity: `var(${TINT_VARIABLE}, 1)` } },
-          tint.map(([role, natural, d], i) => createElement("path", { key: i, d, fill: natural, style: { fill: tintFill(role, natural, colors) } })),
+          tints.map(([role, natural, d], i) => createElement("path", { key: i, d, fill: natural, style: { fill: tintFill(role, natural, colors) } })),
         ),
       );
     }
-    for (const [i, d] of line.entries()) content.push(createElement("path", { key: `l${i}`, d }));
+    for (const [i, path] of line.entries()) {
+      if (typeof path === "string") content.push(createElement("path", { key: `l${i}`, d: path }));
+      else if (px >= path[1]) content.push(createElement("path", { key: `l${i}`, d: path[0] }));
+    }
     return createElement(
       "svg",
       {

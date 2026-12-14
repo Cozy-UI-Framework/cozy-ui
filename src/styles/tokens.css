@@ -129,6 +129,10 @@
   --gz-contact: rgb(59 38 24 / 0.38);
   --gz-tooltip: #5A3A28;
   --gz-tooltip-text: #F3E7C9;
+  --gz-icon-primary: #F3C6A6;
+  --gz-icon-secondary: #F2D68E;
+  --gz-icon-accent: #F2BDB8;
+  --gz-icon-soft: #BFE3EE;
 }
 
 /* follow the system dark setting unless a palette or a named/light theme pack is set */
@@ -176,6 +180,10 @@
     --gz-contact: rgb(0 0 0 / 0.5);
     --gz-tooltip: #F3E7C9;
     --gz-tooltip-text: #1B1828;
+    --gz-icon-primary: #6F5634;
+    --gz-icon-secondary: #64583A;
+    --gz-icon-accent: #6E4540;
+    --gz-icon-soft: #3D5470;
   }
 }
 :root[data-theme="dark"]:not([data-palette]) {
@@ -220,6 +228,10 @@
   --gz-contact: rgb(0 0 0 / 0.5);
   --gz-tooltip: #F3E7C9;
   --gz-tooltip-text: #1B1828;
+  --gz-icon-primary: #6F5634;
+  --gz-icon-secondary: #64583A;
+  --gz-icon-accent: #6E4540;
+  --gz-icon-soft: #3D5470;
 }
 
 [data-palette="village"] {
@@ -264,6 +276,10 @@
   --gz-contact: rgb(59 38 24 / 0.38);
   --gz-tooltip: #5A3A28;
   --gz-tooltip-text: #F3E7C9;
+  --gz-icon-primary: #F3C6A6;
+  --gz-icon-secondary: #F2D68E;
+  --gz-icon-accent: #F2BDB8;
+  --gz-icon-soft: #BFE3EE;
 }
 
 [data-palette="meadow"] {
@@ -308,6 +324,10 @@
   --gz-contact: rgb(38 48 26 / 0.36);
   --gz-tooltip: #3B4724;
   --gz-tooltip-text: #E9F0D2;
+  --gz-icon-primary: #CFE3B4;
+  --gz-icon-secondary: #E6EDB2;
+  --gz-icon-accent: #F2C7B6;
+  --gz-icon-soft: #CFE8D8;
 }
 
 [data-palette="lotus"] {
@@ -352,6 +372,10 @@
   --gz-contact: rgb(61 31 40 / 0.36);
   --gz-tooltip: #5B2E3C;
   --gz-tooltip-text: #F8E4E4;
+  --gz-icon-primary: #F2C2CF;
+  --gz-icon-secondary: #F5D79A;
+  --gz-icon-accent: #F3B7C3;
+  --gz-icon-soft: #CFE6D2;
 }
 
 [data-palette="river"] {
@@ -396,6 +420,10 @@
   --gz-contact: rgb(28 44 54 / 0.34);
   --gz-tooltip: #2B4150;
   --gz-tooltip-text: #E2EEF2;
+  --gz-icon-primary: #BCD7EA;
+  --gz-icon-secondary: #EEDCB0;
+  --gz-icon-accent: #F2C8C0;
+  --gz-icon-soft: #C6E6D9;
 }
 
 [data-palette="lantern"] {
@@ -440,6 +468,10 @@
   --gz-contact: rgb(0 0 0 / 0.5);
   --gz-tooltip: #F3E7C9;
   --gz-tooltip-text: #1B1828;
+  --gz-icon-primary: #6F5634;
+  --gz-icon-secondary: #64583A;
+  --gz-icon-accent: #6E4540;
+  --gz-icon-soft: #3D5470;
 }
 
 [data-material="plastic"]:not([data-theme]), [data-material="plastic"][data-theme="goozz"] {
