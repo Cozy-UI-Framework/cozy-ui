@@ -62,10 +62,13 @@ const outDir = resolve(process.argv[2] ?? join(root, "xr-shots"));
 mkdirSync(outDir, { recursive: true });
 console.log(`material: ${MATERIAL}${MATERIAL_INIT ? " (set by XR_MATERIAL)" : " (the page default)"}`);
 const files = [];
+// A hang guard, not a budget: part 2 enters VR and AR on 65 pages, which takes about 15 to 20 minutes on 4 cores (SwiftShader),
+// and CI allows 40 minutes (xr.yml). XR_TIMEOUT_S changes it.
+const TIMEOUT_S = Number(process.env.XR_TIMEOUT_S ?? 2100);
 const watchdog = setTimeout(() => {
-  console.error("xr check timed out after 900 s");
+  console.error(`xr check timed out after ${TIMEOUT_S} s`);
   process.exit(1);
-}, 900_000);
+}, TIMEOUT_S * 1000);
 watchdog.unref();
 
 
@@ -146,7 +149,9 @@ async function checkPage(browser, { name, path, stage }) {
       const radio = page.locator('[aria-label="Spatial input mode"] [role="radio"]', { hasText: new RegExp(`^${label}$`) });
       if (await radio.count()) await radio.first().click();
       else await page.getByRole("button", { name: label, exact: true }).first().click();
-      await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().click();
+      // On a component stage, choosing VR or AR with the Emulated Quest 3 on enters the session at once (demo-stage.tsx, d626c46),
+      // so the "Enter WebXR" button is already "Exit"; only the Pump Station playground still needs the press.
+      if (stage !== STAGE) await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().click();
       try {
         await page.getByRole("button", { name: `Exit ${label}` }).first().waitFor({ timeout: 30000 * SLOW });
       } catch {
@@ -270,8 +275,8 @@ try {
     check(supported[0] && supported[1], "with ?xr=emulate the headset supports immersive-vr and immersive-ar");
     await shot("desktop");
 
+    // Choosing a mode with the emulated headset on enters its session at once (demo-stage.tsx, d626c46): no "Enter WebXR" press.
     await radio("VR").click();
-    await page.getByRole("button", { name: "Enter WebXR VR" }).click();
     await page.waitForFunction(() => window.__xrSessions.length === 1, null, { timeout: 15000 });
     const vr = await sessions();
     check(vr.length === 1 && vr[0].mode === "immersive-vr" && !vr[0].ended, "an immersive-vr session started");
@@ -281,7 +286,6 @@ try {
     await endLast();
 
     await radio("AR").click();
-    await page.getByRole("button", { name: "Enter WebXR AR" }).click();
     await page.waitForFunction(() => window.__xrSessions.length === 2, null, { timeout: 15000 });
     const ar = await sessions();
     check(ar.length === 2 && ar[1].mode === "immersive-ar" && !ar[1].ended, "an immersive-ar session started");
