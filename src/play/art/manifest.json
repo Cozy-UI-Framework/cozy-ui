@@ -1,0 +1,74 @@
+{
+  "$comment": "slug -> files that exist in public/play/art/. Written by scripts/play-art.mjs or by hand after converting generated PNGs; an item without an entry shows the styled fallback.",
+  "capsules": {
+    "pump-station": {
+      "file": "pump-station.webp",
+      "file2x": "pump-station@2x.webp",
+      "alt": "A toy pump station with pipes, gauges and valve wheels."
+    },
+    "spatial-parallax": {
+      "file": "spatial-parallax.webp",
+      "file2x": "spatial-parallax@2x.webp",
+      "alt": "A paper-cut village in layers at different depths."
+    },
+    "parallax": {
+      "file": "parallax.webp",
+      "file2x": "parallax@2x.webp",
+      "alt": "A sheet of paper tearing to reveal another village scene."
+    },
+    "tiny-farm": {
+      "file": "tiny-farm.webp",
+      "file2x": "tiny-farm@2x.webp",
+      "alt": "A tiny farm with sprouts, pumpkins and a barn."
+    },
+    "memory-match": {
+      "file": "memory-match.webp",
+      "file2x": "memory-match@2x.webp",
+      "alt": "Toy playing cards, two flipped to show a fish and a sun."
+    },
+    "bop-the-mole": {
+      "file": "bop-the-mole.webp",
+      "file2x": "bop-the-mole@2x.webp",
+      "alt": "A mole peeking out of a hole beside a toy mallet."
+    },
+    "village-shop": {
+      "file": "village-shop.webp",
+      "file2x": "village-shop@2x.webp",
+      "alt": "A wooden market stall with jars, coin pouches and gems."
+    },
+    "character-screen": {
+      "file": "character-screen.webp",
+      "file2x": "character-screen@2x.webp",
+      "alt": "A gear rack with boots, a cap, a lantern and a backpack."
+    },
+    "village-hud": {
+      "file": "village-hud.webp",
+      "file2x": "village-hud@2x.webp",
+      "alt": "A small village with floating resource bubbles and a compass."
+    },
+    "launch-film": {
+      "file": "launch-film.webp",
+      "file2x": "launch-film@2x.webp",
+      "alt": "A film projector showing a miniature village."
+    },
+    "paper-film": {
+      "file": "paper-film.webp",
+      "file2x": "paper-film@2x.webp",
+      "alt": "A coloured-pencil film strip on cream paper."
+    }
+  },
+  "heroes": {
+    "launch-film": {
+      "file": "launch-film-hero.webp",
+      "alt": "A film projector and a screen showing a cozy village."
+    },
+    "tiny-farm": {
+      "file": "tiny-farm-hero.webp",
+      "alt": "A sunny tiny farm valley with a barn and a windmill."
+    },
+    "spatial-parallax": {
+      "file": "spatial-parallax-hero.webp",
+      "alt": "A floating village with glass panels and dials."
+    }
+  }
+}

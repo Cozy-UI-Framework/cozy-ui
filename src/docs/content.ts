@@ -596,7 +596,8 @@ export const SITE = {
     `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
-export type Group = "Getting started" | "Fonts" | "Components" | "Playground" | "Demos" | "Blocks";
+/** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
+export type Group = "Getting started" | "Fonts" | "Components" | "Made with Goozz" | "Playground" | "Demos" | "Blocks";
 export type Page = { slug: string; path: string; title: string; group: Group; description: string };
 
 const gs = (slug: string, title: string, description: string): Page => ({
@@ -618,6 +619,7 @@ export const pages: Page[] = [
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
   { slug: "fonts", path: "/docs/fonts", title: "Fonts", group: "Fonts", description: `The Goozz font kit: ${FONT_FAMILIES.map((f) => f.name).join(", ")}. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.` },
   ...FONT_FAMILIES.map((f) => ({ slug: f.slug, path: `/docs/fonts/${f.slug}`, title: f.name, group: "Fonts" as const, description: f.description })),
+  { slug: "showcase", path: "/showcase", title: "Library showcase", group: "Playground", description: "The parts of Goozz UI that games and apps are made from: Game Kit, Spatial, materials, palettes, fonts, icons, sound, the Playground, Unity and the AI agent tools, each with its docs page and source. Finished games, apps, films and artworks are in the Made with Goozz store." },
   { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
@@ -681,7 +683,7 @@ export const NAV: NavGroup[] = [
   {
     title: "Playground",
     sections: [
-      { paths: ["/playground"] },
+      { paths: ["/showcase", "/playground"] },
       { title: "3D / VR / AR & Simulation", paths: demos.filter((d) => SPATIAL_DEMOS.has(d.slug)).map((d) => `/demos/${d.slug}`) },
       { title: "Camera and parallax", paths: demos.filter((d) => d.slug === "parallax").map((d) => `/demos/${d.slug}`) },
       { title: "Playable games", paths: demos.filter((d) => !SPATIAL_DEMOS.has(d.slug) && d.slug !== "parallax").map((d) => `/demos/${d.slug}`) },

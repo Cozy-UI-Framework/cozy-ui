@@ -1,6 +1,7 @@
 import * as React from "react";
 import { syncThemeUrl } from "./palette";
 import { themeOnly } from "./theme-url";
+import { isPlayPath } from "../../play/config";
 
 /** Site base, e.g. "/" (or "/goozz-ui/" on a project page). Paths inside the app are written without it ("/docs/components/button"). */
 export const BASE = import.meta.env.BASE_URL;
@@ -100,6 +101,7 @@ export function Link({ to, onClick, ...props }: Omit<React.ComponentProps<"a">, 
       onClick={(e) => {
         onClick?.(e);
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (isPlayPath(p)) return;   // the store is its own app (src/play): a normal page load
         e.preventDefault();
         navigate(to);
       }}

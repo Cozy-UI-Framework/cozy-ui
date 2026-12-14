@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "@/styles/index.css";
 import { App } from "@/docs/App";
 import { stripBase } from "@/docs/site/router";
+import { isPlayPath } from "@/play/config";
 import { installDocsEmulator, xrEmulateRequested } from "@/docs/xr-flag";
 
 const root = document.getElementById("root")!;
@@ -22,4 +23,5 @@ if (xrEmulateRequested(window.location.search)) void installDocsEmulator().then(
 else mount();
 
 // Analytics (docs site only), in its own chunk so it never delays the first paint or hydration.
-void import("@/docs/analytics").then((m) => m.initAnalytics());
+// The store (src/play) keeps its promise of no tracking: no analytics there.
+if (!isPlayPath(stripBase(window.location.pathname))) void import("@/docs/analytics").then((m) => m.initAnalytics());
