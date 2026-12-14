@@ -5,6 +5,7 @@ import { App } from "@/docs/App";
 import { stripBase } from "@/docs/site/router";
 import { isPlayPath } from "@/play/config";
 import { installDocsEmulator, xrEmulateRequested } from "@/docs/xr-flag";
+import { openExternalLinksInNewTab } from "@/docs/site/external-links";
 
 const root = document.getElementById("root")!;
 const app = (
@@ -16,6 +17,8 @@ const mount = () => {
   // Pages are prerendered for search engines; hydrate when markup is present.
   if (root.hasChildNodes()) hydrateRoot(root, app);
   else createRoot(root).render(app);
+  // After hydration, so the attributes it adds never meet React's first pass.
+  requestAnimationFrame(() => openExternalLinksInNewTab());
 };
 // ?xr=emulate (docs only): install the emulated headset before anything reads navigator.xr. If the emulator fails
 // to load the site still mounts.
