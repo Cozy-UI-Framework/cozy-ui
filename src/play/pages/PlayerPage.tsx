@@ -2,9 +2,10 @@ import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { GameShell, GameShellStage } from "@/components/ui/game-shell";
+import { GameShell, GameShellMenu, GameShellMenuItem, GameShellStage, useGameShell } from "@/components/ui/game-shell";
 import { GoozzSoundProvider } from "@/components/ui/sound";
-import { ArrowLeft, Play, Trophy, Volume2, VolumeX } from "@goozz-ui/icons";
+import { ArrowLeft, CircleQuestionMark, Play, Trophy, Volume2, VolumeX } from "@goozz-ui/icons";
+import type { ReactNode } from "react";
 import { gameComponent } from "../data/source";
 import { playerFullscreen } from "../fullscreen";
 import { PlayLink } from "../router";
@@ -28,6 +29,25 @@ function FullscreenIcon({ exit }: { exit: boolean }) {
  * starts it. Pressing Play on a tile enters fullscreen from that click (see ../fullscreen.ts) and the game starts at once; a direct
  * visit shows a Start button, because a browser only grants fullscreen to a press.
  */
+/**
+ * The bar over the game. Wide screens keep every control in it (Back, title, sound, fullscreen, the collection chip); a
+ * phone keeps only the title and one "⋯" menu holding the same controls, so the screen is about the game. The game's
+ * own menu entries (Shop, Restart…) join that menu through GameShellMenu's merging.
+ */
+function PlayerBar({ title, desktop, menu }: { title: string; desktop: ReactNode; menu: ReactNode }) {
+  const { isMobile } = useGameShell();
+  return (
+    <div className="pl-player__bar" data-compact={isMobile || undefined} role="toolbar" aria-label={`${title}: controls`}>
+      {isMobile ? (
+        <>
+          <h1 className="pl-player__title">{title}</h1>
+          {menu}
+        </>
+      ) : desktop}
+    </div>
+  );
+}
+
 export function PlayerPage({ id }: { id: string }) {
   const { items } = useStore();
   const item = items.find((i) => i.id === id);
@@ -58,25 +78,49 @@ export function PlayerPage({ id }: { id: string }) {
     <div className="pl-player" data-fullscreen={on || undefined} data-mode={fs}>
       <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
         <GameShell layout="container" className="pl-player__shell">
-          <div className="pl-player__bar" role="toolbar" aria-label={`${item.title}: controls`}>
-            <Button asChild variant="outline" size="sm">
-              <PlayLink to={`/${item.id}`}><ArrowLeft size={18} tint={false} aria-hidden />Back<span className="gz-sr-only"> to {item.title}</span></PlayLink>
-            </Button>
-            <h1 className="pl-player__title">{item.title}</h1>
-            <div className="pl-player__tools">
-              <Button variant="outline" size="icon-sm" aria-pressed={!muted} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
-                {muted ? <VolumeX size={20} tint={false} aria-hidden /> : <Volume2 size={20} tint={false} aria-hidden />}
-              </Button>
-              <Button variant="outline" size="icon-sm" aria-pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} title={on ? "Exit fullscreen" : "Fullscreen"} onClick={() => void playerFullscreen.toggle()}>
-                <FullscreenIcon exit={on} />
-              </Button>
-              <PlayLink to="/collection" className="gz-card gz-card--interactive pl-chip pl-player__chip">
-                <Trophy size={20} aria-hidden />
-                <span className="pl-chip__text"><strong>{progress.state.collected.length}/{progress.total}</strong><span className="gz-sr-only"> collected. Rank {progress.rank}. Open your collection</span></span>
-                <Progress value={progress.state.collected.length} max={progress.total} size="sm" tone={progress.complete ? "success" : "reward"} aria-hidden className="pl-chip__bar" />
-              </PlayLink>
-            </div>
-          </div>
+          <PlayerBar
+            title={item.title}
+            desktop={
+              <>
+                <Button asChild variant="outline" size="sm">
+                  <PlayLink to={`/${item.id}`}><ArrowLeft size={18} tint={false} aria-hidden />Back<span className="gz-sr-only"> to {item.title}</span></PlayLink>
+                </Button>
+                <h1 className="pl-player__title">{item.title}</h1>
+                <div className="pl-player__tools">
+                  <Button variant="outline" size="icon-sm" aria-pressed={!muted} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
+                    {muted ? <VolumeX size={20} tint={false} aria-hidden /> : <Volume2 size={20} tint={false} aria-hidden />}
+                  </Button>
+                  <Button variant="outline" size="icon-sm" aria-pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} title={on ? "Exit fullscreen" : "Fullscreen"} onClick={() => void playerFullscreen.toggle()}>
+                    <FullscreenIcon exit={on} />
+                  </Button>
+                  <PlayLink to="/collection" className="gz-card gz-card--interactive pl-chip pl-player__chip">
+                    <Trophy size={20} aria-hidden />
+                    <span className="pl-chip__text"><strong>{progress.state.collected.length}/{progress.total}</strong><span className="gz-sr-only"> collected. Rank {progress.rank}. Open your collection</span></span>
+                    <Progress value={progress.state.collected.length} max={progress.total} size="sm" tone={progress.complete ? "success" : "reward"} aria-hidden className="pl-chip__bar" />
+                  </PlayLink>
+                </div>
+              </>
+            }
+            menu={
+              <GameShellMenu title={`${item.title} menu`}>
+                <GameShellMenuItem asChild icon={<ArrowLeft size={20} tint={false} />}>
+                  <PlayLink to={`/${item.id}`}>Back to {item.title}</PlayLink>
+                </GameShellMenuItem>
+                <GameShellMenuItem icon={muted ? <VolumeX size={20} tint={false} /> : <Volume2 size={20} tint={false} />} pressed={!muted} detail={muted ? "Off" : "On"} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
+                  Sound
+                </GameShellMenuItem>
+                <GameShellMenuItem icon={<FullscreenIcon exit={on} />} pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} onClick={() => void playerFullscreen.toggle()}>
+                  {on ? "Exit fullscreen" : "Fullscreen"}
+                </GameShellMenuItem>
+                <GameShellMenuItem asChild icon={<Trophy size={20} />} detail={`${progress.state.collected.length}/${progress.total}`}>
+                  <PlayLink to="/collection">Collection<span className="gz-sr-only">: {progress.state.collected.length} of {progress.total} collected. Rank {progress.rank}. Open your collection</span></PlayLink>
+                </GameShellMenuItem>
+                <GameShellMenuItem asChild icon={<CircleQuestionMark size={20} tint={false} />}>
+                  <PlayLink to="/how-to">How to play</PlayLink>
+                </GameShellMenuItem>
+              </GameShellMenu>
+            }
+          />
           <GameShellStage label={`${item.title}, playing area`} className="pl-player__stage">
             {started ? (
               <div ref={gameRef} tabIndex={-1} className="pl-player__game" data-flush={item.game?.flush || undefined}>

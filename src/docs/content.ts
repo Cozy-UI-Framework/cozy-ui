@@ -118,7 +118,7 @@ export const components: ComponentDoc[] = [
     description: "A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.",
     examples: [
       { id: "button-demo" },
-      { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled turns flat and dashed, so it reads without colour." },
+      { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled keeps its shape and sinks toward the surface (muted text, no glow, no contrasting wall), so it is quieter than any enabled button on light and dark palettes." },
       { id: "button-sizes", title: "Sizes" },
       { id: "button-icon", title: "With an icon", description: "Any icon from `@goozz-ui/icons` sits beside the label at 1.15em and takes the text colour. Browse all of them in the [icons gallery](/docs/icons)." },
       { id: "button-loading", title: "Loading", description: "`loading` shows a spinner, sets aria-busy and blocks clicks." },

@@ -338,3 +338,23 @@
   .pl-player__chip .pl-chip__bar, .pl-player__chip svg { display: none; }
   .pl-player__tools { gap: 6px; }
 }
+/* Phones: the bar is the title and one "⋯" menu (Back, sound, fullscreen, collection, how to play, and the game's own
+   entries); the game fills everything under it, edge to edge, its targets sized to the screen. */
+.pl-player__bar[data-compact] { gap: 8px; padding-block: max(6px, env(safe-area-inset-top, 0px)) 6px; border-bottom-width: 2px; }
+.pl-player__bar[data-compact] .pl-player__title { font-size: 17px; }
+.pl-player__bar[data-compact] > .gz-button { margin-block: 0 calc(var(--gz-depth-lift-sm) + 3px); }
+/* In fullscreen iOS draws its own close button at the top-left: keep ~72 px there free. */
+.pl-player[data-fullscreen] .pl-player__bar[data-compact] { padding-left: max(72px, env(safe-area-inset-left, 0px)); }
+@media (max-width: 767px) {
+  .pl-player { padding: 0; }
+  .pl-player .pl-player__shell.gz-gameshell { border: 0; border-radius: 0; box-shadow: none; }
+  .pl-player .gz-gameshell__stage.pl-player__stage { overflow: hidden; }
+  .pl-player__game { height: 100%; }
+  .pl-player__game > .doc-stage { display: flex; flex-direction: column; align-items: stretch; justify-content: stretch; flex-wrap: nowrap; padding: 0; background: var(--gz-page); }
+  .pl-player__game > .doc-stage > * { flex: 1 1 auto; min-height: 0; }
+}
+/* Toasts (achievements) on a phone hang under the player's bar, so they never cover the "⋯" menu; they pass over the
+   game's HUD row for a moment, not over the board. */
+@media (max-width: 600px) {
+  body:has(.pl-player__bar[data-compact]) [data-sonner-toaster][data-y-position="top"] { top: calc(max(6px, env(safe-area-inset-top, 0px)) + 60px) !important; }
+}

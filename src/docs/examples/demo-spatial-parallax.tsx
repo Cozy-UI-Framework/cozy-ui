@@ -64,6 +64,13 @@ export default function DemoSpatialParallax() {
 
   return (
     <SpatialDemoFrame
+      phoneLayout
+      title="Spatial Parallax"
+      primary={
+        <Button variant="reward" onClick={() => { if (path.time >= LENGTH) path.setTime(0); path.setOn(!path.on); }}>
+          {path.on ? "Pause" : "Play camera path"}
+        </Button>
+      }
       toggles={[
         { id: "handheld", label: "Hand-held", checked: handheld, onChange: setHandheld },
         { id: "tilt", label: "Tilt", checked: tilt, onChange: setTilt },

@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { CloseGlyph } from "./glyphs";
 import { Button } from "./button";
@@ -12,19 +13,25 @@ import {
   type ShellLayer,
   type ShellLayerKind,
 } from "@/lib/layer-stack";
+import { createMenuRegistry, menuHostIndex, sortMenuEntries, OWN_ENTRY, type MenuRegistry } from "@/lib/shell-menu";
 
 export type GameShellLabels = {
   close: string;
   stageLabel: string;
+  /** Accessible name of the GameShellMenu "⋯" button and the title of the menu sheet. */
+  menu: string;
 };
 
 export const DEFAULT_GAME_SHELL_LABELS: GameShellLabels = {
   close: "Close",
   stageLabel: "Playable viewport",
+  menu: "Game menu",
 };
 
 type RegisteredLayer = ShellLayer & {
   onClose: () => void;
+  /** When the last layer closes, give focus back to what opened it (a menu button) instead of the stage. */
+  restoreToOpener?: boolean;
   opener: HTMLElement | null;
   node: HTMLElement | null;
 };
@@ -43,6 +50,9 @@ export type GameShellContextValue = {
   stageRef: React.RefObject<HTMLDivElement | null>;
   shellRef: React.RefObject<HTMLDivElement | null>;
   isKeyboardModality: () => boolean;
+  /** Internal: this shell's menu registry and its parent shell, for nested GameShellMenu merging. */
+  menuRegistry: MenuRegistry<React.ReactNode>;
+  parent: GameShellContextValue | null;
 };
 
 const GameShellContext = React.createContext<GameShellContextValue | null>(null);
@@ -51,6 +61,14 @@ export function useGameShell(): GameShellContextValue {
   const ctx = React.useContext(GameShellContext);
   if (!ctx) throw new Error("useGameShell must be used inside <GameShell>");
   return ctx;
+}
+
+/**
+ * Whether the viewport is narrower than `breakpoint` (GameShell's `mobileBreakpoint`, 768 by default): pick a phone
+ * layout (compact HUD, menu, action bar) before the shell renders. False on the server and the first client render.
+ */
+function useGameShellMobile(breakpoint = 768): boolean {
+  return useViewportMobile(breakpoint);
 }
 
 function useViewportMobile(breakpoint: number): boolean {
@@ -69,8 +87,17 @@ function useViewportMobile(breakpoint: number): boolean {
 export type GameShellProps = React.ComponentProps<"div"> & {
   /** Breakpoint in px below which panels switch from docked side drawers to touch-friendly bottom sheets. */
   mobileBreakpoint?: number;
-  /** Layout height mode: "container" fills parent (min-height 520px), "viewport" fills 100dvh. */
-  layout?: "container" | "viewport";
+  /**
+   * Layout height mode: "container" fills parent (min-height 520px), "viewport" fills 100dvh, "fill" takes exactly its
+   * parent's height with no frame (border, radius, shadow) and no minimum, for a game screen inside a player, a
+   * fullscreen preview or a phone layout where the shell is the whole screen.
+   */
+  layout?: "container" | "viewport" | "fill";
+  /**
+   * Pixels kept free at the top-left corner of top HUDs (on phones, in fullscreen, iOS draws its own close button there).
+   * Pass `true` for the 72 px default. Applies below `mobileBreakpoint` only.
+   */
+  topLeftInset?: number | boolean;
   /** Fired when all layers close and focus/input returns to the playable stage. */
   onStageFocus?: () => void;
   /** Fired whenever the open layer stack changes. */
@@ -84,11 +111,15 @@ function GameShell({
   children,
   mobileBreakpoint = 768,
   layout = "container",
+  topLeftInset,
   onStageFocus,
   onLayersChange,
   labels: labelsProp,
+  style,
   ...props
 }: GameShellProps) {
+  const parent = React.useContext(GameShellContext);
+  const menuRegistry = React.useState(() => createMenuRegistry<React.ReactNode>())[0];
   const labels = React.useMemo(() => ({ ...DEFAULT_GAME_SHELL_LABELS, ...labelsProp }), [labelsProp]);
   const sfx = useOptionalGoozzSound();
   const sfxRef = React.useRef(sfx);
@@ -189,8 +220,9 @@ function GameShell({
             return;
           }
         }
-        // All layers closed: return focus to the stage so gameplay/scene input resumes immediately.
-        if (closing.opener && closing.opener.isConnected && stageRef.current?.contains(closing.opener)) {
+        // All layers closed: return focus to the stage so gameplay/scene input resumes immediately (a menu gives it back
+        // to its button, wherever that is).
+        if (closing.opener && closing.opener.isConnected && (closing.restoreToOpener || stageRef.current?.contains(closing.opener))) {
           closing.opener.focus({ preventScroll: true });
           onStageFocusRef.current?.();
           return;
@@ -256,9 +288,12 @@ function GameShell({
       stageRef,
       shellRef,
       isKeyboardModality,
+      menuRegistry,
+      parent,
     }),
-    [layers, top?.id, isMobile, closeTop, focusStage, labels, registerLayer, unregisterLayer, updateLayerNode, isKeyboardModality],
+    [layers, top?.id, isMobile, closeTop, focusStage, labels, registerLayer, unregisterLayer, updateLayerNode, isKeyboardModality, menuRegistry, parent],
   );
+  const insetPx = topLeftInset === true ? 72 : typeof topLeftInset === "number" ? topLeftInset : 0;
 
   return (
     <GameShellContext.Provider value={value}>
@@ -268,10 +303,13 @@ function GameShell({
         data-layout={layout}
         data-mobile={isMobile || undefined}
         data-layer-count={layers.length}
-        className={cn("gz-gameshell", layout === "viewport" && "gz-gameshell--viewport", className)}
+        data-inset-tl={insetPx > 0 || undefined}
+        className={cn("gz-gameshell", layout === "viewport" && "gz-gameshell--viewport", layout === "fill" && "gz-gameshell--fill", className)}
+        style={insetPx > 0 ? ({ ...style, "--gz-gameshell-inset-tl": `${insetPx}px` } as React.CSSProperties) : style}
         {...props}
       >
         {children}
+        <GameShellMenuSheet />
       </div>
     </GameShellContext.Provider>
   );
@@ -305,14 +343,32 @@ export type GameShellHudPosition = "top" | "bottom" | "top-left" | "top-right" |
 
 export type GameShellHudProps = React.ComponentProps<"div"> & {
   position?: GameShellHudPosition;
+  /**
+   * One compact row that never wraps: small gaps, safe-area padding, the top-left inset kept free, and anything that does
+   * not fit scrolls sideways instead of growing a second line. For phone HUDs (currency, level, timer, the menu button).
+   */
+  compact?: boolean;
+  /**
+   * Take a row of its own above ("top") or below ("bottom") the stage instead of floating over it, so the HUD never
+   * covers a target. Only for position "top" or "bottom".
+   */
+  docked?: boolean;
 };
 
-function GameShellHud({ className, position = "top", children, ...props }: GameShellHudProps) {
+function GameShellHud({ className, position = "top", compact, docked, children, ...props }: GameShellHudProps) {
   return (
     <div
       data-slot="game-shell-hud"
       data-position={position}
-      className={cn("gz-gameshell__hud", `gz-gameshell__hud--${position}`, className)}
+      data-compact={compact || undefined}
+      data-docked={docked || undefined}
+      className={cn(
+        "gz-gameshell__hud",
+        `gz-gameshell__hud--${position}`,
+        compact && "gz-gameshell__hud--compact",
+        docked && "gz-gameshell__hud--docked",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -327,6 +383,7 @@ function useLayerRegistration(opts: {
   onOpenChange: (open: boolean) => void;
   closeOnEscape: boolean;
   closeOnBackdrop: boolean;
+  restoreToOpener?: boolean;
 }) {
   const { registerLayer, unregisterLayer, updateLayerNode, layers, isKeyboardModality } = useGameShell();
   const nodeRef = React.useRef<HTMLDivElement | null>(null);
@@ -342,6 +399,7 @@ function useLayerRegistration(opts: {
       closeOnEscape: opts.closeOnEscape,
       closeOnBackdrop: opts.closeOnBackdrop,
       onClose: () => onOpenChangeRef.current(false),
+      restoreToOpener: opts.restoreToOpener,
       opener,
       node: nodeRef.current,
     });
@@ -573,11 +631,281 @@ function GameShellOverlay({
   );
 }
 
+export type GameShellActionBarProps = React.ComponentProps<"div">;
+
+/**
+ * The thumb zone: a row docked under the stage (never over it) for the primary action and its pickers, with the
+ * bottom safe area kept clear. Put a GameShellStrip first for a picker, then the primary Button.
+ */
+function GameShellActionBar({ className, ...props }: GameShellActionBarProps) {
+  return <div data-slot="game-shell-action-bar" className={cn("gz-gameshell__actionbar", className)} {...props} />;
+}
+
+export type GameShellStripProps = React.ComponentProps<"div">;
+
+/** A one-line picker that scrolls sideways instead of wrapping (seeds, deck sizes, tools). Wraps a ToggleGroup or buttons. */
+function GameShellStrip({ className, ...props }: GameShellStripProps) {
+  return <div data-slot="game-shell-strip" className={cn("gz-gameshell__strip", className)} {...props} />;
+}
+
+type MenuCloseContextValue = { close: () => void };
+const MenuCloseContext = React.createContext<MenuCloseContextValue | null>(null);
+
+function MoreGlyph(props: React.ComponentProps<"svg">) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden {...props}>
+      <circle cx="5" cy="12" r="2.4" />
+      <circle cx="12" cy="12" r="2.4" />
+      <circle cx="19" cy="12" r="2.4" />
+    </svg>
+  );
+}
+
+/** The nearest ancestor shell whose menu is shown, re-read when an ancestor menu mounts or unmounts. */
+function useAncestorMenuHost(ctx: GameShellContextValue): MenuRegistry<React.ReactNode> | null {
+  const ancestors = React.useMemo(() => {
+    const list: MenuRegistry<React.ReactNode>[] = [];
+    for (let p = ctx.parent; p; p = p.parent) list.push(p.menuRegistry);
+    return list;
+  }, [ctx.parent]);
+  const subscribe = React.useCallback((listener: () => void) => {
+    const offs = ancestors.map((r) => r.subscribe(listener));
+    return () => offs.forEach((off) => off());
+  }, [ancestors]);
+  const index = React.useSyncExternalStore(subscribe, () => menuHostIndex(ancestors), () => -1);
+  return index >= 0 ? ancestors[index] : null;
+}
+
+export type GameShellMenuProps = Omit<React.ComponentProps<"button">, "title" | "children"> & {
+  /** The menu's entries: GameShellMenuItem, GameShellMenuLabel, or any content. */
+  children: React.ReactNode;
+  /** Title of the sheet; when the entries are merged into an ancestor shell's menu, the heading of their group. */
+  title?: React.ReactNode;
+  /**
+   * In a GameShell nested inside another one that shows a menu, hand these entries to that menu and render no button,
+   * so the screen has one "⋯". Default true.
+   */
+  merge?: boolean;
+  /** Sort key of this group in the merged menu (lower first). Merged groups default to 0, the host's own entries to 100. */
+  order?: number;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
+
+/**
+ * The pause / overflow menu: one "⋯" button (put it at the top-right of a compact HUD) that opens a sheet of secondary
+ * actions: back, sound, fullscreen, restart, settings, how to play. A bottom sheet on phones, a card under the button
+ * on wider screens. The sheet is a modal dialog in the shell's layer stack: Escape and the backdrop close it and focus
+ * returns to the button.
+ */
+function GameShellMenu({ children, title, merge = true, order, open: openProp, defaultOpen = false, onOpenChange, className, onClick, ...props }: GameShellMenuProps) {
+  const ctx = useGameShell();
+  const { menuRegistry, labels, layers } = ctx;
+  const host = useAncestorMenuHost(ctx);
+  const merged = merge && host !== null;
+  const autoId = React.useId();
+  const [openState, setOpenState] = React.useState(defaultOpen);
+  const open = openProp ?? openState;
+  const onOpenChangeRef = React.useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+  const setOpen = React.useCallback((next: boolean) => {
+    setOpenState(next);
+    onOpenChangeRef.current?.(next);
+  }, []);
+  const target = merged ? host : menuRegistry;
+  const entryId = merged ? `merged-${autoId}` : OWN_ENTRY;
+
+  // This shell shows a menu: nested shells hand their entries to it.
+  React.useEffect(() => {
+    if (merged) return;
+    menuRegistry.host(1);
+    return () => menuRegistry.host(-1);
+  }, [merged, menuRegistry]);
+
+  // The entries, re-sent on every render so their handlers stay current.
+  React.useEffect(() => {
+    target.set(entryId, { title, content: children, order: order ?? (merged ? 0 : 100) });
+  });
+  React.useEffect(() => () => target.set(entryId, null), [target, entryId]);
+
+  React.useEffect(() => {
+    if (merged) return;
+    menuRegistry.setSheet({ open, onOpenChange: setOpen, title, id: `gz-menu-${autoId}` });
+  });
+  React.useEffect(() => {
+    if (merged) return;
+    return () => menuRegistry.setSheet(null);
+  }, [merged, menuRegistry]);
+
+  if (merged) return null;
+  const sheetId = `gz-menu-${autoId}`;
+  const label = typeof title === "string" ? title : labels.menu;
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="icon-sm"
+      data-slot="game-shell-menu-trigger"
+      aria-label={label}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-controls={open ? sheetId : undefined}
+      data-layer-open={layers.length > 0 || undefined}
+      className={cn("gz-gameshell__menu-trigger", className)}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) setOpen(!open);
+      }}
+      {...props}
+    >
+      <MoreGlyph />
+    </Button>
+  );
+}
+
+/** Renders the open menu of this shell (merged groups first, then the shell's own entries). Internal. */
+function GameShellMenuSheet() {
+  const { menuRegistry, isMobile, labels } = useGameShell();
+  React.useSyncExternalStore(menuRegistry.subscribe, () => menuRegistry.version, () => 0);
+  const sheet = menuRegistry.sheet;
+  const open = !!sheet?.open;
+  const close = React.useCallback(() => menuRegistry.sheet?.onOpenChange(false), [menuRegistry]);
+  const id = sheet?.id ?? "gz-menu";
+  const { nodeRef, depth, isTop } = useLayerRegistration({
+    id,
+    kind: "panel",
+    open,
+    onOpenChange: (o) => menuRegistry.sheet?.onOpenChange(o),
+    closeOnEscape: true,
+    closeOnBackdrop: true,
+    restoreToOpener: true,
+  });
+  const closeValue = React.useMemo(() => ({ close }), [close]);
+  if (!open || !sheet) return null;
+  const entries = sortMenuEntries(menuRegistry.entries);
+  const titleId = `${id}-title`;
+  const zIndex = 30 + depth * 10;
+  const heading = sheet.title ?? labels.menu;
+
+  const trap = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab") return;
+    const items = [...(nodeRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? [])];
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === nodeRef.current)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  return (
+    <MenuCloseContext.Provider value={closeValue}>
+      <div
+        data-slot="game-shell-backdrop"
+        className={cn("gz-gameshell__backdrop", !isMobile && "gz-gameshell__backdrop--clear")}
+        style={{ zIndex: zIndex - 1 }}
+        aria-hidden
+        onClick={() => {
+          if (isTop) close();
+        }}
+      />
+      <div
+        ref={nodeRef}
+        id={id}
+        data-slot="game-shell-menu"
+        data-side={isMobile ? "bottom" : "top-right"}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        style={{ zIndex }}
+        onKeyDown={trap}
+        className={cn("gz-gameshell__menu", isMobile ? "gz-gameshell__panel gz-gameshell__panel--bottom" : "gz-gameshell__menu--card")}
+      >
+        {isMobile && <div className="gz-gameshell__grab" aria-hidden />}
+        <div className="gz-gameshell__menu-head">
+          <h2 id={titleId} className="gz-gameshell__menu-title">{heading}</h2>
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={labels.close} onClick={close}>
+            <CloseGlyph />
+          </Button>
+        </div>
+        <div className="gz-gameshell__menu-body">
+          {entries.map(([key, entry]) =>
+            key !== OWN_ENTRY && entry.title ? (
+              <div key={key} role="group" aria-label={typeof entry.title === "string" ? entry.title : undefined} className="gz-gameshell__menu-group">
+                <div className="gz-gameshell__menu-label" aria-hidden={typeof entry.title === "string" || undefined}>{entry.title}</div>
+                {entry.content}
+              </div>
+            ) : (
+              <div key={key} className="gz-gameshell__menu-group">{entry.content}</div>
+            ),
+          )}
+        </div>
+      </div>
+    </MenuCloseContext.Provider>
+  );
+}
+
+export type GameShellMenuItemProps = React.ComponentProps<"button"> & {
+  /** Leading icon (decorative). */
+  icon?: React.ReactNode;
+  /** Trailing detail: a state ("On"), a count ("2/7") or a shortcut. */
+  detail?: React.ReactNode;
+  /** For a toggle (sound, fullscreen): its state, announced as pressed. Toggles keep the menu open by default. */
+  pressed?: boolean;
+  /** Close the menu after the item runs. Default true, false for toggles. */
+  closeOnSelect?: boolean;
+  /** Render the child element (a router link) as the item. */
+  asChild?: boolean;
+  tone?: "default" | "danger";
+};
+
+/** One row of a GameShellMenu: a big (48 px) touch target with an icon, a label and an optional detail. */
+function GameShellMenuItem({ icon, detail, pressed, closeOnSelect, asChild = false, tone = "default", className, children, onClick, type, ...props }: GameShellMenuItemProps) {
+  const menu = React.useContext(MenuCloseContext);
+  const shouldClose = closeOnSelect ?? pressed === undefined;
+  const Comp = asChild ? Slot.Root : "button";
+  return (
+    <Comp
+      type={asChild ? undefined : (type ?? "button")}
+      data-slot="game-shell-menu-item"
+      data-tone={tone === "danger" ? "danger" : undefined}
+      aria-pressed={pressed}
+      className={cn("gz-gameshell__menu-item", className)}
+      onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+        onClick?.(e);
+        if (!e.defaultPrevented && shouldClose) menu?.close();
+      }}
+      {...props}
+    >
+      {icon != null && <span className="gz-gameshell__menu-icon" aria-hidden>{icon}</span>}
+      {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : <span className="gz-gameshell__menu-text">{children}</span>}
+      {detail != null && <span className="gz-gameshell__menu-detail">{detail}</span>}
+    </Comp>
+  );
+}
+
+/** A small heading between groups of GameShellMenu items. */
+function GameShellMenuLabel({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="game-shell-menu-label" className={cn("gz-gameshell__menu-label", className)} {...props} />;
+}
+
 export {
   GameShell,
   GameShellStage,
   GameShellHud,
   GameShellPanel,
   GameShellOverlay,
+  GameShellActionBar,
+  GameShellStrip,
+  GameShellMenu,
+  GameShellMenuItem,
+  GameShellMenuLabel,
+  useGameShellMobile,
 };
 export type { ShellLayer, ShellLayerKind };
