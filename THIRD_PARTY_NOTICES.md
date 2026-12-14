@@ -31,3 +31,10 @@ check that no Goozz icon copies one. No Lucide path data is stored in this repos
 Lucide is licensed under the ISC License, Copyright (c) Lucide Icons and Contributors; the icons it derives from
 Feather are under the MIT License, Copyright (c) 2013-present Cole Bemis. Both notices are in
 `node_modules/lucide/LICENSE`.
+
+## Goozz Play art (AI-generated)
+
+The capsule and hero images of the Goozz Play store (`public/play/art/`, listed in `src/play/art/manifest.json`) are AI-generated with
+OpenAI gpt-image-2 via the Solo Engineer LLM gateway, in December 2026, from the prompts in `src/play/art/prompts.json` (the capsules and hero
+images in that folder, converted to WebP). They show no people, text, logos or existing game characters, and are released under the
+repository's MIT license. `scripts/play-art.mjs` can make more with an OpenAI key.

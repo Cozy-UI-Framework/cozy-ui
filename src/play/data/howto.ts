@@ -28,6 +28,10 @@ export const SAMPLES = {
   gamekit: { title: "Card.tsx", code: `import { ItemCard, type CardData } from "@goozz-ui/ui";\n\nconst carp: CardData = {\n  id: "carp", name: "River Carp", rarity: "rare", type: "Fish · River",\n  footer: { number: "012/120", set: "Village Set" },\n};\n\nexport const Card = () => <ItemCard card={carp} flipOnClick />;` },
   tokens: { title: "styles.css", code: `.panel {\n  background: var(--gz-surface);\n  color: var(--gz-text);\n  border-radius: var(--gz-radius-md);\n}` },
   section: { title: "Theme one section", code: `<section data-material="paper" data-palette="village">\n  <!-- everything in here is Paper, in Village colours -->\n</section>` },
+  fontsCss: { title: "src/main.tsx", code: `import "@goozz-ui/ui/fonts.css";` },
+  fontFamily: { title: "styles.css", code: `body {\n  font-family: var(--gz-font-family);\n}` },
+  sound: { title: "Sound.tsx", code: `import { Button, GoozzSoundProvider, useGoozzSound } from "@goozz-ui/ui";\n\nfunction Chime() {\n  const { play } = useGoozzSound();\n  return <Button onClick={(e) => play("press", e.currentTarget)}>Chime</Button>;\n}\n\nexport const App = () => (\n  <GoozzSoundProvider>\n    <Chime />\n  </GoozzSoundProvider>\n);` },
+  spatial: { title: "Scene.tsx", code: `import { Canvas } from "@react-three/fiber";\nimport { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialOrbitControls } from "@goozz-ui/ui/spatial";\n\nexport const Scene = () => (\n  <SpatialProvider>\n    <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>\n      <SpatialButton label="Test" variant="reward" position={[0, 0.3, 0]} onPress={() => {}} />\n      <SpatialOrbitControls />\n    </Canvas>\n    <SpatialA11yMirror />\n  </SpatialProvider>\n);` },
   mcp: { title: "Terminal", code: "claude mcp add goozz-ui -- npx -y @goozz-ui/mcp" },
   mcpJson: { title: "Other MCP clients (Cursor, VS Code, Claude Desktop)", code: `{ "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] } }` },
 } satisfies Record<string, CodeSample>;

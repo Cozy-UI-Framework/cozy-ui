@@ -7,6 +7,10 @@ export { pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIA
 export { FONT_FAMILIES } from "@/docs/fonts";
 export { faq } from "@/docs/pages/Home";
 export { AGENT_PROMPT, AGENT_PROCEDURE } from "@/docs/agent-prompt";
+export { ITEMS as PLAY_ITEMS } from "@/play/data/source";
+export { playMeta, playRoutes } from "@/play/meta";
+export { PLAY_BASE, PLAY_ORIGIN, playUrl, docsUrl } from "@/play/config";
+export { SHELVES as PLAY_SHELVES, sourceUrl as playSourceUrl } from "@/play/data/inventory";
 export { default as tokens } from "@/tokens/tokens.json";
 
 const app = (path: string) => (

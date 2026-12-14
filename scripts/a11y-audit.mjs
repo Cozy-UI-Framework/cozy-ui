@@ -330,60 +330,127 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
   await context.close();
 }
 
-// Made with Goozz: landmarks and heading order in the prerendered HTML, axe on the whole main area in both palettes, the
-// keyboard path to flip and collect a card, the video's click-to-load (no YouTube request before the press), the reward chest
-// (focus moves in, Escape closes) and reduced motion with every card collected.
+// Goozz Play (the store, src/play): landmarks and heading order, axe on the whole page in three look combinations, icon-only
+// buttons named, no sideways overflow on a phone, the carousel (still under reduced motion, rotating otherwise, paused by
+// hover), the film's click-to-load (no YouTube request before the press), collecting by keyboard, the reward chest (focus
+// moves in, Escape closes) and no endless animation under reduced motion.
 {
-  for (const palette of ["village", "lantern"]) {
+  const looks = [["plastic", "village"], ["glass", "lantern"], ["paper", "village"]];
+  const routes = ["/play/", "/play/tiny-farm/", "/play/collection/", "/play/how-to/", "/play/launch-film/", "/play/village-scene/"];
+  for (const [material, palette] of looks) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    for (const route of routes) {
+      const key = `play ${route} (${material}, ${palette})`;
+      await page.goto(`${base}${route}?material=${material}&palette=${palette}`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(500);
+      const headings = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => +h.tagName[1]));
+      for (let i = 0; i < headings.length; i++) {
+        if (i === 0 && headings[i] !== 1) fail(key, "the page does not start with an h1");
+        if (i > 0 && headings[i] - headings[i - 1] > 1) fail(key, `heading level jumps from h${headings[i - 1]} to h${headings[i]}`);
+      }
+      if (headings.filter((h) => h === 1).length !== 1) fail(key, "not exactly one h1");
+      const landmarks = await page.evaluate(() => ({ main: document.querySelectorAll("main").length, header: document.querySelectorAll("header.pl-top").length, nav: document.querySelectorAll("nav[aria-label]").length }));
+      if (landmarks.main !== 1 || landmarks.header !== 1) fail(key, `landmarks ${JSON.stringify(landmarks)}`);
+      const violations = await axe(page, "body");
+      report.pages[key] = { axeStage: violations, headings: headings.length };
+      for (const v of violations) fail(key, `axe ${v.id} (${v.impact}, ${v.count}): ${v.nodes.join(" | ")}`);
+      const unnamed = await page.evaluate(() => [...document.querySelectorAll(".play button, .play a[href]")].filter((el) => !(el.textContent || "").trim() && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !(el.labels && el.labels.length)).map((el) => el.className));
+      if (unnamed.length) fail(key, `controls without a name: ${unnamed.join(", ")}`);
+    }
+    await context.close();
+  }
+
+  // Phone: nothing scrolls sideways on the pages (a shelf scrolls inside itself).
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    for (const route of routes) {
+      await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      report.keyboard[`overflow ${route}`] = over;
+      if (over > 1) fail(`play ${route} (390px)`, `scrolls sideways by ${over}px`);
+    }
+    await context.close();
+  }
+
+  // Carousel: still under reduced motion (and no pause button), rotating by itself otherwise, held by the pointer.
+  {
+    const key = "play carousel";
+    const k = (report.keyboard.carousel = {});
+    const still = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    const p1 = await still.newPage();
+    await p1.goto(`${base}/play/`, { waitUntil: "networkidle" });
+    await p1.waitForTimeout(7800);
+    k.reducedSlide = await p1.evaluate(() => [...document.querySelectorAll(".pl-slide")].findIndex((s) => !s.hidden));
+    k.reducedPauseButton = await p1.getByRole("button", { name: /Pause the carousel/ }).count();
+    if (k.reducedSlide !== 0) fail(key, "the carousel rotated under reduced motion");
+    if (k.reducedPauseButton) fail(key, "a pause button is offered under reduced motion");
+    await still.close();
+    const moving = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
+    const p2 = await moving.newPage();
+    await p2.goto(`${base}/play/`, { waitUntil: "networkidle" });
+    await p2.waitForTimeout(7800);
+    k.movingSlide = await p2.evaluate(() => [...document.querySelectorAll(".pl-slide")].findIndex((s) => !s.hidden));
+    if (k.movingSlide !== 1) fail(key, `the carousel did not rotate by itself (slide ${k.movingSlide})`);
+    await p2.hover(".pl-hero");
+    await p2.waitForTimeout(7800);
+    k.hoverSlide = await p2.evaluate(() => [...document.querySelectorAll(".pl-slide")].findIndex((s) => !s.hidden));
+    if (k.hoverSlide !== 1) fail(key, "the carousel kept rotating under the pointer");
+    k.nextName = await p2.getByRole("button", { name: /^Next: / }).getAttribute("aria-label");
+    k.prevName = await p2.getByRole("button", { name: /^Previous: / }).getAttribute("aria-label");
+    await p2.getByRole("button", { name: /^Next: / }).click();
+    k.afterNext = await p2.evaluate(() => [...document.querySelectorAll(".pl-slide")].findIndex((s) => !s.hidden));
+    if (k.afterNext !== 2) fail(key, "Next did not move to the next slide");
+    await moving.close();
+  }
+
+  // Keyboard, the film, collecting and the chest.
+  {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
     const page = await context.newPage();
     const requests = [];
     page.on("request", (r) => requests.push(r.url()));
-    const key = `made-with-goozz (${palette})`;
-    await page.goto(`${base}/made-with-goozz/?material=plastic&palette=${palette}`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(400);
-    const headings = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => +h.tagName[1]));
-    for (let i = 0; i < headings.length; i++) {
-      if (i === 0 && headings[i] !== 1) fail(key, "the page does not start with an h1");
-      if (i > 0 && headings[i] - headings[i - 1] > 1) fail(key, `heading level jumps from h${headings[i - 1]} to h${headings[i]}`);
-    }
-    if (headings.filter((h) => h === 1).length !== 1) fail(key, "not exactly one h1");
-    const violations = await axe(page, "main");
-    report.pages[key] = { axeStage: violations, headings: headings.length };
-    for (const v of violations) fail(key, `axe ${v.id} (${v.impact}, ${v.count}): ${v.nodes.join(" | ")}`);
+    const key = "play keyboard";
+    const k = (report.keyboard.play = {});
+    await page.goto(`${base}/play/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+    // search is reachable and filters
+    await page.getByRole("searchbox", { name: "Search the store" }).fill("mole");
+    await page.waitForTimeout(300);
+    k.searchResults = await page.locator(".pl-grid .pl-tile").count();
+    if (k.searchResults !== 1) fail(key, `search for "mole" found ${k.searchResults} tiles`);
+    await page.getByRole("searchbox", { name: "Search the store" }).fill("");
+    // first tile link: focusable with a visible ring
+    const link = page.locator(".pl-tile__link").first();
+    await link.focus();
+    k.ringVisible = await page.evaluate(() => { const t = document.activeElement?.closest(".pl-tile"); if (!t) return false; const cs = getComputedStyle(t); return cs.outlineStyle !== "none" && cs.outlineWidth !== "0px"; });
+    if (!k.ringVisible) fail(key, "no focus ring on a focused tile");
+    // film: nothing from YouTube until the press
     if (requests.some((u) => /youtube/i.test(u))) fail(key, "YouTube was requested before the poster was pressed");
-    if (palette === "village") {
-      const k = (report.keyboard.made = {});
-      // Keyboard: a card is focusable, has a name and Enter collects it.
-      const card = page.getByRole("button", { name: /^Flip card/ }).first();
-      await card.focus();
-      k.cardName = await card.textContent();
-      k.ringVisible = await card.evaluate((el) => { const cs = getComputedStyle(el); return cs.outlineStyle !== "none" && cs.outlineWidth !== "0px"; });
-      if (!k.ringVisible) fail(key, "no focus ring on the flip button");
-      await page.keyboard.press("Enter");
-      await page.waitForTimeout(300);
-      k.collectedByKeyboard = /1 of \d+ collected/.test((await page.locator(".made-hero__row strong").textContent()) ?? "");
-      if (!k.collectedByKeyboard) fail(key, "Enter on a card did not collect it");
-      k.persisted = await page.evaluate(() => !!localStorage.getItem("gz-made-with-goozz"));
-      if (!k.persisted) fail(key, "progress was not saved");
-      // Video: press the poster, the iframe is the nocookie host.
-      await page.getByRole("button", { name: /Load video/ }).click();
-      await page.waitForSelector("iframe[src*='youtube-nocookie.com']");
-      k.videoHost = await page.locator("iframe").first().getAttribute("src");
-      // Collect everything; the chest opens, focus is inside it, Escape closes it.
-      const total = await page.locator(".made-flip").count();
-      for (let i = 0; i < total; i++) { const c = page.locator(".made-flip").nth(i); if ((await c.getAttribute("aria-pressed")) === "false") { await c.focus(); await page.keyboard.press("Enter"); } }
-      await page.waitForSelector("[role='dialog']", { timeout: 4000 }).catch(() => {});
-      k.chestOpened = await page.evaluate(() => !!document.querySelector("[role='dialog']"));
-      k.chestFocusInside = await page.evaluate(() => !!document.activeElement?.closest("[role='dialog']"));
-      if (!k.chestOpened || !k.chestFocusInside) fail(key, "the reward chest did not open with focus inside");
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(400);
-      k.chestClosedByEscape = await page.evaluate(() => !document.querySelector("[role='dialog']"));
-      if (!k.chestClosedByEscape) fail(key, "Escape did not close the chest");
-      k.infiniteUnderReduce = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).length);
-      if (k.infiniteUnderReduce) fail(key, `${k.infiniteUnderReduce} endless animations run under reduce`);
-    }
+    await page.getByRole("button", { name: /Watch the launch film/ }).click();
+    await page.waitForSelector("iframe[src*='youtube-nocookie.com']");
+    k.videoHost = await page.locator("iframe").first().getAttribute("src");
+    k.filmSaved = await page.evaluate(() => JSON.parse(localStorage.getItem("gz-play") ?? "{}").video === true);
+    if (!k.filmSaved) fail(key, "the film press was not saved");
+    // opening an item page collects it and saves
+    await page.goto(`${base}/play/tiny-farm/`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(400);
+    k.collected = await page.evaluate(() => JSON.parse(localStorage.getItem("gz-play") ?? "{}").collected ?? []);
+    if (!k.collected.includes("tiny-farm")) fail(key, "opening an item page did not collect it");
+    // all but one collected: opening the last one opens the chest, focus inside, Escape closes
+    const ids = await page.evaluate(async () => (await (await fetch("/play/catalog.json")).json()).items.map((i) => i.id));
+    await page.evaluate((all) => { const s = JSON.parse(localStorage.getItem("gz-play") ?? "{}"); s.collected = all.filter((x) => x !== "village-hud"); localStorage.setItem("gz-play", JSON.stringify(s)); }, ids);
+    await page.goto(`${base}/play/village-hud/`, { waitUntil: "networkidle" });
+    await page.waitForSelector("[role='dialog']", { timeout: 5000 }).catch(() => {});
+    k.chestOpened = await page.evaluate(() => !!document.querySelector("[role='dialog']"));
+    k.chestFocusInside = await page.evaluate(() => !!document.activeElement?.closest("[role='dialog']"));
+    if (!k.chestOpened || !k.chestFocusInside) fail(key, "the reward chest did not open with focus inside");
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(500);
+    k.chestClosedByEscape = await page.evaluate(() => !document.querySelector("[role='dialog']"));
+    if (!k.chestClosedByEscape) fail(key, "Escape did not close the chest");
+    k.infiniteUnderReduce = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).length);
+    if (k.infiniteUnderReduce) fail(key, `${k.infiniteUnderReduce} endless animations run under reduce`);
     await context.close();
   }
 }

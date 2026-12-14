@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playSourceUrl, PLAY_BASE } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
@@ -55,6 +55,7 @@ const pageFile = {
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
 };
 function routeFiles(path) {
+  if (path === PLAY_BASE || path.startsWith(`${PLAY_BASE}/`)) return ["src/play/PlayApp.tsx", ...(path.endsWith("/collection") ? ["src/play/pages/CollectionPage.tsx"] : path.endsWith("/how-to") ? ["src/play/pages/HowToPage.tsx"] : [])];
   if (pageFile[path]) return [pageFile[path], ...(path === "/" ? [exampleFile("block-village-hud")] : [])];
   if (FONT_FAMILIES.some((f) => `/docs/fonts/${f.slug}` === path)) return ["src/docs/pages/FontFamily.tsx"];
   const comp = components.find((c) => `/docs/components/${c.slug}` === path);
@@ -125,7 +126,16 @@ function write(path, html) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
-const page = async (path, h, body) => template.replace("<!--app-head-->", `${h}\n    ${fontPreload}\n    ${preloads(path)}`).replace("<!--app-html-->", body ?? (await render(path)));
+// The store's stylesheet is its own chunk (src/play/play.css): inlined into the store\'s pages, so their first paint needs no request either.
+const playCss = (path) => {
+  if (!(path === PLAY_BASE || path.startsWith(`${PLAY_BASE}/`))) return "";
+  const css = new Set();
+  const walk = (key, seen = new Set()) => { const m = manifest[key]; if (!m || seen.has(key)) return; seen.add(key); (m.css ?? []).forEach((c) => css.add(c)); (m.imports ?? []).forEach((k) => walk(k, seen)); };
+  routeFiles(path).forEach((f) => walk(f));
+  const entryCss = new Set(manifest[entryKey].css ?? []);
+  return [...css].filter((c) => !entryCss.has(c)).map((c) => `<style>${readFileSync(join(dist, c), "utf8")}</style>`).join("\n    ");
+};
+const page = async (path, h, body) => template.replace("<!--app-head-->", `${h}\n    ${fontPreload}\n    ${preloads(path)}\n    ${playCss(path)}`).replace("<!--app-html-->", body ?? (await render(path)));
 
 // ---- home
 const software = {
@@ -154,7 +164,7 @@ for (const p of pages) {
   const game = p.group === "Blocks" || (p.group === "Components" && GAME_COMPONENTS.includes(p.slug));
   const spatial = p.group === "Components" && SPATIAL_COMPONENTS.includes(p.slug);
   const crumbs = [
-    ...(p.group === "Made with Goozz" ? [] : [{ name: p.group === "Demos" ? "Playground" : "Docs", path: p.group === "Demos" ? "/playground" : "/docs" }]),
+    { name: p.group === "Demos" ? "Playground" : "Docs", path: p.group === "Demos" ? "/playground" : "/docs" },
     ...(game ? [{ name: "Game kit", path: "/docs/game-ui" }] : []),
     ...(spatial ? [{ name: "Spatial (3D / VR / AR)", path: "/docs/spatial" }] : []),
   ];
@@ -177,11 +187,49 @@ for (const p of pages) {
   write(p.path, await page(p.path, head({ path: p.path, title, description: p.description, type: "article", crumbs, extra: [json(article)], md: true }), body));
 }
 
+// ---- Goozz Play (src/play): the store, its own layout, one prerendered page per route
+const playPaths = playRoutes(PLAY_ITEMS).map((r) => (r === "/" ? PLAY_BASE : `${PLAY_BASE}${r}`));
+const playAbs = (path) => `${SITE.url}${path}/`;
+const catalogItem = (i) => {
+  const shelf = PLAY_SHELVES.find((x) => x.id === i.category);
+  return {
+    id: i.id, title: i.title, shelf: shelf.title, tagline: i.tagline, pitch: i.pitch, description: i.description, tags: i.tags, inside: i.inside,
+    url: playAbs(`${PLAY_BASE}/${i.id}`),
+    play: { label: i.play.label, url: i.play.store ? playAbs(`${PLAY_BASE}${i.play.to}`) : `${SITE.url}${i.play.to.split("#")[0]}${i.play.to.includes("#") ? "/#" + i.play.to.split("#")[1] : "/"}` },
+    ...(i.docs ? { docs: { label: i.docs.label, url: `${SITE.url}${i.docs.to}` } } : {}),
+    source: { path: i.source, url: playSourceUrl(i.source) },
+    ...(i.external ? { external: { label: i.external.label, url: i.external.href } } : {}),
+    license: "MIT",
+    get: { ...(i.get.install ? { install: i.get.install } : {}), samples: i.get.samples.map((x) => ({ title: x.title, code: x.code })), ...(i.get.note ? { note: i.get.note } : {}) },
+  };
+};
+const catalog = {
+  name: "Goozz Play", description: playMeta("/", PLAY_ITEMS).description, url: playAbs(PLAY_BASE), license: "MIT", repository: SITE.repo,
+  howTo: playAbs(`${PLAY_BASE}/how-to`), note: "Every item is in the goozz-ui repository and on this site. No ratings, download counts or third-party projects are listed.",
+  shelves: PLAY_SHELVES.map((s) => ({ id: s.id, title: s.title, description: s.blurb, items: PLAY_ITEMS.filter((i) => i.category === s.id).map((i) => i.id) })),
+  items: PLAY_ITEMS.map(catalogItem),
+};
+const catalogMd = `# Goozz Play: catalog\n\n${catalog.description}\n\nStore: ${catalog.url}\nHow to use Goozz: ${catalog.howTo}\nMachine-readable: ${SITE.url}${PLAY_BASE}/catalog.json\n\n${PLAY_SHELVES.map((s) => `## ${s.title}\n\n${s.blurb}\n\n${PLAY_ITEMS.filter((i) => i.category === s.id).map((i) => `### ${i.title}\n\n${i.pitch}\n\n- Store page: ${playAbs(`${PLAY_BASE}/${i.id}`)}\n- ${i.play.label}: ${catalogItem(i).play.url}\n${i.docs ? `- ${i.docs.label}: ${SITE.url}${i.docs.to}\n` : ""}- Source: ${playSourceUrl(i.source)}\n- Tags: ${i.tags.join(", ")}\n${i.get.install ? `- Install: \`${i.get.install}\`\n` : ""}- Inside: ${i.inside.join("; ")}\n`).join("\n")}`).join("\n")}`;
+for (const path of playPaths) {
+  const rel = path === PLAY_BASE ? "/" : path.slice(PLAY_BASE.length);
+  const m = playMeta(rel, PLAY_ITEMS);
+  const item = PLAY_ITEMS.find((i) => `/${i.id}` === rel);
+  const crumbs = [{ name: "Goozz Play", path: PLAY_BASE }, ...(rel === "/" ? [] : [{ name: item ? item.title : rel === "/how-to" ? "How to use Goozz" : "Your collection", path }])];
+  const ld = rel === "/"
+    ? [json({ "@context": "https://schema.org", "@type": "CollectionPage", name: m.title, description: m.description, url: url(path), hasPart: PLAY_ITEMS.map((i) => ({ "@type": "CreativeWork", name: i.title, description: i.pitch, url: playAbs(`${PLAY_BASE}/${i.id}`) })) })]
+    : item ? [json({ "@context": "https://schema.org", "@type": "CreativeWork", name: item.title, description: item.pitch, url: url(path), isPartOf: { "@type": "CollectionPage", name: "Goozz Play", url: url(PLAY_BASE) }, license: "https://opensource.org/licenses/MIT", codeRepository: SITE.repo })]
+    : [];
+  write(path, await page(path, head({ path, title: m.title, description: m.description, crumbs, extra: ld }), await render(path)));
+}
+mkdirSync(join(dist, PLAY_BASE.slice(1)), { recursive: true });
+writeFileSync(join(dist, PLAY_BASE.slice(1), "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
+writeFileSync(join(dist, PLAY_BASE.slice(1), "catalog.md"), `${catalogMd}\n`);
+
 // ---- 404 (GitHub Pages serves it for unknown paths; the client router takes over)
 writeFileSync(join(dist, "404.html"), await page("/404", head({ path: "/404", title: `Page not found · ${SITE.name}`, description: SITE.description, noindex: true })));
 
 // ---- sitemap, robots
-const all = ["/", ...pages.map((p) => p.path)];
+const all = ["/", ...pages.map((p) => p.path), ...playPaths];
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${all.map((p) => `  <url><loc>${url(p)}</loc><lastmod>${today}</lastmod><priority>${p === "/" ? "1.0" : p.startsWith("/docs/components") ? "0.8" : "0.7"}</priority></url>`).join("\n")}
@@ -208,7 +256,6 @@ writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${S
 // ---- llms.txt (https://llmstxt.org) and the full text version
 const gs = pages.filter((p) => p.group === "Getting started");
 const fontPages = pages.filter((p) => p.group === "Fonts");
-const madePages = pages.filter((p) => p.group === "Made with Goozz");
 const comps = pages.filter((p) => p.group === "Components");
 
 
@@ -326,7 +373,8 @@ for (const p of pages) {
 
 // The guide pages (palettes, materials, motion, tokens, …) go into llms-full.txt too, one heading level down.
 const demote = (md) => { let fenced = false; return md.split("\n").map((l) => { if (/^(```|~~~~)/.test(l)) fenced = !fenced; return !fenced && /^#{1,5} /.test(l) ? `#${l}` : l; }).join("\n"); };
-full.splice(2, 0, `## Guides\n\n${[...gs, ...fontPages, ...madePages].filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
+full.splice(2, 0, `## Guides\n\n${[...gs, ...fontPages].filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
+full.push(demote(catalogMd) + "\n");
 writeFileSync(join(dist, "llms-full.txt"), full.join("\n"));
 
 const others = pages.filter((p) => p.group === "Playground" || p.group === "Demos" || p.group === "Blocks");
@@ -364,7 +412,14 @@ ${agentProcedure}
 
 ## Docs
 
-${[...gs, ...fontPages, ...madePages].map(item).join("\n")}
+${[...gs, ...fontPages].map(item).join("\n")}
+
+## Goozz Play (the store)
+
+${SITE.url}${PLAY_BASE}/ is a game-store style showcase of the finished games, apps, 3D scenes, films and artworks made with Goozz UI (the library pieces they are made from are on ${SITE.url}/showcase): ${PLAY_ITEMS.length} items on ${PLAY_SHELVES.length} shelves (${PLAY_SHELVES.map((s) => s.title).join(", ")}), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free and open source (MIT); no ratings, download counts or third-party projects.
+
+- [Goozz Play catalog (Markdown)](${SITE.url}${PLAY_BASE}/catalog.md) and [catalog.json](${SITE.url}${PLAY_BASE}/catalog.json): every item with its pitch, tags, what is inside, install command and source.
+- [How to use Goozz](${playAbs(`${PLAY_BASE}/how-to`)}): install paths (npm, shadcn registry, CSS, icons, MCP, the one-prompt setup), a seven-step quest, theming and the agent prompt.
 
 ## Components
 
@@ -377,7 +432,7 @@ ${[...GAME_SECTIONS.map(([section, slugs]) => [`Game kit: ${section}`, slugs]), 
 
 - [Full text for LLMs](${SITE.url}/llms-full.txt): every component with install command, usage, props, an example and source.
 - [Registry index](${REGISTRY_URL}/registry.json)
-${others.map((p) => `- [${p.title} (${p.group === "Playground" ? "playground" : p.group === "Demos" ? "demo" : "screen block"})](${mdUrl(p.path)}): ${p.description}`).join("\n")}
+${others.map((p) => `- [${p.title} (${p.group === "Playground" ? (p.slug === "showcase" ? "library showcase" : "playground") : p.group === "Demos" ? "demo" : "screen block"})](${mdUrl(p.path)}): ${p.description}`).join("\n")}
 `;
 writeFileSync(join(dist, "llms.txt"), llms);
 

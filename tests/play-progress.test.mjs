@@ -1,11 +1,11 @@
-// The "Made with Goozz" game layer: collecting, achievements, ranks and the saved state. Dependency-free.
+// The store's game layer: collecting, achievements, ranks and the saved state. Dependency-free.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ACHIEVEMENT_RULES, collect, emptyState, evaluate, isComplete, parseState, points, rankFor, serializeState, toggleStep } from "../src/docs/made/progress.ts";
+import { ACHIEVEMENT_RULES, collect, emptyState, evaluate, isComplete, parseState, points, rankFor, serializeState, toggleStep, tryLook } from "../src/play/data/progress.ts";
 
-const ctx = { total: 4, stepIds: ["a", "b"], groups: { games: ["g1", "g2"], spatial: ["s1"], style: [], agents: ["x"] } };
-const valid = { items: ["g1", "g2", "s1", "x"], steps: ["a", "b"] };
+const ctx = { total: 4, stepIds: ["a", "b"], groups: { games: ["g1", "g2"], spatial: ["s1"], films: [], apps: ["x"] }, materials: ["plastic", "glass", "paper"], palettes: ["village", "lantern"] };
+const valid = { items: ["g1", "g2", "s1", "x"], steps: ["a", "b"], looks: ["material:plastic", "material:glass", "material:paper", "palette:village", "palette:lantern"] };
 const ids = (r) => r.newly.join(",");
 
 test("collecting is idempotent and never loses what is held", () => {
@@ -25,13 +25,24 @@ test("achievements unlock once, in rule order, with the time given", () => {
   assert.equal(ids(evaluate(r.state, ctx, 3000)), "", "nothing twice");
 });
 
-test("an empty group never unlocks (style has no ids here)", () => {
+test("an empty group never unlocks (films has no ids here)", () => {
   let s = emptyState();
   for (const id of valid.items) s = collect(s, id);
   const r = evaluate(s, ctx);
-  assert.ok(!r.newly.includes("all-style"));
+  assert.ok(!r.newly.includes("all-films"));
   assert.ok(r.newly.includes("completionist") && r.newly.includes("collector") && r.newly.includes("explorer") === false, "five cards are needed for Explorer, and there are four");
   assert.equal(isComplete(r.state, ctx), true);
+});
+
+test("trying every material and every palette unlocks their achievements, once each", () => {
+  let s = emptyState();
+  for (const m of ["plastic", "glass"]) s = tryLook(s, "material", m);
+  assert.ok(!evaluate(s, ctx).newly.includes("all-materials"));
+  s = tryLook(tryLook(s, "material", "paper"), "material", "paper");
+  assert.equal(s.tried.length, 3, "a look is held once");
+  assert.ok(evaluate(s, ctx).newly.includes("all-materials"));
+  s = tryLook(tryLook(s, "palette", "village"), "palette", "lantern");
+  assert.ok(evaluate(s, ctx).newly.includes("all-palettes"));
 });
 
 test("the quest, the video and the points", () => {
@@ -58,10 +69,10 @@ test("ranks climb with the share collected", () => {
 });
 
 test("saved state round-trips and a malformed or stale value is dropped, never thrown", () => {
-  const s = { ...collect(toggleStep(emptyState(), "a"), "g1"), video: true, chestSeen: true, unlocked: { "first-find": 7 } };
+  const s = { ...collect(toggleStep(emptyState(), "a"), "g1"), video: true, chestSeen: true, tried: ["material:glass"], unlocked: { "first-find": 7 } };
   assert.deepEqual(parseState(serializeState(s), valid), s);
   assert.deepEqual(parseState(null, valid), emptyState());
   assert.deepEqual(parseState("{not json", valid), emptyState());
   const stale = parseState(JSON.stringify({ collected: ["g1", "gone", "g1"], steps: ["zzz"], unlocked: { nope: 1, "first-find": "x" }, video: "yes" }), valid);
-  assert.deepEqual(stale, { collected: ["g1"], steps: [], video: false, unlocked: {}, chestSeen: false });
+  assert.deepEqual(stale, { collected: ["g1"], steps: [], video: false, tried: [], unlocked: {}, chestSeen: false });
 });

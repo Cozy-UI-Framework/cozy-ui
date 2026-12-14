@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AGENT_MATERIALS, AGENT_PALETTES } from "../src/docs/agent-prompt.ts";
-import { DEEPER, installPaths, QUEST_STEPS, SAMPLES } from "../src/docs/made/howto.ts";
+import { DEEPER, installPaths, QUEST_STEPS, SAMPLES } from "../src/play/data/howto.ts";
 import { TINT_DEFAULT_SENTENCE } from "../packages/goozz-ui-icons/src/roles.ts";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -64,7 +64,7 @@ test("the install paths name the registry namespace and every docs link is a rea
 
 test("the icons sentence the page prints is the mandated one, word for word", () => {
   assert.equal(TINT_DEFAULT_SENTENCE, "Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.");
-  const page = read("src/docs/pages/MadeWithGoozz.tsx");
+  const page = read("src/play/pages/HowToPage.tsx");
   assert.match(page, /<Ticked text=\{TINT_DEFAULT_SENTENCE\} \/>/, "taken from @goozz-ui/icons, never retyped");
   assert.doesNotMatch(page, /soft tint under the line/);
 });

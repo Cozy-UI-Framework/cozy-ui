@@ -3,9 +3,10 @@
 // Dependency-free: tests/site-nav.test.mjs loads it without node_modules. Icons are named as in @goozz-ui/icons
 // (lucide-react names); the test checks every name is exported by packages/goozz-ui-icons.
 import { FONT_FAMILIES } from "../fonts";
+import { PLAY_BASE } from "../../play/config";
 
 /** The area of the site a path belongs to: it picks the highlighted top-nav group and the sidebar's groups. */
-export type SiteArea = "home" | "docs" | "components" | "game" | "spatial" | "theming" | "fonts" | "made" | "playground";
+export type SiteArea = "home" | "docs" | "components" | "game" | "spatial" | "theming" | "fonts" | "playground";
 
 export type NavLink = { to: string; label: string; icon: string; /** One short line under the label in the menu. */ hint?: string };
 export type NavGroupMenu = { id: string; label: string; icon: string; /** Areas that light this group up. */ areas: SiteArea[]; items: NavLink[] };
@@ -26,16 +27,15 @@ export function siteArea(path: string, gameComponents: readonly string[]): SiteA
   if (path === "/docs/spatial" || compSlug.startsWith("spatial-")) return "spatial";
   if (path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && gameComponents.includes(compSlug))) return "game";
   if (compSlug !== "") return "components";
-  if (path === "/made-with-goozz") return "made";
-  if (path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks")) return "playground";
+  if (path === "/showcase" || path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks")) return "playground";
   if (path === "/docs/fonts" || path.startsWith("/docs/fonts/")) return "fonts";
   if (THEMING_PATHS.includes(path)) return "theming";
   return "docs";
 }
 
 /**
- * The top navigation, in reading order: five menus. Every destination of the old flat bar (Docs,
- * Components, Game Kit, Spatial, Made with Goozz (the Playground lives under it), Palettes, Fonts) is in it, with the rest of the theming pages and each
+ * The top navigation, in reading order: four menus and one link. Every destination of the old flat bar (Docs,
+ * Components, Game Kit, Spatial, Playground, Palettes, Fonts) is in it, with the rest of the theming pages and each
  * font family beside them.
  */
 export const SITE_NAV: NavEntry[] = [
@@ -48,12 +48,14 @@ export const SITE_NAV: NavEntry[] = [
     ],
   },
   {
-    id: "components", label: "Components", icon: "LayoutDashboard", areas: ["components", "game", "spatial"],
+    id: "components", label: "Components", icon: "LayoutDashboard", areas: ["components", "game", "spatial", "playground"],
     items: [
       { to: "/docs/components/button", label: "Core components", icon: "Grid3x3", hint: "Forms, overlays, data, motion" },
       { to: "/docs/game-ui", label: "Game Kit", icon: "Gamepad2", hint: "Inventory, quests, shops, moments" },
       { to: "/docs/spatial", label: "Spatial (3D / VR / AR)", icon: "Globe", hint: "The kit on React Three Fiber" },
       { to: "/docs/unity", label: "Unity UI Toolkit", icon: "Wrench", hint: "Tokens and classes in USS" },
+      { to: "/showcase", label: "Library showcase", icon: "InventoryBag", hint: "What games and apps are made from" },
+      { to: "/playground", label: "Playground", icon: "Play", hint: "Games, 3D scenes, game screens" },
     ],
   },
   {
@@ -74,14 +76,8 @@ export const SITE_NAV: NavEntry[] = [
       ...FONT_FAMILIES.map((f) => ({ to: `/docs/fonts/${f.slug}`, label: f.name, icon: FONT_ICONS[f.slug] ?? "FileText", hint: f.kind })),
     ],
   },
-  {
-    id: "made", label: "Made with Goozz", icon: "Trophy", areas: ["made", "playground"],
-    items: [
-      { to: "/made-with-goozz", label: "Made with Goozz", icon: "Trophy", hint: "Everything built with the kit" },
-      { to: "/made-with-goozz#how-to", label: "How to use Goozz", icon: "QuestScroll", hint: "For people and AI agents" },
-      { to: "/playground", label: "Playground", icon: "Play", hint: "Games, 3D scenes, game screens" },
-    ],
-  },
+  // The store has its own layout (src/play) and, one day, its own host: a plain link out of the docs shell.
+  { id: "play", label: "Made with Goozz", icon: "Trophy", areas: [], to: PLAY_BASE },
 ];
 
 /** Every path the top navigation links to. */
@@ -99,7 +95,6 @@ export const SIDEBAR_ICONS: Record<string, string> = {
   "Game kit": "Gamepad2",
   "Spatial (3D / VR / AR)": "Globe",
   "Theming": "Palette",
-  "Made with Goozz": "Trophy",
   "Playground": "Play",
   // core component sections (the Spatial sections reuse these titles)
   "Components": "Grid3x3",

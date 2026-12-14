@@ -3,6 +3,10 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { SearchGlyph } from "@/components/ui/glyphs";
 import { pages, type Page } from "../content";
 import { useRouter } from "./router";
+import { isPlayPath, playHref } from "../../play/config";
+
+/** The store is its own app: one search result that opens it (a normal page load). */
+const STORE: Page = { slug: "made-with-goozz", path: "/play", title: "Made with Goozz", group: "Made with Goozz", description: "The Goozz Play store: finished games, apps, 3D scenes, films and artworks made with the kit, to open and collect, plus How to use Goozz." };
 
 /** Search across every docs page (opened with ⌘K, Ctrl+K or "/"; the shortcut lives in App). Arrow keys move, Enter opens. */
 export default function CommandMenu({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {
@@ -14,13 +18,14 @@ export default function CommandMenu({ open, setOpen }: { open: boolean; setOpen:
 
   const results = React.useMemo(() => {
     const s = q.trim().toLowerCase();
-    const list = s ? pages.filter((p) => `${p.title} ${p.group} ${p.description}`.toLowerCase().includes(s)) : pages;
-    return list.sort((a, b) => Number(!a.title.toLowerCase().startsWith(s)) - Number(!b.title.toLowerCase().startsWith(s)));
+    const all = [STORE, ...pages];
+    const list = s ? all.filter((p) => `${p.title} ${p.group} ${p.description} play store collect achievements how to use`.toLowerCase().includes(s)) : all;
+    return [...list].sort((a, b) => Number(!a.title.toLowerCase().startsWith(s)) - Number(!b.title.toLowerCase().startsWith(s)));
   }, [q]);
   React.useEffect(() => setActive(0), [q]);
 
-  const go = (p: Page) => { setOpen(false); setQ(""); navigate(p.path); };
-  const groups = ["Getting started", "Made with Goozz", "Playground", "Fonts", "Components", "Demos", "Blocks"].map((g) => ({ g, items: results.filter((r) => r.group === g) })).filter((x) => x.items.length);
+  const go = (p: Page) => { setOpen(false); setQ(""); if (isPlayPath(p.path)) window.location.assign(playHref("/")); else navigate(p.path); };
+  const groups = ["Made with Goozz", "Getting started", "Fonts", "Components", "Demos", "Blocks"].map((g) => ({ g, items: results.filter((r) => r.group === g) })).filter((x) => x.items.length);
   const flat = groups.flatMap((x) => x.items);
 
   return (

@@ -16,7 +16,8 @@ const Materials = lazy(() => import("./pages/Materials").then((m) => ({ default:
 const Tokens = lazy(() => import("./pages/Tokens").then((m) => ({ default: m.Tokens })));
 const Sound = lazy(() => import("./pages/Sound").then((m) => ({ default: m.Sound })));
 const Spatial = lazy(() => import("./pages/Spatial").then((m) => ({ default: m.Spatial })));
-const MadeWithGoozz = lazy(() => import("./pages/MadeWithGoozz").then((m) => ({ default: m.MadeWithGoozz })));
+const PlayApp = lazy(() => import("../play/PlayApp").then((m) => ({ default: m.PlayApp })));
+const Showcase = lazy(() => import("./pages/Showcase").then((m) => ({ default: m.Showcase })));
 const Playground = lazy(() => import("./pages/Playground").then((m) => ({ default: m.Playground })));
 const ExamplePage = lazy(() => import("./pages/ExamplePage").then((m) => ({ default: m.ExamplePage })));
 const Mcp = lazy(() => import("./pages/Mcp").then((m) => ({ default: m.Mcp })));
@@ -35,6 +36,7 @@ import { Toc } from "./site/Toc";
 import { Link, RouterProvider, useRouter, withBase } from "./site/router";
 import { setPalette } from "./site/palette";
 import { lockScroll } from "./site/scroll-lock";
+import { isPlayPath } from "../play/config";
 
 /** The width at and under which the sidebar is a drawer behind the menu button (docs.css, @media (max-width: 900px)). */
 const DRAWER_QUERY = "(max-width: 900px)";
@@ -61,7 +63,7 @@ function DocContent({ path }: { path: string }) {
     case "/docs/tokens": return <Tokens />;
     case "/docs/sound": return <Sound />;
     case "/docs/spatial": return <Spatial />;
-    case "/made-with-goozz": return <MadeWithGoozz />;
+    case "/showcase": return <Showcase />;
     case "/playground": return <Playground />;
     case "/docs/unity": return <Unity />;
     case "/docs/icons": return <IconsPage />;
@@ -132,10 +134,9 @@ function Shell() {
   const prev = idx > 0 ? pages[idx - 1] : undefined;
   const next = idx >= 0 ? pages[idx + 1] : undefined;
   const isHome = path === "/";
-  const inPlayground = path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks");
   // A Spatial component page is a 3D playground like the Pump Station: it takes the wide column, so the stage and
   // every control on it are drawn larger.
-  const isWideDemo = path === "/playground" || path === "/made-with-goozz" || path.startsWith("/demos/") || path.startsWith("/blocks/") || path.startsWith("/docs/components/spatial-");
+  const isWideDemo = path === "/playground" || path.startsWith("/demos/") || path.startsWith("/blocks/") || path.startsWith("/docs/components/spatial-");
 
   return (
     <>
@@ -158,12 +159,12 @@ function Shell() {
             <main id="main" className={isWideDemo ? "doc-main doc-main--wide" : "doc-main"}>
               <Breadcrumb className="mb-4">
                 <BreadcrumbList>
-                  <BreadcrumbItem><BreadcrumbLink asChild><Link to={path === "/made-with-goozz" ? "/made-with-goozz" : inPlayground ? "/playground" : "/docs"}>{path === "/made-with-goozz" ? "Made with Goozz" : inPlayground ? "Playground" : "Docs"}</Link></BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbItem><BreadcrumbLink asChild><Link to={path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks") ? "/playground" : "/docs"}>{path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks") ? "Playground" : "Docs"}</Link></BreadcrumbLink></BreadcrumbItem>
                   {page?.group === "Components" && GAME_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/game-ui">Game kit</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/spatial">Spatial (3D / VR / AR)</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && !GAME_COMPONENTS.includes(page.slug) && !SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/components/button">Components</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Fonts" && path !== "/docs/fonts" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/fonts">Fonts</Link></BreadcrumbLink></BreadcrumbItem></>)}
-                  {page && path !== "/docs" && path !== "/playground" && path !== "/made-with-goozz" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>{page.title}</BreadcrumbPage></BreadcrumbItem></>)}
+                  {page && path !== "/docs" && path !== "/playground" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>{page.title}</BreadcrumbPage></BreadcrumbItem></>)}
                 </BreadcrumbList>
               </Breadcrumb>
               <article className="doc-article">
@@ -186,6 +187,8 @@ function Shell() {
 }
 
 export function App({ path }: { path: string }) {
+  // The store (src/play) is its own app with its own layout; the docs shell never renders around it.
+  if (isPlayPath(path)) return <Suspense fallback={null}><PlayApp path={path} /></Suspense>;
   return (
     <RouterProvider initialPath={path}>
       <Shell />
