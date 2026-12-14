@@ -8,7 +8,7 @@
 Chunky, toy-like React components you can press: a plastic face, a solid wall and a soft shadow,<br />
 procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), a built-in Game Kit &amp; simulation controls,<br />
 and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
-Built on Radix UI, Tailwind CSS v4, React Three Fiber and WebXR.</p>
+Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind CSS.</p>
 
 <p align="center">
   <a href="https://www.goozz.io/"><img alt="Docs" src="https://img.shields.io/badge/docs-goozz.io-C65A3A?style=flat-square" /></a>
@@ -19,8 +19,9 @@ Built on Radix UI, Tailwind CSS v4, React Three Fiber and WebXR.</p>
   <a href="https://ui.shadcn.com/docs/registry/github"><img alt="shadcn GitHub registry" src="https://img.shields.io/badge/shadcn-GitHub_Registry-3B2618?style=flat-square" /></a>
   <a href="https://www.goozz.io/docs/spatial/"><img alt="3D VR AR Spatial" src="https://img.shields.io/badge/Spatial-3D_%C2%B7_VR_%C2%B7_AR-4F7330?style=flat-square" /></a>
   <a href="https://github.com/goozz-ui/awesome-goozz-ui"><img alt="Awesome Goozz UI" src="https://img.shields.io/badge/awesome-goozz--ui-E2A93A?style=flat-square" /></a>
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-2D6A92?style=flat-square" />
-  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-v4-2D6A92?style=flat-square" />
+  <img alt="React 18 and 19" src="https://img.shields.io/badge/React-18_%7C_19-2D6A92?style=flat-square" />
+  <img alt="Tailwind CSS optional" src="https://img.shields.io/badge/Tailwind_CSS-optional-2D6A92?style=flat-square" />
+  <a href="https://www.goozz.io/play/"><img alt="Goozz Play store" src="https://img.shields.io/badge/Goozz_Play-games_%C2%B7_apps_%C2%B7_films-C65A3A?style=flat-square" /></a>
 </p>
 
 <p align="center">
@@ -38,16 +39,18 @@ Game and simulation teams spend months on UI that players touch every second. Go
 - **One kit for 2D, 3D, VR and AR.** The same components render in a React page, on 3D boards in React Three Fiber, and in WebXR headsets with controller rays and AR placement. Design once, ship on every surface.
 - **Works with three.js.** Drop Goozz controls into any three.js (r159+) scene built with React Three Fiber v9 and `@react-three/xr` v6. They are real meshes that share your camera, lights and depth.
 - **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
-- **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards and 20+ more take plain data and emit events. You keep your game logic, store and checkout.
-- **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. A soft tint is on by default and uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
+- **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards, game moments (cut-ins, combo counters, victory banners) and more take plain data and emit events. You keep your game logic, store and checkout.
+- **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. The tint uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
 - **It sounds like it looks.** Lofi UI sound synthesised in code for every material: no audio files to license or ship.
-- **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server gives Claude, Cursor and Copilot the real docs.
+- **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server (`@goozz-ui/mcp`) gives Claude, Cursor and Copilot the real docs.
 
 **Who it is for:** casual and life-sim game studios, simulation and digital-twin teams, VR and AR product teams, and web apps that want a warmer, more playful brand.
 
 <p align="center">
   <a href="https://www.goozz.io/demos/pump-station/"><b>Try the 3D / VR / AR demo</b></a> ·
-  <a href="https://www.goozz.io/playground/"><b>Play the games</b></a> ·
+  <a href="https://www.goozz.io/play/"><b>Open the Goozz Play store</b></a> ·
+  <a href="https://www.goozz.io/playground/"><b>Playground</b></a> ·
+  <a href="https://www.goozz.io/showcase/"><b>Library showcase</b></a> ·
   <a href="https://www.goozz.io/"><b>Read the docs</b></a>
 </p>
 
@@ -76,7 +79,18 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 ```
 <!-- agent-prompt:end -->
 
-Prefer doing it by hand? `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once. The shadcn registry and CSS-only paths: [Installation](https://www.goozz.io/docs/installation/).
+Prefer doing it by hand? Pick one path (all in [Installation](https://www.goozz.io/docs/installation/)):
+
+| Path | How |
+|---|---|
+| npm | `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once (on Tailwind CSS v4, import `@goozz-ui/ui/goozz.css` instead of `styles.css`) |
+| shadcn registry | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme`, then add components such as `goozz-ui/goozz-ui/button` (shadcn with Tailwind CSS v4) |
+| CSS only | `goozz.css` from the package, for any stack (Vue, Svelte, plain HTML) |
+| Goozz Icons | `npm install @goozz-ui/icons` |
+| MCP server | `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` |
+| One prompt | the agent prompt above |
+
+Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 
 ## See it in action
 
@@ -88,7 +102,13 @@ Prefer doing it by hand? `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/f
 | [<img src=".github/readme/bop-the-mole.png" alt="Bop the Mole: holes with a timer bar" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.png" alt="Village HUD: resource chips over a village scene" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
-More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui).
+More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
+
+### Films made with Goozz UI
+
+- [Goozz UI launch video](https://youtu.be/eufvzhyC2jE) (37 s, rendered frame by frame from the kit's real CSS; also on its [store page](https://www.goozz.io/play/launch-film/))
+- [Goozz Paper video](https://www.goozz.io/play/paper-film/) (40 s tour of the Paper material, served from the docs site)
+- [Aegon conquest Westeros - created with Goozz UI](https://www.youtube.com/watch?v=aN1HLmfZhbU), a short animated story by [Solo Engineer](https://www.youtube.com/@solo_engineer_bruh) ([store page](https://www.goozz.io/play/aegon-film/))
 
 ## What is inside
 
@@ -105,8 +125,9 @@ More in the [Playground](https://www.goozz.io/playground/), including the [Pump 
 | Overlays | [Dialog](https://www.goozz.io/docs/components/dialog/) · [Sheet](https://www.goozz.io/docs/components/sheet/) · [Popover](https://www.goozz.io/docs/components/popover/) · [Dropdown Menu](https://www.goozz.io/docs/components/dropdown-menu/) · [Tooltip](https://www.goozz.io/docs/components/tooltip/) |
 | Feedback | [Alert](https://www.goozz.io/docs/components/alert/) · [Toast](https://www.goozz.io/docs/components/toast/) · [Progress](https://www.goozz.io/docs/components/progress/) · [Skeleton](https://www.goozz.io/docs/components/skeleton/) |
 | Data display | [Table](https://www.goozz.io/docs/components/table/) · [Data Table](https://www.goozz.io/docs/components/data-table/) · [Badge](https://www.goozz.io/docs/components/badge/) · [Avatar](https://www.goozz.io/docs/components/avatar/) |
-| Game Kit | [Game Shell](https://www.goozz.io/docs/components/game-shell/) · [Inventory](https://www.goozz.io/docs/components/inventory/) · [Item Info](https://www.goozz.io/docs/components/item-info/) · [Item Card](https://www.goozz.io/docs/components/item-card/) · [Gallery](https://www.goozz.io/docs/components/gallery/) · [Character Info](https://www.goozz.io/docs/components/character-info/) · [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) · [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) · [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) · [Quest Log](https://www.goozz.io/docs/components/quest-log/) · [Achievements](https://www.goozz.io/docs/components/achievements/) · [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) · [Game Map](https://www.goozz.io/docs/components/game-map/) · [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) · [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) · [Day Clock](https://www.goozz.io/docs/components/day-clock/) · [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) · [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) · [Game Menu](https://www.goozz.io/docs/components/game-menu/) · [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) · [Shop](https://www.goozz.io/docs/components/shop/) · [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) · [Crafting](https://www.goozz.io/docs/components/crafting/) · [Order Board](https://www.goozz.io/docs/components/order-board/) · [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) |
+| Game Kit | [Game Shell](https://www.goozz.io/docs/components/game-shell/) · [Inventory](https://www.goozz.io/docs/components/inventory/) · [Item Info](https://www.goozz.io/docs/components/item-info/) · [Item Card](https://www.goozz.io/docs/components/item-card/) · [Gallery](https://www.goozz.io/docs/components/gallery/) · [Character Info](https://www.goozz.io/docs/components/character-info/) · [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) · [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) · [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) · [Quest Log](https://www.goozz.io/docs/components/quest-log/) · [Achievements](https://www.goozz.io/docs/components/achievements/) · [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) · [Game Map](https://www.goozz.io/docs/components/game-map/) · [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) · [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) · [Day Clock](https://www.goozz.io/docs/components/day-clock/) · [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) · [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) · [Game Menu](https://www.goozz.io/docs/components/game-menu/) · [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) · [Shop](https://www.goozz.io/docs/components/shop/) · [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) · [Crafting](https://www.goozz.io/docs/components/crafting/) · [Order Board](https://www.goozz.io/docs/components/order-board/) · [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) · [Game Moments](https://www.goozz.io/docs/components/game-moments/) · [Cut-in](https://www.goozz.io/docs/components/cut-in/) · [Skill Charge](https://www.goozz.io/docs/components/skill-charge/) · [Victory Banner](https://www.goozz.io/docs/components/victory-banner/) · [Combo Counter](https://www.goozz.io/docs/components/combo-counter/) · [Scoreboard](https://www.goozz.io/docs/components/scoreboard/) · [Character Portrait](https://www.goozz.io/docs/components/character-portrait/) · [Speed Lines](https://www.goozz.io/docs/components/speed-lines/) · [Screen Flash](https://www.goozz.io/docs/components/screen-flash/) |
 | Spatial (3D / VR / AR) | <!-- spatial:links:start -->[Goozz Spatial](https://www.goozz.io/docs/spatial/) · [Spatial Button](https://www.goozz.io/docs/components/spatial-button/) · [Spatial Label](https://www.goozz.io/docs/components/spatial-label/) · [Spatial Panel](https://www.goozz.io/docs/components/spatial-panel/) · [Spatial Gauge](https://www.goozz.io/docs/components/spatial-gauge/) · [Spatial Checkbox](https://www.goozz.io/docs/components/spatial-checkbox/) · [Spatial Switch](https://www.goozz.io/docs/components/spatial-switch/) · [Spatial Radio Group](https://www.goozz.io/docs/components/spatial-radio-group/) · [Spatial Toggle Group](https://www.goozz.io/docs/components/spatial-toggle-group/) · [67 more](https://www.goozz.io/docs/spatial/)<!-- spatial:links:end --> |
+| Motion & video | [Display Text](https://www.goozz.io/docs/components/display-text/) · [Goozz Frame](https://www.goozz.io/docs/components/goozz-frame/) · [Parallax Scene](https://www.goozz.io/docs/components/parallax-scene/) · [Parallax Layer](https://www.goozz.io/docs/components/parallax-layer/) · [Paper Tear](https://www.goozz.io/docs/components/paper-tear/) |
 | Navigation & Audio | [Breadcrumb](https://www.goozz.io/docs/components/breadcrumb/) · [Pagination](https://www.goozz.io/docs/components/pagination/) · [UI Sound](https://www.goozz.io/docs/sound/) (`GoozzSoundProvider`) |
 
 </details>
@@ -143,6 +164,7 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 | [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid with locked, hidden and unlocked states, progress, points, filter and an unlock toast |
 | [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
 | [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
+| [Game Moments](https://www.goozz.io/docs/components/game-moments/) | Full-screen beats for game feel: a cut-in, skill charge, victory banner, combo counter, scoreboard, character portrait, speed lines and screen flash, or all together with `GameMoments` |
 
 </details>
 
@@ -170,6 +192,10 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 <!-- spatial:components:end -->
 
 </details>
+
+## AI agents and MCP
+
+`@goozz-ui/mcp` is an [MCP](https://modelcontextprotocol.io) server that answers from the same docs as the site, offline and matched to the published version. Its tools are `list_components`, `get_component`, `get_guide`, `search_docs` and `get_install_command`; it also serves the overview, install steps, palettes, tokens, every guide and every component as resources. Add it with `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients: `{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`). Agents can also read [llms.txt](https://www.goozz.io/llms.txt), and every docs page has a Markdown twin.
 
 ## Work with us
 
