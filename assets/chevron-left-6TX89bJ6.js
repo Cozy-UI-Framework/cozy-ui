@@ -1,0 +1,1 @@
+import{Un as e}from"./index-_YdimIiY.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};
