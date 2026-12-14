@@ -4290,6 +4290,16 @@
       backdrop-filter: var(--gz-glass-control-filter);
       box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08);
     }
+    /* disabled: the same glass well, faded (not plastic's dashed sunken box, which read as a dark hole on dark palettes) */
+    .gz-input:disabled {
+      border-style: solid;
+      border-color: transparent;
+      background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-control-filter);
+      backdrop-filter: var(--gz-glass-control-filter);
+      box-shadow: var(--gz-glass-rim);
+      opacity: 0.6;
+    }
     .gz-input:where(:focus-visible, [data-force="focus"]), .gz-menu__search:focus-within { border-color: var(--gz-primary); background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent); }
     .gz-select {
       border-width: 0;
@@ -4905,6 +4915,12 @@
     :is(.gz-input, .gz-textarea)[aria-invalid="true"]:is(:focus-visible, [data-force="focus"]) { outline-color: var(--gz-danger); }
     /* disabled: the drawing is the same as an enabled field's, so the field fades and loses its caret cursor */
     :is(.gz-input, .gz-textarea):disabled { opacity: 0.6; cursor: not-allowed; }
+    /* a number field: Goozz Paper's figures are all one width, and its narrow 1 sits in the middle of a wide cell, so "12"
+       read as "1 2". The field's figures are set in Goozz Sans, whose figures are proportional (it holds only digits, a sign and a point). */
+    .gz-input[type="number"] { font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif; }
+    /* a switch that is on: the painter takes a gradient's stops' average, and plastic's track runs from a near-black green, so
+       on a dark palette the drawn track came out olive. Its one colour is the bright success green, as a ticked box's is. */
+    .gz-switch[data-state="checked"] { background: var(--gz-success-bright); }
     .gz-orders__note { border-radius: 7px; }
     :is(.gz-slot, .gz-reward__item, .gz-skill__node, .gz-skill__face, .gz-tcard__art) { border-radius: 14px; }
     .gz-badge { border-width: 2px; border-radius: 10px; }

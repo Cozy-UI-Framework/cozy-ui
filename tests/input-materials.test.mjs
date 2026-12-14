@@ -41,3 +41,21 @@ test("a disabled button keeps its face and is dimmed, in every material", () => 
 test("a search field's clear button is drawn with the kit's ink, not the browser's blue", () => {
   assert.match(components, /\.gz-input\[type="search"\]::-webkit-search-cancel-button \{[^}]*background: var\(--gz-text-muted\)/);
 });
+
+test("paper: a number field sets its figures in Goozz Sans (Goozz Paper's tabular 1 read as \"1 2\")", () => {
+  assert.match(paper, /\.gz-input\[type="number"\] \{ font-family: "Goozz Sans Text"/);
+});
+
+test("paper: a switch that is on is one bright colour, so the painter does not average plastic's dark gradient stop in", () => {
+  assert.match(paper, /\.gz-switch\[data-state="checked"\] \{ background: var\(--gz-success-bright\); \}/);
+});
+
+test("paper: on a dark sheet every form control's frame is a lighter pencil, not only a text field's", () => {
+  assert.match(painter, /\[sel\("\.gz-radio", "\.gz-checkbox"\), \{ \.\.\.TILE, frame: true \}\]/);
+  assert.match(painter, /\[sel\("\.gz-select", "\.gz-switch", "\.gz-slider__track"\), \{ \.\.\.FIELD, frame: true \}\]/);
+  assert.match(painter, /if \(o\.frame && !strong && relL\(surface\) < 0\.2\) line = /);
+});
+
+test("glass: a disabled field keeps its glass well and fades, instead of plastic's dashed sunken box", () => {
+  assert.match(glass, /\.gz-input:disabled \{ border-style: solid; border-color: transparent; background: color-mix\(in srgb, var\(--gz-surface\) var\(--gz-glass-board\), transparent\);[^}]*opacity: 0\.6;/);
+});
