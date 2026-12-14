@@ -1326,6 +1326,8 @@
   .gz-table__head { height: 44px; padding: 0 var(--gz-space-3); border-bottom: 2px solid var(--gz-outline); background: var(--gz-surface); color: var(--gz-text-muted); font-size: var(--gz-font-size-xs); font-weight: inherit; text-align: left; white-space: nowrap; }
   .gz-table__head.is-num .gz-table__sort { margin-left: 0; margin-right: -6px; }
   .gz-table__cell { padding: var(--gz-space-3); vertical-align: middle; }
+  /* A row header (<th scope="row">) in the body reads as a cell of its row, not as the column header strip. */
+  .gz-table__body .gz-table__head { height: auto; padding: var(--gz-space-3); border-bottom: 0; background: transparent; color: var(--gz-text); font-size: var(--gz-font-size-sm); white-space: normal; }
   .gz-table__row { border-bottom: 2px solid color-mix(in srgb, var(--gz-surface-sunken) 80%, transparent); transition: background var(--gz-motion-fast) ease-out; }
   .gz-table__body .gz-table__row:last-child { border-bottom: 0; }
   .gz-table__body .gz-table__row:hover { background: color-mix(in srgb, var(--gz-secondary) 22%, transparent); }
