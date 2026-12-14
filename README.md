@@ -96,10 +96,10 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 
 | [Tiny Farm](https://www.goozz.io/demos/tiny-farm/) | [Memory Match](https://www.goozz.io/demos/memory-match/) |
 |---|---|
-| [<img src=".github/readme/tiny-farm.png" alt="Tiny Farm: plots of rice ready to harvest" width="400" />](https://www.goozz.io/demos/tiny-farm/) | [<img src=".github/readme/memory-match.png" alt="Memory Match: a grid of cards to flip" width="400" />](https://www.goozz.io/demos/memory-match/) |
+| [<img src=".github/readme/tiny-farm.jpg" alt="Tiny Farm mid-game: ripe rice, young corn and the coin count, under the words Grow a tiny farm" width="400" />](https://www.goozz.io/demos/tiny-farm/) | [<img src=".github/readme/memory-match.jpg" alt="Memory Match mid-game: two pairs found and one card turned up, under the words Flip and match" width="400" />](https://www.goozz.io/demos/memory-match/) |
 | Plant, wait, harvest, buy upgrades in a sheet, pick a reward when you level up. | Flip cards to find pairs; a dialog scores you with stars. |
 | [**Bop the Mole**](https://www.goozz.io/demos/bop-the-mole/) | [**Village HUD** (block)](https://www.goozz.io/blocks/village-hud/) |
-| [<img src=".github/readme/bop-the-mole.png" alt="Bop the Mole: holes with a timer bar" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.png" alt="Village HUD: resource chips over a village scene" width="400" />](https://www.goozz.io/blocks/village-hud/) |
+| [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
 More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).

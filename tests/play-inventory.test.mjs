@@ -154,24 +154,36 @@ test("kit art that a capsule names exists for every material", () => {
   }
 });
 
-test("the art pipeline: every item and featured hero has a prompt with alt text; the manifest lists only files that exist", () => {
-  const prompts = JSON.parse(read("src/play/art/prompts.json"));
+test("the art pipeline: every store item has a capsule (1x, 2x, 3x) with alt text, the featured ones a hero (1x, 2x); no image model", () => {
   const manifest = JSON.parse(read("src/play/art/manifest.json"));
+  // Width and height of a WebP file, from its header (VP8X extended, VP8 lossy or VP8L lossless).
+  const size = (f) => {
+    const b = readFileSync(new URL(`public/play/art/${f}`, root)), kind = b.toString("ascii", 12, 16);
+    if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+    return null;
+  };
   for (const e of store) {
-    const p = prompts.items[e.id];
-    assert.ok(p?.subject && p.alt, `${e.id} has a prompt and alt text`);
-    assert.ok(p.alt.length <= 125, `${e.id}: alt text is short`);
+    const c = manifest.capsules[e.id];
+    assert.ok(c?.alt && c.alt.length <= 140, `${e.id} has a capsule with short alt text`);
+    for (const [k, w] of [["file", 616], ["file2x", 1232], ["file3x", 1848]]) {
+      assert.ok(existsSync(new URL(`public/play/art/${c[k]}`, root)), `${e.id}: ${c[k]}`);
+      assert.equal(size(c[k])?.[0], w, `${c[k]} is ${w} px wide`);
+    }
   }
-  for (const id of Object.keys(prompts.items)) assert.ok(store.some((e) => e.id === id), `prompt ${id} is a store item`);
-  for (const id of ["launch-film", "tiny-farm", "aegon-film", "pump-station"]) assert.ok(prompts.heroes[id]?.alt, `hero ${id}`);
-  assert.deepEqual(prompts.capsule.size, [616, 353]);
-  assert.deepEqual(prompts.hero.size, [1920, 620]);
-  assert.match(prompts.style, /No text/);
+  for (const id of ["launch-film", "tiny-farm", "aegon-film", "pump-station"]) {
+    const h = manifest.heroes[id];
+    assert.ok(h?.alt && existsSync(new URL(`public/play/art/${h.file}`, root)) && existsSync(new URL(`public/play/art/${h.file2x}`, root)), `hero ${id}`);
+  }
   for (const group of ["capsules", "heroes"]) for (const [id, e] of Object.entries(manifest[group])) {
     assert.ok(existsSync(new URL(`public/play/art/${e.file}`, root)), `${group}/${id}: ${e.file}`);
     assert.ok(e.alt, `${id} has alt text`);
   }
-  assert.match(read("scripts/play-art.mjs"), /OPENAI_API_KEY/);
+  // The art is made from the real products by the launch-shots harness; the old image-model pipeline is gone.
+  assert.ok(!existsSync(new URL("scripts/play-art.mjs", root)) && !existsSync(new URL("src/play/art/prompts.json", root)));
+  assert.match(read("scripts/launch-shots.mjs"), /--store/);
+  assert.doesNotMatch(read("THIRD_PARTY_NOTICES.md") + read("src/play/README.md"), /AI-generated|gpt-image/);
 });
 
 test("nothing is invented: no third-party entry, no rating, no download count", () => {

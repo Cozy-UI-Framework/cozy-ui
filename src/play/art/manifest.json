@@ -1,58 +1,69 @@
 {
-  "$comment": "slug -> files that exist in public/play/art/. Written by scripts/play-art.mjs or by hand after converting generated PNGs; an item without an entry shows the styled fallback.",
+  "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
     "pump-station": {
       "file": "pump-station.webp",
       "file2x": "pump-station@2x.webp",
-      "alt": "A toy pump station with pipes, gauges and valve wheels."
+      "file3x": "pump-station@3x.webp",
+      "alt": "The Pump Station app: the 3D pump with valves and gauges, the 2D schematic and the Inspector with a pressure chart."
     },
     "tiny-farm": {
       "file": "tiny-farm.webp",
       "file2x": "tiny-farm@2x.webp",
-      "alt": "A tiny farm with sprouts, pumpkins and a barn."
+      "file3x": "tiny-farm@3x.webp",
+      "alt": "Tiny Farm mid-game: ripe rice ready to harvest, young corn growing and the coin count, under the words Grow a tiny farm."
     },
     "memory-match": {
       "file": "memory-match.webp",
       "file2x": "memory-match@2x.webp",
-      "alt": "Toy playing cards, two flipped to show a fish and a sun."
+      "file3x": "memory-match@3x.webp",
+      "alt": "Memory Match mid-game: two pairs found and one card turned up, under the words Flip and match."
     },
     "bop-the-mole": {
       "file": "bop-the-mole.webp",
       "file2x": "bop-the-mole@2x.webp",
-      "alt": "A mole peeking out of a hole beside a toy mallet."
+      "file3x": "bop-the-mole@3x.webp",
+      "alt": "Bop the Mole mid-round: a mole up in its burrow, the score and the timer bar, under the words Bop the mole."
     },
     "launch-film": {
       "file": "launch-film.webp",
       "file2x": "launch-film@2x.webp",
-      "alt": "A film projector showing a miniature village."
+      "file3x": "launch-film@3x.webp",
+      "alt": "A frame of the launch film: the Rice field card in five palettes, under the words Made with the kit."
     },
     "paper-film": {
       "file": "paper-film.webp",
       "file2x": "paper-film@2x.webp",
-      "alt": "A coloured-pencil film strip on cream paper."
+      "file3x": "paper-film@3x.webp",
+      "alt": "A frame of the Paper film: the same card drawn three ways in coloured pencil, under the words Drawn in pencil."
     },
     "aegon-film": {
       "file": "aegon-film.webp",
       "file2x": "aegon-film@2x.webp",
-      "alt": "A coloured-pencil card titled The Targaryen Conquest with a red-winged dragon, on cream paper."
+      "file3x": "aegon-film@3x.webp",
+      "alt": "The film's own thumbnail, a coloured-pencil card titled The Targaryen Conquest, under the words A story told in Goozz."
     }
   },
   "heroes": {
     "launch-film": {
       "file": "launch-film-hero.webp",
-      "alt": "A film projector and a screen showing a cozy village."
+      "file2x": "launch-film-hero@2x.webp",
+      "alt": "The featured slide's backdrop: a sky over the village path, with a tree, a lantern and the sun of the kit's art."
     },
     "tiny-farm": {
       "file": "tiny-farm-hero.webp",
-      "alt": "A sunny tiny farm valley with a barn and a windmill."
+      "file2x": "tiny-farm-hero@2x.webp",
+      "alt": "The featured slide's backdrop: a sky over the village path, with a tree, a lantern and the sun of the kit's art."
     },
     "aegon-film": {
       "file": "aegon-film-hero.webp",
-      "alt": "Plain cream paper, the backdrop of a coloured-pencil film poster."
+      "file2x": "aegon-film-hero@2x.webp",
+      "alt": "The featured slide's backdrop: a sky over the village path, with a tree, a lantern and the sun of the kit's art."
     },
     "pump-station": {
       "file": "pump-station-hero.webp",
-      "alt": "A blurred toy pump station with pipes and gauges, the backdrop of its slide."
+      "file2x": "pump-station-hero@2x.webp",
+      "alt": "The featured slide's backdrop: a sky over the village path, with a tree, a lantern and the sun of the kit's art."
     }
   }
 }

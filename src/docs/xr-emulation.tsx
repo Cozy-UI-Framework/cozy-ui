@@ -47,6 +47,11 @@ function applyControls(): void {
   devui.devUICanvas.style.display = display;
 }
 
+/** The emulated headset, once installed: the launch-shots harness (src/shots) poses it and its controllers for gallery shots. */
+export function xrEmulatorDevice(): XREmulatorHandle["device"] | undefined {
+  return handle?.device;
+}
+
 /** Chooses how the emulated controllers are driven. */
 export function setXrControls(controls: State["controls"]): void {
   set({ controls });

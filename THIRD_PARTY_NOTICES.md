@@ -33,14 +33,14 @@ Lucide is licensed under the ISC License, Copyright (c) Lucide Icons and Contrib
 Feather are under the MIT License, Copyright (c) 2013-present Cole Bemis. Both notices are in
 `node_modules/lucide/LICENSE`.
 
-## Goozz Play art (AI-generated)
+## Goozz Play art
 
-The capsule and hero images of the Goozz Play store (`public/play/art/`, listed in `src/play/art/manifest.json`) are AI-generated with
-OpenAI gpt-image-2 via the Solo Engineer LLM gateway, in December 2026, from the prompts in `src/play/art/prompts.json` (the capsules and hero
-images in that folder, converted to WebP). They show no people, text, logos or existing game characters, and are released under the
-repository's MIT license. `scripts/play-art.mjs` can make more with an OpenAI key.
+The capsule and hero images of the Goozz Play store (`public/play/art/`, listed in `src/play/art/manifest.json`) are screenshots of
+this repository's own games and app and frames of its own films, composed by `scripts/launch-shots.mjs --store`; no image model is used.
+They are released under the repository's MIT license, like the code they show. The illustrations visible inside the games come from
+`public/art/` (see `src/docs/art/plate.tsx` for their origin).
 
-Two exceptions. `pump-station-hero.webp` is the AI-generated pump-station capsule enlarged and blurred into a slide backdrop (derived, no new art). The other is the Aegon film's art (`public/play/art/aegon-film.webp`, `aegon-film@2x.webp`, `aegon-film-hero.webp`): it is not AI-generated here. The
-capsule is the thumbnail of the owner's own YouTube video ("Aegon conquest Westeros - created with Goozz UI", Solo Engineer, https://www.youtube.com/watch?v=aN1HLmfZhbU),
-cropped, placed on a matching paper background and converted to WebP; the hero is plain paper of the same colour. The video and its thumbnail belong to their
-publisher, Solo Engineer, and are shown here as the poster of a link to it; they are not covered by the repository's MIT licence on that account.
+One exception is the Aegon film's art (`public/play/art/aegon-film-poster.jpg` and the Aegon capsule, which shows its card): the poster is
+the thumbnail of the owner's own YouTube video ("Aegon conquest Westeros - created with Goozz UI", Solo Engineer,
+https://www.youtube.com/watch?v=aN1HLmfZhbU), unchanged. The video and its thumbnail belong to their publisher, Solo Engineer, and are
+shown here as the poster of a link to it; they are not covered by the repository's MIT licence on that account.

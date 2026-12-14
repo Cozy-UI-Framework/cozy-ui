@@ -72,7 +72,7 @@ export function CollectionPage() {
                   return (
                     <li key={i.id} data-collected={has || undefined}>
                       <PlayLink to={`/${i.id}`} className="pl-mini__link">
-                        <span className="pl-mini__art" aria-hidden><Cover item={i} /></span>
+                        <span className="pl-mini__art" aria-hidden><Cover item={i} size="mini" /></span>
                         <span className="pl-mini__name">{i.title}</span>
                         <span className="pl-mini__state">{has ? "Collected" : "Not yet"}</span>
                       </PlayLink>

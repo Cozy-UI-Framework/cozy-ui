@@ -27,7 +27,7 @@ function Media({ item, onFilm }: { item: PlayItem; onFilm: () => void }) {
         aria-label={`${PAPER_VIDEO.title}: a 40-second tour of the Paper material`} />
     );
   }
-  return <div className="pl-itemhero"><Cover item={item} variant="hero" eager /></div>;
+  return <div className="pl-itemhero"><Cover item={item} size="page" eager /></div>;
 }
 
 export function ItemPage({ id }: { id: string }) {
@@ -89,7 +89,7 @@ export function ItemPage({ id }: { id: string }) {
         </div>
         <aside className="pl-item__side" aria-label="Open this item">
           <Card className="pl-buybox">
-            <div className="pl-buybox__thumb" aria-hidden><Cover item={item} /></div>
+            <div className="pl-buybox__thumb" aria-hidden><Cover item={item} size="thumb" /></div>
             <p className="pl-buybox__status">{collected ? <Badge variant="success"><Check size={14} tint={false} aria-hidden /> Collected</Badge> : <Badge variant="outline">Not collected yet</Badge>}</p>
             <PlayButton item={item} size="lg" className="pl-buybox__play" />
             <ul className="pl-links">
