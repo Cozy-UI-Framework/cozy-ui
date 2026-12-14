@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
       "@goozz-ui/xr-emulator": path.resolve(import.meta.dirname, "./packages/goozz-ui-xr-emulator/src/index.ts"),
+      // Goozz Icons from source in the docs site and its tests; the npm package depends on the published one.
+      "@goozz-ui/icons": path.resolve(import.meta.dirname, "./packages/goozz-ui-icons/src/react/index.ts"),
     },
   },
   build:

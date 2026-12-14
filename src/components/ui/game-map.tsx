@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
+import { LocateFixed, Search } from "@goozz-ui/icons";
 
 /* A world map and a HUD minimap that share one set of data, laid out like a
    modern maps app: small pins with labels that make room for each other,
@@ -820,7 +821,7 @@ function GameMap<T = unknown>({
         <div ref={topRef} className="gz-map__top">
           {search ? (
             <div className="gz-map__search">
-              <svg viewBox="0 0 24 24" aria-hidden className="gz-map__search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.6" /><path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+              <Search className="gz-map__search-icon" size={20} strokeWidth={2.6} tint={false} />
               <input
                 type="search"
                 role="combobox"
@@ -912,7 +913,7 @@ function GameMap<T = unknown>({
       {controls && (
         <div className="gz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
           <button type="button" className="gz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
-            <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" /><circle cx="12" cy="12" r="2.4" fill="currentColor" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+            <LocateFixed strokeWidth={2.4} />
           </button>
           <div className="gz-map__zoom" role="group" aria-label="Zoom">
             <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>

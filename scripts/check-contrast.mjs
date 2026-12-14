@@ -117,6 +117,17 @@ for (const [name, p] of Object.entries(palettes)) {
   }
   console.log(`\n${name} (paper; label floor ${labelFloor})\n${rows.join("\n")}`);
 }
+// Goozz Icons (packages/goozz-ui-icons): the line is drawn in --gz-text over each tint role, so every role colour
+// keeps the line legible at 3:1 (WCAG 1.4.11, non-text contrast).
+for (const [name, p] of Object.entries(palettes)) {
+  const rows = ["icon-primary", "icon-secondary", "icon-accent", "icon-soft"].map((role) => {
+    const colour = p.colors[role];
+    if (!colour) { bad++; return `FAIL   ---  --gz-${role} is missing`; }
+    const r = ratio(p.colors.text, colour); if (r < 3) bad++;
+    return `${r < 3 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  text (icon line) on ${role} (3:1)`;
+  });
+  console.log(`\n${name} (icon tint roles)\n${rows.join("\n")}`);
+}
 // (4) the real pixels under paper text are checked by `pnpm paper:pixels` (scripts/check-paper-pixels.mjs): it renders
 // a built site in Playwright, so it runs after `pnpm build`, not in the commit hook.
 process.exit(bad ? 1 : 0);

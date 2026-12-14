@@ -133,11 +133,11 @@ export const SKILL_TREE = {
   pointsBorder: 2.5,
 } as const;
 
-/** The zoom keys' glyphs, as skill-tree.tsx draws them (a plus, a minus and the four corners of Fit to view), 24 by 24 viewBox. */
+/** The zoom keys' glyphs, as skill-tree.tsx draws them: the Goozz Icons plus, minus and scan (Fit to view), plain at stroke 3. */
 export const SKILL_TREE_ZOOM_GLYPHS = {
-  in: "M12 5v14M5 12h14",
-  out: "M5 12h14",
-  fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  in: "plus",
+  out: "minus",
+  fit: "scan",
 } as const;
 
 /** The rule's declarations, whole, as components.css writes them (the test holds each to the sheet). */

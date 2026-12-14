@@ -610,6 +610,7 @@ export const pages: Page[] = [
   gs("materials", "Materials", "Three materials for every block: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Set data-material on the page or a section; all three work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
+  gs("icons", "Icons", "Goozz Icons (@goozz-ui/icons): 158 original line icons on Lucide's grid with lucide-react names and props, a soft tint layer under the line in your palette's colours, and a searchable gallery."),
   gs("sound", "UI Sound & Theme Packs", "Optional procedural Web Audio tactile cues (press, panel, drag/drop, tick, success, error) with mute, volume, per-cue overrides and theme pack hooks."),
   gs("spatial", "Goozz Spatial (3D / VR / AR)", "3D UI components on React Three Fiber + WebXR (@goozz-ui/ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
   gs("game-ui", "Game Kit", "Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard."),
@@ -676,7 +677,7 @@ export const NAV: NavGroup[] = [
       { title: "Playground", paths: ["/demos/pump-station", "/demos/spatial-parallax"] },
     ],
   },
-  { title: "Theming", sections: [{ paths: ["/docs/palettes", "/docs/materials", "/docs/motion", "/docs/tokens", "/docs/sound"] }] },
+  { title: "Theming", sections: [{ paths: ["/docs/palettes", "/docs/materials", "/docs/motion", "/docs/tokens", "/docs/icons", "/docs/sound"] }] },
   {
     title: "Playground",
     sections: [

@@ -7,7 +7,8 @@
     "declarationMap": false,
     "outDir": "packages/goozz-ui/dist/types",
     "rootDir": "src",
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"], "@goozz-ui/icons": ["./packages/goozz-ui-icons/dist/types/react/index.d.ts"] }
   },
   "include": ["src/index.ts", "src/components/ui", "src/lib", "src/spatial", "src/paper"]
 }

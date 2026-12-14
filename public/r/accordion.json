@@ -4,7 +4,8 @@
   "title": "Accordion",
   "description": "Stacked unfolding boards.",
   "dependencies": [
-    "radix-ui"
+    "radix-ui",
+    "@goozz-ui/icons"
   ],
   "registryDependencies": [
     "utils",

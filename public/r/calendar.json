@@ -3,6 +3,9 @@
   "name": "calendar",
   "title": "Calendar",
   "description": "Board of date tiles: single day or range, marked days, full keyboard support, no date library.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
   "registryDependencies": [
     "utils",
     "goozz-ui/goozz-ui/goozz-theme",

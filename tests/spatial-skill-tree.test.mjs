@@ -306,8 +306,11 @@ test("the component names each node on the mirror as the 2D node is, holds navig
 test("the zoom keys draw the 2D glyphs, the node art is centred on its face, and the branch icon is drawn in the legend", () => {
   const twoD = source("../src/components/ui/skill-tree.tsx");
   const component = source("../src/spatial/components/spatial-skill-tree.tsx");
-  for (const d of Object.values(SKILL_TREE_ZOOM_GLYPHS)) assert.ok(twoD.includes(`d="${d}"`), `the 2D tree draws no glyph "${d}"`);
-  assert.equal(SKILL_TREE_ZOOM_GLYPHS.in, "M12 5v14M5 12h14", "Zoom in is a plus");
+  // The same Goozz Icons as the 2D keys, at the same stroke, plain.
+  assert.ok(twoD.includes("const ZOOM_ICONS = { in: Plus, out: Minus, fit: Scan }"), "the 2D keys draw plus, minus and scan");
+  assert.ok(component.includes("const ZOOM_ICONS = { plus: Plus, minus: Minus, scan: Scan }"), "the zoom keys draw the 2D icons");
+  assert.ok(twoD.includes("strokeWidth={3} tint={false}") && component.includes("strokeWidth={3} tint={false}"), "both draw them at stroke 3, plain");
+  assert.equal(SKILL_TREE_ZOOM_GLYPHS.in, "plus", "Zoom in is a plus");
   assert.equal(component.includes("at={{ x: 0, y: 0 }}"), false, "a glyph is placed at the face's corner, not its middle");
   assert.ok(twoD.includes("n.icon != null ? <GameIcon icon={n.icon}"), "the 2D tile draws the node's icon");
   assert.ok(component.includes("const centreOfFace = { x: inner / 2, y: inner / 2 };"), "the art is centred on the face");
@@ -318,7 +321,7 @@ test("the zoom keys draw the 2D glyphs, the node art is centred on its face, and
 });
 
 test("negative: a zoom key with no glyph of its own is not a 2D key", () => {
-  assert.equal(SKILL_TREE_ZOOM_GLYPHS.fit.startsWith("M4 9V4h5"), true);
+  assert.equal(SKILL_TREE_ZOOM_GLYPHS.fit, "scan");
   assert.notEqual(SKILL_TREE_ZOOM_GLYPHS.in, SKILL_TREE_ZOOM_GLYPHS.out);
 });
 

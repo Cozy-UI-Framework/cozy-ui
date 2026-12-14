@@ -1,0 +1,31 @@
+{
+  "name": "@goozz-ui/icons",
+  "version": "0.1.0",
+  "description": "Goozz Icons: original line icons on Lucide's grid (24 grid, stroke 2, round caps and joins, currentColor, lucide-react names and props), with a soft tint layer under the line whose colours you set through four roles. React components, raw SVG and path data.",
+  "license": "MIT",
+  "author": "0xtrou",
+  "homepage": "https://www.goozz.io/docs/icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goozz-ui/goozz-ui.git",
+    "directory": "packages/goozz-ui-icons"
+  },
+  "bugs": { "url": "https://github.com/goozz-ui/goozz-ui/issues" },
+  "keywords": ["icons", "react", "svg", "lucide", "shadcn", "goozz", "goozz-ui", "game-ui", "cozy"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/react/index.js",
+  "module": "./dist/react/index.js",
+  "types": "./dist/types/react/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/types/react/index.d.ts", "import": "./dist/react/index.js" },
+    "./react": { "types": "./dist/types/react/index.d.ts", "import": "./dist/react/index.js" },
+    "./data": { "types": "./dist/types/data/index.d.ts", "import": "./dist/data/index.js" },
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "publishConfig": { "access": "public" }
+}

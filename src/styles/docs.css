@@ -374,3 +374,17 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 @media (max-width: 640px) { .fonts-tester, .fonts-card { padding: 14px; } .fonts-waterfall__row { padding: 10px 14px; } .fonts-waterfall__text { font-size: 22px; } .fonts-tester__out { padding: 14px; } }
 .fonts-h3 { margin: 28px 0 8px; }
 .fonts-credit { margin-top: 4px; color: var(--gz-text-muted); font-size: 14px; }
+
+/* Icons page: the searchable gallery of Goozz Icons. */
+.gz-icons-gallery__controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; }
+.gz-icons-gallery__field { display: grid; gap: 6px; }
+.gz-icons-gallery__search { flex: 1 1 260px; }
+.gz-icons-gallery__switch { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; }
+.gz-icons-gallery__status { margin: 12px 0; font-size: 14px; color: var(--gz-text-muted); min-height: 1.5em; overflow-wrap: anywhere; }
+.gz-icons-gallery__stage { padding: 8px 16px 16px; border: 2px solid color-mix(in srgb, var(--gz-outline) 18%, transparent); border-radius: var(--gz-radius-lg); color: var(--gz-text); }
+.gz-icons-gallery__group { margin: 16px 0 8px; font-family: var(--gz-font-family-display); font-size: 17px; }
+.gz-icons-gallery ul.gz-icons-gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; max-width: none; margin: 0; padding: 0; list-style: none; }
+.gz-icons-gallery__tile { display: grid; justify-items: center; align-content: center; gap: 6px; width: 100%; min-height: 84px; padding: 10px 4px 8px; border: 2px solid transparent; border-radius: var(--gz-radius-md); background: color-mix(in srgb, var(--gz-surface-top) 70%, transparent); color: inherit; cursor: pointer; }
+.gz-icons-gallery__tile:hover { border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent); }
+.gz-icons-gallery__tile:focus-visible { outline: 3px solid var(--gz-ring); outline-offset: 2px; }
+.gz-icons-gallery__name { max-width: 100%; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; color: var(--gz-text-muted); }

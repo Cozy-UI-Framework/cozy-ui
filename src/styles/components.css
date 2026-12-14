@@ -3534,6 +3534,10 @@
   }
 }
 
+/* Goozz Icons: a loader turns by class (SpinnerGlyph, LoaderCircle), so reduced motion can hold it still. */
+.gz-icon-spin { animation: gz-spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .gz-icon-spin { animation: none; } }
+
 /* Keyframes animate the individual translate / scale / rotate properties so they
    never fight a component's own transform (Radix and sonner position with transform). */
 @keyframes gz-spin { to { rotate: 360deg; } }

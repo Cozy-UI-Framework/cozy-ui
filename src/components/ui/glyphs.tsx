@@ -1,79 +1,73 @@
-// Chunky glyphs with thick round strokes, drawn for this kit (no icon font, no emoji).
+// The kit's glyphs, now drawn by Goozz Icons (@goozz-ui/icons). Each *Glyph name stays as a deprecated alias of its
+// icon at the stroke the kit drew it with, so components and apps that import them keep working unchanged.
+// Functional glyphs inside controls (close, check, chevrons, arrows, menus) are plain: tint={false}. The story glyphs
+// of toasts and alerts (rain, rice, drop, info) keep the soft tint, in the palette's --gz-icon-* colours.
 import type { SVGProps } from "react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  ChevronsRight,
+  CloudRain,
+  Columns3,
+  Droplet,
+  Ellipsis,
+  Funnel,
+  Info,
+  LoaderCircle,
+  Plus,
+  Rice,
+  RotateCw,
+  Search,
+  Trash,
+  X,
+  type GoozzIcon,
+} from "@goozz-ui/icons";
 
 type P = SVGProps<SVGSVGElement>;
-const base = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 3.2,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
+
+/** An icon as a kit glyph: `strokeWidth` and `tint` are the glyph's defaults; any prop given wins. */
+const glyph = (Icon: GoozzIcon, strokeWidth: number, tint: boolean, name: string) => {
+  const Glyph = ({ ref: _ref, ...p }: P) => <Icon strokeWidth={strokeWidth} tint={tint} {...p} />;
+  Glyph.displayName = name;
+  return Glyph;
 };
 
-export const CloseGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M6.5 6.8 17.3 17.4M17.4 6.6 6.6 17.2" /></svg>
-);
-export const CheckGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M5 12.6 10 17.2 19.2 7" /></svg>
-);
-export const PlusGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M12 5.5v13M5.5 12h13" /></svg>
-);
-export const ChevronGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M9 5.5 15.5 12 9 18.5" /></svg>
-);
-export const SearchGlyph = (p: P) => (
-  <svg {...base} {...p}><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /></svg>
-);
-/** Cloud with rain: the kit's warning glyph (warnings are calm blue-grey, never red). */
-export const RainGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.6} {...p}>
-    <path d="M7 14.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 7 14.5Z" />
-    <path d="M9 18v1.5M13 18v1.5M17 18v1.5" />
-  </svg>
-);
-/** Ripe rice ear: success and rewards. */
-export const RiceGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.4} {...p}>
-    <path d="M6 20c3-3 4.5-7 4.5-12" />
-    <path d="M10.5 8c1.8-.3 3-1.6 3.2-3.5-1.8.2-3 1.4-3.2 3.5ZM10 11.5c1.9 0 3.4-1 4-2.8-1.9 0-3.4 1-4 2.8ZM9 15c1.9.2 3.5-.6 4.3-2.3-1.9-.2-3.5.6-4.3 2.3Z" />
-  </svg>
-);
-export const InfoGlyph = (p: P) => (
-  <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" strokeWidth={2.6} /><path d="M12 11v5.5M12 7.6v.1" /></svg>
-);
-export const SpinnerGlyph = (p: P) => (
-  <svg {...base} {...p} style={{ animation: "gz-spin 0.9s linear infinite", ...(p.style ?? {}) }}>
-    <path d="M12 4a8 8 0 1 1-8 8" />
-  </svg>
-);
-export const ArrowUpGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M12 19V5.5M6 11l6-6 6 6" /></svg>
-);
-export const DotsGlyph = (p: P) => (
-  <svg {...base} strokeWidth={4} {...p}><path d="M6 12h.01M12 12h.01M18 12h.01" /></svg>
-);
-/** Arrow up-right: open the item. */
-export const OpenGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M8 16 16.5 7.5M9.5 7h7.5v7.5" /></svg>
-);
-export const RefreshGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.8} {...p}><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V9h-4.5" /></svg>
-);
-export const ChevronsGlyph = (p: P) => (
-  <svg {...base} {...p}><path d="M6.5 6 12.5 12l-6 6M12.5 6l6 6-6 6" /></svg>
-);
-export const FilterGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.6} {...p}><path d="M4.5 5.5h15l-5.8 7v5.3l-3.4 1.7v-7z" /></svg>
-);
-export const ColumnsGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.6} {...p}><rect x="4" y="5" width="16" height="14" rx="2.5" /><path d="M9.5 5v14M14.5 5v14" /></svg>
-);
-export const DropGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.6} {...p}><path d="M12 4.5c3.2 4 5 6.8 5 9.2a5 5 0 0 1-10 0c0-2.4 1.8-5.2 5-9.2Z" /></svg>
-);
-export const TrashGlyph = (p: P) => (
-  <svg {...base} strokeWidth={2.6} {...p}><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" /></svg>
-);
+/** @deprecated Use `X` from `@goozz-ui/icons` (stroke 3.2, tint off). */
+export const CloseGlyph = glyph(X, 3.2, false, "CloseGlyph");
+/** @deprecated Use `Check` from `@goozz-ui/icons`. */
+export const CheckGlyph = glyph(Check, 3.2, false, "CheckGlyph");
+/** @deprecated Use `Plus` from `@goozz-ui/icons`. */
+export const PlusGlyph = glyph(Plus, 3.2, false, "PlusGlyph");
+/** @deprecated Use `ChevronRight` (or `ChevronDown`, `ChevronLeft`, `ChevronUp`) from `@goozz-ui/icons`. Points right; components turn it. */
+export const ChevronGlyph = glyph(ChevronRight, 3.2, false, "ChevronGlyph");
+/** @deprecated Use `Search` from `@goozz-ui/icons`. */
+export const SearchGlyph = glyph(Search, 3.2, false, "SearchGlyph");
+/** @deprecated Use `CloudRain` from `@goozz-ui/icons`. Cloud with rain: the kit's warning (calm blue-grey, never red). */
+export const RainGlyph = glyph(CloudRain, 2.6, true, "RainGlyph");
+/** @deprecated Use `Rice` from `@goozz-ui/icons`. A bowl of rice: success and rewards. */
+export const RiceGlyph = glyph(Rice, 2.4, true, "RiceGlyph");
+/** @deprecated Use `Info` from `@goozz-ui/icons`. */
+export const InfoGlyph = glyph(Info, 2.6, true, "InfoGlyph");
+const Spinner = glyph(LoaderCircle, 3.2, false, "SpinnerGlyph");
+/** @deprecated Use `LoaderCircle` from `@goozz-ui/icons` with the class `gz-icon-spin`, which reduced motion stops. */
+export const SpinnerGlyph = ({ className, ...p }: P) => <Spinner className={["gz-icon-spin", className].filter(Boolean).join(" ")} {...p} />;
+/** @deprecated Use `ArrowUp` from `@goozz-ui/icons`. */
+export const ArrowUpGlyph = glyph(ArrowUp, 3.2, false, "ArrowUpGlyph");
+/** @deprecated Use `Ellipsis` from `@goozz-ui/icons`. */
+export const DotsGlyph = glyph(Ellipsis, 4, false, "DotsGlyph");
+/** @deprecated Use `ArrowUpRight` from `@goozz-ui/icons`. Open the item. */
+export const OpenGlyph = glyph(ArrowUpRight, 3.2, false, "OpenGlyph");
+/** @deprecated Use `RotateCw` from `@goozz-ui/icons`. */
+export const RefreshGlyph = glyph(RotateCw, 2.8, false, "RefreshGlyph");
+/** @deprecated Use `ChevronsRight` from `@goozz-ui/icons`. */
+export const ChevronsGlyph = glyph(ChevronsRight, 3.2, false, "ChevronsGlyph");
+/** @deprecated Use `Funnel` from `@goozz-ui/icons`. */
+export const FilterGlyph = glyph(Funnel, 2.6, false, "FilterGlyph");
+/** @deprecated Use `Columns3` from `@goozz-ui/icons`. */
+export const ColumnsGlyph = glyph(Columns3, 2.6, false, "ColumnsGlyph");
+/** @deprecated Use `Droplet` from `@goozz-ui/icons`. */
+export const DropGlyph = glyph(Droplet, 2.6, true, "DropGlyph");
+/** @deprecated Use `Trash` from `@goozz-ui/icons`. */
+export const TrashGlyph = glyph(Trash, 2.6, false, "TrashGlyph");

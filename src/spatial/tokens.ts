@@ -47,10 +47,14 @@ export type SpatialPalette = {
   readonly contact: string;
   readonly tooltip: string;
   readonly tooltipText: string;
+  readonly iconPrimary: string;
+  readonly iconSecondary: string;
+  readonly iconAccent: string;
+  readonly iconSoft: string;
 };
 
 /** Colour roles in tokens.json order. readGoozzSpatialColors walks this list against the live --gz-* properties. */
-export const SPATIAL_PALETTE_ROLES = ["page", "pageSky", "surface", "surfaceTop", "surfaceBottom", "surfaceWall", "surfaceSunken", "text", "textMuted", "textInverse", "outline", "outlineSoft", "primary", "primaryWall", "primaryText", "secondary", "secondaryWall", "secondaryText", "success", "successWall", "successText", "successBright", "reward", "rewardWall", "rewardText", "danger", "dangerWall", "dangerText", "info", "infoText", "accent", "accentText", "tintSuccess", "tintInfo", "tintDanger", "ring", "overlay", "contact", "tooltip", "tooltipText"] as const;
+export const SPATIAL_PALETTE_ROLES = ["page", "pageSky", "surface", "surfaceTop", "surfaceBottom", "surfaceWall", "surfaceSunken", "text", "textMuted", "textInverse", "outline", "outlineSoft", "primary", "primaryWall", "primaryText", "secondary", "secondaryWall", "secondaryText", "success", "successWall", "successText", "successBright", "reward", "rewardWall", "rewardText", "danger", "dangerWall", "dangerText", "info", "infoText", "accent", "accentText", "tintSuccess", "tintInfo", "tintDanger", "ring", "overlay", "contact", "tooltip", "tooltipText", "iconPrimary", "iconSecondary", "iconAccent", "iconSoft"] as const;
 
 /** Village palette, the default. */
 export const SPATIAL_DEFAULT_PALETTE: SpatialPalette = {
@@ -94,6 +98,10 @@ export const SPATIAL_DEFAULT_PALETTE: SpatialPalette = {
   contact: "rgb(59 38 24 / 0.38)",
   tooltip: "#5A3A28",
   tooltipText: "#F3E7C9",
+  iconPrimary: "#F3C6A6",
+  iconSecondary: "#F2D68E",
+  iconAccent: "#F2BDB8",
+  iconSoft: "#BFE3EE",
 };
 
 /** Scheme of the default palette. */

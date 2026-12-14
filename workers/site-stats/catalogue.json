@@ -37,6 +37,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/icons",
+      "title": "Icons",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/sound",
       "title": "UI Sound & Theme Packs",
       "group": "Getting started"

@@ -110,7 +110,10 @@
       "name": "glyphs",
       "type": "registry:ui",
       "title": "Glyphs",
-      "description": "Thick-stroke glyphs used by the kit.",
+      "description": "The kit's glyphs: deprecated aliases of Goozz Icons (@goozz-ui/icons) at the kit's thick strokes.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "files": [
         {
           "path": "src/components/ui/glyphs.tsx",
@@ -198,7 +201,8 @@
       "title": "Checkbox",
       "description": "Checkbox with a jelly wobble and stamped tick.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -685,7 +689,8 @@
       "title": "Dialog",
       "description": "Framed board that bounces in.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -706,7 +711,8 @@
       "title": "Sonner",
       "description": "Toasts in the goozz skin.",
       "dependencies": [
-        "sonner"
+        "sonner",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -726,7 +732,8 @@
       "title": "Table",
       "description": "Semantic table on a board.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -746,7 +753,8 @@
       "title": "Data Table",
       "description": "Full data table: frozen columns, sticky header, sorting, faceted filters, selection, paging, URL state.",
       "dependencies": [
-        "@tanstack/react-table@^8.21.3"
+        "@tanstack/react-table@^8.21.3",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -773,7 +781,8 @@
       "title": "Sheet",
       "description": "Board that slides in from an edge.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -793,6 +802,9 @@
       "type": "registry:ui",
       "title": "Calendar",
       "description": "Board of date tiles: single day or range, marked days, full keyboard support, no date library.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -811,7 +823,8 @@
       "title": "Select",
       "description": "Raised select with a floating board of options.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -831,7 +844,8 @@
       "title": "Dropdown Menu",
       "description": "Floating action menu.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -870,7 +884,8 @@
       "title": "Accordion",
       "description": "Stacked unfolding boards.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -963,7 +978,9 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Page links as blocks.",
-      "dependencies": [],
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -983,7 +1000,8 @@
       "title": "Breadcrumb",
       "description": "Breadcrumb trail.",
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "utils",
@@ -1021,6 +1039,9 @@
       "type": "registry:ui",
       "title": "Game core",
       "description": "Item and rarity types, ItemSlot, RarityBadge and StatBar shared by the game components.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme"
@@ -1143,6 +1164,9 @@
       "type": "registry:ui",
       "title": "Game Map and MiniMap",
       "description": "A pannable, zoomable world map with pins, regions, cloud fog, routes, a player, legend and search, plus a HUD minimap with edge arrows and a compass.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -1177,6 +1201,9 @@
       "type": "registry:ui",
       "title": "Currency Bar",
       "description": "HUD wallet chips with animated amounts, floating deltas, caps, get-more buttons and a not-enough shake.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -1209,7 +1236,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1231,7 +1259,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1252,7 +1281,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1294,7 +1324,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1316,7 +1347,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1338,7 +1370,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1402,7 +1435,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1430,7 +1464,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1438,6 +1473,9 @@
       "type": "registry:ui",
       "title": "Plot Grid",
       "description": "Field of farming tiles with tools, painting, growth stages, progress rings and drag and drop from an inventory.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -1529,7 +1567,8 @@
         }
       ],
       "dependencies": [
-        "radix-ui"
+        "radix-ui",
+        "@goozz-ui/icons"
       ]
     },
     {
@@ -1583,6 +1622,9 @@
       "type": "registry:ui",
       "title": "Game Shell",
       "description": "Playable viewport shell with floating HUD slots, desktop side panels that switch to touch bottom sheets on phones, stacked overlays and LIFO Escape focus restoration.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
@@ -2462,6 +2504,11 @@
           "path": "src/spatial/typeface.ts",
           "type": "registry:file",
           "target": "spatial/typeface.ts"
+        },
+        {
+          "path": "src/spatial/glyph-table.ts",
+          "type": "registry:file",
+          "target": "spatial/glyph-table.ts"
         }
       ]
     },
@@ -3300,7 +3347,8 @@
       "description": "3D skill tree: nodes on a grid with their lines, a bar of points, a stage you pan and zoom, and a details panel for the chosen node.",
       "dependencies": [
         "three",
-        "@react-three/fiber"
+        "@react-three/fiber",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/spatial-core",
