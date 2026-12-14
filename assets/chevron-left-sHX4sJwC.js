@@ -1,0 +1,1 @@
+import{Un as e}from"./index-GaLV72-p.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};

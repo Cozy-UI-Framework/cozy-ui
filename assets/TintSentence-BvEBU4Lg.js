@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{Kn as t,Zn as n,ar as r}from"./index-_YdimIiY.js";var i=e(r(),1),a=n();function o(){return(0,a.jsx)(a.Fragment,{children:t.split("`").map((e,t)=>t%2?(0,a.jsx)(`code`,{className:`doc-inline`,children:e},t):(0,a.jsx)(i.Fragment,{children:e},t))})}export{o as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./badge-DivEtnis.js";import{n as t}from"./art-C3JxjZd8.js";import{Zn as n}from"./index-_YdimIiY.js";var r=n();function i(){return(0,r.jsxs)(e,{bounce:!0,variant:`outline`,children:[(0,r.jsx)(t,{}),` +120`]})}export{i as default};
