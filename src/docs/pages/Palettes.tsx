@@ -4,10 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
+import { Coin, House, Mail, Sprout } from "@goozz-ui/icons";
 import { CodeBlock } from "../site/CodeBlock";
+import { Link } from "../site/router";
 
 type Pal = { label: string; description: string; scheme: string; colors: Record<string, string> };
 const palettes = tokens.palettes as Record<string, Pal>;
+const ICON_ROLES = ["icon-primary", "icon-secondary", "icon-accent", "icon-soft"];
 const shown = ["page", "surface", "outline", "text", "primary", "secondary", "success", "reward", "danger", "info", "accent"];
 
 export function Palettes({ onPick }: { onPick: (p: string) => void }) {
@@ -55,6 +58,35 @@ export function Palettes({ onPick }: { onPick: (p: string) => void }) {
           </div>
         </section>
       ))}
+
+      <h2 className="doc-h2" id="icons">Icon colours</h2>
+      <p className="doc-p">
+        Every palette also sets the four colour roles of <Link to="/docs/icons">Goozz Icons</Link>, the soft tint under each icon's
+        line: <code className="doc-inline">--gz-icon-primary</code> (the main body), <code className="doc-inline">--gz-icon-secondary</code>{" "}
+        (the second part), <code className="doc-inline">--gz-icon-accent</code> (small highlights) and{" "}
+        <code className="doc-inline">--gz-icon-soft</code> (calm backgrounds). Set them on any element to recolour the icons inside it, or
+        give one icon its own colours with the <code className="doc-inline">colors</code> prop. <code className="doc-inline">--gz-icon-tint: 0</code>{" "}
+        turns the tint off for a plain line.
+      </p>
+      <div className="doc-table-wrap">
+        <table className="doc-table">
+          <thead><tr><th>Palette</th><th>Icons</th>{ICON_ROLES.map((r) => <th key={r}>{r.replace("icon-", "")}</th>)}</tr></thead>
+          <tbody>
+            {Object.entries(palettes).map(([key, p]) => (
+              <tr key={key}>
+                <td>{p.label}</td>
+                <td data-palette={key} style={{ background: "var(--gz-surface)", color: "var(--gz-text)" }}><span className="flex gap-2"><House size={24} /><Mail size={24} /><Coin size={24} /><Sprout size={24} /></span></td>
+                {ICON_ROLES.map((r) => <td key={r}><span className="doc-swatch"><i style={{ background: p.colors[r] }} /><span>{p.colors[r]}</span></span></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <CodeBlock className="mt-3" code={`/* recolour the icons of one section */
+.shop { --gz-icon-primary: #f6c9a8; --gz-icon-soft: #cfe6f2; }
+
+/* or one icon */
+<Coin colors={{ secondary: "#f2c14e" }} />`} />
 
       <h2 className="doc-h2">Make your own</h2>
       <p className="doc-p">

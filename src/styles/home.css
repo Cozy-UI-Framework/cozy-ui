@@ -30,8 +30,16 @@
 .home-xr__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-2) var(--gz-space-4); padding: var(--gz-space-3) var(--gz-space-4); border: var(--gz-border-thick) solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); color: var(--gz-text); }
 .home-xr__text { margin: 0; color: var(--gz-text-muted); font-size: 14px; }
 
+/* Goozz Icons */
+.home-icons__facts { display: grid; gap: var(--gz-space-1); padding-left: 1.2em; color: var(--gz-text-muted); }
+.home-icons__facts code { color: var(--gz-text); }
+.home-icons__demo { display: grid; gap: var(--gz-space-4); }
+.home-icons__stage { display: grid; justify-items: center; gap: var(--gz-space-4); }
+.home-icons__grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gz-space-3); width: 100%; color: var(--gz-text); }
+.home-icons__grid > span { display: grid; place-items: center; aspect-ratio: 1; border: var(--gz-border-thin) solid var(--gz-outline-soft); border-radius: var(--gz-radius-md); background: var(--gz-surface); }
+
 @media (max-width: 900px) {
   .home-use { grid-template-columns: minmax(0, 1fr); }
   .home-use[data-flip] .home-use__copy { order: 0; }
 }
-@media (max-width: 640px) { .home-mat__scene { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .home-mat__scene { grid-template-columns: minmax(0, 1fr); } .home-icons__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

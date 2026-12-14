@@ -4,6 +4,7 @@ import { CodeBlock } from "./CodeBlock";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { StageLoading } from "./StageLoading";
 import { cn } from "@/lib/utils";
+import { Link } from "./router";
 
 function FullscreenIcon({ exit }: { exit: boolean }) {
   return exit ? (
@@ -148,6 +149,11 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
 }
 
 /** `code` spans in short descriptions */
+/** Inline code (`x`) and site links ([label](/docs/...)) in example descriptions and notes. */
 export function renderInline(text: string) {
-  return text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith("`") ? <code key={i} className="doc-inline">{part.slice(1, -1)}</code> : part));
+  return text.split(/(`[^`]+`|\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
+    if (part.startsWith("`")) return <code key={i} className="doc-inline">{part.slice(1, -1)}</code>;
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part);
+    return link ? <Link key={i} to={link[2]}>{link[1]}</Link> : part;
+  });
 }

@@ -1,0 +1,338 @@
+// An automated accessibility pass over the icons gallery and the kit components that draw Goozz Icons, in a real
+// browser (Playwright's Chromium) with axe-core: what icons expose to assistive technology, keyboard order and focus
+// rings, the keyboard of each role, a dialog's focus trap, and reduced motion. It is automated testing only, not a
+// person using NVDA or VoiceOver.
+//
+// Run against a built site served on a port:
+//   WRITE_STATS_CATALOGUE=1 pnpm build && pnpm exec vite preview --port 4322 --strictPort
+//   node scripts/a11y-audit.mjs [port] [out.json]
+// Playwright is resolved from PLAYWRIGHT_PATH, else from the project (it is not a dependency of the repo).
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? "playwright");
+const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const port = process.argv[2] ?? "4322";
+const outFile = process.argv[3];
+const base = `http://localhost:${port}`;
+
+/** The pages of the pass: the gallery and every kit component that draws an icon on its demo. */
+const PAGES = [
+  "docs/icons", "docs/components/button", "docs/components/toast", "docs/components/alert", "docs/components/select",
+  "docs/components/dialog", "docs/components/tabs", "docs/components/shop", "docs/components/skill-tree",
+  "docs/components/game-map", "docs/components/currency-bar", "docs/components/daily-reward", "docs/components/plot-grid",
+  "docs/components/quest-log", "docs/components/dialogue-box", "docs/components/reward-reveal",
+];
+
+/** What counts as a demo: the docs preview stages, and the gallery itself. */
+const STAGE = ".doc-stage, .gz-icons-gallery";
+
+const report = { pages: {}, keyboard: {}, motion: {}, failures: [] };
+const fail = (where, what) => report.failures.push(`${where}: ${what}`);
+
+/** Every Goozz Icon on the page and what it says to assistive technology. */
+async function iconAudit(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const svg of document.querySelectorAll("svg.gz-icon")) {
+      const hidden = svg.getAttribute("aria-hidden") === "true" || !!svg.closest("[aria-hidden='true']");
+      const role = svg.getAttribute("role");
+      const name = svg.getAttribute("aria-label") || svg.querySelector(":scope > title")?.textContent || "";
+      out.push({
+        cls: [...svg.classList].find((c) => c.startsWith("gz-icon-") && c !== "gz-icon-spin") ?? "gz-icon",
+        focusable: svg.getAttribute("focusable"),
+        tabindex: svg.getAttribute("tabindex"),
+        hidden,
+        role,
+        name,
+      });
+    }
+    return out;
+  });
+}
+
+/** Buttons and links whose only content is an icon, and the name each gets. */
+async function iconOnlyControls(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll("button, a[href], [role='button'], [role='tab'], [role='menuitem']")) {
+      if (!el.querySelector("svg")) continue;
+      if ((el.textContent ?? "").trim() !== "") continue;
+      const labelledby = el.getAttribute("aria-labelledby");
+      const name = el.getAttribute("aria-label") || (labelledby ? labelledby.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" ").trim() : "") || el.getAttribute("title") || el.querySelector("svg title")?.textContent || "";
+      out.push({ html: el.outerHTML.slice(0, 120), name });
+    }
+    return out;
+  });
+}
+
+/** Tab through the page from the first demo: where focus lands, whether it shows a ring, and no icon takes it. */
+async function tabWalk(page, steps = 40) {
+  await page.locator(STAGE).first().scrollIntoViewIfNeeded();
+  // Start just before the first demo: focus the preview tab bar, then walk into the stage.
+  await page.evaluate((STAGE) => {
+    const stage = document.querySelector(STAGE);
+    const probe = document.createElement("button");
+    probe.textContent = "start";
+    probe.id = "a11y-start";
+    stage?.parentElement?.insertBefore(probe, stage);
+    probe.focus();
+  }, STAGE);
+  const seen = [];
+  for (let i = 0; i < steps; i++) {
+    await page.keyboard.press("Tab");
+    const info = await page.evaluate((STAGE) => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      // The ring may be drawn on the element, on the item that holds it (:has(:focus-visible)) or on a face inside
+      // it: a ring is any change of outline or shadow there between focused and not.
+      const near = [el, el.parentElement, el.parentElement?.parentElement, ...el.querySelectorAll("*")].filter(Boolean);
+      const look = () => near.map((n) => { const c = getComputedStyle(n); return `${c.outlineStyle} ${c.outlineWidth} ${c.outlineColor}|${c.boxShadow}|${c.borderColor}`; }).join(";");
+      const focused = look();
+      el.blur();
+      const blurred = look();
+      el.focus();
+      const ring = focused !== blurred;
+      const inStage = !!el.closest(STAGE);
+      return {
+        tag: el.tagName.toLowerCase(),
+        role: el.getAttribute("role"),
+        name: (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 40),
+        isIcon: el.tagName.toLowerCase() === "svg" || !!el.closest("svg"),
+        ring,
+        visible: el.matchesFocusVisible ?? el.matches(":focus-visible"),
+        inStage,
+      };
+    }, STAGE);
+    if (!info) break;
+    seen.push(info);
+    if (!info.inStage && seen.some((s) => s.inStage)) break;
+  }
+  await page.evaluate(() => document.getElementById("a11y-start")?.remove());
+  return seen;
+}
+
+/** Repeated focus on one element with nowhere else to go is a trap (outside a dialog). */
+function trapped(walk) {
+  let run = 1;
+  for (let i = 1; i < walk.length; i++) {
+    run = walk[i].name === walk[i - 1].name && walk[i].tag === walk[i - 1].tag ? run + 1 : 1;
+    if (run >= 4) return walk[i];
+  }
+  return null;
+}
+
+async function axe(page, selector) {
+  await page.addScriptTag({ content: AXE });
+  return page.evaluate(async (sel) => {
+    const context = sel ? { include: [...document.querySelectorAll(sel)].map((n) => n) } : document;
+    // eslint-disable-next-line no-undef
+    const r = await axe.run(context, { resultTypes: ["violations"] });
+    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(" ")).slice(0, 8), count: v.nodes.length }));
+  }, selector);
+}
+
+const browser = await chromium.launch();
+for (const palette of ["village", "lantern"]) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  for (const path of PAGES) {
+    const key = `${path} (${palette})`;
+    await page.goto(`${base}/${path}/?material=plastic&palette=${palette}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(300);
+    const icons = await iconAudit(page);
+    for (const icon of icons) {
+      if (icon.focusable !== "false") fail(key, `${icon.cls} is focusable (focusable=${icon.focusable})`);
+      if (icon.tabindex !== null) fail(key, `${icon.cls} has tabindex ${icon.tabindex}`);
+      if (!icon.hidden && !(icon.role === "img" && icon.name)) fail(key, `${icon.cls} is neither hidden nor a named img`);
+    }
+    const controls = await iconOnlyControls(page);
+    for (const c of controls) if (!c.name) fail(key, `icon-only control without a name: ${c.html}`);
+    const stageViolations = await axe(page, STAGE);
+    // What a screen reader is given for the first demo, as Playwright's ARIA snapshot reads the accessibility tree.
+    const snapshot = palette === "village" ? await page.locator(STAGE).first().ariaSnapshot().catch(() => null) : undefined;
+    const result = { snapshot, icons: icons.length, hiddenIcons: icons.filter((i) => i.hidden).length, namedIcons: icons.filter((i) => !i.hidden).length, iconOnlyControls: controls.length, axeStage: stageViolations };
+    if (palette === "village") {
+      const walk = await tabWalk(page);
+      result.tab = walk.map((w) => `${w.tag}${w.role ? `[${w.role}]` : ""} "${w.name}"${w.ring ? "" : " (NO RING)"}${w.inStage ? "" : " (out)"}`);
+      for (const w of walk) {
+        if (w.isIcon) fail(key, `focus landed on an icon`);
+        if (w.inStage && !w.ring) fail(key, `no visible focus ring on ${w.tag} "${w.name}"`);
+      }
+      const trap = trapped(walk);
+      if (trap) fail(key, `keyboard trap at ${trap.tag} "${trap.name}"`);
+    }
+    report.pages[key] = result;
+  }
+  await context.close();
+}
+
+// Keyboard of each role, on the village palette.
+{
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const k = report.keyboard;
+
+  // Dialog: Enter opens, focus moves in, Tab stays in, Escape closes and focus returns to the trigger.
+  await page.goto(`${base}/docs/components/dialog/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  const trigger = page.locator(".doc-stage button").first();
+  await trigger.focus();
+  const triggerName = (await trigger.textContent())?.trim();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(400);
+  const inDialog = () => page.evaluate(() => !!document.activeElement?.closest("[role='dialog'], [role='alertdialog']"));
+  const openedIn = await inDialog();
+  let stayed = true;
+  for (let i = 0; i < 12; i++) { await page.keyboard.press("Tab"); if (!(await inDialog())) stayed = false; }
+  for (let i = 0; i < 6; i++) { await page.keyboard.press("Shift+Tab"); if (!(await inDialog())) stayed = false; }
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(400);
+  const back = await page.evaluate(() => document.activeElement?.textContent?.trim());
+  const closeName = await page.evaluate(() => null);
+  k.dialog = { trigger: triggerName, focusMovedIn: openedIn, tabStaysInside: stayed, focusReturned: back === triggerName, closeName };
+  if (!openedIn) fail("dialog", "focus did not move into the dialog");
+  if (!stayed) fail("dialog", "Tab left the open dialog");
+  if (back !== triggerName) fail("dialog", `focus returned to "${back}", not the trigger`);
+  // The dialog's close button (an icon-only X) has a name.
+  await trigger.focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
+  k.dialog.closeButtonName = await page.evaluate(() => {
+    const d = document.querySelector("[role='dialog']");
+    const b = [...(d?.querySelectorAll("button") ?? [])].find((x) => x.querySelector("svg") && !(x.textContent ?? "").trim());
+    return b ? b.getAttribute("aria-label") || b.querySelector(".sr-only, [class*='sr-only']")?.textContent || "" : "(text close)";
+  });
+  await page.keyboard.press("Escape");
+
+  // Select: Enter (and Space) opens the listbox, arrows move, Enter picks, focus comes back to the trigger.
+  await page.goto(`${base}/docs/components/select/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  const combo = page.locator(".doc-stage [role='combobox']").first();
+  await combo.focus();
+  const before = (await combo.textContent())?.trim();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  const listOpen = await page.locator("[role='listbox']").count();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  const after = (await combo.textContent())?.trim();
+  const focusBack = await page.evaluate(() => document.activeElement?.getAttribute("role"));
+  await combo.focus();
+  await page.keyboard.press(" ");
+  await page.waitForTimeout(300);
+  const spaceOpens = (await page.locator("[role='listbox']").count()) > 0;
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  const escCloses = (await page.locator("[role='listbox']").count()) === 0;
+  k.select = { opensOnEnter: listOpen > 0, opensOnSpace: spaceOpens, arrowsAndEnterPick: before !== after, before, after, focusBackOnTrigger: focusBack === "combobox", escapeCloses: escCloses };
+  for (const [what, ok] of Object.entries(k.select)) if (ok === false) fail("select", what);
+
+  // Tabs: arrows move between tabs and select them (automatic activation), Home/End reach the ends.
+  await page.goto(`${base}/docs/components/tabs/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  const firstTab = page.locator(".doc-stage [role='tab']").first();
+  await firstTab.focus();
+  await page.keyboard.press("ArrowRight");
+  const second = await page.evaluate(() => [document.activeElement?.getAttribute("role"), document.activeElement?.getAttribute("aria-selected"), document.activeElement?.textContent?.trim()]);
+  await page.keyboard.press("End");
+  const last = await page.evaluate(() => document.activeElement?.textContent?.trim());
+  await page.keyboard.press("Home");
+  const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
+  k.tabs = { arrowMoves: second[0] === "tab", arrowSelects: second[1] === "true", second: second[2], end: last, home: first };
+  if (second[0] !== "tab" || second[1] !== "true") fail("tabs", "ArrowRight did not move to and select the next tab");
+
+  // Button with an icon: Enter and Space activate (a click counter or a toast).
+  await page.goto(`${base}/docs/components/button/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  k.button = await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".doc-stage button")].find((x) => x.querySelector("svg.gz-icon") && (x.textContent ?? "").trim());
+    return b ? { text: b.textContent?.trim(), iconHidden: b.querySelector("svg.gz-icon")?.getAttribute("aria-hidden") } : null;
+  });
+
+  // Icon gallery: each tile is a button named for what it copies, and the status line announces the copy.
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(`${base}/docs/icons/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  const tile = page.locator(".gz-icons-gallery__tile").first();
+  const tileName = await tile.getAttribute("aria-label");
+  await tile.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  const status = await page.locator(".gz-icons-gallery__status").first();
+  k.gallery = {
+    tiles: await page.locator(".gz-icons-gallery__tile").count(),
+    unnamedTiles: await page.evaluate(() => [...document.querySelectorAll(".gz-icons-gallery__tile")].filter((t) => !t.getAttribute("aria-label")).length),
+    firstTileName: tileName,
+    statusRole: await status.getAttribute("role"),
+    statusLive: await status.getAttribute("aria-live"),
+    statusAfterEnter: (await status.textContent())?.trim(),
+  };
+  if (k.gallery.unnamedTiles) fail("gallery", `${k.gallery.unnamedTiles} tiles without a name`);
+  if (k.gallery.statusRole !== "status") fail("gallery", "the copy status is no live region");
+
+  // Toast: the toast's icon is hidden and its text sits in a polite live region. (The loading toast draws the same
+  // unlabelled spinner glyph, aria-hidden, next to its text; the docs have no 2D loading demo to press.)
+  await page.goto(`${base}/docs/components/toast/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  await page.locator(".doc-stage button", { hasText: "Success" }).first().click();
+  await page.waitForTimeout(500);
+  k.toast = await page.evaluate(() => {
+    const t = document.querySelector("[data-sonner-toast]");
+    const region = t?.closest("[aria-live]");
+    const icons = [...(t?.querySelectorAll("svg") ?? [])].map((svg) => svg.getAttribute("aria-hidden") === "true" || !!svg.closest("[aria-hidden='true']"));
+    return {
+      text: t?.textContent?.trim().slice(0, 60) ?? null,
+      liveRegion: region ? { live: region.getAttribute("aria-live"), label: region.getAttribute("aria-label") } : null,
+      iconsHidden: icons.length ? icons.every(Boolean) : null,
+      closeName: [...(t?.querySelectorAll("button") ?? [])].map((b) => b.getAttribute("aria-label") || b.textContent?.trim()).filter(Boolean),
+    };
+  });
+  if (!k.toast.liveRegion || k.toast.liveRegion.live !== "polite") fail("toast", "no polite live region");
+  if (k.toast.iconsHidden === false) fail("toast", "a toast icon is exposed");
+
+  // A loading Button: busy to assistive technology, its spinner hidden, its text the name.
+  await page.goto(`${base}/docs/components/button/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+  const thresh = page.locator(".doc-stage button", { hasText: "Thresh rice" }).first();
+  if (await thresh.count()) {
+    await thresh.click();
+    await page.waitForTimeout(150);
+    k.buttonLoading = await page.evaluate(() => {
+      const b = document.querySelector(".doc-stage button[aria-busy='true']");
+      return b ? { busy: b.getAttribute("aria-busy"), disabled: b.disabled, spinnerHidden: b.querySelector(".gz-spinner")?.getAttribute("aria-hidden"), name: b.textContent?.trim() } : null;
+    });
+    if (!k.buttonLoading || k.buttonLoading.spinnerHidden !== "true") fail("button loading", "no busy state or the spinner is exposed");
+  }
+  await context.close();
+}
+
+// Reduced motion: nothing of an icon turns, and the kit's loops stop, with reduce; the spinner does turn without it.
+for (const reducedMotion of ["reduce", "no-preference"]) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion });
+  const page = await context.newPage();
+  const out = {};
+  for (const path of ["docs/components/toast", "docs/components/plot-grid", "docs/components/reward-reveal", "docs/components/game-map", "docs/components/dialogue-box", "docs/icons"]) {
+    await page.goto(`${base}/${path}/?material=plastic&palette=village`, { waitUntil: "networkidle" });
+    if (path.endsWith("toast")) {
+      // A loading toast, so a spinner is on the page.
+      await page.evaluate(() => { const s = document.createElement("svg"); s.setAttribute("class", "gz-icon gz-icon-spin"); document.body.append(s); });
+    }
+    if (path.endsWith("reward-reveal")) { await page.getByRole("button", { name: "Open the festival chest" }).first().click(); await page.waitForTimeout(400); }
+    out[path] = await page.evaluate(() => {
+      const running = document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity);
+      const iconSpins = [...document.querySelectorAll(".gz-icon-spin")].map((el) => getComputedStyle(el).animationName);
+      const iconAnims = running.filter((a) => a.effect?.target?.closest?.("svg.gz-icon"));
+      return { infiniteRunning: running.length, onIcons: iconAnims.length, spinAnimationNames: iconSpins, names: [...new Set(running.map((a) => a.animationName ?? a.constructor.name))].slice(0, 8) };
+    });
+    if (reducedMotion === "reduce") {
+      const r = out[path];
+      if (r.onIcons) fail(`motion ${path}`, `${r.onIcons} icon animations run under reduce`);
+      if (r.spinAnimationNames.some((n) => n !== "none")) fail(`motion ${path}`, "gz-icon-spin turns under reduce");
+      if (r.infiniteRunning) fail(`motion ${path}`, `${r.infiniteRunning} endless animations run under reduce: ${r.names.join(", ")}`);
+    }
+  }
+  report.motion[reducedMotion] = out;
+  await context.close();
+}
+
+await browser.close();
+const summary = { failures: report.failures.length, axe: Object.fromEntries(Object.entries(report.pages).map(([k, v]) => [k, v.axeStage.map((x) => `${x.id} (${x.impact}, ${x.count})`)]).filter(([, v]) => v.length)) };
+if (outFile) writeFileSync(outFile, JSON.stringify(report, null, 2));
+console.log(JSON.stringify(summary, null, 2));
+console.log(report.failures.join("\n"));
+process.exitCode = report.failures.length ? 1 : 0;

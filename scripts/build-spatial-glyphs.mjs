@@ -23,8 +23,23 @@ export function readKitGlyphs(source = readFileSync(GLYPHS_SOURCE, "utf8")) {
   });
 }
 
-export function renderTable(glyphs = readKitGlyphs()) {
+/**
+ * The markers Spatial paints whole, line and tint, as the 2D kit draws them from the same Goozz Icons (game-map.tsx):
+ * the player's arrow and the waypoint's flag. Their name on the board and the icon each is.
+ */
+export const SPATIAL_MARKERS = [
+  { name: "player-arrow", component: "GameMap PlayerArrow", icon: "navigation-vertical" },
+  { name: "flag", component: "GameMap Flag", icon: "flag" },
+];
+
+export function renderTable(glyphs = readKitGlyphs(), markers = SPATIAL_MARKERS) {
   const q = JSON.stringify;
+  const markerEntries = markers.map(({ name, component, icon }) => {
+    const { line, tint } = ICON_DATA[icon];
+    const lines = line.map((l) => (l.minSize ? `{ path: ${q(l.d)}, minSize: ${l.minSize} }` : `{ path: ${q(l.d)} }`));
+    const tints = tint.map((t) => (t.minSize ? `{ role: ${q(t.role)}, path: ${q(t.d)}, minSize: ${t.minSize} }` : `{ role: ${q(t.role)}, path: ${q(t.d)} }`));
+    return `  /** ${component}: Goozz Icons \`${icon}\` */\n  ${q(name)}: { icon: ${q(icon)}, line: [${lines.join(", ")}], tint: [${tints.join(", ")}] },`;
+  });
   const entries = glyphs.map(({ name, component, icon, width }) => {
     const shapes = ICON_DATA[icon].line.map((l) => (l.minSize ? `{ path: ${q(l.d)}, minSize: ${l.minSize} }` : `{ path: ${q(l.d)} }`));
     return `  /** ${component}: Goozz Icons \`${icon}\` */\n  ${q(name)}: { icon: ${q(icon)}, width: ${width}, shapes: [${shapes.join(", ")}] },`;
@@ -35,6 +50,11 @@ export function renderTable(glyphs = readKitGlyphs()) {
 /** Every glyph of the kit, in the order glyphs.tsx defines them: the icon it is, its stroke and its line paths. */
 export const GLYPH_TABLE = {
 ${entries.join("\n")}
+} as const;
+
+/** The markers painted whole, in the icon's 24 grid: the line paths (stroked) and the tint paths under them (filled in their role's colour). */
+export const MARKER_TABLE = {
+${markerEntries.join("\n")}
 } as const;
 `;
 }

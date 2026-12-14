@@ -1,4 +1,6 @@
+import * as Icons from "@goozz-ui/icons";
 import { components } from "../content";
+import { ICON_COUNT } from "./home/icon-count";
 import { Link } from "../site/router";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -48,6 +50,13 @@ export function Introduction() {
             <Switch defaultChecked aria-label="Demo switch" />
           </div>
         </Card>
+        <Card>
+          <CardTitle>Goozz Icons</CardTitle>
+          <CardDescription>{ICON_COUNT} cozy line icons in <code className="doc-inline">@goozz-ui/icons</code>, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. <Link to="/docs/icons">Browse the gallery</Link>.</CardDescription>
+          <div className="flex flex-wrap items-center gap-3">
+            <Icons.House size={28} /><Icons.Heart size={28} /><Icons.Coin size={28} /><Icons.Sprout size={28} /><Icons.Bell size={28} /><Icons.MapPin size={28} />
+          </div>
+        </Card>
       </div>
 
       <h2 className="doc-h2">How it is built</h2>
@@ -56,6 +65,7 @@ export function Introduction() {
         <li><strong className="font-normal">Type</strong> is <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default (Plastic, Glass) and <Link to="/docs/fonts/goozz-paper">Goozz Paper</Link> in the Paper material; <Link to="/docs/materials#typeface"><code className="doc-inline">data-font</code></Link> picks one over the material.</li>
         <li><strong className="font-normal">Skins</strong> are plain classes (<code className="doc-inline">gz-button</code>, <code className="doc-inline">gz-card</code>) in one stylesheet, <code className="doc-inline">goozz.css</code>. Tailwind is optional.</li>
         <li><strong className="font-normal">Components</strong> follow shadcn/ui and Radix UI conventions, paired with optional procedural Web Audio cues via <Link to="/docs/sound">GoozzSoundProvider</Link>.</li>
+        <li><strong className="font-normal">Icons</strong> are <Link to="/docs/icons">Goozz Icons</Link> (<code className="doc-inline">@goozz-ui/icons</code>): the kit's components draw with them, and your app can too. They take lucide-react's names and props, so a shadcn/ui project swaps one import line.</li>
         <li><strong className="font-normal">Goozz Spatial</strong> lives at <code className="doc-inline">@goozz-ui/ui/spatial</code> on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.</li>
         <li>The class names map one-to-one to <Link to="/docs/unity">Unity UI Toolkit (USS)</Link>, for games that share the look across web and native engines.</li>
       </ul>

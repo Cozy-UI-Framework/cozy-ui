@@ -2591,7 +2591,9 @@
   .gz-daily__pill { padding: 1px 12px; border: 2px solid var(--gz-outline); border-radius: 99px; background: var(--gz-reward); color: var(--gz-reward-text); font-size: 12.5px; font-weight: 800; }
   .gz-daily__miss { color: var(--gz-text-muted); font-size: 12px; font-weight: 800; }
   .gz-daily__tile[data-state="claimed"] { background: var(--gz-surface-sunken); box-shadow: 0 2px 0 color-mix(in srgb, var(--gz-outline) 55%, transparent); }
-  .gz-daily__tile[data-state="claimed"] :is(.gz-daily__icon, .gz-daily__rewards) { opacity: 0.6; }
+  /* A claimed day dims its pictures, not its text: the amounts keep the muted text colour, which meets 4.5:1. */
+  .gz-daily__tile[data-state="claimed"] :is(.gz-daily__icon, .gz-daily__rewards .gz-rwd__icon) { opacity: 0.6; }
+  .gz-daily__tile[data-state="claimed"] .gz-daily__rewards { color: var(--gz-text-muted); }
   .gz-daily__tile[data-state="missed"] { border-style: dashed; border-color: color-mix(in srgb, var(--gz-outline) 55%, transparent); background: var(--gz-surface-sunken); box-shadow: none; }
   .gz-daily__tile[data-state="missed"] :is(.gz-daily__icon, .gz-daily__rewards) { opacity: 0.5; filter: grayscale(1); }
   .gz-daily__tile[data-state="today"] { background: var(--gz-shadow-plastic), color-mix(in srgb, var(--gz-reward) 38%, var(--gz-surface-top)); box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--gz-reward) 55%, transparent); }

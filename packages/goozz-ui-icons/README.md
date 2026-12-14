@@ -6,9 +6,9 @@ Original line icons for [Goozz UI](https://www.goozz.io/), drawn on Lucide's gri
 24 × 24, stroke 2, round caps and joins, `currentColor`, Lucide's kebab names and PascalCase exports, and the same
 props. Under the line sits an optional tint layer in four colour roles you set.
 
-158 icons in nine groups (actions, arrows, status, files, people, commerce, media, world, and Goozz extras for games:
-coin, chest, rice, seed, heart-half, skill-node and more). Functional icons (x, check, chevrons, arrows, menus) are
-plain; the others carry a small story and a tint. Browse them at <https://www.goozz.io/docs/icons>.
+160 icons in nine groups (actions, arrows, status, files, people, commerce, media, world, and Goozz extras for games:
+coin, chest, rice, seed, heart-half, skill-node, reward-star and more). Functional icons (x, check, chevrons, arrows,
+menus) are plain; the others carry a small story and a tint. Browse them at <https://www.goozz.io/docs/icons>.
 
 ## Usage
 

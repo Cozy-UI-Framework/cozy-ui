@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SpatialDialogueBox, type SpatialDialogueLine } from "@/spatial";
-import { RiceGlyph } from "@/components/ui/glyphs";
+import { Rice } from "@goozz-ui/icons";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
 
@@ -10,12 +10,12 @@ const FRAME = fitStage(960, 300, { distance: 1.9 });
 const LINES: SpatialDialogueLine<string>[] = [
   {
     id: "greeting",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Good morning, farmer! The rain came early this year, so the paddies are full.",
   },
   {
     id: "offer",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Will you buy seeds for the north field?",
     choices: [
       { id: "yes", label: "Yes, buy the seeds", hint: "Costs 20 coins" },
@@ -25,7 +25,7 @@ const LINES: SpatialDialogueLine<string>[] = [
   },
   {
     id: "thanks",
-    speaker: { name: "Mabel", tone: "success", portrait: <RiceGlyph /> },
+    speaker: { name: "Mabel", tone: "success", portrait: <Rice /> },
     text: "Thank you. The field will be ready by spring.",
   },
   { id: "lane", text: "The lane goes quiet as the rain eases off." },

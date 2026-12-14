@@ -471,26 +471,44 @@ function castShadow(ctx: CanvasRenderingContext2D, trace: () => void, dx: number
   ctx.restore();
 }
 
-/** The player's arrow, pointing up at heading 0 (the 2D component's PlayerArrow, fill over a 3-unit stroke). */
+/**
+ * A mark of MAP_SHAPES as its 2D <svg> draws it in a box `w` design px wide: the tint paths filled in `fill`, the
+ * line paths over them stroked in `stroke` (round caps and joins), in the icon's 24 grid framed as the <svg>'s viewBox
+ * frames it. A path with a minSize (a detail) is drawn only where the box is that many px or more, as the icon does.
+ * Under it, the shadow its rule throws with no blur (filter: drop-shadow(0 2px 0 ...)): the whole mark again, 2px down.
+ */
+function paintMark(ctx: CanvasRenderingContext2D, mark: (typeof MAP_SHAPES)[keyof typeof MAP_SHAPES], w: number, paint: { fill: string; stroke: string; shadow: string; scale: number }) {
+  const [fx, fy, fw] = mark.frame;
+  const unit = (w * paint.scale) / fw;
+  type Shape = { readonly path: string; readonly minSize?: number };
+  const shown = (shapes: readonly Shape[]) => shapes.filter((shape) => !shape.minSize || (w * 24) / fw >= shape.minSize).map((shape) => new Path2D(shape.path));
+  const lines = shown(mark.icon.line);
+  const tints = shown(mark.icon.tint);
+  const draw = (fill: string, stroke: string) => {
+    ctx.save();
+    ctx.scale(unit, unit);
+    ctx.translate(-fx, -fy);
+    ctx.fillStyle = fill;
+    for (const tint of tints) ctx.fill(tint);
+    ctx.lineWidth = mark.width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = stroke;
+    for (const line of lines) ctx.stroke(line);
+    ctx.restore();
+  };
+  ctx.save();
+  ctx.translate(0, 2 * paint.scale);
+  draw(paint.shadow, paint.shadow);
+  ctx.restore();
+  draw(paint.fill, paint.stroke);
+}
+
+/** The player's arrow, pointing up at heading 0 (the 2D component's PlayerArrow: NavigationVertical, the tint --gz-reward under an outline line). */
 export type MapPlayerArrowPaint = { fill: string; stroke: string; shadow: string; scale: number; side: number };
 
 export function paintPlayerArrow(ctx: CanvasRenderingContext2D, arrow: MapPlayerArrowPaint) {
-  const { size, points } = MAP_SHAPES.playerArrow;
-  const k = (arrow.side * arrow.scale) / size[0];
-  const trace = () => {
-    ctx.beginPath();
-    points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, x * k, y * k));
-    ctx.closePath();
-  };
-  // filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)) — the arrow again, 2px down.
-  castShadow(ctx, trace, 0, 2, arrow.shadow, arrow.scale);
-  trace();
-  ctx.fillStyle = arrow.fill;
-  ctx.fill();
-  ctx.lineWidth = 3 * k;
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = arrow.stroke;
-  ctx.stroke();
+  paintMark(ctx, MAP_SHAPES.playerArrow, arrow.side, arrow);
 }
 
 /** The disc a player icon stands in (.gz-map__player-icon): --gz-reward in a 3px outline. */
@@ -507,40 +525,11 @@ export function paintPlayerDisc(ctx: CanvasRenderingContext2D, disc: { reward: s
   ctx.stroke();
 }
 
-/** The flag of a waypoint (the 2D component's Flag): the pole first, then the pennant, over their shadow. */
-export type MapFlagPaint = { fill: string; stroke: string; shadow: string; scale: number; side: number; poleWidth: number };
+/** The flag of a waypoint (the 2D component's Flag: the Flag icon, the tint --gz-danger under an outline line), `side` the width of its 32 x 40 box. */
+export type MapFlagPaint = { fill: string; stroke: string; shadow: string; scale: number; side: number };
 
 export function paintFlag(ctx: CanvasRenderingContext2D, flag: MapFlagPaint) {
-  const shape = MAP_SHAPES.flag;
-  const k = (flag.side * flag.scale) / shape.size[0];
-  const pole = (colour: string) => {
-    ctx.beginPath();
-    ctx.moveTo(shape.pole.from[0] * k, shape.pole.from[1] * k);
-    ctx.lineTo(shape.pole.to[0] * k, shape.pole.to[1] * k);
-    ctx.lineCap = "round";
-    ctx.lineWidth = shape.pole.width * k;
-    ctx.strokeStyle = colour;
-    ctx.stroke();
-  };
-  const pennant = (fill: string, stroke: string) => {
-    ctx.beginPath();
-    shape.pennant.points.forEach(([x, y], i) => (i === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, x * k, y * k));
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineJoin = "round";
-    ctx.lineWidth = shape.pennant.width * k;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  };
-  // filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.2)) — the whole flag again, 2px down, in the shadow's own colour.
-  ctx.save();
-  ctx.translate(0, 2 * flag.scale);
-  pole(flag.shadow);
-  pennant(flag.shadow, flag.shadow);
-  ctx.restore();
-  pole(flag.stroke);
-  pennant(flag.fill, flag.stroke);
+  paintMark(ctx, MAP_SHAPES.flag, flag.side, flag);
 }
 
 /** The ring of gz-map-ping (.gz-map__player-ring): a circle of --gz-reward, 3px wide, that the loop swells and fades. */

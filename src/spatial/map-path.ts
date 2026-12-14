@@ -1,7 +1,9 @@
 // The path data of the kit's map board (.gz-map, drawn in SVG by src/components/ui/game-map.tsx) and the pure
 // reads of it the Spatial board makes: the cloud tile the fog of an undiscovered region fills itself with, where
-// a region's name stands, and the box a polygon covers. Dependency-free (it imports nothing at all): the PR
-// workflow runs the tests without node_modules.
+// a region's name stands, and the box a polygon covers. Dependency-free (it imports only the generated glyph table,
+// which imports nothing): the PR workflow runs the tests without node_modules.
+
+import { MARKER_TABLE } from "./glyph-table";
 
 /** A point of the map, in the map's own units (x right, y down), as the 2D component's MapPoint is. */
 export type MapPoint = [x: number, y: number];
@@ -81,15 +83,17 @@ export function mapRegionAt(regions: readonly { points: readonly MapPoint[] }[] 
 }
 
 /**
- * The shapes the 2D component draws itself for what stands on the map, each as that component's <svg> writes it:
- * the player's arrow, pointing up at heading 0, and the flag of a waypoint. Their colours are the rule's
- * (--gz-reward over --gz-outline, --gz-danger over --gz-outline) and live in MAP_LOOK.
+ * The marks the 2D component draws for what stands on the map, both Goozz Icons in the line hand (game-map.tsx):
+ * the player's arrow, pointing up at heading 0, and the flag of a waypoint. Each is its icon's line and tint
+ * (MARKER_TABLE, generated from Goozz Icons' data), the frame of the icon's 24 grid the 2D <svg> shows in its box
+ * (its viewBox) and the width of its line in that grid. Their colours are the rule's (the tint --gz-reward or
+ * --gz-danger, the line --gz-outline) and live in MAP_LOOK.
  */
 export const MAP_SHAPES = {
-  /** PlayerArrow: viewBox "0 0 32 32", fill var(--gz-reward), stroke var(--gz-outline) 3, round joins. */
-  playerArrow: { size: [32, 32], points: [[16, 3], [27, 27], [16, 21], [5, 27]] } as const,
-  /** Flag: viewBox "0 0 32 40"; the pole first (stroke 3.5, its ends round), then the pennant (fill var(--gz-danger), stroke 3). */
-  flag: { size: [32, 40], pole: { from: [8, 38], to: [8, 4], width: 3.5 }, pennant: { points: [[9, 5], [26, 5], [22, 11], [26, 17], [9, 17]], width: 3 } } as const,
+  /** PlayerArrow: <NavigationVertical size={34} strokeWidth={2.4}>, the whole 24 grid in its 34px box. */
+  playerArrow: { icon: MARKER_TABLE["player-arrow"], frame: [0, 0, 24, 24], width: 2.4 } as const,
+  /** Flag: <Flag viewBox="0.5 -0.6 18 22.5">, its pole's foot at 25% across and 96% down the 32 x 40 box (the anchor of .gz-map__waypoint). */
+  flag: { icon: MARKER_TABLE.flag, frame: [0.5, -0.6, 18, 22.5], width: 2 } as const,
 } as const;
 
 /** The default corner radius of a region, in map units (MAP_REGION_RADIUS of the 2D component). */

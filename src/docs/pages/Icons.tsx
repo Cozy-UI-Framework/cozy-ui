@@ -81,7 +81,7 @@ function Gallery() {
     const also = icon.aliases.length ? ` (also ${icon.aliases.join(", ")})` : "";
     return (
       <li key={icon.name}>
-        <button type="button" className="gz-icons-gallery__tile" onClick={() => copy(icon.name)} title={`${icon.name}${also}: ${icon.tags.join(", ")}`} aria-label={`Copy the import of ${pascal(icon.name)}${also}`}>
+        <button type="button" className="gz-icons-gallery__tile" onClick={() => copy(icon.name)} title={`${icon.name}${also}: ${icon.tags.join(", ")}`} aria-label={`${icon.name}: copy the import of ${pascal(icon.name)}${also}`}>
           <Icon size={Number(size)} strokeWidth={Number(stroke)} tint={tint} colors={PRESETS[preset].colors} />
           <span className="gz-icons-gallery__name">{icon.name}</span>
         </button>

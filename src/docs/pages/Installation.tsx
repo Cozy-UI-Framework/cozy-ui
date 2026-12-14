@@ -14,6 +14,7 @@ const PATHS = [
   { who: "Project already on shadcn/ui", id: "shadcn", use: "shadcn GitHub Registry", why: "Zero-config copy-in source for core, Game Kit, simulation, sound and 3D/VR/AR spatial." },
   { who: "3D, VR or AR scene (R3F + WebXR)", id: "spatial", use: "Goozz Spatial", why: "3D controls mounted on objects via @goozz-ui/ui/spatial with shared versioning." },
   { who: "Game HUDs, telemetry & tactile audio", id: "games-and-sound", use: "GameShell, controls & sound", why: "LIFO Escape layers, shared selectedId sync and zero-asset Web Audio cues." },
+  { who: "Icons for your app (or moving off lucide-react)", id: "icons", use: "Goozz Icons", why: "lucide-react names and props; swap the import line and get a tint in your palette." },
   { who: "Any other stack (Vue, Svelte, plain HTML)", id: "css", use: "CSS only", why: "Plain CSS classes in one file; no React required." },
   { who: "Team using an AI coding assistant", id: "ai", use: "MCP server", why: "Reads live component docs, props and install commands directly." },
   { who: "Game team on Unity", id: "unity", use: "Unity guide", why: "Same tokens and class names mapped to USS." },
@@ -123,6 +124,26 @@ export function Installation() {
         <li><strong className="font-normal">Simulation controls &amp; shared selection:</strong> combine <code className="doc-inline">SelectionProvider</code> with <Link to="/docs/components/knob">Knob</Link>, <Link to="/docs/components/gauge">Gauge</Link>, <Link to="/docs/components/status-indicator">StatusIndicator</Link> and <Link to="/docs/components/time-series-chart">TimeSeriesChart</Link> so your 3D scene, 2D schematic, chart and inspector stay synced on one <code className="doc-inline">selectedId</code> with standard <code className="doc-inline">pending</code> / <code className="doc-inline">error</code> / <code className="doc-inline">disabled</code> states.</li>
         <li><strong className="font-normal">Tactile Web Audio sound:</strong> wrap any screen in <code className="doc-inline">GoozzSoundProvider</code> for zero-asset procedural press, panel, tick, drag/drop, success and error cues with mute, volume and per-cue overrides. See <Link to="/docs/sound">UI Sound &amp; Theme Packs</Link>.</li>
       </ul>
+
+      <h2 className="doc-h2" id="icons">Icons: Goozz Icons</h2>
+      <p className="doc-p">
+        The kit draws its icons with <Link to="/docs/icons">Goozz Icons</Link>, a package of its own: <code className="doc-inline">@goozz-ui/ui</code>{" "}
+        and the registry components that use icons install it for you. Add it yourself to use the icons in your app. They take
+        lucide-react's names and props (<code className="doc-inline">size</code>, <code className="doc-inline">color</code>,{" "}
+        <code className="doc-inline">strokeWidth</code>, <code className="doc-inline">absoluteStrokeWidth</code>), so a shadcn/ui project moves over by
+        changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it.
+      </p>
+      <CodeBlock code="npm install @goozz-ui/icons" />
+      <CodeBlock className="mt-3" title="Moving off lucide-react" code={`- import { Search, Settings, X } from "lucide-react";
++ import { Search, Settings, X } from "@goozz-ui/icons";
+
+<Search />                     // the soft tint is on by default
+<Search tint={false} />        // a plain line, as lucide-react draws it
+<Coin colors={{ secondary: "#f2c14e" }} />  // your own colour for a role`} />
+      <p className="doc-p mt-3">
+        The tint follows your palette's four icon roles (<code className="doc-inline">--gz-icon-primary</code>, secondary, accent, soft): see{" "}
+        <Link to="/docs/palettes#icons">Palettes: icon colours</Link>. Without Goozz UI's styles the icons use their own soft colours.
+      </p>
 
       <h2 className="doc-h2" id="css">Any stack: CSS only</h2>
       <p className="doc-p">For Vue, Svelte, server-rendered pages or a quick prototype. You get the look and motion; behaviour such as dialogs, menus and focus is yours to add.</p>

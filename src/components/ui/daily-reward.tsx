@@ -5,6 +5,7 @@ import { DEFAULT_CURRENCIES, type Currency } from "./economy-core";
 import { RewardChip, isRewardValue, rewardLabel, type Reward } from "./reward-core";
 import { Button } from "./button";
 import { CheckGlyph } from "./glyphs";
+import { Flame } from "@goozz-ui/icons";
 
 /* A login calendar: N days of rewards with claimed, today, missed and
    upcoming states, a streak, and a countdown to the next claim. The game owns
@@ -83,13 +84,9 @@ type DailyRewardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children
   labels?: Partial<DailyRewardLabels>;
 };
 
-function Flame(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.3 2-4.3.2 1.5.8 2.3 1.6 2.6C10 8 10.5 5 12 2.5Z" fill="#F2A33A" stroke="var(--gz-outline)" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M12 12.5c1.6 1.3 2.4 2.4 2.4 3.6a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.2 2.4-3.6Z" fill="#FFE08A" />
-    </svg>
-  );
+/** The streak's flame (20px): the Flame icon, an outline line over a strong fire tint that keeps its colour in every palette. Goozz Spatial draws the same one. */
+function DailyStreakFlame() {
+  return <Flame size={20} color="var(--gz-outline)" colors={{ secondary: "#F2A33A", accent: "#FFE08A" }} />;
 }
 
 /** Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. */
@@ -138,7 +135,7 @@ function DailyReward<T = unknown>({
         <div className="gz-daily__head">
           {!bare && <h3 className="gz-daily__title">{L.title}</h3>}
           {streak != null && streak > 0 && (
-            <span className="gz-daily__streak"><Flame />{fill(L.streak, { count: streak })}</span>
+            <span className="gz-daily__streak"><DailyStreakFlame />{fill(L.streak, { count: streak })}</span>
           )}
         </div>
       )}
@@ -193,5 +190,5 @@ function DailyReward<T = unknown>({
   );
 }
 
-export { DailyReward };
+export { DailyReward, DailyStreakFlame };
 export type { DailyRewardProps };
