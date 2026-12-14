@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GameMap, MiniMap } from "@/components/ui/game-map";
+import { GameShell, GameShellHud, GameShellMenu, GameShellMenuItem, GameShellStage, useGameShellMobile } from "@/components/ui/game-shell";
+import { Map as MapIcon, RewardStar } from "@goozz-ui/icons";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { Coin, Grain, Scene, Sprout, Tools, Tree } from "@/docs/art";
@@ -33,6 +35,77 @@ export default function VillageHud() {
   const [picked, setPicked] = useState<string | null>(null);
   const [showPick, setShowPick] = useState(true);
   const [mapOpen, setMapOpen] = useState(false);
+  const phone = useGameShellMobile();
+  const harvest = () => { setReady(false); setCoins((c) => c + 120); setXp((v) => Math.min(100, v + 8)); setTimeout(() => setReady(true), 2600); };
+  const mapDialog = (
+    <Dialog open={mapOpen} onOpenChange={setMapOpen}>
+      <DialogContent style={{ width: "min(94vw, 960px)", maxWidth: "none" }}>
+        <DialogTitle>Village map</DialogTitle>
+        <DialogDescription>Click a pin to see what is there.</DialogDescription>
+        <GameMap {...world} search height="min(62vh, 520px)" />
+      </DialogContent>
+    </Dialog>
+  );
+  const pickSheet = (
+    <div className="absolute inset-x-0 bottom-0 grid gap-3 p-3 pt-10" style={{ background: "linear-gradient(transparent, var(--gz-overlay) 40%)", paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
+      <p className="m-0 text-center text-lg text-[var(--gz-text-inverse)] [text-shadow:0_2px_0_rgb(0_0_0/0.4)]">Level 8! Pick one</p>
+      <div className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-4">
+        {perks.map((p, i) => (
+          <button
+            key={p.title}
+            type="button"
+            onClick={() => setPicked(p.title)}
+            className={cn("gz-card gz-card--interactive gz-motion-bounce-in min-w-0 gap-1 overflow-hidden p-0 text-left", picked === p.title && "outline-3 outline-offset-2 outline-[var(--gz-reward)]")}
+            style={{ animationDelay: `${i * 90}ms`, font: "inherit" }}
+          >
+            <span className="relative block h-5 border-b-3 border-outline sm:h-7" style={{ background: "var(--gz-primary)" }}>
+              <span className="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-outline bg-page" />
+            </span>
+            <span className="grid justify-items-center gap-1 px-2 pb-3 pt-1 sm:px-3">
+              <p.Icon className="h-10 w-10 sm:h-16 sm:w-16" />
+              <span className="text-center text-sm leading-tight sm:text-base">{p.title}</span>
+              <span className="hidden text-center text-xs text-text-muted sm:block">{p.text}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="flex justify-center">
+        <Button size="sm" variant="success" disabled={!picked} onClick={() => setShowPick(false)}>
+          {picked ? `Take “${picked}”` : "Choose a card"}
+        </Button>
+      </div>
+    </div>
+  );
+
+  // A phone: the scene is the screen. One compact row (coins, level, the "⋯" menu with the map) and the harvest
+  // button where the crop is; the level-up cards come up from the bottom while they matter.
+  if (phone) {
+    return (
+      <GameShell layout="fill" data-phone-layout>
+        <GameShellStage label="Village">
+          <Scene className="absolute inset-0 h-full w-full" />
+          {ready && !showPick && (
+            <div className="gz-motion-float absolute left-1/2 top-[38%] -translate-x-1/2">
+              <Button variant="reward" size="lg" className="gz-motion-pop rounded-full" onClick={harvest}>
+                <Grain className="!h-6 !w-6" /> Harvest
+              </Button>
+            </div>
+          )}
+          {!ready && <span className="gz-badge gz-badge--outline gz-motion-pop absolute left-1/2 top-[36%] -translate-x-1/2 px-3 py-1 text-sm" style={{ boxShadow: "0 3px 0 var(--gz-outline)" }}>+120 coins · +8 XP</span>}
+          {showPick && pickSheet}
+        </GameShellStage>
+        <GameShellHud position="top" compact>
+          <span className="demo-hud-pill"><Coin /><span>{coins.toLocaleString("en")}</span><span className="sr-only">coins</span></span>
+          <span className="demo-hud-pill"><span>Lv 7</span><Progress value={xp} size="sm" className="w-14" aria-label="Experience" /></span>
+          <GameShellMenu title="Village">
+            <GameShellMenuItem icon={<MapIcon size={20} />} onClick={() => setMapOpen(true)}>Village map</GameShellMenuItem>
+            {!showPick && <GameShellMenuItem icon={<RewardStar size={20} />} onClick={() => { setPicked(null); setShowPick(true); }}>Show level-up again</GameShellMenuItem>}
+          </GameShellMenu>
+        </GameShellHud>
+        {mapDialog}
+      </GameShell>
+    );
+  }
 
   return (
     <div className="@container w-full">

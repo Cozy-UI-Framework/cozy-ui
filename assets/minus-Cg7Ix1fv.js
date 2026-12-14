@@ -1,1 +1,0 @@
-import{Un as e}from"./index-B41JIo4Z.js";var t=e(`minus`,[`M5 12h14`]);export{t};

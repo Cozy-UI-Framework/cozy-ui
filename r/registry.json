@@ -1627,9 +1627,10 @@
       "name": "game-shell",
       "type": "registry:ui",
       "title": "Game Shell",
-      "description": "Playable viewport shell with floating HUD slots, desktop side panels that switch to touch bottom sheets on phones, stacked overlays and LIFO Escape focus restoration.",
+      "description": "Playable viewport shell with floating or docked HUD slots (a compact one-row phone HUD with safe areas), a \"⋯\" pause menu (GameShellMenu) that merges nested shells' entries into one, a thumb-zone action bar with a scrolling picker strip, a fill layout, desktop side panels that switch to touch bottom sheets on phones, stacked overlays and LIFO Escape focus restoration.",
       "dependencies": [
-        "@goozz-ui/icons"
+        "@goozz-ui/icons",
+        "radix-ui"
       ],
       "registryDependencies": [
         "utils",
@@ -1645,6 +1646,10 @@
         },
         {
           "path": "src/lib/layer-stack.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/shell-menu.ts",
           "type": "registry:lib"
         }
       ]

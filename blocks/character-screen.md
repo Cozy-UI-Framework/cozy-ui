@@ -9,6 +9,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CharacterInfo, type EquipmentSlot } from "@/components/ui/character-info";
+import { GameShell, GameShellHud, GameShellMenu, GameShellMenuItem, GameShellPanel, GameShellStage, useGameShellMobile } from "@/components/ui/game-shell";
+import { Bookmark } from "@goozz-ui/icons";
 import { Gallery } from "@/components/ui/gallery";
 import type { GameItem } from "@/components/ui/game-core";
 import { Inventory, type InventorySlots } from "@/components/ui/inventory";
@@ -27,6 +29,9 @@ export default function CharacterScreen() {
   const [equipment, setEquipment] = useState<EquipmentSlot[]>(MAI.equipment ?? []);
   const [selected, setSelected] = useState<number | null>(6);
   const [coins, setCoins] = useState(1250);
+  const phone = useGameShellMobile();
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
   const item = selected != null ? bag[selected] : null;
   const target = item ? slotFor(item) : null;
   const worn = target ? equipment.find((s) => s.id === target)?.item ?? null : null;
@@ -49,6 +54,59 @@ export default function CharacterScreen() {
     setSelected(null);
     toast.success(`Sold ${it.name}`, { description: `+${total} coins` });
   };
+
+  const itemInfo = item && (
+    <ItemInfo
+      item={item}
+      compareTo={worn}
+      variant="panel"
+      formatValue={(v) => `${v} coins`}
+      actions={[
+        ...(target ? [{ id: "equip", label: "Equip", variant: "reward" as const, onSelect: () => { equip(selected!); setDetailOpen(false); } }] : []),
+        { id: "sell", label: "Sell", variant: "secondary" as const, onSelect: () => { sell(selected!); setDetailOpen(false); } },
+      ]}
+    />
+  );
+
+  // A phone: the character and the bag are the screen; picking an item brings its details up as a bottom sheet, and
+  // the collection is in the "⋯" menu.
+  if (phone) {
+    return (
+      <GameShell layout="fill" data-phone-layout>
+        <GameShellHud position="top" compact docked>
+          <span className="demo-hud-pill">Coins {coins}</span>
+          <GameShellMenu title="Character">
+            <GameShellMenuItem icon={<Bookmark size={20} />} detail={`${COLLECTION.length}`} onClick={() => setBookOpen(true)}>Collection</GameShellMenuItem>
+          </GameShellMenu>
+        </GameShellHud>
+        <GameShellStage label="Character and backpack" className="overflow-y-auto">
+          <div className="grid gap-3 p-2">
+            <CharacterInfo character={{ ...MAI, equipment }} selectedEquipment={target} />
+            <Inventory
+              title="Backpack"
+              items={bag}
+              onItemsChange={(next) => setBag(next)}
+              slots={24}
+              lockedFrom={18}
+              selected={selected}
+              onSelect={(_, i) => { setSelected(i); if (bag[i]) setDetailOpen(true); }}
+              onActivate={(_, i) => equip(i)}
+              categories={CATEGORIES.slice(0, 4)}
+              sorts={SORTS.slice(0, 1)}
+              slotSize={52}
+              formatValue={(v) => `${v} coins`}
+            />
+          </div>
+        </GameShellStage>
+        <GameShellPanel layerId="character-item" open={detailOpen && !!item} onOpenChange={setDetailOpen} title={item?.name ?? "Item"}>
+          {itemInfo}
+        </GameShellPanel>
+        <GameShellPanel layerId="character-book" open={bookOpen} onOpenChange={setBookOpen} title="Collection">
+          <Gallery entries={COLLECTION} cardSize={96} detailActions={() => <Button size="sm" variant="secondary">Pin to board</Button>} />
+        </GameShellPanel>
+      </GameShell>
+    );
+  }
 
   return (
     <div className="grid w-full gap-4">

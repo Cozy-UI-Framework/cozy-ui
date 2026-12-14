@@ -11,12 +11,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { GameShell, GameShellActionBar, GameShellHud, GameShellMenu, GameShellMenuItem, GameShellMenuLabel, GameShellOverlay, GameShellStage, useGameShellMobile } from "@/components/ui/game-shell";
+import { Check } from "@goozz-ui/icons";
 import { Progress } from "@/components/ui/progress";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 import { Plate, useArt } from "@/docs/art/plate";
 
-/** Bop the Mole: tap the moles before they hide. 30 seconds a round. */
+/** Bop the Mole: tap the moles before they hide. 30 seconds a round. On a phone the nine holes fill the screen, the
+ *  score and the clock sit in a one-row HUD, Start is in the thumb zone and the difficulty is in the "⋯" menu. */
 
 const ROUND = 30;
 const SPEED = { easy: 1100, normal: 800, hard: 560 } as const;
@@ -32,6 +35,7 @@ export default function BopTheMole() {
   const [up, setUp] = useState<number[]>([]);
   const [bopped, setBopped] = useState<number | null>(null);
   const [over, setOver] = useState(false);
+  const phone = useGameShellMobile();
   const upRef = useRef<number[]>([]);
   upRef.current = up;
 
@@ -61,6 +65,68 @@ export default function BopTheMole() {
       setTimeout(() => setBopped((b) => (b === i ? null : b)), 250);
     } else setMisses((m) => m + 1);
   }, [playing]);
+
+  const hole = (i: number) => {
+    const out = up.includes(i);
+    return (
+      <button
+        key={i}
+        type="button"
+        onPointerDown={(e) => { e.preventDefault(); bop(i); }}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && bop(i)}
+        aria-label={out ? `Hole ${i + 1}: mole! Bop it` : `Hole ${i + 1}: empty`}
+        className={cn("relative aspect-square overflow-hidden rounded-[22px] border-3 border-outline p-0", bopped === i && "gz-motion-shake")}
+        style={{ background: `center / cover url(${art("burrow")})`, boxShadow: "inset 0 4px 0 rgb(255 255 255 / .3), 0 5px 0 var(--gz-outline)", cursor: playing ? "pointer" : "default", touchAction: "manipulation" }}
+      >
+        <Plate
+          name="mole"
+          className="absolute bottom-[4%] left-[14%] w-[72%]"
+          style={{ height: "auto", translate: `0 ${out ? "0%" : "130%"}`, transition: "translate 180ms var(--gz-motion-ease-bounce)" }}
+        />
+        {bopped === i && <span className="gz-motion-pop absolute left-1/2 top-2 -translate-x-1/2 gz-badge">+1</span>}
+      </button>
+    );
+  };
+  const overTitle = score >= 25 ? "Mole master!" : score >= 15 ? "Nice bopping!" : "Time’s up!";
+
+  if (phone) {
+    return (
+      <GameShell layout="fill" data-phone-layout>
+        <GameShellHud position="top" compact docked>
+          <span className="demo-hud-pill">Score {score}</span>
+          <span className="demo-hud-pill">Miss {misses}</span>
+          <span className="demo-hud-pill" aria-label={playing ? `${left} seconds left` : "30 seconds a round"}>
+            {left}s
+            <Progress value={(left / ROUND) * 100} tone={left <= 5 ? "primary" : "success"} size="sm" className="w-12" aria-hidden />
+          </span>
+          <GameShellMenu title="Bop the Mole">
+            <GameShellMenuLabel>Difficulty{playing ? " (after this round)" : ""}</GameShellMenuLabel>
+            {(Object.keys(SPEED) as Level[]).map((l) => (
+              <GameShellMenuItem key={l} disabled={playing} icon={level === l ? <Check size={20} tint={false} /> : <span />} aria-current={level === l || undefined} onClick={() => setLevel(l)}>
+                <span className="capitalize">{l}</span>
+              </GameShellMenuItem>
+            ))}
+          </GameShellMenu>
+        </GameShellHud>
+        <GameShellStage label="Mole holes">
+          <div className="demo-board">
+            <div className="demo-board__grid" style={{ ["--cols" as string]: 3, ["--rows" as string]: 3, ["--gap" as string]: "12px" }}>
+              {[...Array(9).keys()].map(hole)}
+            </div>
+          </div>
+        </GameShellStage>
+        <GameShellActionBar>
+          <Button className="flex-1" variant={playing ? "secondary" : "reward"} size="lg" onClick={() => (playing ? (setPlaying(false), setUp([])) : start())}>{playing ? "Stop" : "Start"}</Button>
+        </GameShellActionBar>
+        <GameShellOverlay layerId="mole-over" open={over} onOpenChange={setOver} title={overTitle} description={`You bopped ${score} moles on ${level}, with ${misses} misses.`} size="sm">
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setOver(false)}>Close</Button>
+            <Button onClick={start}>Play again</Button>
+          </div>
+        </GameShellOverlay>
+      </GameShell>
+    );
+  }
 
   return (
     <div className="grid w-full gap-4">

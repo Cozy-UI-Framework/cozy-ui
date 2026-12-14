@@ -1,0 +1,1 @@
+import{Un as e}from"./index-Cv-945_6.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};

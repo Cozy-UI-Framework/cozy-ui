@@ -1,0 +1,1 @@
+import{Un as e}from"./index-Cv-945_6.js";var t=e(`arrow-left`,[`M19.5 12H5`,`M10.5 6.5L5 12l5.5 5.5`]);export{t};
