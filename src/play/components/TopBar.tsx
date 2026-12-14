@@ -39,7 +39,7 @@ export function TopBar() {
           <Input id={searchId} type="search" className="pl-search__input" placeholder="Search the store" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); toHome(); }} />
         </form>
         <div className="pl-top__tools">
-          <PlayLink to="/collection" className="pl-chip">
+          <PlayLink to="/collection" className="gz-card gz-card--interactive pl-chip">
             <Trophy size={20} aria-hidden />
             <span className="pl-chip__text"><strong>{progress.state.collected.length}/{progress.total}</strong> collected<span className="gz-sr-only">. Rank {progress.rank}. Open your collection</span></span>
             <Progress value={progress.state.collected.length} max={progress.total} size="sm" tone={progress.complete ? "success" : "reward"} aria-hidden className="pl-chip__bar" />
@@ -66,7 +66,7 @@ export function TopBar() {
             </DropdownMenuContent>
           </DropdownMenu>
           <PlayLink to="/how-to" className="pl-toplink">How to</PlayLink>
-          <a href={docsUrl("/")} className="pl-toplink pl-toplink--docs">Docs</a>
+          <Button asChild variant="outline" size="sm"><a href={docsUrl("/")}>Docs</a></Button>
         </div>
       </div>
       <nav className="pl-tabs" aria-label="Store categories">
