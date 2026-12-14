@@ -10,8 +10,9 @@ import { setFont, setMaterial, setPalette, useFont, useMaterial, usePalette } fr
 const PaletteMenu = lazy(() => import("./PaletteMenu"));
 const MaterialMenu = lazy(() => import("./MaterialMenu"));
 const FontMenu = lazy(() => import("./FontMenu"));
-import { GAME_COMPONENTS, NPM_URL, SITE, VERSION } from "../content";
-import { Link, useRouter, withBase } from "./router";
+import { NPM_URL, SITE, VERSION } from "../content";
+import { Link, withBase } from "./router";
+import { SiteNav } from "./SiteNav";
 
 export function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -21,34 +22,20 @@ export function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export function Header({ onSearch, menuOpen, onMenu }: {
+export function Header({ onSearch, menuOpen, onMenu, menuButton }: {
   onSearch: () => void;
   menuOpen: boolean;
   onMenu: () => void;
+  /** The phone menu button, so Escape in the drawer can give it focus back. */
+  menuButton?: React.Ref<HTMLButtonElement>;
 }) {
-  const { path } = useRouter();
   const palette = usePalette();
   const material = useMaterial();
   const font = useFont();
-  const compSlug = path.startsWith("/docs/components/") ? path.slice("/docs/components/".length) : "";
-  const isSpatial = path === "/docs/spatial" || compSlug.startsWith("spatial-");
-  const isGameKit = path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && GAME_COMPONENTS.includes(compSlug));
-  const isCoreComp = compSlug !== "" && !GAME_COMPONENTS.includes(compSlug) && !compSlug.startsWith("spatial-");
-  const isPlayground = path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks");
-  const isFonts = path === "/docs/fonts" || path.startsWith("/docs/fonts/");
-  const nav = [
-    { to: "/docs", label: "Docs", active: path === "/docs" || (path.startsWith("/docs/") && !path.startsWith("/docs/components") && path !== "/docs/game-ui" && path !== "/docs/spatial" && path !== "/docs/unity" && path !== "/docs/palettes" && !isFonts) },
-    { to: "/docs/components/button", label: "Components", active: isCoreComp },
-    { to: "/docs/game-ui", label: "Game Kit", active: isGameKit },
-    { to: "/docs/spatial", label: "Spatial", active: isSpatial },
-    { to: "/playground", label: "Playground", active: isPlayground },
-    { to: "/docs/palettes", label: "Palettes", active: path === "/docs/palettes" },
-    { to: "/docs/fonts", label: "Fonts", active: isFonts },
-  ];
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Button size="icon-sm" variant="ghost" className="site-menu-btn" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={onMenu}>
+        <Button ref={menuButton} size="icon-sm" variant="ghost" className="site-menu-btn" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-drawer" onClick={onMenu}>
           {menuOpen ? <CloseGlyph /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><path d="M5 7h14M5 12h14M5 17h14" /></svg>}
         </Button>
         <Link to="/" className="site-logo" aria-label="Goozz UI home">
@@ -56,9 +43,7 @@ export function Header({ onSearch, menuOpen, onMenu }: {
           <span>{SITE.name}</span>
         </Link>
         <a className="site-version" href={NPM_URL} rel="noopener" title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
-        <nav className="site-nav" aria-label="Main">
-          {nav.map((n) => <Link key={n.label} to={n.to} aria-current={n.active ? "page" : undefined}>{n.label}</Link>)}
-        </nav>
+        <SiteNav />
         <div className="site-header__end">
           <button type="button" className="site-search" onClick={onSearch} aria-label="Search documentation">
             <SearchGlyph aria-hidden />

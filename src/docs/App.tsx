@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { FONT_FAMILIES } from "./fonts";
 import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, SITE, SPATIAL_COMPONENTS } from "./content";
@@ -33,6 +33,10 @@ import { Sidebar } from "./site/Sidebar";
 import { Toc } from "./site/Toc";
 import { Link, RouterProvider, useRouter, withBase } from "./site/router";
 import { setPalette } from "./site/palette";
+import { lockScroll } from "./site/scroll-lock";
+
+/** The width at and under which the sidebar is a drawer behind the menu button (docs.css, @media (max-width: 900px)). */
+const DRAWER_QUERY = "(max-width: 900px)";
 
 /** Toasts mount after hydration in their own component, so the page itself never re-renders for them. */
 function LazyToaster() {
@@ -91,6 +95,28 @@ function Shell() {
     return () => window.removeEventListener("keydown", on);
   }, []);
   const page = pageByPath(path);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // The phone drawer: while it is open the page behind it holds still (the drawer scrolls on its own), Escape closes
+  // it and gives focus back to the menu button, and growing the window past the drawer width closes it.
+  useEffect(() => {
+    if (!menu) return;
+    const unlock = lockScroll(document, window);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      setMenu(false);
+      menuButton.current?.focus();
+    };
+    const wide = window.matchMedia(DRAWER_QUERY);
+    const onWide = () => { if (!wide.matches) setMenu(false); };
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      unlock();
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [menu]);
 
   useEffect(() => {
     setMenu(false);
@@ -114,7 +140,7 @@ function Shell() {
       <PaperRuntime />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="site-shell">
-        <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} />
+        <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} menuButton={menuButton} />
         {searchLoaded && <Suspense fallback={null}><CommandMenu open={search} setOpen={setSearch} /></Suspense>}
         {isHome ? (
           <main id="main" className="site-container">
