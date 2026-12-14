@@ -20,6 +20,7 @@ type TargetOptions = {
   solid?: boolean;   // a strong colour that is not a button (a checked box, the selected toggle...): its outline and wall are the button's, from its own colour
   light?: number;    // mix the colour toward white first: a sunken field's own colour is darker than the sheet around it, and the pencil on it must stay light
   bg?: boolean;      // the element cannot hold a ::before (input, textarea): the art is its own background, with no room for a lift or a pad
+  frame?: boolean;   // a form control's frame (an unticked box, a switch or slider track, a select): on a dark sheet it is drawn in a lighter pencil, as a field's is
 };
 
 // [selector, options]: which components are painted, and how. The first entry that matches wins, so a state (selected, checked,
@@ -48,12 +49,14 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
     ".gz-buffs__buff", ".gz-gamemenu__row", ".gz-radio-card", ".gz-cal__item", ".gz-character__attr", ".gz-purchase__item", ".gz-purchase__need", ".gz-purchase__total", ".gz-ranks__step",
     ".gz-ranks__row", ".gz-map__chip", ".gz-map__fab", ".gz-map__results", ".gz-map__panel-close", ".gz-map__zoom", ".gz-minimap__zoom", ".gz-craft__job", ".gz-dialogue__next",
     ".gz-dialogue__portrait", ".gz-orders__portrait", ".gz-orders__refresh", ".gz-quests__back", ".gz-calendar__nav", ".gz-inventory__sort", ".gz-clock__tag", ".gz-dt__facet",
-    ".gz-dt__select-bar", ".gz-character__portrait", ".gz-ach__detail", ".gz-chart__tooltip", ".gz-skill__node", ".gz-skill__face", ".gz-skill__points", ".gz-skill__zoom", ".gz-skill__name", ".gz-cal__day", ".gz-craft__recipe-icon", ".gz-craft__title-icon", ".gz-perks__icon", ".gz-currency__add", ".gz-shop__refresh", ".gz-ranks__avatar", ".gz-timer", ".gz-timer__dial", ".gz-iteminfo__icon", ".gz-portrait--framed", ".gz-minimap__view", ".gz-iteminfo__kbd", ".gz-toggle", ".gz-avatar", ".gz-switch__thumb", ".gz-radio", ".gz-checkbox"), TILE],
+    ".gz-dt__select-bar", ".gz-character__portrait", ".gz-ach__detail", ".gz-chart__tooltip", ".gz-skill__node", ".gz-skill__face", ".gz-skill__points", ".gz-skill__zoom", ".gz-skill__name", ".gz-cal__day", ".gz-craft__recipe-icon", ".gz-craft__title-icon", ".gz-perks__icon", ".gz-currency__add", ".gz-shop__refresh", ".gz-ranks__avatar", ".gz-timer", ".gz-timer__dial", ".gz-iteminfo__icon", ".gz-portrait--framed", ".gz-minimap__view", ".gz-iteminfo__kbd", ".gz-toggle", ".gz-avatar", ".gz-switch__thumb"), TILE],
+  [sel(".gz-radio", ".gz-checkbox"), { ...TILE, frame: true }],
   [".gz-slot, .gz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
   // ---- fields, trays and tracks: sunken, no wall
-  [sel(".gz-input", ".gz-textarea"), { ...FIELD, bg: true }],
-  [sel(".gz-select", ".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
-    ".gz-switch", ".gz-slider__track", ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
+  [sel(".gz-input", ".gz-textarea"), { ...FIELD, bg: true, frame: true }],
+  [sel(".gz-select", ".gz-switch", ".gz-slider__track"), { ...FIELD, frame: true }],
+  [sel(".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
+    ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
     ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar"), FIELD],
   [sel(".gz-skeleton", ".gz-ranks__skeleton"), SKEL],
   // ---- colour
@@ -200,7 +203,11 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
   if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
   const pencil = resolveVar(el, "--gz-outline", [140, 90, 104], cs);
-  const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  let line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  // on a dark sheet "darker" vanishes into the fill: a form control's frame is a lighter pencil, so it can still be seen (Lantern)
+  if (o.frame && !strong && relL(surface) < 0.2) line = mix(fill, resolveVar(el, "--gz-text-muted", [190, 180, 200], cs), 0.55);
+  // an invalid field is told by its frame: the pencil takes the danger colour (one frame, not a second line around it)
+  if (o.bg && el.getAttribute("aria-invalid") === "true") line = mix(line, resolveVar(el, "--gz-danger", [168, 52, 40], cs), 0.9);
   const wallVar = resolveVar(el, strong ? "--wall" : "--gz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large

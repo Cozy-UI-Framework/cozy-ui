@@ -117,7 +117,18 @@
     :is(.gz-input, .gz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; }
     /* the drawing has no state: focus, invalid and disabled are told by the outline around it */
     .gz-input:focus-visible, .gz-input[data-force="focus"], .gz-textarea:focus-visible { outline: 2.5px dashed var(--gz-ring); outline-offset: 3px; }
-    .gz-input[aria-invalid="true"], .gz-textarea[aria-invalid="true"] { outline: 2.5px solid var(--gz-danger); outline-offset: 1px; }
+    /* invalid: one frame. The painter draws the field's pencil line in the danger colour (src/paper/painter.ts), so no
+       outline is added around it (that read as a double border); undrawn, components.css already turns the border red.
+       Focus on an invalid field keeps the one dashed ring, in the danger colour, so the states never stack. */
+    :is(.gz-input, .gz-textarea)[aria-invalid="true"]:is(:focus-visible, [data-force="focus"]) { outline-color: var(--gz-danger); }
+    /* disabled: the drawing is the same as an enabled field's, so the field fades and loses its caret cursor */
+    :is(.gz-input, .gz-textarea):disabled { opacity: 0.6; cursor: not-allowed; }
+    /* a number field: Goozz Paper's figures are all one width, and its narrow 1 sits in the middle of a wide cell, so "12"
+       read as "1 2". The field's figures are set in Goozz Sans, whose figures are proportional (it holds only digits, a sign and a point). */
+    .gz-input[type="number"] { font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif; }
+    /* a switch that is on: the painter takes a gradient's stops' average, and plastic's track runs from a near-black green, so
+       on a dark palette the drawn track came out olive. Its one colour is the bright success green, as a ticked box's is. */
+    .gz-switch[data-state="checked"] { background: var(--gz-success-bright); }
     .gz-orders__note { border-radius: 7px; }
     :is(.gz-slot, .gz-reward__item, .gz-skill__node, .gz-skill__face, .gz-tcard__art) { border-radius: 14px; }
     .gz-badge { border-width: 2px; border-radius: 10px; }
