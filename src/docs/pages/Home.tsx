@@ -1,4 +1,4 @@
-// The docs home: hero, materials (switched live), uses (app, game, 3D, AR/VR), install, proof, FAQ.
+// The docs home: hero, materials (switched live), uses (app, game, 3D, AR/VR), Goozz Icons, install, proof, FAQ.
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { REGISTRY_NAMESPACE } from "../content";
@@ -8,6 +8,7 @@ import { CodeBlock } from "../site/CodeBlock";
 import { CommunityQuest } from "../site/CommunityQuest";
 import { faq } from "./home/faq";
 import { Hero } from "./home/Hero";
+import { IconsSection } from "./home/IconsSection";
 import { MaterialsSection } from "./home/MaterialsSection";
 import { UsesSection } from "./home/UseSections";
 
@@ -20,6 +21,7 @@ export function Home() {
         <Hero />
         <MaterialsSection />
         <UsesSection />
+        <IconsSection />
 
         <section className="home-install-band" id="install-with-ai" aria-labelledby="install-title">
           <h2 id="install-title" className="home-h2">Install it in one prompt.</h2>

@@ -1,5 +1,5 @@
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { RainGlyph } from "@/components/ui/glyphs";
+import { CloudRain } from "@goozz-ui/icons";
 
 export default function ToggleGroupDemo() {
   return (
@@ -15,7 +15,7 @@ export default function ToggleGroupDemo() {
         <ToggleGroupItem value="fish">Fish</ToggleGroupItem>
         <ToggleGroupItem value="friends">Friends</ToggleGroupItem>
       </ToggleGroup>
-      <Toggle aria-label="Rain forecast"><RainGlyph /> Rain forecast</Toggle>
+      <Toggle aria-label="Rain forecast"><CloudRain /> Rain forecast</Toggle>
     </div>
   );
 }

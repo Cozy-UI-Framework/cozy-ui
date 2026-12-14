@@ -65,6 +65,7 @@ export function buildAgentPrompt(selection: Partial<AgentSelection> = {}): strin
     "1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.",
     "2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.",
     "3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.",
+    "Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.",
     "Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.",
   ].join("\n");
 }
@@ -91,6 +92,7 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
    - A. npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button (Goozz UI is a shadcn GitHub Registry: no components.json registries config needed). Then install @goozz-ui/ui (it ships the font files: Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material). More components: npx shadcn@latest add goozz-ui/goozz-ui/<name>, for example game-shell and inventory (Game Kit), selection-core, knob, gauge, status-indicator and time-series-chart (simulation), spatial-button, spatial-gauge, spatial-label and spatial-panel (3D / VR / AR).
    - B. Install @goozz-ui/ui. For 3D / VR / AR also install the optional peers of @goozz-ui/ui/spatial: three, @react-three/fiber and @react-three/xr.
    - C. Nothing to install.
+   - Icons (A and B): the components that draw icons depend on @goozz-ui/icons, which the registry and @goozz-ui/ui install. For the app's own icons use it too: it has lucide-react's names and props (size, color, strokeWidth, absoluteStrokeWidth), so swap import { X } from "lucide-react" to "@goozz-ui/icons" for the icons it has (see https://www.goozz.io/docs/icons.md) and keep lucide-react for the rest. A soft tint is on by default; tint={false} gives a plain line.
 
 4. Add the styles once.
    - A. In the global CSS file that imports Tailwind (for example app/globals.css or src/index.css):

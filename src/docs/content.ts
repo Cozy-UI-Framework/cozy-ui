@@ -119,7 +119,7 @@ export const components: ComponentDoc[] = [
       { id: "button-demo" },
       { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled turns flat and dashed, so it reads without colour." },
       { id: "button-sizes", title: "Sizes" },
-      { id: "button-icon", title: "With a glyph" },
+      { id: "button-icon", title: "With an icon", description: "Any icon from `@goozz-ui/icons` sits beside the label at 1.15em and takes the text colour. Browse all of them in the [icons gallery](/docs/icons)." },
       { id: "button-loading", title: "Loading", description: "`loading` shows a spinner, sets aria-busy and blocks clicks." },
     ],
     usage: `import { Button } from "@/components/ui/button"\n\n<Button variant="reward">Claim reward</Button>`,
@@ -264,7 +264,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "toast", title: "Toast", file: "sonner", extraFiles: ["glyphs"], dependencies: ["sonner"],
     description: "Sonner, unstyled, wearing the kit's skin. Pops in; warnings use a rain cloud, never red.",
-    examples: [{ id: "toast-demo" }, { id: "toast-static", title: "Static", description: "The same skin as plain markup." }],
+    examples: [{ id: "toast-demo" }, { id: "toast-static", title: "Static", description: "The same skin as plain markup, with icons from the [icons gallery](/docs/icons)." }],
     usage: `import { Toaster } from "@/components/ui/sonner"\nimport { toast } from "sonner"\n\n// once, near the root\n<Toaster />\n\ntoast.success("Rice harvested", { description: "+120 coins" })`,
   },
   {
@@ -391,7 +391,7 @@ const columns: ColumnDef<Plot>[] = [
   {
     slug: "alert", title: "Alert", file: "alert", dependencies: ["class-variance-authority"],
     description: "An inline notice board with a glyph, a title and a line of detail.",
-    examples: [{ id: "alert-demo" }],
+    examples: [{ id: "alert-demo", description: "The icons come from `@goozz-ui/icons`; the alert colours them by variant. See the [icons gallery](/docs/icons)." }],
     usage: `import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"`,
     props: [{ name: "variant", type: '"default" | "success" | "info" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
   },

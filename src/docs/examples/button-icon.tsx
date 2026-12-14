@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { CheckGlyph, SearchGlyph } from "@/components/ui/glyphs";
+import { Check, Search } from "@goozz-ui/icons";
 
 export default function ButtonWithIcon() {
   return (
     <div className="flex flex-wrap justify-center gap-3">
-      <Button variant="success"><CheckGlyph /> Ready</Button>
-      <Button variant="outline"><SearchGlyph /> Find a friend</Button>
+      <Button variant="success"><Check /> Ready</Button>
+      <Button variant="outline"><Search /> Find a friend</Button>
     </div>
   );
 }

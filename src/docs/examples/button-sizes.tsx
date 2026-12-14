@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { PlusGlyph, ChevronGlyph } from "@/components/ui/glyphs";
+import { ChevronRight, Plus } from "@goozz-ui/icons";
 
 export default function ButtonSizes() {
   return (
@@ -7,8 +7,8 @@ export default function ButtonSizes() {
       <Button size="sm">Small</Button>
       <Button>Default</Button>
       <Button size="lg">Large</Button>
-      <Button size="icon" variant="outline" aria-label="Add"><PlusGlyph /></Button>
-      <Button size="icon-sm" variant="secondary" aria-label="Next"><ChevronGlyph /></Button>
+      <Button size="icon" variant="outline" aria-label="Add"><Plus /></Button>
+      <Button size="icon-sm" variant="secondary" aria-label="Next"><ChevronRight /></Button>
     </div>
   );
 }
