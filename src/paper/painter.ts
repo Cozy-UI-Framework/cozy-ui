@@ -200,7 +200,11 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
   if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
   const pencil = resolveVar(el, "--gz-outline", [140, 90, 104], cs);
-  const line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  let line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  // on a dark sheet "darker" vanishes into the fill: a field's frame is a lighter pencil, so it can still be seen (Lantern)
+  if (o.bg && relL(surface) < 0.2) line = mix(fill, resolveVar(el, "--gz-text-muted", [190, 180, 200], cs), 0.55);
+  // an invalid field is told by its frame: the pencil takes the danger colour (one frame, not a second line around it)
+  if (o.bg && el.getAttribute("aria-invalid") === "true") line = mix(line, resolveVar(el, "--gz-danger", [168, 52, 40], cs), 0.9);
   const wallVar = resolveVar(el, strong ? "--wall" : "--gz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large

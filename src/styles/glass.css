@@ -48,6 +48,15 @@
         filter var(--gz-motion-fast) ease-out;
     }
     .gz-button::before { display: none; }
+    /* disabled: the same capsule (the face of the rule above, the variant tints below), dimmed by components.css, with glass's own rim instead of a plastic wall */
+    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"]):not([data-pending="true"]):not(.gz-button--ghost) {
+      border-width: 0;
+      border-radius: var(--gz-radius-full);
+      background: var(--gz-glass-sheen), var(--face-glass, var(--gz-glass-fill));
+      -webkit-backdrop-filter: var(--gz-glass-control-filter);
+      backdrop-filter: var(--gz-glass-control-filter);
+      box-shadow: var(--gz-glass-rim);
+    }
     /* prominent actions are tinted glass; light text gets a deeper tint so it stays AA */
     .gz-button--primary, .gz-button--success, .gz-button--destructive {
       --face-glass: color-mix(in srgb, color-mix(in srgb, var(--face) var(--gz-glass-deepen), var(--gz-text)) var(--gz-glass-tint), transparent);
