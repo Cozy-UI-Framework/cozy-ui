@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <!-- Dev-only render harness for launch, store and README screenshots (see .claude/skills/launch-shots). Not part of the docs build: vite build only takes index.html. -->
+    <script>document.documentElement.setAttribute("data-xr-devui",new URLSearchParams(location.search).get("devui")==="on"?"on":"off");try{var q=new URLSearchParams(location.search),p=q.get("palette"),m=q.get("material"),f=q.get("font");if(p&&p!=="auto")document.documentElement.setAttribute("data-palette",p);if(m&&m!=="plastic")document.documentElement.setAttribute("data-material",m);if(f&&f!=="auto")document.documentElement.setAttribute("data-font",f)}catch(e){}</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/shots/main.tsx"></script>
+  </body>
+</html>

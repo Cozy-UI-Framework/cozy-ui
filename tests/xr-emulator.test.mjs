@@ -87,9 +87,9 @@ test("the stage emulation is docs-only, lazy, and wired into the stage and the P
     assert.ok(/\.prepare\(/.test(src), `${file} must install the emulator right before a session is requested`);
     assert.doesNotMatch(src, /goozz-ui-xr-emulator|from\s+["']iwer/, `${file} must not import the emulator`);
   }
-  // Nothing outside the docs reaches the emulation module.
+  // Nothing outside the docs reaches the emulation module (the dev-only screenshot harness src/shots poses the headset).
   const users = [...sources("src")].filter((f) => /xr-emulation["']/.test(read(f)));
-  assert.deepEqual(users.filter((f) => !f.startsWith("src/docs/") && f !== "src/main.tsx"), []);
+  assert.deepEqual(users.filter((f) => !f.startsWith("src/docs/") && !f.startsWith("src/shots/") && f !== "src/main.tsx"), []);
 });
 
 test("the runner keeps its assertions and never moves the headset", () => {
