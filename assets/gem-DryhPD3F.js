@@ -1,1 +1,0 @@
-import{Un as e}from"./index-GaLV72-p.js";var t=e(`gem`,[`M7 4.5h10l3.5 4.5L12 20 3.5 9Z`,`M3.5 9h17`,`M9.5 4.5L8 9l4 11 4-11-1.5-4.5`],[[`soft`,`#BFE3EE`,`M7 4.5h10l3.5 4.5L12 20 3.5 9Z`]]);export{t};

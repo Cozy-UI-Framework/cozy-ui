@@ -1,1 +1,0 @@
-import{Un as e}from"./index-GaLV72-p.js";var t=e(`arrow-big-up`,[`M12 4l7.2 7.6a.6.6 0 0 1-.4 1H15v6.9a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-6.9H5.2a.6.6 0 0 1-.4-1Z`],[[`secondary`,`#F4D98B`,`M12 4l7.2 7.6a.6.6 0 0 1-.4 1H15v6.9a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-6.9H5.2a.6.6 0 0 1-.4-1Z`]]);export{t};
