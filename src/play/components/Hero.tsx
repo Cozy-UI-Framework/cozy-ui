@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tags } from "./Tags";
@@ -20,6 +20,7 @@ const ROTATE_MS = 7000;
  */
 export function Hero({ slides }: { slides: PlayItem[] }) {
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState<"next" | "prev">("next");
   const [reduced, setReduced] = useState(true);   // assume reduced until measured: nothing moves before we know
   const [paused, setPaused] = useState(false);
   const [inside, setInside] = useState(false);
@@ -27,7 +28,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
   const id = useId();
   const root = useRef<HTMLElement>(null);
   const n = slides.length;
-  const go = (i: number) => setIndex(((i % n) + n) % n);
+  const go = (i: number, d?: "next" | "prev") => { setDir(d ?? (i < index ? "prev" : "next")); setIndex(((i % n) + n) % n); };
 
   useEffect(() => {
     const q = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,7 +40,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
   const rotating = !reduced && !paused && !inside && !playing;
   useEffect(() => {
     if (!rotating) return;
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % n), ROTATE_MS);
+    const t = window.setInterval(() => { setDir("next"); setIndex((i) => (i + 1) % n); }, ROTATE_MS);
     return () => window.clearInterval(t);
   }, [rotating, n]);
 
@@ -47,6 +48,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
   return (
     <section
       ref={root} className="pl-hero" aria-roledescription="carousel" aria-label="Featured"
+      data-dir={dir} data-rotating={rotating || undefined} style={{ "--pl-rotate-ms": `${ROTATE_MS}ms` } as CSSProperties}
       onMouseEnter={() => setInside(true)} onMouseLeave={() => setInside(false)}
       onFocus={() => setInside(true)} onBlur={(e) => { if (!root.current?.contains(e.relatedTarget as Node | null)) setInside(false); }}
     >
@@ -78,7 +80,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
         })}
       </div>
       <div className="pl-hero__controls">
-        <Button variant="secondary" size="icon" onClick={() => go(index - 1)} aria-label={`Previous: ${prev.title}`}><ChevronLeft size={20} tint={false} aria-hidden /></Button>
+        <Button variant="secondary" size="icon" onClick={() => go(index - 1, "prev")} aria-label={`Previous: ${prev.title}`}><ChevronLeft size={20} tint={false} aria-hidden /></Button>
         <ol className="pl-hero__dots" aria-label="Choose a featured item">
           {slides.map((item, i) => (
             <li key={item.id}>
@@ -93,7 +95,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
             {paused ? <Play size={18} tint={false} aria-hidden /> : <Pause size={18} tint={false} aria-hidden />}
           </Button>
         )}
-        <Button variant="secondary" size="icon" onClick={() => go(index + 1)} aria-label={`Next: ${next.title}`}><ChevronRight size={20} tint={false} aria-hidden /></Button>
+        <Button variant="secondary" size="icon" onClick={() => go(index + 1, "next")} aria-label={`Next: ${next.title}`}><ChevronRight size={20} tint={false} aria-hidden /></Button>
       </div>
     </section>
   );
