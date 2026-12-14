@@ -330,6 +330,64 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
   await context.close();
 }
 
+// Made with Goozz: landmarks and heading order in the prerendered HTML, axe on the whole main area in both palettes, the
+// keyboard path to flip and collect a card, the video's click-to-load (no YouTube request before the press), the reward chest
+// (focus moves in, Escape closes) and reduced motion with every card collected.
+{
+  for (const palette of ["village", "lantern"]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const requests = [];
+    page.on("request", (r) => requests.push(r.url()));
+    const key = `made-with-goozz (${palette})`;
+    await page.goto(`${base}/made-with-goozz/?material=plastic&palette=${palette}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(400);
+    const headings = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => +h.tagName[1]));
+    for (let i = 0; i < headings.length; i++) {
+      if (i === 0 && headings[i] !== 1) fail(key, "the page does not start with an h1");
+      if (i > 0 && headings[i] - headings[i - 1] > 1) fail(key, `heading level jumps from h${headings[i - 1]} to h${headings[i]}`);
+    }
+    if (headings.filter((h) => h === 1).length !== 1) fail(key, "not exactly one h1");
+    const violations = await axe(page, "main");
+    report.pages[key] = { axeStage: violations, headings: headings.length };
+    for (const v of violations) fail(key, `axe ${v.id} (${v.impact}, ${v.count}): ${v.nodes.join(" | ")}`);
+    if (requests.some((u) => /youtube/i.test(u))) fail(key, "YouTube was requested before the poster was pressed");
+    if (palette === "village") {
+      const k = (report.keyboard.made = {});
+      // Keyboard: a card is focusable, has a name and Enter collects it.
+      const card = page.getByRole("button", { name: /^Flip card/ }).first();
+      await card.focus();
+      k.cardName = await card.textContent();
+      k.ringVisible = await card.evaluate((el) => { const cs = getComputedStyle(el); return cs.outlineStyle !== "none" && cs.outlineWidth !== "0px"; });
+      if (!k.ringVisible) fail(key, "no focus ring on the flip button");
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(300);
+      k.collectedByKeyboard = /1 of \d+ collected/.test((await page.locator(".made-hero__row strong").textContent()) ?? "");
+      if (!k.collectedByKeyboard) fail(key, "Enter on a card did not collect it");
+      k.persisted = await page.evaluate(() => !!localStorage.getItem("gz-made-with-goozz"));
+      if (!k.persisted) fail(key, "progress was not saved");
+      // Video: press the poster, the iframe is the nocookie host.
+      await page.getByRole("button", { name: /Load video/ }).click();
+      await page.waitForSelector("iframe[src*='youtube-nocookie.com']");
+      k.videoHost = await page.locator("iframe").first().getAttribute("src");
+      // Collect everything; the chest opens, focus is inside it, Escape closes it.
+      const total = await page.locator(".made-flip").count();
+      for (let i = 0; i < total; i++) { const c = page.locator(".made-flip").nth(i); if ((await c.getAttribute("aria-pressed")) === "false") { await c.focus(); await page.keyboard.press("Enter"); } }
+      await page.waitForSelector("[role='dialog']", { timeout: 4000 }).catch(() => {});
+      k.chestOpened = await page.evaluate(() => !!document.querySelector("[role='dialog']"));
+      k.chestFocusInside = await page.evaluate(() => !!document.activeElement?.closest("[role='dialog']"));
+      if (!k.chestOpened || !k.chestFocusInside) fail(key, "the reward chest did not open with focus inside");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(400);
+      k.chestClosedByEscape = await page.evaluate(() => !document.querySelector("[role='dialog']"));
+      if (!k.chestClosedByEscape) fail(key, "Escape did not close the chest");
+      k.infiniteUnderReduce = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).length);
+      if (k.infiniteUnderReduce) fail(key, `${k.infiniteUnderReduce} endless animations run under reduce`);
+    }
+    await context.close();
+  }
+}
+
 await browser.close();
 const summary = { failures: report.failures.length, axe: Object.fromEntries(Object.entries(report.pages).map(([k, v]) => [k, v.axeStage.map((x) => `${x.id} (${x.impact}, ${x.count})`)]).filter(([, v]) => v.length)) };
 if (outFile) writeFileSync(outFile, JSON.stringify(report, null, 2));

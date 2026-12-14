@@ -82,6 +82,11 @@
       "group": "Fonts"
     },
     {
+      "path": "/made-with-goozz",
+      "title": "Made with Goozz",
+      "group": "Made with Goozz"
+    },
+    {
       "path": "/playground",
       "title": "Playground",
       "group": "Playground"

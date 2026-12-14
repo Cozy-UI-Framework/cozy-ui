@@ -21,7 +21,7 @@ test("every icon the navigation draws is a Goozz Icon the package exports", () =
 
 test("the top navigation keeps every destination of the old bar and puts Fonts in it", () => {
   const paths = siteNavPaths();
-  for (const p of ["/docs", "/docs/components/button", "/docs/game-ui", "/docs/spatial", "/playground", "/docs/palettes", "/docs/fonts"]) assert.ok(paths.includes(p), p);
+  for (const p of ["/docs", "/docs/components/button", "/docs/game-ui", "/docs/spatial", "/made-with-goozz", "/made-with-goozz#how-to", "/playground", "/docs/palettes", "/docs/fonts"]) assert.ok(paths.includes(p), p);
   for (const f of FONT_FAMILIES) assert.ok(paths.includes(`/docs/fonts/${f.slug}`), `font family ${f.slug}`);
   assert.ok(paths.includes("/docs/fonts/goozz-paper"));
   const fonts = SITE_NAV.find((e) => e.id === "fonts");
@@ -33,14 +33,30 @@ test("the top navigation keeps every destination of the old bar and puts Fonts i
   for (const e of SITE_NAV) assert.ok(e.icon && e.label, e.id);
 });
 
+test("Made with Goozz replaces the Playground item and keeps the Playground, the old routes and the sidebar group", () => {
+  const made = SITE_NAV.find((e) => e.id === "made");
+  assert.ok(made && isNavMenu(made) && made.label === "Made with Goozz" && made.icon === "Trophy");
+  assert.deepEqual(made.items.map((i) => i.to), ["/made-with-goozz", "/made-with-goozz#how-to", "/playground"]);
+  assert.ok(!SITE_NAV.some((e) => e.label === "Playground"), "no top-level Playground any more");
+  const content = read("src/docs/content.ts");
+  assert.match(content, /slug: "made-with-goozz", path: "\/made-with-goozz"/);
+  assert.match(content, /slug: "playground", path: "\/playground"/, "the Playground page stays");
+  const app = read("src/docs/App.tsx");
+  assert.match(app, /case "\/playground": return <Playground \/>/);
+  assert.match(app, /case "\/made-with-goozz": return <MadeWithGoozz \/>/);
+  assert.equal(SIDEBAR_ICONS["Made with Goozz"], "Trophy");
+  assert.match(read("src/docs/site/Sidebar.tsx"), /area === "made" \|\| area === "playground"\) keep\.add\("Made with Goozz"\)/);
+  assert.match(read("src/docs/site/CommandMenu.tsx"), /"Made with Goozz", "Playground"/, "both are in search");
+});
+
 test("a path lights up the group it belongs to", () => {
   const cases = [
     ["/", "home", undefined], ["/docs", "docs", "docs"], ["/docs/installation", "docs", "docs"], ["/docs/mcp", "docs", "docs"],
     ["/docs/components/button", "components", "components"], ["/docs/components/inventory", "game", "components"],
     ["/docs/game-ui", "game", "components"], ["/docs/unity", "game", "components"], ["/docs/spatial", "spatial", "components"],
     ["/docs/components/spatial-button", "spatial", "components"], ["/docs/palettes", "theming", "theming"], ["/docs/sound", "theming", "theming"],
-    ["/docs/fonts", "fonts", "fonts"], ["/docs/fonts/goozz-paper", "fonts", "fonts"], ["/playground", "playground", "playground"],
-    ["/demos/tiny-farm", "playground", "playground"], ["/blocks/village-hud", "playground", "playground"],
+    ["/docs/fonts", "fonts", "fonts"], ["/docs/fonts/goozz-paper", "fonts", "fonts"], ["/made-with-goozz", "made", "made"], ["/playground", "playground", "made"],
+    ["/demos/tiny-farm", "playground", "made"], ["/blocks/village-hud", "playground", "made"],
   ];
   for (const [path, area, id] of cases) {
     assert.equal(siteArea(path, GAME), area, path);

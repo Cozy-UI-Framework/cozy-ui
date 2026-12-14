@@ -154,7 +154,7 @@ for (const p of pages) {
   const game = p.group === "Blocks" || (p.group === "Components" && GAME_COMPONENTS.includes(p.slug));
   const spatial = p.group === "Components" && SPATIAL_COMPONENTS.includes(p.slug);
   const crumbs = [
-    { name: p.group === "Demos" ? "Playground" : "Docs", path: p.group === "Demos" ? "/playground" : "/docs" },
+    ...(p.group === "Made with Goozz" ? [] : [{ name: p.group === "Demos" ? "Playground" : "Docs", path: p.group === "Demos" ? "/playground" : "/docs" }]),
     ...(game ? [{ name: "Game kit", path: "/docs/game-ui" }] : []),
     ...(spatial ? [{ name: "Spatial (3D / VR / AR)", path: "/docs/spatial" }] : []),
   ];
@@ -208,6 +208,7 @@ writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${S
 // ---- llms.txt (https://llmstxt.org) and the full text version
 const gs = pages.filter((p) => p.group === "Getting started");
 const fontPages = pages.filter((p) => p.group === "Fonts");
+const madePages = pages.filter((p) => p.group === "Made with Goozz");
 const comps = pages.filter((p) => p.group === "Components");
 
 
@@ -325,7 +326,7 @@ for (const p of pages) {
 
 // The guide pages (palettes, materials, motion, tokens, …) go into llms-full.txt too, one heading level down.
 const demote = (md) => { let fenced = false; return md.split("\n").map((l) => { if (/^(```|~~~~)/.test(l)) fenced = !fenced; return !fenced && /^#{1,5} /.test(l) ? `#${l}` : l; }).join("\n"); };
-full.splice(2, 0, `## Guides\n\n${[...gs, ...fontPages].filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
+full.splice(2, 0, `## Guides\n\n${[...gs, ...fontPages, ...madePages].filter((p) => p.path !== "/docs/installation").map((p) => demote(guideMd.get(p.path))).join("\n")}`);
 writeFileSync(join(dist, "llms-full.txt"), full.join("\n"));
 
 const others = pages.filter((p) => p.group === "Playground" || p.group === "Demos" || p.group === "Blocks");
@@ -363,7 +364,7 @@ ${agentProcedure}
 
 ## Docs
 
-${[...gs, ...fontPages].map(item).join("\n")}
+${[...gs, ...fontPages, ...madePages].map(item).join("\n")}
 
 ## Components
 

@@ -15,7 +15,7 @@ function visibleGroups(path: string, nav: NavGroup[]): NavGroup[] {
   else if (area === "spatial") keep.add("Spatial (3D / VR / AR)");
   else if (area === "game") keep.add("Game kit");
   else if (area === "components") keep.add("Core components");
-  else if (area === "playground") keep.add("Playground");
+  else if (area === "made" || area === "playground") keep.add("Made with Goozz");
   else { keep.add("Fonts"); keep.add("Theming"); }
   return nav.filter((g) => keep.has(g.title));
 }
