@@ -104,6 +104,7 @@ export const FONT_FAMILIES: FontFamily[] = [
     summary: "An original rounded UI sans drawn by Goozz. It is the font Goozz UI is set in under the Paper material.",
     description: "Goozz Paper, the rounded UI sans of the Goozz UI Paper material: 9 weights from Thin to Black, each with a true italic, Basic Latin, Latin-1, Latin Extended-A and full Vietnamese, under the SIL Open Font License 1.1. Free to download as TTF and WOFF2.",
     designer: "Goozz (Solo Engineer)",
+    credit: "Drawn by Goozz; the ampersand (&) is made from Goozz Sans, from Inter (The Inter Project Authors), SIL OFL 1.1",
     license: { name: "SIL Open Font License", version: "1.1", reservedName: "Goozz Paper", file: "OFL.txt" },
     italic: true,
     weights: weights("GoozzPaper", NINE),

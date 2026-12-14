@@ -20,7 +20,8 @@ the full font is in the docs site's downloads.
 
 Goozz Paper is the font Goozz UI uses in the Paper material. It is first-party (Copyright 2026 Goozz (Solo Engineer),
 Reserved Font Name "Goozz Paper") and licensed under the SIL Open Font License 1.1, separately from
-the MIT code. It ships a true italic for every weight (version 0.400). The full license text ships next to the fonts: `src/fonts/OFL.txt`,
+the MIT code. It ships a true italic for every weight (version 0.500). Its ampersand (&) is derived from Goozz Sans, so
+Goozz Paper also carries "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)". The full license text ships next to the fonts: `src/fonts/OFL.txt`,
 `scripts/fonts/OFL.txt`, and `fonts/OFL.txt` in the `@goozz-ui/ui` npm package.
 
 ## Lucide (test only, not shipped)
