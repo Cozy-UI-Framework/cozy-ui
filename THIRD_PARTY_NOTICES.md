@@ -21,3 +21,12 @@ Goozz Paper is the font Goozz UI uses in the Paper material. It is first-party (
 Reserved Font Name "Goozz Paper") and licensed under the SIL Open Font License 1.1, separately from
 the MIT code. The full license text ships next to the fonts: `src/fonts/OFL.txt`,
 `scripts/fonts/OFL.txt`, and `fonts/OFL.txt` in the `@goozz-ui/ui` npm package.
+
+## Lucide (test only, not shipped)
+
+`lucide` is a devDependency of the repository, used only by the anti-copy test of Goozz Icons
+(`packages/goozz-ui-icons/test/anti-copy.test.mjs`), which reads Lucide's icons from `node_modules` at test time to
+check that no Goozz icon copies one. No Lucide path data is stored in this repository or shipped in any Goozz package.
+Lucide is licensed under the ISC License, Copyright (c) Lucide Icons and Contributors; the icons it derives from
+Feather are under the MIT License, Copyright (c) 2013-present Cole Bemis. Both notices are in
+`node_modules/lucide/LICENSE`.

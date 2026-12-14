@@ -227,6 +227,9 @@ importers:
       iwer:
         specifier: 2.9.2
         version: 2.9.2
+      lucide:
+        specifier: 1.91.0
+        version: 1.91.0
       posthog-js:
         specifier: ^1.457.11
         version: 1.457.11(@types/react@19.3.3)(react@19.3.1)
@@ -2185,6 +2188,9 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lucide@1.91.0:
+    resolution: {integrity: sha512-vcZX8qHr3ppmi33Nq7ut+YGtsaFhq2fjMldrOkgpfyt5UAU8v/oqcnCWe4z92y9epDa66DiIHwtt/bJ6OfBNxQ==}
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
@@ -4681,6 +4687,8 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide@1.91.0: {}
 
   magic-string@1.4.5:
     dependencies:
