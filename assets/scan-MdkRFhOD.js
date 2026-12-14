@@ -1,0 +1,1 @@
+import{kn as e}from"./index-KydHt_9I.js";var t=e(`scan`,[`M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9`,`M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9`,`M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15`,`M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15`]);export{t};

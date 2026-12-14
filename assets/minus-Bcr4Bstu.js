@@ -1,0 +1,1 @@
+import{kn as e}from"./index-KydHt_9I.js";var t=e(`minus`,[`M5 12h14`]);export{t};

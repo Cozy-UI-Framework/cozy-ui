@@ -1,0 +1,1 @@
+import{Fn as e,On as t,Sn as n,d as r}from"./index-KydHt_9I.js";var i=e();function a(){return(0,i.jsxs)(`div`,{className:`flex flex-wrap justify-center gap-3`,children:[(0,i.jsxs)(r,{variant:`success`,children:[(0,i.jsx)(t,{}),` Ready`]}),(0,i.jsxs)(r,{variant:`outline`,children:[(0,i.jsx)(n,{}),` Find a friend`]})]})}export{a as default};
