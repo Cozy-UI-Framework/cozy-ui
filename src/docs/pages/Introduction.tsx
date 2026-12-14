@@ -1,6 +1,7 @@
 import * as Icons from "@goozz-ui/icons";
 import { components } from "../content";
 import { ICON_COUNT } from "./home/icon-count";
+import { TintSentence } from "../site/TintSentence";
 import { Link } from "../site/router";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -52,7 +53,7 @@ export function Introduction() {
         </Card>
         <Card>
           <CardTitle>Goozz Icons</CardTitle>
-          <CardDescription>{ICON_COUNT} cozy line icons in <code className="doc-inline">@goozz-ui/icons</code>, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. <Link to="/docs/icons">Browse the gallery</Link>.</CardDescription>
+          <CardDescription>{ICON_COUNT} cozy line icons in <code className="doc-inline">@goozz-ui/icons</code>, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. <TintSentence /> <Link to="/docs/icons">Browse the gallery</Link>.</CardDescription>
           <div className="flex flex-wrap items-center gap-3">
             <Icons.House size={28} /><Icons.Heart size={28} /><Icons.Coin size={28} /><Icons.Sprout size={28} /><Icons.Bell size={28} /><Icons.MapPin size={28} />
           </div>

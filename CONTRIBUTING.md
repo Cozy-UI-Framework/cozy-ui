@@ -48,6 +48,7 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 | `src/docs/` | The documentation site. |
 | `registry.json` → `public/r/*.json` | shadcn registry, built by `shadcn build`. |
 | `scripts/` | Tokens, contrast check, prerender (SEO), logo and social card, `xr-check.mjs` (`pnpm xr`). |
+| `scripts/agent-files.mjs` | robots.txt, sitemap.xml, the facts block of llms.txt and the audit of everything an AI agent reads (run by `pnpm build`; tests in `tests/agent-files.test.mjs`). |
 | `packages/goozz-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
 
 **Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@goozz-ui/ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
@@ -68,6 +69,17 @@ pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs
 Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-icons` or `packages/goozz-ui-mcp`, with its `server.json`, if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm (`@goozz-ui/icons` first, as `@goozz-ui/ui` depends on it) and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 
 The docs deploy by hand, never on push. The workflow `.github/workflows/pages.yml` runs only on `workflow_dispatch`: after your PR is merged, trigger it with `gh api -X POST repos/goozz-ui/goozz-ui/actions/workflows/pages.yml/dispatches -f ref=main` (or `npm run deploy`, which does the same and waits for the run). It publishes `dist/` to the `gh-pages` branch, served at https://goozz-ui.github.io/goozz-ui/ and proxied at https://www.goozz.io/ by a Vercel rewrite in the `solo-framework` project. `npm run deploy:check` diffs the live setup against `deploy/production.json`.
+
+## What agents read (llms.txt, Markdown twins, sitemap, robots)
+
+`scripts/prerender.mjs` writes `llms.txt`, `llms-full.txt`, a Markdown twin of every indexed page (`<path>.md`, `/index.md`, `/play/<id>.md`),
+`sitemap.xml`, `robots.txt` and `/play/catalog.json` + `catalog.md` from the same data the pages render from. Nothing in them is typed
+twice: counts are `components.length`, the icon data and the store inventory, versions are read from each `package.json`, and the facts block
+of `llms.txt` comes from `factsMarkdown` in `scripts/agent-files.mjs`. At the end of every build the same file's `auditAgentFiles` checks
+what was written (every page in the sitemap and in `llms.txt`, every link resolving, counts and versions, twins that keep their code, the
+icon tint sentence, the catalog against the store, no blocked crawler, no rating in JSON-LD) and fails the build on drift. A page that must
+stay out of the sitemap goes in `SITEMAP_EXCLUDED` with its reason, and is `noindex`. A hand-written document that states a count (the
+icon count in the README, the skill and the icons README) carries an `<!-- icons:count:start -->` marker that `pnpm spatial:collect` writes.
 
 ## Adding a component
 

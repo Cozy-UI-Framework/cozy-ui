@@ -5,6 +5,8 @@
 // in parallel never conflict.
 //   node --import ./tests/resolve-ts.mjs scripts/spatial-collect.mjs           rewrite the four files
 //   node --import ./tests/resolve-ts.mjs scripts/spatial-collect.mjs --check   exit 1 if a file would change
+// It also writes the icon count (<!-- icons:count:start -->N<!-- icons:count:end -->) into the README, the skill and the icons README,
+// from the icon data, so those documents never type it.
 // The docs sidebar, the Spatial overview page and each page's foundation file list are derived when the docs
 // load (src/docs/entries/spatial/index.ts), so they need nothing here. The built registry in public/r is not
 // written here either: pnpm spatial:collect runs the shadcn build after this script, and the tests compare it.
@@ -159,6 +161,12 @@ const firstNames = (of) => {
   return docs.length > SHOWN ? `${shown.join(", ")} and ${docs.length - SHOWN} more` : shown.join(", ");
 };
 
+// Goozz Icons: the count of icons the README, the skill and the icons README say, from the package's own data.
+const ICON_MARKERS = ["<!-- icons:count:start -->", "<!-- icons:count:end -->"];
+const { ICON_DATA } = await import(pathToFileURL(at("packages/goozz-ui-icons/src/data/index.ts")).href);
+const iconCount = Object.keys(ICON_DATA).length;
+const nextIconDocs = ["skills/goozz-ui/SKILL.md", "packages/goozz-ui-icons/README.md"].map((path) => [path, between(read(path), path, ICON_MARKERS, String(iconCount))]);
+
 const readmePath = "README.md";
 let nextReadme = between(
   read(readmePath),
@@ -178,6 +186,7 @@ nextReadme = between(
     .join(" · "),
 );
 nextReadme = between(nextReadme, readmePath, html("count"), String(pages));
+nextReadme = between(nextReadme, readmePath, ICON_MARKERS, String(iconCount));
 
 const packageReadmePath = "packages/goozz-ui/README.md";
 let nextPackageReadme = between(read(packageReadmePath), packageReadmePath, html("count"), String(pages));
@@ -191,7 +200,7 @@ if (problems.length) {
 }
 const check = process.argv.includes("--check");
 let changed = 0;
-for (const [path, next] of [[indexPath, nextIndex], [registryPath, nextRegistry], [readmePath, nextReadme], [packageReadmePath, nextPackageReadme]]) {
+for (const [path, next] of [[indexPath, nextIndex], [registryPath, nextRegistry], [readmePath, nextReadme], [packageReadmePath, nextPackageReadme], ...nextIconDocs]) {
   if (read(path) === next) continue;
   changed++;
   if (check) console.log(`spatial-collect: ${path} is out of date (run: pnpm spatial:collect)`);

@@ -50,7 +50,7 @@ const find = (n, pred) => {
 const skip = (n) => n.text === undefined && ((SKIP_TAGS.has(n.tag) && !has(n, "gz-card")) || n.attrs["aria-hidden"] === "true" || "data-palette" in n.attrs || SKIP_CLASSES.some((c) => has(n, c)));
 const isBlock = (n) => n.text === undefined && (BLOCK.has(n.tag) || has(n, "doc-code") || has(n, "gz-card"));
 
-function lang(title, code) {
+export function lang(title, code) {
   const ext = title.match(/\.(\w+)$/)?.[1];
   if (ext) return { tsx: "tsx", ts: "ts", jsx: "jsx", js: "js", css: "css", json: "json", html: "html", uss: "css", md: "md" }[ext] ?? "";
   if (/^css$/i.test(title) || /^\s*[.:#@[][^\n{]*\{/.test(code)) return "css";
@@ -62,11 +62,11 @@ function lang(title, code) {
 }
 
 /** Converts one subtree to Markdown. `link(href)` turns a site href into an absolute URL. */
-export function toMarkdown(node, link = (h) => h) {
+export function toMarkdown(node, link = (h) => h, opts = {}) {
   const inline = (n) => {
     if (n.text !== undefined) return n.text.replace(/\s+/g, " ");
     if (skip(n)) return "";
-    const inner = () => n.children.map(inline).join("");
+    const inner = () => joined(n.children);
     switch (n.tag) {
       case "br": return "\n";
       case "code": return "`" + textOf(n) + "`";
@@ -77,14 +77,24 @@ export function toMarkdown(node, link = (h) => h) {
       default: return isBlock(n) ? blocks(n.children).join(" ") : inner();
     }
   };
-  const para = (nodes) => nodes.map(inline).join("").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+  // Elements that touch with no space between them in the HTML (flex rows of `code` chips, a bold name next to its badge or
+  // blurb) would run together in Markdown: separate them, with ", " between chips and ": " after a bold name.
+  const glue = (prev, cur) => {
+    if (prev.text !== undefined || cur.text !== undefined) return "";
+    if (prev.tag === "code" && cur.tag === "code") return ", ";
+    if (has(cur, "gz-badge") || has(prev, "gz-badge")) return " ";
+    if ((prev.tag === "strong" || prev.tag === "b") && (cur.tag === "span" || cur.tag === "p")) return ": ";
+    return "";
+  };
+  function joined(nodes) { return nodes.map((n, i) => { const out = inline(n); return out && i > 0 ? `${glue(nodes[i - 1], n)}${out}` : out; }).join(""); }
+  const para = (nodes) => joined(nodes).replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
 
   function block(n) {
     if (skip(n)) return [];
     if (has(n, "doc-code")) {
       const title = textOf(find(n, (x) => has(x, "doc-code__title"))?.children.find((c) => c.tag === "span") ?? { text: "" }).trim();
       const code = textOf(find(n, (x) => x.tag === "pre") ?? { text: "" }).replace(/\n+$/, "");
-      if (/^(\/\*|\/\/) Loading…/.test(code)) return []; // source fetched on demand in the browser
+      if (/^(\/\*|\/\/) Loading…/.test(code)) return opts.lazy ? [opts.lazy(title)] : []; // source fetched on demand in the browser: the caller says where to read it instead
       const fence = code.includes("```") ? "~~~~" : "```";
       return [`${title ? `${title}:\n\n` : ""}${fence}${has(n, "doc-code--prose") ? "text" : lang(title, code)}\n${code}\n${fence}`];
     }
@@ -92,6 +102,8 @@ export function toMarkdown(node, link = (h) => h) {
       const title = find(n, (x) => has(x, "gz-card__title"));
       const desc = find(n, (x) => has(x, "gz-card__description"));
       if (title || desc) return [[title && `**${para(title.children)}**`, desc && para(desc.children)].filter(Boolean).join(": ")];
+      // A card that holds paragraphs or code (a quest step): its blocks, as they are.
+      if (find(n, (x) => x !== n && (has(x, "doc-code") || x.tag === "p" || x.tag === "ul" || x.tag === "table"))) return blocks(n.children);
       // A tile without a title (for example a clickable demo tile): its text parts, one list item.
       const parts = n.children.map((c) => para([c])).filter(Boolean);
       return parts.length ? [`- ${parts.join(": ")}`] : [];
@@ -135,9 +147,9 @@ export function toMarkdown(node, link = (h) => h) {
 }
 
 /** The page's own <article> inside the docs shell, as Markdown. */
-export function articleToMarkdown(html, link) {
+export function articleToMarkdown(html, link, opts) {
   const root = parseHtml(html);
   const shell = find(root, (n) => n.tag === "article" && has(n, "doc-article"));
   const article = shell && (find({ ...shell, tag: "#", attrs: {} }, (n) => n !== shell && n.tag === "article") ?? shell);
-  return article ? toMarkdown(article, link) : "";
+  return article ? toMarkdown(article, link, opts) : "";
 }

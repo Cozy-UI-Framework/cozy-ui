@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Coin, House, Mail, Sprout } from "@goozz-ui/icons";
 import { CodeBlock } from "../site/CodeBlock";
 import { Link } from "../site/router";
+import { TintSentence } from "../site/TintSentence";
 
 type Pal = { label: string; description: string; scheme: string; colors: Record<string, string> };
 const palettes = tokens.palettes as Record<string, Pal>;
@@ -65,8 +66,7 @@ export function Palettes({ onPick }: { onPick: (p: string) => void }) {
         line: <code className="doc-inline">--gz-icon-primary</code> (the main body), <code className="doc-inline">--gz-icon-secondary</code>{" "}
         (the second part), <code className="doc-inline">--gz-icon-accent</code> (small highlights) and{" "}
         <code className="doc-inline">--gz-icon-soft</code> (calm backgrounds). Set them on any element to recolour the icons inside it, or
-        give one icon its own colours with the <code className="doc-inline">colors</code> prop. <code className="doc-inline">--gz-icon-tint: 0</code>{" "}
-        turns the tint off for a plain line.
+        give one icon its own colours with the <code className="doc-inline">colors</code> prop. <TintSentence />
       </p>
       <div className="doc-table-wrap">
         <table className="doc-table">

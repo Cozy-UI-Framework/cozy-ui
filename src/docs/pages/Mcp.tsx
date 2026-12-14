@@ -1,11 +1,15 @@
 import { CodeBlock } from "../site/CodeBlock";
+import { pages } from "../content";
+
+// The guides the server serves are the Getting started and Fonts pages (scripts/prerender.mjs writes them into data.json): listed from `pages`, never typed.
+const GUIDE_SLUGS = pages.filter((p) => p.group === "Getting started" || p.group === "Fonts").map((p) => (p.path === "/docs" ? "introduction" : p.path.split("/").pop()!));
 
 const resources: [string, string][] = [
   ["goozz-ui://overview.md", "What Goozz UI is and every page of the docs"],
   ["goozz-ui://install.md", "npm and shadcn CLI install steps"],
   ["goozz-ui://palettes.md", "The five palettes and their colour roles"],
   ["goozz-ui://tokens.json", "All design tokens"],
-  ["goozz-ui://guides/<slug>.md", "One per guide: installation, palettes, materials (Plastic, Liquid Glass, Paper), motion, tokens, sound, spatial (3D / VR / AR), game UI, Unity, MCP"],
+  ["goozz-ui://guides/<slug>.md", `One per guide: ${GUIDE_SLUGS.join(", ")}`],
   ["goozz-ui://components/<slug>.md", "One per component: description, install, usage, props, example and source"],
 ];
 const tools: [string, string, string][] = [

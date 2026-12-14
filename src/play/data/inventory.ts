@@ -8,6 +8,7 @@
 // tests/play-inventory.test.mjs checks against the tree and the package's real exports. No ratings, no download counts, no
 // third-party projects: every item is something that is in this repository.
 import { SAMPLES, type CodeSample } from "./howto";
+import { TINT_DEFAULT_SENTENCE } from "../../../packages/goozz-ui-icons/src/roles";
 import { LAUNCH_VIDEO, PAPER_VIDEO } from "./videos";
 
 export { LAUNCH_VIDEO, PAPER_VIDEO };
@@ -46,6 +47,8 @@ export type PlayItem = {
   pitch: string;
   /** A short paragraph for the item page. */
   description: string;
+  /** A sentence that must be said word for word wherever the item is described (the icons' tint default); the showcase prints it under the pitch. */
+  fact?: string;
   tags: string[];
   /** What is inside, as short lines (real counts and names). */
   inside: string[];
@@ -190,7 +193,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
     {
       id: "icons", category: "style", title: "Goozz Icons", tagline: `${counts.icons} line icons`, art: { icon: "Sparkles", tone: "reward", kit: "corn" },
       pitch: `${counts.icons} original line icons on Lucide's grid with lucide-react names and props, and a soft tint under the line.`,
-      description: `${counts.icons} original line icons with lucide-react's names and props, so moving over is one import line. Each draws a soft tint under the line in your palette's colours.`,
+      fact: TINT_DEFAULT_SENTENCE,
+      description: `${counts.icons} original line icons with lucide-react's names and props, so moving over is one import line. ${TINT_DEFAULT_SENTENCE}`,
       tags: ["icons", "MIT", "lucide names"], inside: [`${counts.icons} icons`, "lucide-react names and props", "Four tint colour roles that follow the palette"],
       play: { to: "/docs/icons", label: "Browse the gallery" }, source: "packages/goozz-ui-icons",
       get: { install: "npm install @goozz-ui/icons", samples: [SAMPLES.icon] },

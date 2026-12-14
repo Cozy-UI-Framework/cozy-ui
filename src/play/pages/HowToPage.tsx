@@ -37,7 +37,7 @@ export function HowToPage() {
 
       <section aria-labelledby="quest-h" id="quest" className="pl-section">
         <h2 id="quest-h" className="pl-h2">Getting started quest</h2>
-        <p className="pl-prose">Seven steps from an empty project to a themed screen. Tick a step when you have done it: your ticks are saved on this device and count towards the Apprentice and Builder achievements.</p>
+        <p className="pl-prose">{QUEST_STEPS.length} steps from an empty project to a themed screen. Tick a step when you have done it: your ticks are saved on this device and count towards the Apprentice and Builder achievements.</p>
         <QuestChecklist>
           {(id) => {
             const step = QUEST_STEPS.find((s) => s.id === id)!;
