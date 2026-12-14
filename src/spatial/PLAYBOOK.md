@@ -272,10 +272,10 @@ reader. `prefers-reduced-motion` has not been exercised in a browser. A WebXR se
 
 ```bash
 pnpm build      # once: the check serves the prerendered dist/ and never builds
-pnpm xr         # about 30 s; screenshots in xr-shots/ (git-ignored)
+pnpm xr         # about 20 minutes for the whole docs (all stage pages; 30 s with XR_ONLY=spatial-button); screenshots in xr-shots/ (git-ignored)
 ```
 
-What it does: serves `dist/`, opens `/docs/components/spatial-button/?xr=emulate` in the pre-installed headless Chromium on SwiftShader, where the docs install an emulated Meta Quest 3 from `@goozz-ui/xr-emulator` before React mounts, presses the stage's own "Enter WebXR VR" and "Enter WebXR AR" buttons, and writes `desktop.png`, `vr.png` and `ar.png`. It exits non-zero when a session does not start (`immersive-vr`, then `immersive-ar`), when the page throws or logs a console error, when a stage screenshot is blank (the scene must be in view at the headset's default pose), or when a second copy of three or the `@pmndrs/xr` emulator chunk is loaded (that pair threw `material.onBuild is not a function` on every frame). `XR_PORT` changes the port (default 4181).
+What it does: serves `dist/`, opens `/docs/components/spatial-button/?xr=emulate` in the pre-installed headless Chromium on SwiftShader, where the docs install an emulated Meta Quest 3 from `@goozz-ui/xr-emulator` before React mounts, chooses VR, then AR, in the stage's mode switch (with the emulated headset on that enters the session at once; the "Enter WebXR" button then reads "Exit"), and writes `desktop.png`, `vr.png` and `ar.png`. It exits non-zero when a session does not start (`immersive-vr`, then `immersive-ar`), when the page throws or logs a console error, when a stage screenshot is blank (the scene must be in view at the headset's default pose), or when a second copy of three or the `@pmndrs/xr` emulator chunk is loaded (that pair threw `material.onBuild is not a function` on every frame). `XR_PORT` changes the port (default 4181).
 
 What it does not prove: frame rate, real optics, multiview, controller or hand input on a headset, or anything a GPU does differently from SwiftShader. Look at the three screenshots after a change to a foundation module; a pass says the scene is drawn, not that it looks right.
 
