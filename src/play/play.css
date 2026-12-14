@@ -30,6 +30,8 @@
 .pl-count { display: inline-block; margin-left: 6px; padding: 0 8px; border: 2px solid var(--gz-outline-soft, var(--gz-outline)); border-radius: 999px; font-size: 12px; font-variant-numeric: tabular-nums; }
 .pl-code { padding: 1px 6px; border-radius: 6px; background: var(--gz-surface-sunken); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
 .pl-section { margin-top: 40px; }
+/* Space between a section title and a block that brings no margin of its own (a table, a list of cards). */
+.pl-section > .pl-h2 + :not(p) { margin-top: 16px; }
 .pl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .pl-list { display: grid; gap: 8px; margin-top: 12px; padding-left: 20px; list-style: disc; }
@@ -218,6 +220,7 @@
 .pl-profile__actions { display: grid; gap: 10px; justify-items: stretch; }
 .pl-ach { margin-top: 14px; }
 .pl-quest { display: grid; gap: 14px; margin-top: 12px; }
+.pl-quest + p { margin: 20px 0 0; }
 .pl-quest__list { display: grid; gap: 14px; }
 .pl-quest__step { display: grid; gap: 8px; padding: 14px 16px; }
 .pl-quest__step[data-done] { border-color: color-mix(in srgb, var(--gz-success) 70%, var(--gz-outline)); background: color-mix(in srgb, var(--gz-success) 12%, var(--gz-surface)); }
@@ -226,7 +229,8 @@
 .pl-quest__num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--gz-text); color: var(--gz-page); font-size: 14px; }
 .pl-coll-shelf { margin-top: 18px; }
 .pl-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-.pl-mini__link { display: grid; gap: 6px; padding: 8px; border: 2px solid var(--gz-outline-soft, var(--gz-outline)); border-radius: 18px; background: var(--gz-surface); color: var(--gz-text); text-decoration: none; }
+.pl-mini > li { display: flex; }
+.pl-mini__link { flex: 1 1 auto; align-content: start; display: grid; gap: 6px; padding: 8px; border: 2px solid var(--gz-outline-soft, var(--gz-outline)); border-radius: 18px; background: var(--gz-surface); color: var(--gz-text); text-decoration: none; }
 .pl-mini__art { display: block; border-radius: 12px; overflow: hidden; }
 .pl-mini li:not([data-collected]) .pl-mini__art { filter: grayscale(1) contrast(0.85); opacity: 0.55; }
 .pl-mini__name { font-weight: var(--gz-font-weight-strong); font-size: 14px; }
