@@ -19,7 +19,7 @@ export function CodeBlock({ code, title, className, maxHeight, prose, copyLabel 
           {copied === "ok" ? "Copied" : copied === "fail" ? "Select and copy" : copyLabel}
         </button>
       </div>
-      <pre style={maxHeight ? { maxHeight } : undefined}>
+      <pre tabIndex={0} aria-label={title ? `Code: ${title}` : "Code"} style={maxHeight ? { maxHeight } : undefined}>
         <code>
           {tokens.map((t, i) => (t.kind === "plain" ? t.text : <span key={i} className={`tk-${t.kind}`}>{t.text}</span>))}
         </code>

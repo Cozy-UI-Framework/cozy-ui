@@ -3,6 +3,7 @@
 // Everything heavy is loaded on demand: each example is its own chunk, and source code
 // is fetched only when a Code or Manual tab opens.
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import { ICON_COUNT } from "./pages/home/icon-count";
 import { doc as currency_barDoc } from "./entries/currency-bar";
 import { doc as purchase_dialogDoc } from "./entries/purchase-dialog";
 import { doc as shopDoc } from "./entries/shop";
@@ -592,11 +593,14 @@ export const SITE = {
   url: "https://www.goozz.io",
   repo: "https://github.com/goozz-ui/goozz-ui",
   tagline: "Playful 2D, 3D, VR & AR components for React and shadcn/ui",
+  /** The meta description of the home page: short enough for a search snippet. `description` below is the long form (JSON-LD, the package page). */
+  summary: `${components.length} chunky, toy-like React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
   description:
-    `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, Liquid Glass, springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
-export type Group = "Getting started" | "Fonts" | "Components" | "Playground" | "Demos" | "Blocks";
+/** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
+export type Group = "Getting started" | "Fonts" | "Components" | "Made with Goozz" | "Playground" | "Demos" | "Blocks";
 export type Page = { slug: string; path: string; title: string; group: Group; description: string };
 
 const gs = (slug: string, title: string, description: string): Page => ({
@@ -610,7 +614,7 @@ export const pages: Page[] = [
   gs("materials", "Materials", "Three materials for every block: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Set data-material on the page or a section; all three work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
-  gs("icons", "Icons", "Goozz Icons (@goozz-ui/icons): 160 original line icons on Lucide's grid with lucide-react names and props, a soft tint layer under the line in your palette's colours, and a searchable gallery."),
+  gs("icons", "Icons", `Goozz Icons (@goozz-ui/icons): ${ICON_COUNT} original line icons on Lucide's grid with lucide-react names and props, a soft tint layer under the line in your palette's colours, and a searchable gallery.`),
   gs("sound", "UI Sound & Theme Packs", "Optional procedural Web Audio tactile cues (press, panel, drag/drop, tick, success, error) with mute, volume, per-cue overrides and theme pack hooks."),
   gs("spatial", "Goozz Spatial (3D / VR / AR)", "3D UI components on React Three Fiber + WebXR (@goozz-ui/ui/spatial): the kit's controls and panels as real meshes in tactile plastic or Liquid Glass, with one input model for Desktop, VR and AR and accessible DOM mirrors."),
   gs("game-ui", "Game Kit", "Dedicated Game Kit showcase for 2D, 3D, VR and AR games: GameShell, inventory, item info, character sheet, collection book, collectible cards, world map and minimap, shop, perks, skill tree, buffs, quest log and tracker, achievements, daily rewards, farm plots, day clock, dialogue, pause menu, crafting, orders and leaderboard."),
@@ -618,6 +622,7 @@ export const pages: Page[] = [
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
   { slug: "fonts", path: "/docs/fonts", title: "Fonts", group: "Fonts", description: `The Goozz font kit: ${FONT_FAMILIES.map((f) => f.name).join(", ")}. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.` },
   ...FONT_FAMILIES.map((f) => ({ slug: f.slug, path: `/docs/fonts/${f.slug}`, title: f.name, group: "Fonts" as const, description: f.description })),
+  { slug: "showcase", path: "/showcase", title: "Library showcase", group: "Playground", description: "The parts of Goozz UI that games and apps are made from: Game Kit, Spatial, materials, palettes, fonts, icons, sound, the Playground, Unity and the AI agent tools, each with its docs page and source. Finished games, apps, films and artworks are in the Made with Goozz store." },
   { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
@@ -681,7 +686,7 @@ export const NAV: NavGroup[] = [
   {
     title: "Playground",
     sections: [
-      { paths: ["/playground"] },
+      { paths: ["/showcase", "/playground"] },
       { title: "3D / VR / AR & Simulation", paths: demos.filter((d) => SPATIAL_DEMOS.has(d.slug)).map((d) => `/demos/${d.slug}`) },
       { title: "Camera and parallax", paths: demos.filter((d) => d.slug === "parallax").map((d) => `/demos/${d.slug}`) },
       { title: "Playable games", paths: demos.filter((d) => !SPATIAL_DEMOS.has(d.slug) && d.slug !== "parallax").map((d) => `/demos/${d.slug}`) },

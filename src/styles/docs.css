@@ -457,3 +457,13 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 @media (prefers-reduced-motion: reduce) {
   .gz-popover.gz-icons-pop, .gz-popover.gz-icons-pop[data-state="closed"] { animation: none; }
 }
+
+/* ---- Library showcase (/showcase): kit Cards in a grid. Tokens only. */
+.showcase-grid { display: grid; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.showcase-card { height: 100%; }
+.showcase-card__body { display: grid; gap: 10px; align-content: start; }
+.showcase-card__title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; }
+.showcase-card__tag, .showcase-card__text, .showcase-card__links { margin: 0; }
+.showcase-card__text { color: var(--gz-text-muted); }
+.showcase-card__links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.showcase-card__links code { font-size: 12px; overflow-wrap: anywhere; }

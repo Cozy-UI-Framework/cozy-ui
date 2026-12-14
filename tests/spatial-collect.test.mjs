@@ -32,7 +32,7 @@ const copy = (from, to) => {
 const copyOfTheRepo = (t) => {
   const dir = mkdtempSync(join(tmpdir(), "goozz-ui-spatial-collect-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const path of [COLLECT, "tests/resolve-ts.mjs", "tests/resolve-ts-hooks.mjs", "registry.json", "README.md", "packages/goozz-ui/README.md", "src/spatial/index.ts", "src/docs/content.ts"]) {
+  for (const path of [COLLECT, "tests/resolve-ts.mjs", "tests/resolve-ts-hooks.mjs", "registry.json", "README.md", "packages/goozz-ui/README.md", "src/spatial/index.ts", "src/docs/content.ts", "skills/goozz-ui/SKILL.md", "packages/goozz-ui-icons/README.md", "packages/goozz-ui-icons/src/data/index.ts"]) {
     copy(join(root, path), join(dir, path));
   }
   cpSync(join(root, "src/spatial/components"), join(dir, "src/spatial/components"), { recursive: true });
