@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { AI_CRAWLERS, SITEMAP_EXCLUDED, auditAgentFiles, auditSourceDocs, builtRoutes, factsMarkdown, ICON_COUNT_FILES, robotsTxt, sitemapXml, twinOf } from "../scripts/agent-files.mjs";
+import { AI_CRAWLERS, PLAYER_EXCLUSION_REASON, SITEMAP_EXCLUDED, sitemapExclusions, auditAgentFiles, auditSourceDocs, builtRoutes, factsMarkdown, ICON_COUNT_FILES, robotsTxt, sitemapXml, twinOf } from "../scripts/agent-files.mjs";
 import { ICON_DATA } from "../packages/goozz-ui-icons/src/data/index.ts";
 import { TINT_DEFAULT_SENTENCE } from "../packages/goozz-ui-icons/src/roles.ts";
 import { AGENT_MATERIALS, AGENT_PALETTES } from "../src/docs/agent-prompt.ts";
@@ -140,7 +140,9 @@ test("the sitemap is XML with a loc, a lastmod and a priority per page", () => {
   const xml = sitemapXml(SITE, [{ path: "/", lastmod: "2026-01-02", priority: "1.0" }, { path: "/docs", lastmod: "2026-01-03", priority: "0.7" }]);
   assert.match(xml, /<loc>https:\/\/example.test\/<\/loc><lastmod>2026-01-02<\/lastmod><priority>1.0<\/priority>/);
   assert.match(xml, /<loc>https:\/\/example.test\/docs\/<\/loc><lastmod>2026-01-03<\/lastmod>/);
-  assert.deepEqual(Object.keys(SITEMAP_EXCLUDED), ["/play/collection"], "the one deliberate exclusion, with its reason");
+  assert.deepEqual(Object.keys(SITEMAP_EXCLUDED), ["/play/collection"], "the one fixed exclusion, with its reason");
+  assert.deepEqual(Object.keys(sitemapExclusions(["/play", "/play/tiny-farm", "/play/tiny-farm/play"])), ["/play/collection", "/play/tiny-farm/play"], "plus the player routes");
+  assert.ok(PLAYER_EXCLUSION_REASON.length > 20);
   assert.ok(Object.values(SITEMAP_EXCLUDED).every((reason) => reason.length > 20));
 });
 
@@ -225,6 +227,7 @@ const dist = join(root, "dist");
 const built = existsSync(join(dist, "llms.txt")) && existsSync(join(dist, "play/catalog.json"));
 const skip = built ? false : "dist/ is not built: run pnpm build (the build runs this same audit itself)";
 
+const playerExclusions = sitemapExclusions(store.filter((i) => i.game).map((i) => `/play/${i.id}/play`));
 function realExpected() {
   const versions = Object.fromEntries([["@goozz-ui/ui", "packages/goozz-ui"], ["@goozz-ui/icons", "packages/goozz-ui-icons"], ["@goozz-ui/mcp", "packages/goozz-ui-mcp"]].map(([name, dir]) => [name, json(`${dir}/package.json`).version]));
   const total = Number(read("README.md").match(/<!-- spatial:count:start -->(\d+)<!-- spatial:count:end -->/)[1]);
@@ -237,8 +240,8 @@ function realExpected() {
     site: "https://www.goozz.io", versions,
     counts: { components: total, core: group("COMPONENT_SECTIONS"), gameKit, spatial, icons: ICONS, palettes: AGENT_PALETTES.length, materials: AGENT_MATERIALS.length },
     palettes: [...AGENT_PALETTES], materialLabels: AGENT_MATERIALS.map((m) => labels[m]),
-    playItems: store.map((i) => ({ id: i.id })), shelves: ["games", "apps", "spatial", "films", "art"].map((id) => ({ id })),
-    excluded: SITEMAP_EXCLUDED, iconSentence: TINT_DEFAULT_SENTENCE,
+    playItems: store.map((i) => ({ id: i.id })), shelves: ["games", "apps", "films"].map((id) => ({ id })),
+    excluded: playerExclusions, iconSentence: TINT_DEFAULT_SENTENCE,
     iconSentencePages: ["llms.txt", "llms-full.txt", "docs.md", "docs/installation.md", "docs/palettes.md", "docs/icons.md", "showcase.md", "play/how-to.md"],
   };
 }
@@ -252,8 +255,8 @@ test("the built site passes the audit, against values read from the sources", { 
 test("every prerendered page is in the sitemap and in llms.txt, except the one deliberate exclusion", { skip }, () => {
   const routes = builtRoutes(dist);
   const sitemap = read("dist/sitemap.xml"), llms = read("dist/llms.txt");
-  const excluded = routes.filter((r) => SITEMAP_EXCLUDED[r.replace(/\/$/, "")] !== undefined);
-  assert.deepEqual(excluded, ["/play/collection/"]);
+  const excluded = routes.filter((r) => playerExclusions[r.replace(/\/$/, "")] !== undefined);
+  assert.deepEqual(excluded, ["/play/collection/", ...store.filter((i) => i.game).map((i) => `/play/${i.id}/play/`)].sort(), "the visitor's progress page and the player pages");
   for (const r of routes.filter((x) => !excluded.includes(x))) {
     assert.ok(sitemap.includes(`<loc>https://www.goozz.io${r}</loc>`), `${r} in sitemap.xml`);
     assert.ok(llms.includes(`(https://www.goozz.io${twinOf(r)})`) || llms.includes(`(https://www.goozz.io${r})`), `${r} in llms.txt`);

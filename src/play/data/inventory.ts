@@ -14,17 +14,15 @@ import { AEGON_VIDEO, LAUNCH_VIDEO, PAPER_VIDEO, YOUTUBE_FILMS } from "./videos"
 export { AEGON_VIDEO, LAUNCH_VIDEO, PAPER_VIDEO, YOUTUBE_FILMS };
 export type { CodeSample };
 
-/** The store's shelves hold only finished games and apps; the library pieces (Game Kit, Spatial, looks, fonts, icons, sound, agent tools) live in the docs' library showcase. */
-export type PlayCategory = "games" | "apps" | "spatial" | "films" | "art";
+/** The store's shelves hold only complete products: games, apps and films; the library pieces (Game Kit, Spatial, looks, fonts, icons, sound, agent tools) live in the docs' library showcase. */
+export type PlayCategory = "games" | "apps" | "films";
 /** The library pieces' groups, for the docs' library showcase. */
 export type LibraryCategory = "kits" | "style" | "agents";
 
 export const SHELVES: { id: PlayCategory; title: string; short: string; blurb: string; icon: string }[] = [
   { id: "games", title: "Games", short: "Games", blurb: "Small games you can play right now, built only from kit parts.", icon: "Gamepad2" },
-  { id: "apps", title: "Apps and HUDs", short: "Apps", blurb: "Full game screens and a 3D control room: open them, read them, copy them.", icon: "InventoryBag" },
-  { id: "spatial", title: "3D and Parallax", short: "3D", blurb: "Scenes with depth: a camera over layered paper, and the same village in 3D, VR and AR.", icon: "Globe" },
+  { id: "apps", title: "Apps", short: "Apps", blurb: "A 3D control room you can run in the browser: desktop, VR and AR.", icon: "InventoryBag" },
   { id: "films", title: "Films", short: "Films", blurb: "Films made with the kit itself, frame by frame.", icon: "Play" },
-  { id: "art", title: "Artworks", short: "Art", blurb: "Finished pictures drawn for the kit, in all three materials.", icon: "Palette" },
 ];
 
 export const LIBRARY_GROUPS: { id: LibraryCategory; title: string; blurb: string }[] = [
@@ -65,6 +63,8 @@ export type PlayItem = {
   terms?: string;
   /** The Get panel. */
   get: { install?: string; samples: CodeSample[]; note?: string };
+  /** A game or app the store runs itself (/play/<id>/play): the docs example it is, loaded lazily. `flush` for a full-bleed 3D scene. */
+  game?: { example: string; flush?: boolean };
   /** Components a demo or block is built from; tests check each one appears in its source. */
   parts?: string[];
 };
@@ -92,10 +92,6 @@ export const firstSentence = (text: string) => {
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).trimEnd()}…`);
 
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
-  parallax: { tagline: "Camera, depth, paper tear", art: { icon: "Camera", tone: "info", kit: "soil" }, tags: ["2D", "camera", "parallax"], parts: ["ParallaxScene", "ParallaxLayer", "PaperTear", "Slider"],
-    inside: ["A layered village under one camera", "Drag to pan, scroll to zoom", "A keyframed camera path with a cut and an impact shake", "A Next scene button that tears the paper"] },
-  "spatial-parallax": { tagline: "A village in 3D / VR / AR", art: { icon: "Globe", tone: "info", kit: "burrow" }, tags: ["3D", "VR", "AR", "camera"], parts: ["SpatialParallax", "SpatialPaperTear", "SpatialClock"],
-    inside: ["The same village as layers at real depths", "A camera path with a cut and an impact shake", "Hand-held drift and tilt", "Orbit the diorama while it plays"] },
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
   "tiny-farm": { tagline: "Idle farming game", art: { icon: "Sprout", tone: "success", kit: "sprout" }, tags: ["game", "idle", "2D"], parts: ["Button", "Progress", "Sheet", "Dialog", "ToggleGroup"],
@@ -105,42 +101,33 @@ const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: s
   "bop-the-mole": { tagline: "Tap before they hide", art: { icon: "Gamepad2", tone: "danger", kit: "mole" }, tags: ["game", "arcade", "2D"], parts: ["Button", "Progress", "Dialog", "ToggleGroup"],
     inside: ["30 seconds a round", "Three difficulties", "A timer bar and a score dialog"] },
 };
-const BLOCK_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
-  "village-shop": { tagline: "In-game store", art: { icon: "Coin", tone: "reward", kit: "pumpkin" }, tags: ["screen", "economy"], parts: ["Shop", "PurchaseDialog", "CurrencyBar"],
-    inside: ["A wallet with animated amounts", "Shelves with tabs, deals and stock", "Gem packs and a purchase dialog with quantity"] },
-  "character-screen": { tagline: "Gear, bag, collection", art: { icon: "InventoryBag", tone: "primary", kit: "tools" }, tags: ["screen", "inventory"], parts: ["CharacterInfo", "Inventory", "ItemInfo", "Gallery"],
-    inside: ["A character sheet with equipment", "A drag-and-drop backpack", "Item details with equip and sell", "A collection tab"] },
-  "village-hud": { tagline: "HUD over a village", art: { icon: "Map", tone: "success", kit: "corn" }, tags: ["screen", "HUD"], parts: ["GameMap", "MiniMap", "Progress", "Dialog"],
-    inside: ["Resource chips", "A minimap that opens the village map", "A floating harvest button", "A pick-one-of-three level-up sheet"] },
-};
-
 /** The import lines of the parts a demo is built from: Spatial* names come from the /spatial entry, the rest from the package root. */
 const partsSample = (names: readonly string[]): CodeSample => {
   const spatial = names.filter((n) => n.startsWith("Spatial")), core = names.filter((n) => !n.startsWith("Spatial"));
   return { title: "Parts this one is built from", code: [core.length ? `import { ${core.join(", ")} } from "@goozz-ui/ui";` : "", spatial.length ? `import { ${spatial.join(", ")} } from "@goozz-ui/ui/spatial";` : ""].filter(Boolean).join("\n") };
 };
 
-/** Which store shelf a demo or block sits on: games, apps (screens and the pump-station control room), or 3D and parallax scenes. */
-const appCategory = (slug: string, route: "demos" | "blocks", spatial: boolean): PlayCategory =>
-  route === "blocks" || slug === "pump-station" ? "apps" : spatial || slug === "parallax" ? "spatial" : "games";
+/** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
+export const STORE_DEMOS = ["tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
+const appCategory = (slug: string): PlayCategory => (slug === "pump-station" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
   const { demos, blocks, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
   const npm = "npm install @goozz-ui/ui";
-  const demoItem = (d: InputExample, meta: typeof DEMO_META, route: "demos" | "blocks", spatialSet?: ReadonlySet<string>): PlayItem => {
-    const m = meta[d.slug];
-    const spatial = !!spatialSet?.has(d.slug);
+  const demoItem = (d: InputExample, spatialSet: ReadonlySet<string>): PlayItem => {
+    const m = DEMO_META[d.slug];
+    const spatial = spatialSet.has(d.slug);
     return {
-      id: d.slug, category: appCategory(d.slug, route, spatial), title: d.title.replace(/\s*\(.*\)$/, ""),
+      id: d.slug, category: appCategory(d.slug), title: d.title.replace(/\s*\(.*\)$/, ""),
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
-      tags: m?.tags ?? [route === "blocks" ? "screen" : "demo"], inside: m?.inside ?? [],
+      tags: m?.tags ?? ["demo"], inside: m?.inside ?? [],
       art: m?.art ?? { icon: "Gamepad2", tone: "primary" },
-      play: { to: `/${route}/${d.slug}`, label: spatial ? "Launch" : "Play" }, source: `src/docs/examples/${d.example}.tsx`,
+      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial }, source: `src/docs/examples/${d.example}.tsx`,
       parts: m?.parts,
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: "The full source of this scene is the file below: read it, copy it, change it.",
+        note: "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };
@@ -152,8 +139,7 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
     play: { to: `/docs/fonts/${f.slug}`, label: "Type tester" }, source: `public/fonts/${f.slug}`,
     get: { install: npm, samples: [SAMPLES.fontsCss, SAMPLES.fontFamily] },
   }));
-  const demoItems = demos.map((d) => demoItem(d, DEMO_META, "demos", spatialDemos));
-  const blockItems = blocks.map((b) => demoItem(b, BLOCK_META, "blocks"));
+  const demoItems = STORE_DEMOS.map((id) => demos.find((d) => d.slug === id)).filter((d): d is InputExample => !!d).map((d) => demoItem(d, spatialDemos));
   const sectionNames = (list: InventoryInput["gameSections"]) => list.map(([title, slugs]) => `${title} (${slugs.length})`);
 
   return [
@@ -190,7 +176,6 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: { install: "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr", samples: [SAMPLES.spatial] },
     },
     ...demoItems,
-    ...blockItems,
     ...fontItems,
     {
       id: "icons", category: "style", title: "Goozz Icons", tagline: `${counts.icons} line icons`, art: { icon: "Sparkles", tone: "reward", kit: "corn" },
@@ -235,14 +220,6 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: { samples: [], note: "A film, not a package. It is a video published by Solo Engineer; nothing is requested from YouTube until you press play." },
     },
     {
-      id: "village-scene", category: "art", title: "Village scene", tagline: "An illustrated village", art: { icon: "Palette", tone: "success", kit: "village-scene" },
-      pitch: "The kit's illustrated village scene, 1600 by 900, painted once for each material: Plastic, Glass and Paper.",
-      description: "A finished illustration drawn for Goozz UI: a toy village under one light, painted in all three materials. It is the home picture of the Spatial world-map demo, and ships in the repository as WebP files you can open, reuse and restyle (MIT, like the rest of the kit).",
-      tags: ["illustration", "WebP", "MIT"], inside: ["1600 by 900 pixels", "One file per material: plastic, glass and paper", "Served from this site at /art/<material>/village-scene.webp"],
-      play: { to: "/village-scene", label: "View", store: true }, source: "public/art",
-      get: { samples: [], note: "Nothing to install: the pictures are plain files in public/art/<material>/. Copy them from the repository." },
-    },
-    {
       id: "mcp", category: "agents", title: "MCP server", tagline: "@goozz-ui/mcp", art: { icon: "Terminal", tone: "primary", kit: "tools" },
       pitch: "Gives an AI assistant the real docs: components, props, install commands and tokens, for Claude, Cursor, VS Code and other MCP clients.",
       description: "An MCP server that answers from the same docs this site is built from, so an assistant looks props up instead of inventing them. Tools: list_components, get_component, get_guide, search_docs and get_install_command.",
@@ -276,9 +253,9 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
     },
     {
       id: "playground", category: "kits", title: "Playground", tagline: "Every demo in one place", art: { icon: "Play", tone: "success", kit: "fish" },
-      pitch: "The hub of every playable game, 3D / VR / AR scene and screen block, each with live source and a fullscreen toggle.",
-      description: "The original hub on the docs site: every playable game, 3D / VR / AR scene and game screen, each with live source and a fullscreen toggle.",
-      tags: ["demos", "source"], inside: [`${demos.length} demos`, `${blocks.length} game screens`, "Live source and fullscreen"],
+      pitch: "The hub of every playable game, 3D / VR / AR scene, game screen and illustration, each with live source and a fullscreen toggle.",
+      description: "The original hub on the docs site: every playable game, 3D / VR / AR scene, game screen (village shop, character screen, village HUD) and the village-scene illustration, each with live source and a fullscreen toggle.",
+      tags: ["demos", "source"], inside: [`${demos.length} demos`, `${blocks.length} game screens`, "The village-scene illustration in all three materials", "Live source and fullscreen"],
       play: { to: "/playground", label: "Open the Playground" }, source: "src/docs/pages/Playground.tsx",
       get: { samples: [], note: "Nothing to install: open it in the browser." },
     },

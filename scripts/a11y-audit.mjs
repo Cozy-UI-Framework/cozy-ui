@@ -336,7 +336,7 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
 // moves in, Escape closes) and no endless animation under reduced motion.
 {
   const looks = [["plastic", "village"], ["glass", "lantern"], ["paper", "village"]];
-  const routes = ["/play/", "/play/tiny-farm/", "/play/collection/", "/play/how-to/", "/play/launch-film/", "/play/village-scene/"];
+  const routes = ["/play/", "/play/tiny-farm/", "/play/collection/", "/play/how-to/", "/play/launch-film/", "/play/aegon-film/", "/play/memory-match/play/"];
   for (const [material, palette] of looks) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
     const page = await context.newPage();
@@ -439,8 +439,8 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
     if (!k.collected.includes("tiny-farm")) fail(key, "opening an item page did not collect it");
     // all but one collected: opening the last one opens the chest, focus inside, Escape closes
     const ids = await page.evaluate(async () => (await (await fetch("/play/catalog.json")).json()).items.map((i) => i.id));
-    await page.evaluate((all) => { const s = JSON.parse(localStorage.getItem("gz-play") ?? "{}"); s.collected = all.filter((x) => x !== "village-hud"); localStorage.setItem("gz-play", JSON.stringify(s)); }, ids);
-    await page.goto(`${base}/play/village-hud/`, { waitUntil: "networkidle" });
+    await page.evaluate((all) => { const s = JSON.parse(localStorage.getItem("gz-play") ?? "{}"); s.collected = all.filter((x) => x !== "memory-match"); localStorage.setItem("gz-play", JSON.stringify(s)); }, ids);
+    await page.goto(`${base}/play/memory-match/`, { waitUntil: "networkidle" });
     await page.waitForSelector("[role='dialog']", { timeout: 5000 }).catch(() => {});
     k.chestOpened = await page.evaluate(() => !!document.querySelector("[role='dialog']"));
     k.chestFocusInside = await page.evaluate(() => !!document.activeElement?.closest("[role='dialog']"));

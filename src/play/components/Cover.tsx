@@ -21,14 +21,6 @@ export function Cover({ item, variant = "capsule", eager = false }: { item: Play
   const Icon = iconFor(item.art.icon);
   const art = variant === "hero" ? heroArt(item.id) ?? capsuleArt(item.id) : capsuleArt(item.id);
   const style = { "--tone": TONE_VAR[item.art.tone] } as CSSProperties;
-  if (item.category === "art" && item.art.kit) {
-    // An artwork is its own cover: the picture itself, in the material the visitor has chosen.
-    return (
-      <div className="pl-cover pl-cover--image" style={style}>
-        <img className="pl-cover__img" src={playArtKit(material, item.art.kit)} alt="" width={1600} height={900} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
-      </div>
-    );
-  }
   if (art) {
     return (
       <div className="pl-cover pl-cover--image" style={style}>

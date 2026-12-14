@@ -6,16 +6,6 @@
       "file2x": "pump-station@2x.webp",
       "alt": "A toy pump station with pipes, gauges and valve wheels."
     },
-    "spatial-parallax": {
-      "file": "spatial-parallax.webp",
-      "file2x": "spatial-parallax@2x.webp",
-      "alt": "A paper-cut village in layers at different depths."
-    },
-    "parallax": {
-      "file": "parallax.webp",
-      "file2x": "parallax@2x.webp",
-      "alt": "A sheet of paper tearing to reveal another village scene."
-    },
     "tiny-farm": {
       "file": "tiny-farm.webp",
       "file2x": "tiny-farm@2x.webp",
@@ -30,21 +20,6 @@
       "file": "bop-the-mole.webp",
       "file2x": "bop-the-mole@2x.webp",
       "alt": "A mole peeking out of a hole beside a toy mallet."
-    },
-    "village-shop": {
-      "file": "village-shop.webp",
-      "file2x": "village-shop@2x.webp",
-      "alt": "A wooden market stall with jars, coin pouches and gems."
-    },
-    "character-screen": {
-      "file": "character-screen.webp",
-      "file2x": "character-screen@2x.webp",
-      "alt": "A gear rack with boots, a cap, a lantern and a backpack."
-    },
-    "village-hud": {
-      "file": "village-hud.webp",
-      "file2x": "village-hud@2x.webp",
-      "alt": "A small village with floating resource bubbles and a compass."
     },
     "launch-film": {
       "file": "launch-film.webp",
@@ -71,13 +46,13 @@
       "file": "tiny-farm-hero.webp",
       "alt": "A sunny tiny farm valley with a barn and a windmill."
     },
-    "spatial-parallax": {
-      "file": "spatial-parallax-hero.webp",
-      "alt": "A floating village with glass panels and dials."
-    },
     "aegon-film": {
       "file": "aegon-film-hero.webp",
       "alt": "Plain cream paper, the backdrop of a coloured-pencil film poster."
+    },
+    "pump-station": {
+      "file": "pump-station-hero.webp",
+      "alt": "A blurred toy pump station with pipes and gauges, the backdrop of its slide."
     }
   }
 }

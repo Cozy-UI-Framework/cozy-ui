@@ -6,7 +6,7 @@ import { useRouter } from "./router";
 import { isPlayPath, playHref } from "../../play/config";
 
 /** The store is its own app: one search result that opens it (a normal page load). */
-const STORE: Page = { slug: "made-with-goozz", path: "/play", title: "Made with Goozz", group: "Made with Goozz", description: "The Goozz Play store: finished games, apps, 3D scenes, films and artworks made with the kit, to open and collect, plus How to use Goozz." };
+const STORE: Page = { slug: "made-with-goozz", path: "/play", title: "Made with Goozz", group: "Made with Goozz", description: "The Goozz Play store: finished games, apps and films made with the kit, to open and collect, plus How to use Goozz." };
 
 /** Search across every docs page (opened with ⌘K, Ctrl+K or "/"; the shortcut lives in App). Arrow keys move, Enter opens. */
 export default function CommandMenu({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => void }) {

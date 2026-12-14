@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ACHIEVEMENT_RULES, collect, emptyState, evaluate, isComplete, parseState, points, rankFor, serializeState, toggleStep, tryLook } from "../src/play/data/progress.ts";
 
-const ctx = { total: 4, stepIds: ["a", "b"], groups: { games: ["g1", "g2"], spatial: ["s1"], films: [], apps: ["x"] }, materials: ["plastic", "glass", "paper"], palettes: ["village", "lantern"] };
+const ctx = { total: 4, stepIds: ["a", "b"], groups: { games: ["g1", "g2"], films: [], apps: ["x"] }, materials: ["plastic", "glass", "paper"], palettes: ["village", "lantern"] };
 const valid = { items: ["g1", "g2", "s1", "x"], steps: ["a", "b"], looks: ["material:plastic", "material:glass", "material:paper", "palette:village", "palette:lantern"] };
 const ids = (r) => r.newly.join(",");
 

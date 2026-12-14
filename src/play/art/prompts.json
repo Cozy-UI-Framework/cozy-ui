@@ -25,16 +25,6 @@
       "subject": "a cozy toy pump station with chunky pipes, round pressure gauges, big valve wheels and a softly glowing teal screen.",
       "alt": "A toy pump station with pipes, gauges and valve wheels."
     },
-    "spatial-parallax": {
-      "kind": "capsule",
-      "subject": "a layered paper-cut village seen in depth: hills, a barn and trees as separate stage flats floating at different distances, slightly tilted.",
-      "alt": "A paper-cut village in layers at different depths."
-    },
-    "parallax": {
-      "kind": "capsule",
-      "subject": "a paper sheet tearing open to reveal a second tiny village scene behind it, with a small glowing camera frame at the edge.",
-      "alt": "A sheet of paper tearing to reveal another village scene."
-    },
     "tiny-farm": {
       "kind": "capsule",
       "subject": "tiny farm plots with sprouting crops, a watering can, ripe pumpkins and a little barn.",
@@ -49,21 +39,6 @@
       "kind": "capsule",
       "subject": "a cute fluffy mole peeking out of a soil hole beside a wooden toy mallet, more holes around it.",
       "alt": "A mole peeking out of a hole beside a toy mallet."
-    },
-    "village-shop": {
-      "kind": "capsule",
-      "subject": "a wooden market stall with a striped awning, shelves of jars, coin pouches and gem baskets.",
-      "alt": "A wooden market stall with jars, coin pouches and gems."
-    },
-    "character-screen": {
-      "kind": "capsule",
-      "subject": "a cozy hanging gear rack with boots, a cap, a lantern, a backpack and a toy sword, no person.",
-      "alt": "A gear rack with boots, a cap, a lantern and a backpack."
-    },
-    "village-hud": {
-      "kind": "capsule",
-      "subject": "a small village landscape with round floating resource bubbles and a little compass minimap hovering above.",
-      "alt": "A small village with floating resource bubbles and a compass."
     },
     "launch-film": {
       "kind": "capsule",
@@ -93,16 +68,17 @@
       "subject": "a sunny tiny farm valley with rows of crops, a barn, a windmill and warm light, panoramic.",
       "alt": "A sunny tiny farm valley with a barn and a windmill."
     },
-    "spatial-parallax": {
-      "kind": "hero",
-      "subject": "a village diorama floating in mid-air with glass UI panels, gauge dials and a gentle AR-like grid, sweeping depth.",
-      "alt": "A floating village with glass panels and dials."
-    },
     "aegon-film": {
       "kind": "hero",
       "fixed": true,
       "subject": "Not generated: plain cream paper (the thumbnail's own background colour) behind the poster.",
       "alt": "Plain cream paper, the backdrop of a coloured-pencil film poster."
+    },
+    "pump-station": {
+      "kind": "hero",
+      "fixed": true,
+      "subject": "Not generated: the pump-station capsule art, enlarged and blurred into a backdrop (derived, no new art).",
+      "alt": "A blurred toy pump station with pipes and gauges, the backdrop of its slide."
     }
   }
 }

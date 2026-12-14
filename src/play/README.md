@@ -1,6 +1,6 @@
 # Goozz Play (`src/play/`)
 
-The "Made with Goozz" store: a game-store style showcase of the finished games, apps, 3D scenes, films and artworks made with Goozz UI (the library pieces they are made from are listed in the docs, at `/showcase`), with its own layout (no docs
+The "Made with Goozz" store: a game-store style showcase of the finished games, apps and films made with Goozz UI (the library pieces they are made from are listed in the docs, at `/showcase`), with its own layout (no docs
 header, sidebar or table of contents). Today it ships inside the docs build at **www.goozz.io/play/**; it is written so it can
 move to **play.goozz.io** with little work.
 
@@ -9,27 +9,28 @@ move to **play.goozz.io** with little work.
 | Path | What |
 | --- | --- |
 | `config.ts` | **The one place** that knows `PLAY_BASE` (`"/play"` today), the docs origin (`DOCS_ORIGIN`) and the helpers `playHref`, `playUrl`, `playFileUrl`, `docsUrl`. Links to the docs are absolute (`https://www.goozz.io/...`). |
+| `fullscreen.ts`, `pages/PlayerPage.tsx` | The in-store player, `/play/<id>/play`: a Goozz `GameShell` with Back, the title, a sound switch, a fullscreen switch and the collection chip, around the docs example of the item (one source: `data/source.ts` loads it with `example()`). `fullscreen.ts` is the dependency-free controller: native Fullscreen API on the document element (so dialogs and sheets in portals stay visible), else a fixed full-viewport layout with the page scroll locked (iPhone Safari). The Play button enters it from its own click; a direct visit shows a Start button. |
 | `PlayApp.tsx`, `router.tsx` | The store's shell (top bar, footer, toasts) and its own tiny router. It knows nothing about the docs router. |
 | `pages/`, `components/` | Store home, item page, collection, How to use Goozz; hero carousel, shelves, tiles, covers. |
-| `data/inventory.ts` | The inventory: the store's items (13 games, apps, scenes, films and artworks) and the library pieces the docs' `/showcase` lists (13), built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
+| `data/inventory.ts` | The inventory: the store's items (7: three games, one app and three films) and the library pieces the docs' `/showcase` lists (13), built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
 | `data/source.ts` | **The only file that imports the docs site's data** (`@/docs/content`, fonts, the agent prompt, the icon count). |
 | `data/progress.ts`, `progress.tsx` | Collecting, achievements, rank, the chest (localStorage key `gz-play`, this device only). |
 | `data/howto.ts` | Install paths, quest steps and code samples of How to use Goozz. |
 | `play.css` | All the store's styles, scoped to `.play`, written with the kit's `--gz-*` tokens. |
 | `art/` | `prompts.json` (art prompts and alt text) and `manifest.json` (which art files exist). |
 
-Prerendering (`scripts/prerender.mjs`) writes one HTML page per route, `play/catalog.json` and `play/catalog.md` (generated from the
+Prerendering (`scripts/prerender.mjs`) writes one HTML page per route (player routes too, `noindex` and left out of the sitemap with a reason, `sitemapExclusions()` in `scripts/agent-files.mjs`), `play/catalog.json` and `play/catalog.md` (generated from the
 same data), a sitemap entry per page and a store section in `llms.txt` / `llms-full.txt`.
 
 ## Art
 
-Every capsule has art in `public/play/art/` (12 AI-generated capsules at 616x353 and `@2x`, 3 heroes at 1920x620, plus the Aegon film's own poster, below; art made for library pieces is not shipped), listed in `art/manifest.json`
+Every capsule has art in `public/play/art/` (6 AI-generated capsules at 616x353 and `@2x` and 2 AI-generated heroes at 1920x620, plus two heroes and the Aegon film's capsule that are not generated, below; art of items that left the store was removed), listed in `art/manifest.json`
 and **AI-generated with OpenAI gpt-image-2 via the Solo Engineer LLM gateway** (December 2026; prompts in `art/prompts.json`). An item
 without a manifest entry draws a styled fallback made of the kit's own illustrations (`public/art/<material>/`), so the store
 never shows a hole. More art, or a redo, needs no code change:
 
 ```sh
-OPENAI_API_KEY=... node scripts/play-art.mjs            # missing images only; or: node scripts/play-art.mjs tiny-farm spatial-parallax-hero
+OPENAI_API_KEY=... node scripts/play-art.mjs            # missing images only; or: node scripts/play-art.mjs tiny-farm tiny-farm-hero
 OPENAI_IMAGE_MODEL=gpt-image-1                          # optional, the default
 ```
 
@@ -37,6 +38,10 @@ OPENAI_IMAGE_MODEL=gpt-image-1                          # optional, the default
 itself, printing only file names), converts to WebP with ImageMagick (capsule 616x353 and `@2x`, hero 1920x620) into
 `public/play/art/`, and records the files in `art/manifest.json`. Nothing is generated by the build. Record the model and date in
 `THIRD_PARTY_NOTICES.md` when art changes. Prompts ask for no text, no logos, no people and no existing game IP.
+
+### Art that is not generated
+
+`pump-station-hero.webp` is the AI-generated pump-station capsule enlarged and blurred into a backdrop (derived, no new art; its prompt entry is `"fixed": true`).
 
 ### The Aegon film's poster (not generated)
 

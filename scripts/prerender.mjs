@@ -8,13 +8,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { articleToMarkdown, lang as mdLang, parseHtml, toMarkdown } from "./html-to-md.mjs";
 import { TINT_DEFAULT_SENTENCE } from "../packages/goozz-ui-icons/src/roles.ts";
-import { auditAgentFiles, auditSourceDocs, factsMarkdown, lastModified, robotsTxt, SITEMAP_EXCLUDED, sitemapXml, twinOf } from "./agent-files.mjs";
+import { auditAgentFiles, auditSourceDocs, factsMarkdown, lastModified, robotsTxt, sitemapExclusions, sitemapXml, twinOf } from "./agent-files.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playerRoutes, playerIdOf, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
@@ -252,7 +252,8 @@ for (const p of pages) {
 }
 
 // ---- Goozz Play (src/play): the store, its own layout, one prerendered page per route
-const playPaths = playRoutes(PLAY_ITEMS).map((r) => (r === "/" ? PLAY_BASE : `${PLAY_BASE}${r}`));
+const playPaths = [...playRoutes(PLAY_ITEMS), ...playerRoutes(PLAY_ITEMS)].map((r) => (r === "/" ? PLAY_BASE : `${PLAY_BASE}${r}`));
+const SITEMAP_EXCLUDED = sitemapExclusions(playPaths);
 const playAbs = (path) => `${SITE.url}${path}/`;
 /** A site route as its canonical URL: trailing slash, then the #anchor if there is one. */
 const siteAbs = (to) => { const [path, hash] = to.split("#"); return `${SITE.url}${path === "/" ? "" : path}/${hash ? `#${hash}` : ""}`; };
@@ -311,7 +312,7 @@ for (const path of playPaths) {
   const rel = path === PLAY_BASE ? "/" : path.slice(PLAY_BASE.length);
   const m = playMeta(rel, PLAY_ITEMS);
   const item = PLAY_ITEMS.find((i) => `/${i.id}` === rel);
-  const crumbs = [{ name: "Goozz Play", path: PLAY_BASE }, ...(rel === "/" ? [] : [{ name: item ? item.title : rel === "/how-to" ? "How to use Goozz" : "Your collection", path }])];
+  const crumbs = [{ name: "Goozz Play", path: PLAY_BASE }, ...(rel === "/" ? [] : [{ name: item ? item.title : playerIdOf(rel) ? `Play ${PLAY_ITEMS.find((i) => i.id === playerIdOf(rel)).title}` : rel === "/how-to" ? "How to use Goozz" : "Your collection", path }])];
   const ld = rel === "/"
     ? [json({ "@context": "https://schema.org", "@type": "CollectionPage", name: m.title, description: m.description, url: url(path), hasPart: PLAY_ITEMS.map((i) => ({ "@type": "CreativeWork", name: i.title, description: i.pitch, url: playAbs(`${PLAY_BASE}/${i.id}`) })) })]
     : item ? [json({ "@context": "https://schema.org", "@type": "CreativeWork", name: item.title, description: item.pitch, url: url(path), isPartOf: { "@type": "CollectionPage", name: "Goozz Play", url: url(PLAY_BASE) }, ...(item.terms ? {} : { license: "https://opensource.org/licenses/MIT", codeRepository: SITE.repo }) }), ...filmLd(item)]
@@ -490,7 +491,7 @@ ${factsMarkdown(facts)}
 ## Where to go
 
 - [Docs (introduction)](${mdUrl("/docs")}), [installation](${mdUrl("/docs/installation")}), [components](${SITE.url}/llms.txt) (every component, with its exports, in llms.txt) and [llms-full.txt](${SITE.url}/llms-full.txt) (every component with usage, props, an example and source).
-- [Goozz Play](${SITE.url}${PLAY_BASE}.md): the store of finished games, apps, 3D scenes, films and artworks made with the kit.
+- [Goozz Play](${SITE.url}${PLAY_BASE}.md): the store of finished games, apps and films made with the kit.
 - [Playground](${mdUrl("/playground")}) and [Library showcase](${mdUrl("/showcase")}).
 
 ## Questions
@@ -550,7 +551,7 @@ ${[...gs, ...fontPages].map(item).join("\n")}
 
 ## Goozz Play (the store)
 
-${SITE.url}${PLAY_BASE}/ is a game-store style showcase of the finished games, apps, 3D scenes, films and artworks made with Goozz UI (the library pieces they are made from are on ${SITE.url}/showcase): ${PLAY_ITEMS.length} items on ${PLAY_SHELVES.length} shelves (${PLAY_SHELVES.map((s) => s.title).join(", ")}), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free and open source (MIT); no ratings, download counts or third-party projects. "Your collection" (${SITE.url}${PLAY_BASE}/collection/) is the visitor's own progress on their device: it is not indexed and not listed here.
+${SITE.url}${PLAY_BASE}/ is a game-store style showcase of the finished games, apps and films made with Goozz UI (the library pieces they are made from are on ${SITE.url}/showcase): ${PLAY_ITEMS.length} items on ${PLAY_SHELVES.length} shelves (${PLAY_SHELVES.map((s) => s.title).join(", ")}), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free and open source (MIT); no ratings, download counts or third-party projects. "Your collection" (${SITE.url}${PLAY_BASE}/collection/) is the visitor's own progress on their device: it is not indexed and not listed here.
 
 - [Goozz Play (Markdown)](${SITE.url}${PLAY_BASE}.md): the whole catalog as Markdown, the same text as [catalog.md](${SITE.url}${PLAY_BASE}/catalog.md); [catalog.json](${SITE.url}${PLAY_BASE}/catalog.json) is the machine-readable version. Each item has its pitch, tags, what is inside, install command, code samples and source.
 - [How to use Goozz](${mdUrl(`${PLAY_BASE}/how-to`)}): install paths (npm, shadcn registry, CSS, icons, MCP, the one-prompt setup), a ${QUEST_STEPS.length}-step quest, theming and the agent prompt.

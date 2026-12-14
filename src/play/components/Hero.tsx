@@ -13,8 +13,8 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "./icons";
 const ROTATE_MS = 7000;
 
 /**
- * The featured carousel. The launch film is the first slide (the Aegon film is a film slide too) (a click-to-load poster, YouTube is not contacted before the press),
- * then a few other items. It rotates by itself only when the visitor has not asked for reduced motion, and stops while the pointer
+ * The featured carousel. The launch film is the first slide; a film that lives on YouTube (the launch film, the Aegon film) shows a click-to-load
+ * poster, and YouTube is not contacted before the press. The other slides are games and apps. It rotates by itself only when the visitor has not asked for reduced motion, and stops while the pointer
  * or focus is inside, while a film plays, or after the visitor presses Pause. Previous and Next name the slide they go to.
  * Every slide is in the HTML (hidden ones are `hidden`), so a reader without JavaScript or an agent sees all of them.
  */

@@ -48,6 +48,12 @@ export const SITEMAP_EXCLUDED = {
   "/play/collection": "Per-visitor progress kept on the visitor's device: nothing to index, nothing for an agent to read.",
 };
 
+/** The in-store player pages (/play/<id>/play): a full-viewport game shell with nothing to read, so prerendered (a direct visit works) but not indexed. */
+export const PLAYER_ROUTE = /^\/play\/[a-z0-9-]+\/play$/;
+export const PLAYER_EXCLUSION_REASON = "The in-store game player: a full-viewport game shell with a Start button, nothing to read or index. Its item page, which is in the sitemap, describes the game.";
+/** SITEMAP_EXCLUDED plus the player route of each of `ids`, for the build and its audit. */
+export const sitemapExclusions = (playPaths) => ({ ...SITEMAP_EXCLUDED, ...Object.fromEntries(playPaths.filter((p) => PLAYER_ROUTE.test(p)).map((p) => [p, PLAYER_EXCLUSION_REASON])) });
+
 export const sitemapXml = (siteUrl, entries) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.map((e) => `  <url><loc>${siteUrl}${e.path === "/" ? "/" : `${e.path}/`}</loc><lastmod>${e.lastmod}</lastmod><priority>${e.priority}</priority></url>`).join("\n")}

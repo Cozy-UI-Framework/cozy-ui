@@ -1,0 +1,103 @@
+import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { GameShell, GameShellStage } from "@/components/ui/game-shell";
+import { GoozzSoundProvider } from "@/components/ui/sound";
+import { ArrowLeft, Play, Trophy, Volume2, VolumeX } from "@goozz-ui/icons";
+import { gameComponent } from "../data/source";
+import { playerFullscreen } from "../fullscreen";
+import { PlayLink } from "../router";
+import { useProgress } from "../progress";
+import { useStore } from "../store";
+import { NotFound } from "./NotFound";
+
+const useFullscreen = () => useSyncExternalStore(playerFullscreen.subscribe, playerFullscreen.get, () => "off" as const);
+
+function FullscreenIcon({ exit }: { exit: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={exit ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
+    </svg>
+  );
+}
+
+/**
+ * The in-store player (/play/<id>/play): a game or app of the store inside a Goozz GameShell, with a top bar (Back, title, sound,
+ * fullscreen, the collection chip) and the game filling the rest. The game is the docs example itself, loaded when the visitor
+ * starts it. Pressing Play on a tile enters fullscreen from that click (see ../fullscreen.ts) and the game starts at once; a direct
+ * visit shows a Start button, because a browser only grants fullscreen to a press.
+ */
+export function PlayerPage({ id }: { id: string }) {
+  const { items } = useStore();
+  const item = items.find((i) => i.id === id);
+  const progress = useProgress();
+  const fs = useFullscreen();
+  const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const gameRef = useRef<HTMLDivElement>(null);
+  const Game = useMemo(() => (item?.game ? gameComponent(item.game.example) : null), [item?.game]);
+  const open = progress.open;
+
+  // Arriving from the Play button: its click already asked for fullscreen, so start the game now.
+  useEffect(() => { if (playerFullscreen.consumeIntent()) setStarted(true); }, []);
+  // Leaving the player leaves fullscreen.
+  useEffect(() => () => { void playerFullscreen.exit(); }, []);
+  // Starting counts the game toward the collection, and moves focus into it.
+  useEffect(() => {
+    if (!started || !item) return;
+    open(item.id);
+    const t = window.requestAnimationFrame(() => gameRef.current?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(t);
+  }, [started, item?.id, open]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!item || !Game) return <NotFound />;
+  const on = fs !== "off";
+  const start = () => { void playerFullscreen.enter(); setStarted(true); };
+  return (
+    <div className="pl-player" data-fullscreen={on || undefined} data-mode={fs}>
+      <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
+        <GameShell layout="container" className="pl-player__shell">
+          <div className="pl-player__bar" role="toolbar" aria-label={`${item.title}: controls`}>
+            <Button asChild variant="outline" size="sm">
+              <PlayLink to={`/${item.id}`}><ArrowLeft size={18} tint={false} aria-hidden />Back<span className="gz-sr-only"> to {item.title}</span></PlayLink>
+            </Button>
+            <h1 className="pl-player__title">{item.title}</h1>
+            <div className="pl-player__tools">
+              <Button variant="outline" size="icon" aria-pressed={!muted} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
+                {muted ? <VolumeX size={20} tint={false} aria-hidden /> : <Volume2 size={20} tint={false} aria-hidden />}
+              </Button>
+              <Button variant="outline" size="icon" aria-pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} title={on ? "Exit fullscreen" : "Fullscreen"} onClick={() => void playerFullscreen.toggle()}>
+                <FullscreenIcon exit={on} />
+              </Button>
+              <PlayLink to="/collection" className="gz-card gz-card--interactive pl-chip pl-player__chip">
+                <Trophy size={20} aria-hidden />
+                <span className="pl-chip__text"><strong>{progress.state.collected.length}/{progress.total}</strong><span className="gz-sr-only"> collected. Rank {progress.rank}. Open your collection</span></span>
+                <Progress value={progress.state.collected.length} max={progress.total} size="sm" tone={progress.complete ? "success" : "reward"} aria-hidden className="pl-chip__bar" />
+              </PlayLink>
+            </div>
+          </div>
+          <GameShellStage label={`${item.title}, playing area`} className="pl-player__stage">
+            {started ? (
+              <div ref={gameRef} tabIndex={-1} className="pl-player__game" data-flush={item.game?.flush || undefined}>
+                <div className={item.game?.flush ? "doc-stage doc-stage--flush" : "doc-stage"}>
+                  <Suspense fallback={<div className="pl-player__loading" role="status">Loading {item.title}</div>}><Game /></Suspense>
+                </div>
+              </div>
+            ) : (
+              <div className="pl-player__start">
+                <Card className="pl-player__card">
+                  <p className="pl-eyebrow">Ready to play</p>
+                  <h2 className="pl-h2">{item.title}</h2>
+                  <p className="pl-muted">{item.pitch}</p>
+                  <Button variant="reward" size="lg" autoFocus onClick={start}><Play size={20} tint={false} aria-hidden />Start<span className="gz-sr-only">: {item.title}, in fullscreen</span></Button>
+                  <p className="pl-muted pl-player__hint">Starts in fullscreen. Press Esc to leave it; the buttons above stay.</p>
+                </Card>
+              </div>
+            )}
+          </GameShellStage>
+        </GameShell>
+      </GoozzSoundProvider>
+    </div>
+  );
+}

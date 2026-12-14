@@ -94,8 +94,7 @@ export function ItemPage({ id }: { id: string }) {
             <PlayButton item={item} size="lg" className="pl-buybox__play" />
             <ul className="pl-links">
               {item.docs && <li><a href={docsUrl(item.docs.to)}>{item.docs.label}</a></li>}
-              {!item.play.store && <li><a href={docsUrl(item.play.to)}>Docs page</a></li>}
-              {item.external && <li><a href={item.external.href} rel="noopener">{item.external.label} <ExternalLink size={14} aria-hidden /></a></li>}
+                            {item.external && <li><a href={item.external.href} rel="noopener">{item.external.label} <ExternalLink size={14} aria-hidden /></a></li>}
               <li><a href={sourceUrl(item.source)} rel="noopener">Source on GitHub</a></li>
               <li><a href={playUrl(`/${item.id}`)}>Permanent link</a></li>
             </ul>

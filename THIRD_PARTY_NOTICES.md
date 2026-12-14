@@ -39,7 +39,7 @@ OpenAI gpt-image-2 via the Solo Engineer LLM gateway, in December 2026, from the
 images in that folder, converted to WebP). They show no people, text, logos or existing game characters, and are released under the
 repository's MIT license. `scripts/play-art.mjs` can make more with an OpenAI key.
 
-The one exception is the Aegon film's art (`public/play/art/aegon-film.webp`, `aegon-film@2x.webp`, `aegon-film-hero.webp`): it is not AI-generated here. The
+Two exceptions. `pump-station-hero.webp` is the AI-generated pump-station capsule enlarged and blurred into a slide backdrop (derived, no new art). The other is the Aegon film's art (`public/play/art/aegon-film.webp`, `aegon-film@2x.webp`, `aegon-film-hero.webp`): it is not AI-generated here. The
 capsule is the thumbnail of the owner's own YouTube video ("Aegon conquest Westeros - created with Goozz UI", Solo Engineer, https://www.youtube.com/watch?v=aN1HLmfZhbU),
 cropped, placed on a matching paper background and converted to WebP; the hero is plain paper of the same colour. The video and its thumbnail belong to their
 publisher, Solo Engineer, and are shown here as the poster of a link to it; they are not covered by the repository's MIT licence on that account.
