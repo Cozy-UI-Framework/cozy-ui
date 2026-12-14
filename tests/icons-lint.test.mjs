@@ -106,12 +106,17 @@ test("the generated React and data modules are up to date with the sources", () 
   }
 });
 
-test("the icon count written in the README, the docs nav, llms.txt and the skill is the set's", async () => {
+test("the icon count written in the README, the skill and the icons README is the set's; the docs and llms.txt compute it", async () => {
   const { readFileSync } = await import("node:fs");
   const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-  for (const file of ["../README.md", "../packages/goozz-ui-icons/README.md", "../src/docs/content.ts", "../scripts/prerender.mjs", "../skills/goozz-ui/SKILL.md"]) {
-    const counts = [...read(file).matchAll(/(\d+) (?:original line |cozy line )?icons/g)].map((m) => Number(m[1]));
+  // The three documents carry a marker that scripts/spatial-collect.mjs writes from the icon data (pnpm spatial:check fails when it is stale).
+  for (const file of ["../README.md", "../packages/goozz-ui-icons/README.md", "../skills/goozz-ui/SKILL.md"]) {
+    const counts = [...read(file).replace(/<!-- icons:count:(?:start|end) -->/g, "").matchAll(/(\d+) (?:original line |cozy line )?icons/g)].map((m) => Number(m[1]));
     assert.ok(counts.length, `${file} says how many icons`);
     for (const n of counts) assert.equal(n, ICONS.length, `${file} says ${n} icons`);
   }
+  // The docs and llms.txt never type it: they read ICON_COUNT, the length of the icon data.
+  for (const file of ["../src/docs/content.ts", "../scripts/prerender.mjs"]) assert.doesNotMatch(read(file), /\b\d{2,3} (?:original line |cozy line )?icons\b/, `${file} types an icon count`);
+  assert.match(read("../src/docs/content.ts"), /\$\{ICON_COUNT\} original line icons/);
+  assert.match(read("../scripts/prerender.mjs"), /\$\{ICON_COUNT\} icons/);
 });

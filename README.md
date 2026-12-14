@@ -39,7 +39,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 - **Works with three.js.** Drop Goozz controls into any three.js (r159+) scene built with React Three Fiber v9 and `@react-three/xr` v6. They are real meshes that share your camera, lights and depth.
 - **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
 - **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards and 20+ more take plain data and emit events. You keep your game logic, store and checkout.
-- **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are 160 cozy line icons with lucide-react names and props, so moving over is one import. A soft tint is on by default and uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
+- **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. A soft tint is on by default and uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
 - **It sounds like it looks.** Lofi UI sound synthesised in code for every material: no audio files to license or ship.
 - **Fast to adopt.** Free and MIT. npm, the shadcn registry or plain CSS; an AI agent installs it in one prompt; an MCP server gives Claude, Cursor and Copilot the real docs.
 
@@ -71,7 +71,7 @@ Rules:
 1. Do not change existing global styles (body, fonts, :root). In an existing app, scope Goozz UI with data-material on the section that uses it.
 2. Do not overwrite a file that was customized locally. On a conflict, stop and ask me.
 3. Run the project's build and tests before installing and after, and report only new failures as caused by this install.
-Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Browse them at https://www.goozz.io/docs/icons.
+Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where the project imports an icon from lucide-react that Goozz Icons has, swap the import line; leave the others on lucide-react. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Browse them at https://www.goozz.io/docs/icons.
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 <!-- agent-prompt:end -->

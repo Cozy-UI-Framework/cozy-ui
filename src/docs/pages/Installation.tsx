@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentPrompt } from "../site/AgentPrompt";
 import { CodeBlock } from "../site/CodeBlock";
 import { Link } from "../site/router";
+import { TintSentence } from "../site/TintSentence";
 import { REGISTRY_LEGACY_NAMESPACE, REGISTRY_NAMESPACE, REGISTRY_URL } from "../content";
 
 const ns = REGISTRY_NAMESPACE;
@@ -131,7 +132,7 @@ export function Installation() {
         and the registry components that use icons install it for you. Add it yourself to use the icons in your app. They take
         lucide-react's names and props (<code className="doc-inline">size</code>, <code className="doc-inline">color</code>,{" "}
         <code className="doc-inline">strokeWidth</code>, <code className="doc-inline">absoluteStrokeWidth</code>), so a shadcn/ui project moves over by
-        changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it.
+        changing the import line; an icon Goozz Icons does not have can stay on lucide-react next to it. <TintSentence />
       </p>
       <CodeBlock code="npm install @goozz-ui/icons" />
       <CodeBlock className="mt-3" title="Moving off lucide-react" code={`- import { Search, Settings, X } from "lucide-react";

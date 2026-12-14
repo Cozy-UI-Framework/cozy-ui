@@ -126,7 +126,7 @@ function Shell() {
     setMenu(false);
     const title = path === "/" ? `${SITE.name}: ${SITE.tagline}` : page?.group === "Components" ? `${page.title}: playful 3D React component for shadcn/ui · ${SITE.name}` : `${page?.title ?? "Not found"} · ${SITE.name}`;
     document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", page?.description ?? SITE.description);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page?.description ?? SITE.summary);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `${SITE.url}${path === "/" ? "/" : `${path}/`}`);
   }, [path, page]);
 

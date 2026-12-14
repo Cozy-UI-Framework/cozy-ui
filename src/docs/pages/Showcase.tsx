@@ -44,7 +44,7 @@ export function Showcase() {
                       <CardContent className="showcase-card__body">
                         <h3 className="showcase-card__title" id={`lib-${i.id}`}><Icon size={26} aria-hidden /> {i.title}</h3>
                         <p className="showcase-card__tag"><Badge variant="outline">{i.tagline}</Badge></p>
-                        <p className="showcase-card__text">{i.pitch}</p>
+                        <p className="showcase-card__text">{i.pitch}{i.fact && <> {i.fact.split("`").map((part, k) => (k % 2 ? <code key={k} className="doc-inline">{part}</code> : part))}</>}</p>
                         <p className="showcase-card__links">
                           <Link to={i.play.to}>{i.play.label}</Link>
                           {i.docs && <Link to={i.docs.to}>{i.docs.label}</Link>}

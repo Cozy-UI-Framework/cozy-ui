@@ -7,30 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
 import { playMeta, playRoutes } from "../src/play/meta.ts";
-import { FONT_FAMILIES } from "../src/docs/fonts.ts";
-
-const root = new URL("../", import.meta.url);
-const read = (p) => readFileSync(new URL(p, root), "utf8");
-const content = read("src/docs/content.ts");
-
-const rows = (start, end) => {
-  const block = content.slice(content.indexOf(start), content.indexOf(end));
-  return [...block.matchAll(/\{ slug: "([^"]+)", title: "([^"]+)", example: "([^"]+)", description: "((?:[^"\\]|\\.)*)" \}/g)].map((m) => ({ slug: m[1], title: m[2], example: m[3], description: m[4] }));
-};
-const demos = rows("export const demos = [", "/** The playground demos");
-const blocks = rows("export const blocks = [", "/** The published package");
-const spatialDemos = new Set(["pump-station", "spatial-parallax"]);
-const sections = (name) => {
-  const src = content.slice(content.indexOf(`export const ${name}`));
-  return [...src.slice(0, src.indexOf("];")).matchAll(/\["([^"]+)", \[([^\]]*)\]\]/g)].map((m) => [m[1], [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1])]);
-};
-const counts = { components: 100, gameComponents: 34, spatialComponents: 75, icons: 160 };
-const items = buildInventory({
-  demos, blocks, spatialDemos, fonts: FONT_FAMILIES, gameSections: sections("GAME_SECTIONS"), spatialSections: [["Controls", ["spatial-button"]]],
-  palettes: ["village", "meadow", "lotus", "river", "lantern"], materials: ["plastic", "glass", "paper"], counts,
-});
-
-const store = storeItems(items), library = libraryItems(items);
+import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
 
 test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typed here) and all appear", () => {
   assert.ok(demos.length >= 6 && blocks.length >= 3, `${demos.length} demos, ${blocks.length} blocks`);
