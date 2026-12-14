@@ -439,6 +439,25 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .gz-icons-gallery__tile:focus-visible { outline: 3px solid var(--gz-ring); outline-offset: 2px; }
 .gz-icons-gallery__name { max-width: 100%; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; color: var(--gz-text-muted); }
 
+/* Icons gallery: the popover that opens on the clicked icon */
+.gz-popover.gz-icons-pop { width: 440px; max-width: calc(100vw - 24px); padding: 12px; }
+/* The body scrolls when neither side of the cell has room for it (a phone), so the board never leaves the screen. */
+.gz-icons-pop__body { display: grid; gap: 10px; max-height: calc(var(--radix-popover-content-available-height, 100vh) - 30px); overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 8px; }
+.gz-icons-pop__head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.gz-icons-pop__icon { display: grid; place-items: center; flex-shrink: 0; width: 68px; height: 68px; border-radius: var(--gz-radius-lg); background: var(--gz-surface-sunken); color: var(--gz-text); }
+.gz-icons-pop__name { margin: 0; font-family: var(--gz-font-family-display); font-size: 18px; overflow-wrap: anywhere; }
+.gz-icons-pop__state { margin: 2px 0 0; font-size: 13px; color: var(--gz-text-muted); }
+.gz-icons-pop__state[data-result="copied"] { color: var(--gz-text); font-weight: 600; }
+.gz-icons-pop .doc-code + .doc-code { margin-top: 0; }
+/* One line per statement: the package name never splits at its hyphen; a line too long for a phone scrolls sideways. */
+.gz-icons-pop .doc-code pre { padding: 10px 12px; font-size: 12px; white-space: pre; overflow-x: auto; }
+.gz-icons-pop .doc-code__title { min-height: 34px; }
+.gz-icons-pop__svg { justify-self: start; }
+.gz-icons-gallery__tile[aria-expanded="true"] { border-color: var(--gz-ring); }
+@media (prefers-reduced-motion: reduce) {
+  .gz-popover.gz-icons-pop, .gz-popover.gz-icons-pop[data-state="closed"] { animation: none; }
+}
+
 /* ---- Library showcase (/showcase): kit Cards in a grid. Tokens only. */
 .showcase-grid { display: grid; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .showcase-card { height: 100%; }
