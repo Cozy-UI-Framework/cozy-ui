@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-DJN4zPsg.js";var t=e(`shopping-basket`,[`M4 10.5h16l-1.7 8a2 2 0 0 1-2 1.5H7.7a2 2 0 0 1-2-1.5Z`,`M7.5 10.5L10 5`,`M16.5 10.5L14 5`,`M3 10.5h18`,`M9.5 14v2.5`,`M14.5 14v2.5`],[[`secondary`,`#F4D98B`,`M4 10.5h16l-1.7 8a2 2 0 0 1-2 1.5H7.7a2 2 0 0 1-2-1.5Z`]]);export{t};

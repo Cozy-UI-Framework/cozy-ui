@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-B0c4aSCx.js";var t=e(`rotate-ccw`,[`M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9`,`M4.5 4.5V9H9`]);export{t};

@@ -1,6 +1,6 @@
 # Playground
 
-12 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
+13 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
@@ -35,6 +35,12 @@ An original layered village under one camera: drag to pan, scroll to zoom, slide
 Play →
 
 ## Playable Games
+
+**Goozz Grand Prix** Game
+
+Race through Honeyhill Village in a toy kart. Chain drifts, jump ramps and collect power-ups against seven rivals or chase your best solo time.
+
+Play →
 
 **Bloomguard** Game
 

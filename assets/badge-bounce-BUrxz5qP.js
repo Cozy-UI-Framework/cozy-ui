@@ -1,1 +1,0 @@
-import{t as e}from"./badge-Be1O8JO5.js";import{n as t}from"./art-BB-R6MtQ.js";import{Qn as n}from"./index-DJN4zPsg.js";var r=n();function i(){return(0,r.jsxs)(e,{bounce:!0,variant:`outline`,children:[(0,r.jsx)(t,{}),` +120`]})}export{i as default};

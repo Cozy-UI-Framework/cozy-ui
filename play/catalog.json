@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 10 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 11 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -12,6 +12,7 @@
       "title": "Games",
       "description": "Small games you can play right now, built only from kit parts.",
       "items": [
+        "honeyhill",
         "bloomguard",
         "last-vesper",
         "duck-siege",
@@ -40,6 +41,44 @@
     }
   ],
   "items": [
+    {
+      "id": "honeyhill",
+      "title": "Goozz Grand Prix",
+      "shelf": "Games",
+      "tagline": "Kart racing in Honeyhill",
+      "pitch": "Race through Honeyhill Village in a toy kart.",
+      "description": "Race through Honeyhill Village in a toy kart. Chain drifts, jump ramps and collect power-ups against seven rivals or chase your best solo time.",
+      "tags": [
+        "game",
+        "racing",
+        "3D"
+      ],
+      "inside": [
+        "Eight drivers and eight paint colours",
+        "Three-lap Grand Prix, Quick Race and Time Trial",
+        "Drift boosts, jump ramps and three items"
+      ],
+      "url": "https://www.goozz.io/play/honeyhill/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/honeyhill/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-honeyhill.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-honeyhill.tsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage, Progress, Button } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
     {
       "id": "bloomguard",
       "title": "Bloomguard",
