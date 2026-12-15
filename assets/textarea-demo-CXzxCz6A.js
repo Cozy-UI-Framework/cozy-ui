@@ -1,0 +1,1 @@
+import{t as e}from"./label-B2yURF7a.js";import{t}from"./textarea-DZR4CgD9.js";import{Qn as n}from"./index-DRSlxWVq.js";var r=n();function i(){return(0,r.jsxs)(`div`,{className:`grid w-full max-w-md gap-2`,children:[(0,r.jsx)(e,{htmlFor:`note`,children:`Note for your neighbour`}),(0,r.jsx)(t,{id:`note`,placeholder:`Come over for green tea this evening!`})]})}export{i as default};

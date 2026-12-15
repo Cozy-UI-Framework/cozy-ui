@@ -1,1 +1,0 @@
-import{t as e}from"./input-Bs4iXu9Z.js";import{Qn as t}from"./index-BmE4hd8b.js";var n=t();function r(){return(0,n.jsx)(e,{className:`max-w-sm`,placeholder:`Name your village…`})}export{r as default};
