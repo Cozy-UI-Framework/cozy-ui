@@ -847,6 +847,11 @@
       "group": "Demos"
     },
     {
+      "path": "/demos/bloomguard",
+      "title": "Bloomguard",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/last-vesper",
       "title": "The Last Vesper",
       "group": "Demos"

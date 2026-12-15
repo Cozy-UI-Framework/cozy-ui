@@ -102,6 +102,8 @@ const ACT = {
 /** The Goozz Play art: one capsule (616x353, written at 1x, 2x and 3x) and, for the featured items, one hero backdrop
  *  (1920x620, at 1x and 2x, in `heroPalette`). `scene` is a harness scene, played with `actions`; `frames` are real frames of a film. */
 const STORE = [
+  { id: "bloomguard", title: ["Guard", "the Vale."], scene: "bloomguard", size: { w: 1180, h: 800 }, actions: [{ button: "Enter battle" }, { mouse: [5,5] }, { wait: 850 }], ...PLASTIC,
+    float: { scene: "score", q: "text=5v5" }, alt: "Bloomguard heroes and minions clash on the bridge in Lantern Vale." },
   { id: "last-vesper", title: ["The Last", "Vesper."], scene: "last-vesper", size: { w: 1180, h: 720 }, actions: [{ button: "Begin story" }, { button: "Enter duel" }, { wait: 600 }], ...PLASTIC, float: { scene: "score", q: "text=I" }, alt: "Agnes faces Corvin under an eclipse in The Last Vesper." },
   { id: "duck-siege", title: ["Defend", "Lotus Gate."], scene: "duck-siege", size: { w: 1180, h: 800 }, actions: [{ click: "Frost" }, { button: "Bend 4" }, { button: "Start wave 1" }, { mouse: [5,5] }, { wait: 4800 }], ...PLASTIC,
     float: { scene: "score", q: "text=Wave 1" }, alt: "Duck Siege in play with machines defending the winding path to Lotus Gate." },

@@ -49,6 +49,12 @@
       "file3x": "duck-siege@3x.webp",
       "alt": "Duck Siege in play with machines defending the winding path to Lotus Gate."
     },
+    "bloomguard": {
+      "file": "bloomguard.webp",
+      "file2x": "bloomguard@2x.webp",
+      "file3x": "bloomguard@3x.webp",
+      "alt": "Bloomguard heroes and minions clash on the bridge in Lantern Vale."
+    },
     "last-vesper": {
       "file": "last-vesper.webp",
       "file2x": "last-vesper@2x.webp",

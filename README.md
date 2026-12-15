@@ -102,6 +102,14 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 | [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
+### [Bloomguard · Lantern Vale](https://www.goozz.io/play/bloomguard/)
+
+[![Bloomguard on Goozz Play](public/play/art/bloomguard.webp)](https://www.goozz.io/play/bloomguard/play/)
+
+Pick Kiko, Moss or Luma, then choose Top, Mid or Bot. Four allied bots face five enemy heroes. Ping the minimap to rally allies, use brush to hide and defeat the Lotus King for a team buff. Escort your wave past a tower to expose the enemy core. This 3D match runs locally in your browser.
+
+Move with WASD, cast with Q/F/E/R, switch lanes with 1/2/3 and shop with B. On a phone, turn to landscape and use the stick and spell buttons. See the [game source](src/docs/bloomguard/) and [MOBA guide](.claude/skills/moba-game/SKILL.md).
+
 ### [The Last Vesper](https://www.goozz.io/play/last-vesper/)
 
 [![The Last Vesper on Goozz Play](public/play/art/last-vesper.webp)](https://www.goozz.io/play/last-vesper/play/)
