@@ -19,6 +19,7 @@ import VillageHud from "@/docs/examples/block-village-hud";
 import CharacterScreen from "@/docs/examples/block-character-screen";
 import VillageShop from "@/docs/examples/block-village-shop";
 import SkillTreeDemo from "@/docs/examples/skill-tree-demo";
+import Honeyhill from "@/docs/examples/demo-honeyhill";
 import Bloomguard from "@/docs/examples/demo-bloomguard";
 import LastVesper from "@/docs/examples/demo-last-vesper";
 import DuckSiege from "@/docs/examples/demo-duck-siege";
@@ -152,6 +153,7 @@ export const SCENES: Record<string, SceneDef> = {
   "spatial-panel": spatial("A sculpted 3D panel with buttons", SpatialPanelDemo),
   "spatial-perks": spatial("Level-up perk cards in 3D", SpatialPerkPickerDemo),
   // The store's games and app (Goozz Play), as the player runs them.
+  "honeyhill": {about:"Goozz Grand Prix in Honeyhill",kind:"stage",target:".honeyhill",render:()=> <Honeyhill />},
   "bloomguard": {about:"Bloomguard in Lantern Vale",kind:"stage",target:".bloomguard",render:()=> <Bloomguard />},
   "last-vesper": {about:"The Last Vesper",kind:"stage",target:".vesper",render:()=> <LastVesper />},
   "duck-siege": {about:"Duck Siege at Lotus Gate",kind:"stage",target:".duck-siege",render:()=> <DuckSiege />},

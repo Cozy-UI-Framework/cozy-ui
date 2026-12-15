@@ -102,6 +102,16 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 | [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
+### [Goozz Grand Prix · Honeyhill Village](https://www.goozz.io/play/honeyhill/)
+
+[![Goozz Grand Prix on Goozz Play](public/play/art/honeyhill.webp)](https://www.goozz.io/play/honeyhill/play/)
+
+Choose a driver and paint colour, then race seven rivals over three laps in Grand Prix, run a one-lap Quick Race or chase your best solo Time Trial. Race times stay on your device. The 3D view needs WebGL 2. A circuit map takes over when it is unavailable.
+
+Karts accelerate automatically. Steer with A/D, brake with S and hold Shift through a turn. Release to spend your drift charge. Use E for the stored item and P to pause. On a phone, rotate to landscape and hold a direction and Drift together.
+
+The [shared demo](src/docs/examples/demo-honeyhill.tsx) uses GameShell and Goozz Spatial. See the [circuit and simulation](src/docs/honeyhill/) and [kart racing guide](.claude/skills/kart-racing/SKILL.md).
+
 ### [Bloomguard · Lantern Vale](https://www.goozz.io/play/bloomguard/)
 
 [![Bloomguard on Goozz Play](public/play/art/bloomguard.webp)](https://www.goozz.io/play/bloomguard/play/)
