@@ -10,7 +10,7 @@ import {
   GameShellStage,
   useGameShellMobile,
 } from "@/components/ui/game-shell";
-import { Camera, Check, Palette, Volume2, VolumeX, List, PanelLeft } from "@goozz-ui/icons";
+import { Camera, Check, Ellipsis, Palette, Volume2, VolumeX, List, PanelLeft } from "@goozz-ui/icons";
 import { SelectionProvider, useSelection } from "@/components/ui/selection-core";
 import { GoozzSoundProvider, useGoozzSound, useOptionalGoozzSound } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
@@ -112,6 +112,7 @@ function PumpStationInner({
   const [inspectorOpen, setInspectorOpen] = React.useState(true);
   const [spatialPanelOpen, setSpatialPanelOpen] = React.useState(true);
   const [logOverlayOpen, setLogOverlayOpen] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
   const [cameraPreset, setCameraPreset] = React.useState<"front" | "behind" | "overview">("overview");
   const [series, setSeries] = React.useState<TimeSeries[]>(INITIAL_SERIES);
   const [events, setEvents] = React.useState<string[]>([
@@ -512,9 +513,10 @@ function PumpStationInner({
             <PanelLeft size={18} tint={false} aria-hidden />
             Inspector
           </Button>
-          <GameShellMenu title="Pump Station" merge={false}>
-            {menuEntries}
-          </GameShellMenu>
+          {/* The strip sits outside the shell, so this button opens the shell's own menu (rendered below, its trigger hidden). */}
+          <Button size="icon-sm" variant="outline" aria-label="Pump Station menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+            <Ellipsis size={20} tint={false} aria-hidden />
+          </Button>
         </div>
       </div>
 
@@ -551,6 +553,9 @@ function PumpStationInner({
 
         {/* Stacked overlay for telemetry event logs (Escape closes only this layer first!) */}
         {logsOverlay}
+        <GameShellMenu title="Pump Station" merge={false} open={menuOpen} onOpenChange={setMenuOpen} hidden>
+          {menuEntries}
+        </GameShellMenu>
       </GameShell>
     </div>
   );
