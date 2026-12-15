@@ -353,6 +353,11 @@
 .pl-player__game > .doc-stage { flex: 1 1 auto; border: 0; border-radius: 0; min-height: 0; }
 .pl-player__game > .doc-stage--flush { display: flex; flex-direction: column; }
 .pl-player__game > .doc-stage--flush > * { flex: 1 1 auto; min-height: 0; }
+/* Desktop: a full-bleed scene fills the screen inside a margin, not flush against its edges. */
+@media (min-width: 768px) {
+  .pl-player__game[data-flush] { height: 100%; }
+  .pl-player__game > .doc-stage--flush { padding: clamp(12px, 2vw, 24px); }
+}
 .pl-player__loading { display: grid; place-items: center; min-height: 240px; color: var(--gz-text-muted); }
 .pl-player__start { display: grid; place-items: center; min-height: 100%; padding: 16px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gz-reward) 22%, transparent), transparent 60%), var(--gz-page); }
 .pl-player__card { display: grid; justify-items: center; gap: 10px; max-width: 460px; padding: clamp(20px, 4vw, 32px); text-align: center; }
@@ -438,11 +443,80 @@
   .duck-siege .rack .launch { font-size: 12px; }
 }
 
-/* Achievement badges fit in the title bar, clear of the board and menu. */
-body:has(.pl-player[data-wide-phone]) [data-sonner-toaster][data-y-position="top"]:has(.gz-toast--achievement) {
-  top: max(3px, env(safe-area-inset-top, 0px)) !important;
-  .gz-toast--achievement { min-height: 0; padding: 3px 10px; width: fit-content; margin-inline: auto; }
-  .gz-toast--achievement [data-icon], .gz-ach-toast__medal { width: 30px; height: 30px; }
-  .gz-ach-toast { display: none; }
-  .gz-toast--achievement [data-content] { gap: 0; }
+
+/* A running game owns the whole stage. The menu is a sibling of the game,
+   so inner HUDs can still merge their controls into the host menu. */
+.pl-player .pl-player__shell:has(> [data-running]) { grid-template-rows: minmax(0, 1fr); }
+.pl-player__shell > .pl-player__bar[data-running] {
+  position: absolute; inset: 0 0 auto;
+  border-radius: 0 0 var(--gz-radius-lg) var(--gz-radius-lg);
+  z-index: 12;
+}
+.pl-player__bar[data-running]:not([data-compact]) {
+  transform: translateY(-100%);
+  transition: transform var(--gz-motion-base) var(--gz-motion-ease-out);
+  &:is(:hover, :focus-within) { transform: none; }
+}
+.pl-player__handle {
+  position: absolute; top: 100%; right: 16%; cursor: pointer;
+  background: var(--gz-surface); color: var(--gz-text); letter-spacing: 3px;
+  width: 64px; min-height: 26px; border: 2px solid var(--gz-outline);
+  border-top: 0; border-radius: 0 0 16px 16px;
+}
+.pl-player .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: 45% max(6px, env(safe-area-inset-right)) auto auto;
+  width: auto; height: auto; padding: 0; border: 0; background: transparent;
+  .pl-player__title { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  > .gz-button { margin: 0; width: 44px; height: 44px; border-radius: 50%; opacity: .86; }
+  > .gz-button:is(:focus-visible,:hover,[aria-expanded=true]) { opacity: 1; }
+}
+.pl-player__reward {
+  position: absolute; top: max(82px, calc(env(safe-area-inset-top) + 70px)); right: max(20px, env(safe-area-inset-right));
+  z-index: 11; pointer-events: none; display: flex; align-items: center; gap: 8px;
+  max-width: min(300px, 70%); padding: 7px 14px; font-weight: 700; font-size: 14px;
+  border-radius: 22px; background: var(--gz-surface); color: var(--gz-text);
+  border: 2px solid var(--gz-outline); box-shadow: 0 3px var(--gz-outline);
+}
+.pl-player__shell:has([data-compact]) .pl-player__reward {
+  inset: auto auto max(12px, env(safe-area-inset-bottom)) 50%;
+  transform: translateX(-50%); width: max-content; font-size: 12px; padding: 4px 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-player__bar[data-running] { transition: none; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .pl-top { position: relative; }
+  .pl-top__row { padding-block: 6px; }
+  .pl-tabs { padding-block: 4px 16px; }
+}
+
+/* Keep the launcher clear of the board, action rail and zoom controls. */
+.pl-player[data-wide-phone]:is([data-game="tiny-farm"], [data-game="bop-the-mole"], [data-game="memory-match"]) {
+  --pl-rail: clamp(116px, 20vw, 180px);
+  &[data-game="memory-match"] { --pl-rail: 110px; }
+  .pl-player__shell .pl-player__bar[data-running][data-compact] {
+    inset: auto auto 12px calc(var(--pl-rail) / 2 - 22px);
+  }
+  .pl-player__reward {
+    inset: 10px auto auto calc(var(--pl-rail) / 2);
+    max-width: calc(var(--pl-rail) - 6px);
+    padding-inline: 6px; gap: 4px;
+    max-height: 60px; overflow: hidden;
+  }
+}
+.pl-player[data-wide-phone][data-game="duck-siege"] .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: auto auto calc(16svh + 22px) 8px;
+}
+
+/* A store item may already have earned a toast before Play was pressed. */
+body:has(.pl-player__bar[data-running]) [data-sonner-toaster] .gz-toast--achievement {
+  display: none !important;
+}
+
+/* The duel reserves the upper-left margin opposite the sound switch. */
+.pl-player[data-game="last-vesper"] .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: auto auto 22% 4px;
+}
+.pl-player[data-game="last-vesper"]:has(.v-select,.v-veil) .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: 6px auto auto max(12px,env(safe-area-inset-left));
 }

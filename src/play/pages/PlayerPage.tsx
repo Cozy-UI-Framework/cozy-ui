@@ -63,16 +63,23 @@ function FullscreenIcon({ exit }: { exit: boolean }) {
  * phone keeps only the title and one "⋯" menu holding the same controls, so the screen is about the game. The game's
  * own menu entries (Shop, Restart…) join that menu through GameShellMenu's merging.
  */
-function PlayerBar({ title, desktop, menu }: { title: string; desktop: ReactNode; menu: ReactNode }) {
+function PlayerBar({ title, desktop, menu, active }: { active: boolean; title: string; desktop: ReactNode; menu: ReactNode }) {
   const { isMobile } = useGameShell();
+
+  const hide = active && !isMobile;
+
   return (
-    <div className="pl-player__bar" data-compact={isMobile || undefined} role="toolbar" aria-label={`${title}: controls`}>
+    <div data-running={active || undefined}
+      className="pl-player__bar" data-compact={isMobile || undefined} role="toolbar" aria-label={`${title}: controls`}>
       {isMobile ? (
         <>
           <h1 className="pl-player__title">{title}</h1>
           {menu}
         </>
-      ) : desktop}
+      ) : <>
+        {desktop}
+        {hide && <button type="button" className="pl-player__handle" aria-label="Show player controls" onClick={(e) => e.currentTarget.parentElement?.querySelector("a")?.focus()}>•••</button>}
+      </>}
     </div>
   );
 }
@@ -98,6 +105,12 @@ export function PlayerPage({ id }: { id: string }) {
   const gameRef = useRef<HTMLDivElement>(null);
   const Game = useMemo(() => (item?.game ? gameComponent(item.game.example) : null), [item?.game]);
   const open = progress.open;
+  const [reward, setReward] = useState("");
+  useEffect(() => {
+    if (!reward) return;
+    const t = window.setTimeout(() => setReward(""), 2400);
+    return () => window.clearTimeout(t);
+  }, [reward]);
 
   // Arriving from the Play button: its click already asked for fullscreen, so start the game now.
   useEffect(() => { if (playerFullscreen.consumeIntent()) setStarted(true); }, []);
@@ -106,7 +119,7 @@ export function PlayerPage({ id }: { id: string }) {
   // Starting counts the game toward the collection, and moves focus into it.
   useEffect(() => {
     if (!started || !item) return;
-    open(item.id);
+    open(item.id, setReward);
     const t = window.requestAnimationFrame(() => gameRef.current?.focus({ preventScroll: true }));
     return () => window.cancelAnimationFrame(t);
   }, [started, item?.id, open]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -118,7 +131,7 @@ export function PlayerPage({ id }: { id: string }) {
     <div className="pl-player" data-game={game ? id : undefined} data-wide-phone={landscape || undefined} data-fullscreen={on || undefined} data-mode={fs} style={steadyHeight ? { "--pl-steady-h": `${steadyHeight}px` } as CSSProperties : undefined}>
       <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
         <GameShell layout="container" mobileBreakpoint={landscape ? 1025 : undefined} className="pl-player__shell">
-          <PlayerBar
+          <PlayerBar active={started}
             title={item.title}
             desktop={
               <>
@@ -161,6 +174,7 @@ export function PlayerPage({ id }: { id: string }) {
               </GameShellMenu>
             }
           />
+          {reward && <div role="status" className="pl-player__reward"><Trophy size={18} aria-hidden />{reward}</div>}
           <GameShellStage label={`${item.title}, playing area`} className="pl-player__stage">
             {game && started && !portraitAllowed && (
               <div className="pl-rotate">
@@ -187,7 +201,7 @@ export function PlayerPage({ id }: { id: string }) {
                   {noNativeFullscreen ? (
                     <p className="pl-muted pl-player__home-hint">Safari on iPhone keeps its bars. For the whole screen, tap Share, then Add to Home Screen, and play from there.</p>
                   ) : (
-                    <p className="pl-muted pl-player__hint">Starts in fullscreen. Press Esc to leave it; the buttons above stay.</p>
+                    <p className="pl-muted pl-player__hint">Starts in fullscreen. Press Esc to leave it; move to the top edge to show controls.</p>
                   )}
                 </Card>
               </div>

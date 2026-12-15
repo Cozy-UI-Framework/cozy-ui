@@ -54,6 +54,12 @@
       "file2x": "bloomguard@2x.webp",
       "file3x": "bloomguard@3x.webp",
       "alt": "Bloomguard heroes and minions clash on the bridge in Lantern Vale."
+    },
+    "last-vesper": {
+      "file": "last-vesper.webp",
+      "file2x": "last-vesper@2x.webp",
+      "file3x": "last-vesper@3x.webp",
+      "alt": "Agnes faces Corvin under an eclipse in The Last Vesper."
     }
   },
   "heroes": {

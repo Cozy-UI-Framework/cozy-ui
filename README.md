@@ -110,6 +110,16 @@ Pick Kiko, Moss or Luma, then choose Top, Mid or Bot. Four allied bots face five
 
 Move with WASD, cast with Q/F/E/R, switch lanes with 1/2/3 and shop with B. On a phone, turn to landscape and use the stick and spell buttons. See the [game source](src/docs/bloomguard/) and [MOBA guide](.claude/skills/moba-game/SKILL.md).
 
+### [The Last Vesper](https://www.goozz.io/play/last-vesper/)
+
+[![The Last Vesper on Goozz Play](public/play/art/last-vesper.webp)](https://www.goozz.io/play/last-vesper/play/)
+
+At dusk the abbey bell takes one memory from every house. Choose one of six witnesses, face the other five in single-player duels and uncover a different ending for each fighter. Ending seals stay on this device.
+
+Move with A/D, dash with I, strike with J, cast with K and hold L to guard. Guard just before impact to parry. At 100% ink, press U for your rite. P pauses. On a phone, rotate to landscape and drag the left pad while using the action buttons.
+
+The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
+
 ### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
 
 [![Duck Siege on Goozz Play](public/play/art/duck-siege.webp)](https://www.goozz.io/play/duck-siege/play/)
@@ -119,6 +129,8 @@ Build seven types of machines on twelve sites along a winding road. Each wave br
 Duck Siege uses the same [Lotus Drops voices](src/lib/lotus-drops.ts) as the UI. For a custom game mix, call `createLotusDrops(audioContext)` after a user gesture. Set channel percentages with `configure({ buttons: 65, combat: 65, rewards: 80 })`. Call `finish(true, "rare", false)` when the reward screen opens and `claimSound()` to end the phrase on collection. See the [game audio adapter](src/docs/duck-siege/audio.ts) for context cleanup and background music.
 
 More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
+
+Use **Inspect** in any Docs or Playground example to adjust the stage size, palette, material, paper motion and UI sound. **Code** opens beside the running preview on desktop and in a sheet on phones. For a hosted preview, wrap a game in `<GameShellViewport width={390}>` to give GameShell and `useGameShellMobile` the same logical width. Set width to zero to follow the browser. This sizes the stage and switches shell layouts without emulating browser media queries.
 
 ### Films made with Goozz UI
 

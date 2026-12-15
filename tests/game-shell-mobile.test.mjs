@@ -123,3 +123,24 @@ test("the store player on a phone: the title and one ⋯ menu with back, sound, 
   const css = read("src/play/play.css");
   assert.match(css, /\.pl-player\[data-fullscreen\] \.pl-player__bar\[data-compact\] \{ padding-left: max\(72px/, "iOS's fullscreen close keeps its corner");
 });
+
+test("the host viewport drives both the shell and pre-render layout hook", () => {
+  assert.match(shell, /export function GameShellViewport/);
+  assert.match(shell, /return width > 0 \? width < breakpoint : mobile/);
+  const preview = read("src/docs/site/Preview.tsx");
+  assert.match(preview, /<GameShellViewport width=\{width\}>/);
+  assert.match(preview, /sheet\.showModal\(\)/);
+  assert.match(preview, /sheet\.show\(\)/);
+  assert.equal(preview.match(/<Comp key=/g)?.length, 1);
+});
+
+test("game rewards are owned by the running stage, not the store header", () => {
+  const page = read("src/play/pages/PlayerPage.tsx");
+  assert.match(page, /open\(item\.id, setReward\)/);
+  assert.match(page, /<PlayerBar active=\{started\}/);
+  assert.match(page, /role="status" className="pl-player__reward"/);
+  assert.match(read("src/play/components/PlayButton.tsx"), /if \(item.game\) void playerFullscreen.enter\(\); else progress.open/);
+  const css = read("src/play/play.css");
+  assert.match(css, /\.pl-player__bar\[data-running\]\[data-compact\]/);
+  assert.doesNotMatch(css, /data-wide-phone\]\) \[data-sonner-toaster\]/);
+});

@@ -96,6 +96,7 @@ const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: s
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
   "bloomguard": { tagline: "Three-lane 5v5 MOBA", art: { icon: "Gamepad2", tone: "success", kit: "sprout" }, tags: ["game", "MOBA", "3D"], parts: ["GameShell", "GameShellStage", "GameShellOverlay", "GoozzSoundProvider", "Button"],
     inside: ["Three heroes with different combat roles", "Three lanes, six towers and two cores", "CPU opponents, lane orders and touch controls"] },
+  "last-vesper": { tagline: "Gothic paper duels", art: { icon: "Gamepad2", tone: "reward", kit: "barn" }, tags: ["game", "duel", "2D"], parts: ["GameShell", "GameShellStage", "GameShellHud", "Button", "Progress"], inside: ["Six fighters with distinct spells", "Five story duels and six endings", "Parallax scenery and touch controls"] },
   "duck-siege": { tagline: "Endless tower defense", art: { icon: "Gamepad2", tone: "reward", kit: "barn" }, tags: ["game", "strategy", "2D"], parts: ["GameShell", "Inventory", "PerkPicker", "RewardReveal", "GameMenu", "CurrencyBar"],
     inside: ["Seven machines and twelve build sites", "A boss every five waves", "Lotus Drops sound and local run records"] },
   "tiny-farm": { tagline: "Idle farming game", art: { icon: "Sprout", tone: "success", kit: "sprout" }, tags: ["game", "idle", "2D"], parts: ["Button", "Progress", "Sheet", "Dialog", "ToggleGroup"],
@@ -112,7 +113,7 @@ const partsSample = (names: readonly string[]): CodeSample => {
 };
 
 /** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
-export const STORE_DEMOS = ["bloomguard", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
+export const STORE_DEMOS = ["bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
 const appCategory = (slug: string): PlayCategory => (slug === "pump-station" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
@@ -126,7 +127,7 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
       tags: m?.tags ?? ["demo"], inside: m?.inside ?? [],
       art: m?.art ?? { icon: "Gamepad2", tone: "primary" },
-      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
+      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "last-vesper" || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
       parts: m?.parts,
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,

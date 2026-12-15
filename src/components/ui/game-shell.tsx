@@ -71,7 +71,14 @@ function useGameShellMobile(breakpoint = 768): boolean {
   return useViewportMobile(breakpoint);
 }
 
+/** Optional logical width for a hosted preview. Zero follows the browser again. */
+const StageWidth = React.createContext(0);
+export function GameShellViewport({ width, children }: { width: number; children: React.ReactNode }) {
+  return <StageWidth.Provider value={width}>{children}</StageWidth.Provider>;
+}
+
 function useViewportMobile(breakpoint: number): boolean {
+  const width = React.useContext(StageWidth);
   const [mobile, setMobile] = React.useState(false);
   React.useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -81,7 +88,7 @@ function useViewportMobile(breakpoint: number): boolean {
     mql.addEventListener("change", sync);
     return () => mql.removeEventListener("change", sync);
   }, [breakpoint]);
-  return mobile;
+  return width > 0 ? width < breakpoint : mobile;
 }
 
 export type GameShellProps = React.ComponentProps<"div"> & {

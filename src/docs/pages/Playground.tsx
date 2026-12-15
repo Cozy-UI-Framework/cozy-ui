@@ -40,6 +40,9 @@ export function Playground() {
         Every preview includes live source code, Replay and a Fullscreen toggle.
       </p>
 
+      <nav className="doc-jump" aria-label="Playground sections">
+        {["Games", "Spatial", "Motion", "Screens", "Illustrations", "Sandboxes"].map((label) => <a key={label} href={"#" + label.toLowerCase()}>{label}</a>)}
+      </nav>
       <h2 className="doc-h2" id="spatial">3D / VR / AR &amp; Simulation</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {spatialDemos.map((d) => (

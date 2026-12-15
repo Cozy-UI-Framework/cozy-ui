@@ -13,7 +13,7 @@ export function PlayButton({ item, size = "sm", variant = "reward", children, cl
   const inner = (<><Play size={size === "sm" ? 16 : 20} tint={false} aria-hidden /><span>{label}<span className="gz-sr-only">: {item.title}</span></span></>);
   return (
     <Button asChild variant={variant} size={size} className={className}>
-      <PlayLink to={item.play.to} onClick={() => { progress.open(item.id); if (item.game) void playerFullscreen.enter(); }}>{inner}</PlayLink>
+      <PlayLink to={item.play.to} onClick={() => { if (item.game) void playerFullscreen.enter(); else progress.open(item.id); }}>{inner}</PlayLink>
     </Button>
   );
 }

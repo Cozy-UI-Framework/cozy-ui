@@ -110,7 +110,8 @@ async function releasePr() {
     const text = readFileSync(file, "utf8");
     writeFileSync(file, file.endsWith("server.json") ? text.replaceAll(`"version": "${from}"`, `"version": "${to}"`) : text.replace(`"version": "${from}"`, `"version": "${to}"`));
   }
-  run("git add packages/goozz-ui/package.json packages/goozz-ui-mcp/package.json packages/goozz-ui-mcp/server.json");
+  run("pnpm build"); // data.json quotes the package versions; release.mjs refuses a build that changes it
+  run("git add packages/goozz-ui/package.json packages/goozz-ui-mcp/package.json packages/goozz-ui-mcp/server.json packages/goozz-ui-mcp/data.json");
   commit(`chore(release): bump goozz-ui to ${uiV} and goozz-ui-mcp to ${mcpV}`);
   run(`git push -q -u origin ${branch}`);
   const body = [

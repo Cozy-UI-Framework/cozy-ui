@@ -852,6 +852,11 @@
       "group": "Demos"
     },
     {
+      "path": "/demos/last-vesper",
+      "title": "The Last Vesper",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/duck-siege",
       "title": "Duck Siege",
       "group": "Demos"
