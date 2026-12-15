@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Added to the Home Screen, the site opens without the browser's bars: the only way to play full screen on an iPhone. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Goozz" />
     <meta name="theme-color" content="#F3E7C9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1B1828" media="(prefers-color-scheme: dark)" />
     <script>try{var q=new URLSearchParams(location.search),P=["village","meadow","lotus","river","lantern"],M=["glass","paper"],F=["sans","paper"],p=(q.get("palette")||"").toLowerCase(),m=(q.get("material")||"").toLowerCase(),f=(q.get("font")||"").toLowerCase();if(P.indexOf(p)<0&&p!=="auto")p=localStorage.getItem("gz-palette");if(M.indexOf(m)<0&&m!=="plastic")m=localStorage.getItem("gz-material");if(F.indexOf(f)<0&&f!=="auto")f=localStorage.getItem("gz-font");if(p&&p!=="auto"&&P.indexOf(p)>=0)document.documentElement.setAttribute("data-palette",p);if(m&&M.indexOf(m)>=0)document.documentElement.setAttribute("data-material",m);if(f&&F.indexOf(f)>=0)document.documentElement.setAttribute("data-font",f)}catch(e){}</script>

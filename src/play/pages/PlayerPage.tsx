@@ -1,5 +1,6 @@
 import { useLandscapePhone } from "../../docs/game-phone";
 import { requestLandscape } from "../orientation";
+import { nextSteady, type Steady } from "../steady-height";
 import { Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -7,7 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { GameShell, GameShellMenu, GameShellMenuItem, GameShellStage, useGameShell } from "@/components/ui/game-shell";
 import { GoozzSoundProvider } from "@/components/ui/sound";
 import { ArrowLeft, CircleQuestionMark, Play, Trophy, Volume2, VolumeX } from "@goozz-ui/icons";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { gameComponent } from "../data/source";
 import { playerFullscreen } from "../fullscreen";
 import { PlayLink } from "../router";
@@ -16,6 +17,32 @@ import { useStore } from "../store";
 import { NotFound } from "./NotFound";
 
 const useFullscreen = () => useSyncExternalStore(playerFullscreen.subscribe, playerFullscreen.get, () => "off" as const);
+
+/** In the CSS fullscreen mode, a height that ignores Safari's bars coming and going (see ../steady-height.ts). */
+function useSteadyHeight(on: boolean) {
+  const [steady, setSteady] = useState<Steady | null>(null);
+  useEffect(() => {
+    if (!on) { setSteady(null); return; }
+    const measure = () => setSteady((prev) => nextSteady(prev, window.innerWidth, window.innerHeight));
+    measure();
+    // A turning phone reports its new size a moment after the event: read it again once it settles.
+    let t = 0;
+    const onResize = () => { measure(); window.clearTimeout(t); t = window.setTimeout(measure, 300); };
+    window.addEventListener("resize", onResize);
+    return () => { window.removeEventListener("resize", onResize); window.clearTimeout(t); };
+  }, [on]);
+  return steady?.height;
+}
+
+/** iPhone Safari has no fullscreen for a page: only a site opened from the Home Screen fills the screen. */
+function useNoNativeFullscreen() {
+  const [none, setNone] = useState(false);
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || (navigator as { standalone?: boolean }).standalone === true;
+    setNone(!standalone && typeof document.documentElement.requestFullscreen !== "function");
+  }, []);
+  return none;
+}
 
 function FullscreenIcon({ exit }: { exit: boolean }) {
   return (
@@ -58,6 +85,8 @@ export function PlayerPage({ id }: { id: string }) {
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
   const landscape = useLandscapePhone();
+  const steadyHeight = useSteadyHeight(fs === "css");
+  const noNativeFullscreen = useNoNativeFullscreen();
   const game = item?.category === "games";
   const [portraitAllowed, setPortraitAllowed] = useState(false);
   useEffect(() => {
@@ -86,9 +115,9 @@ export function PlayerPage({ id }: { id: string }) {
   const on = fs !== "off";
   const start = () => { void playerFullscreen.enter(); setStarted(true); };
   return (
-    <div className="pl-player" data-game={game ? id : undefined} data-wide-phone={game && landscape || undefined} data-fullscreen={on || undefined} data-mode={fs}>
+    <div className="pl-player" data-game={game ? id : undefined} data-wide-phone={landscape || undefined} data-fullscreen={on || undefined} data-mode={fs} style={steadyHeight ? { "--pl-steady-h": `${steadyHeight}px` } as CSSProperties : undefined}>
       <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
-        <GameShell layout="container" mobileBreakpoint={game && landscape ? 1025 : undefined} className="pl-player__shell">
+        <GameShell layout="container" mobileBreakpoint={landscape ? 1025 : undefined} className="pl-player__shell">
           <PlayerBar
             title={item.title}
             desktop={
@@ -120,7 +149,7 @@ export function PlayerPage({ id }: { id: string }) {
                 <GameShellMenuItem icon={muted ? <VolumeX size={20} tint={false} /> : <Volume2 size={20} tint={false} />} pressed={!muted} detail={muted ? "Off" : "On"} aria-label={muted ? "Sound is off. Turn sound on" : "Sound is on. Turn sound off"} onClick={() => setMuted((m) => !m)}>
                   Sound
                 </GameShellMenuItem>
-                <GameShellMenuItem icon={<FullscreenIcon exit={on} />} pressed={on} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} onClick={() => void playerFullscreen.toggle()}>
+                <GameShellMenuItem icon={<FullscreenIcon exit={on} />} pressed={on} detail={noNativeFullscreen ? "Safari keeps its bars" : undefined} aria-label={on ? "Exit fullscreen" : "Enter fullscreen"} onClick={() => void playerFullscreen.toggle()}>
                   {on ? "Exit fullscreen" : "Fullscreen"}
                 </GameShellMenuItem>
                 <GameShellMenuItem asChild icon={<Trophy size={20} />} detail={`${progress.state.collected.length}/${progress.total}`}>
@@ -155,7 +184,11 @@ export function PlayerPage({ id }: { id: string }) {
                   <h2 className="pl-h2">{item.title}</h2>
                   <p className="pl-muted">{item.pitch}</p>
                   <Button variant="reward" size="lg" autoFocus onClick={start}><Play size={20} tint={false} aria-hidden />Start<span className="gz-sr-only">: {item.title}, in fullscreen</span></Button>
-                  <p className="pl-muted pl-player__hint">Starts in fullscreen. Press Esc to leave it; the buttons above stay.</p>
+                  {noNativeFullscreen ? (
+                    <p className="pl-muted pl-player__home-hint">Safari on iPhone keeps its bars. For the whole screen, tap Share, then Add to Home Screen, and play from there.</p>
+                  ) : (
+                    <p className="pl-muted pl-player__hint">Starts in fullscreen. Press Esc to leave it; the buttons above stay.</p>
+                  )}
                 </Card>
               </div>
             )}
