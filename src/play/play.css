@@ -353,6 +353,11 @@
 .pl-player__game > .doc-stage { flex: 1 1 auto; border: 0; border-radius: 0; min-height: 0; }
 .pl-player__game > .doc-stage--flush { display: flex; flex-direction: column; }
 .pl-player__game > .doc-stage--flush > * { flex: 1 1 auto; min-height: 0; }
+/* Desktop: a full-bleed scene fills the screen inside a margin, not flush against its edges. */
+@media (min-width: 768px) {
+  .pl-player__game[data-flush] { height: 100%; }
+  .pl-player__game > .doc-stage--flush { padding: clamp(12px, 2vw, 24px); }
+}
 .pl-player__loading { display: grid; place-items: center; min-height: 240px; color: var(--gz-text-muted); }
 .pl-player__start { display: grid; place-items: center; min-height: 100%; padding: 16px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gz-reward) 22%, transparent), transparent 60%), var(--gz-page); }
 .pl-player__card { display: grid; justify-items: center; gap: 10px; max-width: 460px; padding: clamp(20px, 4vw, 32px); text-align: center; }
