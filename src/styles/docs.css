@@ -35,7 +35,10 @@
 .site-nav__trigger .site-nav-icon { flex-shrink: 0; }
 .site-nav__chevron { flex-shrink: 0; margin-left: -2px; transition: rotate var(--gz-motion-fast) var(--gz-motion-ease-out); }
 .site-nav__trigger[aria-expanded="true"] .site-nav__chevron { rotate: 180deg; }
-.site-nav__panel { position: absolute; top: calc(100% + 10px); left: -6px; width: max-content; min-width: 250px; max-width: min(320px, calc(100vw - 24px)); max-height: calc(100dvh - 90px); }
+.site-nav__panel { position: absolute; top: calc(100% + 10px); left: -6px; width: max-content; min-width: 250px; max-width: min(320px, calc(100vw - 24px)); max-height: none; overflow: visible; }
+/* The panels are at most ~340px tall: they never scroll on a normal window. A scroll box around them showed a bar on
+   Windows from sub-pixel rounding of the rows. shortcut: assumes panels stay under ~500px, raise the breakpoint if one grows past it. */
+@media (max-height: 600px) { .site-nav__panel { max-height: calc(100dvh - 90px); overflow: hidden auto; } }
 .site-nav__panel[hidden] { display: none; }
 .site-nav__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .site-nav__link.gz-menu__item { min-height: 44px; padding: 6px var(--gz-space-3); text-decoration: none; }
