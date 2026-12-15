@@ -126,10 +126,8 @@
 /* ---------- shelves ---------- */
 .pl-shelf { margin-top: clamp(28px, 4vw, 48px); }
 .pl-shelf__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.pl-shelf__nav { display: flex; gap: 8px; }
-.pl-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(420px, 84%); gap: var(--pl-gap); margin: 6px calc(var(--pl-pad) * -1) 0; padding: 14px var(--pl-pad) 44px; margin-bottom: -18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pl-pad); scrollbar-width: thin; }
-.pl-row__item { scroll-snap-align: start; min-width: 0; }
-.pl-shelf[data-grid] .pl-row { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+.pl-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--pl-gap); margin: 6px 0 0; padding: 14px 0 26px; list-style: none; }
+.pl-row__item { min-width: 0; }
 .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--pl-gap); margin-top: 16px; }
 
 /* ---------- hero carousel ---------- */

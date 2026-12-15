@@ -71,7 +71,7 @@ export function StorePage() {
               {i === 1 && SPOTLIGHT}
             </Fragment>
           ))
-          : <Shelf shelfId={shelf} items={items.filter((i) => i.category === shelf)} grid />}
+          : <Shelf shelfId={shelf} items={items.filter((i) => i.category === shelf)} />}
       </div>
     </div>
   );
