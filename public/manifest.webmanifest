@@ -1,0 +1,11 @@
+{
+  "name": "Goozz Play",
+  "short_name": "Goozz",
+  "description": "Games and apps built only from Goozz UI.",
+  "start_url": "/play/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#F3E7C9",
+  "theme_color": "#F3E7C9",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

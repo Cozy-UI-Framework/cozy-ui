@@ -332,9 +332,13 @@
 
 /* ---------- player (/play/<id>/play): a game inside a GameShell, filling the viewport ---------- */
 .play[data-player] > main { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; outline: none; }
-.pl-player { --pl-player-pad: clamp(8px, 1.6vw, 18px); flex: 1 1 auto; display: flex; min-height: 0; height: 100dvh; padding: var(--pl-player-pad); background: var(--gz-page); }
+.pl-player { --pl-player-pad: clamp(8px, 1.6vw, 18px); flex: 1 1 auto; display: flex; min-height: 0; height: 100svh; padding: var(--pl-player-pad); background: var(--gz-page); }
 /* Fullscreen, native or the CSS fallback: above the sticky header (40), below portaled dialogs (50+). */
 .pl-player[data-fullscreen] { position: fixed; inset: 0; z-index: 45; height: auto; padding: 0; }
+/* The CSS mode (iPhone Safari) cannot hide Safari's bars, and they grow and shrink as the visitor touches the screen. Following
+   them resized the whole game every time; the player keeps the height it had when it started, and changes it only when the
+   phone turns (see useSteadyHeight in PlayerPage). */
+.pl-player[data-mode="css"] { bottom: auto; height: var(--pl-steady-h, 100svh); }
 .pl-player__shell.gz-gameshell { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; grid-template-rows: auto minmax(0, 1fr); }
 .pl-player[data-fullscreen] .pl-player__shell.gz-gameshell { border: 0; border-radius: 0; box-shadow: none; }
 .pl-player__bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; min-width: 0; padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 2px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 3px solid var(--gz-outline); background: var(--gz-surface); }
@@ -400,7 +404,9 @@
   .pl-player__start { min-height: 100%; padding: 6px; overflow: auto; }
   .pl-player__card { padding: 12px; gap: 6px; }
   .pl-player__hint, .pl-eyebrow { display: none; }
-  .gz-gameshell[data-phone-layout] {
+  .pl-player__home-hint { font-size: 13px; }
+  /* Games put their HUD and actions in side columns; an app (Pump Station) keeps its own compact layout. */
+  &[data-game] .gz-gameshell[data-phone-layout] {
     display: grid;
     grid-template-columns: clamp(116px, 20vw, 180px) minmax(0, 1fr) clamp(126px, 20vw, 180px);
     grid-template-rows: minmax(0, 1fr);
@@ -422,13 +428,13 @@
   }
   &[data-game="memory-match"] .gz-gameshell[data-phone-layout] { grid-template-columns: 110px minmax(0, 1fr); }
   .duck-siege.gz-gameshell { height: 100%; }
-  .duck-siege .world.gz-parallax { height: calc(100% - 9dvh); }
+  .duck-siege .world.gz-parallax { height: calc(100% - 9svh); }
   .duck-siege .zoom { top: 21%; gap: 3px; }
-  .duck-siege .zoom button { min-height: 36px; margin-block: 0; height: 11dvh; }
+  .duck-siege .zoom button { min-height: 36px; margin-block: 0; height: 11svh; }
   .duck-siege .banner h2 { display: none; }
   .duck-siege .wave { font-size: 13px; padding: 4px 6px; width: auto; }
   .duck-siege .rack { display: grid; grid-template-columns: repeat(7, 1fr) 1.6fr; gap: 5px; width: min(96vw, 900px); max-width: 100%; }
-  .duck-siege .rack :is(.blueprint,.launch) { min-width: 0; width: 100%; padding-inline: 1px; height: clamp(52px, 16dvh, 74px); }
+  .duck-siege .rack :is(.blueprint,.launch) { min-width: 0; width: 100%; padding-inline: 1px; height: clamp(52px, 16svh, 74px); }
   .duck-siege .rack .launch { font-size: 12px; }
 }
 
