@@ -133,6 +133,7 @@ export function duel(
     direction: 0,
     think: 0.6,
     cinema: 0,
+    camera: { x: 500, z: 1 },
     caster: a,
   };
   function cue(k: Cue, u: Fighter) {
@@ -288,6 +289,16 @@ export function duel(
       a.x = mid - 43;
       b.x = mid + 43;
     }
+    // Follow both silhouettes. Bound the eased pan even on a teleport.
+    const ease = 1 - Math.exp(-7 * dt);
+    const zoom =
+      1 + Math.max(0, 500 - (b.x - a.x)) * (g.cinema ? 0.0009 : 0.00055);
+    const cam = g.camera;
+    cam.z += (zoom - cam.z) * ease;
+    cam.z = Math.min(cam.z, 1000 / (b.x - a.x + 148));
+    const reach = 500 / cam.z - 74;
+    cam.x += ((a.x + b.x) / 2 - cam.x) * ease;
+    cam.x = Math.max(b.x - reach, Math.min(a.x + reach, cam.x));
     if (!a.hp || !b.hp || !g.time) {
       g.ended = a.hp === b.hp ? "draw" : a.hp > b.hp ? "win" : "loss";
       signal(g.ended === "win" ? "win" : "loss", a);

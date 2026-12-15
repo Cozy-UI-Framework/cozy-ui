@@ -50,6 +50,30 @@ export function score() {
     });
     step++;
   }
+  const paper = ctx.createBuffer(
+    1,
+    Math.ceil(ctx.sampleRate * 0.32),
+    ctx.sampleRate,
+  );
+  const samples = paper.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  function rustle(length: number, pitch: number) {
+    const src = ctx.createBufferSource(),
+      filter = ctx.createBiquadFilter(),
+      gain = ctx.createGain(),
+      t = ctx.currentTime;
+    src.buffer = paper;
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(pitch, t);
+    filter.frequency.exponentialRampToValueAtTime(pitch * 0.28, t + length);
+    gain.gain.setValueCurveAtTime(
+      [0, 0.35, 0.13, 0.47, 0.21, 0.12, 0],
+      t,
+      length,
+    );
+    src.connect(filter).connect(gain).connect(out);
+    src.start(t, 0, length);
+  }
   const timer = setInterval(bar, 1800);
   return {
     enable(on: boolean) {
@@ -62,7 +86,10 @@ export function score() {
           .catch(() => {});
       } else void ctx.suspend();
     },
-    play(k: Cue) {
+    play(k: Cue | "page" | "pencil") {
+      if (k === "page") return rustle(0.31, 2600);
+      if (k === "pencil") return rustle(0.11, 5100);
+      if (k === "hit" || k === "rite") rustle(0.19, 3700);
       if (k === "rite" || k === "win" || k === "loss") {
         bell(k === "win" ? 293.66 : 110);
         if (k === "win") tone(440, 2, 0.6, 0.08, 0.27);

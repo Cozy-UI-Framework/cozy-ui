@@ -40,35 +40,40 @@ function Player({ u, right }: { u: Fighter; right: boolean }) {
 export function XScenes({
   game: g,
   live,
+  selected,
   reduced,
 }: {
   game: Duel;
   live: boolean;
+  selected: number;
   reduced: boolean;
 }) {
   const { a, b } = g,
     hit = g.impact === "hit" || g.impact === "parry" || g.impact === "block";
-  const zoom = live ? 1 + Math.max(0, 500 - (b.x - a.x)) * 0.00047 : 1.08;
-  const cam = {
-    x:
-      500 +
-      (live ? ((a.x + b.x) / 2 - 500) * 0.6 : 0) +
-      (hit && g.flash > 0.19 ? Math.sin(g.flash * 138) * 7 : 0),
-    y: 525,
-    z: g.cinema ? 1.36 : zoom,
-  };
+  const { x, z } = g.camera;
+  const cam = live
+    ? {
+        x: x + (hit && g.flash > 0.19 ? Math.sin(g.flash * 138) * 5 : 0),
+        // Anchor the floor at 76% of stage height through the zoom.
+        y: 500 + 260 * (1 - 1 / z),
+        z,
+      }
+    : { x: 450 + 20 * selected, y: 500, z: 1.04 };
   return (
     <ParallaxScene
       className="v-scene"
+      data-idle={!live || undefined}
       camera={reduced ? { x: 500, y: 500, z: 1 } : cam}
       tilt={0}
       aria-hidden
     >
-      <ParallaxLayer depth={0.18}>
+      <ParallaxLayer depth={0.12}>
         <div className="v-vale" />
       </ParallaxLayer>
-      <ParallaxLayer depth={0.52}>
+      <ParallaxLayer depth={0.32}>
         <div className="v-fog" />
+      </ParallaxLayer>
+      <ParallaxLayer depth={0.52}>
         <svg viewBox="0 0 1000 500" preserveAspectRatio="none">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
             <path
@@ -85,6 +90,9 @@ export function XScenes({
             />
           ))}
         </svg>
+      </ParallaxLayer>
+      <ParallaxLayer depth={0.78}>
+        <div className="v-wings" />
       </ParallaxLayer>
       <ParallaxLayer depth={1}>
         <div className="v-floor" />
@@ -126,6 +134,7 @@ export function XScenes({
         )}
       </ParallaxLayer>
       <ParallaxLayer depth={1.45}>
+        <div className="v-lip" />
         <div className="v-ash">
           {Array.from({ length: 23 }, (_, i) => (
             <i
