@@ -7,7 +7,6 @@ import { Check, ExternalLink } from "@goozz-ui/icons";
 import { CodeBlock } from "@/docs/site/CodeBlock";
 import { PAPER_VIDEO, SHELVES, sourceUrl, type PlayItem } from "../data/inventory";
 import { docsUrl, playUrl } from "../config";
-import { playArtKit } from "../config";
 import { PlayLink } from "../router";
 import { useProgress } from "../progress";
 import { useStore } from "../store";
@@ -16,8 +15,6 @@ import { LaunchVideo, isYouTubeFilm } from "../components/LaunchVideo";
 import { PlayButton } from "../components/PlayButton";
 import { Tile } from "../components/Tile";
 import { NotFound } from "./NotFound";
-
-const MATERIAL_NAMES = [["plastic", "Plastic"], ["glass", "Glass"], ["paper", "Paper"]] as const;
 
 function Media({ item, onFilm }: { item: PlayItem; onFilm: () => void }) {
   if (isYouTubeFilm(item.id)) return <LaunchVideo id={item.id} className="pl-video--page" />;
@@ -57,19 +54,6 @@ export function ItemPage({ id }: { id: string }) {
       <div className="pl-item__layout">
         <div className="pl-item__main">
           <Media item={item} onFilm={progress.video} />
-          {item.art.kit && (
-            <section aria-labelledby="gallery-h">
-              <h2 id="gallery-h" className="pl-h3">In every material</h2>
-              <ul className="pl-gallery">
-                {MATERIAL_NAMES.map(([m, label]) => (
-                  <li key={m}>
-                    <img src={playArtKit(m, item.art.kit!)} alt={`The kit's "${item.art.kit}" illustration drawn in the ${label} material`} width={320} height={240} loading="lazy" decoding="async" />
-                    <span>{label}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
           <section aria-labelledby="about-h">
             <h2 id="about-h" className="pl-h3">About this item</h2>
             <p className="pl-prose">{item.description}</p>
