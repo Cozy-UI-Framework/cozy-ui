@@ -48,6 +48,12 @@
       "file2x": "duck-siege@2x.webp",
       "file3x": "duck-siege@3x.webp",
       "alt": "Duck Siege in play with machines defending the winding path to Lotus Gate."
+    },
+    "last-vesper": {
+      "file": "last-vesper.webp",
+      "file2x": "last-vesper@2x.webp",
+      "file3x": "last-vesper@3x.webp",
+      "alt": "Agnes faces Corvin under an eclipse in The Last Vesper."
     }
   },
   "heroes": {
