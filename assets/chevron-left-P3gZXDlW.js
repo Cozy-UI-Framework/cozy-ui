@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-COh-dn83.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};

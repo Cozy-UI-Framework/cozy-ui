@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-COh-dn83.js";var t=e(`navigation-vertical`,[`M12 3.5l6.9 15.6a.8.8 0 0 1-1.1 1L12 17l-5.8 3.1a.8.8 0 0 1-1.1-1Z`],[[`secondary`,`#F4D98B`,`M12 3.5l6.9 15.6a.8.8 0 0 1-1.1 1L12 17l-5.8 3.1a.8.8 0 0 1-1.1-1Z`]]);export{t};

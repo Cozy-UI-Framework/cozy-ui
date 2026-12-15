@@ -1,6 +1,6 @@
 # Playground
 
-10 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
+12 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
@@ -35,6 +35,18 @@ An original layered village under one camera: drag to pan, scroll to zoom, slide
 Play →
 
 ## Playable Games
+
+**Bloomguard** Game
+
+Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots.
+
+Play →
+
+**The Last Vesper** Game
+
+Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name.
+
+Play →
 
 **Duck Siege** Game
 

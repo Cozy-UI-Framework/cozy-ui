@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 8 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 10 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -12,6 +12,8 @@
       "title": "Games",
       "description": "Small games you can play right now, built only from kit parts.",
       "items": [
+        "bloomguard",
+        "last-vesper",
         "duck-siege",
         "tiny-farm",
         "memory-match",
@@ -38,6 +40,82 @@
     }
   ],
   "items": [
+    {
+      "id": "bloomguard",
+      "title": "Bloomguard",
+      "shelf": "Games",
+      "tagline": "Three-lane 5v5 MOBA",
+      "pitch": "Pick a hero and lead the blue team across three lanes in Lantern Vale.",
+      "description": "Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots.",
+      "tags": [
+        "game",
+        "MOBA",
+        "3D"
+      ],
+      "inside": [
+        "Three heroes with different combat roles",
+        "Three lanes, six towers and two cores",
+        "CPU opponents, lane orders and touch controls"
+      ],
+      "url": "https://www.goozz.io/play/bloomguard/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/bloomguard/play/"
+      },
+      "source": {
+        "path": "src/docs/bloomguard/main.jsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/bloomguard/main.jsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage, GameShellOverlay, GoozzSoundProvider, Button } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
+    {
+      "id": "last-vesper",
+      "title": "The Last Vesper",
+      "shelf": "Games",
+      "tagline": "Gothic paper duels",
+      "pitch": "Six witnesses, five duels and a bell that steals memories.",
+      "description": "Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name.",
+      "tags": [
+        "game",
+        "duel",
+        "2D"
+      ],
+      "inside": [
+        "Six fighters with distinct spells",
+        "Five story duels and six endings",
+        "Parallax scenery and touch controls"
+      ],
+      "url": "https://www.goozz.io/play/last-vesper/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/last-vesper/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-last-vesper.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-last-vesper.tsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage, GameShellHud, Button, Progress } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
     {
       "id": "duck-siege",
       "title": "Duck Siege",

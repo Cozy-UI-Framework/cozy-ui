@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 8 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 10 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -9,6 +9,72 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ## Games
 
 Small games you can play right now, built only from kit parts.
+
+### Bloomguard
+
+Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots.
+
+- Store page: https://www.goozz.io/play/bloomguard/
+- Play: https://www.goozz.io/play/bloomguard/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/bloomguard/main.jsx
+- Shelf: Games
+- Tags: game, MOBA, 3D
+- License: MIT
+
+#### What is inside
+
+- Three heroes with different combat roles
+- Three lanes, six towers and two cores
+- CPU opponents, lane orders and touch controls
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, GameShellStage, GameShellOverlay, GoozzSoundProvider, Button } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
+
+### The Last Vesper
+
+Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name.
+
+- Store page: https://www.goozz.io/play/last-vesper/
+- Play: https://www.goozz.io/play/last-vesper/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-last-vesper.tsx
+- Shelf: Games
+- Tags: game, duel, 2D
+- License: MIT
+
+#### What is inside
+
+- Six fighters with distinct spells
+- Five story duels and six endings
+- Parallax scenery and touch controls
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, GameShellStage, GameShellHud, Button, Progress } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 ### Duck Siege
 
