@@ -122,6 +122,7 @@ export function Preview({ ex, stageClassName, play }: { play?: string; ex: Examp
     <section
       ref={sectionRef}
       className="doc-preview"
+      data-material={play?.includes("/last-vesper/") ? "paper" : undefined}
       data-quiet={fullscreen && collapsed || undefined}
       data-fullscreen={fullscreen || undefined}
       aria-label={ex.title ?? "Example"}

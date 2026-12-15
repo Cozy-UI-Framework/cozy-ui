@@ -118,7 +118,7 @@ At dusk the abbey bell takes one memory from every house. Choose one of six witn
 
 Move with A/D, dash with I, strike with J, cast with K and hold L to guard. Guard just before impact to parry. At 100% ink, press U for your rite. P pauses. On a phone, rotate to landscape and drag the left pad while using the action buttons.
 
-The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
+The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. A six-layer paper theatre follows both fighters, keeping their feet on the same stage as the camera closes in. Reduced motion fixes the camera and skips page tears. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
 
 ### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
 

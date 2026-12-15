@@ -128,7 +128,7 @@ export function PlayerPage({ id }: { id: string }) {
   const on = fs !== "off";
   const start = () => { void playerFullscreen.enter(); setStarted(true); };
   return (
-    <div className="pl-player" data-game={game ? id : undefined} data-wide-phone={landscape || undefined} data-fullscreen={on || undefined} data-mode={fs} style={steadyHeight ? { "--pl-steady-h": `${steadyHeight}px` } as CSSProperties : undefined}>
+    <div className="pl-player" data-material={id === "last-vesper" ? "paper" : undefined} data-game={game ? id : undefined} data-wide-phone={landscape || undefined} data-fullscreen={on || undefined} data-mode={fs} style={steadyHeight ? { "--pl-steady-h": `${steadyHeight}px` } as CSSProperties : undefined}>
       <GoozzSoundProvider muted={muted} onMutedChange={setMuted} defaultVolume={0.65}>
         <GameShell layout="container" mobileBreakpoint={landscape ? 1025 : undefined} className="pl-player__shell">
           <PlayerBar active={started}

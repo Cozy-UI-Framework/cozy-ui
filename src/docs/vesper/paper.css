@@ -1,4 +1,5 @@
 .vesper.gz-gameshell {
+  --sheet: url(/play/vesper/fibre.webp);
   --red: #861e1b;
   --night: #28191a;
   --vellum: #f8e6be;
@@ -6,7 +7,7 @@
   min-height: 0;
   container-type: size;
   font:
-    600 clamp(12px, 2.45cqh, 22px) Georgia,
+    600 clamp(12px, 2.45cqh, 22px) "Goozz Paper",
     serif;
   color: var(--night);
   user-select: none;
@@ -30,22 +31,61 @@
   }
   .v-vale {
     position: absolute;
-    inset: -6%;
+    inset: -3% -12% -10%;
     background: #f0ddbe url(/play/vesper/vale.webp) center top/100% 100%
       no-repeat;
   }
-  .v-fog {
+  .v-fog,
+  .v-lip,
+  .v-floor,
+  .v-wings {
     position: absolute;
-    inset: 44% -20% 4%;
-    background: radial-gradient(ellipse, #f7ecd4bb, transparent 67%);
+  }
+  .v-fog,
+  .v-lip {
+    inset: 60% -70% -30%;
+    background: #72677a var(--sheet) center/420px;
+    background-blend-mode: multiply;
+    clip-path: polygon(
+      0 17%,
+      14% 0,
+      20% 12%,
+      27% 4%,
+      31% 8%,
+      36% 3%,
+      44% 15%,
+      47% 13%,
+      52% 20%,
+      58% 14%,
+      61% 16%,
+      69% 5%,
+      75% 12%,
+      80% 3%,
+      88% 7%,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+  }
+  .v-fog {
+    opacity: 0.47;
+  }
+  .v-wings {
+    inset: -4% -5%;
+    background: url(/play/vesper/wings.webp) center/100% 100% no-repeat;
+    filter: drop-shadow(5px 6px 3px #301a2459);
   }
   .v-floor {
-    position: absolute;
     inset: 76% -65% -40%;
-    background:
-      repeating-linear-gradient(174deg, transparent 0 7px, #583e3238 8px 9px),
-      linear-gradient(#b89469, #5f483f 14%, #281b1b 38%);
-    border-top: 1.3cqh double #372324;
+    background: #704c4d var(--sheet) center/340px;
+    background-blend-mode: multiply;
+    border-top: 1.3cqh double #341f28;
+    box-shadow: 0 -4px #edcf9d;
+  }
+  .v-lip {
+    top: 79%;
+    background-color: #29253a;
+    filter: drop-shadow(0 -3px #b18a6d);
   }
   .v-ash {
     position: absolute;
@@ -67,7 +107,8 @@
     height: 100%;
     background: url(/play/vesper/cast.webp) no-repeat;
     background-size: 300% 600%;
-    filter: drop-shadow(1px 2px 0 #fff0ca);
+    filter: drop-shadow(-2px -1px #fff0ca) drop-shadow(2px 1px #fff0ca)
+      drop-shadow(3px 5px 2px #2e151575);
   }
   .v-unit {
     position: absolute;
@@ -88,7 +129,7 @@
     height: 5%;
     bottom: -2%;
     background: #26191790;
-    filter: blur(3px);
+
     border-radius: 50%;
     z-index: -1;
   }
@@ -97,10 +138,10 @@
     transform-origin: 50% 90%;
   }
   .v-unit[data-state="wind"] {
-    filter: drop-shadow(0 0 8px #d12100);
+    filter: drop-shadow(-5px -3px #a42219);
   }
   .v-unit[data-state="ward"] {
-    filter: drop-shadow(0 0 8px #fff);
+    filter: drop-shadow(4px -2px #ffe38c);
   }
   .v-unit[data-state="hurt"] {
     filter: sepia(1) saturate(5);
@@ -123,11 +164,26 @@
     translate: -50% -50%;
     width: 21cqh;
     aspect-ratio: 1;
-    background: repeating-conic-gradient(
-      currentColor 0 5deg,
-      transparent 7deg 19deg
+    background: currentColor var(--sheet) center/320px;
+    background-blend-mode: multiply;
+    clip-path: polygon(
+      0 20%,
+      42% 40%,
+      34% 0,
+      51% 38%,
+      79% 4%,
+      62% 44%,
+      100% 32%,
+      64% 54%,
+      95% 85%,
+      56% 64%,
+      58% 100%,
+      44% 66%,
+      9% 96%,
+      37% 56%,
+      0 58%,
+      35% 49%
     );
-    border-radius: 50%;
   }
   .v-select,
   .v-veil {
@@ -140,16 +196,9 @@
     gap: 2.7cqh;
     text-align: center;
   }
-  .v-select {
-    background: radial-gradient(
-      ellipse at 50% 29%,
-      #ffebcaaa 6%,
-      transparent 66%
-    );
-  }
   h2 {
     font:
-      normal small-caps bold min(9cqw, 12cqh)/1 Georgia,
+      normal small-caps bold min(9cqw, 12cqh)/1 "Goozz Paper",
       serif;
     letter-spacing: -0.055em;
     margin: 0;
@@ -158,30 +207,41 @@
   .v-title small,
   .v-page small {
     font:
-      bold clamp(10px, 1.7cqh, 17px) Georgia,
+      bold clamp(10px, 1.7cqh, 17px) "Goozz Paper",
       serif;
     letter-spacing: 0.28em;
     color: var(--red);
   }
   .v-title {
     padding: 1cqh 4cqw 2cqh;
-    background: radial-gradient(
-      ellipse closest-side,
-      #f7e1c4 60%,
-      transparent 100%
+    background: var(--sheet) center/400px;
+    clip-path: polygon(
+      0 7%,
+      18% 3%,
+      23% 6%,
+      46% 1%,
+      66% 5%,
+      90% 2%,
+      100% 5%,
+      97% 47%,
+      100% 92%,
+      75% 98%,
+      62% 94%,
+      30% 99%,
+      0 94%,
+      3% 45%
     );
+    rotate: -1deg;
   }
   .v-roster {
     width: min(92%, 175cqh);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1cqw;
   }
   .v-roster button,
   .v-page {
-    background:
-      repeating-linear-gradient(113deg, transparent 0 4px, #6f3d2110 5px),
-      linear-gradient(100deg, #e3c69d, #fff1d2 55%, #e4c497);
+    background: var(--sheet) center/380px;
     border: 4px double #503423;
     color: var(--night);
     box-shadow:
@@ -198,7 +258,7 @@
     padding: 0 0 1.6cqh;
     border-radius: 50% 50% 6px 6px/25% 25% 6px 6px;
     font:
-      bold min(2.6cqw, 3.3cqh) Georgia,
+      bold min(2.6cqw, 3.3cqh) "Goozz Paper",
       serif;
   }
   .v-roster .v-cut {
@@ -216,7 +276,8 @@
   }
   .v-roster button[aria-pressed="true"] {
     translate: 0 -1.8cqh;
-    background: linear-gradient(#492125, #9b271e);
+    background: var(--red) var(--sheet) center/350px;
+    background-blend-mode: multiply;
     color: #fff6da;
     border-color: #ffdc91;
     outline: 2px solid #52211b;
@@ -231,7 +292,7 @@
     border-radius: 3px;
     padding: 5px 14px;
     font:
-      600 clamp(12px, 2.4cqh, 20px) Georgia,
+      600 clamp(12px, 2.4cqh, 20px) "Goozz Paper",
       serif;
   }
   .v-seal.gz-button {
@@ -239,7 +300,7 @@
     color: #fff1cc;
     min-width: min(220px, 35cqw);
     font:
-      bold min(4cqw, 3.5cqh) Georgia,
+      bold min(4cqw, 3.5cqh) "Goozz Paper",
       serif;
     min-height: 40px;
   }
@@ -260,7 +321,7 @@
   }
   .v-page p {
     font:
-      normal clamp(14px, 2.9cqh, 21px)/1.3 Georgia,
+      normal clamp(14px, 2.9cqh, 21px)/1.3 "Goozz Paper",
       serif;
     margin: 1.5cqh auto;
   }
@@ -303,16 +364,6 @@
   .v-vitals small {
     font-size: 65%;
     opacity: 0.8;
-  }
-  .v-vitals > div:last-child {
-    height: 4px;
-    margin: 4px 0;
-    background: #756052;
-  }
-  .v-vitals i {
-    display: block;
-    background: #ffd06c;
-    height: 100%;
   }
   .v-bars > span,
   .v-key,
@@ -381,21 +432,25 @@
     aspect-ratio: 1;
     position: absolute;
     translate: -50%;
-    box-shadow: inset 0 -5px #a47b56;
+    border: 3px double #36202a;
+    box-shadow: 2px 3px #160d14;
   }
   .v-buttons {
     display: flex;
     gap: 0.6cqw;
     align-items: center;
   }
-  .v-key {
+  .v-key.gz-button {
+    height: auto;
+    gap: 0;
+    line-height: 1.15;
     flex-direction: column;
-    border-radius: 50%;
+    border-radius: 12px 8px 13px 9px;
     width: min(8.2cqw, 15cqh);
     min-width: 40px;
     aspect-ratio: 1;
     font:
-      bold clamp(10px, 1.6cqw, 17px) Georgia,
+      bold clamp(10px, 1.6cqw, 17px) "Goozz Paper",
       serif;
     padding: 0;
   }
@@ -436,7 +491,7 @@
       width: 58%;
       height: 46px;
     }
-    .v-key {
+    .v-key.gz-button {
       width: 16cqw;
     }
     .v-pause {
@@ -490,8 +545,60 @@
   .v-roster button:hover {
     outline: 2px solid var(--red);
   }
-  .v-roster button[aria-pressed="true"] .v-cut {
-    filter: drop-shadow(1px 2px 0 #ffe9af);
+  .v-vitals,
+  .v-trait,
+  .v-rite,
+  .v-call:not(:empty),
+  .v-pad,
+  .v-pad i,
+  .v-bars > span,
+  .gz-button {
+    background-image: var(--sheet);
+    background-size: 360px;
+    background-blend-mode: multiply;
+    box-shadow: 2px 3px 0 #24182388;
+  }
+  .v-roster button:nth-child(odd) {
+    rotate: -1.5deg;
+  }
+  .v-roster button:nth-child(even) {
+    rotate: 1.5deg;
+  }
+  .v-bars .v-ink {
+    height: 5px;
+    margin-top: 4px;
+  }
+  .v-vitals strong,
+  .v-bars > span,
+  .v-pad,
+  .v-key.gz-button,
+  .v-trait,
+  .v-audio,
+  .v-pause,
+  .v-call:not(:empty) {
+    color: #fff4d9;
+  }
+  .v-key.gz-button,
+  .v-audio.gz-button,
+  .v-pause.gz-button {
+    background-color: #382938;
+    border: 3px double #eadaae;
+  }
+  .v-j.gz-button,
+  .v-u.gz-button[aria-label="Rite"],
+  .v-seal.gz-button {
+    background-color: #982726;
+    color: #fff4da;
+  }
+  .v-pad i {
+    background-color: #fff2c7;
+  }
+  .v-key.gz-button:active {
+    translate: 1px 2px;
+  }
+  .v-title small,
+  .v-page small {
+    font-weight: 900;
   }
   @media (prefers-reduced-motion: no-preference) {
     .v-page {
@@ -500,8 +607,10 @@
     .v-rite {
       animation: v-print 0.22s ease-out;
     }
-    .v-fog {
-      animation: v-mist 12s ease-in-out infinite alternate;
+    .v-scene[data-idle] .gz-parallax__layer {
+      transition:
+        translate 0.65s ease-out,
+        scale 0.65s ease-out;
     }
   }
 }
@@ -519,11 +628,47 @@
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 }
-@keyframes v-mist {
-  from {
-    translate: -14%;
+.vesper.gz-gameshell {
+  .v-turn {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    pointer-events: none;
+    z-index: 3;
   }
-  to {
-    translate: 12%;
+  .v-sheet {
+    height: 100%;
+    background: var(--sheet) center/460px;
+  }
+  .v-bars .v-ink .gz-progress__fill {
+    background-color: #77c7dc;
+  }
+  .v-wings::before,
+  .v-wings::after {
+    content: "";
+    position: absolute;
+    inset: 0 99% 0 -40%;
+    background: url(/play/vesper/wings.webp) left center/244% 100% no-repeat;
+    transform: scaleX(-1);
+  }
+  .v-wings::after {
+    inset: 0 -40% 0 99%;
+    background-position: right center;
+  }
+  .v-key.gz-button {
+    min-height: 40px;
+  }
+  .v-key[aria-disabled="true"] {
+    color: #eacfb5;
+  }
+  .v-page footer .gz-button:not(.v-seal) {
+    background-color: #423342;
+    color: #fff3d8;
+  }
+  @container (height < 365px) {
+    .v-page > svg {
+      display: none;
+    }
   }
 }

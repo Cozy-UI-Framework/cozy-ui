@@ -97,3 +97,24 @@ test("time can expire in a draw or loss", () => {
   advance(h, 0.1);
   assert.equal(h.ended, "loss");
 });
+
+test("the camera keeps the stage and both fighters in frame across a rite and a sudden retreat", () => {
+  const g = close();
+  for (const [left, right] of [
+    [74, 160],
+    [840, 926],
+    [74, 926],
+  ]) {
+    g.a.x = left;
+    g.b.x = right;
+    g.cinema = 0.65;
+    for (let i = 0; i < 60; i++) {
+      g.tick(1 / 120, false);
+      const { x, z } = g.camera;
+      assert.ok(500 + (g.a.x - x) * z >= 73.99);
+      assert.ok(500 + (g.b.x - x) * z <= 926.01);
+    }
+    if (right - left < 100) assert.ok(g.camera.z > 1.3);
+    else assert.equal(g.camera.z, 1);
+  }
+});

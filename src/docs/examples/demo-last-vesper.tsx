@@ -6,6 +6,8 @@ import {
   GameShellHud,
   useGameShell,
   Progress,
+  PaperTear,
+  usePaperTear,
 } from "@/index";
 import { useOptionalGoozzSound } from "@/components/ui/sound";
 import { duel, souls, type Action, type Fighter } from "../vesper/duel";
@@ -45,9 +47,13 @@ function Vitals({ u }: { u: Fighter }) {
         max={100}
         aria-label={souls[u.id].name + " health"}
       />
-      <div>
-        <i style={{ width: u.ink + "%" }} />
-      </div>
+      <Progress
+        className="v-ink"
+        tone="primary"
+        aria-label={souls[u.id].name + " ink"}
+        value={u.ink}
+        max={100}
+      />
     </div>
   );
 }
@@ -65,6 +71,7 @@ function Battle() {
   const [game, load] = useState(() => duel(0, 1)),
     held = useRef(new Set<string>());
   const [reduced, reduce] = useState(false);
+  const tear = usePaperTear(0.28);
   const [seals, mark] = useState<number[]>([]);
   useEffect(() => {
     try {
@@ -117,6 +124,8 @@ function Battle() {
   }, [outer?.topLayerId, active]);
   function start() {
     unlock();
+    if (!muted) music.current?.play("page");
+    if (!reduced) tear.play();
     load(duel(id, enemy, chapter, (k) => music.current?.play(k)));
     set("fight");
   }
@@ -184,7 +193,7 @@ function Battle() {
   }, [active, game]);
   function control(key: string, label: string, cd = 0) {
     return (
-      <button
+      <Button
         type="button"
         key={key}
         className={"v-key v-" + key}
@@ -204,7 +213,7 @@ function Battle() {
       >
         <kbd>{key.toUpperCase()}</kbd>
         {cd > 0 ? Math.ceil(cd) : label}
-      </button>
+      </Button>
     );
   }
   const a = game.a,
@@ -212,7 +221,7 @@ function Battle() {
   return (
     <>
       <GameShellStage label="The Last Vesper" className="v-stage">
-        <XScenes game={game} live={live} reduced={reduced} />
+        <XScenes selected={id} game={game} live={live} reduced={reduced} />
         {phase === "choose" && (
           <div className="v-select">
             <div className="v-title">
@@ -227,6 +236,7 @@ function Battle() {
                   aria-pressed={id === i}
                   onClick={() => {
                     unlock();
+                    if (!muted) music.current?.play("pencil");
                     pick(i);
                   }}
                 >
@@ -247,6 +257,8 @@ function Battle() {
               className="v-seal"
               onClick={() => {
                 unlock();
+                if (!muted) music.current?.play("page");
+                if (!reduced) tear.play();
                 turn(0);
                 set("story");
               }}
@@ -262,7 +274,7 @@ function Battle() {
               <span>{Math.ceil(game.time)}</span>
               <Vitals u={game.b} />
             </div>
-            <button
+            <Button
               className="v-pause"
               aria-label="Pause duel"
               onClick={() => set("pause")}
@@ -276,7 +288,7 @@ function Battle() {
               >
                 <path d="M2 1h3v12H2zm7 0h3v12H9z" />
               </svg>
-            </button>
+            </Button>
             {game.cinema > 0 ? (
               <div className="v-rite">{souls[game.caster.id].rite}</div>
             ) : (
@@ -326,6 +338,15 @@ function Battle() {
         {phase !== "choose" && !active && (
           <div className="v-veil">
             <article className="v-page" aria-live="polite">
+              <svg
+                aria-hidden
+                width="90"
+                height="14"
+                viewBox="0 0 90 14"
+                fill="var(--red)"
+              >
+                <path d="M0 7 34 6 38 7 34 8ZM45 0 48 5 54 7 48 9 45 14 42 9 36 7 42 5ZM90 7 56 6 52 7 56 8Z" />
+              </svg>
               <small>
                 {phase === "final"
                   ? "EPILOGUE"
@@ -421,10 +442,19 @@ function Battle() {
             </article>
           </div>
         )}
+        {tear.playing && !reduced && (
+          <PaperTear
+            aria-hidden
+            className="v-turn"
+            from={<div className="v-sheet" />}
+            to={null}
+            progress={tear.progress}
+          />
+        )}
       </GameShellStage>
       {!active && (
         <GameShellHud position="top-right">
-          <button
+          <Button
             className="v-audio"
             onClick={() => {
               if (sound) sound.setMuted(!muted);
@@ -436,7 +466,7 @@ function Battle() {
             }}
           >
             {muted ? "Sound off" : "Sound on"}
-          </button>
+          </Button>
         </GameShellHud>
       )}
     </>
