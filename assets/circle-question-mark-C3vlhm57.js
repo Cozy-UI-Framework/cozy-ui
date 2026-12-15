@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-e4NqryTL.js";var t=e(`circle-question-mark`,[`M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0`,`M9.5 9.5a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.2-2.4 3.4`,`M12 16.5h.01`],[[`soft`,`#BFE3EE`,`M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0`]]);export{t};

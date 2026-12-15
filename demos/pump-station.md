@@ -19,11 +19,11 @@ import {
   GameShellStage,
   useGameShellMobile,
 } from "@/components/ui/game-shell";
-import { Camera, Check, Palette, Volume2, VolumeX, List, PanelLeft } from "@goozz-ui/icons";
+import { Camera, Check, Ellipsis, Palette, Volume2, VolumeX, List, PanelLeft } from "@goozz-ui/icons";
 import { SelectionProvider, useSelection } from "@/components/ui/selection-core";
 import { GoozzSoundProvider, useGoozzSound, useOptionalGoozzSound } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
 import { Knob } from "@/components/ui/knob";
 import { Gauge, type GaugeZone } from "@/components/ui/gauge";
@@ -32,6 +32,7 @@ import { TimeSeriesChart, type TimeSeries } from "@/components/ui/time-series-ch
 import { SpatialA11yMirror, SpatialProvider, useSpatialContext } from "@/spatial/input";
 import { useGoozzSpatialColors, type GoozzSpatialMaterial } from "@/spatial/theme";
 import { EmulatedQuestSwitch, useXrEmulation } from "../xr-emulation";
+import { useLandscapePhone } from "../game-phone";
 
 const MATERIAL_NAME: Record<GoozzSpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
 import type { PumpValve } from "../spatial/pump-station-scene";
@@ -110,7 +111,9 @@ function PumpStationInner({
 
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
-  const phone = useGameShellMobile();
+  // A phone turned sideways is wider than the breakpoint but still a phone: same compact layout.
+  const landscapePhone = useLandscapePhone();
+  const phone = useGameShellMobile() || landscapePhone;
 
   const [speed, setSpeed] = React.useState(65);
   const [bypassOpen, setBypassOpen] = React.useState(true);
@@ -118,6 +121,7 @@ function PumpStationInner({
   const [inspectorOpen, setInspectorOpen] = React.useState(true);
   const [spatialPanelOpen, setSpatialPanelOpen] = React.useState(true);
   const [logOverlayOpen, setLogOverlayOpen] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
   const [cameraPreset, setCameraPreset] = React.useState<"front" | "behind" | "overview">("overview");
   const [series, setSeries] = React.useState<TimeSeries[]>(INITIAL_SERIES);
   const [events, setEvents] = React.useState<string[]>([
@@ -382,14 +386,54 @@ function PumpStationInner({
       </div>
     );
 
+  const check = (on: boolean) => (on ? <Check size={20} tint={false} /> : <span />);
+  const emulated = emulation.on(xrApi?.sessionMode === "immersive-ar" ? "immersive-ar" : "immersive-vr");
+  const cycleCamera = () => {
+    const next = CAMERA_ORDER[(CAMERA_ORDER.indexOf(cameraPreset) + 1) % CAMERA_ORDER.length];
+    setCameraPreset(next);
+    pushLog(next === "behind" ? "Camera moved behind pump — verify pump body occludes front 3D controls" : `Camera: ${CAMERA_NAME[next]}`);
+  };
+  // The "⋯" menu, the same on a phone and a wide screen: everything past the mode, the camera and the inspector.
+  const menuEntries = (
+    <>
+      <GameShellMenuItem icon={<PanelLeft size={20} tint={false} />} detail={activeValve.id} onClick={() => setInspectorOpen(true)}>Inspector</GameShellMenuItem>
+      <GameShellMenuLabel>Valve</GameShellMenuLabel>
+      {valves.map((v) => (
+        <GameShellMenuItem key={v.id} icon={check(selectedId === v.id)} aria-current={selectedId === v.id || undefined} detail={`${v.pressure.toFixed(1)} bar`} onClick={() => handleSelectValve(v.id)}>
+          {v.id} {v.name}
+        </GameShellMenuItem>
+      ))}
+      <GameShellMenuLabel>Mode</GameShellMenuLabel>
+      {(["desktop", "vr", "ar"] as const).map((m) => (
+        <GameShellMenuItem key={m} icon={check(mode === m)} aria-current={mode === m || undefined} closeOnSelect={false} onClick={() => { setMode(m); pushLog(`Switched spatial input mode to ${m.toUpperCase()}`); }}>
+          {m === "desktop" ? "3D on screen" : m.toUpperCase()}
+        </GameShellMenuItem>
+      ))}
+      {mode === "vr" && <GameShellMenuItem onClick={toggleVr}>{xrApi?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}</GameShellMenuItem>}
+      {mode === "ar" && (
+        <>
+          <GameShellMenuItem onClick={toggleAr}>{xrApi?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}</GameShellMenuItem>
+          {arPlacement.status !== "preview" && <GameShellMenuItem onClick={() => { dispatchAr({ type: "reposition" }); pushLog("AR repositioning preview active"); }}>Reposition cluster</GameShellMenuItem>}
+        </>
+      )}
+      <GameShellMenuItem pressed={emulated} detail={emulated ? "On" : "Off"} onClick={() => void emulation.setOn(!emulated)}>
+        Emulated Quest 3
+      </GameShellMenuItem>
+      <GameShellMenuLabel>View</GameShellMenuLabel>
+      {CAMERA_ORDER.map((c) => (
+        <GameShellMenuItem key={c} icon={check(cameraPreset === c)} aria-current={cameraPreset === c || undefined} onClick={() => setCameraPreset(c)}>
+          {CAMERA_NAME[c]}
+        </GameShellMenuItem>
+      ))}
+      <GameShellMenuItem icon={<Palette size={20} />} detail={MATERIAL_NAME[theme.material ?? "plastic"]} closeOnSelect={false} onClick={nextMaterial}>Material</GameShellMenuItem>
+      {ownSound && (
+        <GameShellMenuItem icon={muted ? <VolumeX size={20} tint={false} /> : <Volume2 size={20} tint={false} />} pressed={!muted} detail={muted ? "Off" : "On"} onClick={toggleMuted}>Sound</GameShellMenuItem>
+      )}
+      <GameShellMenuItem icon={<List size={20} tint={false} />} onClick={() => setLogOverlayOpen(true)}>Telemetry log</GameShellMenuItem>
+    </>
+  );
+
   if (phone) {
-    const check = (on: boolean) => (on ? <Check size={20} tint={false} /> : <span />);
-    const emulated = emulation.on(xrApi?.sessionMode === "immersive-ar" ? "immersive-ar" : "immersive-vr");
-    const cycleCamera = () => {
-      const next = CAMERA_ORDER[(CAMERA_ORDER.indexOf(cameraPreset) + 1) % CAMERA_ORDER.length];
-      setCameraPreset(next);
-      pushLog(`Camera: ${CAMERA_NAME[next]}`);
-    };
     return (
       <GameShell layout="fill" data-phone-layout data-material={material} onStageFocus={() => pushLog("Focus returned to 3D Pump Station stage")}>
         <GameShellStage label="3D Pump Station scene">
@@ -407,40 +451,7 @@ function PumpStationInner({
             <Camera size={20} tint={false} aria-hidden />
           </Button>
           <GameShellMenu title="Pump Station" className="ml-0">
-            <GameShellMenuItem icon={<PanelLeft size={20} tint={false} />} detail={activeValve.id} onClick={() => setInspectorOpen(true)}>Inspector</GameShellMenuItem>
-            <GameShellMenuLabel>Valve</GameShellMenuLabel>
-            {valves.map((v) => (
-              <GameShellMenuItem key={v.id} icon={check(selectedId === v.id)} aria-current={selectedId === v.id || undefined} detail={`${v.pressure.toFixed(1)} bar`} onClick={() => handleSelectValve(v.id)}>
-                {v.id} {v.name}
-              </GameShellMenuItem>
-            ))}
-            <GameShellMenuLabel>Mode</GameShellMenuLabel>
-            {(["desktop", "vr", "ar"] as const).map((m) => (
-              <GameShellMenuItem key={m} icon={check(mode === m)} aria-current={mode === m || undefined} closeOnSelect={false} onClick={() => { setMode(m); pushLog(`Switched spatial input mode to ${m.toUpperCase()}`); }}>
-                {m === "desktop" ? "3D on screen" : m.toUpperCase()}
-              </GameShellMenuItem>
-            ))}
-            {mode === "vr" && <GameShellMenuItem onClick={toggleVr}>{xrApi?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}</GameShellMenuItem>}
-            {mode === "ar" && (
-              <>
-                <GameShellMenuItem onClick={toggleAr}>{xrApi?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}</GameShellMenuItem>
-                {arPlacement.status !== "preview" && <GameShellMenuItem onClick={() => { dispatchAr({ type: "reposition" }); pushLog("AR repositioning preview active"); }}>Reposition cluster</GameShellMenuItem>}
-              </>
-            )}
-            <GameShellMenuItem pressed={emulated} detail={emulated ? "On" : "Off"} onClick={() => void emulation.setOn(!emulated)}>
-              Emulated Quest 3
-            </GameShellMenuItem>
-            <GameShellMenuLabel>View</GameShellMenuLabel>
-            {CAMERA_ORDER.map((c) => (
-              <GameShellMenuItem key={c} icon={check(cameraPreset === c)} aria-current={cameraPreset === c || undefined} onClick={() => setCameraPreset(c)}>
-                {CAMERA_NAME[c]}
-              </GameShellMenuItem>
-            ))}
-            <GameShellMenuItem icon={<Palette size={20} />} detail={MATERIAL_NAME[theme.material ?? "plastic"]} closeOnSelect={false} onClick={nextMaterial}>Material</GameShellMenuItem>
-            {ownSound && (
-              <GameShellMenuItem icon={muted ? <VolumeX size={20} tint={false} /> : <Volume2 size={20} tint={false} />} pressed={!muted} detail={muted ? "Off" : "On"} onClick={toggleMuted}>Sound</GameShellMenuItem>
-            )}
-            <GameShellMenuItem icon={<List size={20} tint={false} />} onClick={() => setLogOverlayOpen(true)}>Telemetry log</GameShellMenuItem>
+            {menuEntries}
           </GameShellMenu>
         </GameShellHud>
 
@@ -464,103 +475,56 @@ function PumpStationInner({
 
   return (
     <div className="flex h-full w-full flex-col gap-3">
-      {/* Control strip above GameShell so mode/camera/sound buttons never collide with the docked Inspector */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 shadow-sm">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(["desktop", "vr", "ar"] as const).map((m) => (
-            <Button
-              key={m}
-              size="sm"
-              variant={mode === m ? "default" : "secondary"}
-              aria-pressed={mode === m}
-              onClick={() => {
-                setMode(m);
-                pushLog(`Switched spatial input mode to ${m.toUpperCase()}`);
-              }}
-            >
-              {m === "desktop" ? "Desktop 3D" : m.toUpperCase()}
-            </Button>
-          ))}
-          {mode === "vr" && (
-            <Button
-              size="sm"
-              variant="reward"
-              onClick={toggleVr}
-            >
-              {xrApi?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter WebXR VR"}
-            </Button>
-          )}
-          {mode === "ar" && (
-            <>
-              <Badge variant="default">
-                AR: {arPlacement.status === "placed" ? "Placed" : "Tap tabletop to place"}
-              </Badge>
-              {arPlacement.status === "preview" ? (
-                <Button
-                  size="sm"
-                  variant="success"
-                  onClick={() => {
-                    dispatchAr({ type: "confirmPlace" });
-                    pushLog("AR UI cluster placed on tabletop");
-                  }}
-                >
-                  Place cluster
-                </Button>
-              ) : (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    dispatchAr({ type: "reposition" });
-                    pushLog("AR repositioning preview active");
-                  }}
-                >
-                  Reposition
-                </Button>
-              )}
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={toggleAr}
-              >
-                {xrApi?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter WebXR AR"}
+      {/* One compact row: the mode, what that mode needs right now, the camera, the inspector and the "⋯" menu. */}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-2 py-1.5 shadow-sm" role="toolbar" aria-label="Pump Station controls">
+        <ToggleGroup
+          type="single"
+          value={mode}
+          aria-label="Mode"
+          onValueChange={(v) => {
+            if (!v) return;
+            setMode(v as typeof mode);
+            pushLog(`Switched spatial input mode to ${v.toUpperCase()}`);
+          }}
+        >
+          <ToggleGroupItem value="desktop">3D</ToggleGroupItem>
+          <ToggleGroupItem value="vr">VR</ToggleGroupItem>
+          <ToggleGroupItem value="ar">AR</ToggleGroupItem>
+        </ToggleGroup>
+        {mode === "vr" && (
+          <Button size="sm" variant="reward" onClick={toggleVr}>
+            {xrApi?.sessionMode === "immersive-vr" ? "Exit VR" : "Enter VR"}
+          </Button>
+        )}
+        {mode === "ar" && (
+          <>
+            {arPlacement.status === "preview" ? (
+              <Button size="sm" variant="success" onClick={() => { dispatchAr({ type: "confirmPlace" }); pushLog("AR UI cluster placed on tabletop"); }}>
+                Place cluster
               </Button>
-            </>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <EmulatedQuestSwitch emulation={emulation} sessionMode={xrApi?.sessionMode ?? "none"} onExit={() => xrApi?.exitXR()} />
-          <Button
-            size="sm"
-            variant={cameraPreset === "front" ? "default" : "outline"}
-            onClick={() => setCameraPreset("front")}
-          >
-            Front
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => { dispatchAr({ type: "reposition" }); pushLog("AR repositioning preview active"); }}>
+                Reposition
+              </Button>
+            )}
+            <Button size="sm" variant="reward" onClick={toggleAr}>
+              {xrApi?.sessionMode === "immersive-ar" ? "Exit AR" : "Enter AR"}
+            </Button>
+          </>
+        )}
+        {xrApi && xrApi.sessionMode !== "none" && <EmulatedQuestSwitch emulation={emulation} sessionMode={xrApi.sessionMode} onExit={() => xrApi.exitXR()} />}
+        <div className="ml-auto flex items-center gap-2">
+          <Button size="sm" variant="outline" aria-label={`Camera: ${CAMERA_NAME[cameraPreset]}. Next view`} onClick={cycleCamera}>
+            <Camera size={18} tint={false} aria-hidden />
+            {CAMERA_NAME[cameraPreset]}
           </Button>
-          <Button
-            size="sm"
-            variant={cameraPreset === "behind" ? "default" : "outline"}
-            onClick={() => {
-              setCameraPreset("behind");
-              pushLog("Camera moved behind pump — verify pump body occludes front 3D controls");
-            }}
-          >
-            Behind pump
+          <Button size="sm" variant={inspectorOpen ? "default" : "outline"} aria-pressed={inspectorOpen} onClick={() => setInspectorOpen((o) => !o)}>
+            <PanelLeft size={18} tint={false} aria-hidden />
+            Inspector
           </Button>
-          <Button
-            size="sm"
-            variant={theme.material === "plastic" ? "outline" : "default"}
-            aria-label={`Material: ${MATERIAL_NAME[theme.material ?? "plastic"]}. Press for the next one.`}
-            onClick={nextMaterial}
-          >
-            {MATERIAL_NAME[theme.material ?? "plastic"]}
-          </Button>
-          <Button size="sm" variant="outline" onClick={toggleMuted}>
-            {muted ? "Sound off" : "Sound on"}
-          </Button>
-          <Button size="sm" variant="reward" onClick={() => setInspectorOpen((o) => !o)}>
-            {inspectorOpen ? "Hide panel" : "Inspector"}
+          {/* The strip sits outside the shell, so this button opens the shell's own menu (rendered below, its trigger hidden). */}
+          <Button size="icon-sm" variant="outline" aria-label="Pump Station menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
+            <Ellipsis size={20} tint={false} aria-hidden />
           </Button>
         </div>
       </div>
@@ -598,6 +562,9 @@ function PumpStationInner({
 
         {/* Stacked overlay for telemetry event logs (Escape closes only this layer first!) */}
         {logsOverlay}
+        <GameShellMenu title="Pump Station" merge={false} open={menuOpen} onOpenChange={setMenuOpen} hidden>
+          {menuEntries}
+        </GameShellMenu>
       </GameShell>
     </div>
   );
