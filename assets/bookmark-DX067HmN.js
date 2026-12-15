@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-pc8ygNyS.js";var t=e(`bookmark`,[`M6.5 5.5A2 2 0 0 1 8.5 3.5h7a2 2 0 0 1 2 2V20.5L12 16.5l-5.5 4Z`],[[`accent`,`#F4BFBF`,`M6.5 5.5A2 2 0 0 1 8.5 3.5h7a2 2 0 0 1 2 2V20.5L12 16.5l-5.5 4Z`]]);export{t};

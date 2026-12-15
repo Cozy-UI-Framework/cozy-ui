@@ -2,7 +2,7 @@
 
 Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars.
 
-Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.
+Open Code to copy the example or Inspect to adjust the stage and appearance.
 
 ## Source
 

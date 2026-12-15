@@ -2,7 +2,7 @@
 
 The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays.
 
-Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.
+Open Code to copy the example or Inspect to adjust the stage and appearance.
 
 ## Source
 

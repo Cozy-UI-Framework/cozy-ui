@@ -2,7 +2,7 @@
 
 Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog.
 
-Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.
+Open Code to copy the example or Inspect to adjust the stage and appearance.
 
 ## Source
 

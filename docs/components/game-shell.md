@@ -56,6 +56,7 @@ const phone = useGameShellMobile()
 |---|---|---|---|
 | layout | `"container" \| "viewport" \| "fill"` | `"container"` | "container" fills its parent (min 520 px); "viewport" fills 100dvh edge-to-edge; "fill" takes exactly the parent's height with no frame and no minimum (a player, a fullscreen preview, a phone screen). |
 | topLeftInset | `number \| boolean` | – | Pixels kept free at the top-left of compact top HUDs below the breakpoint (`true` = 72 px), where iOS draws its fullscreen close button. |
+| GameShellViewport width | `number` | `0` | Wrap a preview to give nested shells and useGameShellMobile a logical width in CSS pixels. Zero follows the browser. This does not change media queries. |
 | mobileBreakpoint | `number` | `768` | Viewport width in px below which GameShellPanel switches from a docked side drawer to a touch-friendly bottom sheet. |
 | onStageFocus | `() => void` | – | Fired when the last open layer closes and focus returns to GameShellStage. |
 | onLayersChange | `(layers: readonly ShellLayer[]) => void` | – | Fired whenever the open LIFO layer stack changes. |
@@ -353,7 +354,14 @@ function useGameShellMobile(breakpoint = 768): boolean {
   return useViewportMobile(breakpoint);
 }
 
+/** Optional logical width for a hosted preview. Zero follows the browser again. */
+const StageWidth = React.createContext(0);
+export function GameShellViewport({ width, children }: { width: number; children: React.ReactNode }) {
+  return <StageWidth.Provider value={width}>{children}</StageWidth.Provider>;
+}
+
 function useViewportMobile(breakpoint: number): boolean {
+  const width = React.useContext(StageWidth);
   const [mobile, setMobile] = React.useState(false);
   React.useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -363,7 +371,7 @@ function useViewportMobile(breakpoint: number): boolean {
     mql.addEventListener("change", sync);
     return () => mql.removeEventListener("change", sync);
   }, [breakpoint]);
-  return mobile;
+  return width > 0 ? width < breakpoint : mobile;
 }
 
 export type GameShellProps = React.ComponentProps<"div"> & {
@@ -1193,6 +1201,6 @@ export {
 export type { ShellLayer, ShellLayerKind };
 ```
 
-npm: `import { GameShell, GameShellStage, GameShellHud, GameShellPanel, GameShellOverlay, GameShellActionBar, GameShellStrip, GameShellMenu, GameShellMenuItem, GameShellMenuLabel, useGameShellMobile, DEFAULT_GAME_SHELL_LABELS, useGameShell } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { GameShell, GameShellStage, GameShellHud, GameShellPanel, GameShellOverlay, GameShellActionBar, GameShellStrip, GameShellMenu, GameShellMenuItem, GameShellMenuLabel, useGameShellMobile, DEFAULT_GAME_SHELL_LABELS, useGameShell, GameShellViewport } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { GameShellContextValue, GameShellHudPosition } from "@goozz-ui/ui"`

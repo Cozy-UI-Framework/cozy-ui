@@ -4,6 +4,8 @@
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
+[Games](https://www.goozz.io/playground/#games)[Spatial](https://www.goozz.io/playground/#spatial)[Motion](https://www.goozz.io/playground/#motion)[Screens](https://www.goozz.io/playground/#screens)[Illustrations](https://www.goozz.io/playground/#illustrations)[Sandboxes](https://www.goozz.io/playground/#sandboxes)
+
 ## 3D / VR / AR & Simulation
 
 **Spatial Parallax (3D / VR / AR)** 3D / XR

@@ -2,7 +2,7 @@
 
 Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
 
-Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.
+Open Code to copy the example or Inspect to adjust the stage and appearance.
 
 ## Source
 

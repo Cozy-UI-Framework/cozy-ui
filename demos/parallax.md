@@ -2,7 +2,7 @@
 
 An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper.
 
-Every piece of this game is a Goozz UI component plus a few lines of state. Open the Code tab to copy it.
+Open Code to copy the example or Inspect to adjust the stage and appearance.
 
 ## Source
 
