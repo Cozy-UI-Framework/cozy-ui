@@ -63,6 +63,7 @@ const phone = useGameShellMobile()
   props: [
     { name: "layout", type: '"container" | "viewport" | "fill"', default: '"container"', description: '"container" fills its parent (min 520 px); "viewport" fills 100dvh edge-to-edge; "fill" takes exactly the parent\'s height with no frame and no minimum (a player, a fullscreen preview, a phone screen).' },
     { name: "topLeftInset", type: "number | boolean", default: "", description: "Pixels kept free at the top-left of compact top HUDs below the breakpoint (`true` = 72 px), where iOS draws its fullscreen close button." },
+    { name: "GameShellViewport width", type: "number", default: "0", description: "Wrap a preview to give nested shells and useGameShellMobile a logical width in CSS pixels. Zero follows the browser. This does not change media queries." },
     { name: "mobileBreakpoint", type: "number", default: "768", description: "Viewport width in px below which GameShellPanel switches from a docked side drawer to a touch-friendly bottom sheet." },
     { name: "onStageFocus", type: "() => void", default: "", description: "Fired when the last open layer closes and focus returns to GameShellStage." },
     { name: "onLayersChange", type: "(layers: readonly ShellLayer[]) => void", default: "", description: "Fired whenever the open LIFO layer stack changes." },

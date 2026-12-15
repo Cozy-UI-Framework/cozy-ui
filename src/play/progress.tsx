@@ -28,7 +28,7 @@ type ProgressApi = {
   /** Polite status text for a screen reader. */
   said: string;
   /** Mark an item opened (collected). */
-  open: (id: string) => void;
+  open: (id: string, notify?: (message: string) => void) => void;
   step: (id: string) => void;
   video: () => void;
   look: (kind: "material" | "palette", id: string) => void;
@@ -69,7 +69,7 @@ export function ProgressProvider({ items, children }: { items: readonly PlayItem
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = (s: MadeState) => { try { localStorage.setItem(STORAGE_KEY, serializeState(s)); } catch { /* not saved */ } };
-  const commit = useCallback((next: MadeState, announce?: string) => {
+  const commit = useCallback((next: MadeState, announce?: string, notify?: (message: string) => void) => {
     const { state: after, newly } = evaluate(next, ctx);
     let final = after;
     const showChest = isComplete(after, ctx) && !after.chestSeen;
@@ -78,7 +78,9 @@ export function ProgressProvider({ items, children }: { items: readonly PlayItem
     setState(final);
     save(final);
     if (announce) setSaid(announce);
-    for (const id of newly) {
+    if (notify && newly.length) {
+      notify(ACHIEVEMENT_RULES.filter((r) => newly.includes(r.id)).map((r) => r.name).join(" · "));
+    } else for (const id of newly) {
       const rule = ACHIEVEMENT_RULES.find((r) => r.id === id)!;
       const Icon = ACHIEVEMENT_ICONS[id] ?? RewardStar;
       achievementToast({ id, name: rule.name, description: rule.description, points: rule.points, rarity: rule.rarity, icon: <Icon size={28} aria-hidden /> });
@@ -91,10 +93,10 @@ export function ProgressProvider({ items, children }: { items: readonly PlayItem
     const ratio = ctx.total ? state.collected.length / ctx.total : 0;
     return {
       state, ctx, total: ctx.total, ratio, rank: rankFor(ratio), points: points(state), maxPoints, complete: isComplete(state, ctx), ready, said,
-      open: (id) => {
+      open: (id, notify) => {
         const cur = ref.current;
         if (cur.collected.includes(id) || !valid.items.includes(id)) return;
-        commit(collect(cur, id), `${items.find((i) => i.id === id)?.title ?? id} collected. ${cur.collected.length + 1} of ${ctx.total}.`);
+        commit(collect(cur, id), `${items.find((i) => i.id === id)?.title ?? id} collected. ${cur.collected.length + 1} of ${ctx.total}.`, notify);
       },
       step: (id) => commit(toggleStep(ref.current, id)),
       video: () => { if (!ref.current.video) commit({ ...ref.current, video: true }); },

@@ -1,4 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { GameShellViewport } from "@/components/ui/game-shell";
+import { GoozzSoundProvider } from "@/components/ui/sound";
+import { Inspector, sizes, type Size } from "./Inspector";
 import type { Example } from "../content";
 import { CodeBlock } from "./CodeBlock";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -19,8 +22,27 @@ function FullscreenIcon({ exit }: { exit: boolean }) {
 }
 
 /** shadcn-style Preview / Code switch with Replay and Fullscreen toggle for every component, screen, game and 3D scene. */
-export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: string }) {
-  const [view, setView] = useState<"preview" | "code">("preview");
+export function Preview({ ex, stageClassName, play }: { play?: string; ex: Example; stageClassName?: string }) {
+  const [view, setView] = useState<"preview" | "code" | "inspect">("preview");
+  const [size, resize] = useState<Size>("Fit");
+  const [muted, mute] = useState(false);
+  const [collapsed, collapse] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [width, height] = sizes[size];
+  useEffect(() => {
+    const sheet = dialog.current;
+    if (!sheet || view === "preview") return;
+    const media = window.matchMedia("(max-width: 900px), (max-height: 540px)");
+    function sync() {
+      if (!sheet) return;
+      if (sheet.open) sheet.close();
+      if (media.matches) sheet.showModal();
+      else sheet.show();
+    }
+    sync();
+    media.addEventListener("change", sync);
+    return () => { media.removeEventListener("change", sync); sheet.close(); };
+  }, [view]);
   const [run, setRun] = useState(0);
   const [code, setCode] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
@@ -49,7 +71,7 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
       return;
     }
     setView("preview");
-    setFullscreen(true);
+    collapse(false);setFullscreen(true);
     const el = sectionRef.current;
     if (el && typeof el.requestFullscreen === "function") {
       el.requestFullscreen()
@@ -78,6 +100,8 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) {
+        if (dialog.current?.open) return;
+        if (dialog.current) { setView("preview"); return; }
         e.preventDefault();
         exitFullscreen();
       }
@@ -98,6 +122,7 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
     <section
       ref={sectionRef}
       className="doc-preview"
+      data-quiet={fullscreen && collapsed || undefined}
       data-fullscreen={fullscreen || undefined}
       aria-label={ex.title ?? "Example"}
     >
@@ -107,18 +132,20 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
           {ex.description && <p className="m-0 text-text-muted">{renderInline(ex.description)}</p>}
         </header>
       )}
-      <div className="doc-seg">
-        <div className="doc-seg" role="tablist" aria-label="View">
-          {(["preview", "code"] as const).map((v) => (
-            <button key={v} type="button" role="tab" aria-selected={view === v} className="doc-seg__btn" onClick={() => setView(v)}>
-              {v === "preview" ? "Preview" : "Code"}
-            </button>
-          ))}
-        </div>
+      {fullscreen && collapsed && <button type="button" className="doc-reveal" aria-label="Show preview controls" onClick={() => collapse(false)}>•••</button>}
+      <div className="doc-seg doc-tools" role="group" aria-label="Example controls">
+        <button type="button" aria-pressed={view === "preview"} className="doc-seg__btn" onClick={() => setView("preview")}>Preview</button>
+        <button type="button" aria-pressed={view === "code"} className="doc-seg__btn" onClick={() => setView(view === "code" ? "preview" : "code")}>Code</button>
+        <button type="button" aria-pressed={view === "inspect"} className="doc-seg__btn" onClick={() => setView(view === "inspect" ? "preview" : "inspect")}>Inspect</button>
+        {play && <a href={play} className="doc-seg__btn doc-launch">Play</a>}
         <div className="ml-auto flex items-center gap-1">
-          {view === "preview" && (
-            <button type="button" className="doc-seg__btn" onClick={() => setRun((r) => r + 1)} title="Replay entrance motion">Replay</button>
-          )}
+          <button type="button" className="doc-seg__btn" onClick={() => setRun((r) => r + 1)} title="Replay entrance motion" aria-label="Replay">
+            <svg className="doc-replay-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" />
+            </svg>
+            <span className="doc-replay-label">Replay</span>
+          </button>
+          {fullscreen && <button type="button" className="doc-seg__btn" onClick={() => { setView("preview"); collapse(true); }}>Hide controls</button>}
           <button
             ref={toggleBtnRef}
             type="button"
@@ -133,17 +160,31 @@ export function Preview({ ex, stageClassName }: { ex: Example; stageClassName?: 
           </button>
         </div>
       </div>
-      {view === "preview" ? (
-        <div className={cn("doc-stage", stageClassName)}>
-          <TooltipProvider>
-            <Suspense fallback={<StageLoading />}>
-              <Comp key={run} />
-            </Suspense>
-          </TooltipProvider>
+      <div className="doc-workspace" data-pane={view}>
+        <div className="doc-canvas" data-sized={width ? size : undefined}>
+          <div className={cn("doc-stage", stageClassName)} style={width ? { width, height, minHeight: height } : undefined}>
+            <TooltipProvider>
+              <GameShellViewport width={width}>
+              <GoozzSoundProvider muted={muted} onMutedChange={mute}>
+                <Suspense fallback={<StageLoading />}>
+                  <Comp key={run} />
+                </Suspense>
+              </GoozzSoundProvider>
+              </GameShellViewport>
+            </TooltipProvider>
+          </div>
         </div>
-      ) : (
-        <CodeBlock code={code ?? "// Loading…"} maxHeight={fullscreen ? 760 : 520} />
-      )}
+        {view !== "preview" && <dialog ref={dialog} className="doc-drawer" aria-label={view === "code" ? "Example source" : "Preview settings"}
+          onCancel={() => setView("preview")} onClick={(e) => { if (e.target === e.currentTarget) setView("preview"); }}>
+          <div>
+            <div className="doc-drawer-head"><strong>{view === "code" ? "Source" : "Inspector"}</strong>
+              <button className="doc-seg__btn" type="button" onClick={() => setView("preview")}>Done</button>
+            </div>
+            {view === "code" ? <CodeBlock code={code ?? "// Loading…"} maxHeight={fullscreen ? 760 : 520} />
+              : <Inspector size={size} resize={resize} muted={muted} mute={mute} />}
+          </div>
+        </dialog>}
+      </div>
     </section>
   );
 }

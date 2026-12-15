@@ -112,6 +112,8 @@ Duck Siege uses the same [Lotus Drops voices](src/lib/lotus-drops.ts) as the UI.
 
 More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
 
+Use **Inspect** in any Docs or Playground example to adjust the stage size, palette, material, paper motion and UI sound. **Code** opens beside the running preview on desktop and in a sheet on phones. For a hosted preview, wrap a game in `<GameShellViewport width={390}>` to give GameShell and `useGameShellMobile` the same logical width. Set width to zero to follow the browser. This sizes the stage and switches shell layouts without emulating browser media queries.
+
 ### Films made with Goozz UI
 
 - [Goozz UI launch video](https://youtu.be/eufvzhyC2jE) (37 s, rendered frame by frame from the kit's real CSS; also on its [store page](https://www.goozz.io/play/launch-film/))
