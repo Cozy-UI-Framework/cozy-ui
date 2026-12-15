@@ -1,0 +1,244 @@
+.honeyhill.gz-gameshell {
+  width: 100%;
+  height: clamp(425px, 74dvh, 920px);
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+  color: #302044;
+  font-weight: 800;
+  user-select: none;
+  .hh-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;
+    background: #78dba4;
+  }
+  .hh-pane,
+  .hh-score,
+  .hh-speed,
+  .hh-map,
+  .hh-controls,
+  .hh-pause,
+  .hh-call,
+  .hh-rush {
+    position: absolute;
+  }
+  .hh-pane,
+  .hh-map,
+  .hh-score,
+  .hh-speed {
+    border: 3px solid #352849;
+    box-shadow:
+      0 5px #392441,
+      0 12px 20px #49235438;
+    border-radius: 24px;
+    background: #fff4d8;
+    padding: 10px;
+  }
+  .hh-pane {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: min(530px, 94%);
+    max-height: 95%;
+    overflow: auto;
+    touch-action: pan-y;
+    text-align: center;
+    padding: clamp(10px, 3.6cqh, 32px);
+    display: grid;
+    gap: clamp(7px, 2.35cqh, 19px);
+  }
+  .hh-start {
+    left: auto;
+    right: 4%;
+    translate: 0 -50%;
+    width: clamp(320px, 46%, 545px);
+  }
+  .hh-pane small {
+    letter-spacing: 0.18em;
+    color: #a43342;
+    font-size: clamp(10px, 2cqh, 18px);
+  }
+  h2 {
+    font: inherit;
+    font-size: clamp(23px, 4cqw, 47px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0;
+    text-shadow: 0 3px #ffba4b;
+  }
+  p {
+    margin: 0;
+    font-size: clamp(11px, 2.2cqh, 17px);
+    line-height: 1.4;
+  }
+  .hh-row,
+  .hh-controls,
+  .hh-controls > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1cqw, 14px);
+  }
+  .hh-row strong {
+    min-width: 4em;
+  }
+  .gz-button {
+    font-size: clamp(11px, 1.44cqw, 17px);
+    min-width: 32px;
+    padding: 0 clamp(6px, 1cqw, 18px);
+    height: clamp(31px, 6cqh, 49px);
+    touch-action: none;
+  }
+  .hh-row i {
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+  .hh-row [aria-pressed="false"] {
+    background: #fff9ec;
+    color: #382843;
+  }
+  .hh-score,
+  .hh-speed {
+    display: grid;
+    top: 3%;
+    left: 2%;
+    text-align: center;
+    min-width: 13%;
+    padding: 1cqh 2cqw;
+    font-size: clamp(11px, 2.5cqh, 20px);
+  }
+  .hh-speed {
+    left: 50%;
+    translate: -50%;
+    gap: 4px;
+  }
+  .hh-score b,
+  .hh-speed b {
+    font-size: clamp(16px, 4cqh, 34px);
+    line-height: 1.1;
+  }
+  .hh-map {
+    right: 2%;
+    top: 3%;
+    width: 14%;
+    padding: 0.6cqh;
+    background: #302044b8;
+  }
+  .hh-overhead {
+    height: 100%;
+    width: 100%;
+  }
+  .hh-pause {
+    right: 18%;
+    top: 3%;
+  }
+  .hh-call {
+    top: 26%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(24px, 7cqh, 70px);
+    color: #ffe644;
+    text-shadow: 0 4px #402448;
+    -webkit-text-stroke: 1.5px #402448;
+    pointer-events: none;
+  }
+  .hh-controls {
+    bottom: 5%;
+    left: 3%;
+    right: 3%;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .hh-controls .gz-button {
+    pointer-events: auto;
+    min-width: clamp(51px, 8.4cqw, 110px);
+    height: clamp(46px, 13cqh, 84px);
+    border-radius: 35%;
+    font-size: clamp(12px, 2cqw, 23px);
+  }
+  .hh-controls .gz-button[aria-pressed="true"] {
+    translate: 0 4px;
+    filter: brightness(0.86);
+  }
+  .hh-controls .hh-shift {
+    background: #ffa62d;
+  }
+  .hh-controls .hh-item {
+    width: 15cqw;
+    background: #49dfc0;
+    white-space: normal;
+    font-size: clamp(11px, 1.6cqw, 20px);
+  }
+  .hh-rush {
+    inset: 0;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+      from 0deg,
+      #fffc 0 0.65deg,
+      transparent 0.8deg 9deg
+    );
+    mask-image: radial-gradient(ellipse, transparent 53%, black 96%);
+    animation: hh-pulse 0.42s ease-out infinite alternate;
+  }
+  @container (width < 510px) {
+    .hh-start {
+      right: 3%;
+      width: 94%;
+    }
+    .hh-controls .gz-button {
+      min-width: 40px;
+    }
+    .hh-controls .hh-item {
+      width: 20cqw;
+    }
+  }
+}
+@keyframes hh-pulse {
+  to {
+    scale: 1.15;
+    opacity: 0.42;
+  }
+}
+.pl-player__game .honeyhill.gz-gameshell,
+.doc-preview[data-fullscreen] .honeyhill.gz-gameshell {
+  height: 100%;
+}
+.pl-player[data-game="honeyhill"]
+  .pl-player__shell
+  .pl-player__bar[data-running][data-compact] {
+  inset: 36% auto auto 6px;
+}
+.honeyhill.gz-gameshell {
+  .hh-result {
+    top: auto;
+    bottom: 3%;
+    translate: -50% 0;
+    gap: 0.95cqh;
+    padding: 1.4cqh;
+    width: min(94%, 520px);
+  }
+  .hh-result small {
+    display: none;
+  }
+  .hh-result h2 {
+    font-size: clamp(19px, 4.2cqh, 40px);
+  }
+  .hh-stage .hh-controls .hh-a,
+  .hh-stage .hh-controls .hh-d {
+    font-family: Arial, sans-serif;
+  }
+}
+@container (height < 370px) {
+  .honeyhill.gz-gameshell .hh-pane {
+    gap: 7px;
+    padding: 9px;
+  }
+  .honeyhill.gz-gameshell .hh-row .gz-button {
+    min-height: 35px;
+    height: 35px;
+  }
+}
