@@ -847,6 +847,11 @@
       "group": "Demos"
     },
     {
+      "path": "/demos/bloomguard",
+      "title": "Bloomguard",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/duck-siege",
       "title": "Duck Siege",
       "group": "Demos"

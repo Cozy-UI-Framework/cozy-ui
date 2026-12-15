@@ -19,6 +19,7 @@ import VillageHud from "@/docs/examples/block-village-hud";
 import CharacterScreen from "@/docs/examples/block-character-screen";
 import VillageShop from "@/docs/examples/block-village-shop";
 import SkillTreeDemo from "@/docs/examples/skill-tree-demo";
+import Bloomguard from "@/docs/examples/demo-bloomguard";
 import DuckSiege from "@/docs/examples/demo-duck-siege";
 import TinyFarm from "@/docs/examples/demo-farm";
 import MemoryMatch from "@/docs/examples/demo-memory";
@@ -150,6 +151,7 @@ export const SCENES: Record<string, SceneDef> = {
   "spatial-panel": spatial("A sculpted 3D panel with buttons", SpatialPanelDemo),
   "spatial-perks": spatial("Level-up perk cards in 3D", SpatialPerkPickerDemo),
   // The store's games and app (Goozz Play), as the player runs them.
+  "bloomguard": {about:"Bloomguard in Lantern Vale",kind:"stage",target:".bloomguard",render:()=> <Bloomguard />},
   "duck-siege": {about:"Duck Siege at Lotus Gate",kind:"stage",target:".duck-siege",render:()=> <DuckSiege />},
   "tiny-farm": game("Tiny Farm: plots, seed picker, coins and level", TinyFarm),
   "memory-match": game("Memory Match: a 12-card board", MemoryMatch),
