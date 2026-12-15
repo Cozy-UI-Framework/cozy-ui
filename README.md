@@ -102,6 +102,16 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 | [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
+### [The Last Vesper](https://www.goozz.io/play/last-vesper/)
+
+[![The Last Vesper on Goozz Play](public/play/art/last-vesper.webp)](https://www.goozz.io/play/last-vesper/play/)
+
+At dusk the abbey bell takes one memory from every house. Choose one of six witnesses, face the other five in single-player duels and uncover a different ending for each fighter. Ending seals stay on this device.
+
+Move with A/D, dash with I, strike with J, cast with K and hold L to guard. Guard just before impact to parry. At 100% ink, press U for your rite. P pauses. On a phone, rotate to landscape and drag the left pad while using the action buttons.
+
+The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
+
 ### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
 
 [![Duck Siege on Goozz Play](public/play/art/duck-siege.webp)](https://www.goozz.io/play/duck-siege/play/)

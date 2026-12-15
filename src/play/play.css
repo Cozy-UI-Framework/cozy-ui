@@ -512,3 +512,11 @@
 body:has(.pl-player__bar[data-running]) [data-sonner-toaster] .gz-toast--achievement {
   display: none !important;
 }
+
+/* The duel reserves the upper-left margin opposite the sound switch. */
+.pl-player[data-game="last-vesper"] .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: auto auto 22% 4px;
+}
+.pl-player[data-game="last-vesper"]:has(.v-select,.v-veil) .pl-player__shell .pl-player__bar[data-running][data-compact] {
+  inset: 6px auto auto max(12px,env(safe-area-inset-left));
+}
