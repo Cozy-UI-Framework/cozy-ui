@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-DJN4zPsg.js";var t=e(`locate-fixed`,[`M5.5 12a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0`,`M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0`,`M12 2.5V5`,`M12 19v2.5`,`M2.5 12H5`,`M19 12h2.5`]);export{t};
