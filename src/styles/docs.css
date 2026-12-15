@@ -75,7 +75,7 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 /* ---------- docs layout ---------- */
 .doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 48px; }
 .doc-layout--wide { grid-template-columns: 220px minmax(0, 1fr); }
-.doc-side { position: sticky; top: 62px; align-self: start; max-height: calc(100dvh - 62px); overflow-y: auto; overscroll-behavior: contain; padding: 28px 0 48px; scrollbar-width: thin; }
+.doc-side { position: sticky; top: 62px; align-self: start; max-height: calc(100dvh - 62px); overflow: hidden auto; overscroll-behavior: contain; padding: 28px 0 48px; }
 .doc-side__group { margin-bottom: 30px; }
 .doc-side__group + .doc-side__group { padding-top: 22px; border-top: 2px solid color-mix(in srgb, var(--gz-outline-soft) 38%, transparent); }
 .doc-side h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 0 10px; color: var(--gz-text); font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
