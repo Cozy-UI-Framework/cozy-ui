@@ -545,6 +545,20 @@
    ========================================================================== */
 
 @layer components {
+  /* Scrollbars: thin and out of the way, as on macOS. Chrome, Edge and Firefox use the standard properties;
+     Safari, which lacks scrollbar-color, gets the WebKit pseudo-elements. The thumb shows while the pointer is over
+     the scroller or focus is inside it. :where() keeps this at zero specificity, so any app rule wins. */
+  @supports (scrollbar-color: auto) {
+    :where(*) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    :where(*:hover, *:focus-within) { scrollbar-color: color-mix(in srgb, var(--gz-text) 32%, transparent) transparent; }
+  }
+  @supports not (scrollbar-color: auto) {
+    :where(*)::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+    :where(*)::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: transparent; background-clip: padding-box; }
+    :where(*:hover, *:focus-within)::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--gz-text) 32%, transparent); }
+    :where(*)::-webkit-scrollbar-corner { background: transparent; }
+  }
+
   /* ---------- Baseline: lets the kit work without Tailwind's preflight.
      Zero-specificity :where() so any app style wins. ---------- */
   :where([class*="gz-"]), :where([class*="gz-"])::before, :where([class*="gz-"])::after { box-sizing: border-box; }
@@ -1443,7 +1457,7 @@
   .gz-popover[data-state="closed"], .gz-menu[data-state="closed"] { animation: gz-fade-out var(--gz-motion-fast) ease-in forwards; }
   .gz-popover { width: 300px; max-width: calc(100vw - 24px); padding: var(--gz-space-4); }
   .gz-popover__arrow { fill: var(--gz-outline); }
-  .gz-menu { min-width: 200px; max-height: var(--radix-select-content-available-height, var(--radix-dropdown-menu-content-available-height, 60vh)); overflow-y: auto; padding: var(--gz-space-1); }
+  .gz-menu { min-width: 200px; max-height: var(--radix-select-content-available-height, var(--radix-dropdown-menu-content-available-height, 60vh)); overflow-x: hidden; overflow-y: auto; padding: var(--gz-space-1); }
   .gz-menu__item {
     position: relative;
     display: flex;
