@@ -793,3 +793,288 @@
     }
   }
 }
+.bloomguard.gz-gameshell .hud.battle {
+  --u: clamp(44px, 13vh, 76px);
+  --top: 9px;
+  --left: 12px;
+  --right: 12px;
+  --bottom: 14px;
+  .corner {
+    display: block;
+    top: 8px;
+    left: 9px;
+    bottom: auto;
+    scale: 1;
+    transform: none;
+  }
+  .map {
+    display: block;
+    width: calc(2.55 * var(--u));
+    height: calc(1.58 * var(--u));
+    padding: 2px;
+    border-radius: 14px;
+  }
+  .map svg {
+    height: 100%;
+  }
+  .legend,
+  .mission,
+  .orb small {
+    display: none;
+  }
+  .profile {
+    top: 9px;
+    left: calc(2.55 * var(--u) + 33px);
+    transform: none;
+    transform-origin: left top;
+    scale: 0.66;
+  }
+  .tools {
+    scale: 1;
+    top: 9px;
+    right: 9px;
+    transform: none;
+    gap: 6px;
+  }
+  .tools .gz-button {
+    height: 40px;
+    min-width: 40px;
+    padding: 4px;
+  }
+  .tools .money {
+    position: absolute;
+    left: 11px;
+    top: calc(1.58 * var(--u) + 15px);
+    font-size: 15px;
+    min-width: 80px;
+  }
+  .stats {
+    position: absolute;
+    right: 106px;
+    top: 16px;
+    background: #28283aca;
+    color: #fff4cb;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .score {
+    scale: 0.88;
+    transform-origin: top left;
+  }
+  .routes,
+  .utilities,
+  .ranks {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    display: flex;
+    gap: 5px;
+    transform: translateX(-50%);
+    scale: 1;
+  }
+  .routes {
+    top: 56px;
+    bottom: auto;
+  }
+  .ranks {
+    bottom: calc(var(--u) + 16px);
+  }
+  .utilities button,
+  .ranks button,
+  .orders button,
+  .routes button {
+    display: grid;
+    place-items: center;
+    border: 2px solid #ffe7ac;
+    border-radius: 50%;
+    background: linear-gradient(#385470ed, #1f2846eb);
+    color: #fff7de;
+    font: bold 11px sans-serif;
+    box-shadow: 0 3px 0 #39273aa6;
+    width: var(--u);
+    height: var(--u);
+    padding: 2px;
+  }
+  .routes button,
+  .ranks button {
+    height: 32px;
+    min-height: 0;
+    min-width: 42px;
+    width: auto;
+    padding: 0 9px;
+    border-radius: 20px;
+  }
+  .ranks button,
+  .orders button[aria-pressed="true"],
+  .routes button[aria-pressed="true"] {
+    background: #ffd46d;
+    color: #462616;
+  }
+  .utilities svg {
+    height: 48%;
+    width: 55%;
+    margin-bottom: -5px;
+  }
+  .utilities button:nth-child(2) {
+    background: #227d68;
+  }
+  .utilities button:last-child {
+    background: #4952a6;
+  }
+  .orders,
+  .skills {
+    display: block;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: var(--u);
+    height: var(--u);
+    transform: none;
+    scale: 1;
+  }
+  .orders button,
+  .skills .orb {
+    position: absolute;
+    touch-action: none;
+    bottom: 0;
+    right: 0;
+    width: var(--u);
+    height: var(--u);
+  }
+  .orders .strike {
+    width: 146%;
+    height: 146%;
+    background: radial-gradient(
+      circle at 42% 28%,
+      #7be5ff,
+      #2265b6 65%,
+      #192c66
+    );
+    border: 4px solid #ffda83;
+    box-shadow:
+      0 0 0 3px #503329,
+      0 6px 0 #302943;
+  }
+  .strike svg {
+    width: 68%;
+    height: 68%;
+  }
+  .orders button:nth-child(2) {
+    bottom: 165%;
+  }
+  .orders button:last-child {
+    right: 165%;
+  }
+  .skills .orb0 {
+    right: 182%;
+    bottom: 114%;
+  }
+  .skills .orb3 {
+    right: 115%;
+    bottom: 208%;
+  }
+  .stick {
+    width: calc(1.9 * var(--u));
+    height: calc(1.9 * var(--u));
+    left: 26px;
+    bottom: 22px;
+  }
+  @media (max-width: 940px) {
+    .profile {
+      scale: 0.5;
+    }
+    .stats {
+      right: 10px;
+      top: 54px;
+      font-size: 11px;
+    }
+    .score {
+      scale: 0.68;
+      top: 8px;
+    }
+    .routes {
+      top: 43px;
+    }
+  }
+  @media (max-width: 720px) {
+    .profile {
+      top: auto;
+      bottom: 14px;
+      left: 146px;
+      scale: 0.42;
+      transform-origin: bottom left;
+    }
+    .stats {
+      right: 8px;
+      top: 53px;
+    }
+    .utilities {
+      left: 53%;
+    }
+    .stick {
+      bottom: 10px;
+      left: 16px;
+    }
+  }
+}
+.bloomguard.gz-gameshell .hud.battle {
+  .corner {
+    scale: none !important;
+    transform: none !important;
+    transform-origin: top left;
+    top: 8px !important;
+  }
+  .wallet {
+    position: absolute;
+    left: 10px;
+    top: calc(1.58 * var(--u) + 14px);
+    height: 36px;
+    min-height: 36px;
+    min-width: 84px;
+    border: 2px solid #ffe399;
+    border-radius: 14px;
+    padding: 0 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: #ffe38d;
+    background: #372938df;
+    font: bold 16px sans-serif;
+    box-shadow: 0 3px 0 #442d27;
+  }
+  .wallet svg {
+    height: 22px;
+    width: 22px;
+  }
+  .stats {
+    font-variant-numeric: tabular-nums;
+  }
+  .score {
+    transform: translateX(-50%) !important;
+    scale: 0.84;
+  }
+  .utilities button svg {
+    height: 20px;
+    width: 20px;
+  }
+  .notice {
+    top: 30%;
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  @media (max-width: 940px) {
+    .score {
+      scale: 0.65;
+    }
+  }
+  @media (max-width: 720px) {
+    .profile {
+      left: 124px;
+      scale: 0.36;
+    }
+    .stats {
+      top: 52px;
+    }
+  }
+}

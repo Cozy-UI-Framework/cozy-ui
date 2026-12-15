@@ -106,7 +106,7 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 
 [![Bloomguard on Goozz Play](public/play/art/bloomguard.webp)](https://www.goozz.io/play/bloomguard/play/)
 
-Pick Kiko, Moss or Luma, then choose Top, Mid or Bot. Two allied bots cover the other lanes against three enemy heroes. Escort your wave past a tower to expose the enemy core. This 3D match runs locally in your browser.
+Pick Kiko, Moss or Luma, then choose Top, Mid or Bot. Four allied bots face five enemy heroes. Ping the minimap to rally allies, use brush to hide and defeat the Lotus King for a team buff. Escort your wave past a tower to expose the enemy core. This 3D match runs locally in your browser.
 
 Move with WASD, cast with Q/F/E/R, switch lanes with 1/2/3 and shop with B. On a phone, turn to landscape and use the stick and spell buttons. See the [game source](src/docs/bloomguard/) and [MOBA guide](.claude/skills/moba-game/SKILL.md).
 

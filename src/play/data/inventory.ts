@@ -94,7 +94,7 @@ const clip = (text: string, n: number) => (text.length <= n ? text : `${text.sli
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
-  "bloomguard": { tagline: "Three-lane 3v3 MOBA", art: { icon: "Gamepad2", tone: "success", kit: "sprout" }, tags: ["game", "MOBA", "3D"], parts: ["GameShell", "GameShellStage", "GameShellOverlay", "GoozzSoundProvider", "Button"],
+  "bloomguard": { tagline: "Three-lane 5v5 MOBA", art: { icon: "Gamepad2", tone: "success", kit: "sprout" }, tags: ["game", "MOBA", "3D"], parts: ["GameShell", "GameShellStage", "GameShellOverlay", "GoozzSoundProvider", "Button"],
     inside: ["Three heroes with different combat roles", "Three lanes, six towers and two cores", "CPU opponents, lane orders and touch controls"] },
   "duck-siege": { tagline: "Endless tower defense", art: { icon: "Gamepad2", tone: "reward", kit: "barn" }, tags: ["game", "strategy", "2D"], parts: ["GameShell", "Inventory", "PerkPicker", "RewardReveal", "GameMenu", "CurrencyBar"],
     inside: ["Seven machines and twelve build sites", "A boss every five waves", "Lotus Drops sound and local run records"] },

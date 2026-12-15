@@ -1,10 +1,14 @@
 import { software } from "./cpu";
 import * as T from "three";
-import { clamp, laneZ, roster } from "./game";
+import { clamp, laneZ, roster, brush } from "./game";
 const tau = 2 * Math.PI;
 export function scene(canvas) {
   const terrain = new T.Group();
-  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  const gl = canvas.getContext("webgl2", {
+    antialias: true,
+    alpha: false,
+    failIfMajorPerformanceCaveat: true,
+  });
   const renderer = gl
     ? new T.WebGLRenderer({ canvas, context: gl, antialias: true })
     : software(canvas, terrain);
@@ -300,9 +304,26 @@ export function scene(canvas) {
       put("ball", "#ffbdc8", x, -0.08, z, 0.31);
     }
   }
+  for (const patch of brush)
+    for (let i = 0; i < 34; i++) {
+      const a = i * 2.4,
+        r = 1.65 * Math.sqrt(i / 34);
+      shape(
+        land,
+        "cone",
+        ["#427953", "#8bce60", "#54a25d"][i % 3],
+        patch.x + r * Math.cos(a),
+        0.55,
+        patch.z + r * Math.sin(a),
+        0.52,
+        1.25 + rand() * 0.65,
+        0.52,
+        0.25 * Math.cos(a),
+      );
+    }
   batch(land);
-  const team = ["#208bda", "#e94e5f"],
-    light = ["!#75faff", "!#ff9287"],
+  const team = ["#208bda", "#e94e5f", "#a16de1"],
+    light = ["!#75faff", "!#ff9287", "!#fff3a7"],
     shadowMat = new T.MeshBasicMaterial({
       transparent: true,
       opacity: 0.26,
@@ -396,7 +417,15 @@ export function scene(canvas) {
       let hero = u.type === "hero",
         fur =
           roster.find((h) => h.name === u.name)?.color ||
-          { Pip: "#9755bb", Ember: "#eb6265", Frost: "#539ace" }[u.name];
+          {
+            Pip: "#9755bb",
+            Ember: "#eb6265",
+            Frost: "#539ace",
+            Ivy: "#73ae77",
+            Ash: "#99657b",
+            Pico: "#58c3c5",
+            Nori: "#de83a1",
+          }[u.name];
       for (let f of [-1, 1])
         b("ball", dark, f * 0.24, 0.19, 0, 0.39, 0.38, 0.54);
       b("roof", c, 0, 0.56, 0, 0.99, 0.83);
@@ -426,7 +455,10 @@ export function scene(canvas) {
           b("ball", l, f * 0.19, 0.99, 0.42, 0.13, 0.19, 0.12);
         b("ball", cream, 0, 1.75, 0, 0.29);
         b("gem", gold, 0.58, 0.85, 0.14, 0.33, 1, 0.2, -0.24);
-        body.scale.setScalar(0.69);
+        body.scale.setScalar(u.boss ? 1.5 : u.type === "camp" ? 1 : 0.69);
+        if (u.boss)
+          for (const f of [-1, 0, 1])
+            b("gem", gold, f * 0.38, 1.89, 0, 0.4, 0.94, 0.36, f * -0.5);
       }
     }
     batch(body);
@@ -558,10 +590,61 @@ export function scene(canvas) {
         actors.delete(u);
       }
     labels.clearRect(0, 0, w, h);
+    const scale = w / width;
+    function ground(u) {
+      v.set(u.x, 0.13, u.z).project(cam);
+      return [((v.x + 1) * w) / 2, ((1 - v.y) * h) / 2];
+    }
+    function marker(u, r, color) {
+      const [x, y] = ground(u);
+      labels.beginPath();
+      labels.ellipse(x, y, r * scale, r * scale * 0.76, 0, 0, Math.PI * 2);
+      labels.fillStyle = color + "35";
+      labels.fill();
+      labels.strokeStyle = color;
+      labels.lineWidth = 2;
+      labels.stroke();
+    }
+    if (g.started) {
+      labels.save();
+      labels.fillStyle = "#1b214666";
+      labels.fillRect(0, 0, w, h);
+      labels.globalCompositeOperation = "destination-out";
+      for (const a of g.units)
+        if (!a.team && a.hp) {
+          const [x, y] = ground(a),
+            r = scale * (a.type === "creep" ? 7 : 10);
+          labels.save();
+          labels.translate(x, y);
+          labels.scale(1, 0.76);
+          const fade = labels.createRadialGradient(0, 0, 0.76 * r, 0, 0, r);
+          fade.addColorStop(0, "black");
+          fade.addColorStop(1, "transparent");
+          labels.fillStyle = fade;
+          labels.fillRect(-r, -r, 2 * r, 2 * r);
+          labels.restore();
+        }
+      labels.restore();
+      if (g.focus && g.focus.hp && g.visible(g.focus))
+        marker(g.focus, 1.1, "#ff704e");
+      if (g.ping?.until > g.time) marker(g.ping, 1 + (g.time % 1), "#ffdf63");
+      if (g.recall || g.p.bless)
+        marker(g.p, 1.45, g.recall ? "#83ffff" : "#ffc550");
+      if (g.aim) {
+        const { x, z, i } = g.aim,
+          target = { x: g.p.x + x, z: g.p.z + z };
+        marker(g.p, [8, g.hero.dash, 5, 9][i], "#91ddff");
+        marker(target, [2.25, 2.7, 5, 4.8][i], "#fff492");
+        labels.beginPath();
+        labels.moveTo(...ground(g.p));
+        labels.lineTo(...ground(target));
+        labels.stroke();
+      }
+    }
     for (let u of g.units) {
       if (!actors.has(u)) actors.set(u, model(u));
       let o = actors.get(u);
-      o.visible = u.hp > 0;
+      o.visible = u.hp > 0 && g.visible(u);
       if (!o.visible) continue;
       o.position.set(u.x, 0.13, u.z);
       if (o.crystal) {
@@ -573,13 +656,16 @@ export function scene(canvas) {
         o.body.position.y =
           0.06 * Math.sin(3 * t + u.id) + 0.14 * Math.abs(Math.sin(u.walk));
         o.body.position.x = u.attack * u.face;
+        if (u.cast) o.body.position.y += Math.sin(u.cast * 9) * 0.6;
       }
       v.set(
         u.x,
         u.speed
-          ? u.type === "hero"
-            ? 2.89
-            : 1.72
+          ? u.boss
+            ? 3.9
+            : u.type === "hero"
+              ? 2.89
+              : 1.72
           : u.type === "core"
             ? 5.65
             : 5.05,

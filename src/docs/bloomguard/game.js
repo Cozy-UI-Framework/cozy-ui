@@ -50,6 +50,10 @@ export const roster = [
 export const lanes = ["Top", "Mid", "Bot"];
 export const laneZ = (lane, x) =>
   14 * (lane - 1) * clamp((24 - Math.abs(x)) / 9, 0, 1);
+export const brush = [-1, 1].flatMap((f) =>
+  [-1, 1].map((k) => ({ x: 4 * f, z: 6 * k })),
+);
+const cover = (u) => brush.find((b) => dist(b, u) < 1.85);
 export function match(event = () => {}, choice = 0, lane = 1) {
   const hero = roster[choice];
   const g = {
@@ -60,6 +64,12 @@ export function match(event = () => {}, choice = 0, lane = 1) {
     level: 1,
     xp: 0,
     kills: 0,
+    assists: 0,
+    points: 0,
+    ranks: [1, 1, 1, 1],
+    buff: 0,
+    recall: 0,
+    priority: "auto",
     deaths: 0,
     gear: [0, 0, 0],
     cd: [0, 0, 0, 0],
@@ -120,7 +130,75 @@ export function match(event = () => {}, choice = 0, lane = 1) {
       }
     }
   }
+  for (const team of [0, 1])
+    for (const j of [0, 2]) {
+      const u = add(
+        team,
+        "hero",
+        team ? 8 : -8,
+        laneZ(j, 0) - 1,
+        265,
+        4,
+        16,
+        3.65,
+        (team ? ["Ivy", "Ash"] : ["Pico", "Nori"])[j / 2],
+      );
+      u.lane = j;
+      u.roamer = true;
+    }
+  for (const [x, z] of [
+    [-10, 7],
+    [10, -7],
+    [0, -7],
+    [0, 7],
+  ]) {
+    const boss = !x && z > 0;
+    const camp = add(
+      2,
+      "camp",
+      x,
+      z,
+      boss ? 630 : 210,
+      4,
+      boss ? 26 : 12,
+      0.01,
+      boss ? "Lotus King" : "Wisp",
+    );
+    camp.boss = boss;
+  }
   const p = g.p;
+  g.sees = (team, u) =>
+    u.team === team ||
+    !u.speed ||
+    g.units.some(
+      (a) =>
+        a.team === team &&
+        a.hp &&
+        dist(a, u) < (a.type === "creep" ? 7 : 10) &&
+        (!cover(u) || cover(u) === cover(a) || dist(a, u) < 2),
+    );
+  g.visible = (u) => !g.started || g.sees(0, u);
+  g.upgrade = (i) => {
+    if (g.points && g.ranks[i] < 5) {
+      g.ranks[i]++;
+      g.points--;
+      event("level", p);
+    }
+  };
+  g.home = () => {
+    if (p.hp && !g.recall) {
+      g.recall = 3;
+      g.dest = null;
+    }
+  };
+  g.attack = (priority = "auto") => {
+    g.priority = priority;
+    const list = targets(p).filter((a) => dist(a, p) < 10);
+    g.focus = list.find((a) => a.type === priority) || list[0];
+    if (g.focus && dist(g.focus, p) > p.range)
+      g.dest = { x: g.focus.x, z: g.focus.z };
+  };
+
   g.hero = hero;
   g.towers = (team) =>
     g.units.filter((u) => u.team === team && u.type === "tower" && u.hp > 0)
@@ -156,13 +234,17 @@ export function match(event = () => {}, choice = 0, lane = 1) {
   const shielded = (u) => u.type === "core" && g.towers(u.team) === 3;
   const targets = (u) =>
     g.units
-      .filter((v) => alive(v) && u.team !== v.team && !shielded(v))
+      .filter(
+        (v) =>
+          alive(v) && u.team !== v.team && !shielded(v) && g.sees(u.team, v),
+      )
       .sort((a, b) => dist(a, u) - dist(b, u));
   function earn(c, x) {
     g.gold += c;
     g.xp += x;
     if (g.xp >= 100) {
       g.level++;
+      if (g.ranks.reduce((a, b) => a + b, 0) + g.points < 20) g.points++;
       g.xp -= 100;
       p.max += 24;
       p.hp += 24;
@@ -171,14 +253,19 @@ export function match(event = () => {}, choice = 0, lane = 1) {
     }
   }
   function hurt(u, a, n) {
-    if (!alive(u) || shielded(u)) return;
+    if (g.end || !alive(u) || shielded(u)) return;
+    if (u === p) g.recall = 0;
+    if (a === p) u.tag = g.time;
+    if (u.type === "camp") u.aggro = a;
     u.hp = Math.max(0, u.hp - n);
     u.hit = 0.13;
     if (u.hp) return;
     event("pop", u);
     if (u.type === "hero") {
       u.respawn = 7 + Math.min(7, g.time / 30);
-      g.score[a.team]++;
+      if (a.team < 2) g.score[a.team]++;
+      if (a !== p && u.team === 1 && g.time - u.tag < 7) g.assists++;
+
       if (a === p) g.kills++;
       if (u === p) {
         g.deaths++;
@@ -190,20 +277,35 @@ export function match(event = () => {}, choice = 0, lane = 1) {
       event(g.end, u);
       return;
     }
+    if (u.type === "camp") {
+      u.respawn = u.boss ? 55 : 30;
+      if (u.boss) {
+        for (const h of g.units)
+          if (h.team === a.team && h.type === "hero") h.bless = 25;
+      } else a.bless = 16;
+      if (a === p || u.boss) event("buff", a);
+    }
     if (u.type === "tower") event("tower", u);
     if (a.type && u.team && alive(p) && (dist(u, p) < 10 || a === p))
       earn(u.type === "creep" ? 15 : 85, u.type === "creep" ? 13 : 55);
   }
-  g.cast = (i) => {
+  g.cast = (i, aim) => {
     if (g.cd[i] > 0 || !alive(p) || g.end) return;
+    g.recall = 0;
     let enemies = targets(p),
       v =
         enemies.find((a) => a.type === "hero" && dist(a, p) < 7.8) ||
         enemies[0];
-    const power = 1 + 0.09 * (g.level - 1) + 0.15 * g.gear[2];
+    if (aim) {
+      const d = Math.hypot(aim.x, aim.z) || 1,
+        scale = Math.min(1, (i === 3 ? 9 : 8) / d);
+      v = { x: p.x + aim.x * scale, z: p.z + aim.z * scale };
+    } else if (enemies.includes(g.focus) && dist(g.focus, p) < 8) v = g.focus;
+    const power =
+      1 + 0.22 * (g.ranks[i] - 1) + 0.09 * (g.level - 1) + 0.15 * g.gear[2];
     if (i === 0 || i === 3) {
       let r = i ? 4.8 : 2.25;
-      if (!v || dist(v, p) > (i ? 9 : 8)) {
+      if (!v || dist(v, p) > (i ? 9.001 : 8.001)) {
         event("range", p);
         return;
       }
@@ -216,7 +318,7 @@ export function match(event = () => {}, choice = 0, lane = 1) {
             (i ? 138 : 65) * hero.power * power * (a.speed ? 1 : 0.62),
           );
     } else if (i === 1) {
-      let [x, z] = g.vector;
+      let [x, z] = aim ? [aim.x, aim.z] : g.vector;
       if (!x && !z) {
         x = g.dest ? g.dest.x - p.x : p.face;
         z = g.dest ? g.dest.z - p.z : 0;
@@ -234,6 +336,7 @@ export function match(event = () => {}, choice = 0, lane = 1) {
           a.hp = Math.min(a.max, a.hp + hero.heal * power);
       event("heal", p, p, 5);
     }
+    p.cast = 0.35;
     g.cd[i] = abilities[i][2];
   };
   g.buy = (i) => {
@@ -260,6 +363,17 @@ export function match(event = () => {}, choice = 0, lane = 1) {
   g.step = (dt) => {
     if (g.end) return;
     g.time += dt;
+    if (g.recall) {
+      if (g.vector.some(Boolean) || g.dest) g.recall = 0;
+      else if ((g.recall = Math.max(0, g.recall - dt)) === 0) {
+        p.x = -23;
+        p.z = 0;
+        g.focus = null;
+        event("back", p);
+      }
+    }
+    p.cast = Math.max(0, (p.cast || 0) - dt);
+
     if (g.time >= g.wave * 11) wave();
     g.cd = g.cd.map((t) => Math.max(0, t - dt));
     for (let u of g.units) {
@@ -270,14 +384,19 @@ export function match(event = () => {}, choice = 0, lane = 1) {
         if (g.end) break;
       }
       if (!alive(u)) {
-        if (u.type === "hero" && (u.respawn -= dt) <= 0) {
+        if (["hero", "camp"].includes(u.type) && (u.respawn -= dt) <= 0) {
           u.hp = u.max;
+          if (u.type === "camp") {
+            u.aggro = null;
+            continue;
+          }
           u.x = -22 * f;
           u.z = laneZ(u.lane, u.x);
           event("back", u);
         }
         continue;
       }
+      u.bless = Math.max(0, (u.bless || 0) - dt);
       u.hit = Math.max(0, u.hit - dt);
       u.cd -= dt;
       u.attack = Math.max(0, u.attack - dt);
@@ -285,19 +404,36 @@ export function match(event = () => {}, choice = 0, lane = 1) {
         u.hp = Math.min(u.max, u.hp + 52 * dt);
       // Lane units follow their own route unless a hostile is close enough to engage.
       const list =
-        u === p
-          ? targets(u)
-          : g.units
-              .filter(
-                (a) =>
-                  a.team !== u.team &&
-                  a.hp > 0 &&
-                  !shielded(a) &&
-                  dist(u, a) <= Math.max(u.range, 6.6),
-              )
-              .sort((a, b) => dist(a, u) - dist(b, u));
+        u.type === "camp"
+          ? [u.aggro].filter((a) => a && alive(a) && dist(a, u) <= u.range)
+          : u === p
+            ? targets(u)
+            : g.units
+                .filter(
+                  (a) =>
+                    a.team !== u.team &&
+                    a.hp > 0 &&
+                    !shielded(a) &&
+                    dist(u, a) <= Math.max(u.range, 6.6) &&
+                    (a.type !== "camp" || (u.roamer && dist(a, u) < 4)) &&
+                    g.sees(u.team, a),
+                )
+                .sort((a, b) => dist(a, u) - dist(b, u));
       let v = list[0];
+      if (u.type === "camp" && !v) continue;
+      if (u === p) {
+        if (g.recall) continue;
+        if (!list.includes(g.focus)) g.focus = null;
+        v =
+          list.find((a) => a.type === g.priority && dist(a, p) <= p.range) ||
+          list.find((a) => a.type !== "camp" || a === g.focus || a.aggro === p);
+      }
+
       if (u !== p && u.speed && !v) {
+        if (u.roamer && g.ping && u.team === 0 && g.ping.until > g.time) {
+          move(u, g.ping.x - u.x, g.ping.z - u.z, dt);
+          continue;
+        }
         const next = clamp(u.x + f * 2, -24, 24);
         move(u, next - u.x, laneZ(u.lane, next) - u.z, dt);
         continue;
@@ -321,7 +457,7 @@ export function match(event = () => {}, choice = 0, lane = 1) {
           dist(g.focus, p) <= p.range
         )
           v = g.focus;
-      } else if (u.speed) {
+      } else if (u.speed && u.type !== "camp") {
         if (
           g.wave < 12 &&
           u.type === "hero" &&
@@ -336,12 +472,12 @@ export function match(event = () => {}, choice = 0, lane = 1) {
         u.cd = u === p ? 0.65 : u.speed ? 0.95 : 0.85;
         u.attack = 0.22;
         event("shot", v, u);
-        hurt(v, u, u.damage);
+        hurt(v, u, u.damage * (u.bless ? 1.4 : 1));
       }
     }
     g.units = g.units.filter((u) => alive(u) || u.type !== "creep");
     for (const u of g.units)
-      if (u.speed && alive(u))
+      if (u.speed && u.type !== "camp" && alive(u))
         for (const v of g.units) {
           if (v === u || !alive(v)) continue;
           const d = dist(u, v),

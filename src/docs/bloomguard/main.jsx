@@ -91,8 +91,23 @@ function Fox({ color }) {
 }
 function Map({ g }) {
   return (
-    <div className="map frame">
-      <svg viewBox="0 0 180 76">
+    <button
+      className="map frame"
+      aria-label="Ping map to rally allies"
+      onClick={(e) => {
+        const b = e.currentTarget.getBoundingClientRect();
+        g.ping = {
+          x: e.detail
+            ? clamp(((e.clientX - b.left) / b.width - 0.5) * 55, -25, 25)
+            : g.p.x,
+          z: e.detail
+            ? clamp(((e.clientY - b.top) / b.height - 0.5) * 41, -17, 17)
+            : g.p.z,
+          until: g.time + 6,
+        };
+      }}
+    >
+      <svg viewBox="0 0 180 76" preserveAspectRatio="none">
         <rect width="180" height="76" fill="#65995a" />
         <path
           d="M12 38H168 M12 38L42 12H138L168 38 138 64H42L12 38"
@@ -107,20 +122,38 @@ function Map({ g }) {
           strokeWidth="9"
         />
         {g.units
-          .filter((u) => u.hp > 0)
+          .filter((u) => u.hp > 0 && g.visible(u))
           .map((u) => (
             <circle
               key={u.id}
               cx={90 + u.x * 3.25}
               cy={38 + u.z * 1.86}
               r={u.speed ? (u.name ? 4 : 1.5) : 5}
-              fill={u === g.p ? "#ffec71" : u.team ? "#ff6060" : "#4ecaff"}
+              fill={
+                u === g.p
+                  ? "#ffec71"
+                  : u.team === 2
+                    ? "#e8b0ff"
+                    : u.team
+                      ? "#ff6060"
+                      : "#4ecaff"
+              }
               stroke={u === g.p ? "white" : "#49372d"}
               strokeWidth={u === g.p ? 2 : 1}
             />
           ))}
+        {g.ping?.until > g.time && (
+          <circle
+            cx={90 + g.ping.x * 3.25}
+            cy={38 + g.ping.z * 1.86}
+            r={6 + (g.time % 1) * 7}
+            stroke="yellow"
+            strokeWidth="3"
+            fill="none"
+          />
+        )}
       </svg>
-    </div>
+    </button>
   );
 }
 export default function Bloomguard() {
@@ -163,6 +196,7 @@ export default function Bloomguard() {
     banner = useRef({}),
     game = useRef();
   function change(m) {
+    game.current.aim = null;
     mode.current = m;
     setView(m);
     keys.current.clear();
@@ -174,6 +208,10 @@ export default function Bloomguard() {
   }
   function event(k, u, a, r) {
     const g = game.current;
+    if (u?.team && u.type !== "core" && !g.visible(u)) return;
+    if (a?.type && a.team && !g.visible(a)) return;
+    if (k === "buff")
+      note(u.team ? "Enemy secured the boss" : "Lotus blessing · +40% attack");
     if (k === "shot" && a === g.p && !audio.current.muted)
       audio.current.sfx?.play("tick");
     if (k === "overtime")
@@ -221,6 +259,8 @@ export default function Bloomguard() {
     let raf,
       prev = performance.now(),
       last = 0,
+      frames = 0,
+      sample = performance.now(),
       elapsed = 0;
     function loop(now) {
       const dt = Math.min(0.22, (now - prev) / 1000);
@@ -242,6 +282,12 @@ export default function Bloomguard() {
       ) {
         c.canvas.width = field.current.clientWidth;
         c.canvas.height = field.current.clientHeight;
+      }
+      frames++;
+      if (now - sample >= 500) {
+        game.fps = Math.round((frames * 1000) / (now - sample));
+        sample = now;
+        frames = 0;
       }
       e.draw(game, elapsed, dt, c);
       if (now - last > 90 && m === "play") {
@@ -312,11 +358,24 @@ export default function Bloomguard() {
       window.removeEventListener("blur", blur);
     };
   }, []);
+  function aim(e, i) {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId) || view !== "play")
+      return;
+    const b = e.currentTarget.getBoundingClientRect(),
+      x = e.clientX - b.left - b.width / 2,
+      z = (e.clientY - b.top - b.height / 2) / 0.76,
+      d = Math.hypot(x, z);
+    const r = [8, g.hero.dash, 0, 9][i],
+      s = r / Math.max(d, i === 1 ? 1 : 65);
+    g.aim = d > 9 ? { x: x * s, z: z * s, i, cancel: d > 165 } : null;
+  }
   function move(e) {
     if (view !== "play" || !p.hp) return;
     let b = e.currentTarget.getBoundingClientRect(),
       v = engine.current.point(e.clientX - b.left, e.clientY - b.top);
-    let enemy = g.units.find((u) => u.team && u.hp && dist(u, v) < 1.55);
+    let enemy = g.units.find(
+      (u) => u.team && u.hp && g.visible(u) && dist(u, v) < 1.55,
+    );
     g.focus = enemy;
     if (enemy) {
       let d = dist(enemy, p);
@@ -365,7 +424,7 @@ export default function Bloomguard() {
           />
           <canvas ref={labels} className="labels" />
           <div className="shade" />
-          <div className="hud">
+          <div className={"hud " + (view === "play" ? "battle" : "")}>
             <section className="profile frame">
               <div className="portrait">
                 <Fox color={g.hero.color} />
@@ -389,16 +448,106 @@ export default function Bloomguard() {
               <span>{clock(g.time)}</span>
               <b>{g.score[1]}</b>
             </div>
-            <div className="tools">
+            {view === "play" && (
+              <>
+                <div className="stats">
+                  {g.kills} / {g.deaths} / {g.assists} · {g.fps ?? "–"} FPS
+                </div>
+                <div className="utilities">
+                  <button onClick={() => g.home()}>
+                    <RotateCcw />
+                    {g.recall ? Math.ceil(g.recall) : "Recall"}
+                  </button>
+                  {[2, 1].map((i) => {
+                    const Icon = icons[i];
+                    return (
+                      <button
+                        key={i}
+                        aria-label={abilities[i][1]}
+                        onPointerDown={(e) =>
+                          e.currentTarget.setPointerCapture(e.pointerId)
+                        }
+                        onPointerMove={(e) => aim(e, i)}
+                        onPointerCancel={() => (g.aim = null)}
+                        onPointerUp={() => {
+                          if (!g.aim?.cancel) g.cast(i, g.aim);
+                          g.aim = null;
+                        }}
+                        onClick={(e) => {
+                          if (!e.detail) g.cast(i);
+                        }}
+                      >
+                        <Icon />
+                        {g.cd[i]
+                          ? Math.ceil(g.cd[i])
+                          : i === 2
+                            ? "Heal"
+                            : "Dash"}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="orders">
+                  <button
+                    className="strike"
+                    aria-label="Attack nearest"
+                    onClick={() => g.attack()}
+                  >
+                    <Sword />
+                  </button>
+                  {["hero", "creep"].map((type) => (
+                    <button
+                      key={type}
+                      aria-pressed={g.priority === type}
+                      onClick={() => g.attack(type)}
+                    >
+                      {type === "hero" ? "Hero" : "Minion"}
+                    </button>
+                  ))}
+                </div>
+                {g.aim && (
+                  <div className="notice">
+                    {g.aim.cancel ? "Release to cancel" : "Drag out to cancel"}
+                  </div>
+                )}
+                {g.points > 0 && (
+                  <div className="ranks">
+                    {abilities.map(([key, name], i) => (
+                      <button
+                        disabled={g.ranks[i] >= 5}
+                        key={i}
+                        aria-label={"Upgrade " + name}
+                        onClick={() => g.upgrade(i)}
+                      >
+                        +{key}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+            {view === "play" && (
               <Button
-                className="money"
+                className="wallet"
                 aria-label="Open shop"
                 onClick={() => change("shop")}
               >
                 <Coin tint={false} />
                 {g.gold}
-                <ShoppingBasket tint={false} />
               </Button>
+            )}
+            <div className="tools">
+              {view !== "play" && (
+                <Button
+                  className="money"
+                  aria-label="Open shop"
+                  onClick={() => change("shop")}
+                >
+                  <Coin tint={false} />
+                  {g.gold}
+                  <ShoppingBasket tint={false} />
+                </Button>
+              )}
               <Button
                 aria-label={quiet ? "Enable sound" : "Mute sound"}
                 onClick={() => {
@@ -448,7 +597,7 @@ export default function Bloomguard() {
                     " K / " +
                     g.deaths +
                     " D"
-                  : "3v3  ·  Three lanes"}
+                  : "5v5  ·  Three lanes"}
               </div>
             </div>
             {view === "play" && (
@@ -493,6 +642,7 @@ export default function Bloomguard() {
             )}
             <div className="skills">
               {abilities.map(([key, name], i) => {
+                if (view === "play" && (i === 1 || i === 2)) return null;
                 let Icon = icons[i],
                   cd = g.cd[i];
                 return (
@@ -501,9 +651,19 @@ export default function Bloomguard() {
                     title={name + " · " + info[i]}
                     aria-label={name}
                     className={"orb orb" + i}
-                    onClick={() =>
-                      view === "ready" ? change("help") : g.cast(i)
+                    onPointerDown={(e) =>
+                      e.currentTarget.setPointerCapture(e.pointerId)
                     }
+                    onPointerMove={(e) => aim(e, i)}
+                    onPointerCancel={() => (g.aim = null)}
+                    onPointerUp={() => {
+                      if (view === "play" && !g.aim?.cancel) g.cast(i, g.aim);
+                      g.aim = null;
+                    }}
+                    onClick={(e) => {
+                      if (view === "ready") change("help");
+                      else if (!e.detail) g.cast(i);
+                    }}
                   >
                     <Icon size={34} tint={false} />
                     {cd > 0 && <em>{Math.ceil(cd)}</em>}
@@ -567,7 +727,9 @@ export default function Bloomguard() {
             )}
             {view === "shop" && (
               <>
-                <strong>{g.gold} gold · Earn more near defeated foes</strong>
+                <strong>
+                  {g.gold} gold · Try {items[[2, 1, 0][choice]][0]} first
+                </strong>
                 {items.map(([name, effect, Icon], i) => {
                   let lv = g.gear[i],
                     cost = 100 + 60 * lv;
@@ -597,7 +759,14 @@ export default function Bloomguard() {
                 <p>
                   Follow your minions. Break one red tower to expose the enemy
                   core, then destroy it. Change lanes with 1, 2, 3 or the lane
-                  buttons.
+                  buttons. Ping the map to rally nearby allies. Hide in tall
+                  grass. Defeat Wisps for an attack boost or the Lotus King to
+                  empower your team.
+                </p>
+                <p>
+                  Drag spells to aim or tap for quick cast. Tap Hero or Minion
+                  to prioritize targets. Recall takes three seconds and stops on
+                  damage or movement. Spend each level point with a + button.
                 </p>
                 <p>
                   Move with WASD, tap the lane or drag the left stick. Your hero
