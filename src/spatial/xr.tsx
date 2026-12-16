@@ -176,7 +176,7 @@ function SpatialOrbitControls({
   useFrame((_, delta) => {
     const controls = controlsRef.current;
     if (!controls) return;
-    if (!enabled) {
+    if (!enabled || gl.xr.isPresenting) {
       controls.enabled = false;
       return;
     }

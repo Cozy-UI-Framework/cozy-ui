@@ -581,3 +581,16 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
   .doc-preview[data-fullscreen] .doc-tools .doc-launch, .doc-preview[data-fullscreen] .doc-tools [title="Replay entrance motion"] { display: none; }
   .doc-preview[data-fullscreen][data-quiet] .doc-tools { display: none; }
 }
+
+/* The sound provider wraps a spatial phone shell in a display:contents span. */
+.doc-canvas > .doc-stage:has(> span > [data-phone-layout]) {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  height: clamp(420px, calc(100svh - 120px), 680px);
+  padding: 0;
+  overflow: hidden;
+}
+.doc-stage > span > [data-phone-layout] { flex: 1 1 auto; width: 100%; height: auto; min-height: 0; }
+.doc-preview[data-fullscreen] .doc-stage:has(> span > [data-phone-layout]),
+.pl-player__game .doc-stage:has(> span > [data-phone-layout]) { height: 100%; }

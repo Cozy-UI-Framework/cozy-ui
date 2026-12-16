@@ -847,6 +847,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-world",
+      "title": "Spatial World",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-parallax",
       "title": "Spatial Parallax",
       "group": "Components"
@@ -869,6 +874,11 @@
     {
       "path": "/demos/pump-station",
       "title": "Pump Station (3D / VR / AR)",
+      "group": "Demos"
+    },
+    {
+      "path": "/demos/mochi-moon",
+      "title": "Mochi Moon",
       "group": "Demos"
     },
     {

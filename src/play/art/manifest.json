@@ -55,6 +55,12 @@
       "file3x": "bloomguard@3x.webp",
       "alt": "Bloomguard heroes and minions clash on the bridge in Lantern Vale."
     },
+    "mochi-moon": {
+      "file": "mochi-moon.webp",
+      "file2x": "mochi-moon@2x.webp",
+      "file3x": "mochi-moon@3x.webp",
+      "alt": "A moon rabbit nestled among glossy pink mochi."
+    },
     "last-vesper": {
       "file": "last-vesper.webp",
       "file2x": "last-vesper@2x.webp",

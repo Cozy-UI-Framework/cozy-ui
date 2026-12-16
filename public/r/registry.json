@@ -2633,6 +2633,26 @@
           "path": "src/spatial/glyph-table.ts",
           "type": "registry:file",
           "target": "spatial/glyph-table.ts"
+        },
+        {
+          "path": "src/spatial/world-art.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-art.tsx"
+        },
+        {
+          "path": "src/spatial/world-input.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-input.tsx"
+        },
+        {
+          "path": "src/spatial/world-render.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-render.tsx"
+        },
+        {
+          "path": "src/spatial/world-state.ts",
+          "type": "registry:file",
+          "target": "spatial/world-state.ts"
         }
       ]
     },
@@ -4182,6 +4202,28 @@
           "path": "src/spatial/components/spatial-camera-path.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-camera-path.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-world",
+      "type": "registry:ui",
+      "title": "Spatial World",
+      "description": "Compose a miniature 3D scene with lighting, weather, camera presets and optional XR entry.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/xr"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-world.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-world.tsx"
         }
       ]
     },

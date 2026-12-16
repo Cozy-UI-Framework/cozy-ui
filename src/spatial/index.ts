@@ -368,6 +368,7 @@ export * from "./components/spatial-order-board";
 export * from "./components/spatial-leaderboard";
 export * from "./components/spatial-tree";
 export * from "./components/spatial-camera-path";
+export * from "./components/spatial-world";
 export * from "./components/spatial-parallax";
 export * from "./components/spatial-paper-tear";
 // spatial:components:end
