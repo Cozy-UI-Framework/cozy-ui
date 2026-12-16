@@ -338,3 +338,23 @@
     width: min(90cqw, 99cqh);
   }
 }
+
+/* Only hide the fallback art after the first complete WebGL frame. */
+.mm-ring canvas {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  max-width: none;
+  height: 112%;
+  pointer-events: none;
+}
+.mm .mm-ring canvas[data-ready] ~ :is(.mm-sweet, .mm-bun) {
+  background: transparent !important;
+  box-shadow: none;
+  opacity: 1;
+  scale: 1;
+  transform: none !important;
+}
+.mm .mm-ring canvas[data-ready] ~ .mm-bun > * {
+  visibility: hidden;
+}

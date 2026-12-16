@@ -32,6 +32,9 @@ try {
       await page.locator(".mm-ring").waitFor();
     }
     await start();
+    const surface = page.locator(".mm-ring canvas[data-ready]");
+    await surface.waitFor();
+    assert.ok(await surface.evaluate(canvas => canvas.width > 200));
     const sweet = page.locator(".mm-sweet");
     await sweet.first().tap();
     assert.equal(await sweet.first().getAttribute("aria-pressed"), "true");
@@ -47,17 +50,38 @@ try {
     await page.locator(".mm-win button").click();
     const bun = page.locator(".mm-bun");
     const [x, y] = await point(bun);
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.mouse.move(x, y);
+    const center = async () => page.screenshot({
+      clip: { x: x - 44, y: y - 44, width: 88, height: 88 },
+    });
+    const rest = await center();
     await page.mouse.down();
     await page.mouse.move(x + 50, y);
-    assert.match(await bun.getAttribute("style"), /translate/);
+    const held = await center();
+    assert.ok(!rest.equals(held), "the rabbit must respond to a drag");
+    assert.equal(await bun.evaluate(el => getComputedStyle(el).transform), "none");
     await page.mouse.up();
+    assert.ok(!held.equals(await center()), "release must restore the face");
+    assert.equal(await page.locator('.mm-sweet[aria-pressed="true"]').count(), 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     for (let level = 1; level < 6; level++) {
       await page.locator(".mm").focus();
       for (let i = 0; i < 8; i++) await page.keyboard.press("Space");
       await page.locator(".mm-win button").click();
     }
+    // Simulate an unavailable context. The same controls must remain playable.
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...options) {
+        if (kind === "webgl2" && this.closest(".mm-ring")) return null;
+        return original.call(this, kind, ...options);
+      };
+    });
     await start();
+    await sweet.first().tap();
+    assert.equal(await sweet.first().getAttribute("aria-pressed"), "true");
+    assert.equal(await surface.count(), 0);
     assert.equal(await page.locator(".mm nav button:disabled").count(), 0);
     await page.goto(origin + "/docs/components/spatial-world/", {
       waitUntil: "networkidle",

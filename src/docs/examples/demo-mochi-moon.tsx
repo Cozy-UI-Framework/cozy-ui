@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { flavours, nextSweet, popSweet } from "../mochi/rules";
+import type { ToyState } from "../mochi/stage";
 import "../mochi/toy.css";
 
 const save = "goozz.mochi.v1";
@@ -16,6 +17,30 @@ export default function MochiMoon() {
     [help, setHelp] = React.useState(false);
   const root = React.useRef<HTMLDivElement>(null),
     bun = React.useRef<HTMLButtonElement>(null);
+  const canvas = React.useRef<HTMLCanvasElement>(null);
+  const toy = React.useRef<ToyState>({
+    level, pops, night, x: 0, y: 0, held: false, hover: -1, gazeX: 0, gazeY: 0,
+  });
+  const stage = React.useRef<ReturnType<typeof import("../mochi/stage").mountToy>>(undefined);
+  React.useEffect(() => {
+    const el = canvas.current!;
+    let active = true;
+    function fallback() { delete el.dataset.ready; }
+    el.addEventListener("webglcontextlost", fallback);
+    void import("../mochi/stage").then(({ mountToy }) => {
+      if (active) stage.current = mountToy(el, toy.current);
+    }).catch(fallback);
+    return () => {
+      active = false;
+      el.removeEventListener("webglcontextlost", fallback);
+      stage.current?.dispose();
+      stage.current = undefined;
+    };
+  }, []);
+  React.useEffect(() => {
+    Object.assign(toy.current, { level, pops, night });
+    stage.current?.wake();
+  }, [level, pops, night]);
   const audio = React.useRef<AudioContext | null>(null);
   const pointer = React.useRef<{
     id: number;
@@ -52,8 +77,20 @@ export default function MochiMoon() {
     o.connect(g).connect(ctx.destination);
     o.start(start);
     o.stop(start + 0.4);
+    if (!delay) {
+      const bubble = ctx.createOscillator(), envelope = ctx.createGain();
+      bubble.frequency.setValueAtTime(460 + 18 * i, start);
+      bubble.frequency.exponentialRampToValueAtTime(95, start + 0.068);
+      envelope.gain.setValueAtTime(0, start);
+      envelope.gain.linearRampToValueAtTime(0.14, start + 0.003);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.084);
+      bubble.connect(envelope).connect(ctx.destination);
+      bubble.start(start);
+      bubble.stop(start + 0.09);
+    }
   }
   function reset(n = level) {
+    drop();
     setLevel(n);
     live.current = [];
     setPops([]);
@@ -79,6 +116,11 @@ export default function MochiMoon() {
     if (!el) return;
     const d = Math.hypot(x, y),
       k = Math.min(1, (el.offsetWidth * 0.45) / Math.max(1, d));
+    const unit = 112 / (canvas.current?.getBoundingClientRect().width || 1);
+    const gain = 13 * Math.tanh(d * unit / 13) / Math.max(d, 1);
+    Object.assign(toy.current, { x: x * gain, y: -y * gain, held: true });
+    stage.current?.wake();
+    if (canvas.current?.dataset.ready) return;
     el.style.transform =
       "translate(" +
       x * k +
@@ -90,6 +132,8 @@ export default function MochiMoon() {
   }
   function drop() {
     pointer.current = null;
+    Object.assign(toy.current, { x: 0, y: 0, held: false });
+    stage.current?.wake();
     if (bun.current) bun.current.style.transform = "";
   }
   function sweep(x: number, y: number) {
@@ -124,6 +168,11 @@ export default function MochiMoon() {
           if (complete) advance();
           else pop(target ?? notes.findIndex((_, i) => !pops.includes(i)));
         }
+        if (e.key === "Enter" && e.target === e.currentTarget) {
+          e.preventDefault();
+          if (!e.repeat) play(2);
+          pull(0, 0);
+        }
         if (e.key.toLowerCase() === "r") reset();
         if (e.key.toLowerCase() === "m") setMute(!mute);
         if (e.key.startsWith("Arrow")) {
@@ -134,8 +183,9 @@ export default function MochiMoon() {
           );
         }
       }}
+      onBlur={drop}
       onKeyUp={(e) => {
-        if (e.key.startsWith("Arrow")) drop();
+        if (e.key.startsWith("Arrow") || e.key === "Enter") drop();
       }}
     >
       <header>
@@ -179,6 +229,8 @@ export default function MochiMoon() {
           className="mm-ring"
           onPointerDown={(e) => {
             if (pointer.current || e.button !== 0) return;
+            root.current?.focus({ preventScroll: true });
+            e.preventDefault();
             const drag = !!(e.target as Element).closest(".mm-bun");
             pointer.current = {
               id: e.pointerId,
@@ -187,13 +239,21 @@ export default function MochiMoon() {
               pull: drag,
             };
             e.currentTarget.setPointerCapture(e.pointerId);
-            root.current?.focus({ preventScroll: true });
             if (drag) {
               play(0);
               pull(0, 0);
             } else sweep(e.clientX, e.clientY);
           }}
           onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-sweet]");
+            const limit = (v: number) => Math.max(-1, Math.min(1, v));
+            Object.assign(toy.current, {
+              hover: hit ? Number(hit.dataset.sweet) : -1,
+              gazeX: limit(2 * (e.clientX - r.left) / r.width - 1),
+              gazeY: limit(1 - 2 * (e.clientY - r.top) / r.height),
+            });
+            stage.current?.wake();
             const p = pointer.current;
             if (p?.id !== e.pointerId) return;
             if (p.pull) pull(e.clientX - p.x, e.clientY - p.y);
@@ -212,9 +272,18 @@ export default function MochiMoon() {
               p.y = e.clientY;
             }
           }}
-          onLostPointerCapture={drop}
-          onPointerCancel={drop}
+          onPointerLeave={() => {
+            Object.assign(toy.current, { hover: -1, gazeX: 0, gazeY: 0 });
+            stage.current?.wake();
+          }}
+          onPointerUp={e => {
+            if (e.pointerType === "touch") toy.current.hover = -1;
+            if (pointer.current?.id === e.pointerId) drop();
+          }}
+          onLostPointerCapture={e => { if (pointer.current?.id === e.pointerId) drop(); }}
+          onPointerCancel={e => { if (pointer.current?.id === e.pointerId) drop(); }}
         >
+          <canvas ref={canvas} aria-hidden="true" />
           {notes.map((_, i) => {
             const a = (i * Math.PI) / 4;
             return (
