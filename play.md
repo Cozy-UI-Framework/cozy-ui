@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 11 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 12 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -9,6 +9,39 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ## Games
 
 Small games you can play right now, built only from kit parts.
+
+### Mochi Moon
+
+Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.
+
+- Store page: https://www.goozz.io/play/mochi-moon/
+- Play: https://www.goozz.io/play/mochi-moon/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx
+- Shelf: Games
+- Tags: game, toy, 2D
+- License: MIT
+
+#### What is inside
+
+- Six musical flavours
+- Swipe, tap or play by keyboard
+- A stretchy moon rabbit and saved unlocks
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Button } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 ### Goozz Grand Prix
 

@@ -1,0 +1,50 @@
+{
+  "profileId": "generic-trigger",
+  "layouts": {
+    "left": {
+      "selectComponentId": "xr-standard-trigger",
+      "gamepadMapping": "xr-standard",
+      "rootNodeName": "root",
+      "components": {
+        "xr-standard-trigger": {
+          "type": "trigger",
+          "gamepadIndices": {
+            "button": 0
+          },
+          "rootNodeName": "trigger",
+          "visualResponses": {}
+        }
+      }
+    },
+    "right": {
+      "selectComponentId": "xr-standard-trigger",
+      "gamepadMapping": "xr-standard",
+      "rootNodeName": "root",
+      "components": {
+        "xr-standard-trigger": {
+          "type": "trigger",
+          "gamepadIndices": {
+            "button": 0
+          },
+          "rootNodeName": "trigger",
+          "visualResponses": {}
+        }
+      }
+    },
+    "none": {
+      "selectComponentId": "xr-standard-trigger",
+      "gamepadMapping": "xr-standard",
+      "rootNodeName": "root",
+      "components": {
+        "xr-standard-trigger": {
+          "type": "trigger",
+          "gamepadIndices": {
+            "button": 0
+          },
+          "rootNodeName": "trigger",
+          "visualResponses": {}
+        }
+      }
+    }
+  }
+}

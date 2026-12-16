@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-B0c4aSCx.js";var t=e(`leaf`,[`M5 19C5 10.5 10 5 19.5 4.5 19 14 13.5 19 5 19Z`,`M5 19l8-8`],[[`soft`,`#C8DDB0`,`M5 19C5 10.5 10 5 19.5 4.5 19 14 13.5 19 5 19Z`]]),n=e(`sword`,[`M20 4h-4l-8 8`,`M20 4v4l-8 8`,`M6.5 13.5l4 4`,`M8.5 15.5L4.5 19.5`,`M4 19l1 1`],[[`soft`,`#BFE3EE`,`M20 4h-4l-8 8 4 4 8-8Z`]]);export{t as n,n as t};

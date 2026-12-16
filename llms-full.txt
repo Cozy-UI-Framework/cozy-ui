@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 148 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.27.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.19 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 148 components (39 core UI and simulation, 34 Game Kit, 75 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 11 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.28.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.20 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 12 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 148 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 154 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -1851,6 +1851,12 @@ A round, snug tree for the background of a scene, in three palette greens, with 
 A keyframed camera: shots eased between, a portrait pull-back and shake impulses, all functions of time.
 
 `keys`, `t`, `shakes`, `portrait`, `loop`, `enabled`
+
+**SpatialWorld** 3D / XR
+
+A miniature world with a desktop orbit and optional VR or AR entry.
+
+`preset`, `material`, `camera`, `mood`, `weather`, `quality`, `time`
 
 **SpatialParallax** 3D / XR
 
@@ -5466,7 +5472,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 148 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, three materials (Plastic, Liquid Glass and Paper) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 154 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, three materials (Plastic, Liquid Glass and Paper) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -6014,6 +6020,914 @@ function Slider({
 }
 
 export { Slider };
+```
+
+## App Shell
+
+A responsive app frame with Sidebar, Workspace, SplitPane, Inspector and PropertyGrid. Change plots or resize the editor without losing edits.
+
+Docs: https://www.goozz.io/docs/components/app-shell/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/app-shell`
+
+### Usage
+
+```tsx
+import { AppShell, Sidebar, Workspace, SplitPane, Inspector, PropertyGrid } from "@goozz-ui/ui"
+
+<AppShell toolbar="Garden studio" sidebar={<Sidebar aria-label="Plots"><a href="#plot">Plot one</a></Sidebar>}>
+  <SplitPane defaultSize={55} secondary={<Inspector aria-label="Details">
+    <PropertyGrid><dt>Water</dt><dd>Daily</dd></PropertyGrid>
+  </Inspector>}>
+    <Workspace id="plot">Pumpkin</Workspace>
+  </SplitPane>
+</AppShell>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| AppShell · toolbar / sidebar | `ReactNode` | – | Header content and optional collapsible navigation. Set menuLabel to translate the toggle. |
+| SplitPane · secondary | `ReactNode` | – | Second panel. Both panels stay mounted when they stack. |
+| defaultSize | `number` | `60` | Primary panel percentage, bounded to 25–75. |
+| storageKey | `string` | – | Optional local storage key for the committed width. Use one per workspace. |
+| onSizeChange | `(percent: number) => void` | – | Reports width changes during resizing. |
+| resizeLabel | `string` | `Resize panels` | Accessible separator name. |
+
+Use Left and Right for two percentage points, Shift for ten, Home and End for bounds. Double-click resets the width. Navigation folds at 40rem and split panels stack at 32rem of their own container.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import {
+  AppShell,
+  Sidebar,
+  Inspector,
+  Workspace,
+  SplitPane,
+  PropertyGrid,
+  Button,
+  Switch,
+  Input,
+  CommandPalette,
+} from "@/index";
+import { Plate } from "../art/plate";
+const crops = ["Pumpkin", "Corn", "Rice"];
+export default function GardenStudio() {
+  const [id, pick] = useState(0);
+  const [plots, setPlots] = useState(() =>
+    crops.map((name, i) => ({ name, water: i !== 1 })),
+  );
+  const plot = plots[id];
+  function edit(change: Partial<typeof plot>) {
+    setPlots((old) => old.map((p, i) => (i === id ? { ...p, ...change } : p)));
+  }
+  return (
+    <AppShell
+      aria-label="Garden studio"
+      menuLabel="Plots"
+      toolbar={
+        <>
+          <strong>Garden studio</strong>
+          <CommandPalette
+            title="Find a plot"
+            trigger={
+              <Button size="sm" variant="reward">
+                Find plot
+              </Button>
+            }
+            commands={crops.map((crop, i) => ({
+              id: crop,
+              label: plots[i].name || crop,
+              keywords: [crop],
+              onSelect: () => pick(i),
+            }))}
+          />
+        </>
+      }
+      sidebar={
+        <Sidebar aria-label="Plots">
+          {crops.map((crop, i) => (
+            <Button
+              type="button"
+              key={crop}
+              variant={i === id ? "success" : "outline"}
+              size="sm"
+              aria-current={i === id ? "page" : undefined}
+              onClick={() => pick(i)}
+            >
+              {crop}
+            </Button>
+          ))}
+        </Sidebar>
+      }
+    >
+      <SplitPane
+        storageKey="goozz.demo.garden.width"
+        defaultSize={53}
+        secondary={
+          <Inspector aria-label="Plot settings">
+            <strong>Plot settings</strong>
+            <label className="grid gap-2">
+              Name
+              <Input
+                maxLength={36}
+                value={plot.name}
+                onChange={(e) => edit({ name: e.target.value })}
+              />
+            </label>
+            <PropertyGrid>
+              <dt>Plot</dt>
+              <dd>0{id + 1}</dd>
+              <dt>Water</dt>
+              <dd>
+                <Switch
+                  aria-label="Auto water"
+                  checked={plot.water}
+                  onCheckedChange={(water) => edit({ water })}
+                />
+              </dd>
+            </PropertyGrid>
+          </Inspector>
+        }
+      >
+        <Workspace className="justify-items-center text-center">
+          <Plate
+            name={crops[id].toLowerCase()}
+            style={{ width: "100%", height: 152 }}
+          />
+          <strong className="text-xl">{plot.name || crops[id]}</strong>
+          <span>{plot.water ? "Automatic watering" : "Water by hand"}</span>
+        </Workspace>
+      </SplitPane>
+    </AppShell>
+  );
+}
+```
+
+### Source (components/ui/app-shell.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "./button";
+
+export type AppShellProps = React.ComponentProps<"section"> & {
+  toolbar?: React.ReactNode;
+  sidebar?: React.ReactNode;
+  menuLabel?: string;
+};
+
+export function AppShell({
+  toolbar,
+  sidebar,
+  menuLabel = "Navigation",
+  className,
+  children,
+  ...props
+}: AppShellProps) {
+  const [open, setOpen] = React.useState(false);
+  const id = React.useId(),
+    toggleId = React.useId();
+  return (
+    <section
+      data-slot="app-shell"
+      className={cn("gz-app-shell gz-card", className)}
+      {...props}
+    >
+      {(toolbar || sidebar) && (
+        <div className="gz-app-shell__bar">
+          {sidebar && (
+            <Button
+              id={toggleId}
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-controls={id}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="gz-app-shell__toggle"
+            >
+              {menuLabel}
+            </Button>
+          )}
+          {toolbar}
+        </div>
+      )}
+      <div className="gz-app-shell__layout">
+        {sidebar && (
+          <div
+            id={id}
+            data-open={open}
+            className="gz-app-shell__nav"
+            onKeyDown={(e) => {
+              if (open && e.key === "Escape" && !e.defaultPrevented) {
+                setOpen(false);
+                e.currentTarget.ownerDocument.getElementById(toggleId)?.focus();
+              }
+            }}
+          >
+            {sidebar}
+          </div>
+        )}
+        <div className="gz-app-shell__body">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function Sidebar({ className, ...props }: React.ComponentProps<"nav">) {
+  return (
+    <nav
+      data-slot="sidebar"
+      className={cn("gz-sidebar", className)}
+      {...props}
+    />
+  );
+}
+export function Workspace({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="workspace"
+      className={cn("gz-workspace", className)}
+      {...props}
+    />
+  );
+}
+export function Inspector({
+  className,
+  ...props
+}: React.ComponentProps<"aside">) {
+  return (
+    <aside
+      data-slot="inspector"
+      className={cn("gz-inspector", className)}
+      {...props}
+    />
+  );
+}
+export function PropertyGrid({
+  className,
+  ...props
+}: React.ComponentProps<"dl">) {
+  return (
+    <dl
+      data-slot="property-grid"
+      className={cn("gz-property-grid", className)}
+      {...props}
+    />
+  );
+}
+
+export type SplitPaneProps = React.ComponentProps<"div"> & {
+  secondary: React.ReactNode;
+  /** Primary pane width in percent. */
+  defaultSize?: number;
+  storageKey?: string;
+  resizeLabel?: string;
+  onSizeChange?: (percent: number) => void;
+};
+const clamp = (value: number) => Math.max(25, Math.min(75, Math.round(value)));
+export function SplitPane({
+  secondary,
+  defaultSize = 60,
+  storageKey,
+  resizeLabel = "Resize panels",
+  onSizeChange,
+  children,
+  className,
+  ...props
+}: SplitPaneProps) {
+  const initial = Number.isFinite(defaultSize) ? clamp(defaultSize) : 60;
+  const [size, setSize] = React.useState(initial);
+  const primary = React.useId();
+  const row = React.useRef<HTMLDivElement>(null);
+  const drag = React.useRef<{
+    id: number;
+    start: number;
+    size: number;
+    width: number;
+    direction: number;
+  } | null>(null);
+  React.useEffect(() => {
+    let value = initial;
+    if (storageKey)
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved?.trim() && Number.isFinite(Number(saved)))
+          value = clamp(Number(saved));
+      } catch {
+        /* Storage is optional. */
+      }
+    setSize(value);
+  }, [storageKey, initial]);
+  function change(n: number, save: boolean) {
+    const next = clamp(n);
+    if (next !== size) {
+      setSize(next);
+      onSizeChange?.(next);
+    }
+    if (save && storageKey)
+      try {
+        localStorage.setItem(storageKey, String(next));
+      } catch {
+        /* Keep the session size. */
+      }
+  }
+  return (
+    <div
+      data-slot="split-pane"
+      className={cn("gz-split-pane", className)}
+      {...props}
+    >
+      <div className="gz-split-pane__row" ref={row}>
+        <div id={primary} style={{ flexGrow: size }}>
+          {children}
+        </div>
+        <div
+          role="separator"
+          tabIndex={0}
+          aria-label={resizeLabel}
+          aria-controls={primary}
+          aria-orientation="vertical"
+          aria-valuemin={25}
+          aria-valuemax={75}
+          aria-valuenow={size}
+          aria-valuetext={size + "%"}
+          className="gz-split-pane__handle"
+          onKeyDown={(e) => {
+            const delta =
+              (e.shiftKey ? 10 : 2) *
+              (getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1);
+            const target = (
+              {
+                Home: 25,
+                End: 75,
+                ArrowLeft: size - delta,
+                ArrowRight: size + delta,
+              } as Record<string, number>
+            )[e.key];
+            if (typeof target === "number") {
+              e.preventDefault();
+              change(target, true);
+            }
+          }}
+          onPointerDown={(e) => {
+            if (e.button !== 0 || drag.current || !row.current) return;
+            const el = e.currentTarget;
+            el.setPointerCapture(e.pointerId);
+            drag.current = {
+              id: e.pointerId,
+              start: e.clientX,
+              size,
+              width: Math.max(1, row.current.clientWidth - el.offsetWidth),
+              direction: getComputedStyle(el).direction === "rtl" ? -1 : 1,
+            };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (d && d.id === e.pointerId)
+              change(
+                d.size + (d.direction * 100 * (e.clientX - d.start)) / d.width,
+                false,
+              );
+          }}
+          onLostPointerCapture={(e) => {
+            if (drag.current?.id === e.pointerId) {
+              drag.current = null;
+              change(size, true);
+            }
+          }}
+          onDoubleClick={() => change(initial, true)}
+        />
+        <div style={{ flexGrow: 100 - size }}>{secondary}</div>
+      </div>
+    </div>
+  );
+}
+```
+
+## Dashboard
+
+Responsive metric cards, a horizontal bar chart, notifications, onboarding and empty states. The host owns data and actions.
+
+Docs: https://www.goozz.io/docs/components/dashboard/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/dashboard`
+
+### Usage
+
+```tsx
+import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboarding } from "@goozz-ui/ui"
+
+<Dashboard>
+  <MetricCard label="Harvest" value="96 kg" />
+  <Chart label="Crops" data={[{ label: "Rice", value: 32 }]} />
+</Dashboard>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| MetricCard | `label, value, art?, children?` | – | Display a value with optional decorative artwork and supporting details. |
+| Chart · data | `{ label: string, value: number }[]` | – | Finite values share a zero baseline. Supply label, optional formatValue and empty content. |
+| NotificationCenter · items | `{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]` | – | Provide a section label. Translate unreadLabel and empty as needed. |
+| Onboarding · steps | `{ title: string, content: ReactNode }[]` | – | Provide onFinish and optional backLabel, nextLabel and finishLabel. No steps renders nothing. |
+
+EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import {
+  AppShell,
+  Workspace,
+  Dashboard,
+  MetricCard,
+  Chart,
+  NotificationCenter,
+  Onboarding,
+  Button,
+} from "@/index";
+import { Plate } from "../art/plate";
+export default function Harvest() {
+  const [week, setWeek] = useState(true),
+    [read, setRead] = useState(false),
+    [guide, showGuide] = useState(false);
+  const values = week ? [46, 32, 18] : [21, 26, 14];
+  const sum = values.reduce((a, b) => a + b, 0);
+  return (
+    <AppShell
+      aria-label="Harvest ledger"
+      toolbar={
+        <>
+          <strong>Harvest ledger</strong>
+          <Button size="sm" variant="outline" onClick={() => showGuide(!guide)}>
+            {guide ? "Close guide" : "Guide"}
+          </Button>
+        </>
+      }
+    >
+      <Workspace>
+        {guide && (
+          <Onboarding
+            steps={[
+              {
+                title: "Compare harvests",
+                content: "Switch weeks to see how the crops changed.",
+              },
+              {
+                title: "Check your inbox",
+                content: "Mark a delivery as read to clear it.",
+              },
+            ]}
+            onFinish={() => showGuide(false)}
+          />
+        )}
+        <Dashboard>
+          {["Harvest", "Sales", "New plants"].map((label, i) => (
+            <MetricCard
+              key={label}
+              art={
+                <Plate
+                  name={["barn", "coin", "sprout"][i]}
+                  style={{ width: 54, height: 40 }}
+                />
+              }
+              label={label}
+              value={[sum + " kg", "$" + sum * 3, week ? 12 : 8][i]}
+            />
+          ))}
+        </Dashboard>
+        <div className="flex flex-wrap gap-3 pt-2">
+          {["This week", "Last week"].map((name, i) => (
+            <Button
+              key={name}
+              size="sm"
+              aria-pressed={week === (i === 0)}
+              variant={week === (i === 0) ? "success" : "outline"}
+              onClick={() => setWeek(i === 0)}
+            >
+              {name}
+            </Button>
+          ))}
+        </div>
+        <Chart
+          label="Harvest by crop"
+          data={["Corn", "Rice", "Pumpkin"].map((label, i) => ({
+            label,
+            value: values[i],
+          }))}
+          formatValue={(n) => n + " kg"}
+        />
+        <NotificationCenter
+          label="Inbox"
+          items={
+            read
+              ? []
+              : [
+                  {
+                    id: "delivery",
+                    unread: true,
+                    content: "Fresh seeds arrived at the barn.",
+                    action: (
+                      <Button size="sm" onClick={() => setRead(true)}>
+                        Mark read
+                      </Button>
+                    ),
+                  },
+                ]
+          }
+        />
+      </Workspace>
+    </AppShell>
+  );
+}
+```
+
+### Source (components/ui/dashboard.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "./button";
+
+export function Dashboard({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dashboard"
+      className={cn("gz-dashboard", className)}
+      {...props}
+    />
+  );
+}
+export type MetricCardProps = Omit<React.ComponentProps<"div">, "title"> & {
+  label: React.ReactNode;
+  value: React.ReactNode;
+  art?: React.ReactNode;
+};
+export function MetricCard({
+  className,
+  label,
+  value,
+  art,
+  children,
+  ...props
+}: MetricCardProps) {
+  return (
+    <div
+      data-slot="metric-card"
+      className={cn("gz-card gz-metric-card", className)}
+      {...props}
+    >
+      {art && <span aria-hidden="true">{art}</span>}
+      <div>
+        {label}
+        <strong>{value}</strong>
+      </div>
+      {children}
+    </div>
+  );
+}
+export function EmptyState({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty-state"
+      className={cn("gz-empty-state", className)}
+      {...props}
+    />
+  );
+}
+export type ChartProps = {
+  label: string;
+  data: readonly { label: string; value: number }[];
+  formatValue?: (n: number) => string;
+  empty?: React.ReactNode;
+};
+export function Chart({
+  label,
+  data,
+  formatValue = String,
+  empty = "No data",
+}: ChartProps) {
+  const values = data.filter((d) => Number.isFinite(d.value));
+  const high = values.reduce((max, d) => Math.max(max, d.value), 0);
+  const low = values.reduce((min, d) => Math.min(min, d.value), 0);
+  const span = high - low || 1;
+  return (
+    <figure className="gz-bar-chart" data-slot="chart">
+      <figcaption>{label}</figcaption>
+      {values.length ? (
+        <ul>
+          {values.map(({ label, value }, i) => (
+            <li key={i}>
+              <span>{label}</span>
+              <span className="gz-bar-chart__track" aria-hidden="true">
+                <i
+                  style={{
+                    insetInlineStart:
+                      ((Math.min(0, value) - low) / span) * 100 + "%",
+                    width: (Math.abs(value) / span) * 100 + "%",
+                    background:
+                      value < 0 ? "var(--gz-primary)" : "var(--gz-success)",
+                  }}
+                />
+              </span>
+              <b>{formatValue(value)}</b>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState>{empty}</EmptyState>
+      )}
+    </figure>
+  );
+}
+export type NotificationCenterProps = {
+  label: string;
+  items: readonly {
+    id: string;
+    content: React.ReactNode;
+    unread?: boolean;
+    action?: React.ReactNode;
+  }[];
+  empty?: React.ReactNode;
+  unreadLabel?: string;
+};
+export function NotificationCenter({
+  label,
+  items,
+  empty = "All caught up",
+  unreadLabel = "Unread",
+}: NotificationCenterProps) {
+  return (
+    <section
+      aria-label={label}
+      className="gz-inbox"
+      data-slot="notification-center"
+    >
+      <strong>{label}</strong>
+      {items.length ? (
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              {item.unread && <span role="img" aria-label={unreadLabel} />}
+              <div>{item.content}</div>
+              {item.action}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState>{empty}</EmptyState>
+      )}
+    </section>
+  );
+}
+export type OnboardingProps = {
+  steps: readonly { title: string; content: React.ReactNode }[];
+  onFinish: () => void;
+  backLabel?: string;
+  nextLabel?: string;
+  finishLabel?: string;
+};
+export function Onboarding({
+  steps,
+  onFinish,
+  backLabel = "Back",
+  nextLabel = "Next",
+  finishLabel = "Finish",
+}: OnboardingProps) {
+  const [index, set] = React.useState(0);
+  if (!steps.length) return null;
+  const i = Math.min(index, steps.length - 1),
+    step = steps[i];
+  return (
+    <section className="gz-onboarding" data-slot="onboarding">
+      <div aria-live="polite" aria-atomic="true">
+        <strong>
+          {i + 1} / {steps.length} · {step.title}
+        </strong>
+        <div>{step.content}</div>
+      </div>
+      <div>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={!i}
+          onClick={() => set(i - 1)}
+        >
+          {backLabel}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => (i + 1 === steps.length ? onFinish() : set(i + 1))}
+        >
+          {i + 1 === steps.length ? finishLabel : nextLabel}
+        </Button>
+      </div>
+    </section>
+  );
+}
+```
+
+## Command Palette
+
+Search local commands by label and keywords, including Vietnamese text without accents. Try don hang in the example.
+
+Docs: https://www.goozz.io/docs/components/command-palette/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/command-palette`
+
+### Usage
+
+```tsx
+import { Button, CommandPalette } from "@goozz-ui/ui"
+
+<CommandPalette trigger={<Button>Find</Button>} commands={[
+  { id: "print", label: "Print", keywords: ["paper"], onSelect: () => window.print() }
+]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| commands | `PaletteCommand[]` | – | Each action has a unique id, label, optional keywords and icon, and an onSelect callback. |
+| trigger | `ReactElement` | – | Focusable trigger that accepts a ref. |
+| open / onOpenChange | `boolean / (open: boolean) => void` | – | Optional controlled dialog state for host shortcuts. |
+| title / placeholder / empty | `string / string / ReactNode` | – | Customize the dialog heading, input label and empty result. |
+
+Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Button, CommandPalette } from "@/index";
+export default function Commands() {
+  const [action, setAction] = useState("Choose a destination");
+  return (
+    <div className="grid justify-items-center gap-4">
+      <CommandPalette
+        trigger={<Button>Open commands</Button>}
+        commands={["Open garden", "Check orders", "Review sales"].map(
+          (label, i) => ({
+            id: label,
+            label,
+            keywords: [["vườn cây", "đơn hàng", "doanh thu"][i]],
+            onSelect: () => setAction(label),
+          }),
+        )}
+      />
+      <span role="status">{action}</span>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/command-palette.tsx)
+
+```tsx
+import * as React from "react";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "./dialog";
+import { Input } from "./input";
+
+export type PaletteCommand = {
+  id: string;
+  label: string;
+  keywords?: string[];
+  icon?: React.ReactNode;
+  onSelect: () => void;
+};
+export type CommandPaletteProps = {
+  commands: readonly PaletteCommand[];
+  trigger: React.ReactElement;
+  title?: string;
+  placeholder?: string;
+  empty?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
+const fold = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replaceAll("đ", "d");
+export function CommandPalette({
+  commands,
+  trigger,
+  title = "Commands",
+  placeholder = "Search commands",
+  empty = "No matches",
+  open,
+  onOpenChange,
+}: CommandPaletteProps) {
+  const [visible, setVisible] = React.useState(false);
+  const [query, search] = React.useState("");
+  const [index, move] = React.useState(0);
+  const list = React.useId();
+  const shown = open ?? visible;
+  function toggle(next: boolean) {
+    setVisible(next);
+    onOpenChange?.(next);
+  }
+  const words = fold(query.trim()).split(/\s+/);
+  const matches = commands.filter((c) => {
+    const haystack = fold([c.label, ...(c.keywords ?? [])].join(" "));
+    return words.every((word) => haystack.includes(word));
+  });
+  const active = Math.min(index, matches.length - 1);
+  React.useEffect(() => {
+    if (!shown) {
+      search("");
+      move(0);
+    }
+  }, [shown]);
+  React.useEffect(() => {
+    if (shown && active >= 0)
+      document
+        .getElementById(list + "-" + active)
+        ?.scrollIntoView({ block: "nearest" });
+  }, [active, shown, list, query]);
+  function choose(c: PaletteCommand) {
+    toggle(false);
+    c.onSelect();
+  }
+  return (
+    <Dialog open={shown} onOpenChange={toggle}>
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <DialogContent
+        className="gz-command-palette"
+        aria-describedby={undefined}
+        onOpenAutoFocus={(e) =>
+          (e.currentTarget as HTMLElement).querySelector("input")?.focus()
+        }
+      >
+        <DialogTitle>{title}</DialogTitle>
+        <Input
+          role="combobox"
+          aria-label={placeholder}
+          placeholder={placeholder}
+          aria-autocomplete="list"
+          aria-controls={list}
+          aria-expanded={true}
+          aria-activedescendant={active >= 0 ? list + "-" + active : undefined}
+          value={query}
+          onChange={(e) => {
+            search(e.target.value);
+            move(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || !matches.length) return;
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (!e.repeat) choose(matches[active]);
+            }
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              move(
+                (active + (e.key === "ArrowDown" ? 1 : -1) + matches.length) %
+                  matches.length,
+              );
+            }
+          }}
+        />
+        <div role="listbox" aria-label={title} id={list}>
+          {matches.map((c, i) => (
+            <div
+              key={c.id}
+              id={list + "-" + i}
+              role="option"
+              aria-selected={i === active}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => choose(c)}
+            >
+              {c.icon}
+              {c.label}
+            </div>
+          ))}
+        </div>
+        {!matches.length && <div role="status">{empty}</div>}
+      </DialogContent>
+    </Dialog>
+  );
+}
 ```
 
 ## Card
@@ -19713,16 +20627,18 @@ export type MomentProps = { at?: number; scale?: number };
 
 /** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const on = () => setReduced(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
+  // Hydrate the server snapshot first so visibility and inert attributes reconcile.
+  return React.useSyncExternalStore(subscribeMotion, readMotion, () => false);
+}
+
+function readMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
+function subscribeMotion(onChange: () => void) {
+  const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  mq?.addEventListener("change", onChange);
+  return () => mq?.removeEventListener("change", onChange);
 }
 
 /**
@@ -23568,6 +24484,526 @@ function TimeSeriesChart({
 }
 
 export { TimeSeriesChart };
+```
+
+## Scene
+
+Build a layered 2.5D shot with a fixed HUD. Use Scene with DepthLayer children or give Diorama an ordered list of layers. Scrub a GoozzFrame to render a poster or video frame.
+
+Docs: https://www.goozz.io/docs/components/scene/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/scene`
+
+### Usage
+
+```tsx
+import { Scene, DepthLayer, Backdrop } from "@goozz-ui/ui"
+
+<Scene shot="pan" loop light="golden-hour" hud={<button>Pause</button>}>
+  <Backdrop />
+  <DepthLayer depth={0.3} overscan={8}><img src="/hills.webp" alt="" /></DepthLayer>
+  <DepthLayer depth={1} overscan={12}><img src="/cottage.webp" alt="Cottage" /></DepthLayer>
+</Scene>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| shot | `still \| pan \| dolly \| orbit \| follow` | `still` | CameraRig prioritizes camera, then path, then this preset. Orbit moves in an ellipse. Follow tracks focus directly. |
+| focus | `{ x?, y?, z? }` | – | Stage coordinates from 0 to 1000. Zoom ranges from 1 to 4. Pan sets its own horizontal position. |
+| duration / loop / at | `number / boolean / number` | `8 / false / 0` | Shot length, repeat and start in seconds. Live motion pauses for reduced motion. |
+| ratio / hud | `CSS aspect ratio / ReactNode` | `16 / 9` | Scene size and controls outside the camera and light. |
+| light | `morning \| golden-hour \| moonlight` | – | LightRig paints a tint over the stage. Use ContactShadow around a prop for a soft grounding shadow. |
+| layers | `{ id, depth, art, overscan? }[]` | – | Diorama draws back to front. DepthLayer takes the same depth and optional extra bleed in percent on each side. |
+
+### Example
+
+```tsx
+import * as React from "react";
+import { Diorama } from "@/components/ui/scene";
+import { Atmosphere, SceneWeather } from "@/components/ui/scene-effects";
+import { GoozzFrame } from "@/components/ui/goozz-frame";
+import { Button } from "@/components/ui/button";
+import {
+  Sky,
+  FarMountains,
+  NearMountains,
+  Clouds,
+  CastleHill,
+  Grass,
+  DEPTHS,
+} from "@/docs/art/parallax";
+
+export default function SceneDemo() {
+  const [time, setTime] = React.useState<number | null>(null);
+  const [snow, setSnow] = React.useState(false);
+  const world = (
+    <Diorama
+      shot="pan"
+      loop
+      duration={10}
+      focus={{ z: 1.18 }}
+      light={snow ? "morning" : "golden-hour"}
+      hud={
+        <Button
+          className="absolute right-3 top-3"
+          onClick={() => setSnow(!snow)}
+        >
+          {snow ? "Bring back autumn" : "Let it snow"}
+        </Button>
+      }
+      layers={[
+        { id: "sky", depth: DEPTHS.sky, art: <Sky /> },
+        { id: "far", depth: DEPTHS.far, art: <FarMountains /> },
+        { id: "mist", depth: 0.4, art: <Atmosphere /> },
+        { id: "near", depth: DEPTHS.near, art: <NearMountains /> },
+        { id: "clouds", depth: DEPTHS.clouds, art: <Clouds /> },
+        { id: "hill", depth: 1, art: <CastleHill /> },
+        { id: "grass", depth: DEPTHS.grass, art: <Grass /> },
+        {
+          id: "weather",
+          depth: 0,
+          art: (
+            <SceneWeather
+              kind={snow ? "snow" : "leaves"}
+              count={48}
+              wind={0.55}
+            />
+          ),
+        },
+      ]}
+    />
+  );
+  return (
+    <div className="grid w-full min-w-0 gap-4">
+      {time === null ? world : <GoozzFrame time={time}>{world}</GoozzFrame>}
+      <div className="flex items-center gap-3">
+        <input
+          className="min-w-0 flex-1"
+          type="range"
+          aria-label="Scene time in seconds"
+          min={0}
+          max={10}
+          step={0.01}
+          value={time ?? 0}
+          onChange={(e) => setTime(e.currentTarget.valueAsNumber)}
+        />
+        <Button onClick={() => setTime(time === null ? 0 : null)}>
+          {time === null ? "Scrub" : "Play"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/scene.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import {
+  sceneCamera,
+  sceneLightVars,
+  type SceneLight,
+  type ShotOptions,
+} from "@/lib/scene-math";
+import {
+  ParallaxLayer,
+  ParallaxScene,
+  type ParallaxSceneProps,
+} from "./parallax-scene";
+import { useMoment } from "./moment-core";
+
+export type CameraRigProps = ParallaxSceneProps & ShotOptions;
+/** Custom camera and path props take priority over motion presets. */
+export function CameraRig(props: CameraRigProps) {
+  const { shot = "still", duration, focus, loop, ...rest } = props;
+  if (rest.camera || rest.path?.length) return <ParallaxScene {...rest} />;
+  if (shot === "still" || shot === "follow")
+    return <ParallaxScene {...rest} camera={sceneCamera(0, { shot, focus })} />;
+  return <MovingCamera {...props} />;
+}
+function MovingCamera({
+  shot,
+  duration,
+  focus,
+  loop,
+  at = 0,
+  ...rest
+}: CameraRigProps) {
+  const m = useMoment({ at, rest: 0 });
+  return (
+    <ParallaxScene
+      {...rest}
+      at={at}
+      camera={sceneCamera(m.t - at, { shot, duration, focus, loop })}
+    />
+  );
+}
+
+export type SceneProps = CameraRigProps & {
+  hud?: React.ReactNode;
+  light?: SceneLight;
+  ratio?: React.CSSProperties["aspectRatio"];
+};
+/** The camera only transforms scene layers. HUD controls stay in the outer coordinate system. */
+export function Scene({
+  hud,
+  light,
+  ratio = "16 / 9",
+  className,
+  style,
+  children,
+  shot,
+  duration,
+  focus,
+  loop,
+  camera,
+  path,
+  at,
+  tilt,
+  handheld,
+  shakes,
+  ...props
+}: SceneProps) {
+  return (
+    <div
+      data-slot="scene"
+      className={cn("gz-scene", className)}
+      style={{ aspectRatio: ratio, ...style }}
+      {...props}
+    >
+      <CameraRig
+        shot={shot}
+        duration={duration}
+        focus={focus}
+        loop={loop}
+        camera={camera}
+        path={path}
+        at={at}
+        tilt={tilt}
+        handheld={handheld}
+        shakes={shakes}
+      >
+        {children}
+      </CameraRig>
+      {light && <LightRig preset={light} />}
+      {hud != null && <div className="gz-scene__hud">{hud}</div>}
+    </div>
+  );
+}
+
+export type DepthLayerProps = React.ComponentProps<typeof ParallaxLayer> & {
+  overscan?: number;
+};
+/** Expand the artwork on every edge by this percentage of the stage. */
+export function DepthLayer({
+  overscan = 0,
+  children,
+  ...props
+}: DepthLayerProps) {
+  return (
+    <ParallaxLayer {...props}>
+      {overscan > 0 ? (
+        <div
+          className="gz-scene__bleed"
+          style={{ inset: -Math.min(100, overscan) + "%" }}
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
+    </ParallaxLayer>
+  );
+}
+
+export function Diorama({
+  layers,
+  ...props
+}: Omit<SceneProps, "children"> & {
+  layers: readonly {
+    id: string;
+    depth: number;
+    art: React.ReactNode;
+    overscan?: number;
+  }[];
+}) {
+  return (
+    <Scene {...props}>
+      {layers.map(({ id, art, depth, overscan }) => (
+        <DepthLayer key={id} depth={depth} overscan={overscan}>
+          {art}
+        </DepthLayer>
+      ))}
+    </Scene>
+  );
+}
+
+export function Backdrop({ className, ...props }: React.ComponentProps<"div">) {
+  return <div className={cn("gz-backdrop", className)} {...props} />;
+}
+
+export function LightRig({
+  preset = "morning",
+  strength = 1,
+}: {
+  preset?: SceneLight;
+  strength?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      data-light={preset}
+      className="gz-light-rig"
+      style={
+        {
+          opacity: strength,
+          ...sceneLightVars(preset),
+        } as React.CSSProperties
+      }
+    />
+  );
+}
+
+export function ContactShadow({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return <div className={cn("gz-contact-shadow", className)} {...props} />;
+}
+```
+
+## Scene Effects
+
+Place Atmosphere between layers for haze. SceneWeather and ParticleEmitter sample a seeded field at the current time. SceneTransition reveals the next scene while keeping a single view interactive.
+
+Docs: https://www.goozz.io/docs/components/scene-effects/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/scene-effects`
+
+### Usage
+
+```tsx
+import { Scene, SceneWeather, ParticleEmitter, Atmosphere } from "@goozz-ui/ui"
+
+<Scene>
+  <Atmosphere density={0.4} />
+  <SceneWeather kind="snow" seed={7} wind={0.2} />
+  <ParticleEmitter kind="burst" at={1} />
+</Scene>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| kind | `rain \| leaves \| snow \| fireflies \| burst` | `fireflies` | SceneWeather requires one of the first three. ParticleEmitter supports all five. Burst plays once. |
+| seed / count / wind | `number` | `1 / 32 / 0` | Integer seed, particle count and horizontal drift between -1 and 1. |
+| quality | `low \| high` | `high` | Caps each emitter at 24 or 120 particles. |
+| from / to | `ReactNode` | – | SceneTransition keeps both views mounted. Give them matching aspect ratios and unique IDs. |
+| effect | `fade \| wipe \| iris` | `fade` | Transition style. Reduced motion shows the destination immediately outside GoozzFrame. |
+| at / duration | `number` | `0 / preset` | Start and duration in seconds. Change the key to replay live. |
+
+### Example
+
+```tsx
+import * as React from "react";
+import { Scene, DepthLayer } from "@/components/ui/scene";
+import {
+  SceneTransition,
+  SceneWeather,
+  ParticleEmitter,
+} from "@/components/ui/scene-effects";
+import { Button } from "@/components/ui/button";
+import { Village } from "@/docs/art/parallax";
+export default function SceneEffectsDemo() {
+  const [take, setTake] = React.useState(0);
+  const effects = ["iris", "wipe", "fade"] as const;
+  return (
+    <div className="grid w-full min-w-0 gap-4">
+      <SceneTransition
+        key={take}
+        at={0.45}
+        duration={1.4}
+        effect={effects[take % 3]}
+        from={
+          <Scene light="morning">
+            <Village />
+            <SceneWeather kind="rain" wind={0.7} />
+          </Scene>
+        }
+        to={
+          <Scene
+            light="moonlight"
+            hud={
+              <>
+                <ParticleEmitter />
+                <ParticleEmitter kind="burst" at={1.4} />
+              </>
+            }
+          >
+            <DepthLayer>
+              <Village />
+            </DepthLayer>
+          </Scene>
+        }
+      />
+      <div className="flex flex-wrap justify-center gap-2">
+        {effects.map((effect, i) => (
+          <Button
+            key={effect}
+            onClick={() => setTake(take + 3 - (take % 3) + i)}
+          >
+            Play {effect}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/scene-effects.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { sceneParticles, type ParticleOptions } from "@/lib/scene-math";
+import { ease, progress } from "@/lib/timeline";
+import { useMoment } from "./moment-core";
+
+export function Atmosphere({
+  density = 0.42,
+  className,
+  style,
+  ...props
+}: React.ComponentProps<"div"> & { density?: number }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("gz-atmosphere", className)}
+      style={{ opacity: density, ...style }}
+      {...props}
+    />
+  );
+}
+
+export type ParticleEmitterProps = ParticleOptions & {
+  at?: number;
+  color?: string;
+  className?: string;
+  style?: React.CSSProperties;
+};
+export function ParticleEmitter({
+  at = 0,
+  kind = "fireflies",
+  className,
+  color,
+  style,
+  ...options
+}: ParticleEmitterProps) {
+  const m = useMoment({ at, rest: 0 });
+  const bits =
+    m.reduced && kind === "burst"
+      ? []
+      : sceneParticles(m.t - at, { ...options, kind });
+  return (
+    <div
+      data-slot="particle-emitter"
+      data-kind={kind}
+      aria-hidden="true"
+      className={cn("gz-emitter", className)}
+      style={{ color, ...style }}
+    >
+      {bits.map((p, i) => (
+        <i
+          key={i}
+          style={{
+            left: p.x / 10 + "%",
+            top: p.y / 10 + "%",
+            rotate: p.rotation + "deg",
+            scale: p.size,
+            opacity: p.opacity,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function SceneWeather(
+  props: Omit<ParticleEmitterProps, "kind"> & {
+    kind: "leaves" | "rain" | "snow";
+  },
+) {
+  return <ParticleEmitter {...props} />;
+}
+
+export type SceneTransitionProps = Omit<
+  React.ComponentProps<"div">,
+  "children"
+> & {
+  from: React.ReactNode;
+  to: React.ReactNode;
+  effect?: "fade" | "wipe" | "iris";
+  at?: number;
+  duration?: number;
+};
+// React 18 forwards inert as a string attribute. React 19 expects a boolean.
+function inactive(value: boolean) {
+  return React.version.startsWith("18.")
+    ? value
+      ? { inert: "" as unknown as boolean }
+      : {}
+    : { inert: value };
+}
+
+/** Mount both scenes for the entire shot but expose only the current scene to input. */
+export function SceneTransition({
+  from,
+  to,
+  at = 0,
+  duration = 0.65,
+  effect = "fade",
+  className,
+  ...props
+}: SceneTransitionProps) {
+  const span = Number.isFinite(duration) ? Math.max(0.001, duration) : 0.65;
+  const m = useMoment({ at, rest: span });
+  const u = m.reduced ? 1 : progress(m.t, at, at + span, ease.inOut);
+  const reveal =
+    effect === "fade"
+      ? { opacity: u }
+      : {
+          clipPath:
+            effect === "wipe"
+              ? "inset(0 " + (100 - u * 100) + "% 0 0)"
+              : "circle(" + u * 72 + "% at center)",
+        };
+  return (
+    <div
+      data-slot="scene-transition"
+      className={cn("gz-scene-transition", className)}
+      {...props}
+    >
+      <div
+        {...inactive(u >= 0.5)}
+        style={{ visibility: u === 1 ? "hidden" : undefined }}
+      >
+        {from}
+      </div>
+      <div
+        {...inactive(u < 0.5)}
+        style={{ ...reveal, visibility: u === 0 ? "hidden" : undefined }}
+      >
+        {to}
+      </div>
+    </div>
+  );
+}
 ```
 
 ## Parallax Scene
@@ -57773,6 +59209,386 @@ function SpatialCameraPath({ keys, t, shakes, portrait = "auto", enabled = true,
 export { SpatialCameraPath };
 ```
 
+## Spatial World
+
+Build a miniature world from a preset or supply your own meshes. SpatialStage owns the canvas, accessible control mirror and optional XR session. SpatialWorld and SpatialDiorama run inside an existing canvas. The demos share the docs XR host.
+
+Docs: https://www.goozz.io/docs/components/spatial-world/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-world`
+
+### Usage
+
+```tsx
+import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
+
+<SpatialStage mode="auto">
+  <SpatialDiorama preset="forest-cottage" mood="golden-hour" weather="leaves" />
+</SpatialStage>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| preset | `forest-cottage \| paper-kingdom \| toy-workshop \| tea-room` | – | SpatialDiorama defaults to the cottage. Omit on SpatialWorld for an empty stage with lighting. |
+| camera | `orbit \| slow-orbit \| cinematic \| isometric \| follow \| false` | `orbit` | Disable for an external camera. Use SpatialCamera with target for tracking. Isometric uses a perspective lens at an isometric angle. |
+| material | `paper \| clay \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
+| weather | `leaves \| snow \| rain \| fireflies \| burst \| none` | `none` | Instanced field. Set time in seconds to seek, or use SpatialWeather with seed and at. |
+| mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows. Enable shadows on a custom canvas. |
+| quality | `low \| balanced \| high` | `balanced` | Caps geometry, particles, shadows and adaptive pixel ratio. Small screens and immersive sessions use low. |
+| mode | `desktop \| vr \| ar \| auto` | `auto` | SpatialStage offers supported entry buttons. In AR aim at a tracked surface and select to place. Select again to reposition. |
+| comfort | `boolean` | – | Freeze automatic motion. Defaults on in immersive sessions. Pass time for deterministic desktop frames. |
+
+SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Enable teleport on SpatialStage for VR landing rings. Test on your target headset.
+
+Use SpatialGrab with a controlled position and onMove to drag on a horizontal plane. Supply a keyboard alternative. SpatialBillboard faces the camera.
+
+Wrap SpatialModel in Suspense while loading a GLB. Its optional material replaces PBR response and retains base colour and texture.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialDiorama } from "@/spatial";
+import { SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { Button } from "@/components/ui/button";
+const scenes = [
+  ["forest-cottage", "Cozy Cottage", "golden-hour", "leaves", "clay"],
+  ["paper-kingdom", "Paper Kingdom", "moonlight", "snow", "paper"],
+  ["toy-workshop", "Toy Workshop", "morning", "none", "plastic"],
+  ["tea-room", "VR Tea Room", "golden-hour", "fireflies", "wood"],
+] as const;
+export default function SpatialWorldDemo() {
+  const [index, setIndex] = React.useState(0);
+  const [preset, title, mood, weather, material] = scenes[index];
+  const [x, setX] = React.useState(0.56);
+  const [moving, setMoving] = React.useState(false);
+  return (
+    <SpatialDemoFrame
+      title={title}
+      phoneLayout
+      camera={{ position: [1.8, 2.8, 4.65], fov: 42, fixedLens: true }}
+      target={[0, 0.52, 0]}
+      orbit={{ enabled: !moving, minDistance: 2, maxDistance: 14 }}
+      status={title + " · " + material}
+      primary={
+        <Button onClick={() => setIndex((index + 1) % 4)}>Next scene</Button>
+      }
+      controls={
+        <div className="flex flex-wrap gap-2">
+          {scenes.map((s, i) => (
+            <Button
+              key={s[0]}
+              aria-pressed={i === index}
+              onClick={() => setIndex(i)}
+            >
+              {s[1]}
+            </Button>
+          ))}
+          <Button onClick={() => setMoving(!moving)}>
+            {moving ? "Manual camera" : "Slow orbit"}
+          </Button>
+          {index >= 2 && (
+            <Button onClick={() => setX(-x)}>
+              {index === 2 ? "Move block" : "Move cup"}
+            </Button>
+          )}
+        </div>
+      }
+    >
+      <SpatialDiorama
+        preset={preset}
+        mood={mood}
+        material={material}
+        weather={weather}
+        camera={moving ? "slow-orbit" : false}
+        itemX={x}
+        onMove={setX}
+      />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-world.tsx)
+
+```tsx
+import { SpatialLabel } from "./spatial-label";
+import { SpatialWindow } from "../window";
+import { useGoozzSpatialTheme } from "../theme";
+import type { WorldPoint } from "../world-state";
+import * as React from "react";
+import * as THREE from "three";
+import { Canvas, useThree } from "@react-three/fiber";
+import { SpatialProvider, SpatialA11yMirror } from "../input";
+import { XR, useGoozzXR } from "../xr";
+import { SpatialSessionContext } from "../layer";
+import { SpatialClock } from "../clock";
+import { prefersReducedMotion } from "../material";
+import { WorldArt, SpatialGround, type WorldPreset } from "../world-art";
+import {
+  SpatialGrab,
+  SpatialBillboard,
+  WorldHit,
+  WorldOrigin,
+} from "../world-input";
+import {
+  SpatialCamera,
+  SpatialGlow,
+  SpatialTrail,
+  SpatialLOD,
+  SpatialEnvironment,
+  SpatialLighting,
+  SpatialModel,
+  SpatialPerformance,
+  SpatialSurface,
+  SpatialWeather,
+  WorldContext,
+} from "../world-render";
+import {
+  worldBudget,
+  worldView,
+  worldParticle,
+  snapWorld,
+  worldMaterials,
+  type WorldQuality,
+  type WorldCamera,
+  type WorldMaterial,
+  type WorldMood,
+  type WorldWeather,
+} from "../world-state";
+import { Button } from "@/components/ui/button";
+
+export type SpatialWorldProps = {
+  preset?: WorldPreset | "cozy-village";
+  quality?: WorldQuality;
+  material?: WorldMaterial;
+  mood?: WorldMood;
+  camera?: WorldCamera | false;
+  weather?: WorldWeather;
+  comfort?: boolean;
+  time?: number;
+  adaptive?: boolean;
+  children?: React.ReactNode;
+  itemX?: number;
+  onMove?: (x: number) => void;
+};
+function SpatialWorld({
+  preset,
+  quality = "balanced",
+  material = preset === "paper-kingdom" ? "paper" : "clay",
+  mood = preset === "paper-kingdom" ? "moonlight" : "morning",
+  camera = "orbit",
+  weather = "none",
+  comfort,
+  adaptive = true,
+  time,
+  children,
+  itemX,
+  onMove,
+}: SpatialWorldProps) {
+  const immersive = React.useContext(SpatialSessionContext);
+  const width = useThree((s) => s.size.width);
+  const quiet =
+    comfort ?? (immersive || (time === undefined && prefersReducedMotion()));
+  const content = (
+    <WorldContext.Provider
+      value={{
+        quality: width < 600 || immersive ? "low" : quality,
+        material,
+        comfort: quiet,
+      }}
+    >
+      {adaptive && time === undefined && <SpatialPerformance />}
+      <SpatialEnvironment mood={mood} />
+      {camera && !immersive && <SpatialCamera preset={camera} />}
+      {preset && (
+        <WorldArt
+          preset={preset === "cozy-village" ? "forest-cottage" : preset}
+          itemX={itemX}
+          onMove={onMove}
+        />
+      )}
+      {children}
+      {weather !== "none" && <SpatialWeather type={weather} />}
+    </WorldContext.Provider>
+  );
+  return time === undefined ? (
+    content
+  ) : (
+    <SpatialClock time={time}>{content}</SpatialClock>
+  );
+}
+function SpatialDiorama({
+  preset = "forest-cottage",
+  ...props
+}: SpatialWorldProps) {
+  return <SpatialWorld preset={preset} {...props} />;
+}
+
+export type SpatialStageProps = {
+  mode?: "auto" | "desktop" | "vr" | "ar";
+  children: React.ReactNode;
+  fallback?: React.ReactNode;
+  height?: React.CSSProperties["height"];
+  teleport?: boolean;
+  profileBase?: string;
+};
+function SpatialStage({
+  mode = "auto",
+  height = 480,
+  children,
+  teleport = false,
+  profileBase,
+  fallback = "WebGL is unavailable.",
+}: SpatialStageProps) {
+  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase);
+  const session = xrState.sessionMode;
+  const ar = session === "immersive-ar",
+    vr = session === "immersive-vr";
+  const root = React.useRef<THREE.Group>(null);
+  const [reset, setReset] = React.useState(0);
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
+  return (
+    <SpatialProvider mode={ar ? "ar" : vr ? "vr" : "desktop"}>
+      <div style={{ height, width: "100%", touchAction: "none" }}>
+        {ready && (
+          <Canvas
+            shadows
+            dpr={[1, 1.5]}
+            gl={{ alpha: true }}
+            camera={{ position: [2, 3, 5], fov: 42 }}
+            fallback={fallback}
+          >
+            <XR store={store}>
+              <SpatialSessionContext.Provider value={ar || vr}>
+                {vr && <WorldOrigin reset={reset} teleport={teleport} />}
+                {ar && <WorldHit root={root} reset={reset} />}
+                <group
+                  ref={root}
+                  visible={!ar}
+                  position={[0, vr ? 0.75 : 0, 0]}
+                  scale={ar ? 0.16 : vr ? 0.65 : 1}
+                >
+                  {children}
+                </group>
+              </SpatialSessionContext.Provider>
+            </XR>
+          </Canvas>
+        )}
+      </div>
+      <SpatialA11yMirror />
+      {ar || vr ? (
+        <>
+          <Button onClick={() => setReset((n) => n + 1)}>
+            {ar ? "Reposition" : "Recenter"}
+          </Button>
+          <Button onClick={() => void exitXR()}>Exit XR</Button>
+        </>
+      ) : (
+        <>
+          {(mode === "auto" || mode === "vr") && xrState.supportedVR && (
+            <Button onClick={() => void enterVR()}>Enter VR</Button>
+          )}
+          {(mode === "auto" || mode === "ar") && xrState.supportedAR && (
+            <Button onClick={() => void enterAR()}>Enter AR</Button>
+          )}
+          {xrState.error && <span role="status">{xrState.error}</span>}
+        </>
+      )}
+    </SpatialProvider>
+  );
+}
+function SpatialAnchor({
+  position,
+  children,
+  rotation,
+}: {
+  position: WorldPoint;
+  rotation?: WorldPoint;
+  children: React.ReactNode;
+}) {
+  return (
+    <group position={position} rotation={rotation}>
+      {children}
+    </group>
+  );
+}
+function SpatialDock({
+  children,
+  spacing = 0.28,
+}: {
+  children: React.ReactNode;
+  spacing?: number;
+}) {
+  const items = React.Children.toArray(children);
+  return (
+    <group>
+      {items.map((item, i) => (
+        <group
+          key={React.isValidElement(item) ? item.key ?? i : i}
+          position={[(i - (items.length - 1) / 2) * spacing, 0, 0]}
+        >
+          {item}
+        </group>
+      ))}
+    </group>
+  );
+}
+function SpatialInteractionHint({
+  text,
+  position,
+}: {
+  text: string;
+  position: WorldPoint;
+}) {
+  return (
+    <SpatialBillboard position={position}>
+      <SpatialLabel text={text} facing="fixed" occlusion="fade" />
+    </SpatialBillboard>
+  );
+}
+function SpatialWorkspace({
+  position = [0, 1.3, -1.6],
+  children,
+  dock,
+  ...windowProps
+}: React.ComponentProps<typeof SpatialWindow> & {
+  position?: WorldPoint;
+  dock?: React.ReactNode;
+}) {
+  const each = useGoozzSpatialTheme().px(1);
+  return (
+    <SpatialAnchor position={position}>
+      <SpatialWindow {...windowProps}>{children}</SpatialWindow>
+      {dock && (
+        <group
+          position={[
+            0,
+            (-windowProps.size.height * (windowProps.unit ?? each)) / 2 - 0.15,
+            0.05,
+          ]}
+        >
+          <SpatialDock>{dock}</SpatialDock>
+        </group>
+      )}
+    </SpatialAnchor>
+  );
+}
+
+export { SpatialWorld, SpatialWorkspace, SpatialDock, SpatialAnchor, SpatialInteractionHint, SpatialStage, SpatialDiorama, SpatialCamera, SpatialEnvironment, SpatialLighting, SpatialPerformance, SpatialModel, SpatialSurface, SpatialWeather, SpatialGrab, SpatialBillboard, SpatialGround, SpatialGlow, SpatialTrail, SpatialLOD, worldView, worldBudget, worldParticle, worldMaterials, snapWorld };
+export type {
+  WorldPreset,
+  WorldQuality,
+  WorldCamera,
+  WorldMaterial,
+  WorldMood,
+  WorldWeather,
+};
+```
+
 ## Spatial Parallax
 
 The 2D ParallaxScene in depth. Each SpatialParallaxLayer stands at a real distance behind or in front of the focus plane, scaled to keep the size it is drawn, and the same camera keys, cuts, hand-held drift and kicks move the diorama, so near layers slide past far ones by their distance. The scene moves, not the viewer: orbit it, walk round it in VR or place it on a table in AR while it plays, and your own movement adds true parallax on top.
@@ -58208,7 +60024,7 @@ export { SpatialPaperTear };
 
 ## Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 11 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 12 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -58217,6 +60033,39 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ### Games
 
 Small games you can play right now, built only from kit parts.
+
+#### Mochi Moon
+
+Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.
+
+- Store page: https://www.goozz.io/play/mochi-moon/
+- Play: https://www.goozz.io/play/mochi-moon/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx
+- Shelf: Games
+- Tags: game, toy, 2D
+- License: MIT
+
+##### What is inside
+
+- Six musical flavours
+- Swipe, tap or play by keyboard
+- A stretchy moon rabbit and saved unlocks
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { Button } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 #### Goozz Grand Prix
 

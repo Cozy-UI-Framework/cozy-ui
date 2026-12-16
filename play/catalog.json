@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 11 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 12 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -12,6 +12,7 @@
       "title": "Games",
       "description": "Small games you can play right now, built only from kit parts.",
       "items": [
+        "mochi-moon",
         "honeyhill",
         "bloomguard",
         "last-vesper",
@@ -41,6 +42,44 @@
     }
   ],
   "items": [
+    {
+      "id": "mochi-moon",
+      "title": "Mochi Moon",
+      "shelf": "Games",
+      "tagline": "A musical fidget toy",
+      "pitch": "Pop a constellation of chewy sweets around a sleepy moon rabbit.",
+      "description": "Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.",
+      "tags": [
+        "game",
+        "toy",
+        "2D"
+      ],
+      "inside": [
+        "Six musical flavours",
+        "Swipe, tap or play by keyboard",
+        "A stretchy moon rabbit and saved unlocks"
+      ],
+      "url": "https://www.goozz.io/play/mochi-moon/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/mochi-moon/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-mochi-moon.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { Button } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
     {
       "id": "honeyhill",
       "title": "Goozz Grand Prix",

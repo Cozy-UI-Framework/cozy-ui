@@ -474,6 +474,12 @@ A keyframed camera: shots eased between, a portrait pull-back and shake impulses
 
 `keys`, `t`, `shakes`, `portrait`, `loop`, `enabled`
 
+**SpatialWorld** 3D / XR
+
+A miniature world with a desktop orbit and optional VR or AR entry.
+
+`preset`, `material`, `camera`, `mood`, `weather`, `quality`, `time`
+
 **SpatialParallax** 3D / XR
 
 Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.

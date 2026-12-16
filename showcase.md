@@ -17,9 +17,9 @@ The collections and engine guides behind the games and apps.
    [See the Game Kit](https://www.goozz.io/docs/game-ui/)[Source `src/components/ui`](https://github.com/goozz-ui/goozz-ui/tree/main/src/components/ui)
 - ### Goozz Spatial
    
-   75 controls in 3D
+   76 controls in 3D
    
-   The kit as real meshes for 3D, VR and AR: 75 spatial twins of the 2D components.
+   The kit as real meshes for 3D, VR and AR: 76 spatial twins of the 2D components.
    
    [Explore Spatial](https://www.goozz.io/docs/spatial/)[Source `src/spatial`](https://github.com/goozz-ui/goozz-ui/tree/main/src/spatial)
 - ### Unity UI Toolkit

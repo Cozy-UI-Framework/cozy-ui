@@ -1,6 +1,6 @@
 # Playground
 
-13 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
+14 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
@@ -35,6 +35,12 @@ An original layered village under one camera: drag to pan, scroll to zoom, slide
 Play →
 
 ## Playable Games
+
+**Mochi Moon** Game
+
+Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.
+
+Play →
 
 **Goozz Grand Prix** Game
 

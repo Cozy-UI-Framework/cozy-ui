@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-B0c4aSCx.js";var t=e(`code`,[`M8.5 7l-5 5 5 5`,`M15.5 7l5 5-5 5`]);export{t};
