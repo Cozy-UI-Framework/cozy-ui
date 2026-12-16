@@ -1,3 +1,7 @@
+import { SpatialLabel } from "./spatial-label";
+import { SpatialWindow } from "../window";
+import { useGoozzSpatialTheme } from "../theme";
+import type { WorldPoint } from "../world-state";
 import * as React from "react";
 import * as THREE from "three";
 import { Canvas, useThree } from "@react-three/fiber";
@@ -15,7 +19,9 @@ import {
 } from "../world-input";
 import {
   SpatialCamera,
-  SpatialGlow, SpatialTrail, SpatialLOD,
+  SpatialGlow,
+  SpatialTrail,
+  SpatialLOD,
   SpatialEnvironment,
   SpatialLighting,
   SpatialModel,
@@ -111,15 +117,17 @@ export type SpatialStageProps = {
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
   teleport?: boolean;
+  profileBase?: string;
 };
 function SpatialStage({
   mode = "auto",
   height = 480,
   children,
   teleport = false,
+  profileBase,
   fallback = "WebGL is unavailable.",
 }: SpatialStageProps) {
-  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR();
+  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase);
   const session = xrState.sessionMode;
   const ar = session === "immersive-ar",
     vr = session === "immersive-vr";
@@ -177,7 +185,84 @@ function SpatialStage({
     </SpatialProvider>
   );
 }
-export { SpatialWorld, SpatialStage, SpatialDiorama, SpatialCamera, SpatialEnvironment, SpatialLighting, SpatialPerformance, SpatialModel, SpatialSurface, SpatialWeather, SpatialGrab, SpatialBillboard, SpatialGround, SpatialGlow, SpatialTrail, SpatialLOD, worldView, worldBudget, worldParticle, worldMaterials, snapWorld };
+function SpatialAnchor({
+  position,
+  children,
+  rotation,
+}: {
+  position: WorldPoint;
+  rotation?: WorldPoint;
+  children: React.ReactNode;
+}) {
+  return (
+    <group position={position} rotation={rotation}>
+      {children}
+    </group>
+  );
+}
+function SpatialDock({
+  children,
+  spacing = 0.28,
+}: {
+  children: React.ReactNode;
+  spacing?: number;
+}) {
+  const items = React.Children.toArray(children);
+  return (
+    <group>
+      {items.map((item, i) => (
+        <group
+          key={React.isValidElement(item) ? item.key ?? i : i}
+          position={[(i - (items.length - 1) / 2) * spacing, 0, 0]}
+        >
+          {item}
+        </group>
+      ))}
+    </group>
+  );
+}
+function SpatialInteractionHint({
+  text,
+  position,
+}: {
+  text: string;
+  position: WorldPoint;
+}) {
+  return (
+    <SpatialBillboard position={position}>
+      <SpatialLabel text={text} facing="fixed" occlusion="fade" />
+    </SpatialBillboard>
+  );
+}
+function SpatialWorkspace({
+  position = [0, 1.3, -1.6],
+  children,
+  dock,
+  ...windowProps
+}: React.ComponentProps<typeof SpatialWindow> & {
+  position?: WorldPoint;
+  dock?: React.ReactNode;
+}) {
+  const each = useGoozzSpatialTheme().px(1);
+  return (
+    <SpatialAnchor position={position}>
+      <SpatialWindow {...windowProps}>{children}</SpatialWindow>
+      {dock && (
+        <group
+          position={[
+            0,
+            (-windowProps.size.height * (windowProps.unit ?? each)) / 2 - 0.15,
+            0.05,
+          ]}
+        >
+          <SpatialDock>{dock}</SpatialDock>
+        </group>
+      )}
+    </SpatialAnchor>
+  );
+}
+
+export { SpatialWorld, SpatialWorkspace, SpatialDock, SpatialAnchor, SpatialInteractionHint, SpatialStage, SpatialDiorama, SpatialCamera, SpatialEnvironment, SpatialLighting, SpatialPerformance, SpatialModel, SpatialSurface, SpatialWeather, SpatialGrab, SpatialBillboard, SpatialGround, SpatialGlow, SpatialTrail, SpatialLOD, worldView, worldBudget, worldParticle, worldMaterials, snapWorld };
 export type {
   WorldPreset,
   WorldQuality,

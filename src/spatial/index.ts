@@ -379,3 +379,4 @@ export type { SpatialTextProps, SpatialTextAnchor } from "./text";
 // Paper for Goozz Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
 export { SpatialPaper, paperifyMaterial } from "../paper/spatial-paper";
 export type { SpatialPaperProps } from "../paper/spatial-paper";
+export { SpatialEffects } from "./world-effects";

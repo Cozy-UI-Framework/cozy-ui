@@ -92,3 +92,20 @@ export function snapWorld(value: number, step: number) {
     ? Math.round(value / step) * step
     : value;
 }
+
+/** World-space placement remains fixed when the viewer ray moves off a plane. */
+export type PlacementPhase = "searching" | "preview" | "placed";
+export function worldPlacement(
+  phase: PlacementPhase,
+  event: "hit" | "miss" | "select" | "reset",
+): PlacementPhase {
+  if (event === "reset") return "searching";
+  if (event === "select")
+    return phase === "placed"
+      ? "searching"
+      : phase === "preview"
+        ? "placed"
+        : phase;
+  if (phase === "placed") return phase;
+  return event === "hit" ? "preview" : "searching";
+}

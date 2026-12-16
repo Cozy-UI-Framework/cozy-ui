@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "surface": "video",
+  "fps": 30,
+  "frames": 300,
+  "format": "wide",
+  "children": [
+    {"type":"Pattern"},
+    {"type":"Frame"},
+    {"type":"Ribbon","text":"FIELD NOTES"},
+    {"type":"Title","text":"The tea garden"},
+    {"type":"Caption","text":"A fresh morning","from":-1,"until":305}
+  ]
+}

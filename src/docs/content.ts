@@ -277,6 +277,7 @@ export const components: ComponentDoc[] = [
     description: "Draws the kit one frame at a time, for video and capture (Remotion, a canvas recorder, a server render). It gives every piece inside one clock in seconds and switches off the kit's wall-clock transitions and animations, so the same frame always draws the same picture.",
     examples: [
       { id: "goozz-frame-demo", description: "A slider scrubs `time`; the scene is a pure function of it. Outside a GoozzFrame, `useGoozzTime()` is a live clock from mount." },
+      { id: "creative-studio", title: "Matcha Morning · Artwork and video", description: "Choose one of six print sizes, play a ten-second composition or scrub to a frame. Export the artwork as PNG, WebP or portable SVG. The optional @goozz-ui/ui/creative entry contains the artboard and timeline." },
     ],
     usage: `import { GoozzFrame, useGoozzTime } from "@/components/ui/goozz-frame"\nimport { pop, progress, ease } from "@/lib/timeline"\n\n// In a Remotion composition\nconst time = useCurrentFrame() / fps\n\n<GoozzFrame time={time} palette="village">\n  <Scene />\n</GoozzFrame>\n\nfunction Scene() {\n  const t = useGoozzTime()\n  return <DisplayText style={{ scale: pop(t, 1.2) }}>LEVEL UP!</DisplayText>\n}`,
     props: [

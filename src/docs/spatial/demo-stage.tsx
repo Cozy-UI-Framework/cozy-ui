@@ -358,7 +358,7 @@ const AR_SCALE = 0.6;
  * camera steps back and up from the desktop's close view, so the table it is placed on is in view.
  */
 export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: SpatialDemoCanvasProps) {
-  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR();
+  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR(new URL("/xr/profiles/", window.location.origin).href);
   // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
   const { mode } = useSpatialContext();

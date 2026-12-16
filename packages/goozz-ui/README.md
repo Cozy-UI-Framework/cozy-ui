@@ -57,6 +57,25 @@ function App() {
 }
 ```
 
+## Creative kit
+
+Use [the creative guide](https://github.com/goozz-ui/goozz-ui/blob/main/docs/creative.md) for artboards, frame-based video, bilingual recipe lookup and scene validation. The optional `@goozz-ui/ui/creative/spatial` adapter renders spatial, VR and AR documents.
+
+```tsx
+import { Artboard, Composition, Pattern, TypographyLockup } from "@goozz-ui/ui/creative"
+
+export function Print({ frame = 0 }) {
+  return (
+    <Composition frame={frame} fps={30}>
+      <Artboard format="square" material="paper" label="Morning tea">
+        <Pattern />
+        <TypographyLockup title="Morning tea" />
+      </Artboard>
+    </Composition>
+  )
+}
+```
+
 ## Scene kit
 
 Use [Scene](https://www.goozz.io/docs/components/scene/) to frame layered artwork. The camera moves the world and leaves the HUD in place. [Scene Effects](https://www.goozz.io/docs/components/scene-effects/) share the frame clock. For live playback remove the outer GoozzFrame.

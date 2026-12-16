@@ -2653,6 +2653,11 @@
           "path": "src/spatial/world-state.ts",
           "type": "registry:file",
           "target": "spatial/world-state.ts"
+        },
+        {
+          "path": "src/spatial/world-effects.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-effects.tsx"
         }
       ]
     },
@@ -4217,6 +4222,7 @@
       ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-label",
         "goozz-ui/goozz-ui/button"
       ],
       "files": [

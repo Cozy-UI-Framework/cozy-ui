@@ -3,7 +3,12 @@ import * as THREE from "three";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { XROrigin, useXRHitTest, useXRInputSourceEvent } from "@react-three/xr";
 import { useOptionalSpatialContext } from "./input";
-import { snapWorld, type WorldPoint } from "./world-state";
+import {
+  worldPlacement,
+  type PlacementPhase,
+  snapWorld,
+  type WorldPoint,
+} from "./world-state";
 import { useGoozzSpatialColors } from "./theme";
 
 export function SpatialGrab({
@@ -151,26 +156,28 @@ export function WorldHit({
   reset: number;
 }) {
   const matrix = React.useMemo(() => new THREE.Matrix4(), []);
-  const valid = React.useRef(false),
-    placed = React.useRef(false);
+  const phase = React.useRef<PlacementPhase>("searching");
   React.useEffect(() => {
-    placed.current = false;
-    valid.current = false;
+    phase.current = worldPlacement(phase.current, "reset");
     if (root.current) root.current.visible = false;
   }, [reset, root]);
   useXRHitTest((hits, resolve) => {
-    if (placed.current || !root.current) return;
-    valid.current = !!hits[0] && resolve(matrix, hits[0]) !== false;
-    root.current.visible = valid.current;
-    if (valid.current) root.current.position.setFromMatrixPosition(matrix);
+    if (!root.current || phase.current === "placed") return;
+    const valid = hits.some(
+      (hit) => resolve(matrix, hit) && matrix.elements[5] > 0.85,
+    );
+    phase.current = worldPlacement(phase.current, valid ? "hit" : "miss");
+    root.current.visible = phase.current === "preview";
+    if (valid) root.current.position.setFromMatrixPosition(matrix);
   }, "viewer");
   useXRInputSourceEvent(
     "all",
     "select",
     () => {
-      if (valid.current) placed.current = !placed.current;
+      phase.current = worldPlacement(phase.current, "select");
+      if (root.current) root.current.visible = phase.current !== "searching";
     },
-    [],
+    [root],
   );
   return null;
 }

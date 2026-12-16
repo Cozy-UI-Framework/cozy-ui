@@ -148,6 +148,12 @@ More in the [Playground](https://www.goozz.io/playground/), including the [Pump 
 
 Use **Inspect** in any Docs or Playground example to adjust the stage size, palette, material, paper motion and UI sound. **Code** opens beside the running preview on desktop and in a sheet on phones. For a hosted preview, wrap a game in `<GameShellViewport width={390}>` to give GameShell and `useGameShellMobile` the same logical width. Set width to zero to follow the browser. This sizes the stage and switches shell layouts without emulating browser media queries.
 
+### Matcha Morning · Artwork and video
+
+[![A kitten in a teacup drawn with the creative kit](.github/screenshots/creative/matcha.jpg)](docs/creative.md)
+
+[Open the frame demo](https://www.goozz.io/docs/components/goozz-frame/) to scrub a ten-second scene and export an SVG, PNG or WebP. The [creative kit guide](docs/creative.md) covers composition, offline encoding, bilingual recipes, validation and repair.
+
 ### Films made with Goozz UI
 
 - [Goozz UI launch video](https://youtu.be/eufvzhyC2jE) (37 s, rendered frame by frame from the kit's real CSS; also on its [store page](https://www.goozz.io/play/launch-film/))
