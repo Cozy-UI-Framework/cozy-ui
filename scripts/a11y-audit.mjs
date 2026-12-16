@@ -232,6 +232,10 @@ for (const palette of ["village", "lantern"]) {
     stage.dataset.material = "business";
     stage.dataset.palette = "river";
   });
+  const icon = combo.locator(".gz-icon").first();
+  if (await icon.evaluate((el) => getComputedStyle(el).strokeWidth !== "2px" || el.clientWidth !== 16)) {
+    fail("select", "Business chevron should be 16px with a 2-unit stroke");
+  }
   await combo.press("Enter");
   const listbox = page.getByRole("listbox");
   await listbox.waitFor();

@@ -29,7 +29,7 @@ type P = SVGProps<SVGSVGElement>;
 
 /** An icon as a kit glyph: `strokeWidth` and `tint` are the glyph's defaults; any prop given wins. */
 const glyph = (Icon: GoozzIcon, strokeWidth: number, tint: boolean, name: string) => {
-  const Glyph = ({ ref: _ref, ...p }: P) => <Icon strokeWidth={strokeWidth} tint={tint} {...p} />;
+  const Glyph = ({ ref: _ref, ...p }: P) => <Icon data-gz-glyph={p.strokeWidth == null ? "" : undefined} strokeWidth={strokeWidth} tint={tint} {...p} />;
   Glyph.displayName = name;
   return Glyph;
 };
