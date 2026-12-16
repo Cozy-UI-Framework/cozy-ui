@@ -106,7 +106,7 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 
 [![Mochi Moon musical toy](public/play/art/mochi-moon.webp)](https://www.goozz.io/play/mochi-moon/play/)
 
-Sweep through eight sweets, stretch the moon rabbit and follow a musical trail across six flavours. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
+Press dimples into eight 3D sweets, stretch the springy moon rabbit and follow a musical trail across six flavours. Switch freely between Moon Rabbit, Jelly Cat, Carrot Patch, Toast Tunes, Choco Snap and Lily Pond with the tray or keys 1–6. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
 
 ### [Goozz Grand Prix · Honeyhill Village](https://www.goozz.io/play/honeyhill/)
 
