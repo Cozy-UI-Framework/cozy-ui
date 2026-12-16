@@ -83,3 +83,14 @@ test("each new toy has independent hit regions and resettable gestures", () => {
     assert.ok(fresh(id).hits.every(n => n === 0));
   }
 });
+
+import { stretchWeight } from "../src/docs/mochi/spring.ts";
+test("jelly deformation follows the grip, keeps the base anchored and stays bounded", () => {
+  assert.equal(stretchWeight(0, -33, 0, -33), 0);
+  assert.equal(stretchWeight(12, 9, 12, 9), 1);
+  assert.ok(stretchWeight(-18, 9, 12, 9) < stretchWeight(18, 9, 12, 9));
+  for (let i = -40; i <= 40; i++) {
+    const w = stretchWeight(i, -i, 7, -5);
+    assert.ok(w >= 0 && w <= 1);
+  }
+});

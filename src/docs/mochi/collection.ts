@@ -17,10 +17,10 @@ export function zones(id: number): Zone[] {
   })];
   return Array.from({ length: 9 }, (_, i) => [26 * (i % 3 - 1), (1 - Math.floor(i / 3)) * 24, 25, 23]);
 }
-export type PlayState = { id: number; active: number; hits: number[]; toggles: boolean[]; dx: number; dy: number };
+export type PlayState = { id: number; active: number; hits: number[]; toggles: boolean[]; dx: number; dy: number; grabX: number; grabY: number };
 export function fresh(id: number): PlayState {
   const count = zones(id).length;
-  return { id, active: -1, hits: Array(count).fill(0), toggles: Array(count).fill(false), dx: 0, dy: 0 };
+  return { id, active: -1, hits: Array(count).fill(0), toggles: Array(count).fill(false), dx: 0, dy: 0, grabX: 0, grabY: 0 };
 }
 export function trigger(s: PlayState, i: number) {
   if (i < 0 || i >= s.hits.length || !Number.isInteger(i)) return;

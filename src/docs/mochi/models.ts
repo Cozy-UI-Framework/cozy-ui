@@ -1,10 +1,43 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { Spring } from "./spring";
+import { Spring, stretchWeight } from "./spring";
 import { zones, type PlayState } from "./collection";
 
 const rainbow = ["#fc7e96", "#ffa552", "#ffda65", "#a5de79", "#68d9c2", "#7cb5ff", "#b593fa", "#f693da"];
 type Tick = (s: Spring, goal: number, k?: number, drag?: number) => number;
+
+// Record bind coordinates once. All decorations follow the same displacement
+// field as the body, including the nested eyes and smile.
+function jellySkin(group: T.Group) {
+  group.updateMatrixWorld(true);
+  const samples: ((s: PlayState, x: number, y: number) => void)[] = [];
+  group.traverse(obj => {
+    if (!(obj instanceof T.Mesh)) return;
+    const geo: T.BufferGeometry = obj.geometry.clone();
+    obj.geometry = geo;
+    const pos = geo.getAttribute("position");
+    const bind = Array.from({length: pos.count}, (_, i) =>
+      new T.Vector3().fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld));
+    const inverse = obj.matrixWorld.clone().invert();
+    const temp = new T.Vector3();
+    const weights = new Float32Array(pos.count);
+    let gx = NaN, gy = NaN;
+    samples.push((state, x, y) => {
+      const moved = gx !== state.grabX || gy !== state.grabY;
+      gx = state.grabX;
+      gy = state.grabY;
+      for (let j = 0; j < pos.count; j++) {
+        const v = bind[j];
+        if (moved) weights[j] = stretchWeight(v.x, v.y, gx, gy);
+        temp.set(v.x + x * weights[j], v.y + y * weights[j], v.z).applyMatrix4(inverse);
+        pos.setXYZ(j, temp.x, temp.y, temp.z);
+      }
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+    });
+  });
+  return (s: PlayState, x: number, y: number) => samples.forEach(update => update(s, x, y));
+}
 
 export function buildModel(id: number, fade: T.Texture) {
   const root = new T.Group();
@@ -125,6 +158,7 @@ export function buildModel(id: number, fade: T.Texture) {
       oval(g, "#ffbc36", 0, 0, 12, 4.8, 4.8, 4);
       face(g, 0, 16, 0.43);
     }
+    const deform = id === 1 ? jellySkin(g) : undefined;
     return (s: PlayState, tick: Tick, reduced: boolean) => {
       const held = s.active === i;
       if (last !== s.hits[i]) {
@@ -135,9 +169,9 @@ export function buildModel(id: number, fade: T.Texture) {
       const t = tick(travel, id === 1 ? s.dy : id === 3 ? +held : +s.toggles[i], 260, 18);
       if (id === 1) {
         const dx = tick(sway, s.dx, 185, 12);
-        g.position.set(dx * 7, t * 6 - b * 3, 0);
-        g.rotation.z = -dx * 0.32;
-        g.scale.set(1 - t * 0.15 + b * 0.12, 1 + t * 0.22 - b * 0.18, 1);
+        deform?.(s, dx * 15, t * 14);
+        g.position.y = -b * 3;
+        g.scale.set(1 + b * 0.12, 1 - b * 0.18, 1);
       } else if (id === 2) {
         const pull = tick(sway, held ? Math.max(0, s.dy) : 0);
         g.position.y = y + 10 * t + 3 * b + 8 * pull;
@@ -147,9 +181,11 @@ export function buildModel(id: number, fade: T.Texture) {
         g.position.y = -3 * t - 6 * b;
         g.rotation.x = -0.19 * t - 0.2 * b;
       } else if (id === 4) {
-        g.rotation.y = -1.18 * t;
-        g.rotation.z = (i % 2 ? 0.14 : -0.14) * t;
-        g.position.set(x + 4 * t, y + 2 * b, 10 * t);
+        const side = i % 2 ? 1 : -1;
+        g.rotation.y = side * (0.38 * t + b * 0.45);
+        g.rotation.z = side * 0.16 * t;
+        g.scale.setScalar(1 - 0.24 * t);
+        g.position.set(x * (1 + t * 0.12) - side * 2 * t, y * (1 + t * 0.12) + 3 * b, 13 * t);
       } else {
         g.rotation.z = t * 0.6 + b * 0.17;
         for (const p of petals) p.scale.set(0.65 + t * 0.35, 0.49 + t * 0.51, 1);

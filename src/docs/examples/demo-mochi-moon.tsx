@@ -1,4 +1,7 @@
 import * as React from "react";
+import { Moon, Sun, Scan, Eye, Plus, Minus, Volume2, VolumeX, RotateCcw, Lock, CircleQuestionMark, ChevronUp } from "@goozz-ui/icons";
+import { Card } from "@/components/ui/card";
+import { GoozzSoundProvider } from "@/components/ui/sound";
 import { Button } from "@/components/ui/button";
 import { flavours, nextSweet, popSweet } from "../mochi/rules";
 import { fresh, toys, trigger, zones } from "../mochi/collection";
@@ -183,7 +186,10 @@ export default function MochiMoon() {
     reset((level + 1) % 6);
   }
   return (
+    <GoozzSoundProvider muted={mute} defaultVolume={0.45}>
     <div
+      data-palette={night ? "lantern" : "village"}
+      data-material="plastic"
       className="mm"
       ref={root}
       tabIndex={0}
@@ -194,6 +200,7 @@ export default function MochiMoon() {
       aria-label="Mochi Moon musical toy"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
+          drop();
           setFlavourMenu(false);
           setHelp(false);
           setFocus(false);
@@ -240,37 +247,37 @@ export default function MochiMoon() {
       <header>
         <strong>{model ? toys[model][0] : "Mochi Moon"}</strong>
         <div>
-          <button
+          <Button variant="ghost" size="icon-sm"
             aria-label="Night mode"
             aria-pressed={night}
             onClick={() => setNight(!night)}
           >
-            {night ? "☀" : "☾"}
-          </button>
-          <button
+            {night ? <Sun /> : <Moon />}
+          </Button>
+          <Button variant="ghost" size="icon-sm"
             aria-label="Mute"
             aria-pressed={mute}
             onClick={() => setMute(!mute)}
           >
-            {mute ? "♩̸" : "♫"}
-          </button>
-          <button
+            {mute ? <VolumeX /> : <Volume2 />}
+          </Button>
+          <Button variant="ghost" size="icon-sm"
             aria-label="Zoom"
             aria-pressed={zoom}
             onClick={() => setZoom(!zoom)}
           >
-            {zoom ? "−" : "+"}
-          </button>
-          <button
+            {zoom ? <Minus /> : <Plus />}
+          </Button>
+          <Button variant="ghost" size="icon-sm"
             aria-label="Focus mode"
             aria-pressed={focus}
             onClick={() => setFocus(!focus)}
           >
-            {focus ? "↙" : "⛶"}
-          </button>
-          <button aria-label="How to play" onClick={() => setHelp(!help)}>
-            ?
-          </button>
+            {focus ? <Eye /> : <Scan />}
+          </Button>
+          <Button variant="ghost" size="icon-sm" aria-label="How to play" onClick={() => setHelp(!help)}>
+            <CircleQuestionMark />
+          </Button>
         </div>
       </header>
       <div className="mm-field">
@@ -280,6 +287,11 @@ export default function MochiMoon() {
             if (pointer.current || e.button !== 0) return;
             root.current?.focus({ preventScroll: true });
             e.preventDefault();
+            if (model === 1) {
+              const r = e.currentTarget.getBoundingClientRect();
+              toy.current.game.grabX = (e.clientX - r.left) / r.width * 100 - 50;
+              toy.current.game.grabY = 50 - (e.clientY - r.top) / r.height * 100;
+            }
             const drag = !!(e.target as Element).closest(".mm-bun");
             pointer.current = {
               id: e.pointerId,
@@ -351,6 +363,8 @@ export default function MochiMoon() {
               style={{ left: 50 + x + "%", top: 50 - y + "%", width: w + "%", height: h + "%" }}
               onClick={e => { if (!e.detail) { activate(i); drop(); } }}
             >
+              {model === 5 && !!hits[i] && <i className="mm-wave" aria-hidden="true" key={"wave" + hits[i]} />}
+              {model === 4 && !!(hits[i] % 2) && <i className="mm-crumbs" aria-hidden="true" key={"snap" + hits[i]} />}
               <span aria-hidden="true" key={hits[i] ?? 0} style={{
                 width: 100 * [0,90,29,56,28,29][model] / w + "%",
                 height: 100 * [0,90,29,56,28,29][model] / h + "%",
@@ -412,23 +426,23 @@ export default function MochiMoon() {
       <footer>
         <div aria-live="polite">
           {model ? <><strong>{hits.reduce((a,b) => a+b, 0)} {hits.reduce((a,b) => a+b, 0) === 1 ? "play" : "plays"}</strong><small>{toys[model][2]}</small></> :
-          <button className="mm-flavour" aria-expanded={flavourMenu} onClick={() => setFlavourMenu(!flavourMenu)}>
+          <Button variant="ghost" className="mm-flavour" aria-expanded={flavourMenu} onClick={() => setFlavourMenu(!flavourMenu)}>
           <strong>
-            {name} · {pops.length}/8 ▴
+            {name} · {pops.length}/8 <ChevronUp size={15} />
           </strong>
           <small>{complete ? "Sweet melody!" : hint}</small>
-          </button>}
+          </Button>}
         </div>
-        <div className="mm-tray" role="group" aria-label="Choose a toy">
-          {toys.map(([title, icon], id) => (
-            <button key={title} aria-label={title} title={title} aria-pressed={model === id} onClick={() => choose(id)}>
-              {id ? <img src={art("icon",id)} alt="" draggable={false} /> : <span aria-hidden="true">{icon}</span>}
-            </button>
+        <Card className="mm-tray" role="group" aria-label="Choose a toy">
+          {toys.map(([title], id) => (
+            <Button variant="ghost" size="icon-sm" key={title} aria-label={title} title={title} aria-pressed={model === id} onClick={() => choose(id)}>
+              {id ? <img src={art("icon",id)} alt="" draggable={false} /> : <span aria-hidden="true" className="mm-rabbit-icon"><i/><i/><b>ω</b></span>}
+            </Button>
           ))}
-        </div>
+        </Card>
         <nav aria-label="Flavours" hidden={!flavourMenu}>
           {flavours.map(([label, , c], i) => (
-            <button
+            <Button variant="ghost" size="icon-sm"
               key={label}
               title={label}
               aria-label={label}
@@ -437,13 +451,13 @@ export default function MochiMoon() {
               style={{ "--fruit": c } as React.CSSProperties}
               onClick={() => reset(i)}
             >
-              {i > open ? "◆" : ""}
-            </button>
+              {i > open ? <Lock size={15} /> : null}
+            </Button>
           ))}
         </nav>
-        <button aria-label="Refill" onClick={() => reset()}>
-          ↻
-        </button>
+        <Button size="icon-sm" variant="secondary" aria-label="Refill" onClick={() => reset()}>
+          <RotateCcw />
+        </Button>
       </footer>
       {help && (
         <aside>
@@ -460,5 +474,6 @@ export default function MochiMoon() {
         </aside>
       )}
     </div>
+    </GoozzSoundProvider>
   );
 }
