@@ -1,3 +1,4 @@
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -226,87 +227,89 @@ function GameMenu<T = unknown>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPortal>
-        <DialogOverlay className="gz-gamemenu__overlay" />
-        <DialogPrimitive.Content
-          data-slot="game-menu"
-          data-view={asking ? "confirm" : view}
-          tabIndex={-1}
-          className={cn("gz-dialog gz-gamemenu", className)}
-          onOpenAutoFocus={(e) => { e.preventDefault(); focusIn(listRef.current, "button:not([aria-disabled=true])"); }}
-          onEscapeKeyDown={(e) => {
-            if (asking) { e.preventDefault(); setAsking(null); }
-            else if (view === "settings") { e.preventDefault(); setView("main"); }
-          }}
-        >
-          {asking ? (
-            <div className="gz-gamemenu__confirm">
-              <DialogTitle className="gz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
-              <DialogDescription className="gz-sr-only">{asking.label}</DialogDescription>
-              <div className="gz-gamemenu__buttons">
-                <Button ref={cancelRef} variant="secondary" size="lg" onClick={() => setAsking(null)}>{L.cancel}</Button>
-                <Button variant={asking.destructive ? "destructive" : "default"} size="lg" onClick={() => { const id = asking.id; setAsking(null); onAction?.(id); }}>{asking.label}</Button>
+      <PortalTheme>{(theme) => (
+        <DialogPortal>
+          <DialogOverlay className="gz-gamemenu__overlay" />
+          <DialogPrimitive.Content {...theme}
+            data-slot="game-menu"
+            data-view={asking ? "confirm" : view}
+            tabIndex={-1}
+            className={cn("gz-dialog gz-gamemenu", className)}
+            onOpenAutoFocus={(e) => { e.preventDefault(); focusIn(listRef.current, "button:not([aria-disabled=true])"); }}
+            onEscapeKeyDown={(e) => {
+              if (asking) { e.preventDefault(); setAsking(null); }
+              else if (view === "settings") { e.preventDefault(); setView("main"); }
+            }}
+          >
+            {asking ? (
+              <div className="gz-gamemenu__confirm">
+                <DialogTitle className="gz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
+                <DialogDescription className="gz-sr-only">{asking.label}</DialogDescription>
+                <div className="gz-gamemenu__buttons">
+                  <Button ref={cancelRef} variant="secondary" size="lg" onClick={() => setAsking(null)}>{L.cancel}</Button>
+                  <Button variant={asking.destructive ? "destructive" : "default"} size="lg" onClick={() => { const id = asking.id; setAsking(null); onAction?.(id); }}>{asking.label}</Button>
+                </div>
               </div>
-            </div>
-          ) : view === "settings" ? (
-            <div className="gz-gamemenu__settings">
-              <div className="gz-gamemenu__bar">
-                <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
-                  <ChevronLeft size={20} strokeWidth={3.2} />
-                </Button>
-                <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
+            ) : view === "settings" ? (
+              <div className="gz-gamemenu__settings">
+                <div className="gz-gamemenu__bar">
+                  <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
+                    <ChevronLeft size={20} strokeWidth={3.2} />
+                  </Button>
+                  <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
+                </div>
+                <DialogDescription className="gz-sr-only">{title}</DialogDescription>
+                {tabs && sections.length > 1 ? (
+                  <Tabs value={activeTab} onValueChange={setTab} className="gz-gamemenu__tabs">
+                    <TabsList aria-label={L.settings}>
+                      {sections.map(([name]) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
+                    </TabsList>
+                    {sections.map(([name, list]) => (
+                      <TabsContent key={name} value={name} className="gz-gamemenu__panel">{list.map(row)}</TabsContent>
+                    ))}
+                  </Tabs>
+                ) : (
+                  <div className="gz-gamemenu__sections">
+                    {sections.map(([name, list]) => (
+                      <section key={name} className="gz-gamemenu__section" aria-label={name}>
+                        {sections.length > 1 && <h3 className="gz-gamemenu__heading">{name}</h3>}
+                        <div className="gz-gamemenu__panel">{list.map(row)}</div>
+                      </section>
+                    ))}
+                  </div>
+                )}
               </div>
-              <DialogDescription className="gz-sr-only">{title}</DialogDescription>
-              {tabs && sections.length > 1 ? (
-                <Tabs value={activeTab} onValueChange={setTab} className="gz-gamemenu__tabs">
-                  <TabsList aria-label={L.settings}>
-                    {sections.map(([name]) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
-                  </TabsList>
-                  {sections.map(([name, list]) => (
-                    <TabsContent key={name} value={name} className="gz-gamemenu__panel">{list.map(row)}</TabsContent>
-                  ))}
-                </Tabs>
-              ) : (
-                <div className="gz-gamemenu__sections">
-                  {sections.map(([name, list]) => (
-                    <section key={name} className="gz-gamemenu__section" aria-label={name}>
-                      {sections.length > 1 && <h3 className="gz-gamemenu__heading">{name}</h3>}
-                      <div className="gz-gamemenu__panel">{list.map(row)}</div>
-                    </section>
+            ) : (
+              <>
+                <div className="gz-gamemenu__head">
+                  <DialogTitle className="gz-gamemenu__title">{title}</DialogTitle>
+                  {description != null ? <DialogDescription className="gz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="gz-sr-only">{L.menu}</DialogDescription>}
+                </div>
+                <div ref={listRef} className="gz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
+                  {all.map((it) => (
+                    <Button
+                      key={it.id}
+                      type="button"
+                      size="lg"
+                      variant={it.destructive ? "destructive" : it.id === primaryId ? "default" : "secondary"}
+                      aria-disabled={it.disabled || undefined}
+                      data-id={it.id}
+                      className="gz-gamemenu__item"
+                      onClick={() => pick(it)}
+                    >
+                      {it.icon != null && <span className="gz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
+                      <span className="gz-gamemenu__text">
+                        {it.label}
+                        {it.hint && <small>{it.hint}</small>}
+                      </span>
+                    </Button>
                   ))}
                 </div>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="gz-gamemenu__head">
-                <DialogTitle className="gz-gamemenu__title">{title}</DialogTitle>
-                {description != null ? <DialogDescription className="gz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="gz-sr-only">{L.menu}</DialogDescription>}
-              </div>
-              <div ref={listRef} className="gz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
-                {all.map((it) => (
-                  <Button
-                    key={it.id}
-                    type="button"
-                    size="lg"
-                    variant={it.destructive ? "destructive" : it.id === primaryId ? "default" : "secondary"}
-                    aria-disabled={it.disabled || undefined}
-                    data-id={it.id}
-                    className="gz-gamemenu__item"
-                    onClick={() => pick(it)}
-                  >
-                    {it.icon != null && <span className="gz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
-                    <span className="gz-gamemenu__text">
-                      {it.label}
-                      {it.hint && <small>{it.hint}</small>}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-            </>
-          )}
-        </DialogPrimitive.Content>
-      </DialogPortal>
+              </>
+            )}
+          </DialogPrimitive.Content>
+        </DialogPortal>
+      )}</PortalTheme>
     </Dialog>
   );
 }

@@ -195,7 +195,7 @@ test("a card of the grid is .gz-gallery__card whole: the rarity wash, the light,
   assert.equal(GALLERY_CARD.transition, plastic.declaration(".gz-gallery__card", "transition"));
   plastic.declares(".gz-gallery__card:hover:not([aria-disabled])", "translate: 0 -3px");
   plastic.declares(".gz-gallery__card:active:not([aria-disabled])", "translate: 0 2px", "box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.4), 0 2px 0 var(--gz-outline)");
-  plastic.declares(".gz-gallery__card:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 3px");
+  plastic.declares(".gz-gallery__card:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: 3px");
   assert.deepEqual([GALLERY.hoverLift, GALLERY.pressSink], [3, 2]);
   assert.equal(GALLERY_CARD.pressBoxShadow, plastic.declaration(".gz-gallery__card:active:not([aria-disabled])", "box-shadow"));
   // Locked: the sunken face on the rule's own well, the dashed style a DOM border the canvas does not carry.

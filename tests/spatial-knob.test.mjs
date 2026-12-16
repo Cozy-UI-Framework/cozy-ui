@@ -176,7 +176,7 @@ test("the cap, the pointer and the states are drawn with the rule's own numbers,
   plastic.declares(".gz-knob--info", "--tone: var(--gz-info)");
   plastic.declares(".gz-knob__dial", "width: var(--knob-size)", "height: var(--knob-size)", "border-radius: var(--gz-radius-full)", "cursor: grab");
   plastic.declares('.gz-knob[data-dragging="true"] .gz-knob__dial', "cursor: grabbing");
-  plastic.declares(".gz-knob__dial:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 4px");
+  plastic.declares(".gz-knob__dial:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: 4px");
   plastic.declares('.gz-knob[data-selected="true"] .gz-knob__dial', "box-shadow: 0 0 0 4px var(--gz-ring)");
   plastic.declares('.gz-knob[data-disabled="true"]', "opacity: 0.55");
   plastic.declares('.gz-knob[data-pending="true"] .gz-knob__dial', "cursor: progress");

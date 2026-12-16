@@ -235,7 +235,7 @@ function realExpected() {
   const content = read("src/docs/content.ts");
   const group = (name) => { const src = content.slice(content.indexOf(`export const ${name}`)); return [...src.slice(0, src.indexOf("];")).matchAll(/\["[^"]+", \[([^\]]*)\]\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)]).length; };
   const gameKit = group("GAME_SECTIONS");
-  const labels = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
+  const labels = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" };
   return {
     site: "https://www.goozz.io", versions,
     counts: { components: total, core: group("COMPONENT_SECTIONS"), gameKit, spatial, icons: ICONS, palettes: AGENT_PALETTES.length, materials: AGENT_MATERIALS.length },

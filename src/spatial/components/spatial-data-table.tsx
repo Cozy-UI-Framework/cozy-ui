@@ -507,8 +507,8 @@ function RowFace({
   );
 }
 
-/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
-const RING_WORDS = "var(--gz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px in. */
+const RING_WORDS = "var(--gz-text)";
 
 /**
  * One row of loading bars (data-table.tsx draws them aria-hidden at the real cell sizes): a bar per column, at

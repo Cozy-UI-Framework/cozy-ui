@@ -774,6 +774,18 @@
       ]
     },
     {
+      "name": "portal-theme",
+      "type": "registry:ui",
+      "title": "Portal theme",
+      "description": "Carry the Business material and palette into Radix overlays.",
+      "files": [
+        {
+          "path": "src/components/ui/portal-theme.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -783,7 +795,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "goozz-ui/goozz-ui/goozz-theme"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -805,7 +818,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/glyphs",
-        "goozz-ui/goozz-ui/button"
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -897,7 +911,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/glyphs"
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -938,7 +953,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/glyphs"
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -959,7 +975,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/glyphs"
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -978,7 +995,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "goozz-ui/goozz-ui/goozz-theme"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -1540,7 +1558,8 @@
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/dialog",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/glyphs"
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {
@@ -1569,7 +1588,8 @@
         "goozz-ui/goozz-ui/switch",
         "goozz-ui/goozz-ui/select",
         "goozz-ui/goozz-ui/tabs",
-        "goozz-ui/goozz-ui/toggle-group"
+        "goozz-ui/goozz-ui/toggle-group",
+        "goozz-ui/goozz-ui/portal-theme"
       ],
       "files": [
         {

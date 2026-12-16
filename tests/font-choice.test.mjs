@@ -28,7 +28,7 @@ test("the Paper material sets the Paper face; plastic or glass inside it set Goo
   const paper = block('[data-material="paper"]');
   assert.match(paper, /--gz-font-family: var\(--gz-font-family-paper\);/);
   assert.match(paper, /--gz-font-family-display: var\(--gz-font-family-paper\);/);
-  const back = block(':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"]))');
+  const back = block(':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"]))');
   assert.ok(back.includes(`--gz-font-family: ${tokens.base.font.family.value};`));
   assert.ok(back.includes(`--gz-font-family-display: ${tokens.base.font["family-display"].value};`));
 });

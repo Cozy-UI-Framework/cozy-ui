@@ -232,8 +232,8 @@ export const SPATIAL_CARET_PX = "thin";
 const INPUT_WELL_DEPTH = 14;
 /** Dash and gap of a disabled block's dashed border, as multiples of the border width. */
 const DASH = { dash: 1.8, gap: 1.2 };
-/** .gz-button:focus-visible: a 3px outline 3px out, so the ring runs from one to two --gz-border-thick beyond the face. */
-const FOCUS_RING = { from: 1, to: 2 };
+/** .gz-button:focus-visible: a 1px outline 3px out, in units of --gz-border-thick. */
+const FOCUS_RING = { from: 1, to: 4 / 3 };
 /** .gz-status[data-selected]: 0 0 0 3px, a band one --gz-border-thick wide flush with the face. */
 const SELECTED_RING = { from: 0, to: 1 };
 /** .gz-switch[data-error="true"]: 0 0 0 3px of --gz-danger at 26%; .gz-input[aria-invalid] and .gz-slider[data-error] keep 25%. */
@@ -305,19 +305,6 @@ type Anatomy = {
   /** Where the glint bar of a button stands on its face (.gz-button::before, or .gz-button--sm::before). */
   glint: SpatialGlint;
 };
-
-/**
- * The rim of a field that has the focus (.gz-input:focus, in either material): --gz-primary, a hairline of it
- * along the inside of the border (inset 0 0 0 1px), and before it the well shadows, where they are not painted
- * yet (`shadows`). An invalid field has the well shadows without the hairline: its rule comes after the focus
- * rule and replaces what the focus gives. `border` is the field's border in design px.
- */
-function paintFieldFocus(ctx: CanvasRenderingContext2D, face: Face, tokens: SpatialTokens, colours: { primary: string }, border: number, shadows: boolean, line: boolean) {
-  const padding = paddingBox(face, border);
-  if (shadows) insideBorder(face, padding, () => paintInsetShadows(ctx, parseInsetShadows(tokens.shadow.well), padding, face.k, Math.max(0, face.radius - padding.x)));
-  if (!line) return;
-  paintInsetFrame(ctx, padding, Math.max(0, face.radius - padding.x), { x: 0, y: 0, spread: 1, color: colours.primary, alpha: 1 }, face.k);
-}
 
 /**
  * Tactile plastic, in the order a browser paints a box: the face colour; the shade its rule paints over it and
@@ -435,9 +422,6 @@ function paintPlasticFace(
   if (look.glint && room) paintGlint(ctx, k, padding, tokens.shadow.specular, anatomy.glint);
   ctx.restore();
 
-  // .gz-input:focus: a hairline of --gz-primary along the inside of its border (the well shadows are there already).
-  if (field && anatomy.focus) paintFieldFocus(ctx, face, tokens, colors, anatomy.border, false, !anatomy.invalid);
-
   // A block whose wall is the outline colour (.gz-toggle, .gz-switch__thumb, .gz-radio__dot) shows its rounded
   // edge in that colour too: from the front the edge is the outer part of the border, so the face paints what is left.
   const border = Math.max(0, anatomy.border - anatomy.edge);
@@ -445,8 +429,8 @@ function paintPlasticFace(
   if (border <= 0) return;
   traceFace(face.ctx, face.shape, half, half, width - border * k, height - border * k, Math.max(0, face.radius - half));
   ctx.lineWidth = border * k;
-  // An invalid control wears --gz-danger as its border (.gz-input[aria-invalid], .gz-switch[data-error]), and a field with the focus --gz-primary (.gz-input:focus).
-  ctx.strokeStyle = anatomy.invalid ? colors.danger : field && anatomy.focus ? colors.primary : ink(look.border ?? colors.outline);
+  // An invalid control wears --gz-danger as its border (.gz-input[aria-invalid], .gz-switch[data-error]), and a field with the focus --gz-text (.gz-input:focus).
+  ctx.strokeStyle = anatomy.invalid ? colors.danger : field && anatomy.focus ? colors.text : ink(look.border ?? colors.outline);
   ctx.setLineDash(look.dashed ? [DASH.dash * border * k, DASH.gap * border * k] : []);
   ctx.stroke();
   ctx.setLineDash([]);
@@ -523,15 +507,14 @@ function paintGlassFace(
     }
     // glass.css: inset 0 2px 6px rgb(0 0 0 / 0.08) in place of the well's three shadows, in every state but disabled.
     if (!anatomy.disabled) paintGlassInset(ctx, face, anatomy.border, GLASS_INSET.field);
-    // With the focus, or invalid, its border is coloured and a hairline of the primary runs inside it; the
+    // With the focus, or invalid, its border takes the text or danger colour; the
     // border it keeps otherwise is clear.
     if (focus || anatomy.invalid) {
-      paintFieldFocus(ctx, face, tokens, colours, anatomy.border, false, focus && !anatomy.invalid);
       const border = anatomy.border * k;
       const half = border / 2;
       traceFace(ctx, face.shape, half, half, width - border, height - border, Math.max(0, face.radius - half));
       ctx.lineWidth = border;
-      ctx.strokeStyle = anatomy.invalid ? colours.danger : colours.primary;
+      ctx.strokeStyle = anatomy.invalid ? colours.danger : colours.text;
       ctx.stroke();
       return;
     }
@@ -644,7 +627,7 @@ export type SpatialSurfaceProps = {
   pulse?: boolean;
   /** Carries the block through a one-shot animation of the kit (useSpatialPose): gz-jelly on a checkbox, gz-shake on a switch. */
   pose?: React.RefObject<SpatialPose>;
-  /** Keyboard focus ring, the 2D :focus-visible outline in --gz-ring. A field (finish "field") draws no ring: it is painted with its own face for the focus instead. */
+  /** Keyboard focus ring, the 2D :focus-visible outline in --gz-text. A field (finish "field") draws no ring: it is painted with its own face for the focus instead. */
   focus?: boolean;
   /** Selection ring, the 2D [data-selected] box-shadow in --gz-ring. */
   selected?: boolean;
@@ -929,10 +912,10 @@ function SpatialSurface({
         {/* a window does not count them as how far its content reaches (userData.spatialShadow), as a box-shadow never */}
         {/* makes a page scroll. The cap, and the glass slab, are the block itself, drawn a rounded edge past its box: */}
         {/* a window counts them to the box (userData.spatialBevel). */}
-        {/* The focus or selection ring in --gz-ring, a flat band on the ground the block stands on. */}
+        {/* The focus or selection ring, a flat band on the ground the block stands on. */}
         {geometry.ring && (
           <mesh geometry={geometry.ring} position={[0, 0, SPATIAL_PLANE_GAP]} renderOrder={order} userData={{ spatialShadow: true }}>
-            {invalid ? <SpatialUnlitMaterial color={colors.danger} opacity={invalidAlpha} /> : <SpatialUnlitMaterial color={colors.ring} depthWrite={false} />}
+            {invalid ? <SpatialUnlitMaterial color={colors.danger} opacity={invalidAlpha} /> : <SpatialUnlitMaterial color={focus && finish !== "field" ? colors.text : colors.ring} depthWrite={false} />}
           </mesh>
         )}
         <group ref={movingRef}>

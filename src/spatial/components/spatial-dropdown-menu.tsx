@@ -13,16 +13,14 @@
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
 import * as React from "react";
 import * as THREE from "three";
-import { useFrame } from "@react-three/fiber";
-import { cssGradient } from "../css";
-import { paintBackground, paintGradient } from "../gradient";
+import { paintBackground } from "../gradient";
 import { useSpatialField } from "../field";
 import { SpatialTextEntry } from "../text-entry";
 import { SpatialGlyph } from "../glyph";
 import { SPATIAL_HOLDS_TRIGGER, SpatialLayer, useSpatialLayerSpace } from "../layer";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialList } from "../list";
-import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_PAINT, MENU_SEARCH, menuMatches, reduceMenuOpen, type MenuState } from "../menu-state";
+import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_SEARCH, menuMatches, reduceMenuOpen, type MenuState } from "../menu-state";
 import { MENU_RADIO_DOT, paintRadioDot } from "../menu-paint";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialValue } from "../state";
@@ -33,7 +31,7 @@ import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 import { SpatialTriggerContext, SpatialTriggerOpensContext, useOptionalSpatialContext, useSpatialControl, useSpatialTrigger } from "../input";
 import { SUB_BOARD_SUFFIX, mirrorLayerDom, setPlace } from "../mirror-state";
 import { SpatialSetMember } from "../list-set";
-import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
+import { useKitAnimation, useSpatialPose } from "../use-motion";
 import { useOpenState } from "../use-open";
 
 export type SpatialMenuVariant =
@@ -89,79 +87,56 @@ const indicatorCentre = (box: SpatialMenuRowBox, px: (value: number) => number):
 
 /**
  * One row of the board, as .gz-menu__item draws it: at rest only its label, its shortcut at the right and its
- * indicator; highlighted — the pointer over it, the keyboard on it, or its own sub-menu open — a block of
- * --gz-secondary under the kit's satin dome (MENU_PAINT.dome), lifted 2px on a 3px drop of --gz-outline. Under
- * Liquid Glass the highlight is the clear hover veil on a capsule with the glass rim, as glass.css writes it.
+ * indicator. Pointer and keyboard highlights share a flat fill.
  */
 function MenuRow({ id, label, group, box, material, disabled = false, danger = false, shortcut, onPress, role = "menuitem", checked, indicator, chevron = false, open = false }: MenuRowProps) {
-  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   // A row that opens a sub-menu is Radix's sub-trigger: a menuitem that says what it opens and whether it is open.
   // A sub-menu row names the board it opens (its id is the board's), as Radix's sub-trigger names its content while open.
   const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });
   const highlighted = !disabled && (open || state.focused || state.phase === "hovered" || state.phase === "pressed");
 
-  // .gz-menu__item: transition translate var(--gz-motion-fast) var(--gz-motion-ease-bounce) — the highlight lifts the row 2px.
-  const rise = useSpatialTween(highlighted ? px(MENU.rowRise) : 0, tokens.motion.fast, tokens.motion.easeBounce);
-  const lifted = React.useRef<THREE.Group>(null);
-  useFrame(() => {
-    if (lifted.current) lifted.current.position.y = rise.current;
-  });
-
   if (!frame || !box) return null;
 
   const glass = colors.isGlass;
   const padRight = tokens.space["3"];
-  // .gz-menu__item[data-highlighted]: background var(--gz-shadow-plastic), var(--gz-secondary) — the dome over
-  // the face, inside the row's thin border, as a 2D background sits inside its border.
-  const dome = cssGradient(MENU_PAINT.dome, read);
-  const paintDome = React.useCallback(
-    (ctx: CanvasRenderingContext2D, k: number) => {
-      paintGradient(ctx, MENU_PAINT.dome, read, { x: tokens.border.thin * k, y: tokens.border.thin * k, w: (box.width - 2 * tokens.border.thin) * k, h: (box.height - 2 * tokens.border.thin) * k }, k);
-    },
-    [read, tokens.border.thin, box.width, box.height],
-  );
-
   return (
     <group position={frame.place(box)}>
-      <group ref={lifted}>
-        <SpatialSurface
-          size={[box.width * px(1), box.height * px(1)]}
-          tone={highlighted ? (danger ? "danger" : "secondary") : "surface"}
-          // The row's highlight is the focus indicator (the rule gives the item outline: none), not a ring.
-          state="rest"
-          material={material}
-          relief={highlighted && !glass ? "raised" : "flat"}
-          depth={highlighted && !glass ? MENU.rowDrop : 0}
-          band={0}
-          wall={colors.outline}
-          border={highlighted && !glass ? tokens.border.thin : 0}
-          radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
-          finish={highlighted && !glass ? "plain" : "none"}
-          veil={highlighted && glass ? "hover" : undefined}
-          animate={false}
-          opacity={disabled ? MENU.disabledOpacity : undefined}
-          paint={highlighted && !glass && dome ? paintDome : undefined}
-          handlers={pointerHandlers}
-          hitPadding={0}
-        >
-          {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
-          <SpatialText variant="small" tone={danger ? "danger" : "auto"} box={{ x: MENU.labelLeft, y: box.height / 2 }} maxWidth={box.width - MENU.labelLeft - padRight}>
-            {label}
+      <SpatialSurface
+        size={[box.width * px(1), box.height * px(1)]}
+        tone={highlighted ? "sunken" : "surface"}
+        // The row's highlight is the focus indicator (the rule gives the item outline: none), not a ring.
+        state="rest"
+        material={material}
+        relief="flat"
+        depth={0}
+        band={0}
+        border={0}
+        radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
+        finish={highlighted && !glass ? "plain" : "none"}
+        veil={highlighted && glass ? "hover" : undefined}
+        animate={false}
+        opacity={disabled ? MENU.disabledOpacity : undefined}
+        handlers={pointerHandlers}
+        hitPadding={0}
+      >
+        {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
+        <SpatialText variant="small" tone={danger ? "danger" : "auto"} box={{ x: MENU.labelLeft, y: box.height / 2 }} maxWidth={box.width - MENU.labelLeft - padRight}>
+          {label}
+        </SpatialText>
+        {shortcut && (
+          // .gz-menu__shortcut: --gz-font-size-xs in --gz-text-muted at the right; highlighted, the row's own ink (color: inherit).
+          <SpatialText variant="tiny" tone={highlighted ? "auto" : "muted"} align="right" box={{ x: box.width - padRight, y: box.height / 2 }}>
+            {shortcut}
           </SpatialText>
-          {shortcut && (
-            // .gz-menu__shortcut: --gz-font-size-xs in --gz-text-muted at the right; highlighted, the row's own ink (color: inherit).
-            <SpatialText variant="tiny" tone={highlighted ? "auto" : "muted"} align="right" box={{ x: box.width - padRight, y: box.height / 2 }}>
-              {shortcut}
-            </SpatialText>
-          )}
-          {chevron && (
-            // A sub-menu row: the kit's chevron where a shortcut would stand (the 2D kit has no sub-menu rule).
-            <SpatialGlyph glyph="chevron" size={MENU.chevronSize} tone={highlighted ? "auto" : "muted"} at={{ x: box.width - padRight - MENU.chevronSize / 2, y: box.height / 2 }} />
-          )}
-          {indicator}
-        </SpatialSurface>
-      </group>
+        )}
+        {chevron && (
+          // A sub-menu row: the kit's chevron where a shortcut would stand (the 2D kit has no sub-menu rule).
+          <SpatialGlyph glyph="chevron" size={MENU.chevronSize} tone={highlighted ? "auto" : "muted"} at={{ x: box.width - padRight - MENU.chevronSize / 2, y: box.height / 2 }} />
+        )}
+        {indicator}
+      </SpatialSurface>
     </group>
   );
 }
@@ -529,7 +504,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
       <group position={frame.place({ x: wrap.x, y: wrap.y + wrap.height - MENU_SEARCH.wrapBorder, width: wrap.width, height: MENU_SEARCH.wrapBorder })}>
         <SpatialPaint size={{ width: wrap.width, height: MENU_SEARCH.wrapBorder }} paint={paintFoot} renderOrder={order + 3} />
       </group>
-      {/* .gz-menu__search: a field of the kit on a thin border — the well, the primary rim with the focus (finish field), the search glyph, then the writing. */}
+      {/* .gz-menu__search: a field of the kit on a thin border — the well, the text-coloured rim with the focus (finish field), the search glyph, then the writing. */}
       <group position={frame.place(searchBox)}>
         <SpatialSurface
           size={[searchBox.width * px(1), MENU_SEARCH.fieldHeight * px(1)]}

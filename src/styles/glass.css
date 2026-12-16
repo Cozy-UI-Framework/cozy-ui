@@ -29,7 +29,7 @@
     --gz-glass-float: 0 8px 22px -8px rgb(0 0 0 / 0.28), 0 2px 5px rgb(0 0 0 / 0.08);
   }
 
-  @scope ([data-material="glass"]) to ([data-material="plastic"]) {
+  @scope ([data-material="glass"]) to ([data-material="plastic"], [data-material="business"]) {
     /* ---------- Controls: clear glass capsules ---------- */
     .gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"])) {
       --face-glass: var(--gz-glass-fill);
@@ -118,7 +118,7 @@
       backdrop-filter: var(--gz-glass-board-filter);
       box-shadow: var(--gz-glass-rim), 0 24px 48px -16px rgb(0 0 0 / 0.35), 0 4px 10px rgb(0 0 0 / 0.08);
     }
-    .gz-menu__item[data-highlighted] { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill-hover); color: var(--gz-text); box-shadow: var(--gz-glass-rim); }
+    .gz-menu__item[data-highlighted] { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill-hover); color: var(--gz-text); box-shadow: none; }
     .gz-menu__item--danger[data-highlighted] { color: var(--gz-danger); }
     .gz-overlay { background: color-mix(in srgb, var(--gz-overlay) 70%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .gz-tooltip { border-width: 0; border-radius: var(--gz-radius-full); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
@@ -160,7 +160,7 @@
       box-shadow: var(--gz-glass-rim);
       opacity: 0.6;
     }
-    .gz-input:where(:focus-visible, [data-force="focus"]), .gz-menu__search:focus-within { border-color: var(--gz-primary); background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent); }
+    .gz-input:where(:focus-visible, [data-force="focus"]), .gz-menu__search:focus-within { border-color: var(--gz-text); background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent); }
     .gz-select {
       border-width: 0;
       border-radius: var(--gz-radius-full);
@@ -284,7 +284,7 @@
       box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
     }
     .gz-map__chip[aria-pressed="false"] { background: var(--gz-glass-fill); }
-    .gz-map__search input:focus-visible { box-shadow: var(--gz-glass-rim), 0 0 0 3px var(--gz-ring); }
+    .gz-map__search input:focus-visible { box-shadow: var(--gz-glass-rim), 0 0 0 1px var(--gz-text); }
     .gz-map__results, .gz-map__panel {
       border-color: transparent;
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);

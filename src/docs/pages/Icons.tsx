@@ -46,7 +46,7 @@ const PRESETS = {
   mono: { label: "One colour", style: undefined, colors: { primary: mix(BLUE, 0.35), secondary: mix(BLUE, 0.6), accent: mix(BLUE, 0.15), soft: mix(BLUE, 0.8) } },
 } as const;
 type Preset = keyof typeof PRESETS;
-const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" } as const;
+const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" } as const;
 type Material = keyof typeof MATERIALS;
 
 /** Text with `code` spans, as the sentence is written once for Markdown and JSDoc alike. */

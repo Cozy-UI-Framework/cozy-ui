@@ -314,7 +314,7 @@ test("a field is the .gz-input of the kit: its padding, its border, its height, 
     "background: linear-gradient(180deg, var(--gz-surface-sunken) 0, var(--gz-surface) 14px);",
   );
   declares(components, ".gz-input:hover:not(:disabled)", "background: linear-gradient(180deg, var(--gz-surface-sunken) 0, var(--gz-surface-top) 14px);");
-  declares(components, ".gz-input:focus", "outline: none;", "border-color: var(--gz-primary);", "background: var(--gz-surface-top);", "box-shadow: var(--gz-shadow-well), inset 0 0 0 1px var(--gz-primary);", "caret-color: var(--gz-primary);");
+  declares(components, ".gz-input:focus", "outline: none;", "border-color: var(--gz-text);", "background: var(--gz-surface-top);", "box-shadow: var(--gz-shadow-well);", "caret-color: var(--gz-text);");
   declares(components, ".gz-input::selection", "background: color-mix(in srgb, var(--gz-reward) 45%, transparent);");
   declares(components, ".gz-input::placeholder", "color: color-mix(in srgb, var(--gz-text-muted) 82%, var(--gz-surface));");
   declares(components, ".gz-input[aria-invalid=\"true\"]", "border-color: var(--gz-danger);", "0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);", "animation: gz-shake 360ms var(--gz-motion-ease-out) 1;");
@@ -331,9 +331,9 @@ test("a field is the .gz-input of the kit: its padding, its border, its height, 
   assert.equal(tokens.font.sizeMd * tokens.font.lineHeight, 23.2, "the line box of a field: size-md at the font's line height");
 });
 
-test("under Liquid Glass a field is a board of glass with a clear border, and on focus its rim takes the primary colour", () => {
+test("under Liquid Glass a field is a board of glass with a clear border, and on focus its rim takes the text colour", () => {
   declares(glass, ".gz-input:where(:not(:disabled)), .gz-menu__search, .gz-dt__facet", "border-color: transparent;", "background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent);");
-  declares(glass, ".gz-input:where(:focus-visible, [data-force=\"focus\"]), .gz-menu__search:focus-within", "border-color: var(--gz-primary);", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent);");
+  declares(glass, ".gz-input:where(:focus-visible, [data-force=\"focus\"]), .gz-menu__search:focus-within", "border-color: var(--gz-text);", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent);");
   assert.match(surface, /SPATIAL_FIELD_FOCUS_KEEP = 0\.88/);
   assert.match(field, /focusKeep:\s*SPATIAL_FIELD_FOCUS_KEEP/);
   // .gz-input:hover comes over the glass rule: the opaque well of the plastic field.
@@ -369,7 +369,7 @@ test("a field of plastic has the kit's light line under it, which the focus and 
   assert.match(field, /light: \{ y: 2, keep: 0\.7 \}/);
   assert.ok(field.includes("!glass && !field.focused && !invalid && ("), "at rest and hovered only: .gz-input:focus and .gz-input[aria-invalid] name another shadow");
   assert.ok(field.includes("<SpatialCast size={size} radius={tokens.radius.md} shadow={`0 ${FIELD.light.y}px 0 ${colorWithAlpha(colors.surfaceTop, FIELD.light.keep)}`} />"));
-  declares(components, ".gz-input:focus", "box-shadow: var(--gz-shadow-well), inset 0 0 0 1px var(--gz-primary);");
+  declares(components, ".gz-input:focus", "box-shadow: var(--gz-shadow-well);");
   declares(components, ".gz-input[aria-invalid=\"true\"]", "box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);");
   declares(glass, ".gz-input:where(:not(:disabled)), .gz-menu__search, .gz-dt__facet", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08);");
   // The plane stands between what the field is on and the field's face (a gap is 0.6mm; the face is one above

@@ -127,7 +127,7 @@ export const PERK_CARD_RULE = {
   lockedShadow: "box-shadow: none",
   hover: "box-shadow: 0 7px 0 var(--gz-outline)",
   press: "box-shadow: 0 2px 0 var(--gz-outline)",
-  focus: "outline: 3px solid var(--gz-ring)",
+  focus: "outline: 1px solid var(--gz-text)",
   check: "border: 2.5px solid var(--gz-outline)",
   checkBackground: "background: var(--gz-reward)",
   checkColour: "color: var(--gz-reward-text)",
