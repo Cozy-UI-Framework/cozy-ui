@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-GkOryZGn.js";var t=e(`shield-check`,[`M12 3.5l7 2.6v5.4c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6.1Z`,`M8.8 12.3l2.3 2.2 4.1-4.6`],[[`soft`,`#C8DDB0`,`M12 3.5l7 2.6v5.4c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6.1Z`]]);export{t};

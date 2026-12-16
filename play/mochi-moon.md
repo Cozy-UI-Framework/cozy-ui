@@ -6,14 +6,14 @@ Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch 
 - Play: https://www.goozz.io/play/mochi-moon/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx
 - Shelf: Games
-- Tags: game, toy, 2D
+- Tags: game, toy, 3D
 - License: MIT
 
 ## What is inside
 
-- Six musical flavours
+- Six toys, from Jelly Cat to Lily Pond
 - Swipe, tap or play by keyboard
-- A stretchy moon rabbit and saved unlocks
+- Six unlockable Moon Rabbit flavours
 
 ## Get it
 
