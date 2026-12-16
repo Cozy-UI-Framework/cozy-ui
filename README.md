@@ -246,7 +246,7 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 
 ## AI agents and MCP
 
-`@goozz-ui/mcp` is an [MCP](https://modelcontextprotocol.io) server that answers from the same docs as the site, offline and matched to the published version. Its tools are `list_components`, `get_component`, `get_guide`, `search_docs` and `get_install_command`; it also serves the overview, install steps, palettes, tokens, every guide and every component as resources. Add it with `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients: `{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`). Agents can also read [llms.txt](https://www.goozz.io/llms.txt), and every docs page has a Markdown twin.
+`@goozz-ui/mcp` is an [MCP](https://modelcontextprotocol.io) server that answers from the same docs as the site, offline and matched to the published version. See the [tool reference](packages/goozz-ui-mcp/README.md) for compact component lookups, scene recipes and validation. Check `tools/list` for availability in your installed version. It serves the overview, install steps, palettes, tokens, every guide and every component as resources. Add it with `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients: `{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`). Agents can also read [llms.txt](https://www.goozz.io/llms.txt), and every docs page has a Markdown twin.
 
 ## Work with us
 

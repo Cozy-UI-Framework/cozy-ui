@@ -30,6 +30,8 @@
   "main": "./server.js",
   "files": [
     "server.js",
+    "creative.js",
+    "runtime.js",
     "data.json",
     "server.json",
     "README.md",

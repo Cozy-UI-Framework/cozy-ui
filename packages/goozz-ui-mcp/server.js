@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Goozz UI MCP server (stdio). Everything it serves is bundled in data.json, built from the docs site,
+// Goozz UI MCP server (stdio). Everything it serves is bundled in data.json and runtime.js, built from the docs and Creative Kit,
 // so it works offline and always matches the published version.
 //
 // Resources (mcpfs: resources/…): goozz-ui://overview.md, goozz-ui://install.md, goozz-ui://palettes.md,
 //   goozz-ui://tokens.json, one goozz-ui://guides/<slug>.md per guide (materials, motion, game UI, …)
 //   and one goozz-ui://components/<slug>.md per component.
-// Tools (mcpfs: tools/…): list_components, get_component, get_guide, search_docs, get_install_command.
+// Tools (mcpfs: tools/…): list_components, get_component, get_guide, search_docs, get_install_command, get_recipe, validate_scene.
 import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { compact, cursor, describe, helper, matches, page, primary, registerCreative, result, setup, surface } from "./creative.js";
+import { searchRecipes } from "./runtime.js";
 import { z } from "zod";
 
 const data = JSON.parse(readFileSync(new URL("./data.json", import.meta.url), "utf8"));
@@ -58,10 +60,17 @@ for (const c of data.components) {
 
 server.registerTool("list_components", {
   title: "List components",
-  description: "Lists every Goozz UI component, grouped by section (game kit sections first), with a one-line description and its exports.",
-  inputSchema: {},
+  description: "Use detail compact to page through components. No arguments returns the full Markdown index.",
+  inputSchema: { surface, category: z.string().max(80).optional(), detail: compact, cursor,
+    limit: z.number().int().min(1).max(50).optional() },
   annotations: readOnly,
-}, async () => {
+}, async (args) => {
+  if (Object.keys(args).length) {
+    const list = data.components.filter(c => matches(c, args.surface) &&
+      c.section.toLowerCase().includes(args.category?.toLowerCase() ?? ""))
+      .map(c => ({ slug: c.slug, category: c.section, purpose: c.description.split(/(?<=\.) /)[0] }));
+    return result(page(list, args.cursor, args.limit));
+  }
   const groups = new Map();
   for (const c of data.components) {
     const g = c.section ?? "Components";
@@ -81,12 +90,33 @@ server.registerTool("get_guide", {
   return g ? text(g.markdown) : text(`No guide named "${name}". Available: ${(data.guides ?? []).map((x) => x.slug).join(", ")}`, true);
 });
 
+// Shared across calls within one immutable package snapshot. Never cache user scenes.
+const cards = new Map();
 server.registerTool("get_component", {
   title: "Get a component",
-  description: "Full docs for one component: description, install commands, usage, props, an example and the source.",
-  inputSchema: { name: z.string().describe("Component name, slug or exported symbol, e.g. \"button\", \"Data Table\", \"data-table\", \"MiniMap\"") },
+  description: "Use detail compact for npm setup or usage for a snippet. Omit all options for full Markdown and source.",
+  inputSchema: {
+    name: z.string().trim().min(1).max(256), target: z.enum(["npm", "shadcn"]).optional(),
+    detail: z.enum(["compact", "usage", "reference", "full"]).optional(),
+    fields: z.array(z.enum(["props", "usage", "exports", "source", "example"])).max(5).optional(),
+    prop: z.string().max(100).optional(), cursor,
+  },
   annotations: readOnly,
-}, async ({ name }) => {
+}, async (args) => {
+  const { name } = args;
+  const special = helper(name);
+  if (args.detail !== "full" && Object.keys(args).length > 1) {
+    const match = special ?? byExport.get(name.toLowerCase()) ?? findComponent(name);
+    if (!match) return result({ error: "Try search_docs", alternatives: search(name, 3).map(x => x.uri) }, true);
+    if (args.fields || args.cursor !== undefined || args.prop) return describe(data, match, args);
+    const key = [pkg.version, args.target ?? "npm", match.slug, primary(match, name), args.detail ?? "compact"].join("/");
+    if (!cards.has(key)) {
+      if (cards.size >= 256) cards.delete(cards.keys().next().value);
+      cards.set(key, describe(data, match, args));
+    }
+    return cards.get(key);
+  }
+  if (special) return text(findGuide(special.guide).markdown);
   const c = findComponent(name);
   return c ? text(c.markdown) : text(`No component named "${name}". Available: ${data.components.map((x) => x.slug).join(", ")}`, true);
 });
@@ -128,12 +158,13 @@ for (const c of chunks) for (const t of new Set([...c.tf.keys(), ...c.head.keys(
 const idf = (t) => Math.log(1 + (chunks.length - (df.get(t) ?? 0) + 0.5) / ((df.get(t) ?? 0) + 0.5));
 const bm25 = (tf, len, k1 = 1.2, b = 0.75) => (tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * len) / avgLen));
 
-function search(query, limit) {
+function search(query, limit, filter) {
   const terms = [...new Set(tokenize(query))];
   if (!terms.length) return [];
   const phrase = String(query).toLowerCase().trim();
   const byDoc = new Map();
   for (const c of chunks) {
+    if (filter && !filter(c.uri)) continue;
     let score = 0, matched = 0;
     for (const t of terms) {
       const tf = c.tf.get(t) ?? 0, h = c.head.get(t) ?? 0;
@@ -173,11 +204,32 @@ server.registerTool("search_docs", {
   title: "Search the docs",
   description: `Full-text search (BM25) over every component page (description, usage, props, notes, example, source), the guides (${(data.guides ?? []).map((g) => g.slug).join(", ")}) and the overview. Returns the best documents with the matching section and an excerpt; open one with get_component or the resource URI.`,
   inputSchema: {
+    surface, locale: z.enum(["en", "vi"]).optional(), detail: compact,
     query: z.string().describe("Words or a phrase, e.g. \"farming game plots\", \"pause menu settings\", \"onTileAction\" or \"dark palette\""),
     limit: z.number().int().min(1).max(20).optional().describe("Maximum results (default 5)"),
   },
   annotations: readOnly,
-}, async ({ query, limit = 5 }) => {
+}, async ({ query, limit = 5, detail, surface, locale }) => {
+  if (detail || surface || locale) {
+    const results = new Map();
+    const exact = helper(query) ?? byExport.get(query.trim().toLowerCase()) ?? findComponent(query);
+    if (exact && matches(exact, surface)) {
+      const id = exact.guide ? "guides/" + exact.guide : "components/" + exact.slug;
+      results.set(id, { id, excerpt: exact.description.slice(0, 140) });
+    }
+    for (const key of searchRecipes(query)) {
+      if (surface && key !== surface) continue;
+      const id = "recipes/" + key;
+      results.set(id, { id, tool: "get_recipe", surface: key });
+    }
+    const allowed = surface && new Set(data.components.filter(c => matches(c, surface)).map(c => "goozz-ui://components/" + c.slug + ".md"));
+    const hits = search(query, limit, allowed && (uri => allowed.has(uri)));
+    for (const h of hits) {
+      const id = h.uri.replace("goozz-ui://", "").replace(/\.md$/, "");
+      if (!results.has(id)) results.set(id, { id, heading: h.best.chunk.heading, excerpt: h.excerpt.slice(0, 140) });
+    }
+    return result({ items: [...results.values()].slice(0, limit), ...(!results.size && { hint: "Try a shorter query or list_components" }) });
+  }
   const results = search(query, limit);
   return text(results.length
     ? results.map((r) => `## ${r.title} › ${r.best.chunk.heading}\n${r.uri}\n${r.excerpt}`).join("\n\n")
@@ -188,11 +240,35 @@ server.registerTool("get_install_command", {
   title: "Install command",
   description: "The command to add one or more components, with the npm package or the shadcn CLI.",
   inputSchema: {
+    detail: compact,
     components: z.array(z.string()).min(1).describe("Component names, slugs or exported symbols"),
     method: z.enum(["npm", "shadcn"]).optional().describe("npm (prebuilt package) or shadcn (copy source). Default shadcn."),
   },
   annotations: readOnly,
-}, async ({ components, method = "shadcn" }) => {
+}, async ({ components, method = "shadcn", detail }) => {
+  if (method === "npm" && detail) {
+    const symbols = new Set();
+    let world = false;
+    for (const input of components) {
+      const name = input.trim().toLowerCase();
+      const c = helper(input) ?? byExport.get(name) ?? findComponent(input);
+      if (!c) return result({ error: "Unknown component. Try search_docs", alternatives: search(input, 3).map(x => x.uri) }, true);
+      world ||= !!c.subpath;
+      symbols.add(primary(c, name));
+    }
+    const config = setup(data, world);
+    const imports = [];
+    if (world && !symbols.has("SpatialStage")) {
+      symbols.add("SpatialProvider");
+      symbols.add("SpatialA11yMirror");
+      imports.push('import { Canvas } from "@react-three/fiber";');
+    }
+    for (const subpath of ["", "/spatial"]) {
+      const names = [...symbols].filter(k => ((helper(k) ?? byExport.get(k.toLowerCase()))?.subpath ?? "") === subpath);
+      if (names.length) imports.push('import { ' + names.join(", ") + ' } from "@goozz-ui/ui' + subpath + '";');
+    }
+    return result({ ...config, install: "npm install @goozz-ui/ui " + Object.keys(config.peers).join(" "), imports });
+  }
   const found = components.map(findComponent);
   const missing = components.filter((_, i) => !found[i]);
   if (missing.length) return text(`Unknown component(s): ${missing.join(", ")}`, true);
@@ -224,4 +300,5 @@ server.registerTool("get_install_command", {
   return text(`# components.json → "registries": { "${ns}": "${data.registryUrl}/{name}.json" }\nnpx shadcn@latest add ${ns}/goozz-theme ${unique.map((c) => `${ns}/${c.file}`).join(" ")}`);
 });
 
+registerCreative(server, data, readOnly);
 await server.connect(new StdioServerTransport());

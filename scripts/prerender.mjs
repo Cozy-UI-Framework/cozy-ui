@@ -443,10 +443,18 @@ for (const c of components) {
     ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr"
     : "npm install @goozz-ui/ui";
   exportsBySlug.set(c.slug, { values: publicExports, types: typeNames });
+  // Direct required fields from each named Props block, supplemented by the docs table.
+  const requiredByExport = {};
+  for (const match of src.matchAll(/^(?:export )?(?:type|interface) (\w+)Props[^\n{]*\{\n([\s\S]*?)^\}/gm)) {
+    if (!publicExports.includes(match[1])) continue;
+    const names = [...match[2].matchAll(/^  (\w+):/gm)].map(m => m[1]);
+    if (names.length) requiredByExport[match[1]] = names;
+  }
   mcpComponents.push({
     slug: c.slug, title: c.title, file: c.file, description: c.description, section: sectionBySlug.get(c.slug) ?? "Components",
     ...(isSpatial ? { subpath: "/spatial" } : {}),
     exports: publicExports, types: typeNames,
+    usage: c.usage, props: c.props ?? [], requiredByExport,
     markdown: parts.join("\n\n").replace(/^## /, "# ") + `\n\nnpm: \`import { ${exportsLine} } from "${pkgImport}"\` (after \`${npmInstallCmd}\`, \`import "@goozz-ui/ui/fonts.css"\` and \`import "@goozz-ui/ui/styles.css"\`, or \`"@goozz-ui/ui/goozz.css"\` on Tailwind CSS v4).` + (typeNames.length ? `\n\nTypes: \`import type { ${typeNames.join(", ")} } from "${pkgImport}"\`` : ""),
   });
 }
@@ -573,8 +581,11 @@ ${others.map((p) => `- [${p.title}${p.group === "Demos" ? " (demo)" : p.group ==
 `;
 writeFileSync(join(dist, "llms.txt"), llms);
 
+await import("./build-mcp.mjs");
+const ui = JSON.parse(readFileSync(join(root, "packages/goozz-ui/package.json"), "utf8"));
 const sectionOrder = [...GAME_SECTIONS.map(([s]) => `Game kit: ${s}`), ...SPATIAL_SECTIONS.map(([s]) => `Spatial (3D / VR / AR): ${s}`), ...COMPONENT_SECTIONS.map(([s]) => s), "Components"];
 writeFileSync(join(root, "packages/goozz-ui-mcp/data.json"), JSON.stringify({
+  uiVersion: ui.version, peers: ui.peerDependencies,
   version: today, namespace: REGISTRY_NAMESPACE, registryUrl: REGISTRY_URL, site: SITE.url,
   overview: llms, install: full[1], palettes: palettesMd, tokens: ssr.tokens,
   // Components in sidebar order: game kit sections first, then the base components.

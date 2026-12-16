@@ -13,11 +13,13 @@ const resources: [string, string][] = [
   ["goozz-ui://components/<slug>.md", "One per component: description, install, usage, props, example and source"],
 ];
 const tools: [string, string, string][] = [
-  ["list_components", "–", "Every component grouped by section (game kit first), with a one-line description and its exports"],
-  ["get_component", "name", "The full docs of one component"],
+  ["list_components", "detail?, surface?, category?, cursor?, limit?", "All sections by default. Use compact for pages of 12 components."],
+  ["get_component", "name, target?, detail?, fields?, prop?, cursor?", "Full docs by default. Use compact for setup and required props, usage for a snippet or reference for paged props."],
+  ["get_recipe", "intent or surface, target?, budget?", "One npm scene with setup, peers and bindings. Request usage for a React example."],
+  ["validate_scene", "scene, repair?", "Check a scene offline. Opt in to receive a corrected copy for safe timing fixes."],
   ["get_guide", "name", "One guide, e.g. spatial, sound, materials, game-ui, installation"],
-  ["search_docs", "query, limit?", "Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt"],
-  ["get_install_command", "components[], method? (npm | shadcn)", "The exact install command and import"],
+  ["search_docs", "query, limit?, surface?, locale?, detail?", "Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt"],
+  ["get_install_command", "components[], method?, detail?", "The exact install command and import"],
 ];
 
 export function Mcp() {
@@ -53,12 +55,14 @@ export function Mcp() {
       </div>
 
       <h2 className="doc-h2">Tools</h2>
-      <div className="doc-table-wrap">
-        <table className="doc-table">
-          <thead><tr><th>Tool</th><th>Input</th><th>Returns</th></tr></thead>
-          <tbody>{tools.map(([n, i, r]) => <tr key={n}><td><code>{n}</code></td><td><code>{i}</code></td><td>{r}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <dl className="doc-table-wrap doc-mcp-tools">
+        {tools.map(([name, input, description]) => (
+          <div key={name}>
+            <dt><code>{name}</code></dt>
+            <dd><code>{input}</code><p>{description}</p></dd>
+          </div>
+        ))}
+      </dl>
       <p className="doc-note mt-6">Prefer plain text? The same content is at <a href="https://www.goozz.io/llms.txt">llms.txt</a> and <a href="https://www.goozz.io/llms-full.txt">llms-full.txt</a>.</p>
     </article>
   );

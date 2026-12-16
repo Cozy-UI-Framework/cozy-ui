@@ -81,7 +81,7 @@ export function HowToPage() {
           <li><a href={`${DOCS_ORIGIN}/llms.txt`}>/llms.txt</a>: the index, with a Markdown twin (<code className="pl-code">&lt;page&gt;.md</code>) for every docs page, and this store.</li>
           <li><a href={`${DOCS_ORIGIN}/llms-full.txt`}>/llms-full.txt</a>: every component with usage, props, an example and source.</li>
           <li><a href={playFileUrl("catalog.json")}>catalog.json</a> and <a href={playFileUrl("catalog.md")}>catalog.md</a>: every item of this store, machine-readable.</li>
-          <li><a href={docsUrl("/docs/mcp")}>@goozz-ui/mcp</a>: <code className="pl-code">list_components</code>, <code className="pl-code">get_component</code>, <code className="pl-code">get_guide</code>, <code className="pl-code">search_docs</code>, <code className="pl-code">get_install_command</code>.</li>
+          <li><a href={docsUrl("/docs/mcp")}>@goozz-ui/mcp</a>: <code className="pl-code">list_components</code>, <code className="pl-code">get_component</code>, <code className="pl-code">get_guide</code>, <code className="pl-code">search_docs</code>, <code className="pl-code">get_install_command</code>, <code className="pl-code">get_recipe</code>, <code className="pl-code">validate_scene</code>.</li>
           <li><a href={sourceUrl("skills/goozz-ui")} rel="noopener">skills/goozz-ui</a>: a skill file with the rules and the install steps.</li>
         </ul>
       </section>

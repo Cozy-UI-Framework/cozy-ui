@@ -80,6 +80,19 @@ test("MCP data.json matches registry.json and has no stale URLs", () => {
   assert.equal(serverMeta.packages[0].version, mcpPkg.version, "server.json package version must match package.json");
 });
 
+test("offline MCP runtime and component metadata ship with the package", async () => {
+  const runtime = await import("../packages/goozz-ui-mcp/runtime.js");
+  for (const file of ["runtime.js", "creative.js", "data.json"]) assert.ok(mcpPkg.files.includes(file));
+  assert.equal(data.uiVersion, JSON.parse(readFileSync(join(root, "packages/goozz-ui/package.json"))).version);
+  assert.ok(data.components.every(c => Array.isArray(c.props) && typeof c.usage === "string"));
+  assert.ok(data.components.find(c => c.slug === "goozz-frame").requiredByExport.GoozzFrame.includes("time"));
+  assert.ok(data.components.find(c => c.slug === "spatial-button").requiredByExport.SpatialButton.includes("label"));
+  assert.equal(Object.keys(runtime.recipes).length, 7);
+  for (const surface of Object.keys(runtime.recipes)) {
+    assert.deepEqual(runtime.validateScene(runtime.getRecipe(surface).scene), []);
+  }
+});
+
 test("MCP stdio server tools, resources, lookup, search and error semantics", { skip: !hasSdk }, async () => {
   const child = spawn(process.execPath, [join(mcpDir, "server.js")], { stdio: ["pipe", "pipe", "pipe"] });
   let stderr = "";
@@ -119,13 +132,76 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized", params: {} }) + "\n");
 
     const tools = (await rpc("tools/list")).result.tools;
-    assert.equal(tools.length, 5);
+    assert.equal(tools.length, 7);
     for (const t of tools) {
       assert.equal(t.annotations?.readOnlyHint, true, `${t.name} missing readOnlyHint`);
       assert.equal(t.annotations?.destructiveHint, false, `${t.name} missing destructiveHint`);
       assert.equal(t.annotations?.idempotentHint, true, `${t.name} missing idempotentHint`);
       assert.equal(t.annotations?.openWorldHint, false, `${t.name} missing openWorldHint`);
     }
+
+    const call = async (name, args, error = false) => {
+      const { result } = await rpc("tools/call", { name, arguments: args });
+      const body = result.content[0].text;
+      assert.equal(!!result.isError, error, body.slice(0, 180));
+      return JSON.parse(body);
+    };
+    const detail = "compact";
+    const first = await call("list_components", { detail });
+    assert.equal(first.items.length, 12);
+    assert.equal(first.nextCursor, 12);
+    const second = await call("list_components", { cursor: first.nextCursor });
+    assert.equal(second.items[0].slug, data.components[12].slug);
+    const forms = await call("list_components", { category: "forms", surface: "vr" });
+    assert.ok(forms.items.length && forms.items.every(c => c.slug.startsWith("spatial-")));
+    const legacy = (await rpc("tools/call", { name: "list_components", arguments: {} })).result.content[0].text;
+    assert.ok(legacy.includes(data.components.at(-1).slug));
+    for (const name of ["SpatialProvider", "SpatialA11yMirror", "SpatialText", "SpatialArPlacementRig", "GoozzSoundProvider", "GoozzFrame"]) {
+      const info = await call("get_component", { name, detail });
+      assert.equal(info.symbol, name);
+      assert.ok(info.import.includes(name));
+      if (name.startsWith("Spatial")) {
+        assert.match(info.uri, /guides\/spatial/);
+        assert.match(info.layout, /SpatialProvider wraps Canvas.*sibling SpatialA11yMirror/);
+      }
+    }
+    const button = await call("get_component", { name: "Button", detail, prop: "variant" });
+    assert.equal(button.prop.name, "variant");
+    assert.ok(!button.source && !button.usage);
+    const usage = await call("get_component", { name: "Button", detail: "usage" });
+    assert.match(usage.usage, /@goozz-ui\/ui/);
+    assert.ok((await call("get_component", { name: "Button", fields: ["source"] })).source.includes("Button"));
+    assert.ok((await call("get_component", { name: "no-such", detail }, true)).alternatives.length <= 3);
+    const install = await call("get_install_command", { components: ["DialogTrigger", "DialogTrigger", "SpatialButton"], method: "npm", detail });
+    assert.equal(install.imports.filter(s => s.includes("DialogTrigger")).length, 1);
+    assert.ok(!install.imports.join("").includes("DialogTitle"));
+    assert.ok(install.imports.join("").includes("SpatialProvider"));
+    assert.equal((await call("search_docs", { query: "SpatialText", detail })).items[0].id, "guides/spatial");
+    const briefs = JSON.parse(readFileSync(join(root, "tests/fixtures/creative/prompts.json"), "utf8"));
+    for (const locale of ["en", "vi"]) {
+      let hits = 0;
+      for (const brief of briefs) {
+        const { items } = await call("search_docs", { query: brief[locale], locale, limit: 3 });
+        if (items.some(x => x.surface === brief.target)) hits++;
+      }
+      assert.ok(hits >= 27, locale + " top three: " + hits);
+    }
+    for (const surface of ["app", "game", "artwork", "video", "spatial", "ar", "vr"]) {
+      const recipe = await call("get_recipe", { surface, budget: "usage" });
+      assert.equal(recipe.scene.surface, surface);
+      assert.ok(recipe.example.includes(recipe.entry));
+      assert.equal((await call("validate_scene", { scene: recipe.scene })).valid, true);
+    }
+    const scene = JSON.parse(readFileSync(join(root, "tests/fixtures/creative/repair.json"), "utf8"));
+    const invalid = await call("validate_scene", { scene });
+    assert.equal(invalid.valid, false);
+    assert.ok(!invalid.document);
+    const fixed = await call("validate_scene", { scene, repair: true });
+    assert.ok(fixed.valid && fixed.changes.length);
+    assert.ok((await call("validate_scene", { scene: fixed.document })).valid);
+    const broken = await call("validate_scene", { scene: { version: 999 }, repair: true });
+    assert.ok(!broken.valid && !broken.document);
+    await call("validate_scene", { scene: { payload: "a".repeat(131073) } }, true);
 
     const resources = (await rpc("resources/list")).result.resources;
     assert.equal(resources.length, 4 + data.guides.length + data.components.length);

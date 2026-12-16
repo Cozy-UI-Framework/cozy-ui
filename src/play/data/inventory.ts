@@ -229,8 +229,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
     {
       id: "mcp", category: "agents", title: "MCP server", tagline: "@goozz-ui/mcp", art: { icon: "Terminal", tone: "primary", kit: "tools" },
       pitch: "Gives an AI assistant the real docs: components, props, install commands and tokens, for Claude, Cursor, VS Code and other MCP clients.",
-      description: "An MCP server that answers from the same docs this site is built from, so an assistant looks props up instead of inventing them. Tools: list_components, get_component, get_guide, search_docs and get_install_command.",
-      tags: ["MCP", "agents", "npm"], inside: ["list_components", "get_component", "get_guide", "search_docs", "get_install_command"],
+      description: "An MCP server that answers from the same docs this site is built from, so an assistant looks props up instead of inventing them. Use compact lookups to reduce context, get a starter scene and validate edits offline. Check tools/list for the installed version.",
+      tags: ["MCP", "agents", "npm"], inside: ["list_components", "get_component", "get_guide", "search_docs", "get_install_command", "get_recipe", "validate_scene"],
       play: { to: "/docs/mcp", label: "Set it up" }, source: "packages/goozz-ui-mcp",
       get: { install: SAMPLES.mcp.code, samples: [SAMPLES.mcpJson] },
     },

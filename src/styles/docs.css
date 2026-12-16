@@ -207,6 +207,12 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .tk-prop { color: #9fe0cf; }
 
 .doc-table-wrap { overflow-x: auto; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface); }
+.doc-mcp-tools > div { display: grid; grid-template-columns: 12rem 1fr; gap: 4px; padding: 12px; font-size: 14px; }
+.doc-mcp-tools > div + div { border-top: 2px solid var(--gz-surface-sunken); }
+.doc-mcp-tools code { font-size: 13px; overflow-wrap: anywhere; }
+.doc-mcp-tools dd code { color: var(--gz-text-muted); }
+.doc-mcp-tools dd p { margin-top: 4px; }
+@media (max-width: 700px) { .doc-mcp-tools > div { grid-template-columns: 1fr; } }
 .doc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .doc-table th, .doc-table td { padding: 10px 12px; border-bottom: 2px solid var(--gz-surface-sunken); text-align: left; vertical-align: top; }
 .doc-table tr:last-child td { border-bottom: 0; }
