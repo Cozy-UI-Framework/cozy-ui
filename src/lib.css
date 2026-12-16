@@ -8,6 +8,7 @@
 @import "./styles/tokens.css";
 @import "./styles/components.css";
 @import "./styles/glass.css";
+@import "./styles/business.css";
 
 /* Page baseline for the npm stylesheet (zero specificity: your own body styles win). */
 :where(body) { margin: 0; background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); line-height: var(--gz-font-line-height); }

@@ -19,6 +19,12 @@ export function MaterialGlyph({ attr, size = 22 }: { attr: HomeMaterial["attr"];
           <circle cx="17" cy="14.5" r="1.1" fill="#fff" opacity=".8" />
         </>
       )}
+      {attr === "business" && (
+        <g stroke="var(--gz-text)" strokeWidth="1.6">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="var(--gz-surface)" />
+          <path d="M3 9h18M9 9v11M12 13h6m-6 3h4" />
+        </g>
+      )}
       {attr === "paper" && (
         <>
           <path d="M5 4.5h10l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6A1.5 1.5 0 0 1 5.5 4.5Z" fill="var(--gz-surface)" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />

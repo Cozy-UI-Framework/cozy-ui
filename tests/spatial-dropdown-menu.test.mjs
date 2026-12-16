@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { glass, kitPlays, plastic } from "./kit-css.mjs";
 import { LAYER_RULE } from "../src/spatial/layer-rule.ts";
-import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_PAINT, MENU_SEARCH, foldMenuText, menuMatches, menuNextMatch, menuTypeaheadSearch, MENU_TYPEAHEAD_RESET_MS, reduceMenuOpen } from "../src/spatial/menu-state.ts";
+import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_SEARCH, foldMenuText, menuMatches, menuNextMatch, menuTypeaheadSearch, MENU_TYPEAHEAD_RESET_MS, reduceMenuOpen } from "../src/spatial/menu-state.ts";
 import { MENU_RADIO_DOT } from "../src/spatial/menu-paint.ts";
 import { resolveTextStyle } from "../src/spatial/text-style.ts";
 import { SPATIAL_TOKEN_DEFAULTS as tokens } from "../src/spatial/tokens.ts";
@@ -27,18 +27,14 @@ test("the rows are cut from .gz-menu and its rows, in plastic and under Liquid G
   // .gz-menu__item: min-height 40px, its label from 34px in with --gz-space-3 at the right.
   plastic.declares(".gz-menu__item", "min-height: 40px", "padding: 0 var(--gz-space-3) 0 34px", "gap: var(--gz-space-2)", "border: var(--gz-border-thin) solid transparent", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
   assert.deepEqual([MENU.itemHeight, MENU.labelLeft], [40, 34]);
-  // The highlight, and the motion its rule writes: a 3px drop and a 2px rise on the fast bounce.
-  plastic.declares(".gz-menu__item[data-highlighted]", "border-color: var(--gz-outline)", "background: var(--gz-shadow-plastic), var(--gz-secondary)", "color: var(--gz-secondary-text)", "box-shadow: 0 3px 0 var(--gz-outline)", "translate: 0 -2px");
-  plastic.declares(".gz-menu__item", "transition: translate var(--gz-motion-fast) var(--gz-motion-ease-bounce)");
-  assert.deepEqual([MENU.rowDrop, MENU.rowRise], [3, 2]);
-  assert.equal(MENU_PAINT.dome, "var(--gz-shadow-plastic)", "the first layer of the highlight's background, read by cssGradient, never retyped");
-  assert.equal(plastic.declaration(".gz-menu__item[data-highlighted]", "background").split(",")[0], MENU_PAINT.dome);
+  plastic.declares(".gz-menu__item[data-highlighted]", "background: color-mix(in srgb, var(--gz-text) 10%, transparent)");
+  plastic.declares(".gz-menu__item", "transition: background-color var(--gz-motion-fast) ease-out");
   // A row that cannot be chosen keeps half its strength.
   plastic.declares(".gz-menu__item[data-disabled]", "opacity: 0.5");
   assert.equal(MENU.disabledOpacity, 0.5);
   // A destructive row: --gz-danger-ink at rest, --gz-danger under its highlight.
   plastic.declares(".gz-menu__item--danger", "color: var(--gz-danger-ink)");
-  plastic.declares(".gz-menu__item--danger[data-highlighted]", "background: var(--gz-shadow-plastic), var(--gz-danger)", "color: var(--gz-danger-text)");
+  plastic.declares(".gz-menu__item--danger[data-highlighted]", "background: color-mix(in srgb, var(--gz-danger) 12%, transparent)");
   // The indicator: a square at 9px, 18px wide, its svg 16px.
   plastic.declares(".gz-menu__indicator", "left: 9px", "width: 18px", "height: 18px");
   plastic.declares(".gz-menu__indicator svg", "width: 16px", "height: 16px");
@@ -53,7 +49,7 @@ test("the rows are cut from .gz-menu and its rows, in plastic and under Liquid G
   plastic.declares(".gz-menu__shortcut", "margin-left: auto", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   plastic.declares(".gz-menu__item[data-highlighted] .gz-menu__shortcut", "color: inherit");
   // Under Liquid Glass a highlighted row is a clear capsule with the glass rim, and no border.
-  glass.declares(".gz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill-hover)", "color: var(--gz-text)", "box-shadow: var(--gz-glass-rim)");
+  glass.declares(".gz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill-hover)", "color: var(--gz-text)", "box-shadow: none");
   glass.declares(".gz-menu__item--danger[data-highlighted]", "color: var(--gz-danger)");
   // The dot of a radio row: the 2D component draws it as an inline span, in both materials.
   assert.ok(twoD.includes('className="block size-3 rounded-full border-2 border-[var(--gz-outline)] bg-[var(--gz-success-bright)]"'), "the 2D radio indicator, as its span is written");
@@ -171,8 +167,7 @@ test("a sub-menu is a board of the same parts standing beside its row, out of it
 test("the component decides no look of its own", () => {
   // No mesh, no canvas, no colour of its own: surfaces, text, glyphs, paint and the parts.
   assert.ok(!/<mesh\b|<planeGeometry|<canvasGeometry|getContext\(|createLinearGradient\(|rgba?\(|"#[0-9a-fA-F]{3,8}"/.test(code(spatial)), "no mesh, no canvas, no colour literal");
-  // The dome it paints is the rule's own words, read through the theme.
-  assert.ok(spatial.includes("paintGradient(ctx, MENU_PAINT.dome, read"), "the highlight's background is read, not designed");
+  assert.ok(spatial.includes('tone={highlighted ? "sunken" : "surface"}'));
   // The look of the rows is the surface's, with what the rules make of each material.
   assert.ok(spatial.includes('veil={highlighted && glass ? "hover" : undefined}'), "the glass highlight is the clear hover veil");
   assert.ok(spatial.includes("radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}"), "a capsule under glass, --gz-radius-md in plastic");
@@ -194,7 +189,7 @@ test("the page says what the board is and what it is still missing", () => {
 test("the search row is the 2D one's field and wrap, cut from their rules, in plastic and under Liquid Glass", () => {
   // .gz-menu__search: the field of the kit, a well on a thin border, its glyph 16px before the writing.
   plastic.declares(".gz-menu__search", "display: flex", "gap: var(--gz-space-2)", "height: 40px", "padding: 0 var(--gz-space-3)", "border: var(--gz-border-thin) solid var(--gz-outline)", "border-radius: var(--gz-radius-md)", "background: var(--gz-surface-sunken)", "box-shadow: var(--gz-shadow-well)", "color: var(--gz-text-muted)");
-  plastic.declares(".gz-menu__search:focus-within", "border-color: var(--gz-primary)", "color: var(--gz-text)");
+  plastic.declares(".gz-menu__search:focus-within", "border-color: var(--gz-text)", "color: var(--gz-text)");
   plastic.declares(".gz-menu__search svg", "width: 16px", "height: 16px");
   plastic.declares(".gz-menu__search-input", "font-size: var(--gz-font-size-sm)");
   plastic.declares(".gz-menu__search-input::placeholder", "color: var(--gz-text-muted)");
@@ -209,7 +204,7 @@ test("the search row is the 2D one's field and wrap, cut from their rules, in pl
   assert.ok(twoD.includes('role="status"'), "the 2D empty state is a status");
   // Under Liquid Glass: the field is the glass of the board, the wrap transparent, and the rules stand.
   glass.declares(".gz-menu__search", "border-color: transparent", "background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent)", "-webkit-backdrop-filter: var(--gz-glass-control-filter)", "box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08)");
-  glass.declares(".gz-menu__search:focus-within", "border-color: var(--gz-primary)", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent)");
+  glass.declares(".gz-menu__search:focus-within", "border-color: var(--gz-text)", "background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent)");
   glass.declares(".gz-menu__search-wrap", "background: transparent");
   // The focus rim of the field is the field's own (finish "field"), on a thin border where the 2D one writes it.
   assert.ok(spatial.includes('finish="field"') && spatial.includes("border={tokens.border.thin}"), "the search field is a field of the kit on the thin border");

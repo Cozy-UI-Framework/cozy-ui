@@ -95,7 +95,7 @@ const packages = [["packages/goozz-ui", "/docs/installation"], ["packages/goozz-
   if (!PACKAGE_ROLES[pkg.name]) throw new Error(`${dir}: ${pkg.name} has no role line for llms.txt (PACKAGE_ROLES in scripts/prerender.mjs)`);
   return { name: pkg.name, version: pkg.version, description: pkg.description, role: PACKAGE_ROLES[pkg.name], docs, npm: `https://www.npmjs.com/package/${pkg.name}` };
 });
-const MATERIAL_LABELS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
+const MATERIAL_LABELS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" };
 if (AGENT_MATERIALS.join() !== Object.keys(MATERIAL_LABELS).join()) throw new Error(`The materials are ${AGENT_MATERIALS.join(", ")}: give each a label in MATERIAL_LABELS (scripts/prerender.mjs)`);
 if ([...AGENT_PALETTES].sort().join() !== Object.keys(ssr.tokens.palettes).sort().join()) throw new Error("AGENT_PALETTES (src/docs/agent-prompt.ts) and the palettes of tokens.json differ");
 const coreCount = COMPONENT_SECTIONS.flatMap(([, slugs]) => slugs).length;
@@ -538,7 +538,7 @@ ${agentPrompt}
 
 ## Agent install procedure
 
-The steps an agent follows after reading the prompt (new or existing project, any stack, baseline build and tests, no overwrites, three materials):
+The steps an agent follows after reading the prompt (new or existing project, any stack, baseline build and tests, no overwrites, four materials):
 
 ~~~~text
 ${agentProcedure}

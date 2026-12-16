@@ -54,7 +54,7 @@ export function HowToPage() {
       <section aria-labelledby="theming-h" id="theming" className="pl-section">
         <h2 id="theming-h" className="pl-h2">Theming: materials, palettes and tokens</h2>
         <p className="pl-prose">
-          Three materials (Plastic, Liquid Glass, Paper) and five palettes (Village, Meadow, Lotus, River, Lantern) work in every combination.
+          Four 2D materials (Plastic, Liquid Glass, Paper, Business) and five palettes (Village, Meadow, Lotus, River, Lantern) work in every combination.
           Set <code className="pl-code">data-material</code> and <code className="pl-code">data-palette</code> on the page or on any section, and write your own CSS with the <code className="pl-code">--gz-*</code> tokens.
           The palette button in this store&rsquo;s top bar changes this page too. See <a href={docsUrl("/docs/materials")}>Materials</a>, <a href={docsUrl("/docs/palettes")}>Palettes</a> and <a href={docsUrl("/docs/tokens")}>Tokens</a>.
         </p>

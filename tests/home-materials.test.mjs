@@ -6,12 +6,12 @@ import { DEFAULT_MATERIAL, MATERIALS, readyMaterials, soonMaterials } from "../s
 
 test("materials have unique ids and known data-material values", () => {
   assert.equal(new Set(MATERIALS.map((m) => m.id)).size, MATERIALS.length);
-  for (const m of MATERIALS) assert.ok(["plastic", "glass", "paper"].includes(m.attr), m.id);
+  for (const m of MATERIALS) assert.ok(["plastic", "glass", "paper", "business"].includes(m.attr), m.id);
 });
 
 test("the default material is ready, and Original, Liquid Glass and Paper are live", () => {
   assert.ok(readyMaterials().some((m) => m.id === DEFAULT_MATERIAL));
-  for (const id of ["plastic", "glass", "paper"]) assert.equal(MATERIALS.find((m) => m.id === id)?.status, "ready", id);
+  for (const id of ["plastic", "glass", "paper", "business"]) assert.equal(MATERIALS.find((m) => m.id === id)?.status, "ready", id);
 });
 
 test("ready and soon partition the list", () => {

@@ -202,15 +202,15 @@ function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked 
         ctx.fillText(placeholder, x(0), y(top + lineHeight / 2));
       }
 
-      // The caret: as wide as the kit's hairline, as tall as a line, in --gz-primary (.gz-input:focus caret-color).
+      // The caret: as wide as the kit's hairline, as tall as a line, in --gz-text (.gz-input:focus caret-color).
       if (caretOn) {
         const place = caretPlace(layout, caretEdge(caret));
-        ctx.fillStyle = colors.primary;
+        ctx.fillStyle = colors.text;
         ctx.fillRect(x(place.x), y(place.y), caretWidth * k, lineHeight * k);
       }
       sheet.texture.needsUpdate = true;
     },
-    [sheet, k, multiline, box.width, box.height, layout, lineHeight, top, scroll, caret, masked, ink, value, drawnFont, placeholder, placeholderColour, selectionColour, colors.primary, caretWidth],
+    [sheet, k, multiline, box.width, box.height, layout, lineHeight, top, scroll, caret, masked, ink, value, drawnFont, placeholder, placeholderColour, selectionColour, colors.text, caretWidth],
   );
 
   // The caret is shown while the field has the focus and nothing is selected. Every change shows it again, as

@@ -6,7 +6,7 @@ export type HomeMaterial = {
   id: string;
   name: string;
   /** The value of the data-material attribute on the live stage. */
-  attr: "plastic" | "glass" | "paper";
+  attr: "plastic" | "glass" | "paper" | "business";
   tagline: string;
   status: MaterialStatus;
   /** An extra class for the stage, e.g. the soft colour backdrop glass needs. */
@@ -19,6 +19,7 @@ export const MATERIALS: HomeMaterial[] = [
   { id: "plastic", name: "Original", attr: "plastic", tagline: "Soft plastic: a face, a solid wall and a shadow that sinks when you press.", status: "ready" },
   { id: "glass", name: "Liquid Glass", attr: "glass", tagline: "Clear capsules and frosted boards that float over colour and swell when pressed.", status: "ready", stageClass: "gz-glass-backdrop" },
   { id: "paper", name: "Paper", attr: "paper", tagline: "Coloured pencil on paper: a drawn outline, crayon fills and a clay wall, with an opt-in draw-on animation.", status: "ready", motionChoice: true },
+  { id: "business", name: "Business", attr: "business", tagline: "Compact controls, flat surfaces and aligned figures for everyday work.", status: "ready" },
 ];
 
 export const DEFAULT_MATERIAL = "plastic";

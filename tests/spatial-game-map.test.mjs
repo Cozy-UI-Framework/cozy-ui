@@ -427,12 +427,12 @@ test("a pin, its label and its alert are drawn as their rules draw them", () => 
     "translate: 0 -6px",
     "box-shadow: -1.5px 2.5px 0 var(--gz-outline), 0 0 0 3px var(--gz-reward)",
   );
-  plastic.declares(".gz-map__marker:focus-visible .gz-map__pin", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-map__marker:focus-visible .gz-map__pin", "outline: 1px solid var(--gz-text)", "outline-offset: 2px");
   assert.deepEqual(
     [MAP_MARK.marker.width, MAP_MARK.marker.height, MAP_MARK.marker.pin, MAP_MARK.marker.inset, MAP_MARK.marker.border, MAP_MARK.marker.radius, MAP_MARK.marker.tip, MAP_MARK.marker.iconInset],
     [30, 38, 28, 1, 2.5, 14, 4, 3],
   );
-  assert.deepEqual([[...MAP_MARK.marker.shadow], MAP_MARK.marker.hoverLift, MAP_MARK.marker.selectScale, MAP_MARK.marker.selectLift, MAP_MARK.marker.selectRing, MAP_MARK.marker.focusRing, MAP_MARK.marker.focusOffset], [[-1.5, 2.5], 3, 1.35, 6, 3, 3, 2]);
+  assert.deepEqual([[...MAP_MARK.marker.shadow], MAP_MARK.marker.hoverLift, MAP_MARK.marker.selectScale, MAP_MARK.marker.selectLift, MAP_MARK.marker.selectRing, MAP_MARK.marker.focusRing, MAP_MARK.marker.focusOffset], [[-1.5, 2.5], 3, 1.35, 6, 3, 1, 2]);
   assert.deepEqual([[...MAP_MARK.marker.alertAt], MAP_MARK.marker.alert, MAP_MARK.marker.alertBorder], [[-5, -5], 12, 2]);
   // The lift and the scale move on the rule's own transition: base, on ease-bounce.
   assert.deepEqual([tokens.motion.base, tokens.motion.easeBounce], [220, [0.34, 1.56, 0.64, 1]]);
@@ -759,7 +759,7 @@ test("the painter paints a pin as the rule draws it: shadow, rings, catchlight, 
   assert.ok(corners.includes(28), "a round corner of the pin is 14px, 28 canvas px");
   assert.ok(corners.includes(8), "the tip is 4px, 8 canvas px");
   assert.ok(corners.includes(34), "the chosen ring's corner is grown by its 3px (6 canvas px)");
-  assert.ok(corners.includes(38), "the focus ring's corner is grown by its 2px offset and 3px width (10 canvas px)");
+  assert.ok(corners.includes(34), "the focus ring's corner is grown by its 2px offset and 1px width (6 canvas px)");
   assert.ok(calls.some(([call, value]) => call === "= fillStyle" && value === palette.outline), "the shadow takes the outline");
   assert.ok(calls.some(([call, value]) => call === "= fillStyle" && value === palette.reward), "the chosen ring takes --gz-reward");
   assert.ok(calls.some(([call, value]) => call === "= fillStyle" && value === palette.ring), "the focus ring takes --gz-ring");
@@ -929,7 +929,7 @@ test("the sheet's own lines are the rule's: chip, title, small, second line, des
     "box-shadow: 0 2px 0 var(--gz-outline)",
   );
   plastic.declares('.gz-map[data-layout="narrow"] .gz-map__panel-close', "top: 14px");
-  plastic.declares(".gz-map__panel-close:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-map__panel-close:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: 2px");
   glass.declares(".gz-map__panel", "border-color: transparent", "box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.35)");
   assert.deepEqual(
     [MAP_PANEL.imageHeight, MAP_PANEL.imageBorder, MAP_PANEL.iconSide, MAP_PANEL.iconPad, MAP_PANEL.iconRadius, MAP_PANEL.iconBorder, [...MAP_PANEL.iconShadow], MAP_PANEL.headGap, MAP_PANEL.headRoom, MAP_PANEL.titleSize, MAP_PANEL.titleLineHeight, MAP_PANEL.subtitleSize, MAP_PANEL.subSize, MAP_PANEL.descSize, MAP_PANEL.descLineHeight, MAP_PANEL.descEdge, MAP_PANEL.descGapTop, MAP_PANEL.closeSide, MAP_PANEL.closeBorder, MAP_PANEL.closeGlyph, MAP_PANEL.closeTop, MAP_PANEL.closeRight, [...MAP_PANEL.closeShadow]],

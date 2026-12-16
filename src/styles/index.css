@@ -3,6 +3,7 @@
 @import "./fonts.css";
 @import "./components.css";
 @import "./glass.css";
+@import "./business.css";
 @import "./paper.css";
 @import "./docs.css";
 @import "./home.css";
@@ -60,5 +61,5 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  :focus-visible { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
+  :focus-visible { outline: 1px solid var(--gz-text); outline-offset: 3px; }
 }

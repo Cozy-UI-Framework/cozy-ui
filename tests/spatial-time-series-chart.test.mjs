@@ -108,7 +108,7 @@ test("the plot is the 2D chart's own viewBox, and the board is the rule's", () =
     "background: var(--gz-surface-sunken)",
     "box-shadow: var(--gz-shadow-well)",
   );
-  plastic.declares(".gz-chart__plot:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-chart__plot:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: 2px");
   plastic.declares(".gz-chart__state", "min-height: 150px", "padding: var(--gz-space-4)", "border: var(--gz-border-thin) dashed var(--gz-outline-soft)", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
   plastic.declares(".gz-chart__state--error", "border-color: var(--gz-danger)", "color: var(--gz-danger-ink)");
   assert.equal(CHART_STATE.minHeight, 150);

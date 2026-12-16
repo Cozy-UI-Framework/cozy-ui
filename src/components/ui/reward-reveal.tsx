@@ -1,3 +1,4 @@
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -130,58 +131,60 @@ function RewardReveal<T = unknown>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPortal>
-        <DialogOverlay className="gz-reward__overlay" />
-        <DialogPrimitive.Content
-          data-slot="reward-reveal"
-          data-variant={variant}
-          tabIndex={-1}
-          className={cn("gz-dialog gz-reward", className)}
-          style={{ "--stagger": `${stagger}ms` } as React.CSSProperties}
-          onOpenAutoFocus={(e) => { e.preventDefault(); claimRef.current?.focus({ preventScroll: true }); }}
-        >
-          <div className="gz-reward__hero" aria-hidden>
-            <div className="gz-reward__rays" />
-            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
-            <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
-            <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
-            <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
-          </div>
-          <div className="gz-reward__head">
-            <DialogTitle className="gz-reward__title">{title}</DialogTitle>
-            {subtitle != null ? <DialogDescription className="gz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="gz-sr-only">{summary}</DialogDescription>}
-          </div>
-          <ul className="gz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
-            {rewards.map((r, i) => (
-              <li
-                key={r.id}
-                className="gz-reward__item"
-                data-rarity={r.rarity}
-                style={{ ...rarityStyle(r.rarity, rarities), "--i": i } as React.CSSProperties}
-              >
-                <span className="gz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
-                {r.amount != null && r.amount > 1 && <span className="gz-reward__amount" aria-hidden>×{r.amount}</span>}
-                <span className="gz-reward__name">{r.name}</span>
-                {r.rarity && <span className="gz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="gz-sr-only" role="status">{said}</p>
-          <div className="gz-reward__actions">
-            <Button ref={claimRef} size="lg" variant="reward" className="gz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
-            {secondaryAction && (
-              <Button size="lg" variant="secondary" disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</Button>
+      <PortalTheme>{(theme) => (
+        <DialogPortal>
+          <DialogOverlay className="gz-reward__overlay" />
+          <DialogPrimitive.Content {...theme}
+            data-slot="reward-reveal"
+            data-variant={variant}
+            tabIndex={-1}
+            className={cn("gz-dialog gz-reward", className)}
+            style={{ "--stagger": `${stagger}ms` } as React.CSSProperties}
+            onOpenAutoFocus={(e) => { e.preventDefault(); claimRef.current?.focus({ preventScroll: true }); }}
+          >
+            <div className="gz-reward__hero" aria-hidden>
+              <div className="gz-reward__rays" />
+              {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
+              <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
+              <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
+              <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
+            </div>
+            <div className="gz-reward__head">
+              <DialogTitle className="gz-reward__title">{title}</DialogTitle>
+              {subtitle != null ? <DialogDescription className="gz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="gz-sr-only">{summary}</DialogDescription>}
+            </div>
+            <ul className="gz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
+              {rewards.map((r, i) => (
+                <li
+                  key={r.id}
+                  className="gz-reward__item"
+                  data-rarity={r.rarity}
+                  style={{ ...rarityStyle(r.rarity, rarities), "--i": i } as React.CSSProperties}
+                >
+                  <span className="gz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
+                  {r.amount != null && r.amount > 1 && <span className="gz-reward__amount" aria-hidden>×{r.amount}</span>}
+                  <span className="gz-reward__name">{r.name}</span>
+                  {r.rarity && <span className="gz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="gz-sr-only" role="status">{said}</p>
+            <div className="gz-reward__actions">
+              <Button ref={claimRef} size="lg" variant="reward" className="gz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
+              {secondaryAction && (
+                <Button size="lg" variant="secondary" disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</Button>
+              )}
+            </div>
+            {showCloseButton && (
+              <DialogPrimitive.Close asChild>
+                <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+                  <CloseGlyph />
+                </Button>
+              </DialogPrimitive.Close>
             )}
-          </div>
-          {showCloseButton && (
-            <DialogPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
-                <CloseGlyph />
-              </Button>
-            </DialogPrimitive.Close>
-          )}
-        </DialogPrimitive.Content>
-      </DialogPortal>
+          </DialogPrimitive.Content>
+        </DialogPortal>
+      )}</PortalTheme>
     </Dialog>
   );
 }
