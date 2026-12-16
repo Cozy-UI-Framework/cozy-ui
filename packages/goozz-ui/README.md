@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->148<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 67 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->151<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 67 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -54,6 +54,27 @@ import { usePaperPencil } from "@goozz-ui/ui/paper";
 function App() {
   usePaperPencil();   // paints every component under data-material="paper"
   return <main data-material="paper">…</main>;
+}
+```
+
+## App kit
+
+Use [App Shell](https://www.goozz.io/docs/components/app-shell/) for an embedded workspace. Its navigation folds and the editor stacks with the available width. [Dashboard](https://www.goozz.io/docs/components/dashboard/) adds metrics, a bar chart, notifications and onboarding. [Command Palette](https://www.goozz.io/docs/components/command-palette/) searches local actions by label and keyword. Import the kit stylesheet once as shown in Install.
+
+```tsx
+import { AppShell, SplitPane, Inspector, Dashboard, MetricCard } from "@goozz-ui/ui"
+
+export function Harvest() {
+  return (
+    <AppShell toolbar="Harvest ledger">
+      <SplitPane storageKey="harvest.width" secondary={<Inspector>Next delivery on Friday</Inspector>}>
+        <Dashboard>
+          <MetricCard label="Corn" value="46 kg" />
+          <MetricCard label="Rice" value="32 kg" />
+        </Dashboard>
+      </SplitPane>
+    </AppShell>
+  )
 }
 ```
 

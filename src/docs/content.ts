@@ -173,6 +173,64 @@ export const components: ComponentDoc[] = [
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
   },
   {
+    slug: "app-shell", title: "App Shell", file: "app-shell", dependencies: [],
+    description: "A responsive app frame with Sidebar, Workspace, SplitPane, Inspector and PropertyGrid. Change plots or resize the editor without losing edits.",
+    examples: [{ id: "app-shell-demo" }],
+    usage: `import { AppShell, Sidebar, Workspace, SplitPane, Inspector, PropertyGrid } from "@goozz-ui/ui"
+
+<AppShell toolbar="Garden studio" sidebar={<Sidebar aria-label="Plots"><a href="#plot">Plot one</a></Sidebar>}>
+  <SplitPane defaultSize={55} secondary={<Inspector aria-label="Details">
+    <PropertyGrid><dt>Water</dt><dd>Daily</dd></PropertyGrid>
+  </Inspector>}>
+    <Workspace id="plot">Pumpkin</Workspace>
+  </SplitPane>
+</AppShell>`,
+    props: [
+      { name: "AppShell · toolbar / sidebar", type: "ReactNode", description: "Header content and optional collapsible navigation. Set menuLabel to translate the toggle." },
+      { name: "SplitPane · secondary", type: "ReactNode", description: "Second panel. Both panels stay mounted when they stack." },
+      { name: "defaultSize", type: "number", default: "60", description: "Primary panel percentage, bounded to 25–75." },
+      { name: "storageKey", type: "string", description: "Optional local storage key for the committed width. Use one per workspace." },
+      { name: "onSizeChange", type: "(percent: number) => void", description: "Reports width changes during resizing." },
+      { name: "resizeLabel", type: "string", default: "Resize panels", description: "Accessible separator name." },
+    ],
+    notes: ["Use Left and Right for two percentage points, Shift for ten, Home and End for bounds. Double-click resets the width. Navigation folds at 40rem and split panels stack at 32rem of their own container."],
+  },
+  {
+    slug: "dashboard", title: "Dashboard", file: "dashboard", dependencies: [],
+    description: "Responsive metric cards, a horizontal bar chart, notifications, onboarding and empty states. The host owns data and actions.",
+    examples: [{ id: "dashboard-demo" }],
+    usage: `import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboarding } from "@goozz-ui/ui"
+
+<Dashboard>
+  <MetricCard label="Harvest" value="96 kg" />
+  <Chart label="Crops" data={[{ label: "Rice", value: 32 }]} />
+</Dashboard>`,
+    props: [
+      { name: "MetricCard", type: "label, value, art?, children?", description: "Display a value with optional decorative artwork and supporting details." },
+      { name: "Chart · data", type: "{ label: string, value: number }[]", description: "Finite values share a zero baseline. Supply label, optional formatValue and empty content." },
+      { name: "NotificationCenter · items", type: "{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]", description: "Provide a section label. Translate unreadLabel and empty as needed." },
+      { name: "Onboarding · steps", type: "{ title: string, content: ReactNode }[]", description: "Provide onFinish and optional backLabel, nextLabel and finishLabel. No steps renders nothing." },
+    ],
+    notes: ["EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry."],
+  },
+  {
+    slug: "command-palette", title: "Command Palette", file: "command-palette", dependencies: [],
+    description: "Search local commands by label and keywords, including Vietnamese text without accents. Try don hang in the example.",
+    examples: [{ id: "command-palette-demo" }],
+    usage: `import { Button, CommandPalette } from "@goozz-ui/ui"
+
+<CommandPalette trigger={<Button>Find</Button>} commands={[
+  { id: "print", label: "Print", keywords: ["paper"], onSelect: () => window.print() }
+]} />`,
+    props: [
+      { name: "commands", type: "PaletteCommand[]", description: "Each action has a unique id, label, optional keywords and icon, and an onSelect callback." },
+      { name: "trigger", type: "ReactElement", description: "Focusable trigger that accepts a ref." },
+      { name: "open / onOpenChange", type: "boolean / (open: boolean) => void", description: "Optional controlled dialog state for host shortcuts." },
+      { name: "title / placeholder / empty", type: "string / string / ReactNode", description: "Customize the dialog heading, input label and empty result." },
+    ],
+    notes: ["Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut."],
+  },
+  {
     slug: "card", title: "Card", file: "card", dependencies: [],
     description: "A thick paper board with a wall and a soft contact shadow.",
     examples: [
@@ -637,6 +695,7 @@ export const pages: Page[] = [
 export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Forms", ["button", "input", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "toggle-group", "calendar"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
+  ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
@@ -698,7 +757,7 @@ export const NAV: NavGroup[] = [
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "parallax-scene", "parallax-layer", "paper-tear"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "app-shell", "dashboard", "command-palette", "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "parallax-scene", "parallax-layer", "paper-tear"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

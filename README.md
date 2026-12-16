@@ -150,7 +150,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 
 ## What is inside
 
-<!-- spatial:count:start -->148<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
+<!-- spatial:count:start -->151<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
 
 <details>
 <summary><b>Every component, by group</b></summary>
@@ -159,6 +159,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 |---|---|
 | Forms | [Button](https://www.goozz.io/docs/components/button/) · [Input](https://www.goozz.io/docs/components/input/) · [Textarea](https://www.goozz.io/docs/components/textarea/) · [Label](https://www.goozz.io/docs/components/label/) · [Checkbox](https://www.goozz.io/docs/components/checkbox/) · [Radio Group](https://www.goozz.io/docs/components/radio-group/) · [Switch](https://www.goozz.io/docs/components/switch/) · [Slider](https://www.goozz.io/docs/components/slider/) · [Select](https://www.goozz.io/docs/components/select/) · [Toggle Group](https://www.goozz.io/docs/components/toggle-group/) · [Calendar](https://www.goozz.io/docs/components/calendar/) |
 | Simulation & controls | [Knob](https://www.goozz.io/docs/components/knob/) · [Gauge](https://www.goozz.io/docs/components/gauge/) · [Status Indicator](https://www.goozz.io/docs/components/status-indicator/) · [Time Series Chart](https://www.goozz.io/docs/components/time-series-chart/) |
+| App kit | [App Shell](https://www.goozz.io/docs/components/app-shell/) · [Dashboard](https://www.goozz.io/docs/components/dashboard/) · [Command Palette](https://www.goozz.io/docs/components/command-palette/) |
 | Layout | [Card](https://www.goozz.io/docs/components/card/) · [Tabs](https://www.goozz.io/docs/components/tabs/) · [Accordion](https://www.goozz.io/docs/components/accordion/) · [Separator](https://www.goozz.io/docs/components/separator/) |
 | Overlays | [Dialog](https://www.goozz.io/docs/components/dialog/) · [Sheet](https://www.goozz.io/docs/components/sheet/) · [Popover](https://www.goozz.io/docs/components/popover/) · [Dropdown Menu](https://www.goozz.io/docs/components/dropdown-menu/) · [Tooltip](https://www.goozz.io/docs/components/tooltip/) |
 | Feedback | [Alert](https://www.goozz.io/docs/components/alert/) · [Toast](https://www.goozz.io/docs/components/toast/) · [Progress](https://www.goozz.io/docs/components/progress/) · [Skeleton](https://www.goozz.io/docs/components/skeleton/) |

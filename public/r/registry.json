@@ -257,6 +257,61 @@
       ]
     },
     {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "Responsive application frame with navigation, split workspace and inspector.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:ui",
+      "title": "Dashboard",
+      "description": "Metric cards, bar chart, notifications, onboarding and empty states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dashboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Searchable action dialog with arrow navigation and accent folding.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",

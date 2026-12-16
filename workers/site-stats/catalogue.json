@@ -127,6 +127,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/app-shell",
+      "title": "App Shell",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/dashboard",
+      "title": "Dashboard",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/command-palette",
+      "title": "Command Palette",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/card",
       "title": "Card",
       "group": "Components"
