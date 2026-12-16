@@ -19,6 +19,8 @@ This is a source and documentation review. No native app, comparative GPU benchm
 
 The current [Spatial demo stage](../../../src/docs/spatial/demo-stage.tsx) coordinates browser accessibility, Canvas and XR placement. The [glass stylesheet](../../../src/styles/glass.css) and [paper stylesheet](../../../src/styles/paper.css) rely on browser paint behavior. In the baseline, 19 of 78 top-level UI TSX files matched at least one of `window.`, `document.`, `getBoundingClientRect`, `ResizeObserver` or `createPortal`. The scan is a triage list. Guarded code may be portable, and transitive dependencies can introduce additional constraints.
 
+<a id="one-trial"></a>
+
 ## Trial A · One
 
 Timebox the first experiment to five engineering days after P0.1. Use a separate consumer pinned to the tested One, Bun, React and Goozz versions. Keep the reference Vite project unchanged.
@@ -29,6 +31,8 @@ Timebox the first experiment to five engineering days after P0.1. Use a separate
 4. Isolate optional graphics experiments. Try a seeded 2D effect and one textured mesh before considering any 3D work. Record differences in camera, shaders, picking and capture. Keep R3F, WebXR and frame export on the existing path until each can pass its own fixtures.
 
 **Proceed** with an optional example if at least nine of ten controls work unchanged, every critical flow passes, visual scores meet the shared rubric and the recipe uses at least 20% fewer tokens than maintaining equivalent separate web and mobile examples. Publish individual platform results. A web-only pass earns a web example. If native needs a new control library, stop the port and document only reusable tokens and state.
+
+<a id="gpui-trial"></a>
 
 ## Trial B · GPUI
 

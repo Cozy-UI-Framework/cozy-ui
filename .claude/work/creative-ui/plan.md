@@ -11,6 +11,7 @@ Start with [the benchmark](benchmark.md). Read [the platform decision](platforms
 | Batch | Lead area | Depends on | First reviewable result |
 | --- | --- | --- | --- |
 | P0.1 | Tooling and QA | Current release | Pinned benchmark, public export inventory and failure examples |
+| Trial A | One web and native | P0.1 | Ten-control dashboard, compatibility matrix and adoption decision |
 | P0.2 | MCP and docs | P0.1 | Compact lookup with runnable npm examples |
 | P0.3 | Skills and registry | P0.2 | Six verified recipes and English/Vietnamese retrieval |
 | P1.1 | Design system | P0.3 | Shared material, typography and motion fixtures |
@@ -20,6 +21,7 @@ Start with [the benchmark](benchmark.md). Read [the platform decision](platforms
 | P2.1 | Creative tools | P1.3 | Poster and video from the same composition |
 | P2.2 | Schema and adapters | P1.2, P1.4, P2.1 | Validated scene document, React preview and export |
 | P2.3 | QA and release | Starts in P0.1, completes after P2.2 | Visual audit, safe repairs and measured release report |
+| Trial B | Goozz Studio with GPUI | P2.2 document subset and a measured desktop need | Rust editor prototype compared with the web editor |
 
 Run P1.2 and P1.3 in parallel once shared fixtures pass. Keep native trials independent of the releases. Split each batch into a fixture PR and focused implementation PRs where it spans multiple packages. A failed quality gate blocks promotion of that feature. Existing entry points stay available.
 
@@ -121,6 +123,31 @@ Support app, game UI, artwork, video, spatial, AR and VR through versioned capab
 Expose search_recipes, get_schema, validate_scene, render_preview and audit_scene incrementally. Share validation with a proposed CLI. Return rule ID, severity, location, evidence and a small suggested patch. Check duplicate kit implementations, hardcoded colors, missing providers or fonts, clipping, contrast, focus, hit area, frame drift, draw calls and XR reach. Treat stylistic suggestions as warnings. Only apply reversible mechanical changes on request. Rerender, diff and stop after two failed repair passes.
 
 **P2 gate.** Validate old and current documents, compare direct React and schema output, reproduce exports and publish the quality and token scorecard. Keep adapters optional. If a new path underperforms, disable its skill routing and retain the last passing examples.
+
+## Optional platforms and Goozz Studio
+
+Keep React DOM for web UI, React Three Fiber and WebXR for spatial experiences, and the frame clock for artwork and video. Agents request a recipe and a target. Resolve assets, tokens, fonts, interactions and scene units once, then load only the selected adapter and its instructions. Return explicit capability gaps before generation. Never silently replace an interactive control with a picture.
+
+### Trial A · One in parallel with P0.2
+
+Once P0.1 captures the baseline, spend up to five engineering days on [the One trial](platforms.md#one-trial). Reuse the habit dashboard brief and ten controls. Start with One web, then iOS and Android. Compare against the current Vite consumer. Log setup and repair tokens, unsupported CSS, accessibility, input and device performance. Repeat with the verified P0.3 recipe before recommending native adoption.
+
+Promote a platform to an optional example only if nine of ten controls work unchanged, every critical flow passes, the visual rubric passes and total agent tokens fall by at least 20% against equivalent separate web and mobile examples. Record untested devices explicitly. If the trial fails, keep the web recipe and publish the incompatibilities. Defer 3D, XR and video migration to independent evidence.
+
+### Trial B · Goozz Studio with GPUI after P2.2
+
+First build a small web editor fixture using the P1 workspace, P2.1 composition and P2.2 document. Start [the GPUI trial](platforms.md#gpui-trial) only with a maintenance owner and a measured web bottleneck or a concrete Rust desktop requirement. Limit the experiment to five engineering days.
+
+| Studio workflow | Acceptance example |
+| --- | --- |
+| Visual scene editor and asset browser | Select a licensed asset from 1,000 thumbnails, place it and reorder layers. |
+| Material editor and artwork designer | Switch Plastic to Paper, adjust typography and check the same crop in square and portrait. |
+| Animation timeline | Scrub a 10-second composition and reproduce a selected frame in the existing exporter. |
+| AI-assisted preview | Preview a validated change, inspect its diff, accept or reject it and undo an accepted edit. |
+
+Prototype only the grid, inspector and scrubber in Rust during the trial. The full workflows above define the product direction if the trial passes. Round-trip the same document through both editors without losing IDs, asset references, timing or unsupported fields. Preserve unsupported nodes as read-only. Keep preview edits local until accepted.
+
+Compare p95 input-to-paint and peak memory on the same hardware. Proceed to a separate desktop companion only with at least a 30% improvement in one measure, no critical fidelity or accessibility regression and an accepted maintenance budget. Otherwise retain the web editor. The npm consumer must never require a Rust or One toolchain.
 
 ## Release discipline
 
