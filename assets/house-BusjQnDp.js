@@ -1,0 +1,1 @@
+import{Wn as e}from"./index-D9DdLQSJ.js";var t=e(`house`,[`M3.5 11.5L12 4.5l8.5 7`,`M5.8 9.8V19a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.8`,`M10 20v-3.5a2 2 0 0 1 4 0V20`,`M15.5 6.6V3.8h2.2v4.6`],[[`primary`,`#F6C9A8`,`M6 10.2L12 5.3l6 4.9V19.5H6Z`],[`secondary`,`#F4D98B`,`M10 20v-3.5a2 2 0 0 1 4 0V20Z`]]);export{t};

@@ -5339,6 +5339,9 @@
 /* Keep density and elevation local so a nested material gets its own defaults. */
 @layer components {
   @scope ([data-material="business"]) to ([data-material]:not([data-material="business"])) {
+    .gz-icon[data-gz-glyph] { stroke-width: 2; }
+    .gz-select > .gz-icon { width: 16px; height: 16px; }
+
     /* A portalled panel can itself be the scope root. */
     :where(:scope, *):where([class^="gz-"], [class*=" gz-"]) {
       --gz-radius-sm: 4px;
