@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scene-effects",
+  "title": "Scene Effects",
+  "description": "Compose atmosphere, weather, bursts and transitions on the frame clock.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/moment-core",
+    "goozz-ui/goozz-ui/scene-math",
+    "goozz-ui/goozz-ui/timeline"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/scene-effects.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { sceneParticles, type ParticleOptions } from \"@/lib/scene-math\";\nimport { ease, progress } from \"@/lib/timeline\";\nimport { useMoment } from \"./moment-core\";\n\nexport function Atmosphere({\n  density = 0.42,\n  className,\n  style,\n  ...props\n}: React.ComponentProps<\"div\"> & { density?: number }) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\"gz-atmosphere\", className)}\n      style={{ opacity: density, ...style }}\n      {...props}\n    />\n  );\n}\n\nexport type ParticleEmitterProps = ParticleOptions & {\n  at?: number;\n  color?: string;\n  className?: string;\n  style?: React.CSSProperties;\n};\nexport function ParticleEmitter({\n  at = 0,\n  kind = \"fireflies\",\n  className,\n  color,\n  style,\n  ...options\n}: ParticleEmitterProps) {\n  const m = useMoment({ at, rest: 0 });\n  const bits =\n    m.reduced && kind === \"burst\"\n      ? []\n      : sceneParticles(m.t - at, { ...options, kind });\n  return (\n    <div\n      data-slot=\"particle-emitter\"\n      data-kind={kind}\n      aria-hidden=\"true\"\n      className={cn(\"gz-emitter\", className)}\n      style={{ color, ...style }}\n    >\n      {bits.map((p, i) => (\n        <i\n          key={i}\n          style={{\n            left: p.x / 10 + \"%\",\n            top: p.y / 10 + \"%\",\n            rotate: p.rotation + \"deg\",\n            scale: p.size,\n            opacity: p.opacity,\n          }}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport function SceneWeather(\n  props: Omit<ParticleEmitterProps, \"kind\"> & {\n    kind: \"leaves\" | \"rain\" | \"snow\";\n  },\n) {\n  return <ParticleEmitter {...props} />;\n}\n\nexport type SceneTransitionProps = Omit<\n  React.ComponentProps<\"div\">,\n  \"children\"\n> & {\n  from: React.ReactNode;\n  to: React.ReactNode;\n  effect?: \"fade\" | \"wipe\" | \"iris\";\n  at?: number;\n  duration?: number;\n};\n// React 18 forwards inert as a string attribute. React 19 expects a boolean.\nfunction inactive(value: boolean) {\n  return React.version.startsWith(\"18.\")\n    ? value\n      ? { inert: \"\" as unknown as boolean }\n      : {}\n    : { inert: value };\n}\n\n/** Mount both scenes for the entire shot but expose only the current scene to input. */\nexport function SceneTransition({\n  from,\n  to,\n  at = 0,\n  duration = 0.65,\n  effect = \"fade\",\n  className,\n  ...props\n}: SceneTransitionProps) {\n  const span = Number.isFinite(duration) ? Math.max(0.001, duration) : 0.65;\n  const m = useMoment({ at, rest: span });\n  const u = m.reduced ? 1 : progress(m.t, at, at + span, ease.inOut);\n  const reveal =\n    effect === \"fade\"\n      ? { opacity: u }\n      : {\n          clipPath:\n            effect === \"wipe\"\n              ? \"inset(0 \" + (100 - u * 100) + \"% 0 0)\"\n              : \"circle(\" + u * 72 + \"% at center)\",\n        };\n  return (\n    <div\n      data-slot=\"scene-transition\"\n      className={cn(\"gz-scene-transition\", className)}\n      {...props}\n    >\n      <div\n        {...inactive(u >= 0.5)}\n        style={{ visibility: u === 1 ? \"hidden\" : undefined }}\n      >\n        {from}\n      </div>\n      <div\n        {...inactive(u < 0.5)}\n        style={{ ...reveal, visibility: u === 0 ? \"hidden\" : undefined }}\n      >\n        {to}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

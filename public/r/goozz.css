@@ -4396,6 +4396,48 @@
   .gz-inbox li > [role="img"] { width: var(--gz-space-3); height: var(--gz-space-3); background: var(--gz-primary); border-radius: 50%; }
 }
 
+@layer components {
+  /* Scene kit. Keep visual overlays outside pointer and keyboard routing. */
+  .gz-scene {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--gz-radius-lg);
+    background: var(--gz-page-sky);
+  }
+  .gz-scene > .gz-parallax, .gz-backdrop, .gz-scene__bleed, .gz-light-rig,
+  .gz-atmosphere, .gz-emitter, .gz-scene__hud { position: absolute; inset: 0; }
+  .gz-scene > .gz-parallax { height: 100%; aspect-ratio: auto; border-radius: inherit; }
+  .gz-scene__bleed > :is(img, svg, video, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gz-scene__hud, .gz-light-rig, .gz-atmosphere, .gz-emitter { pointer-events: none; }
+  .gz-parallax__layer > :is(.gz-emitter,.gz-atmosphere,.gz-light-rig) { pointer-events: none; }
+  .gz-scene__hud > * { pointer-events: auto; }
+  .gz-backdrop { background: linear-gradient(var(--gz-page-sky),var(--gz-surface-top)); }
+  .gz-light-rig {
+    background:
+      radial-gradient(ellipse at var(--gz-scene-x) var(--gz-scene-y), var(--gz-scene-glow),transparent 62%),
+      linear-gradient(to top,var(--gz-contact),transparent var(--gz-scene-fill));
+  }
+  .gz-light-rig[data-light="moonlight"] { background-color: color-mix(in srgb, var(--gz-outline) 42%, var(--gz-accent)); mix-blend-mode: multiply; }
+  .gz-atmosphere { background: linear-gradient(transparent 10%, var(--gz-surface-top) 55%, transparent 90%); }
+  .gz-contact-shadow { display: inline-grid; position: relative; isolation: isolate; }
+  .gz-contact-shadow::before { content: ""; position: absolute; inset: 86% 3% -5%; z-index: -1; background: radial-gradient(ellipse,var(--gz-contact),transparent 70%); pointer-events: none; }
+  .gz-emitter { color: var(--gz-reward); overflow: hidden; }
+  .gz-emitter i { position: absolute; width: clamp(3px, 1cqw, 14px); aspect-ratio: 1; background-color: currentColor; border-radius: 50%; translate: -50% -50%; }
+  .gz-emitter[data-kind="fireflies"] i { box-shadow: 0 0 14px var(--gz-reward); background: var(--gz-surface-top); }
+  .gz-emitter[data-kind="leaves"] i { aspect-ratio: 1.6; border-radius: 100% 0; }
+  .gz-emitter[data-kind="leaves"] i:nth-child(3n) { color: var(--gz-success-bright); }
+  .gz-emitter[data-kind="leaves"] i:nth-child(3n+1) { color: var(--gz-primary); }
+  .gz-emitter[data-kind="snow"] { color: var(--gz-surface-top); }
+  .gz-emitter[data-kind="rain"] { color: var(--gz-accent); }
+  .gz-emitter[data-kind="rain"] i { width: clamp(1px, .23cqw, 4px); aspect-ratio: .08; }
+  .gz-emitter[data-kind="burst"] i { border-radius: 0; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); width: clamp(6px, 2cqw, 32px); }
+  .gz-scene-transition { display: grid; grid-template-columns: minmax(0,1fr); isolation: isolate; }
+  .gz-scene-transition > div { grid-area: 1 / 1; }
+}
+
 /* ==========================================================================
    Goozz UI: Liquid Glass material, after Apple's guidance:
    - Glass is a functional layer that floats over content: buttons, toggles,

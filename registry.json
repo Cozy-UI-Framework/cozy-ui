@@ -626,6 +626,60 @@
       ]
     },
     {
+      "name": "scene-math",
+      "type": "registry:lib",
+      "title": "Scene Math",
+      "description": "Sample cameras, lights and seeded particle fields at any frame.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/camera",
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/lib/scene-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:ui",
+      "title": "Scene",
+      "description": "Layer a diorama with a camera, lighting and stationary controls.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/parallax-scene",
+        "goozz-ui/goozz-ui/scene-math"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scene.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scene-effects",
+      "type": "registry:ui",
+      "title": "Scene Effects",
+      "description": "Compose atmosphere, weather, bursts and transitions on the frame clock.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/scene-math",
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scene-effects.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "parallax-scene",
       "type": "registry:ui",
       "title": "Parallax Scene",

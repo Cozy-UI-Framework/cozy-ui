@@ -457,6 +457,16 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/scene",
+      "title": "Scene",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/scene-effects",
+      "title": "Scene Effects",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/parallax-scene",
       "title": "Parallax Scene",
       "group": "Components"

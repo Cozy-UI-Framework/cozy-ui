@@ -8,16 +8,18 @@ export type MomentProps = { at?: number; scale?: number };
 
 /** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const on = () => setReduced(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
+  // Hydrate the server snapshot first so visibility and inert attributes reconcile.
+  return React.useSyncExternalStore(subscribeMotion, readMotion, () => false);
+}
+
+function readMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+}
+
+function subscribeMotion(onChange: () => void) {
+  const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  mq?.addEventListener("change", onChange);
+  return () => mq?.removeEventListener("change", onChange);
 }
 
 /**

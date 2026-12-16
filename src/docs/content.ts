@@ -29,6 +29,8 @@ import { doc as scoreboardDoc } from "./entries/scoreboard";
 import { doc as skill_chargeDoc } from "./entries/skill-charge";
 import { doc as victory_bannerDoc } from "./entries/victory-banner";
 import { doc as game_momentsDoc } from "./entries/game-moments";
+import { doc as sceneDoc } from "./entries/scene";
+import { doc as sceneEffectsDoc } from "./entries/scene-effects";
 import { doc as parallax_sceneDoc } from "./entries/parallax-scene";
 import { doc as parallax_layerDoc } from "./entries/parallax-layer";
 import { doc as paper_tearDoc } from "./entries/paper-tear";
@@ -624,7 +626,7 @@ const columns: ColumnDef<Plot>[] = [
   game_momentsDoc, speed_linesDoc, screen_flashDoc, character_portraitDoc, cut_inDoc, combo_counterDoc, scoreboardDoc, skill_chargeDoc, victory_bannerDoc,
   quest_logDoc, achievementsDoc, daily_rewardDoc,
   knobDoc, gaugeDoc, status_indicatorDoc, time_series_chartDoc,
-  parallax_sceneDoc, parallax_layerDoc, paper_tearDoc,
+  sceneDoc, sceneEffectsDoc, parallax_sceneDoc, parallax_layerDoc, paper_tearDoc,
   ...SPATIAL_DOCS.map((doc) => ({ ...doc, extraFiles: SPATIAL_FOUNDATION_FILES })),
 ];
 
@@ -701,7 +703,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],
-  ["Motion & video", ["display-text", "goozz-frame", "parallax-scene", "parallax-layer", "paper-tear"]],
+  ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
 ];
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
@@ -757,7 +759,7 @@ export const NAV: NavGroup[] = [
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "app-shell", "dashboard", "command-palette", "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "parallax-scene", "parallax-layer", "paper-tear"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "app-shell", "dashboard", "command-palette", "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

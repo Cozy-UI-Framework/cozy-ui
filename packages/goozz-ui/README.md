@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->151<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 67 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->153<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 67 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -56,6 +56,28 @@ function App() {
   return <main data-material="paper">…</main>;
 }
 ```
+
+## Scene kit
+
+Use [Scene](https://www.goozz.io/docs/components/scene/) to frame layered artwork. The camera moves the world and leaves the HUD in place. [Scene Effects](https://www.goozz.io/docs/components/scene-effects/) share the frame clock. For live playback remove the outer GoozzFrame.
+
+```tsx
+import { GoozzFrame, Scene, DepthLayer, SceneWeather } from "@goozz-ui/ui"
+
+export function Winter({ frame, fps = 30 }: { frame: number, fps?: number }) {
+  return (
+    <GoozzFrame time={frame / fps}>
+      <Scene shot="pan" light="morning" duration={8} loop>
+        <DepthLayer depth={0.3} overscan={8}><img src="/sky.webp" alt="" /></DepthLayer>
+        <DepthLayer depth={1} overscan={12}><img src="/village.webp" alt="Village" /></DepthLayer>
+        <SceneWeather kind="snow" seed={12} quality="low" />
+      </Scene>
+    </GoozzFrame>
+  )
+}
+```
+
+Supply your own images. For a renderer outside React, sample `sceneCamera(seconds, options)` and `sceneParticles(seconds, options)` on a 1000 × 1000 stage. These helpers and the DOM light overlays require no Three or XR runtime.
 
 ## App kit
 
