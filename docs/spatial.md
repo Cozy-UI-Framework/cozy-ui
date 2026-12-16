@@ -158,7 +158,7 @@ The kit's tooltip in depth: a wooden tag with a real pointer, standing off what 
 
 **SpatialDropdownMenu** 3D / XR
 
-The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a highlight that lifts.
+The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a flat row highlight.
 
 `label`, `children`, `open`, `width`
 

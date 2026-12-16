@@ -34,6 +34,7 @@ export default function TooltipDemo() {
 ### Source (components/ui/tooltip.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -49,12 +50,14 @@ function TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trig
 }
 function TooltipContent({ className, sideOffset = 6, children, ...props }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
-        {children}
-        <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
-      </TooltipPrimitive.Content>
-    </TooltipPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
+          {children}
+          <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
+        </TooltipPrimitive.Content>
+      </TooltipPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 

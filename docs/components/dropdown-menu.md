@@ -64,6 +64,7 @@ export default function DropdownMenuDemo() {
 ### Source (components/ui/dropdown-menu.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -168,16 +169,18 @@ function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.Comp
   const inputRef = React.useRef<HTMLInputElement>(null);
   const ctx = React.useMemo(() => ({ query, setQuery, inputRef }), [query]);
   return (
-    <DropdownMenuPrimitive.Portal>
-      <MenuSearchContext.Provider value={ctx}>
-        <DropdownMenuPrimitive.Content
-          data-slot="dropdown-menu-content"
-          sideOffset={sideOffset}
-          className={cn("gz-menu", className)}
-          {...props}
-        />
-      </MenuSearchContext.Provider>
-    </DropdownMenuPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <DropdownMenuPrimitive.Portal>
+        <MenuSearchContext.Provider value={ctx}>
+          <DropdownMenuPrimitive.Content {...theme}
+            data-slot="dropdown-menu-content"
+            sideOffset={sideOffset}
+            className={cn("gz-menu", className)}
+            {...props}
+          />
+        </MenuSearchContext.Provider>
+      </DropdownMenuPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 type Searchable = { /** Extra words the search matches, e.g. synonyms. */ keywords?: string[] };

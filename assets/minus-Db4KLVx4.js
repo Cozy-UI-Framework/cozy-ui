@@ -1,1 +1,0 @@
-import{Wn as e}from"./index-B3AoL2bl.js";var t=e(`minus`,[`M5 12h14`]);export{t};

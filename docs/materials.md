@@ -1,8 +1,8 @@
 # Materials
 
-Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
+Four materials, one set of components: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
 
-[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
 
 ## Turn it on
 
@@ -268,19 +268,53 @@ To pick the face yourself, whatever the material, set `data-font` on the page or
 | `data-font="sans"` | Goozz Sans Text and Display |
 | `data-font="paper"` | Goozz Paper |
 
+## Business
+
+Compact controls for data-heavy 2D apps. Add a customer, then search or sort the accounts below.
+
+data-material="business"
+
+### Design language
+
+1. **Stable controls.** Buttons stay in place when pressed so repeated actions hit the same target.
+2. **Readable numbers.** Tabular digits and right-aligned amounts make columns easier to compare.
+3. **Clear hierarchy.** Thin dividers separate records. Floating menus and dialogs cast a deeper shadow.
+
+### Anatomy
+
+| Fields | 6px corners and a visible focus ring |
+|---|---|
+| Rows | 40px minimum for data cells |
+| Actions | Solid palette colours without gloss |
+
+#### Use it for
+
+- CRM and operations dashboards
+- Forms and account settings
+
+#### Think twice
+
+- 3D scenes and game HUDs that rely on depth cues
+
+```html
+<section data-material="business" data-palette="river">…</section>
+```
+
+Included in styles.css and goozz.css. Menus and dialogs follow the Business section that opens them, including its palette. Demo records reset on reload.
+
 ## Side by side
 
 The same part, in each material:
 
-| Part | Plastic | Glass | Paper |
-|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall |
-| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline |
-| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching |
-| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells |
-| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper |
-| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears |
+| Part | Plastic | Glass | Paper | Business |
+|---|---|---|---|---|
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
+| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
+| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
+| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells | Flat fields with focus rings |
+| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper | Goozz Sans with tabular figures |
+| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ## Readable by default
 

@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.28.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.21 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 3 materials (Plastic, Liquid Glass, Paper), 15 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.29.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.22 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 15 guide pages, 12 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -100,7 +100,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Goozz UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
-   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. A page can mix them by section.
+   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. Use data-material="business" for compact 2D applications. A page can mix them by section.
    - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
    - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
@@ -135,7 +135,7 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 
 **Games & simulations**: A full 2D Game Kit (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
 
-**Five palettes & three materials**: Village, Meadow, Lotus, River and Lantern (dark), plus three materials (Plastic, Liquid Glass and Paper) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
+**Five palettes & four materials**: Village, Meadow, Lotus, River and Lantern (dark), plus four materials (Plastic, Liquid Glass, Paper and Business) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
 
 **Goozz Icons**: 160 cozy line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. [Browse the gallery](https://www.goozz.io/docs/icons/).
 
@@ -519,9 +519,9 @@ Docs: https://www.goozz.io/docs/palettes/
 
 ## Materials
 
-Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.
+Four materials, one set of components: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
 
-[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
 
 ### Turn it on
 
@@ -787,19 +787,53 @@ To pick the face yourself, whatever the material, set `data-font` on the page or
 | `data-font="sans"` | Goozz Sans Text and Display |
 | `data-font="paper"` | Goozz Paper |
 
+### Business
+
+Compact controls for data-heavy 2D apps. Add a customer, then search or sort the accounts below.
+
+data-material="business"
+
+#### Design language
+
+1. **Stable controls.** Buttons stay in place when pressed so repeated actions hit the same target.
+2. **Readable numbers.** Tabular digits and right-aligned amounts make columns easier to compare.
+3. **Clear hierarchy.** Thin dividers separate records. Floating menus and dialogs cast a deeper shadow.
+
+#### Anatomy
+
+| Fields | 6px corners and a visible focus ring |
+|---|---|
+| Rows | 40px minimum for data cells |
+| Actions | Solid palette colours without gloss |
+
+##### Use it for
+
+- CRM and operations dashboards
+- Forms and account settings
+
+##### Think twice
+
+- 3D scenes and game HUDs that rely on depth cues
+
+```html
+<section data-material="business" data-palette="river">…</section>
+```
+
+Included in styles.css and goozz.css. Menus and dialogs follow the Business section that opens them, including its palette. Demo records reset on reload.
+
 ### Side by side
 
 The same part, in each material:
 
-| Part | Plastic | Glass | Paper |
-|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall |
-| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline |
-| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching |
-| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells |
-| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper |
-| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears |
+| Part | Plastic | Glass | Paper | Business |
+|---|---|---|---|---|
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
+| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
+| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
+| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells | Flat fields with focus rings |
+| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper | Goozz Sans with tabular figures |
+| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ### Readable by default
 
@@ -1536,7 +1570,7 @@ The kit's tooltip in depth: a wooden tag with a real pointer, standing off what 
 
 **SpatialDropdownMenu** 3D / XR
 
-The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a highlight that lifts.
+The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a flat row highlight.
 
 `label`, `children`, `open`, `width`
 
@@ -5472,7 +5506,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 154 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, three materials (Plastic, Liquid Glass and Paper) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 154 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -5488,7 +5522,7 @@ Yes. Any React 18 or 19 project set up for shadcn/ui with Tailwind CSS v4 works.
 
 ### Which materials does it have?
 
-Three: Plastic (soft plastic, the default; the material picker on the home page labels it Original), Liquid Glass (clear capsules and frosted boards) and Paper (a coloured-pencil sketch; the draw-on animation is opt-in). Switch with data-material="plastic", "glass" or "paper" on the page or on one section; every component has all three looks, in 2D and in Goozz Spatial.
+Plastic is the default. Set data-material to glass for translucent controls, paper for a coloured-pencil sketch or business for compact 2D forms and tables. Goozz Spatial supports Plastic, Liquid Glass and Paper.
 
 ### Which icons does it use?
 
@@ -7615,6 +7649,7 @@ export default function TooltipDemo() {
 ### Source (components/ui/tooltip.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -7630,12 +7665,14 @@ function TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trig
 }
 function TooltipContent({ className, sideOffset = 6, children, ...props }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
-        {children}
-        <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
-      </TooltipPrimitive.Content>
-    </TooltipPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
+          {children}
+          <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
+        </TooltipPrimitive.Content>
+      </TooltipPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 
@@ -7692,6 +7729,7 @@ export default function DialogDemo() {
 ### Source (components/ui/dialog.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -7721,27 +7759,29 @@ function DialogContent({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
   return (
-    <DialogPortal>
-      <DialogOverlay />
-      <DialogPrimitive.Content
-        onOpenAutoFocus={(e) => {
-          // keep keyboard focus inside, but don't jump into (and select) the first field
-          e.preventDefault();
-          (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
-          onOpenAutoFocus?.(e);
-        }}
-        tabIndex={-1}
-        data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
-        {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
-              <CloseGlyph />
-            </Button>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </DialogPortal>
+    <PortalTheme>{(theme) => (
+      <DialogPortal>
+        <DialogOverlay />
+        <DialogPrimitive.Content {...theme}
+          onOpenAutoFocus={(e) => {
+            // keep keyboard focus inside, but don't jump into (and select) the first field
+            e.preventDefault();
+            (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
+            onOpenAutoFocus?.(e);
+          }}
+          tabIndex={-1}
+          data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
+          {children}
+          {showCloseButton && (
+            <DialogPrimitive.Close asChild>
+              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+                <CloseGlyph />
+              </Button>
+            </DialogPrimitive.Close>
+          )}
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    )}</PortalTheme>
   );
 }
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -8732,6 +8772,7 @@ export default function SheetDemo() {
 ### Source (components/ui/sheet.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -8756,27 +8797,29 @@ function SheetContent({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
   return (
-    <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
-      <SheetPrimitive.Content
-        onOpenAutoFocus={(e) => {
-          // keep keyboard focus inside, but don't jump into (and select) the first field
-          e.preventDefault();
-          (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
-          onOpenAutoFocus?.(e);
-        }}
-        tabIndex={-1}
-        data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
-        {children}
-        {showCloseButton && (
-          <SheetPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
-              <CloseGlyph />
-            </Button>
-          </SheetPrimitive.Close>
-        )}
-      </SheetPrimitive.Content>
-    </SheetPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <SheetPrimitive.Portal>
+        <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
+        <SheetPrimitive.Content {...theme}
+          onOpenAutoFocus={(e) => {
+            // keep keyboard focus inside, but don't jump into (and select) the first field
+            e.preventDefault();
+            (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
+            onOpenAutoFocus?.(e);
+          }}
+          tabIndex={-1}
+          data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
+          {children}
+          {showCloseButton && (
+            <SheetPrimitive.Close asChild>
+              <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
+                <CloseGlyph />
+              </Button>
+            </SheetPrimitive.Close>
+          )}
+        </SheetPrimitive.Content>
+      </SheetPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -9083,6 +9126,7 @@ export default function SelectDemo() {
 ### Source (components/ui/select.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -9109,17 +9153,19 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
 }
 function SelectContent({ className, children, position = "popper", sideOffset = 6, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        data-slot="select-content"
-        position={position}
-        sideOffset={sideOffset}
-        className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
-        {...props}
-      >
-        <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content {...theme}
+          data-slot="select-content"
+          position={position}
+          sideOffset={sideOffset}
+          className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
+          {...props}
+        >
+          <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
@@ -9210,6 +9256,7 @@ export default function DropdownMenuDemo() {
 ### Source (components/ui/dropdown-menu.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -9314,16 +9361,18 @@ function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.Comp
   const inputRef = React.useRef<HTMLInputElement>(null);
   const ctx = React.useMemo(() => ({ query, setQuery, inputRef }), [query]);
   return (
-    <DropdownMenuPrimitive.Portal>
-      <MenuSearchContext.Provider value={ctx}>
-        <DropdownMenuPrimitive.Content
-          data-slot="dropdown-menu-content"
-          sideOffset={sideOffset}
-          className={cn("gz-menu", className)}
-          {...props}
-        />
-      </MenuSearchContext.Provider>
-    </DropdownMenuPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <DropdownMenuPrimitive.Portal>
+        <MenuSearchContext.Provider value={ctx}>
+          <DropdownMenuPrimitive.Content {...theme}
+            data-slot="dropdown-menu-content"
+            sideOffset={sideOffset}
+            className={cn("gz-menu", className)}
+            {...props}
+          />
+        </MenuSearchContext.Provider>
+      </DropdownMenuPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 type Searchable = { /** Extra words the search matches, e.g. synonyms. */ keywords?: string[] };
@@ -9432,6 +9481,7 @@ export default function PopoverDemo() {
 ### Source (components/ui/popover.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -9447,12 +9497,14 @@ function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Ancho
 }
 function PopoverContent({ className, align = "center", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
-        {children}
-        <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
-      </PopoverPrimitive.Content>
-    </PopoverPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
+          {children}
+          <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 
@@ -17263,6 +17315,7 @@ export default function Demo() {
 ### Source (components/ui/reward-reveal.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -17395,58 +17448,60 @@ function RewardReveal<T = unknown>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPortal>
-        <DialogOverlay className="gz-reward__overlay" />
-        <DialogPrimitive.Content
-          data-slot="reward-reveal"
-          data-variant={variant}
-          tabIndex={-1}
-          className={cn("gz-dialog gz-reward", className)}
-          style={{ "--stagger": `${stagger}ms` } as React.CSSProperties}
-          onOpenAutoFocus={(e) => { e.preventDefault(); claimRef.current?.focus({ preventScroll: true }); }}
-        >
-          <div className="gz-reward__hero" aria-hidden>
-            <div className="gz-reward__rays" />
-            {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
-            <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
-            <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
-            <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
-          </div>
-          <div className="gz-reward__head">
-            <DialogTitle className="gz-reward__title">{title}</DialogTitle>
-            {subtitle != null ? <DialogDescription className="gz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="gz-sr-only">{summary}</DialogDescription>}
-          </div>
-          <ul className="gz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
-            {rewards.map((r, i) => (
-              <li
-                key={r.id}
-                className="gz-reward__item"
-                data-rarity={r.rarity}
-                style={{ ...rarityStyle(r.rarity, rarities), "--i": i } as React.CSSProperties}
-              >
-                <span className="gz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
-                {r.amount != null && r.amount > 1 && <span className="gz-reward__amount" aria-hidden>×{r.amount}</span>}
-                <span className="gz-reward__name">{r.name}</span>
-                {r.rarity && <span className="gz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="gz-sr-only" role="status">{said}</p>
-          <div className="gz-reward__actions">
-            <Button ref={claimRef} size="lg" variant="reward" className="gz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
-            {secondaryAction && (
-              <Button size="lg" variant="secondary" disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</Button>
+      <PortalTheme>{(theme) => (
+        <DialogPortal>
+          <DialogOverlay className="gz-reward__overlay" />
+          <DialogPrimitive.Content {...theme}
+            data-slot="reward-reveal"
+            data-variant={variant}
+            tabIndex={-1}
+            className={cn("gz-dialog gz-reward", className)}
+            style={{ "--stagger": `${stagger}ms` } as React.CSSProperties}
+            onOpenAutoFocus={(e) => { e.preventDefault(); claimRef.current?.focus({ preventScroll: true }); }}
+          >
+            <div className="gz-reward__hero" aria-hidden>
+              <div className="gz-reward__rays" />
+              {hero ?? (variant === "chest" ? <Chest /> : variant === "level-up" ? <LevelUp level={level} /> : <Star className="gz-reward__bigstar" size={110} />)}
+              <Star className="gz-reward__spark gz-reward__spark--a" size={22} />
+              <Star className="gz-reward__spark gz-reward__spark--b" size={16} />
+              <Star className="gz-reward__spark gz-reward__spark--c" size={14} />
+            </div>
+            <div className="gz-reward__head">
+              <DialogTitle className="gz-reward__title">{title}</DialogTitle>
+              {subtitle != null ? <DialogDescription className="gz-reward__subtitle">{subtitle}</DialogDescription> : <DialogDescription className="gz-sr-only">{summary}</DialogDescription>}
+            </div>
+            <ul className="gz-reward__list" aria-label={L.rewards} data-count={rewards.length}>
+              {rewards.map((r, i) => (
+                <li
+                  key={r.id}
+                  className="gz-reward__item"
+                  data-rarity={r.rarity}
+                  style={{ ...rarityStyle(r.rarity, rarities), "--i": i } as React.CSSProperties}
+                >
+                  <span className="gz-reward__icon" aria-hidden><GameIcon icon={r.icon} alt="" /></span>
+                  {r.amount != null && r.amount > 1 && <span className="gz-reward__amount" aria-hidden>×{r.amount}</span>}
+                  <span className="gz-reward__name">{r.name}</span>
+                  {r.rarity && <span className="gz-reward__rarity" aria-hidden>{rarityLabel(r.rarity, rarities)}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="gz-sr-only" role="status">{said}</p>
+            <div className="gz-reward__actions">
+              <Button ref={claimRef} size="lg" variant="reward" className="gz-reward__claim" onClick={() => onClaim?.()}>{L.claim}</Button>
+              {secondaryAction && (
+                <Button size="lg" variant="secondary" disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</Button>
+              )}
+            </div>
+            {showCloseButton && (
+              <DialogPrimitive.Close asChild>
+                <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+                  <CloseGlyph />
+                </Button>
+              </DialogPrimitive.Close>
             )}
-          </div>
-          {showCloseButton && (
-            <DialogPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
-                <CloseGlyph />
-              </Button>
-            </DialogPrimitive.Close>
-          )}
-        </DialogPrimitive.Content>
-      </DialogPortal>
+          </DialogPrimitive.Content>
+        </DialogPortal>
+      )}</PortalTheme>
     </Dialog>
   );
 }
@@ -17576,6 +17631,7 @@ export default function Demo() {
 ### Source (components/ui/game-menu.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -17804,87 +17860,89 @@ function GameMenu<T = unknown>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPortal>
-        <DialogOverlay className="gz-gamemenu__overlay" />
-        <DialogPrimitive.Content
-          data-slot="game-menu"
-          data-view={asking ? "confirm" : view}
-          tabIndex={-1}
-          className={cn("gz-dialog gz-gamemenu", className)}
-          onOpenAutoFocus={(e) => { e.preventDefault(); focusIn(listRef.current, "button:not([aria-disabled=true])"); }}
-          onEscapeKeyDown={(e) => {
-            if (asking) { e.preventDefault(); setAsking(null); }
-            else if (view === "settings") { e.preventDefault(); setView("main"); }
-          }}
-        >
-          {asking ? (
-            <div className="gz-gamemenu__confirm">
-              <DialogTitle className="gz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
-              <DialogDescription className="gz-sr-only">{asking.label}</DialogDescription>
-              <div className="gz-gamemenu__buttons">
-                <Button ref={cancelRef} variant="secondary" size="lg" onClick={() => setAsking(null)}>{L.cancel}</Button>
-                <Button variant={asking.destructive ? "destructive" : "default"} size="lg" onClick={() => { const id = asking.id; setAsking(null); onAction?.(id); }}>{asking.label}</Button>
+      <PortalTheme>{(theme) => (
+        <DialogPortal>
+          <DialogOverlay className="gz-gamemenu__overlay" />
+          <DialogPrimitive.Content {...theme}
+            data-slot="game-menu"
+            data-view={asking ? "confirm" : view}
+            tabIndex={-1}
+            className={cn("gz-dialog gz-gamemenu", className)}
+            onOpenAutoFocus={(e) => { e.preventDefault(); focusIn(listRef.current, "button:not([aria-disabled=true])"); }}
+            onEscapeKeyDown={(e) => {
+              if (asking) { e.preventDefault(); setAsking(null); }
+              else if (view === "settings") { e.preventDefault(); setView("main"); }
+            }}
+          >
+            {asking ? (
+              <div className="gz-gamemenu__confirm">
+                <DialogTitle className="gz-gamemenu__title">{asking.confirm || L.sure}</DialogTitle>
+                <DialogDescription className="gz-sr-only">{asking.label}</DialogDescription>
+                <div className="gz-gamemenu__buttons">
+                  <Button ref={cancelRef} variant="secondary" size="lg" onClick={() => setAsking(null)}>{L.cancel}</Button>
+                  <Button variant={asking.destructive ? "destructive" : "default"} size="lg" onClick={() => { const id = asking.id; setAsking(null); onAction?.(id); }}>{asking.label}</Button>
+                </div>
               </div>
-            </div>
-          ) : view === "settings" ? (
-            <div className="gz-gamemenu__settings">
-              <div className="gz-gamemenu__bar">
-                <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
-                  <ChevronLeft size={20} strokeWidth={3.2} />
-                </Button>
-                <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
+            ) : view === "settings" ? (
+              <div className="gz-gamemenu__settings">
+                <div className="gz-gamemenu__bar">
+                  <Button ref={backRef} variant="outline" size="icon-sm" aria-label={L.back} onClick={() => setView("main")}>
+                    <ChevronLeft size={20} strokeWidth={3.2} />
+                  </Button>
+                  <DialogTitle className="gz-gamemenu__title">{L.settings}</DialogTitle>
+                </div>
+                <DialogDescription className="gz-sr-only">{title}</DialogDescription>
+                {tabs && sections.length > 1 ? (
+                  <Tabs value={activeTab} onValueChange={setTab} className="gz-gamemenu__tabs">
+                    <TabsList aria-label={L.settings}>
+                      {sections.map(([name]) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
+                    </TabsList>
+                    {sections.map(([name, list]) => (
+                      <TabsContent key={name} value={name} className="gz-gamemenu__panel">{list.map(row)}</TabsContent>
+                    ))}
+                  </Tabs>
+                ) : (
+                  <div className="gz-gamemenu__sections">
+                    {sections.map(([name, list]) => (
+                      <section key={name} className="gz-gamemenu__section" aria-label={name}>
+                        {sections.length > 1 && <h3 className="gz-gamemenu__heading">{name}</h3>}
+                        <div className="gz-gamemenu__panel">{list.map(row)}</div>
+                      </section>
+                    ))}
+                  </div>
+                )}
               </div>
-              <DialogDescription className="gz-sr-only">{title}</DialogDescription>
-              {tabs && sections.length > 1 ? (
-                <Tabs value={activeTab} onValueChange={setTab} className="gz-gamemenu__tabs">
-                  <TabsList aria-label={L.settings}>
-                    {sections.map(([name]) => <TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
-                  </TabsList>
-                  {sections.map(([name, list]) => (
-                    <TabsContent key={name} value={name} className="gz-gamemenu__panel">{list.map(row)}</TabsContent>
-                  ))}
-                </Tabs>
-              ) : (
-                <div className="gz-gamemenu__sections">
-                  {sections.map(([name, list]) => (
-                    <section key={name} className="gz-gamemenu__section" aria-label={name}>
-                      {sections.length > 1 && <h3 className="gz-gamemenu__heading">{name}</h3>}
-                      <div className="gz-gamemenu__panel">{list.map(row)}</div>
-                    </section>
+            ) : (
+              <>
+                <div className="gz-gamemenu__head">
+                  <DialogTitle className="gz-gamemenu__title">{title}</DialogTitle>
+                  {description != null ? <DialogDescription className="gz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="gz-sr-only">{L.menu}</DialogDescription>}
+                </div>
+                <div ref={listRef} className="gz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
+                  {all.map((it) => (
+                    <Button
+                      key={it.id}
+                      type="button"
+                      size="lg"
+                      variant={it.destructive ? "destructive" : it.id === primaryId ? "default" : "secondary"}
+                      aria-disabled={it.disabled || undefined}
+                      data-id={it.id}
+                      className="gz-gamemenu__item"
+                      onClick={() => pick(it)}
+                    >
+                      {it.icon != null && <span className="gz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
+                      <span className="gz-gamemenu__text">
+                        {it.label}
+                        {it.hint && <small>{it.hint}</small>}
+                      </span>
+                    </Button>
                   ))}
                 </div>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="gz-gamemenu__head">
-                <DialogTitle className="gz-gamemenu__title">{title}</DialogTitle>
-                {description != null ? <DialogDescription className="gz-gamemenu__subtitle">{description}</DialogDescription> : <DialogDescription className="gz-sr-only">{L.menu}</DialogDescription>}
-              </div>
-              <div ref={listRef} className="gz-gamemenu__list" role="group" aria-label={L.menu} onKeyDown={arrows}>
-                {all.map((it) => (
-                  <Button
-                    key={it.id}
-                    type="button"
-                    size="lg"
-                    variant={it.destructive ? "destructive" : it.id === primaryId ? "default" : "secondary"}
-                    aria-disabled={it.disabled || undefined}
-                    data-id={it.id}
-                    className="gz-gamemenu__item"
-                    onClick={() => pick(it)}
-                  >
-                    {it.icon != null && <span className="gz-gamemenu__icon" aria-hidden><GameIcon icon={it.icon} alt="" /></span>}
-                    <span className="gz-gamemenu__text">
-                      {it.label}
-                      {it.hint && <small>{it.hint}</small>}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-            </>
-          )}
-        </DialogPrimitive.Content>
-      </DialogPortal>
+              </>
+            )}
+          </DialogPrimitive.Content>
+        </DialogPortal>
+      )}</PortalTheme>
     </Dialog>
   );
 }
@@ -28769,7 +28827,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInput } from "@goozz-ui/ui/s
 
 Built from the same numbers as the 2D `.gz-input`: 48px tall (--gz-size-control-md), its text 8px from the top and bottom (--gz-space-2) and 16px from the sides (--gz-space-4) inside a 3px --gz-border-thick border, corners of 12px, the well lightening from --gz-surface-sunken to --gz-surface in its first 14px under the well shadows, and the type at size-md (16px on a 23.2px line).
 
-Hovered, the well runs out at --gz-surface-top. With the focus, from the keyboard or from a press, the rim takes --gz-primary with a 1px hairline of it inside, the face is --gz-surface-top and the caret is --gz-primary: there is no ring, as `.gz-input:focus` has `outline: none`. A selection is --gz-reward at 45% behind the text, and the text keeps its colour.
+Hovered, the well runs out at --gz-surface-top. With the focus, from the keyboard or from a press, the rim takes --gz-text, the face is --gz-surface-top and the caret is --gz-text: there is no ring, as `.gz-input:focus` has `outline: none`. A selection is --gz-reward at 45% behind the text, and the text keeps its colour.
 
 It is a real text field. Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` and the mirror holds an `<input>` with the value and the selection: typing, paste, cut, undo, IME composition, word to word with Alt or Option and the arrows, Select All, and what a screen reader reads are the browser's own, exactly as for the 2D Input. Tab reaches the field in the order the controls were mounted.
 
@@ -28777,7 +28835,7 @@ On the face: a press puts the caret where the ray meets it and brings the keyboa
 
 A line longer than the field scrolls along itself to keep the caret in view, and no further than its own end. The caret is 2px wide (--gz-border-thin) and blinks every 500ms; it shows again with every change, as a caret does while you type.
 
-Under Liquid Glass the field is cut from the glass of the board (--gz-surface at --gz-glass-board, no sheen) behind a clear 3px border; hovered it shows the plastic well, as glass.css cascades, and with the focus it keeps --gz-surface-top at 88% behind a primary rim.
+Under Liquid Glass the field is cut from the glass of the board (--gz-surface at --gz-glass-board, no sheen) behind a clear 3px border; hovered it shows the plastic well, as glass.css cascades, and with the focus it keeps --gz-surface-top at 88% behind a text-coloured rim.
 
 Not built: typing inside a WebXR session, which has no system keyboard yet (the field needs a physical keyboard or the one of a phone or tablet); the IME candidate window appears at the place of the mirror in the page, not at the field in the scene.
 
@@ -33738,7 +33796,7 @@ export { SpatialTooltip };
 
 ## Spatial Dropdown Menu
 
-3D dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a highlight that lifts the row 2px on a 3px drop. The row parts are exported for the select.
+3D dropdown menu, the `.gz-menu` of the kit with real depth: a board on a 3px outline that pops in under the control that names it, and fades out when a row is chosen, on Escape or Tab, or on a press outside. A search at its head stands outside the board's window, and the rows scroll under it, keeping only those that hold every word of the query: items 40px tall, with labels, separators and shortcuts, and a flat row highlight the row 2px on a 3px drop. The row parts are exported for the select.
 
 Docs: https://www.goozz.io/docs/components/spatial-dropdown-menu/
 
@@ -33772,8 +33830,8 @@ import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu,
 | defaultOpen | `boolean` | `false` | Whether the board is open when it first appears. |
 | onOpenChange | `(open: boolean) => void` | – | Called when the board opens or closes by itself. |
 | width | `number` | `200` | The board's width, in design px — the min-width of .gz-menu. The rows fill it, and the scrollbar stands at the window's inner edge when the rows go past it. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: a board on a 3px outline, highlighted rows of secondary under the satin dome. Liquid Glass: a clear board, and a highlighted row a clear capsule with the glass rim (glass.css). |
-| SpatialMenuSearch props | `placeholder, emptyText, label, value, defaultValue, onValueChange, material` | `"Search…", "Nothing found"` | The search row, declared first among the children. It stands outside the board's window (the 2D wrap is sticky), on the field of the kit (.gz-menu__search): a well on a thin border, the search glyph before the writing, a primary rim with the focus. Every word of the query must stand in a row's label or keywords, case and accents folded away ("Café" matches "cafe", đ a d), as the 2D search matches; the labels and the separators go while a query is typed, and a board left with nothing says emptyText. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: a board on a 3px outline, highlighted rows in the sunken surface colour. Liquid Glass: a clear board, and a highlighted row a clear capsule with the glass rim (glass.css). |
+| SpatialMenuSearch props | `placeholder, emptyText, label, value, defaultValue, onValueChange, material` | `"Search…", "Nothing found"` | The search row, declared first among the children. It stands outside the board's window (the 2D wrap is sticky), on the field of the kit (.gz-menu__search): a well on a thin border, the search glyph before the writing, a text-coloured rim with the focus. Every word of the query must stand in a row's label or keywords, case and accents folded away ("Café" matches "cafe", đ a d), as the 2D search matches; the labels and the separators go while a query is typed, and a board left with nothing says emptyText. |
 
 The board is the kit's floating layer (`SpatialLayer`, kind `menu`): its look, its place under the trigger, its pop in and its fade out are decided there from the rule, once. It scrolls when the rows go past it, as `.gz-menu` does (`overflow-y: auto`), with the scrollbar at the window's inner edge, outside the rule's padding.
 
@@ -33781,7 +33839,7 @@ The rows are a `SpatialList` from the first row, whatever their number: only the
 
 The search row stands outside the board's window, over what it shows: the 2D wrap is sticky (`position: sticky`), so the rows scroll under it and its background is the board's own (`background: inherit`), painted with the slice of the board's gradient that stands behind it. The rows start below it, as they do in 2D, where the wrap is in the flow at the top of the scroll; the scrollbar runs the window's whole height, beside the search too.
 
-The highlight is the focus indicator: `.gz-menu__item` has `outline: none`, so a row the keyboard is on lifts 2px on a 3px drop, exactly where the pointer puts it. The typeahead of the 2D menu (Radix's own) is on the mirror: a printable key moves to the next row whose name starts with what has been typed, forgotten a second after the last key.
+The highlight is the focus indicator: `.gz-menu__item` has `outline: none`, so the keyboard and pointer use the same flat highlight. The typeahead of the 2D menu (Radix's own) is on the mirror: a printable key moves to the next row whose name starts with what has been typed, forgotten a second after the last key.
 
 A sub-menu (`SpatialMenuSub`) is a board of the same parts standing beside its row, out of the board's own window as the 2D content stands out of its own. It opens when the row is chosen, and closes with Escape or a press outside, or when its row scrolls out of the board. Radix also opens it with ArrowRight from the row and closes it with ArrowLeft; the mirror does not carry those two keys yet.
 
@@ -33887,16 +33945,14 @@ export default function SpatialDropdownMenuDemo() {
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
 import * as React from "react";
 import * as THREE from "three";
-import { useFrame } from "@react-three/fiber";
-import { cssGradient } from "../css";
-import { paintBackground, paintGradient } from "../gradient";
+import { paintBackground } from "../gradient";
 import { useSpatialField } from "../field";
 import { SpatialTextEntry } from "../text-entry";
 import { SpatialGlyph } from "../glyph";
 import { SPATIAL_HOLDS_TRIGGER, SpatialLayer, useSpatialLayerSpace } from "../layer";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialList } from "../list";
-import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_PAINT, MENU_SEARCH, menuMatches, reduceMenuOpen, type MenuState } from "../menu-state";
+import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_SEARCH, menuMatches, reduceMenuOpen, type MenuState } from "../menu-state";
 import { MENU_RADIO_DOT, paintRadioDot } from "../menu-paint";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialValue } from "../state";
@@ -33907,7 +33963,7 @@ import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 import { SpatialTriggerContext, SpatialTriggerOpensContext, useOptionalSpatialContext, useSpatialControl, useSpatialTrigger } from "../input";
 import { SUB_BOARD_SUFFIX, mirrorLayerDom, setPlace } from "../mirror-state";
 import { SpatialSetMember } from "../list-set";
-import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
+import { useKitAnimation, useSpatialPose } from "../use-motion";
 import { useOpenState } from "../use-open";
 
 export type SpatialMenuVariant =
@@ -33963,79 +34019,56 @@ const indicatorCentre = (box: SpatialMenuRowBox, px: (value: number) => number):
 
 /**
  * One row of the board, as .gz-menu__item draws it: at rest only its label, its shortcut at the right and its
- * indicator; highlighted — the pointer over it, the keyboard on it, or its own sub-menu open — a block of
- * --gz-secondary under the kit's satin dome (MENU_PAINT.dome), lifted 2px on a 3px drop of --gz-outline. Under
- * Liquid Glass the highlight is the clear hover veil on a capsule with the glass rim, as glass.css writes it.
+ * indicator. Pointer and keyboard highlights share a flat fill.
  */
 function MenuRow({ id, label, group, box, material, disabled = false, danger = false, shortcut, onPress, role = "menuitem", checked, indicator, chevron = false, open = false }: MenuRowProps) {
-  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   // A row that opens a sub-menu is Radix's sub-trigger: a menuitem that says what it opens and whether it is open.
   // A sub-menu row names the board it opens (its id is the board's), as Radix's sub-trigger names its content while open.
   const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });
   const highlighted = !disabled && (open || state.focused || state.phase === "hovered" || state.phase === "pressed");
 
-  // .gz-menu__item: transition translate var(--gz-motion-fast) var(--gz-motion-ease-bounce) — the highlight lifts the row 2px.
-  const rise = useSpatialTween(highlighted ? px(MENU.rowRise) : 0, tokens.motion.fast, tokens.motion.easeBounce);
-  const lifted = React.useRef<THREE.Group>(null);
-  useFrame(() => {
-    if (lifted.current) lifted.current.position.y = rise.current;
-  });
-
   if (!frame || !box) return null;
 
   const glass = colors.isGlass;
   const padRight = tokens.space["3"];
-  // .gz-menu__item[data-highlighted]: background var(--gz-shadow-plastic), var(--gz-secondary) — the dome over
-  // the face, inside the row's thin border, as a 2D background sits inside its border.
-  const dome = cssGradient(MENU_PAINT.dome, read);
-  const paintDome = React.useCallback(
-    (ctx: CanvasRenderingContext2D, k: number) => {
-      paintGradient(ctx, MENU_PAINT.dome, read, { x: tokens.border.thin * k, y: tokens.border.thin * k, w: (box.width - 2 * tokens.border.thin) * k, h: (box.height - 2 * tokens.border.thin) * k }, k);
-    },
-    [read, tokens.border.thin, box.width, box.height],
-  );
-
   return (
     <group position={frame.place(box)}>
-      <group ref={lifted}>
-        <SpatialSurface
-          size={[box.width * px(1), box.height * px(1)]}
-          tone={highlighted ? (danger ? "danger" : "secondary") : "surface"}
-          // The row's highlight is the focus indicator (the rule gives the item outline: none), not a ring.
-          state="rest"
-          material={material}
-          relief={highlighted && !glass ? "raised" : "flat"}
-          depth={highlighted && !glass ? MENU.rowDrop : 0}
-          band={0}
-          wall={colors.outline}
-          border={highlighted && !glass ? tokens.border.thin : 0}
-          radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
-          finish={highlighted && !glass ? "plain" : "none"}
-          veil={highlighted && glass ? "hover" : undefined}
-          animate={false}
-          opacity={disabled ? MENU.disabledOpacity : undefined}
-          paint={highlighted && !glass && dome ? paintDome : undefined}
-          handlers={pointerHandlers}
-          hitPadding={0}
-        >
-          {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
-          <SpatialText variant="small" tone={danger ? "danger" : "auto"} box={{ x: MENU.labelLeft, y: box.height / 2 }} maxWidth={box.width - MENU.labelLeft - padRight}>
-            {label}
+      <SpatialSurface
+        size={[box.width * px(1), box.height * px(1)]}
+        tone={highlighted ? "sunken" : "surface"}
+        // The row's highlight is the focus indicator (the rule gives the item outline: none), not a ring.
+        state="rest"
+        material={material}
+        relief="flat"
+        depth={0}
+        band={0}
+        border={0}
+        radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
+        finish={highlighted && !glass ? "plain" : "none"}
+        veil={highlighted && glass ? "hover" : undefined}
+        animate={false}
+        opacity={disabled ? MENU.disabledOpacity : undefined}
+        handlers={pointerHandlers}
+        hitPadding={0}
+      >
+        {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
+        <SpatialText variant="small" tone={danger ? "danger" : "auto"} box={{ x: MENU.labelLeft, y: box.height / 2 }} maxWidth={box.width - MENU.labelLeft - padRight}>
+          {label}
+        </SpatialText>
+        {shortcut && (
+          // .gz-menu__shortcut: --gz-font-size-xs in --gz-text-muted at the right; highlighted, the row's own ink (color: inherit).
+          <SpatialText variant="tiny" tone={highlighted ? "auto" : "muted"} align="right" box={{ x: box.width - padRight, y: box.height / 2 }}>
+            {shortcut}
           </SpatialText>
-          {shortcut && (
-            // .gz-menu__shortcut: --gz-font-size-xs in --gz-text-muted at the right; highlighted, the row's own ink (color: inherit).
-            <SpatialText variant="tiny" tone={highlighted ? "auto" : "muted"} align="right" box={{ x: box.width - padRight, y: box.height / 2 }}>
-              {shortcut}
-            </SpatialText>
-          )}
-          {chevron && (
-            // A sub-menu row: the kit's chevron where a shortcut would stand (the 2D kit has no sub-menu rule).
-            <SpatialGlyph glyph="chevron" size={MENU.chevronSize} tone={highlighted ? "auto" : "muted"} at={{ x: box.width - padRight - MENU.chevronSize / 2, y: box.height / 2 }} />
-          )}
-          {indicator}
-        </SpatialSurface>
-      </group>
+        )}
+        {chevron && (
+          // A sub-menu row: the kit's chevron where a shortcut would stand (the 2D kit has no sub-menu rule).
+          <SpatialGlyph glyph="chevron" size={MENU.chevronSize} tone={highlighted ? "auto" : "muted"} at={{ x: box.width - padRight - MENU.chevronSize / 2, y: box.height / 2 }} />
+        )}
+        {indicator}
+      </SpatialSurface>
     </group>
   );
 }
@@ -34403,7 +34436,7 @@ function SpatialMenuSearch({ placeholder = "Search…", label, value, defaultVal
       <group position={frame.place({ x: wrap.x, y: wrap.y + wrap.height - MENU_SEARCH.wrapBorder, width: wrap.width, height: MENU_SEARCH.wrapBorder })}>
         <SpatialPaint size={{ width: wrap.width, height: MENU_SEARCH.wrapBorder }} paint={paintFoot} renderOrder={order + 3} />
       </group>
-      {/* .gz-menu__search: a field of the kit on a thin border — the well, the primary rim with the focus (finish field), the search glyph, then the writing. */}
+      {/* .gz-menu__search: a field of the kit on a thin border — the well, the text-coloured rim with the focus (finish field), the search glyph, then the writing. */}
       <group position={frame.place(searchBox)}>
         <SpatialSurface
           size={[searchBox.width * px(1), MENU_SEARCH.fieldHeight * px(1)]}
@@ -36733,8 +36766,8 @@ function LiveRow({
   );
 }
 
-/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
-const RING_WORDS = "var(--gz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px in. */
+const RING_WORDS = "var(--gz-text)";
 
 /** The footer strip (.gz-table__footer): the sunken face with the rule's light line along its top, and its cells. */
 function TableFooter({
@@ -37434,8 +37467,8 @@ function RowFace({
   );
 }
 
-/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
-const RING_WORDS = "var(--gz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px in. */
+const RING_WORDS = "var(--gz-text)";
 
 /**
  * One row of loading bars (data-table.tsx draws them aria-hidden at the real cell sizes): a bar per column, at
@@ -40366,12 +40399,12 @@ function MapPin({
         selected,
         focus: state.focused,
         alert: !!marker.alert,
-        ring: colors.ring,
+        ring: colors.text,
         danger: colors.danger,
         reward: colors.reward,
         scale: k,
       }),
-    [mark.canvasMargin, mark.width, mark.height, colour, look.pinCatchlight, colors.outline, colors.ring, colors.danger, colors.reward, selected, state.focused, marker.alert],
+    [mark.canvasMargin, mark.width, mark.height, colour, look.pinCatchlight, colors.outline, colors.text, colors.danger, colors.reward, selected, state.focused, marker.alert],
   );
   if (!frame) return null;
   const box: SpatialBox = { x: marker.x * unit - mark.width / 2, y: marker.y * unit - mark.height, width: mark.width, height: mark.height };
@@ -41303,15 +41336,15 @@ function PlaceSheetBoard({
         border: panel.closeBorder,
         background: mapMarkColour(read, PANEL_LOOK.panelBackground),
         outline: colors.outline,
-        ring: colors.ring,
+        ring: colors.text,
         focused: false,
-        focusRing: 3,
+        focusRing: 1,
         focusOffset: 2,
         shadow: panel.closeShadow,
         scale: k,
       });
     },
-    [panel.closeSide, panel.closeBorder, panel.closeShadow, read, colors.outline, colors.ring],
+    [panel.closeSide, panel.closeBorder, panel.closeShadow, read, colors.outline, colors.text],
   );
   const ink = React.useContext(SpatialInkContext) ?? colors.text;
   return (
@@ -60390,7 +60423,7 @@ A 40-second tour of the Paper material: the three ways components appear (at onc
 index.html:
 
 ```html
-<!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->
+<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->
 <html data-material="glass" data-palette="lantern">
 ```
 

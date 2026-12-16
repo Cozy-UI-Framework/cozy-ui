@@ -1,0 +1,1 @@
+import{Ln as e,Qn as t,Un as n,x as r}from"./index-BEF-CNsR.js";var i=t();function a(){return(0,i.jsxs)(`div`,{className:`flex flex-wrap justify-center gap-3`,children:[(0,i.jsxs)(r,{variant:`success`,children:[(0,i.jsx)(n,{}),` Ready`]}),(0,i.jsxs)(r,{variant:`outline`,children:[(0,i.jsx)(e,{}),` Find a friend`]})]})}export{a as default};

@@ -45,7 +45,7 @@ Materials, palettes, fonts, icons and sound, all made for the kit.
    
    Plastic, Glass, Paper
    
-   3 materials for every component: soft Plastic, Liquid Glass and Paper, a coloured-pencil look.
+   4 materials for every component: soft Plastic, Liquid Glass and Paper, a coloured-pencil look.
    
    [Try materials](https://www.goozz.io/docs/materials/)[Source `src/styles/paper.css`](https://github.com/goozz-ui/goozz-ui/blob/main/src/styles/paper.css)
 - ### Palettes

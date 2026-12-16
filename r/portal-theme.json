@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portal-theme",
+  "title": "Portal theme",
+  "description": "Carry the Business material and palette into Radix overlays.",
+  "files": [
+    {
+      "path": "src/components/ui/portal-theme.tsx",
+      "content": "import * as React from \"react\";\n\ntype PortalAttributes = { \"data-material\"?: string; \"data-palette\"?: string };\n\n/** Radix mounts overlays on body. Read the section at the declaration site before the first paint. */\nexport function PortalTheme({ children }: { children: (theme: PortalAttributes) => React.ReactNode }) {\n  const source = React.useRef<HTMLTemplateElement>(null);\n  const [theme, setTheme] = React.useState<PortalAttributes>({});\n\n  React.useLayoutEffect(() => {\n    const anchor = source.current;\n    if (!anchor) return;\n    function sync() {\n      const material = anchor?.closest<HTMLElement>(\"[data-material]\")?.dataset.material;\n      const palette = anchor?.closest<HTMLElement>(\"[data-palette]\")?.dataset.palette;\n      const root = document.documentElement.dataset;\n      const local = material === \"business\" || root.material === \"business\";\n      setTheme({\n        \"data-material\": local && material !== root.material ? material : undefined,\n        \"data-palette\": local && palette !== root.palette ? palette : undefined,\n      });\n    }\n    sync();\n    const observer = new MutationObserver(sync);\n    for (let el = anchor.parentElement; el; el = el.parentElement) {\n      observer.observe(el, { attributes: true, attributeFilter: [\"data-material\", \"data-palette\"] });\n    }\n    return () => observer.disconnect();\n  }, []);\n\n  return <><template ref={source} />{children(theme)}</>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

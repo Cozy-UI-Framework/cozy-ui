@@ -366,7 +366,7 @@ A 40-second tour of the Paper material: the three ways components appear (at onc
 index.html:
 
 ```html
-<!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->
+<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->
 <html data-material="glass" data-palette="lantern">
 ```
 

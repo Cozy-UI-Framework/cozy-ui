@@ -45,7 +45,7 @@ For people and for agents: pick an install path, run the quest, then theme it. E
    index.html:
    
    ```html
-   <!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->
+   <!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->
    <html data-material="glass" data-palette="lantern">
    ```
 4. Render a component
@@ -114,7 +114,7 @@ For people and for agents: pick an install path, run the quest, then theme it. E
 
 ## Theming: materials, palettes and tokens
 
-Three materials (Plastic, Liquid Glass, Paper) and five palettes (Village, Meadow, Lotus, River, Lantern) work in every combination. Set `data-material` and `data-palette` on the page or on any section, and write your own CSS with the `--gz-*` tokens. The palette button in this store’s top bar changes this page too. See [Materials](https://www.goozz.io/docs/materials/), [Palettes](https://www.goozz.io/docs/palettes/) and [Tokens](https://www.goozz.io/docs/tokens/).
+Four 2D materials (Plastic, Liquid Glass, Paper, Business) and five palettes (Village, Meadow, Lotus, River, Lantern) work in every combination. Set `data-material` and `data-palette` on the page or on any section, and write your own CSS with the `--gz-*` tokens. The palette button in this store’s top bar changes this page too. See [Materials](https://www.goozz.io/docs/materials/), [Palettes](https://www.goozz.io/docs/palettes/) and [Tokens](https://www.goozz.io/docs/tokens/).
 
 Theme one section:
 

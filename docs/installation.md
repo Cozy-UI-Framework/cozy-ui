@@ -247,6 +247,6 @@ Keep one visual language between your web pages and your game. Tokens become USS
 
 ## Choose a palette, material & theme
 
-Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper (see [Materials](https://www.goozz.io/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@goozz-ui/ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
+Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are four materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper and `data-material="business"` selects Business (see [Materials](https://www.goozz.io/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@goozz-ui/ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
 
 Docs: https://www.goozz.io/docs/installation/

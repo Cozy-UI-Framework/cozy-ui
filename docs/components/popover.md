@@ -44,6 +44,7 @@ export default function PopoverDemo() {
 ### Source (components/ui/popover.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -59,12 +60,14 @@ function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Ancho
 }
 function PopoverContent({ className, align = "center", sideOffset = 8, children, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
-        {children}
-        <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
-      </PopoverPrimitive.Content>
-    </PopoverPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
+          {children}
+          <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 

@@ -412,12 +412,12 @@ function MapPin({
         selected,
         focus: state.focused,
         alert: !!marker.alert,
-        ring: colors.ring,
+        ring: colors.text,
         danger: colors.danger,
         reward: colors.reward,
         scale: k,
       }),
-    [mark.canvasMargin, mark.width, mark.height, colour, look.pinCatchlight, colors.outline, colors.ring, colors.danger, colors.reward, selected, state.focused, marker.alert],
+    [mark.canvasMargin, mark.width, mark.height, colour, look.pinCatchlight, colors.outline, colors.text, colors.danger, colors.reward, selected, state.focused, marker.alert],
   );
   if (!frame) return null;
   const box: SpatialBox = { x: marker.x * unit - mark.width / 2, y: marker.y * unit - mark.height, width: mark.width, height: mark.height };
@@ -1349,15 +1349,15 @@ function PlaceSheetBoard({
         border: panel.closeBorder,
         background: mapMarkColour(read, PANEL_LOOK.panelBackground),
         outline: colors.outline,
-        ring: colors.ring,
+        ring: colors.text,
         focused: false,
-        focusRing: 3,
+        focusRing: 1,
         focusOffset: 2,
         shadow: panel.closeShadow,
         scale: k,
       });
     },
-    [panel.closeSide, panel.closeBorder, panel.closeShadow, read, colors.outline, colors.ring],
+    [panel.closeSide, panel.closeBorder, panel.closeShadow, read, colors.outline, colors.text],
   );
   const ink = React.useContext(SpatialInkContext) ?? colors.text;
   return (

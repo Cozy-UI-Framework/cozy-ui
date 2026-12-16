@@ -656,8 +656,8 @@ function LiveRow({
   );
 }
 
-/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
-const RING_WORDS = "var(--gz-ring)";
+/** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px in. */
+const RING_WORDS = "var(--gz-text)";
 
 /** The footer strip (.gz-table__footer): the sunken face with the rule's light line along its top, and its cells. */
 function TableFooter({

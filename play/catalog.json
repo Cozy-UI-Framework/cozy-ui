@@ -457,7 +457,7 @@
         "samples": [
           {
             "title": "index.html",
-            "code": "<!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->\n<html data-material=\"glass\" data-palette=\"lantern\">"
+            "code": "<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->\n<html data-material=\"glass\" data-palette=\"lantern\">"
           }
         ],
         "note": "The painter in this film is the one the Paper material ships."

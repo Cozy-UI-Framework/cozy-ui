@@ -1,0 +1,1 @@
+import{t as e}from"./badge-CNOOK6Nn.js";import{n as t}from"./art-BWlI5v_2.js";import{Qn as n}from"./index-BEF-CNsR.js";var r=n();function i(){return(0,r.jsxs)(e,{bounce:!0,variant:`outline`,children:[(0,r.jsx)(t,{}),` +120`]})}export{i as default};

@@ -57,6 +57,7 @@ export default function SheetDemo() {
 ### Source (components/ui/sheet.tsx)
 
 ```tsx
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -81,27 +82,29 @@ function SheetContent({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
   return (
-    <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
-      <SheetPrimitive.Content
-        onOpenAutoFocus={(e) => {
-          // keep keyboard focus inside, but don't jump into (and select) the first field
-          e.preventDefault();
-          (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
-          onOpenAutoFocus?.(e);
-        }}
-        tabIndex={-1}
-        data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
-        {children}
-        {showCloseButton && (
-          <SheetPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
-              <CloseGlyph />
-            </Button>
-          </SheetPrimitive.Close>
-        )}
-      </SheetPrimitive.Content>
-    </SheetPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <SheetPrimitive.Portal>
+        <SheetPrimitive.Overlay data-slot="sheet-overlay" className="gz-overlay" />
+        <SheetPrimitive.Content {...theme}
+          onOpenAutoFocus={(e) => {
+            // keep keyboard focus inside, but don't jump into (and select) the first field
+            e.preventDefault();
+            (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
+            onOpenAutoFocus?.(e);
+          }}
+          tabIndex={-1}
+          data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
+          {children}
+          {showCloseButton && (
+            <SheetPrimitive.Close asChild>
+              <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
+                <CloseGlyph />
+              </Button>
+            </SheetPrimitive.Close>
+          )}
+        </SheetPrimitive.Content>
+      </SheetPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {

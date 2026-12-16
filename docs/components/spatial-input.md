@@ -41,7 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInput } from "@goozz-ui/ui/s
 
 Built from the same numbers as the 2D `.gz-input`: 48px tall (--gz-size-control-md), its text 8px from the top and bottom (--gz-space-2) and 16px from the sides (--gz-space-4) inside a 3px --gz-border-thick border, corners of 12px, the well lightening from --gz-surface-sunken to --gz-surface in its first 14px under the well shadows, and the type at size-md (16px on a 23.2px line).
 
-Hovered, the well runs out at --gz-surface-top. With the focus, from the keyboard or from a press, the rim takes --gz-primary with a 1px hairline of it inside, the face is --gz-surface-top and the caret is --gz-primary: there is no ring, as `.gz-input:focus` has `outline: none`. A selection is --gz-reward at 45% behind the text, and the text keeps its colour.
+Hovered, the well runs out at --gz-surface-top. With the focus, from the keyboard or from a press, the rim takes --gz-text, the face is --gz-surface-top and the caret is --gz-text: there is no ring, as `.gz-input:focus` has `outline: none`. A selection is --gz-reward at 45% behind the text, and the text keeps its colour.
 
 It is a real text field. Mount `<SpatialA11yMirror />` inside `<SpatialProvider>` and the mirror holds an `<input>` with the value and the selection: typing, paste, cut, undo, IME composition, word to word with Alt or Option and the arrows, Select All, and what a screen reader reads are the browser's own, exactly as for the 2D Input. Tab reaches the field in the order the controls were mounted.
 
@@ -49,7 +49,7 @@ On the face: a press puts the caret where the ray meets it and brings the keyboa
 
 A line longer than the field scrolls along itself to keep the caret in view, and no further than its own end. The caret is 2px wide (--gz-border-thin) and blinks every 500ms; it shows again with every change, as a caret does while you type.
 
-Under Liquid Glass the field is cut from the glass of the board (--gz-surface at --gz-glass-board, no sheen) behind a clear 3px border; hovered it shows the plastic well, as glass.css cascades, and with the focus it keeps --gz-surface-top at 88% behind a primary rim.
+Under Liquid Glass the field is cut from the glass of the board (--gz-surface at --gz-glass-board, no sheen) behind a clear 3px border; hovered it shows the plastic well, as glass.css cascades, and with the focus it keeps --gz-surface-top at 88% behind a text-coloured rim.
 
 Not built: typing inside a WebXR session, which has no system keyboard yet (the field needs a physical keyboard or the one of a phone or tablet); the IME candidate window appears at the place of the mirror in the page, not at the field in the scene.
 
