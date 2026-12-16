@@ -129,6 +129,7 @@ async function checkPage(browser, { name, path, stage }) {
   const errors = [];
   const emulatorRequests = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  page.on("requestfailed", (request) => console.log("Request failed", request.url().split("?")[0], request.failure()?.errorText));
   page.on("console", (m) => {
     const text = m.text();
     if (m.type() === "error" && !ALLOWED_ERRORS.some((re) => re.test(text))) errors.push(text);
@@ -189,7 +190,7 @@ async function checkPage(browser, { name, path, stage }) {
 const server = await preview({ root, preview: { port: PORT, strictPort: true }, logLevel: "error" });
 let browser;
 try {
-  browser = await chromium.launch({ args: CHROMIUM_ARGS });
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, args: CHROMIUM_ARGS });
   const url = `http://localhost:${PORT}${PAGE}`;
 
   // Assertion 0: without the flag the page has no WebXR runtime.
@@ -210,6 +211,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   if (MATERIAL_INIT) await page.addInitScript(applyMaterial, MATERIAL_INIT);
   page.on("pageerror", (e) => pageErrors.push(e.message));
+  page.on("requestfailed", (request) => console.log("Request failed", request.url().split("?")[0], request.failure()?.errorText));
   page.on("console", (m) => {
     const text = m.text();
     if (m.type() === "error" && !ALLOWED_ERRORS.some((re) => re.test(text))) consoleErrors.push(text);
@@ -310,7 +312,7 @@ let browser2;
 try {
   const pages = stagePages();
   console.log(`part 2: ${pages.length} pages (${pages.filter((p) => p.name !== "pump-station").length} component pages, ${pages.filter((p) => p.name === "pump-station").length} Pump Station), ${JOBS} in parallel`);
-  browser2 = await chromium.launch({ args: process.env.XR_NATIVE_XR ? CHROMIUM_ARGS : [...CHROMIUM_ARGS, "--disable-features=WebXR,WebXRARModule"] });
+  browser2 = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, args: process.env.XR_NATIVE_XR ? CHROMIUM_ARGS : [...CHROMIUM_ARGS, "--disable-features=WebXR,WebXRARModule"] });
   const queue = [...pages];
   const results = [];
   await Promise.all(

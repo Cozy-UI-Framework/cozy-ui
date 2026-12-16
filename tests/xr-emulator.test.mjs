@@ -60,10 +60,11 @@ test("iwer is an exact devDependency of the repo and not a dependency", () => {
   }
 });
 
-test("useGoozzXR is unchanged: it never starts an emulator", () => {
+test("useGoozzXR never starts an emulator with default or local profiles", () => {
   const xr = read("src/spatial/xr.tsx");
   assert.equal(xr.split("createXRStore({ emulate: false })").length - 1, 1);
-  assert.equal(xr.split("emulat").length - 1, 1, "xr.tsx mentions emulation only in that line");
+  assert.equal(xr.split("emulate: false").length - 1, 2);
+  assert.equal(xr.split("emulat").length - 1, 2);
 });
 
 test("the docs flag is opt-in and loads the package lazily", () => {

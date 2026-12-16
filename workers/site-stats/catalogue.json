@@ -127,6 +127,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/app-shell",
+      "title": "App Shell",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/dashboard",
+      "title": "Dashboard",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/command-palette",
+      "title": "Command Palette",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/card",
       "title": "Card",
       "group": "Components"
@@ -439,6 +454,16 @@
     {
       "path": "/docs/components/time-series-chart",
       "title": "Time Series Chart",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/scene",
+      "title": "Scene",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/scene-effects",
+      "title": "Scene Effects",
       "group": "Components"
     },
     {
@@ -822,6 +847,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-world",
+      "title": "Spatial World",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-parallax",
       "title": "Spatial Parallax",
       "group": "Components"
@@ -844,6 +874,11 @@
     {
       "path": "/demos/pump-station",
       "title": "Pump Station (3D / VR / AR)",
+      "group": "Demos"
+    },
+    {
+      "path": "/demos/mochi-moon",
+      "title": "Mochi Moon",
       "group": "Demos"
     },
     {

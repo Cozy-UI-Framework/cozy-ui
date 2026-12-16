@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "en": "Make a weekly habit dashboard with a friendly empty state.",
+    "vi": "Làm bảng theo dõi thói quen hàng tuần với trạng thái trống thân thiện",
+    "target": "app"
+  },
+  {
+    "id": 2,
+    "en": "Build a narrow spending tracker with a monthly chart.",
+    "vi": "Tạo app theo dõi chi tiêu dạng hẹp với biểu đồ tháng",
+    "target": "app"
+  },
+  {
+    "id": 3,
+    "en": "Create a shop workspace with a resizable inspector.",
+    "vi": "Tạo không gian quản lý cửa hàng với bảng thuộc tính co giãn",
+    "target": "app"
+  },
+  {
+    "id": 4,
+    "en": "Design a plant journal in Paper with reminders.",
+    "vi": "Thiết kế nhật ký cây trồng bằng giấy có nhắc nhở",
+    "target": "app"
+  },
+  {
+    "id": 5,
+    "en": "Build a searchable order table with a command palette.",
+    "vi": "Tạo bảng đơn hàng tìm kiếm được với bảng lệnh",
+    "target": "app"
+  },
+  {
+    "id": 6,
+    "en": "Make a landscape racing HUD with drift and steering.",
+    "vi": "Làm HUD đua xe màn hình ngang có drift và lái",
+    "target": "game"
+  },
+  {
+    "id": 7,
+    "en": "Create a paper duel with three moving scenery planes.",
+    "vi": "Tạo màn đấu tay đôi bằng giấy với ba lớp cảnh chuyển động",
+    "target": "game"
+  },
+  {
+    "id": 8,
+    "en": "Show an inventory and a rare reward.",
+    "vi": "Hiển thị túi đồ và phần thưởng hiếm",
+    "target": "game"
+  },
+  {
+    "id": 9,
+    "en": "Build a simulation console with live telemetry.",
+    "vi": "Tạo bảng điều khiển mô phỏng có số liệu trực tiếp",
+    "target": "game"
+  },
+  {
+    "id": 10,
+    "en": "Add an accessible game pause and settings menu.",
+    "vi": "Thêm trình đơn tạm dừng trò chơi và cài đặt dễ tiếp cận",
+    "target": "game"
+  },
+  {
+    "id": 11,
+    "en": "Create a square paper village poster with a title.",
+    "vi": "Tạo poster giấy hình vuông cho ngôi làng với tiêu đề",
+    "target": "artwork"
+  },
+  {
+    "id": 12,
+    "en": "Adapt a cover to a vertical story.",
+    "vi": "Chuyển bìa thành tin dọc",
+    "target": "artwork"
+  },
+  {
+    "id": 13,
+    "en": "Export a transparent sticker with a ribbon.",
+    "vi": "Xuất nhãn dán trong suốt có ruy băng",
+    "target": "artwork"
+  },
+  {
+    "id": 14,
+    "en": "Build a store capsule with a game screenshot.",
+    "vi": "Làm ảnh đại diện cửa hàng với ảnh chụp trò chơi",
+    "target": "artwork"
+  },
+  {
+    "id": 15,
+    "en": "Compose a 4K wallpaper from layered artwork.",
+    "vi": "Ghép hình nền 4K từ tranh nhiều lớp",
+    "target": "artwork"
+  },
+  {
+    "id": 16,
+    "en": "Render a 10-second product reveal at 30 fps.",
+    "vi": "Dựng video giới thiệu sản phẩm 10 giây ở 30 fps",
+    "target": "video"
+  },
+  {
+    "id": 17,
+    "en": "Animate an infographic with a caption track.",
+    "vi": "Tạo chuyển động cho đồ họa thông tin có phụ đề",
+    "target": "video"
+  },
+  {
+    "id": 18,
+    "en": "Build a paper page transition at 24 fps.",
+    "vi": "Dựng hiệu ứng lật trang giấy ở 24 fps",
+    "target": "video"
+  },
+  {
+    "id": 19,
+    "en": "Make a silent looping toy animation.",
+    "vi": "Làm hoạt hình đồ chơi lặp lại không âm thanh",
+    "target": "video"
+  },
+  {
+    "id": 20,
+    "en": "Render a 60 fps trailer with a beat-synced end card.",
+    "vi": "Dựng trailer 60 fps với thẻ cuối theo nhịp",
+    "target": "video"
+  },
+  {
+    "id": 21,
+    "en": "Build a desktop toy product viewer with a paint selector.",
+    "vi": "Làm trình xem mô hình đồ chơi có chọn màu trên máy tính",
+    "target": "spatial"
+  },
+  {
+    "id": 22,
+    "en": "Create a lit miniature village with weather.",
+    "vi": "Tạo ngôi làng thu nhỏ có ánh sáng và thời tiết",
+    "target": "spatial"
+  },
+  {
+    "id": 23,
+    "en": "Show a Spatial inventory in a small room.",
+    "vi": "Hiện túi đồ không gian trong phòng nhỏ",
+    "target": "spatial"
+  },
+  {
+    "id": 24,
+    "en": "Build an orbiting 3D metrics panel.",
+    "vi": "Dựng bảng số liệu 3D xoay quanh",
+    "target": "spatial"
+  },
+  {
+    "id": 25,
+    "en": "Mix a 3D scene with a fixed DOM toolbar.",
+    "vi": "Kết hợp cảnh 3D và thanh công cụ DOM cố định",
+    "target": "spatial"
+  },
+  {
+    "id": 26,
+    "en": "Place an AR control panel on a table.",
+    "vi": "Đặt bảng điều khiển AR lên mặt bàn",
+    "target": "ar"
+  },
+  {
+    "id": 27,
+    "en": "Preview artwork on an AR wall.",
+    "vi": "Xem trước tranh trên tường bằng AR",
+    "target": "ar"
+  },
+  {
+    "id": 28,
+    "en": "Build a VR wrist menu with a recenter action.",
+    "vi": "Làm menu cổ tay VR có nút đặt lại vị trí",
+    "target": "vr"
+  },
+  {
+    "id": 29,
+    "en": "Build a seated VR dashboard with readable labels.",
+    "vi": "Tạo bảng điều khiển VR cho người ngồi với nhãn dễ đọc",
+    "target": "vr"
+  },
+  {
+    "id": 30,
+    "en": "Enter XR from a desktop product viewer.",
+    "vi": "Vào XR từ trình xem sản phẩm trên máy tính",
+    "target": "spatial"
+  }
+]

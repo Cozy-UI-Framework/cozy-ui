@@ -4296,6 +4296,148 @@
 }
 .gz-dialog:focus, .gz-sheet:focus { outline: none; }
 
+@layer components {
+  /* App kit. Respond to the host panel, including embedded previews. */
+  .gz-app-shell {
+    container: gz-app / inline-size;
+    inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    padding: clamp(var(--gz-space-3), 2vw, var(--gz-space-5));
+  }
+  .gz-app-shell__bar, .gz-onboarding > div:last-child, .gz-inbox li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--gz-space-3);
+  }
+  .gz-app-shell__bar > * { min-inline-size: 0; }
+  .gz-app-shell__bar { border-bottom: 1px solid var(--gz-outline-soft); padding-bottom: var(--gz-space-4); }
+  .gz-app-shell__layout { display: flex; gap: var(--gz-space-4); }
+  .gz-app-shell__nav { flex: 0 0 clamp(8rem, 21%, 15rem); }
+  .gz-app-shell__body { flex: 1; min-width: 0; }
+  .gz-app-shell .gz-app-shell__toggle { display: none; }
+  .gz-sidebar, .gz-workspace, .gz-inspector, .gz-onboarding, .gz-onboarding > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--gz-space-4);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .gz-sidebar { gap: var(--gz-space-3); }
+  .gz-sidebar > .gz-button { justify-content: start; white-space: normal; height: auto; min-height: var(--gz-space-10); }
+  .gz-inspector, .gz-empty-state {
+    padding: var(--gz-space-4);
+    background: var(--gz-surface-sunken);
+    color: var(--gz-text);
+    box-shadow: var(--gz-shadow-well);
+    border-radius: var(--gz-radius-md);
+  }
+  .gz-property-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gz-space-3); margin: 0; align-items: center; overflow-wrap: anywhere; }
+  .gz-property-grid dd { margin: 0; }
+  .gz-property-grid dd > * { max-inline-size: 100%; }
+  @container gz-app (max-width: 40rem) {
+    .gz-app-shell__layout { flex-direction: column; }
+    .gz-app-shell__nav { flex: none; }
+    .gz-app-shell__nav[data-open="false"] { display: none; }
+    .gz-app-shell .gz-app-shell__toggle { display: inline-flex; }
+  }
+  .gz-split-pane { container: gz-split / inline-size; min-width: 0; width: 100%; }
+  .gz-split-pane__row { display: flex; }
+  .gz-split-pane__row > div { min-width: 0; flex-basis: 0; overflow-wrap: anywhere; }
+  .gz-split-pane__row > .gz-split-pane__handle {
+    flex: 0 0 var(--gz-space-8);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    display: grid;
+    place-items: center;
+    border-radius: var(--gz-radius-md);
+  }
+  .gz-split-pane__handle::after { content: ""; width: var(--gz-space-1); height: var(--gz-space-12); background: var(--gz-outline-soft); border-radius: var(--gz-radius-md); }
+  .gz-split-pane__handle:focus-visible { outline: 2px solid var(--gz-ring); outline-offset: -3px; }
+  .gz-split-pane__handle:hover::after, .gz-split-pane__handle:active::after { background: var(--gz-primary); }
+  @container gz-split (max-width: 32rem) {
+    .gz-split-pane__row { display: grid; gap: var(--gz-space-4); grid-template-columns: minmax(0, 1fr); }
+    .gz-split-pane__row > .gz-split-pane__handle { display: none; }
+  }
+  .gz-command-palette { max-height: 90dvh; overflow: auto; overflow-wrap: anywhere; }
+  .gz-command-palette .gz-dialog__title { padding-inline-end: var(--gz-space-12); }
+  .gz-command-palette [role="listbox"] { max-height: 45dvh; overflow: auto; overscroll-behavior: contain; }
+  .gz-command-palette [role="option"] { cursor: pointer; display: flex; gap: var(--gz-space-2); align-items: center; border-radius: var(--gz-radius-md); padding: var(--gz-space-3); }
+  .gz-command-palette [role="option"]:hover { background: var(--gz-surface-sunken); }
+  .gz-command-palette [role="option"][aria-selected="true"] { background: var(--gz-primary); color: var(--gz-primary-text); }
+  .gz-dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--gz-space-5); }
+  .gz-dashboard > * { min-width: 0; }
+  .gz-metric-card { gap: var(--gz-space-2); padding: var(--gz-space-3); font-size: var(--gz-font-size-sm); overflow-wrap: anywhere; }
+  .gz-metric-card > span { align-self: start; height: var(--gz-space-10); }
+  .gz-metric-card strong { display: block; font-size: var(--gz-font-size-xl); font-variant-numeric: tabular-nums; }
+  .gz-empty-state { display: grid; justify-items: center; text-align: center; gap: var(--gz-space-3); overflow-wrap: anywhere; }
+  @container gz-app (max-width: 23rem) {
+    .gz-dashboard > .gz-metric-card { flex-direction: row; align-items: center; gap: var(--gz-space-4); }
+    .gz-dashboard > .gz-metric-card > span { align-self: center; }
+  }
+  .gz-bar-chart { container: gz-bars / inline-size; }
+  .gz-bar-chart, .gz-inbox { margin: 0; overflow-wrap: anywhere; }
+  .gz-bar-chart figcaption { font-weight: var(--gz-font-weight-strong); }
+  .gz-bar-chart ul, .gz-inbox ul { display: grid; gap: var(--gz-space-2); padding: 0; margin: var(--gz-space-3) 0 0; list-style: none; }
+  .gz-bar-chart li { display: grid; gap: var(--gz-space-2); align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .gz-bar-chart b { text-align: end; font-variant-numeric: tabular-nums; }
+  .gz-bar-chart__track { position: relative; height: var(--gz-space-4); background: var(--gz-surface-sunken); border-radius: var(--gz-radius-md); box-shadow: var(--gz-shadow-well); }
+  .gz-bar-chart__track i { position: absolute; height: 100%; border-radius: inherit; }
+  @container gz-bars (max-width: 20rem) {
+    .gz-bar-chart li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gz-space-1); }
+    .gz-bar-chart__track { grid-area: 2 / 1 / 3 / -1; height: var(--gz-space-3); }
+  }
+  .gz-inbox li > div { flex: 1; }
+  .gz-inbox li > [role="img"] { width: var(--gz-space-3); height: var(--gz-space-3); background: var(--gz-primary); border-radius: 50%; }
+}
+
+@layer components {
+  /* Scene kit. Keep visual overlays outside pointer and keyboard routing. */
+  .gz-scene {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--gz-radius-lg);
+    background: var(--gz-page-sky);
+  }
+  .gz-scene > .gz-parallax, .gz-backdrop, .gz-scene__bleed, .gz-light-rig,
+  .gz-atmosphere, .gz-emitter, .gz-scene__hud { position: absolute; inset: 0; }
+  .gz-scene > .gz-parallax { height: 100%; aspect-ratio: auto; border-radius: inherit; }
+  .gz-scene__bleed > :is(img, svg, video, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gz-scene__hud, .gz-light-rig, .gz-atmosphere, .gz-emitter { pointer-events: none; }
+  .gz-parallax__layer > :is(.gz-emitter,.gz-atmosphere,.gz-light-rig) { pointer-events: none; }
+  .gz-scene__hud > * { pointer-events: auto; }
+  .gz-backdrop { background: linear-gradient(var(--gz-page-sky),var(--gz-surface-top)); }
+  .gz-light-rig {
+    background:
+      radial-gradient(ellipse at var(--gz-scene-x) var(--gz-scene-y), var(--gz-scene-glow),transparent 62%),
+      linear-gradient(to top,var(--gz-contact),transparent var(--gz-scene-fill));
+  }
+  .gz-light-rig[data-light="moonlight"] { background-color: color-mix(in srgb, var(--gz-outline) 42%, var(--gz-accent)); mix-blend-mode: multiply; }
+  .gz-atmosphere { background: linear-gradient(transparent 10%, var(--gz-surface-top) 55%, transparent 90%); }
+  .gz-contact-shadow { display: inline-grid; position: relative; isolation: isolate; }
+  .gz-contact-shadow::before { content: ""; position: absolute; inset: 86% 3% -5%; z-index: -1; background: radial-gradient(ellipse,var(--gz-contact),transparent 70%); pointer-events: none; }
+  .gz-emitter { color: var(--gz-reward); overflow: hidden; }
+  .gz-emitter i { position: absolute; width: clamp(3px, 1cqw, 14px); aspect-ratio: 1; background-color: currentColor; border-radius: 50%; translate: -50% -50%; }
+  .gz-emitter[data-kind="fireflies"] i { box-shadow: 0 0 14px var(--gz-reward); background: var(--gz-surface-top); }
+  .gz-emitter[data-kind="leaves"] i { aspect-ratio: 1.6; border-radius: 100% 0; }
+  .gz-emitter[data-kind="leaves"] i:nth-child(3n) { color: var(--gz-success-bright); }
+  .gz-emitter[data-kind="leaves"] i:nth-child(3n+1) { color: var(--gz-primary); }
+  .gz-emitter[data-kind="snow"] { color: var(--gz-surface-top); }
+  .gz-emitter[data-kind="rain"] { color: var(--gz-accent); }
+  .gz-emitter[data-kind="rain"] i { width: clamp(1px, .23cqw, 4px); aspect-ratio: .08; }
+  .gz-emitter[data-kind="burst"] i { border-radius: 0; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); width: clamp(6px, 2cqw, 32px); }
+  .gz-scene-transition { display: grid; grid-template-columns: minmax(0,1fr); isolation: isolate; }
+  .gz-scene-transition > div { grid-area: 1 / 1; }
+}
+
 /* ==========================================================================
    Goozz UI: Liquid Glass material, after Apple's guidance:
    - Glass is a functional layer that floats over content: buttons, toggles,

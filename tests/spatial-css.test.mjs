@@ -362,6 +362,7 @@ test("a background is painted layer by layer, the last of the rule first, and a 
 
 /** The custom properties a rule sets on its own element, which the theme cannot know and a component gives through withVars. */
 const RULE_OWN = [
+  "--gz-scene-x", "--gz-scene-y", "--gz-scene-glow", "--gz-scene-fill",
   "--gz-gauge-tone",
   "--gz-map-cloud",
   "--gz-map-halo",
@@ -417,4 +418,12 @@ test("every box-shadow, background, text-shadow and text stroke of the kit reads
   }
   assert.deepEqual(unreadable, [], "box-shadows, backgrounds, text shadows and text strokes the kit writes that cannot be read");
   assert.ok(readCount > 700, `the kit has more than seven hundred of them: ${readCount}`);
+});
+
+test("scene lighting reads both gradients with each preset", async () => {
+  const { sceneLights, sceneLightVars } = await import("../src/lib/scene-math.ts");
+  for (const preset of Object.keys(sceneLights)) {
+    const read = withVars(theme, sceneLightVars(preset));
+    assert.equal(cssBackground(plastic.declaration(".gz-light-rig", "background"), read)?.length, 2);
+  }
 });

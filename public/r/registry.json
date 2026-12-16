@@ -257,6 +257,61 @@
       ]
     },
     {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "Responsive application frame with navigation, split workspace and inspector.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:ui",
+      "title": "Dashboard",
+      "description": "Metric cards, bar chart, notifications, onboarding and empty states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dashboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Searchable action dialog with arrow navigation and accent folding.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -566,6 +621,60 @@
       "files": [
         {
           "path": "src/components/ui/victory-banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scene-math",
+      "type": "registry:lib",
+      "title": "Scene Math",
+      "description": "Sample cameras, lights and seeded particle fields at any frame.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/camera",
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/lib/scene-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:ui",
+      "title": "Scene",
+      "description": "Layer a diorama with a camera, lighting and stationary controls.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/parallax-scene",
+        "goozz-ui/goozz-ui/scene-math"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scene.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scene-effects",
+      "type": "registry:ui",
+      "title": "Scene Effects",
+      "description": "Compose atmosphere, weather, bursts and transitions on the frame clock.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/moment-core",
+        "goozz-ui/goozz-ui/scene-math",
+        "goozz-ui/goozz-ui/timeline"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scene-effects.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2524,6 +2633,31 @@
           "path": "src/spatial/glyph-table.ts",
           "type": "registry:file",
           "target": "spatial/glyph-table.ts"
+        },
+        {
+          "path": "src/spatial/world-art.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-art.tsx"
+        },
+        {
+          "path": "src/spatial/world-input.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-input.tsx"
+        },
+        {
+          "path": "src/spatial/world-render.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-render.tsx"
+        },
+        {
+          "path": "src/spatial/world-state.ts",
+          "type": "registry:file",
+          "target": "spatial/world-state.ts"
+        },
+        {
+          "path": "src/spatial/world-effects.tsx",
+          "type": "registry:file",
+          "target": "spatial/world-effects.tsx"
         }
       ]
     },
@@ -4073,6 +4207,29 @@
           "path": "src/spatial/components/spatial-camera-path.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-camera-path.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-world",
+      "type": "registry:ui",
+      "title": "Spatial World",
+      "description": "Compose a miniature 3D scene with lighting, weather, camera presets and optional XR entry.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@react-three/xr"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-label",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-world.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-world.tsx"
         }
       ]
     },

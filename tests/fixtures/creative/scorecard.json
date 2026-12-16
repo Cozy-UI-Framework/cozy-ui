@@ -1,0 +1,24 @@
+{
+  "measurement": "Surface retrieval on fixed prompts, 30 per language. Sizes are UTF-8 bytes, not token usage.",
+  "scores": {
+    "en": {
+      "top1": 26,
+      "top3": 30,
+      "misses": []
+    },
+    "vi": {
+      "top1": 24,
+      "top3": 30,
+      "misses": []
+    }
+  },
+  "manifestBytes": {
+    "app": 478,
+    "game": 493,
+    "artwork": 580,
+    "video": 750,
+    "spatial": 487,
+    "ar": 484,
+    "vr": 478
+  }
+}

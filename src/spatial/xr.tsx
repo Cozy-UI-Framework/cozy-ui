@@ -25,8 +25,8 @@ export type GoozzXRHandle = {
 };
 
 /** Creates a reusable WebXR store + session helpers for Desktop 3D, VR ray and AR placement. */
-export function useGoozzXR(): GoozzXRHandle {
-  const store = React.useMemo(() => createXRStore({ emulate: false }), []);
+export function useGoozzXR(profileBase?: string): GoozzXRHandle {
+  const store = React.useMemo(() => profileBase ? createXRStore({ emulate: false, baseAssetPath: profileBase, controller: { model: false } }) : createXRStore({ emulate: false }), [profileBase]);
   const [xrState, setXrState] = React.useState<GoozzXRSessionState>({
     supportedVR: false,
     supportedAR: false,
@@ -176,7 +176,7 @@ function SpatialOrbitControls({
   useFrame((_, delta) => {
     const controls = controlsRef.current;
     if (!controls) return;
-    if (!enabled) {
+    if (!enabled || gl.xr.isPresenting) {
       controls.enabled = false;
       return;
     }

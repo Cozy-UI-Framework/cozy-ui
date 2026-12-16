@@ -100,6 +100,7 @@ export const SIDEBAR_ICONS: Record<string, string> = {
   "Components": "Grid3x3",
   "Forms": "SlidersHorizontal",
   "Simulation & controls": "Activity",
+  "App kit": "LayoutDashboard",
   "Layout": "Columns3",
   "Overlays": "PanelLeft",
   "Feedback": "Bell",

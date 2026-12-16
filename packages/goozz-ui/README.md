@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->148<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 67 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and three materials (Plastic, Liquid Glass, Paper). <!-- spatial:count:start -->154<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 68 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -57,9 +57,89 @@ function App() {
 }
 ```
 
+## Creative kit
+
+Use [the creative guide](https://github.com/goozz-ui/goozz-ui/blob/main/docs/creative.md) for artboards, frame-based video, bilingual recipe lookup and scene validation. The optional `@goozz-ui/ui/creative/spatial` adapter renders spatial, VR and AR documents.
+
+```tsx
+import { Artboard, Composition, Pattern, TypographyLockup } from "@goozz-ui/ui/creative"
+
+export function Print({ frame = 0 }) {
+  return (
+    <Composition frame={frame} fps={30}>
+      <Artboard format="square" material="paper" label="Morning tea">
+        <Pattern />
+        <TypographyLockup title="Morning tea" />
+      </Artboard>
+    </Composition>
+  )
+}
+```
+
+## Scene kit
+
+Use [Scene](https://www.goozz.io/docs/components/scene/) to frame layered artwork. The camera moves the world and leaves the HUD in place. [Scene Effects](https://www.goozz.io/docs/components/scene-effects/) share the frame clock. For live playback remove the outer GoozzFrame.
+
+```tsx
+import { GoozzFrame, Scene, DepthLayer, SceneWeather } from "@goozz-ui/ui"
+
+export function Winter({ frame, fps = 30 }: { frame: number, fps?: number }) {
+  return (
+    <GoozzFrame time={frame / fps}>
+      <Scene shot="pan" light="morning" duration={8} loop>
+        <DepthLayer depth={0.3} overscan={8}><img src="/sky.webp" alt="" /></DepthLayer>
+        <DepthLayer depth={1} overscan={12}><img src="/village.webp" alt="Village" /></DepthLayer>
+        <SceneWeather kind="snow" seed={12} quality="low" />
+      </Scene>
+    </GoozzFrame>
+  )
+}
+```
+
+Supply your own images. For a renderer outside React, sample `sceneCamera(seconds, options)` and `sceneParticles(seconds, options)` on a 1000 × 1000 stage. These helpers and the DOM light overlays require no Three or XR runtime.
+
+## App kit
+
+Use [App Shell](https://www.goozz.io/docs/components/app-shell/) for an embedded workspace. Its navigation folds and the editor stacks with the available width. [Dashboard](https://www.goozz.io/docs/components/dashboard/) adds metrics, a bar chart, notifications and onboarding. [Command Palette](https://www.goozz.io/docs/components/command-palette/) searches local actions by label and keyword. Import the kit stylesheet once as shown in Install.
+
+```tsx
+import { AppShell, SplitPane, Inspector, Dashboard, MetricCard } from "@goozz-ui/ui"
+
+export function Harvest() {
+  return (
+    <AppShell toolbar="Harvest ledger">
+      <SplitPane storageKey="harvest.width" secondary={<Inspector>Next delivery on Friday</Inspector>}>
+        <Dashboard>
+          <MetricCard label="Corn" value="46 kg" />
+          <MetricCard label="Rice" value="32 kg" />
+        </Dashboard>
+      </SplitPane>
+    </AppShell>
+  )
+}
+```
+
 ## Goozz Spatial (3D, VR & AR)
 
 Mount tactile Goozz controls directly onto 3D objects inside React Three Fiber + WebXR scenes via `@goozz-ui/ui/spatial` — sharing this package's version and palettes with zero Three.js code bundled into 2D apps: spatial twins of the 2D components (`SpatialButton`, `SpatialGauge`, `SpatialLabel`, `SpatialPanel`, and the many more listed above) plus the foundation, `SpatialProvider`, `SpatialA11yMirror`, `SpatialOrbitControls` and `SpatialArPlacementRig`. Compatible with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6, so the controls drop into an existing R3F scene and share its camera, lights and depth. See [Goozz Spatial](https://www.goozz.io/docs/spatial/) and the [Pump Station (3D / VR / AR) Playground](https://www.goozz.io/demos/pump-station/).
+
+### [Spatial World](https://www.goozz.io/docs/components/spatial-world/)
+
+```tsx
+import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
+
+export function Workshop() {
+  return (
+    <SpatialStage mode="auto" teleport>
+      <SpatialDiorama preset="toy-workshop" mood="golden-hour" weather="leaves" />
+    </SpatialStage>
+  )
+}
+```
+
+Use `mode="desktop"` for orbit only, `mode="vr"` for VR entry or `mode="ar"` for tabletop placement. Auto offers both supported modes. Start XR from a user gesture on a secure origin. Test placement, scale and interaction on the target device.
+
+Inside an existing R3F canvas use SpatialWorld directly. Pass `camera={false}` if you own the camera. Use `time={frame / fps}` for repeatable weather and slow-orbit shots. SpatialGlow draws a local halo or contact shadow, SpatialTrail samples a path in seconds and SpatialLOD switches two detail levels by distance. SpatialGrab supplies horizontal dragging and snapping. Provide an equivalent keyboard action for controlled items.
 
 ## Built-in game kit
 

@@ -34,14 +34,14 @@ export default defineConfig({
     minify: false,
     cssMinify: true,
     cssCodeSplit: false,
-    lib: { entry: { index: "src/index.ts", "spatial/index": "src/spatial/index.ts", "paper/index": "src/paper/index.ts", "__styles": "src/lib-styles.ts" }, formats: ["es"], cssFileName: "styles" },
+    lib: { entry: { "creative/spatial": "src/creative/spatial.tsx", "creative/index": "src/creative/index.ts", index: "src/index.ts", "spatial/index": "src/spatial/index.ts", "paper/index": "src/paper/index.ts", "__styles": "src/lib-styles.ts" }, formats: ["es"], cssFileName: "styles" },
     rollupOptions: {
       external,
       output: {
         preserveModules: true,
         preserveModulesRoot: "src",
         entryFileNames: "[name].js",
-        banner: (chunk) => (chunk.fileName.endsWith(".js") && (chunk.fileName.includes("components/") || chunk.fileName.startsWith("spatial/")) ? '"use client";' : ""),
+        banner: (chunk) => (chunk.fileName.endsWith(".js") && (chunk.fileName.includes("components/") || chunk.fileName.startsWith("spatial/") || chunk.fileName.startsWith("creative/")) ? '"use client";' : ""),
       },
     },
   },

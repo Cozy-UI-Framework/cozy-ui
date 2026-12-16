@@ -274,7 +274,7 @@ function SpatialPhoneFrame({
 
 export type SpatialDemoCanvasProps = {
   /** Where the desktop camera starts, and its vertical field of view. */
-  camera: { position: [number, number, number]; fov: number };
+  camera: { position: [number, number, number]; fov: number; fixedLens?: boolean };
   /** What the camera orbits around. */
   target: [number, number, number];
   /** How near and how far the camera may orbit. */
@@ -358,7 +358,7 @@ const AR_SCALE = 0.6;
  * camera steps back and up from the desktop's close view, so the table it is placed on is in view.
  */
 export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: SpatialDemoCanvasProps) {
-  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR();
+  const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR(new URL("/xr/profiles/", window.location.origin).href);
   // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
   const { mode } = useSpatialContext();
@@ -409,8 +409,8 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
   return (
     // Never below 2 device px per CSS px: on a 1x display the scene is drawn at twice the resolution and scaled
     // down, so type and 1px edges stay as crisp as on a Retina screen.
-    <Canvas shadows dpr={[2, 3]} camera={{ position: camera.position, fov: camera.fov, near: 0.1, far: 40 }}>
-      <StageLens fov={camera.fov} />
+    <Canvas style={{ position: "absolute", inset: 0 }} shadows dpr={[2, 3]} camera={{ position: camera.position, fov: camera.fov, near: 0.1, far: 40 }}>
+      {!camera.fixedLens && <StageLens fov={camera.fov} />}
       <XR store={store}>
         <SpatialSessionOrigin session={xrState.sessionMode} aim={sessionAim} />
         {/* In a real session a floating board is put down in the world when it opens; on a screen it follows the camera. */}

@@ -74,6 +74,14 @@
       "types": "./dist/types/lib/utils.d.ts",
       "import": "./dist/lib/utils.js"
     },
+    "./creative/spatial": {
+      "types": "./dist/types/creative/spatial.d.ts",
+      "import": "./dist/creative/spatial.js"
+    },
+    "./creative": {
+      "types": "./dist/types/creative/index.d.ts",
+      "import": "./dist/creative/index.js"
+    },
     "./spatial": {
       "types": "./dist/types/spatial/index.d.ts",
       "import": "./dist/spatial/index.js"

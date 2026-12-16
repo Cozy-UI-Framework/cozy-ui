@@ -368,6 +368,7 @@ export * from "./components/spatial-order-board";
 export * from "./components/spatial-leaderboard";
 export * from "./components/spatial-tree";
 export * from "./components/spatial-camera-path";
+export * from "./components/spatial-world";
 export * from "./components/spatial-parallax";
 export * from "./components/spatial-paper-tear";
 // spatial:components:end
@@ -378,3 +379,4 @@ export type { SpatialTextProps, SpatialTextAnchor } from "./text";
 // Paper for Goozz Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
 export { SpatialPaper, paperifyMaterial } from "../paper/spatial-paper";
 export type { SpatialPaperProps } from "../paper/spatial-paper";
+export { SpatialEffects } from "./world-effects";

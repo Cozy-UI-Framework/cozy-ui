@@ -29,6 +29,8 @@ import { doc as scoreboardDoc } from "./entries/scoreboard";
 import { doc as skill_chargeDoc } from "./entries/skill-charge";
 import { doc as victory_bannerDoc } from "./entries/victory-banner";
 import { doc as game_momentsDoc } from "./entries/game-moments";
+import { doc as sceneDoc } from "./entries/scene";
+import { doc as sceneEffectsDoc } from "./entries/scene-effects";
 import { doc as parallax_sceneDoc } from "./entries/parallax-scene";
 import { doc as parallax_layerDoc } from "./entries/parallax-layer";
 import { doc as paper_tearDoc } from "./entries/paper-tear";
@@ -173,6 +175,64 @@ export const components: ComponentDoc[] = [
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
   },
   {
+    slug: "app-shell", title: "App Shell", file: "app-shell", dependencies: [],
+    description: "A responsive app frame with Sidebar, Workspace, SplitPane, Inspector and PropertyGrid. Change plots or resize the editor without losing edits.",
+    examples: [{ id: "app-shell-demo" }],
+    usage: `import { AppShell, Sidebar, Workspace, SplitPane, Inspector, PropertyGrid } from "@goozz-ui/ui"
+
+<AppShell toolbar="Garden studio" sidebar={<Sidebar aria-label="Plots"><a href="#plot">Plot one</a></Sidebar>}>
+  <SplitPane defaultSize={55} secondary={<Inspector aria-label="Details">
+    <PropertyGrid><dt>Water</dt><dd>Daily</dd></PropertyGrid>
+  </Inspector>}>
+    <Workspace id="plot">Pumpkin</Workspace>
+  </SplitPane>
+</AppShell>`,
+    props: [
+      { name: "AppShell · toolbar / sidebar", type: "ReactNode", description: "Header content and optional collapsible navigation. Set menuLabel to translate the toggle." },
+      { name: "SplitPane · secondary", type: "ReactNode", description: "Second panel. Both panels stay mounted when they stack." },
+      { name: "defaultSize", type: "number", default: "60", description: "Primary panel percentage, bounded to 25–75." },
+      { name: "storageKey", type: "string", description: "Optional local storage key for the committed width. Use one per workspace." },
+      { name: "onSizeChange", type: "(percent: number) => void", description: "Reports width changes during resizing." },
+      { name: "resizeLabel", type: "string", default: "Resize panels", description: "Accessible separator name." },
+    ],
+    notes: ["Use Left and Right for two percentage points, Shift for ten, Home and End for bounds. Double-click resets the width. Navigation folds at 40rem and split panels stack at 32rem of their own container."],
+  },
+  {
+    slug: "dashboard", title: "Dashboard", file: "dashboard", dependencies: [],
+    description: "Responsive metric cards, a horizontal bar chart, notifications, onboarding and empty states. The host owns data and actions.",
+    examples: [{ id: "dashboard-demo" }],
+    usage: `import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboarding } from "@goozz-ui/ui"
+
+<Dashboard>
+  <MetricCard label="Harvest" value="96 kg" />
+  <Chart label="Crops" data={[{ label: "Rice", value: 32 }]} />
+</Dashboard>`,
+    props: [
+      { name: "MetricCard", type: "label, value, art?, children?", description: "Display a value with optional decorative artwork and supporting details." },
+      { name: "Chart · data", type: "{ label: string, value: number }[]", description: "Finite values share a zero baseline. Supply label, optional formatValue and empty content." },
+      { name: "NotificationCenter · items", type: "{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]", description: "Provide a section label. Translate unreadLabel and empty as needed." },
+      { name: "Onboarding · steps", type: "{ title: string, content: ReactNode }[]", description: "Provide onFinish and optional backLabel, nextLabel and finishLabel. No steps renders nothing." },
+    ],
+    notes: ["EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry."],
+  },
+  {
+    slug: "command-palette", title: "Command Palette", file: "command-palette", dependencies: [],
+    description: "Search local commands by label and keywords, including Vietnamese text without accents. Try don hang in the example.",
+    examples: [{ id: "command-palette-demo" }],
+    usage: `import { Button, CommandPalette } from "@goozz-ui/ui"
+
+<CommandPalette trigger={<Button>Find</Button>} commands={[
+  { id: "print", label: "Print", keywords: ["paper"], onSelect: () => window.print() }
+]} />`,
+    props: [
+      { name: "commands", type: "PaletteCommand[]", description: "Each action has a unique id, label, optional keywords and icon, and an onSelect callback." },
+      { name: "trigger", type: "ReactElement", description: "Focusable trigger that accepts a ref." },
+      { name: "open / onOpenChange", type: "boolean / (open: boolean) => void", description: "Optional controlled dialog state for host shortcuts." },
+      { name: "title / placeholder / empty", type: "string / string / ReactNode", description: "Customize the dialog heading, input label and empty result." },
+    ],
+    notes: ["Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut."],
+  },
+  {
     slug: "card", title: "Card", file: "card", dependencies: [],
     description: "A thick paper board with a wall and a soft contact shadow.",
     examples: [
@@ -217,6 +277,7 @@ export const components: ComponentDoc[] = [
     description: "Draws the kit one frame at a time, for video and capture (Remotion, a canvas recorder, a server render). It gives every piece inside one clock in seconds and switches off the kit's wall-clock transitions and animations, so the same frame always draws the same picture.",
     examples: [
       { id: "goozz-frame-demo", description: "A slider scrubs `time`; the scene is a pure function of it. Outside a GoozzFrame, `useGoozzTime()` is a live clock from mount." },
+      { id: "creative-studio", title: "Matcha Morning · Artwork and video", description: "Choose one of six print sizes, play a ten-second composition or scrub to a frame. Export the artwork as PNG, WebP or portable SVG. The optional @goozz-ui/ui/creative entry contains the artboard and timeline." },
     ],
     usage: `import { GoozzFrame, useGoozzTime } from "@/components/ui/goozz-frame"\nimport { pop, progress, ease } from "@/lib/timeline"\n\n// In a Remotion composition\nconst time = useCurrentFrame() / fps\n\n<GoozzFrame time={time} palette="village">\n  <Scene />\n</GoozzFrame>\n\nfunction Scene() {\n  const t = useGoozzTime()\n  return <DisplayText style={{ scale: pop(t, 1.2) }}>LEVEL UP!</DisplayText>\n}`,
     props: [
@@ -566,7 +627,7 @@ const columns: ColumnDef<Plot>[] = [
   game_momentsDoc, speed_linesDoc, screen_flashDoc, character_portraitDoc, cut_inDoc, combo_counterDoc, scoreboardDoc, skill_chargeDoc, victory_bannerDoc,
   quest_logDoc, achievementsDoc, daily_rewardDoc,
   knobDoc, gaugeDoc, status_indicatorDoc, time_series_chartDoc,
-  parallax_sceneDoc, parallax_layerDoc, paper_tearDoc,
+  sceneDoc, sceneEffectsDoc, parallax_sceneDoc, parallax_layerDoc, paper_tearDoc,
   ...SPATIAL_DOCS.map((doc) => ({ ...doc, extraFiles: SPATIAL_FOUNDATION_FILES })),
 ];
 
@@ -574,6 +635,7 @@ export const demos = [
   { slug: "parallax", title: "Parallax (camera, depth and paper tear)", example: "demo-parallax", description: "An original layered village under one camera: drag to pan, scroll to zoom, sliders for depth, tilt and shake, a keyframed camera path with a cut and an impact shake, and a Next scene button that tears the paper." },
   { slug: "spatial-parallax", title: "Spatial Parallax (3D / VR / AR)", example: "demo-spatial-parallax", description: "The same village as layers at real depths in 3D, VR and AR: a camera path with a cut and an impact shake, hand-held drift and tilt, and a sheet of paper that rips away to reveal it. Orbit the diorama while it plays." },
   { slug: "pump-station", title: "Pump Station (3D / VR / AR)", example: "demo-pump-station", description: "Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes." },
+  { slug: "mochi-moon", title: "Mochi Moon", example: "demo-mochi-moon", description: "Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours." },
   { slug: "honeyhill", title: "Goozz Grand Prix", example: "demo-honeyhill", description: "Race through Honeyhill Village in a toy kart. Chain drifts, jump ramps and collect power-ups against seven rivals or chase your best solo time." },
   { slug: "bloomguard", title: "Bloomguard", example: "demo-bloomguard", description: "Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots." },
   { slug: "last-vesper", title: "The Last Vesper", example: "demo-last-vesper", description: "Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name." },
@@ -637,12 +699,13 @@ export const pages: Page[] = [
 export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Forms", ["button", "input", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "toggle-group", "calendar"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
+  ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],
-  ["Motion & video", ["display-text", "goozz-frame", "parallax-scene", "parallax-layer", "paper-tear"]],
+  ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
 ];
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
@@ -698,7 +761,7 @@ export const NAV: NavGroup[] = [
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "parallax-scene", "parallax-layer", "paper-tear"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "app-shell", "dashboard", "command-palette", "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

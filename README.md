@@ -102,6 +102,12 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 | [<img src=".github/readme/bop-the-mole.jpg" alt="Bop the Mole mid-round on Hard: moles up, the score and the timer bar, under the words Bop the mole" width="400" />](https://www.goozz.io/demos/bop-the-mole/) | [<img src=".github/readme/village-hud.jpg" alt="Village HUD: coins and level over the village, a Harvest button and three level-up cards, under the words A HUD for your village" width="400" />](https://www.goozz.io/blocks/village-hud/) |
 | 30-second rounds, three difficulties, a timer bar and a score dialog. | Resource chips, a floating harvest button and a level-up sheet. |
 
+### [Mochi Moon](https://www.goozz.io/play/mochi-moon/)
+
+[![Mochi Moon musical toy](public/play/art/mochi-moon.webp)](https://www.goozz.io/play/mochi-moon/play/)
+
+Sweep through eight sweets, stretch the moon rabbit and follow a musical trail across six flavours. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
+
 ### [Goozz Grand Prix · Honeyhill Village](https://www.goozz.io/play/honeyhill/)
 
 [![Goozz Grand Prix on Goozz Play](public/play/art/honeyhill.webp)](https://www.goozz.io/play/honeyhill/play/)
@@ -142,6 +148,12 @@ More in the [Playground](https://www.goozz.io/playground/), including the [Pump 
 
 Use **Inspect** in any Docs or Playground example to adjust the stage size, palette, material, paper motion and UI sound. **Code** opens beside the running preview on desktop and in a sheet on phones. For a hosted preview, wrap a game in `<GameShellViewport width={390}>` to give GameShell and `useGameShellMobile` the same logical width. Set width to zero to follow the browser. This sizes the stage and switches shell layouts without emulating browser media queries.
 
+### Matcha Morning · Artwork and video
+
+[![A kitten in a teacup drawn with the creative kit](.github/screenshots/creative/matcha.jpg)](docs/creative.md)
+
+[Open the frame demo](https://www.goozz.io/docs/components/goozz-frame/) to scrub a ten-second scene and export an SVG, PNG or WebP. The [creative kit guide](docs/creative.md) covers composition, offline encoding, bilingual recipes, validation and repair.
+
 ### Films made with Goozz UI
 
 - [Goozz UI launch video](https://youtu.be/eufvzhyC2jE) (37 s, rendered frame by frame from the kit's real CSS; also on its [store page](https://www.goozz.io/play/launch-film/))
@@ -150,7 +162,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 
 ## What is inside
 
-<!-- spatial:count:start -->148<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
+<!-- spatial:count:start -->154<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
 
 <details>
 <summary><b>Every component, by group</b></summary>
@@ -159,13 +171,14 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 |---|---|
 | Forms | [Button](https://www.goozz.io/docs/components/button/) · [Input](https://www.goozz.io/docs/components/input/) · [Textarea](https://www.goozz.io/docs/components/textarea/) · [Label](https://www.goozz.io/docs/components/label/) · [Checkbox](https://www.goozz.io/docs/components/checkbox/) · [Radio Group](https://www.goozz.io/docs/components/radio-group/) · [Switch](https://www.goozz.io/docs/components/switch/) · [Slider](https://www.goozz.io/docs/components/slider/) · [Select](https://www.goozz.io/docs/components/select/) · [Toggle Group](https://www.goozz.io/docs/components/toggle-group/) · [Calendar](https://www.goozz.io/docs/components/calendar/) |
 | Simulation & controls | [Knob](https://www.goozz.io/docs/components/knob/) · [Gauge](https://www.goozz.io/docs/components/gauge/) · [Status Indicator](https://www.goozz.io/docs/components/status-indicator/) · [Time Series Chart](https://www.goozz.io/docs/components/time-series-chart/) |
+| App kit | [App Shell](https://www.goozz.io/docs/components/app-shell/) · [Dashboard](https://www.goozz.io/docs/components/dashboard/) · [Command Palette](https://www.goozz.io/docs/components/command-palette/) |
 | Layout | [Card](https://www.goozz.io/docs/components/card/) · [Tabs](https://www.goozz.io/docs/components/tabs/) · [Accordion](https://www.goozz.io/docs/components/accordion/) · [Separator](https://www.goozz.io/docs/components/separator/) |
 | Overlays | [Dialog](https://www.goozz.io/docs/components/dialog/) · [Sheet](https://www.goozz.io/docs/components/sheet/) · [Popover](https://www.goozz.io/docs/components/popover/) · [Dropdown Menu](https://www.goozz.io/docs/components/dropdown-menu/) · [Tooltip](https://www.goozz.io/docs/components/tooltip/) |
 | Feedback | [Alert](https://www.goozz.io/docs/components/alert/) · [Toast](https://www.goozz.io/docs/components/toast/) · [Progress](https://www.goozz.io/docs/components/progress/) · [Skeleton](https://www.goozz.io/docs/components/skeleton/) |
 | Data display | [Table](https://www.goozz.io/docs/components/table/) · [Data Table](https://www.goozz.io/docs/components/data-table/) · [Badge](https://www.goozz.io/docs/components/badge/) · [Avatar](https://www.goozz.io/docs/components/avatar/) |
 | Game Kit | [Game Shell](https://www.goozz.io/docs/components/game-shell/) · [Inventory](https://www.goozz.io/docs/components/inventory/) · [Item Info](https://www.goozz.io/docs/components/item-info/) · [Item Card](https://www.goozz.io/docs/components/item-card/) · [Gallery](https://www.goozz.io/docs/components/gallery/) · [Character Info](https://www.goozz.io/docs/components/character-info/) · [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) · [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) · [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) · [Quest Log](https://www.goozz.io/docs/components/quest-log/) · [Achievements](https://www.goozz.io/docs/components/achievements/) · [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) · [Game Map](https://www.goozz.io/docs/components/game-map/) · [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) · [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) · [Day Clock](https://www.goozz.io/docs/components/day-clock/) · [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) · [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) · [Game Menu](https://www.goozz.io/docs/components/game-menu/) · [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) · [Shop](https://www.goozz.io/docs/components/shop/) · [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) · [Crafting](https://www.goozz.io/docs/components/crafting/) · [Order Board](https://www.goozz.io/docs/components/order-board/) · [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) · [Game Moments](https://www.goozz.io/docs/components/game-moments/) · [Cut-in](https://www.goozz.io/docs/components/cut-in/) · [Skill Charge](https://www.goozz.io/docs/components/skill-charge/) · [Victory Banner](https://www.goozz.io/docs/components/victory-banner/) · [Combo Counter](https://www.goozz.io/docs/components/combo-counter/) · [Scoreboard](https://www.goozz.io/docs/components/scoreboard/) · [Character Portrait](https://www.goozz.io/docs/components/character-portrait/) · [Speed Lines](https://www.goozz.io/docs/components/speed-lines/) · [Screen Flash](https://www.goozz.io/docs/components/screen-flash/) |
-| Spatial (3D / VR / AR) | <!-- spatial:links:start -->[Goozz Spatial](https://www.goozz.io/docs/spatial/) · [Spatial Button](https://www.goozz.io/docs/components/spatial-button/) · [Spatial Label](https://www.goozz.io/docs/components/spatial-label/) · [Spatial Panel](https://www.goozz.io/docs/components/spatial-panel/) · [Spatial Gauge](https://www.goozz.io/docs/components/spatial-gauge/) · [Spatial Checkbox](https://www.goozz.io/docs/components/spatial-checkbox/) · [Spatial Switch](https://www.goozz.io/docs/components/spatial-switch/) · [Spatial Radio Group](https://www.goozz.io/docs/components/spatial-radio-group/) · [Spatial Toggle Group](https://www.goozz.io/docs/components/spatial-toggle-group/) · [67 more](https://www.goozz.io/docs/spatial/)<!-- spatial:links:end --> |
-| Motion & video | [Display Text](https://www.goozz.io/docs/components/display-text/) · [Goozz Frame](https://www.goozz.io/docs/components/goozz-frame/) · [Parallax Scene](https://www.goozz.io/docs/components/parallax-scene/) · [Parallax Layer](https://www.goozz.io/docs/components/parallax-layer/) · [Paper Tear](https://www.goozz.io/docs/components/paper-tear/) |
+| Spatial (3D / VR / AR) | <!-- spatial:links:start -->[Goozz Spatial](https://www.goozz.io/docs/spatial/) · [Spatial Button](https://www.goozz.io/docs/components/spatial-button/) · [Spatial Label](https://www.goozz.io/docs/components/spatial-label/) · [Spatial Panel](https://www.goozz.io/docs/components/spatial-panel/) · [Spatial Gauge](https://www.goozz.io/docs/components/spatial-gauge/) · [Spatial Checkbox](https://www.goozz.io/docs/components/spatial-checkbox/) · [Spatial Switch](https://www.goozz.io/docs/components/spatial-switch/) · [Spatial Radio Group](https://www.goozz.io/docs/components/spatial-radio-group/) · [Spatial Toggle Group](https://www.goozz.io/docs/components/spatial-toggle-group/) · [68 more](https://www.goozz.io/docs/spatial/)<!-- spatial:links:end --> |
+| Motion & video | [Display Text](https://www.goozz.io/docs/components/display-text/) · [Goozz Frame](https://www.goozz.io/docs/components/goozz-frame/) · [Scene](https://www.goozz.io/docs/components/scene/) · [Scene Effects](https://www.goozz.io/docs/components/scene-effects/) · [Parallax Scene](https://www.goozz.io/docs/components/parallax-scene/) · [Parallax Layer](https://www.goozz.io/docs/components/parallax-layer/) · [Paper Tear](https://www.goozz.io/docs/components/paper-tear/) |
 | Navigation & Audio | [Breadcrumb](https://www.goozz.io/docs/components/breadcrumb/) · [Pagination](https://www.goozz.io/docs/components/pagination/) · [UI Sound](https://www.goozz.io/docs/sound/) (`GoozzSoundProvider`) |
 
 </details>
@@ -225,7 +238,7 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 | Navigation | `SpatialBreadcrumb` · `SpatialPagination` · `SpatialTabs` |
 | Motion & video | `SpatialDisplayText` · `SpatialGoozzFrame` |
 | Game kit | `SpatialGameMap` · `SpatialItemInfo` · `SpatialCharacterInfo` · `SpatialPerkPicker` · `SpatialSkillTree` · `SpatialBuffBar` · `SpatialInventory` · `SpatialItemCard` · `SpatialGallery` · `SpatialQuestLog` · `SpatialAchievements` · `SpatialDailyReward` · `SpatialPlotGrid` · `SpatialGrowthTimer` · `SpatialDayClock` · `SpatialSeasonCalendar` · `SpatialGameShell` · `SpatialDialogueBox` · `SpatialRewardReveal` · `SpatialGameMenu` · `SpatialGameMoments` · `SpatialCutIn` · `SpatialSkillCharge` · `SpatialVictoryBanner` · `SpatialComboCounter` · `SpatialScoreboard` · `SpatialCharacterPortrait` · `SpatialSpeedLines` · `SpatialScreenFlash` · `SpatialCurrencyBar` · `SpatialShop` · `SpatialPurchaseDialog` · `SpatialCrafting` · `SpatialOrderBoard` · `SpatialLeaderboard` |
-| Props & camera | `SpatialTree` · `SpatialCameraPath` · `SpatialParallax` · `SpatialPaperTear` |
+| Props & camera | `SpatialTree` · `SpatialCameraPath` · `SpatialWorld` · `SpatialParallax` · `SpatialPaperTear` |
 
 <!-- spatial:components:end -->
 
