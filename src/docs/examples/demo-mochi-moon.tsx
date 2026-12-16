@@ -1,12 +1,18 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { flavours, nextSweet, popSweet } from "../mochi/rules";
+import { fresh, toys, trigger, zones } from "../mochi/collection";
 import type { ToyState } from "../mochi/stage";
 import "../mochi/toy.css";
 
+const art = (part: string, id: number) => new URL(`../mochi/art/${part}${id}.webp`, import.meta.url).href;
 const save = "goozz.mochi.v1";
 const notes = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.26];
 export default function MochiMoon() {
+  const [model, setModel] = React.useState(0);
+  const [flavourMenu, setFlavourMenu] = React.useState(false);
+  const [hits, setHits] = React.useState<number[]>([]);
+  const visited = React.useRef(new Set<number>());
   const [level, setLevel] = React.useState(0),
     [open, setOpen] = React.useState(0),
     [pops, setPops] = React.useState<number[]>([]);
@@ -19,7 +25,7 @@ export default function MochiMoon() {
     bun = React.useRef<HTMLButtonElement>(null);
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const toy = React.useRef<ToyState>({
-    level, pops, night, x: 0, y: 0, held: false, hover: -1, gazeX: 0, gazeY: 0,
+    game: fresh(0), level, pops, night, x: 0, y: 0, held: false, hover: -1, gazeX: 0, gazeY: 0,
   });
   const stage = React.useRef<ReturnType<typeof import("../mochi/stage").mountToy>>(undefined);
   React.useEffect(() => {
@@ -69,18 +75,20 @@ export default function MochiMoon() {
     const start = ctx.currentTime + delay,
       o = ctx.createOscillator(),
       g = ctx.createGain();
-    o.frequency.setValueAtTime(notes[i] * 0.63, start);
-    o.frequency.exponentialRampToValueAtTime(notes[i], start + 0.035);
+    const pitch = notes[i % 8] * [1, 0.68, 1.4, 1, 0.5, 1.8][model];
+    o.type = model === 3 || model === 4 ? "triangle" : "sine";
+    o.frequency.setValueAtTime(pitch * (model === 3 ? 1 : 0.63), start);
+    o.frequency.exponentialRampToValueAtTime(pitch, start + 0.035);
     g.gain.setValueAtTime(0.0001, start);
     g.gain.exponentialRampToValueAtTime(0.13, start + 0.009);
     g.gain.exponentialRampToValueAtTime(0.0001, start + 0.37);
     o.connect(g).connect(ctx.destination);
     o.start(start);
     o.stop(start + 0.4);
-    if (!delay) {
+    if (!delay && model !== 3 && model !== 5) {
       const bubble = ctx.createOscillator(), envelope = ctx.createGain();
-      bubble.frequency.setValueAtTime(460 + 18 * i, start);
-      bubble.frequency.exponentialRampToValueAtTime(95, start + 0.068);
+      bubble.frequency.setValueAtTime([460, 320, 580, 0, 1050, 0][model] + 18 * i, start);
+      bubble.frequency.exponentialRampToValueAtTime(95, start + (model === 4 ? 0.018 : 0.068));
       envelope.gain.setValueAtTime(0, start);
       envelope.gain.linearRampToValueAtTime(0.14, start + 0.003);
       envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.084);
@@ -89,7 +97,28 @@ export default function MochiMoon() {
       bubble.stop(start + 0.09);
     }
   }
+  function choose(id: number) {
+    drop();
+    setHelp(false);
+    setFlavourMenu(false);
+    setModel(id);
+    if (id || toy.current.game.id) {
+      toy.current.game = fresh(id);
+      setHits([]);
+    }
+    stage.current?.wake();
+  }
+  function activate(i: number) {
+    const s = toy.current.game;
+    s.active = i;
+    trigger(s, i);
+    setHits([...s.hits]);
+    play(i);
+    stage.current?.wake();
+  }
   function reset(n = level) {
+    if (model) return choose(model);
+    setFlavourMenu(false);
     drop();
     setLevel(n);
     live.current = [];
@@ -132,6 +161,9 @@ export default function MochiMoon() {
   }
   function drop() {
     pointer.current = null;
+    visited.current.clear();
+    canvas.current?.parentElement?.style.removeProperty("--jelly");
+    Object.assign(toy.current.game, { active: -1, dx: 0, dy: 0 });
     Object.assign(toy.current, { x: 0, y: 0, held: false });
     stage.current?.wake();
     if (bun.current) bun.current.style.transform = "";
@@ -140,7 +172,12 @@ export default function MochiMoon() {
     const el = document
       .elementFromPoint(x, y)
       ?.closest<HTMLElement>("[data-sweet]");
-    if (el && root.current?.contains(el)) pop(Number(el.dataset.sweet));
+    if (!el || !root.current?.contains(el)) return;
+    const i = Number(el.dataset.sweet);
+    if (!model) return pop(i);
+    if (model === 3 ? toy.current.game.active === i : visited.current.has(i)) return;
+    visited.current.add(i);
+    activate(i);
   }
   function advance() {
     reset((level + 1) % 6);
@@ -157,12 +194,24 @@ export default function MochiMoon() {
       aria-label="Mochi Moon musical toy"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
+          setFlavourMenu(false);
           setHelp(false);
           setFocus(false);
           setZoom(false);
           return;
         }
         if (e.altKey || e.ctrlKey || e.metaKey || help) return;
+        if (/^[1-6]$/.test(e.key)) return choose(Number(e.key) - 1);
+        if (model && (e.key === " " || e.key === "Enter" || e.key.startsWith("Arrow")) && e.target === e.currentTarget) {
+          e.preventDefault();
+          const s = toy.current.game;
+          if (model === 1) {
+            s.dx = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            s.dy = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
+          }
+          if (!e.repeat) activate(hits.reduce((sum, v) => sum + v, 0) % s.hits.length);
+          return;
+        }
         if (e.key === " " && e.target === e.currentTarget) {
           e.preventDefault();
           if (complete) advance();
@@ -175,7 +224,7 @@ export default function MochiMoon() {
         }
         if (e.key.toLowerCase() === "r") reset();
         if (e.key.toLowerCase() === "m") setMute(!mute);
-        if (e.key.startsWith("Arrow")) {
+        if (!model && e.key.startsWith("Arrow")) {
           e.preventDefault();
           pull(
             e.key === "ArrowLeft" ? -60 : e.key === "ArrowRight" ? 60 : 0,
@@ -185,11 +234,11 @@ export default function MochiMoon() {
       }}
       onBlur={drop}
       onKeyUp={(e) => {
-        if (e.key.startsWith("Arrow") || e.key === "Enter") drop();
+        if (e.key.startsWith("Arrow") || e.key === "Enter" || e.key === " ") drop();
       }}
     >
       <header>
-        <strong>Mochi Moon</strong>
+        <strong>{model ? toys[model][0] : "Mochi Moon"}</strong>
         <div>
           <button
             aria-label="Night mode"
@@ -226,7 +275,7 @@ export default function MochiMoon() {
       </header>
       <div className="mm-field">
         <div
-          className="mm-ring"
+          className="mm-ring" data-toy={model}
           onPointerDown={(e) => {
             if (pointer.current || e.button !== 0) return;
             root.current?.focus({ preventScroll: true });
@@ -256,7 +305,16 @@ export default function MochiMoon() {
             stage.current?.wake();
             const p = pointer.current;
             if (p?.id !== e.pointerId) return;
-            if (p.pull) pull(e.clientX - p.x, e.clientY - p.y);
+            if (model === 2 && toy.current.game.active >= 0) {
+              toy.current.game.dy = limit((p.y - e.clientY) * 4 / r.height);
+              stage.current?.wake();
+            } else if (model === 1 && toy.current.game.active === 0) {
+              toy.current.game.dx = limit((e.clientX - p.x) * 3 / r.width);
+              toy.current.game.dy = limit((p.y - e.clientY) * 3 / r.height);
+              const { dx, dy } = toy.current.game;
+              e.currentTarget.style.setProperty("--jelly", `translate(${dx * 7}%, ${-dy * 6}%) rotate(${dx * 15}deg) scale(${1 - dy * 0.14}, ${1 + dy * 0.22})`);
+              stage.current?.wake();
+            } else if (p.pull) pull(e.clientX - p.x, e.clientY - p.y);
             else {
               const steps = Math.min(
                 40,
@@ -284,6 +342,24 @@ export default function MochiMoon() {
           onPointerCancel={e => { if (pointer.current?.id === e.pointerId) drop(); }}
         >
           <canvas ref={canvas} aria-hidden="true" />
+          {!!model && <div className="mm-base" style={{backgroundImage: "url(" + art("base",model) + ")"}} />}
+          {model ? zones(model).map(([x,y,w,h], i) => (
+            <button key={model + "-" + i} className="mm-zone" data-sweet={i}
+              aria-label={toys[model][0] + " " + (i + 1)}
+              aria-pressed={model === 1 || model === 3 ? undefined : !!(hits[i] % 2)}
+              data-hit={hits[i] ?? 0}
+              style={{ left: 50 + x + "%", top: 50 - y + "%", width: w + "%", height: h + "%" }}
+              onClick={e => { if (!e.detail) { activate(i); drop(); } }}
+            >
+              <span aria-hidden="true" key={hits[i] ?? 0} style={{
+                width: 100 * [0,90,29,56,28,29][model] / w + "%",
+                height: 100 * [0,90,29,56,28,29][model] / h + "%",
+                backgroundImage: "url(" + art("pieces",model) + ")",
+                backgroundSize: model === 1 ? "100% 100%" : "300% 300%",
+                backgroundPosition: (i % 3) * 50 + "% " + Math.floor(i / 3) * 50 + "%",
+              }}/>
+            </button>
+          )) : <>
           {notes.map((_, i) => {
             const a = (i * Math.PI) / 4;
             return (
@@ -323,8 +399,9 @@ export default function MochiMoon() {
             <b />
             <span>{complete ? "ᴗ" : "ω"}</span>
           </button>
+          </>}
         </div>
-        {complete && (
+        {!model && complete && (
           <div className="mm-win">
             <Button onClick={advance}>
               {level === 5 ? "Play again" : "Try " + flavours[level + 1][0]} →
@@ -334,12 +411,22 @@ export default function MochiMoon() {
       </div>
       <footer>
         <div aria-live="polite">
+          {model ? <><strong>{hits.reduce((a,b) => a+b, 0)} {hits.reduce((a,b) => a+b, 0) === 1 ? "play" : "plays"}</strong><small>{toys[model][2]}</small></> :
+          <button className="mm-flavour" aria-expanded={flavourMenu} onClick={() => setFlavourMenu(!flavourMenu)}>
           <strong>
-            {name} · {pops.length}/8
+            {name} · {pops.length}/8 ▴
           </strong>
           <small>{complete ? "Sweet melody!" : hint}</small>
+          </button>}
         </div>
-        <nav aria-label="Flavours">
+        <div className="mm-tray" role="group" aria-label="Choose a toy">
+          {toys.map(([title, icon], id) => (
+            <button key={title} aria-label={title} title={title} aria-pressed={model === id} onClick={() => choose(id)}>
+              {id ? <img src={art("icon",id)} alt="" draggable={false} /> : <span aria-hidden="true">{icon}</span>}
+            </button>
+          ))}
+        </div>
+        <nav aria-label="Flavours" hidden={!flavourMenu}>
           {flavours.map(([label, , c], i) => (
             <button
               key={label}
@@ -361,13 +448,13 @@ export default function MochiMoon() {
       {help && (
         <aside>
           <strong>How to play</strong>
-          <p>
+          <p>Choose a toy below or press 1–6. {model ? toys[model][2] + "." : ""}</p>
+          {!model && <p>
             Tap or sweep the sweets. Follow the spark when it appears. Finish
             all eight to unlock a flavour. Pull the rabbit and let go.
-          </p>
+          </p>}
           <p>
-            Focus the toy and press Space to play. Arrow keys stretch the
-            rabbit. R refills and M toggles sound.
+            Focus the toy and press Space to play. Use arrow keys to stretch Rabbit or Jelly Cat. R refills and M toggles sound.
           </p>
           <Button onClick={() => setHelp(false)}>Got it</Button>
         </aside>

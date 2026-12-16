@@ -64,3 +64,22 @@ test("mochi springs settle across frame rates and respect reduced motion", () =>
     assert.equal(spring.speed, 0);
   }
 });
+
+import { toys, zones, fresh, trigger } from "../src/docs/mochi/collection.ts";
+
+test("each new toy has independent hit regions and resettable gestures", () => {
+  assert.equal(toys.length, 6);
+  for (let id = 1; id < toys.length; id++) {
+    const s = fresh(id);
+    assert.equal(s.hits.length, [0, 1, 9, 8, 9, 7][id]);
+    zones(id).forEach(([x,y,w,h], i) => {
+      assert.ok(Math.abs(x) + w/2 <= 50 && Math.abs(y) + h/2 <= 50);
+      trigger(s, i);
+      assert.equal(s.hits[i], 1);
+      assert.equal(s.toggles[i], [2,4,5].includes(id));
+      trigger(s, i);
+      assert.equal(s.toggles[i], false);
+    });
+    assert.ok(fresh(id).hits.every(n => n === 0));
+  }
+});

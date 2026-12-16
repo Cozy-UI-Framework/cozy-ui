@@ -358,3 +358,71 @@
 .mm .mm-ring canvas[data-ready] ~ .mm-bun > * {
   visibility: hidden;
 }
+
+.mm .mm-zone {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 20%;
+}
+.mm .mm-zone span, .mm-base {
+  position: absolute;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.mm-base { inset: 0; }
+.mm .mm-zone span {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transition: transform .34s cubic-bezier(.2,1.6,.35,1);
+}
+.mm canvas[data-ready] ~ .mm-zone span,
+.mm canvas[data-ready] ~ .mm-base { display: none; }
+.mm [data-toy="1"] .mm-zone span { transform: var(--jelly, none); }
+.mm [data-toy="2"] .mm-zone[aria-pressed=true] { z-index: 1; }
+.mm [data-toy="2"] .mm-zone[aria-pressed=true] span { transform: translateY(-34%) rotate(15deg); }
+.mm [data-toy="4"] .mm-zone[aria-pressed=true] span { transform: perspective(300px) rotateY(68deg) rotateZ(8deg); }
+.mm [data-toy="5"] .mm-zone[aria-pressed=false] span { transform: scale(.56) rotate(-35deg); }
+.mm [data-toy="3"] .mm-zone:not([data-hit="0"]) span { animation: mm-key .26s ease-out; }
+@keyframes mm-key { 40% { transform: translateY(12%); } }
+.mm .mm-tray img { width: 92%; pointer-events: none; }
+.mm .mm-tray button:hover img { translate: 0 -3px; }
+.mm .mm-tray {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  gap: clamp(3px, .7cqw, 10px);
+  border-radius: 40px;
+  padding: 6px 9px;
+  background: var(--milk);
+  box-shadow: 0 4px 0 var(--shade), 0 6px 16px var(--shade);
+}
+.mm .mm-tray button {
+  width: clamp(36px, 5.5cqw, 58px);
+  font-size: clamp(21px, 3.2cqw, 34px) !important;
+  border-radius: 50%;
+}
+.mm .mm-tray button[aria-pressed=true] {
+  background: var(--dot);
+  box-shadow: 0 0 0 2px var(--ink), inset 0 3px 6px var(--shade);
+}
+.mm .mm-tray button:hover span { translate: 0 -3px; }
+.mm .mm-flavour { width: auto; aspect-ratio: auto; text-align: left; justify-items: start; }
+.mm nav[hidden] { display: none; }
+.mm footer nav:not([hidden]) { position: absolute; left: 12px; bottom: 100%; translate: none; width: auto; }
+.mm footer { position: relative; min-height: 70px; }
+.mm footer small { max-width: 27cqw; }
+@container (max-width: 780px) {
+  .mm .mm-tray { position: static; translate: none; }
+  .mm footer { min-height: 56px; }
+  .mm .mm-tray button { width: 32px; }
+}
+@container (max-width: 460px) {
+  .mm footer { flex-wrap: wrap; justify-content: space-between; }
+  .mm .mm-tray { order: 3; width: 100%; justify-content: space-around; }
+  .mm .mm-tray button { width: 38px; }
+}
+
+.mm .mm-flavour { font-size: 16px !important; border-radius: 8px; }

@@ -1,9 +1,12 @@
+import { buildModel } from "./models";
+import type { PlayState } from "./collection";
 import * as T from "three";
 import { worldBudget, worldMaterials } from "../../spatial/world-state";
 import { flavours } from "./rules";
 import { dimple, Spring } from "./spring";
 
 export type ToyState = {
+  game: PlayState;
   level: number;
   pops: number[];
   night: boolean;
@@ -108,6 +111,8 @@ export function mountToy(canvas: HTMLCanvasElement, state: ToyState) {
     oval(face, ink, side * 3.1, -2.1, 30, 0.41, 0.41, 0.41);
   }
   oval(face, ink, 0, -1.75, 30, 0.98, 0.72, 0.6);
+  const rabbit = scene.children.filter(o => !(o instanceof T.Light));
+  const models = new Map<number, ReturnType<typeof buildModel>>();
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const sx = new Spring(), sy = new Spring(), squeeze = new Spring();
   const lookX = new Spring(), lookY = new Spring();
@@ -130,6 +135,17 @@ export function mountToy(canvas: HTMLCanvasElement, state: ToyState) {
     fill.color.set(state.night ? "#ded7ff" : "#fff6ed");
     rim.color.set(state.night ? "#9daaff" : "#ffefcf");
     key.intensity = state.night ? 1.55 : 2.05;
+    const id = state.game.id;
+    rabbit.forEach(o => { o.visible = id === 0; });
+    if (id && !models.has(id)) {
+      const model = buildModel(id, fade);
+      models.set(id, model);
+      scene.add(model.root);
+    }
+    for (const [key, model] of models) model.root.visible = key === id;
+    if (id) models.get(id)!.draw(state.game, tick, reduced);
+    else drawRabbit();
+    function drawRabbit() {
     for (const i of state.pops) {
       if (previousPops.includes(i) || reduced) continue;
       for (const side of [-1, 1]) sweets[(i + side + 8) % 8].wave.speed += 4.8;
@@ -182,7 +198,9 @@ export function mountToy(canvas: HTMLCanvasElement, state: ToyState) {
     ears.position.set(x * 0.5, y * 0.55, 0);
     ears.rotation.z = -x * 0.018 - sx.speed * 0.0016;
     for (const eye of eyes) eye.scale.y = Math.max(0.13, 1 - held * 0.8);
+    }
     renderer.render(scene, camera);
+    canvas.dataset.model = String(id);
     if (!renderer.getContext().isContextLost()) canvas.dataset.ready = "true";
     if (moving) wake();
     else previous = 0;

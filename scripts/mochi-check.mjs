@@ -70,6 +70,30 @@ try {
       for (let i = 0; i < 8; i++) await page.keyboard.press("Space");
       await page.locator(".mm-win button").click();
     }
+    const tray = page.locator(".mm-tray button");
+    assert.equal(await tray.count(), 6);
+    for (let id = 1; id <= 5; id++) {
+      await tray.nth(id).tap();
+      await page.locator('.mm-ring canvas[data-model="' + id + '"]').waitFor();
+      const keys = page.locator(".mm-zone");
+      const [cx, cy] = await point(keys.first());
+      await page.mouse.move(cx, cy);
+      await page.mouse.down();
+      if (id === 1 || id === 2) await page.mouse.move(cx + 15, cy - 35, {steps: 3});
+      if (id === 3) await page.mouse.move(...await point(keys.last()), {steps: 4});
+      if (id === 5) for (let i = 1; i < 5; i++) await page.mouse.move(...await point(keys.nth(i)));
+      await page.waitForTimeout(450);
+      if (process.env.MOCHI_SHOTS && width === 844)
+        await page.screenshot({ path: process.env.MOCHI_SHOTS + "/toy" + id + ".jpg", quality: 92 });
+      await page.mouse.up();
+      assert.equal(await keys.first().getAttribute("data-hit"), "1");
+      if (id === 3) assert.equal(await page.locator('.mm-zone[data-hit="1"]').count(), 8);
+      await page.getByRole("button", { name: "Refill" }).click();
+      assert.equal(await keys.first().getAttribute("data-hit"), "0");
+    }
+    await tray.first().click();
+    await page.locator(".mm-flavour").click();
+    assert.equal(await page.locator(".mm nav button:enabled").count(), 6);
     // Simulate an unavailable context. The same controls must remain playable.
     await page.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
