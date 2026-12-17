@@ -22,7 +22,11 @@ Use only documented components, props, tokens and commands. Look them up before 
 
 - MCP server: `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` (other clients:
   `"goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }`).
-  Tools: `list_components`, `get_component`, `get_guide`, `search_docs`, `get_install_command`. Resource: `tokens.json`.
+  Check tools/list first. When available use get_recipe({intent, budget:"compact"}) for one scene.
+  Use search_docs({query, detail:"compact"}) and get_component({name, detail:"compact"}) for targeted lookups.
+  Request one prop or detail:"usage" only when needed. Use get_install_command with method:"npm", detail:"compact".
+  Pass only scene to validate_scene. Review changes before applying an opt-in repair. Keep source and full guides on demand.
+  Older servers support list_components, get_component, get_guide, search_docs and get_install_command without detail. Resource: tokens.json.
 - Without MCP: `llms.txt` above, or `https://www.goozz.io/docs/components/<slug>.md`.
 
 ## Install (summary)
