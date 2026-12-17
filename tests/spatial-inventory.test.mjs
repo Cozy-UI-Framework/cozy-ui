@@ -218,7 +218,7 @@ test("the states of a tile are the rule's own: hovered, chosen, and the glow of 
   assert.equal(plastic.declaration(".gz-slot[data-locked]", "background"), INVENTORY_SLOT.lockedBackground);
   assert.equal(plastic.declaration(".gz-slot[data-locked]", "color"), INVENTORY_SLOT.lockedInk);
   // The keyboard's ring is the 2D :focus-visible outline in --gz-ring.
-  plastic.declares(".gz-slot:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: 2px");
+  plastic.declares(".gz-slot:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: 2px");
 });
 
 test("the pieces of a filled tile are the rule's own: the count, the corner mark, the meter strip", () => {

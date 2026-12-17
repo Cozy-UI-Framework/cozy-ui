@@ -486,7 +486,7 @@
   --gz-font-family: var(--gz-font-family-paper);
   --gz-font-family-display: var(--gz-font-family-paper);
 }
-:where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) {
+:where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) {
   --gz-font-family: "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
   --gz-font-family-display: "Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif;
 }

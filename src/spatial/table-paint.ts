@@ -10,7 +10,7 @@ export type TableRowFace = {
   tint: string | null;
   /** The 2px rule under the row, as the rule writes it; null draws none (the last row of a body). */
   border: string | null;
-  /** The focus ring the rule draws inside a clickable row (.gz-table--data .is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px), as it writes the colour; null draws none. */
+  /** The focus ring the rule draws inside a clickable row (.gz-table--data .is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px), as it writes the colour; null draws none. */
   ring: string | null;
 };
 
@@ -41,7 +41,7 @@ export function paintTableRow(ctx: CanvasRenderingContext2D, k: number, width: n
       const outset = Math.min(TABLE.focusOffset * k, width * k / 2, height * k / 2);
       const wide = Math.min(TABLE.focusOutline * k, width * k / 2 - outset, height * k / 2 - outset);
       ctx.fillStyle = cssColorString(ring);
-      // The 3px of the outline run from `outset` in, along all four edges, as an outline of -3px offset draws it.
+      // The outline runs from `outset` in, along all four edges, as an outline of -3px offset draws it.
       ctx.fillRect(outset, outset, width * k - 2 * outset, wide);
       ctx.fillRect(outset, height * k - outset - wide, width * k - 2 * outset, wide);
       ctx.fillRect(outset, outset + wide, wide, height * k - 2 * outset - 2 * wide);

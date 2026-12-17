@@ -1,3 +1,4 @@
+import { BusinessDemo } from "../examples/business";
 import { BrandCta } from "../site/BrandCta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,13 +32,13 @@ function Scene({ id }: { id: string }) {
 }
 
 const changes = [
-  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Pastel sheet in crayon with a pencil outline and a clay wall"],
-  ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "Crayon-filled blocks with a dark pencil outline"],
-  ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "Pale paper sheet with pencil hatching"],
-  ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "Sunken sketched wells"],
-  ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper"],
-  ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Pencil-drawn block presses to its wall, no gloss"],
-  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears"],
+  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Pastel sheet in crayon with a pencil outline and a clay wall", "Compact, flat controls"],
+  ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "Crayon-filled blocks with a dark pencil outline", "Solid palette colours"],
+  ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "Pale paper sheet with pencil hatching", "Thin borders and subtle shadows"],
+  ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "Sunken sketched wells", "Flat fields with focus rings"],
+  ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper", "Goozz Sans with tabular figures"],
+  ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Pencil-drawn block presses to its wall, no gloss", "Brightness changes in place"],
+  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears", "2D only"],
 ];
 
 
@@ -112,6 +113,18 @@ const PANELS: Panel[] = [
     useFor: ["Goozz and story games", "Education and children's apps", "Journals, onboarding and marketing pages", "Anywhere warmth matters more than precision"],
     avoid: ["Pieces that change size many times a second: a drawing is redrawn once its size settles, so a constantly resizing area keeps the painter busy"],
   },
+  {
+    id: "business", name: "Business", attr: "business", badge: 'data-material="business"',
+    essence: "Compact controls for data-heavy 2D apps. Add a customer, then search or sort the accounts below.",
+    principles: [
+      ["Stable controls", "Buttons stay in place when pressed so repeated actions hit the same target."],
+      ["Readable numbers", "Tabular digits and right-aligned amounts make columns easier to compare."],
+      ["Clear hierarchy", "Thin dividers separate records. Floating menus and dialogs cast a deeper shadow."],
+    ],
+    anatomy: [["Fields", "6px corners and a visible focus ring"], ["Rows", "40px minimum for data cells"], ["Actions", "Solid palette colours without gloss"]],
+    useFor: ["CRM and operations dashboards", "Forms and account settings"],
+    avoid: ["3D scenes and game HUDs that rely on depth cues"],
+  },
 ];
 
 function MaterialPanel({ panel, children }: { panel: Panel; children?: ReactNode }) {
@@ -125,7 +138,7 @@ function MaterialPanel({ panel, children }: { panel: Panel; children?: ReactNode
         <Badge variant={panel.id === "plastic" ? "primary" : "outline"} className="doc-material__badge">{panel.badge}</Badge>
       </header>
       <div className={`doc-stage doc-material__stage ${panel.stageClass ?? ""}`} data-material={panel.attr}>
-        <Scene id={panel.id} />
+        {panel.id === "business" ? <BusinessDemo /> : <Scene id={panel.id} />}
       </div>
       <h3 className="doc-h3" id={`${panel.id}-language`}>Design language</h3>
       <ol className="doc-material__principles">
@@ -176,11 +189,11 @@ function PaperWays() {
 }
 
 export function Materials() {
-  const [plastic, glass, paper] = PANELS;
+  const [plastic, glass, paper, business] = PANELS;
   return (
     <article>
       <h1 className="doc-h1">Materials</h1>
-      <p className="doc-lead">Three materials, one set of components: soft Plastic (the default), Liquid Glass and Paper, a coloured-pencil look. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All three work with every palette, and a page can mix them by section.</p>
+      <p className="doc-lead">Four materials, one set of components: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.</p>
 
       <nav className="doc-material__jump" aria-label="Materials">
         {PANELS.map((p) => (
@@ -296,12 +309,16 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
         </table>
       </div>
 
+      <MaterialPanel panel={business}>
+        <CodeBlock code={'<section data-material="business" data-palette="river">…</section>'} />
+        <p className="doc-p">Included in styles.css and goozz.css. Menus and dialogs follow the Business section that opens them, including its palette. Demo records reset on reload.</p>
+      </MaterialPanel>
       <h2 className="doc-h2" id="what-changes">Side by side</h2>
       <p className="doc-p">The same part, in each material:</p>
       <div className="doc-table-wrap">
         <table className="doc-table">
-          <thead><tr><th>Part</th><th>Plastic</th><th>Glass</th><th>Paper</th></tr></thead>
-          <tbody>{changes.map(([a, b, c, d]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>)}</tbody>
+          <thead><tr><th>Part</th><th>Plastic</th><th>Glass</th><th>Paper</th><th>Business</th></tr></thead>
+          <tbody>{changes.map(([a, b, c, d, e]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
         </table>
       </div>
 

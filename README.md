@@ -6,7 +6,7 @@
 
 <p align="center"><b>Playful 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
 Chunky, toy-like React components you can press: a plastic face, a solid wall and a soft shadow,<br />
-procedural Web Audio UI sound, five palettes, three materials (Plastic, Liquid Glass, Paper), a built-in Game Kit &amp; simulation controls,<br />
+procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), a built-in Game Kit &amp; simulation controls,<br />
 and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
 Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind CSS.</p>
 
@@ -38,7 +38,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 
 - **One kit for 2D, 3D, VR and AR.** The same components render in a React page, on 3D boards in React Three Fiber, and in WebXR headsets with controller rays and AR placement. Design once, ship on every surface.
 - **Works with three.js.** Drop Goozz controls into any three.js (r159+) scene built with React Three Fiber v9 and `@react-three/xr` v6. They are real meshes that share your camera, lights and depth.
-- **A look players remember.** Three materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) and **Liquid Glass**. Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
+- **A look players remember.** Four materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press) **Liquid Glass** and **Business** (compact 2D forms and tables). Five palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
 - **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards, game moments (cut-ins, combo counters, victory banners) and more take plain data and emit events. You keep your game logic, store and checkout.
 - **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. The tint uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
 - **Lotus Drops** is the default [UI sound pack](https://www.goozz.io/docs/sound/). Web Audio synthesises soft button pops, wooden drops and rising reward tones on demand. Use `preset="material"` for the previous material-aware sound.
@@ -106,7 +106,7 @@ Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optio
 
 [![Mochi Moon musical toy](public/play/art/mochi-moon.webp)](https://www.goozz.io/play/mochi-moon/play/)
 
-Sweep through eight sweets, stretch the moon rabbit and follow a musical trail across six flavours. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
+Press dimples into eight 3D sweets, stretch the springy moon rabbit and follow a musical trail across six flavours. Switch freely between Moon Rabbit, Jelly Cat, Carrot Patch, Toast Tunes, Choco Snap and Lily Pond with the tray or keys 1–6. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
 
 ### [Goozz Grand Prix · Honeyhill Village](https://www.goozz.io/play/honeyhill/)
 

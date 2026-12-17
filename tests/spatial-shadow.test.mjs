@@ -373,7 +373,7 @@ test("a piece sunk into Liquid Glass wears the shade of glass.css in place of th
   }
   // A field carries its own from its rule, in every state but disabled; with the focus, or invalid, the hairline alone is added, and no longer the plastic well's three shadows.
   assert.ok(surface.includes("if (!anatomy.disabled) paintGlassInset(ctx, face, anatomy.border, GLASS_INSET.field);"));
-  assert.ok(surface.includes("paintFieldFocus(ctx, face, tokens, colours, anatomy.border, false, focus && !anatomy.invalid);"));
+  assert.ok(surface.includes("ctx.strokeStyle = anatomy.invalid ? colours.danger : colours.text;"));
   assert.ok(surface.includes("if (sunk > 0) paintGlassInset(ctx, face, anatomy.border, sunk);"));
   assert.ok(surface.includes("paintGlassFace(face, painted, colors, tokens, glassFill, finish, anatomy, sheen, glassShade)"));
 });
@@ -382,15 +382,14 @@ test("a surface paints its inset shadows from the padding edge with the face's c
   const painted = surface.indexOf("for (const inset of recipe.insets) shadows(tokens.shadow[inset]);");
   assert.ok(painted > 0);
   const shadowCalls = [...surface.matchAll(/paintInsetShadows\(ctx, parseInsetShadows\(([^)]*)\), padding, /g)];
-  assert.ok(shadowCalls.length >= 2);
+  assert.ok(shadowCalls.length >= 1);
   // Every call is wrapped: the clip to the padding edge comes from insideBorder, or from the `shadows` helper that wraps it.
   for (const call of surface.matchAll(/paintInsetShadows\(ctx, /g)) {
     const before = surface.slice(Math.max(0, call.index - 140), call.index);
     assert.ok(/insideBorder\(face, padding, \(\) => $/.test(before), "paintInsetShadows is called outside insideBorder: " + before.slice(-60));
   }
-  // The corners are the padding box's: the face's own less the border. Three painters hand them over: the
-  // plastic shadows, the glass shade, and a field's focus.
-  assert.equal([...surface.matchAll(/paintInsetShadows\(ctx, parseInsetShadows\([^\n]*Math\.max\(0, face\.radius - padding\.x\)/g)].length, 3, "every call hands the padding box's corners to the painter");
+  // The corners are the padding box's: the face's own less the border. Both plastic shadows and glass shade use them.
+  assert.equal([...surface.matchAll(/paintInsetShadows\(ctx, parseInsetShadows\([^\n]*Math\.max\(0, face\.radius - padding\.x\)/g)].length, 2, "every call hands the padding box's corners to the painter");
   const dome = surface.indexOf("if (recipe.dome && room) fillGradientToken(ctx, tokens.shadow.plastic, padding);");
   assert.ok(dome > 0 && dome < painted, "the satin dome is a background: it is painted before the shadows");
   const lip = surface.indexOf("ctx.fillRect(padding.x, padding.y + padding.h - depth, padding.w, depth);");

@@ -16,7 +16,7 @@ const tokens = JSON.parse(read("../src/tokens/tokens.json"));
 const bare = paper.text.replace(/\/\*[^]*?\*\//g, " ");
 const glassBare = glass.text.replace(/\/\*[^]*?\*\//g, " ");
 
-const SCOPE = '@scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"])';
+const SCOPE = '@scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"], [data-material="business"])';
 
 /**
  * Glass component classes: every `.gz-…` name the glass sheet writes, modifiers included. A kit class that is
@@ -83,7 +83,7 @@ test("no animation, and every transition lists only the allowed properties", () 
 
 test("colour: only the --gz-* tokens, the kit's warm shadow tints and the pencil outline hex", () => {
   const colourText = bare
-    .replace(/:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
+    .replace(/:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
     .replace(/--gz-outline:\s*#[0-9A-Fa-f]{6};/g, "")      // the five static pencil outlines (checked against tokens below)
     .replace(/rgb\(255 255 255(?: \/ [\d.]+)?\)/g, "")     // white at any alpha
     .replace(/rgb\(120 (?:40|60) 60 \/ [\d.]+\)/g, "")      // the warm shadow tint of the prototype
@@ -157,7 +157,7 @@ test("nested plastic and glass get the kit's own tokens back (paper's inherit ot
   const tokensCss = read("../src/styles/tokens.css").replace(/\/\*[^]*?\*\//g, " ");
   const rootBlock = tokensCss.slice(tokensCss.indexOf(":root {"), tokensCss.indexOf("}", tokensCss.indexOf(":root {")));
   const decl = (text, name) => new RegExp(`${name}:\\s*([^;]+);`).exec(text)?.[1].trim();
-  const nested = /:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\]\)\) \{([^}]*)\}/.exec(bare);
+  const nested = /:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\]\)\) \{([^}]*)\}/.exec(bare);
   assert.ok(nested, "paper.css needs the nested plastic/glass restore rule");
   // every token the paper block sets on the paper element is written again for nested material
   const paperBlock = /\[data-material="paper"\]:not\(#_\) \{([^}]*)\}/.exec(bare)[1];
@@ -220,7 +220,7 @@ test("the painter draws the states plastic restyles, and each state is listed be
   const pairs = [
     ['.gz-toggle[data-state="on"]', ".gz-toggle"], ['.gz-checkbox[data-state="checked"]', ".gz-checkbox"], ['.gz-switch[data-state="checked"]', ".gz-switch"],
     [".gz-calendar__day[data-selected]", ".gz-calendar"], ['.gz-inventory__tab[aria-selected="true"]', ".gz-inventory__tabs"],
-    [".gz-menu__item[data-highlighted]", ".gz-menu"], ['.gz-accordion__trigger[data-state="open"]', ".gz-accordion__item"],
+    ['.gz-accordion__trigger[data-state="open"]', ".gz-accordion__item"],
   ];
   for (const [state, base] of pairs) {
     const i = targetIndex(state), j = targetIndex(base);
@@ -228,7 +228,8 @@ test("the painter draws the states plastic restyles, and each state is listed be
     assert.ok(j >= 0, `TARGETS has no entry for ${base}`);
     assert.ok(i <= j, `${state} must be listed before ${base}: the first entry that matches wins`);
   }
-  // a highlighted row is a flat pencil patch for the painter to read: no boxed tile, no wall
+  // The flat CSS highlight must remain visible without a painted frame.
+  assert.equal(targetIndex(".gz-menu__item[data-highlighted]"), -1);
   const hl = ruleFor(".gz-menu__item[data-highlighted]");
   assert.match(hl, /box-shadow:\s*none/);
   assert.match(hl, /translate:\s*none/);
@@ -241,7 +242,7 @@ test("the painter covers every component on the component and game-kit pages", (
     ".gz-button:not(.gz-button--ghost)", ".gz-card", ".gz-dialog", ".gz-popover", ".gz-sheet", ".gz-toast", ".gz-alert", ".gz-menu", ".gz-gauge", ".gz-badge",
     ".gz-toggle", ".gz-toggle-group", ".gz-tabs__list", ".gz-tabs__indicator", ".gz-input", ".gz-textarea", ".gz-select", ".gz-menu__search", ".gz-accordion__item",
     ".gz-switch", ".gz-switch__thumb", ".gz-checkbox", ".gz-radio", ".gz-radio__dot", ".gz-slider__track", ".gz-slider__range", ".gz-slider__thumb", ".gz-progress", ".gz-progress__fill",
-    ".gz-table-wrap", ".gz-calendar", ".gz-calendar__day", ".gz-calendar__nav", ".gz-tooltip", ".gz-avatar", ".gz-menu__item",
+    ".gz-table-wrap", ".gz-calendar", ".gz-calendar__day", ".gz-calendar__nav", ".gz-tooltip", ".gz-avatar",
     ".gz-tcard__front", ".gz-tcard__back", ".gz-tcard__head", ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-tcard__badge", ".gz-tcard__cost", ".gz-tcard__element",
     ".gz-gallery", ".gz-gallery__card", ".gz-gallery__badge", ".gz-inventory", ".gz-slot", ".gz-iteminfo", ".gz-iteminfo__icon", ".gz-rarity", ".gz-character", ".gz-shop__item",
     ".gz-perks__card", ".gz-skill__node", ".gz-quests__row", ".gz-ach__badge", ".gz-daily", ".gz-dialogue", ".gz-gamemenu__panel", ".gz-map__panel", ".gz-timer", ".gz-portrait--framed",

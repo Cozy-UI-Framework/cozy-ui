@@ -1,0 +1,340 @@
+/* Keep density and elevation local so a nested material gets its own defaults. */
+@layer components {
+  @scope ([data-material="business"]) to ([data-material]:not([data-material="business"])) {
+    .gz-icon[data-gz-glyph] { stroke-width: 2; }
+    .gz-select > .gz-icon { width: 16px; height: 16px; }
+
+    /* A portalled panel can itself be the scope root. */
+    :where(:scope, *):where([class^="gz-"], [class*=" gz-"]) {
+      --gz-radius-sm: 4px;
+      --gz-radius-md: 6px;
+      --gz-radius-lg: 10px;
+      --gz-radius-xl: 12px;
+      --gz-border-frame: 1px;
+      --gz-depth-lift: 0px;
+      --gz-depth-lift-sm: 0px;
+      --gz-depth-lift-hover: 0px;
+      --gz-depth-press: 0px;
+      --gz-feedback-hover-rise: 0px;
+      --gz-feedback-press-squash-x: 1;
+      --gz-feedback-press-squash-y: 1;
+      --gz-motion-ease-spring: ease-out;
+      --gz-shadow-plastic: none;
+      --gz-shadow-specular: none;
+      --gz-shadow-rim: 0 0 transparent;
+      --gz-shadow-bevel: 0 0 transparent;
+      --gz-shadow-well: 0 0 transparent;
+      --gz-border-thick: 1px;
+      --gz-border-thin: 1px;
+      --gz-motion-ease-bounce: ease-out;
+      --gz-business-line: color-mix(in srgb, var(--gz-text) 18%, var(--gz-surface));
+      --gz-business-hover: color-mix(in srgb, var(--gz-text) 7%, var(--gz-surface));
+      --gz-business-selected: color-mix(in srgb, var(--gz-primary) 12%, var(--gz-surface));
+      --gz-business-edge: color-mix(in srgb, var(--gz-text) 48%, var(--gz-surface));
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panels share their edge, with extra elevation reserved for overlays. */
+    :where(:scope, *):is(.gz-card, .gz-table-wrap, .gz-dt__board, .gz-dialog, .gz-menu, .gz-sheet, .gz-popover,
+        .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory, .gz-character,
+        .gz-gallery, .gz-iteminfo, .gz-shop, .gz-perks, .gz-skill, .gz-craft, .gz-orders, .gz-ranks,
+        .gz-quests, .gz-qtrack, .gz-ach, .gz-daily, .gz-dialogue, .gz-cal, .gz-map__panel,
+        .gz-gameshell__panel, .gz-gameshell__menu, .gz-scoreboard) {
+      margin-bottom: 0;
+      border: 1px solid var(--gz-business-line);
+      border-radius: 10px;
+      background-color: var(--gz-surface);
+      background-image: none;
+      box-shadow: 0 1px 3px color-mix(in srgb, var(--gz-text) 8%, transparent);
+    }
+    :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-popover, .gz-toast) {
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--gz-text) 15%, transparent);
+    }
+    .gz-card--interactive:is(:hover, :active) {
+      translate: none;
+      border-color: var(--gz-business-edge);
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--gz-text) 8%, transparent);
+    }
+    .gz-card__title, .gz-dialog__title { font-size: 18px; font-weight: 600; }
+    .gz-label, .gz-alert__title, .gz-toast [data-title] { font-size: 14px; font-weight: 600; }
+    .gz-hint, .gz-breadcrumb { font-size: 13px; }
+    .gz-alert, .gz-toast { background-color: var(--tone, var(--gz-surface)); }
+    .gz-alert > :is(svg, img), .gz-toast [data-icon] { width: 18px; height: 18px; }
+    :where(:scope, *).gz-tooltip {
+      border: 0;
+      background: var(--gz-tooltip);
+      padding: 6px 10px;
+      box-shadow: none;
+      font-size: 13px;
+      animation: none;
+    }
+    .gz-popover__arrow { fill: var(--gz-surface); }
+    .gz-menu__item, .gz-dt__pop-item { min-height: 34px; font-size: 14px; }
+    .gz-menu__search { height: 36px; border-color: var(--gz-business-line); background: var(--gz-surface); }
+    .gz-menu__separator, .gz-separator[data-orientation] { background: var(--gz-business-line); box-shadow: none; }
+    .gz-menu__separator, .gz-separator[data-orientation="horizontal"] { height: 1px; }
+    .gz-separator[data-orientation="vertical"] { width: 1px; }
+    .gz-avatar { border-color: var(--gz-business-line); box-shadow: none; }
+    .gz-avatar__fallback { background: var(--gz-secondary); }
+    .gz-avatar:hover { rotate: none; translate: none; }
+    .gz-skeleton { box-shadow: none; border: 0; }
+
+    /* Inputs and buttons */
+    :is(.gz-button, .gz-input, .gz-textarea, .gz-select, .gz-dt__facet) {
+      margin-bottom: 0;
+      border-radius: 6px;
+      border: 1px solid var(--gz-business-edge);
+      font-size: 14px;
+      line-height: 1.4;
+      padding-inline: 12px;
+      min-height: 36px;
+      transition-property: background-color, border-color, filter;
+    }
+    .gz-button--sm { min-height: 32px; padding-inline: 10px; font-size: 13px; }
+    .gz-button--lg { min-height: 44px; padding-inline: 18px; font-size: 16px; }
+    .gz-button { border-color: transparent; min-width: 36px; }
+    .gz-button--outline, .gz-badge.gz-badge--outline { border-color: var(--gz-business-line); }
+    .gz-button--icon { width: 36px; padding: 0; }
+    .gz-button--icon.gz-button--sm { width: 32px; min-width: 32px; min-height: 32px; }
+    .gz-button--icon.gz-button--lg { width: 44px; }
+    .gz-button--ghost:is(:hover, :active):not(:disabled) { background: var(--gz-business-hover); border-radius: 6px; }
+    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"], [data-pending="true"]) {
+      border: 1px solid var(--gz-business-line);
+      background: var(--gz-surface-sunken);
+      color: var(--gz-text-muted);
+      filter: none;
+    }
+    :scope[data-material] .gz-button:is(:disabled, [aria-disabled="true"]) { box-shadow: none; }
+    .gz-button--ghost { border-color: transparent; }
+    .gz-button::before, .gz-card::before, .gz-select::before { display: none; }
+    :is(.gz-button, .gz-badge) { text-shadow: none; font-weight: 600; }
+    .gz-badge { padding: 2px 8px; font-size: 12px; border-color: transparent; }
+    .gz-input, .gz-textarea { padding-block: 7px; background-color: var(--gz-surface); }
+    .gz-input::placeholder { color: var(--gz-text-muted); }
+    :scope[data-material] :is(.gz-button, .gz-select, .gz-dt__facet, .gz-badge, .gz-input, .gz-textarea, .gz-checkbox, .gz-toggle) {
+      background-image: none;
+      box-shadow: none;
+      translate: none;
+      scale: none;
+    }
+    .gz-button:not(:disabled, [aria-disabled="true"], .gz-button--ghost) { background: var(--face); }
+    .gz-button:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(.96); }
+    .gz-button:active:not(:disabled, [aria-disabled="true"]) { filter: brightness(.9); }
+    :is(.gz-input, .gz-textarea, .gz-select, .gz-dt__facet):hover:not(:disabled) { border-color: var(--gz-text); }
+    :scope :is(.gz-input, .gz-textarea, .gz-select):focus {
+      outline: none;
+      border-color: var(--gz-text);
+      background-color: var(--gz-surface-top);
+    }
+    :scope :is(.gz-input, .gz-textarea, .gz-select)[aria-invalid="true"] { border-color: var(--gz-danger); }
+    :is(.gz-button, .gz-checkbox, .gz-dt__facet):focus-visible {
+      outline: 1px solid var(--gz-text);
+      outline-offset: 2px;
+    }
+    /* Choice controls */
+    .gz-checkbox, .gz-radio {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      background: var(--gz-surface);
+      border-color: var(--gz-business-edge);
+      box-shadow: none;
+    }
+    .gz-checkbox[data-state="checked"], .gz-switch[data-state="checked"] {
+      color: var(--gz-primary-text);
+      border-color: var(--gz-primary);
+      background: var(--gz-primary);
+      animation: none;
+    }
+    .gz-checkbox svg { width: 14px; height: 14px; animation: none; }
+    .gz-radio__dot { width: 10px; height: 10px; background: var(--gz-primary); border: 0; box-shadow: none; animation: none; }
+    .gz-radio-card { border-color: var(--gz-business-line); box-shadow: none; }
+    .gz-radio-card:hover { translate: none; background: var(--gz-business-hover); }
+    .gz-radio-card:has([data-state="checked"]) { background: var(--gz-business-selected); border-color: var(--gz-business-edge); }
+    .gz-switch { width: 38px; height: 22px; padding: 0 2px; box-shadow: none; border-color: var(--gz-business-edge); }
+    .gz-switch__thumb { width: 16px; height: 16px; border: 0; background: var(--gz-text); box-shadow: none; translate: none; }
+    .gz-switch[data-state="checked"] .gz-switch__thumb { translate: 16px 0; background: var(--gz-primary-text); }
+    .gz-switch[data-state]:not([data-pending="true"]) .gz-switch__thumb { animation: none; }
+    .gz-switch[data-error="true"], .gz-slider[data-error="true"] .gz-slider__track,
+    .gz-progress[data-error="true"] { border: 1px solid var(--gz-danger); box-shadow: none; animation: none; }
+    .gz-progress, .gz-slider__track, .gz-gauge__bar, .gz-statbar__track, .gz-timer__bar, .gz-bar-chart__track {
+      height: 8px;
+      background: var(--gz-surface-sunken);
+      border: 0;
+      box-shadow: none;
+    }
+    .gz-progress--sm, .gz-slider__track { height: 6px; }
+    .gz-progress__fill, .gz-statbar__fill, .gz-timer__fill, .gz-gauge__bar-fill {
+      background-image: none;
+      box-shadow: none;
+    }
+    .gz-progress:not([data-pending="true"]) .gz-progress__fill { animation: none; }
+    .gz-slider__range { background: var(--gz-primary); }
+    .gz-slider__thumb {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--gz-primary);
+      background: var(--gz-surface);
+      box-shadow: none;
+    }
+    .gz-slider__thumb:is(:hover, :active) { scale: none; translate: none; border-color: var(--gz-text); }
+
+    /* Segments and navigation */
+    .gz-tabs__list, .gz-toggle-group {
+      padding: 4px;
+      border: 0;
+      background: var(--gz-business-hover);
+      box-shadow: none;
+    }
+    .gz-tabs__trigger, .gz-toggle {
+      min-height: 32px;
+      min-width: 32px;
+      background: transparent;
+      border: 0;
+      padding-inline: 12px;
+      font-size: 14px;
+      color: var(--gz-text-muted);
+    }
+    .gz-tabs__trigger :is(img, svg), .gz-toggle :is(img, svg) { width: 16px; height: 16px; }
+    .gz-tabs__trigger[data-state="active"] { translate: none; }
+    .gz-tabs__indicator { margin-top: 3px; }
+    .gz-tabs__indicator, .gz-tabs__list:not([data-measured]) .gz-tabs__trigger[data-state="active"],
+    .gz-toggle[data-state="on"] {
+      background: var(--gz-surface);
+      border: 0;
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--gz-text) 12%, transparent);
+      color: var(--gz-text);
+    }
+    .gz-toggle:hover { color: var(--gz-text); }
+    .gz-accordion { gap: 0; }
+    .gz-accordion__item { border: 0; border-bottom: 1px solid var(--gz-business-line); border-radius: 0; background: transparent; box-shadow: none; }
+    .gz-accordion__trigger { background: transparent; min-height: 44px; padding: 12px 0; font-size: 14px; font-weight: 600; }
+    .gz-accordion__trigger:is(:hover, [data-state="open"]) { background: transparent; box-shadow: none; }
+    .gz-accordion__trigger:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .gz-accordion__inner { padding: 0 0 16px; }
+    .gz-sidebar { gap: 4px; }
+    .gz-sidebar > .gz-button { min-height: 36px; }
+    .gz-sidebar > .gz-button[aria-current="page"], .gz-command-palette [role="option"][aria-selected="true"] {
+      background: var(--gz-business-selected);
+      color: var(--gz-text);
+    }
+    .gz-inspector, .gz-empty-state { background: var(--gz-business-hover); box-shadow: none; }
+    .gz-app-shell__bar { border-color: var(--gz-business-line); }
+    .gz-split-pane__handle::after { width: 2px; background: var(--gz-business-line); }
+    .gz-dashboard, .gz-workspace, .gz-property-grid, .gz-inbox, .gz-onboarding, .gz-bar-chart { font-size: 14px; }
+    .gz-metric-card strong { font-weight: 600; }
+    .gz-inbox li + li { border-top: 1px solid var(--gz-business-line); padding-top: 8px; }
+
+    /* Calendar and data grids */
+    .gz-calendar { padding: 12px; }
+    .gz-calendar__row { grid-template-columns: repeat(7, minmax(0, 36px)); }
+    .gz-calendar__cell { height: 34px; }
+    .gz-calendar__day, .gz-calendar__nav { width: 32px; max-width: 100%; height: 32px; border-radius: 6px; }
+    .gz-calendar__nav { margin: 0; border-color: var(--gz-business-line); }
+    :scope[data-material] :is(.gz-calendar__day, .gz-calendar__nav) {
+      translate: none;
+      scale: none;
+      animation: none;
+      box-shadow: none;
+    }
+    .gz-calendar__cell:is([data-in-range], [data-range-start], [data-range-end]) { background: var(--gz-business-selected); }
+    .gz-calendar__day:hover:not(:disabled), .gz-calendar__nav:hover { background: var(--gz-business-hover); border-color: transparent; }
+    .gz-calendar__day[data-selected]:not(:disabled) { background: var(--gz-primary); color: var(--gz-primary-text); border-color: transparent; }
+    .gz-dt__toolbar .gz-button, .gz-dt__size-trigger.gz-select { margin-bottom: 0; }
+    .gz-dt__search .gz-input, .gz-dt__size-trigger.gz-select { min-height: 36px; }
+    .gz-dt__select-bar { border-bottom: 1px solid var(--gz-business-line); background: var(--gz-business-selected); }
+    .gz-dt__pop-item:hover, .gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell { background: var(--gz-business-hover); }
+    .gz-table { font-size: 14px; }
+    .gz-table__head { height: 38px; font-weight: 600; background: var(--gz-business-hover); }
+    .gz-table__cell, .gz-table--data .gz-table__cell { height: 40px; padding-block: 6px; }
+    .gz-table :is(.gz-table__head, .gz-table__row, .gz-table__cell) {
+      border-bottom: 1px solid var(--gz-business-line);
+    }
+    .gz-table--data .gz-table__body .gz-table__row[data-state="selected"] .gz-table__cell {
+      background: var(--gz-business-selected);
+    }
+    .gz-display {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      color: var(--gz-text);
+      -webkit-text-stroke-width: 0;
+      text-shadow: none;
+    }
+    .gz-display--md { font-size: 1.5rem; }
+    .gz-display--lg { font-size: 2rem; }
+    .gz-display--xl { font-size: clamp(2rem, 7vw, 3rem); }
+    .gz-display--hero { font-size: clamp(2.5rem, 8vw, 5rem); }
+    .gz-display--primary { color: var(--gz-primary); }
+    .gz-display--success { color: var(--gz-success); }
+    .gz-display--info { color: var(--gz-info); }
+    .gz-display--reward { color: var(--gz-reward-text); background: var(--gz-reward); border-radius: 6px; padding: .1em .25em; }
+
+    /* Telemetry, game boards and HUD controls keep their geometry and semantic colours. */
+    :is(.gz-knob__cap, .gz-status--pill, .gz-chart__pill, .gz-chart__plot, .gz-timer__dial,
+        .gz-clock__tag, .gz-price, .gz-rarity, .gz-currency, .gz-currency__add, .gz-scoreboard__row,
+        .gz-combo__badge, .gz-slot, .gz-gallery__card, .gz-tcard__face, .gz-portrait__frame,
+        .gz-character__level, .gz-map__controls, .gz-map__fab, .gz-map__zoom, .gz-map__chip,
+        .gz-minimap, .gz-inventory__tabs, .gz-inventory__sort, .gz-shop__tabs, .gz-shop__item,
+        .gz-perks__card, .gz-buffs__buff, .gz-skill__face, .gz-skill__side, .gz-craft__tabs,
+        .gz-craft__recipe, .gz-orders__note, .gz-ranks__tabs, .gz-ranks__row, .gz-quests__row,
+        .gz-ach__badge, .gz-daily__tile, .gz-dialogue__choice, .gz-reward__item, .gz-plot__tile,
+        .gz-cal__day, .gz-gameshell__strip) {
+      box-shadow: none;
+      border-color: var(--gz-business-line);
+      text-shadow: none;
+    }
+    :is(.gz-ach__medal, .gz-character__portrait, .gz-craft__bench, .gz-clock__sky, .gz-dialogue__portrait,
+        .gz-dialogue__name, .gz-map, .gz-map__pin, .gz-minimap__view, .gz-orders__pin, .gz-perks__check,
+        .gz-quests__giver, .gz-ranks__step, .gz-shop__ribbon, .gz-skill__points, .gz-skill__stage,
+        .gz-skill__badge, .gz-skill__zoom, .gz-tcard__head, .gz-tcard__art, .gz-tcard__back-mark) {
+      box-shadow: none;
+    }
+    :is(.gz-gallery__card, .gz-shop__item, .gz-perks__card, .gz-tcard__front, .gz-orders__note) {
+      background: var(--gz-surface);
+      border-color: color-mix(in srgb, var(--rarity, var(--gz-text)) 26%, var(--gz-surface));
+    }
+    .gz-slot:not([data-locked]) {
+      background: color-mix(in srgb, var(--rarity, var(--gz-text)) 7%, var(--gz-surface));
+      border-color: var(--edge);
+    }
+    .gz-map__pin { background: var(--kc); }
+    :scope[data-material] :is(.gz-gallery__card, .gz-shop__item, .gz-perks__card, .gz-quests__row,
+        .gz-ach__badge, .gz-daily__tile, .gz-buffs__buff, .gz-dialogue__choice, .gz-cal__day,
+        .gz-inventory__tab, .gz-ranks__tab, .gz-shop__tab, .gz-craft__tab, .gz-craft__recipe):is(:hover, :active) {
+      translate: none;
+      box-shadow: none;
+      border-color: var(--gz-business-edge);
+    }
+    :is(.gz-inventory__tab, .gz-shop__tab, .gz-ranks__tab, .gz-craft__tab)[aria-selected="true"] {
+      background: var(--gz-business-selected);
+      color: var(--gz-text);
+      translate: none;
+    }
+    .gz-perks__card[data-selected], .gz-cal__day[data-selected] { translate: none; }
+    .gz-skill__node[data-state] .gz-skill__face { box-shadow: none; }
+    .gz-skill__node[data-learnable] .gz-skill__face { border-color: var(--sk); }
+    .gz-skill__node[data-state="maxed"] .gz-skill__face { border-color: var(--gz-reward); }
+    .gz-knob__cap { background: var(--gz-surface); border-color: var(--gz-business-edge); }
+    .gz-status__lamp { background: var(--lamp); box-shadow: none; border-width: 1px; }
+    .gz-status--offline .gz-status__lamp { background: var(--gz-surface-sunken); }
+    :is(.gz-inventory__tab, .gz-shop__tab, .gz-ranks__tab, .gz-craft__tab, .gz-craft__recipe)[aria-selected="true"],
+    :is(.gz-quests__row, .gz-ach__badge, .gz-perks__card, .gz-cal__day, .gz-plot__tile, .gz-slot)[data-selected],
+    :is(.gz-status, .gz-gauge, .gz-chart__pill)[data-selected="true"], .gz-knob[data-selected="true"] .gz-knob__dial {
+      border-color: var(--gz-business-edge);
+      box-shadow: inset 0 0 0 1px var(--gz-text);
+    }
+    @media (pointer: coarse) {
+      :is(.gz-button, .gz-input, .gz-textarea, .gz-select, .gz-dt__facet) { min-height: 44px; }
+      .gz-input, .gz-textarea, .gz-dt__search .gz-input { font-size: 16px; }
+      .gz-button--icon, .gz-button--icon.gz-button--sm { min-width: 44px; min-height: 44px; }
+      .gz-menu__item, .gz-tabs__trigger, .gz-toggle, .gz-dt__search .gz-input, .gz-dt__size-trigger.gz-select { min-height: 44px; }
+      .gz-checkbox, .gz-radio { width: 24px; height: 24px; }
+      .gz-switch { width: 44px; height: 28px; }
+      .gz-switch__thumb { width: 22px; height: 22px; }
+    }
+  }
+}

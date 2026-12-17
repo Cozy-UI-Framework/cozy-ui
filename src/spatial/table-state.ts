@@ -31,8 +31,8 @@ export const TABLE = {
   checkbox: 24,
   /** The loading bar of a selection cell (data-table.tsx draws Skeleton with width 22px there). */
   loadingSelect: 22,
-  /** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 3px solid var(--gz-ring), offset -3px in. */
-  focusOutline: 3,
+  /** .gz-table--data .gz-table__row.is-clickable:focus-visible: outline 1px solid var(--gz-text), offset -3px in. */
+  focusOutline: 1,
   focusOffset: 3,
   /** .gz-table__head.is-num .gz-table__sort: margin-left 0, margin-right -6px — the button swings the other way. */
   sortMarginNum: 6,

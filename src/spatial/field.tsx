@@ -333,7 +333,7 @@ export type SpatialFieldProps = {
 
 /**
  * A field you write in, the .gz-input of the kit with its well cut into the face: tactile plastic that lightens
- * when hovered and takes --gz-primary for its rim with the focus, or Liquid Glass. Press in it to put the caret
+ * when hovered and takes --gz-text for its rim with the focus, or Liquid Glass. Press in it to put the caret
  * there and type, drag to select, double click for a word; Tab reaches it and the screen reader reads it as the
  * field it is. With `multiline` it wraps its lines and moves the caret by them with Up and Down.
  */

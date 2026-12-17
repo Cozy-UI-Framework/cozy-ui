@@ -77,8 +77,8 @@ test("the numbers are the ones .gz-table and its rules are drawn with", () => {
   plastic.declares(".gz-table--data .gz-table__cell", "height: 52px", "padding-block: 6px", "white-space: nowrap");
   assert.equal(TABLE.dataCellHeight, 52);
   // A clickable row carries the kit's ring inside itself.
-  plastic.declares(".gz-table--data .gz-table__row.is-clickable:focus-visible", "outline: 3px solid var(--gz-ring)", "outline-offset: -3px");
-  assert.deepEqual([TABLE.focusOutline, TABLE.focusOffset], [3, 3]);
+  plastic.declares(".gz-table--data .gz-table__row.is-clickable:focus-visible", "outline: 1px solid var(--gz-text)", "outline-offset: -3px");
+  assert.deepEqual([TABLE.focusOutline, TABLE.focusOffset], [1, 3]);
 });
 
 test("the words the rows paint themselves with are the rule's own, in plastic and under Liquid Glass", () => {
@@ -144,10 +144,10 @@ test("a row's face paints the tint the rule gives and the 2px rule under it", ()
   paintTableRow(ring.ctx, 4, 100, 44, { tint: null, border: null, ring: "var(--gz-ring)" }, theme);
   const bands = ring.fills.map((fill) => [fill.x, fill.y, fill.w, fill.h]);
   assert.deepEqual(bands, [
-    [12, 12, 376, 12],
-    [12, 152, 376, 12],
-    [12, 24, 12, 128],
-    [376, 24, 12, 128],
+    [12, 12, 376, 4],
+    [12, 160, 376, 4],
+    [12, 16, 4, 144],
+    [384, 16, 4, 144],
   ], JSON.stringify(bands));
 });
 

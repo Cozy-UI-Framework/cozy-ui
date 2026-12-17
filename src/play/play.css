@@ -9,7 +9,7 @@
 
 .play { --pl-gap: clamp(16px, 2.4vw, 28px); --pl-pad: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px)); min-height: 100dvh; display: flex; flex-direction: column; background: var(--gz-page); color: var(--gz-text); }
 [data-material="glass"] .play { background: var(--gz-glass-backdrop, none), var(--gz-page); background-attachment: fixed; }
-.play :focus-visible { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
+.play :focus-visible { outline: 1px solid var(--gz-text); outline-offset: 3px; }
 .play a:not([class*="gz-button"]) { color: var(--gz-text); }
 .play a { text-underline-offset: 3px; }
 .play a:hover { text-decoration-thickness: 2px; }
@@ -101,7 +101,7 @@
 .pl-tile__link { color: var(--gz-text); text-decoration: none; }
 .pl-tile__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .pl-tile__link:focus-visible { outline: none; }
-.pl-tile:has(.pl-tile__link:focus-visible) { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
+.pl-tile:has(.pl-tile__link:focus-visible) { outline: 1px solid var(--gz-text); outline-offset: 3px; }
 .pl-tile__pitch { margin: 0; color: var(--gz-text-muted); font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pl-tile .pl-tags { margin-top: 2px; }
 .pl-tile__actions { position: relative; z-index: 2; margin-top: auto; padding-top: 10px; }

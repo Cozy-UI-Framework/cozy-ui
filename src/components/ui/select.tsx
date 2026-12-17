@@ -1,3 +1,4 @@
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -24,17 +25,19 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
 }
 function SelectContent({ className, children, position = "popper", sideOffset = 6, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
-        data-slot="select-content"
-        position={position}
-        sideOffset={sideOffset}
-        className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
-        {...props}
-      >
-        <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
-      </SelectPrimitive.Content>
-    </SelectPrimitive.Portal>
+    <PortalTheme>{(theme) => (
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Content {...theme}
+          data-slot="select-content"
+          position={position}
+          sideOffset={sideOffset}
+          className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
+          {...props}
+        >
+          <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
+        </SelectPrimitive.Content>
+      </SelectPrimitive.Portal>
+    )}</PortalTheme>
   );
 }
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {

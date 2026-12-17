@@ -1,3 +1,4 @@
+import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
@@ -27,27 +28,29 @@ function DialogContent({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
   return (
-    <DialogPortal>
-      <DialogOverlay />
-      <DialogPrimitive.Content
-        onOpenAutoFocus={(e) => {
-          // keep keyboard focus inside, but don't jump into (and select) the first field
-          e.preventDefault();
-          (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
-          onOpenAutoFocus?.(e);
-        }}
-        tabIndex={-1}
-        data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
-        {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
-              <CloseGlyph />
-            </Button>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Content>
-    </DialogPortal>
+    <PortalTheme>{(theme) => (
+      <DialogPortal>
+        <DialogOverlay />
+        <DialogPrimitive.Content {...theme}
+          onOpenAutoFocus={(e) => {
+            // keep keyboard focus inside, but don't jump into (and select) the first field
+            e.preventDefault();
+            (e.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
+            onOpenAutoFocus?.(e);
+          }}
+          tabIndex={-1}
+          data-slot="dialog-content" className={cn("gz-dialog", className)} {...props}>
+          {children}
+          {showCloseButton && (
+            <DialogPrimitive.Close asChild>
+              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+                <CloseGlyph />
+              </Button>
+            </DialogPrimitive.Close>
+          )}
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    )}</PortalTheme>
   );
 }
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {

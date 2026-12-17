@@ -1,6 +1,6 @@
 // Turns src/tokens/tokens.json into CSS and TypeScript:
 //   src/styles/tokens.css   — base tokens, every palette, shadcn variable bridge (imported by the docs)
-//   public/r/goozz.css       — tokens.css + components.css + glass.css + paper.css in one file (what users copy or install)
+//   public/r/goozz.css       — tokens.css + components.css + glass.css + paper.css + business.css in one file (what users copy or install)
 //   src/spatial/tokens.ts   — the same tokens as typed defaults for Goozz Spatial (3D/AR/VR)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -67,7 +67,7 @@ const inside = (outer, inner) => `[data-font="${outer}"] [data-font="${inner}"],
 out.push(
   "/* typeface per material (after :root, so it wins there; a data-font choice comes later and wins over it) */",
   '[data-material="paper"] {', ...paperFace, "}",
-  ':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"])) {', ...sans, "}",
+  ':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) {', ...sans, "}",
   "/* data-font: a typeface chosen over the material's */",
   '[data-font="sans"], [data-font="sans"] [data-material]:not([data-font]) {', ...sans, "}",
   '[data-font="paper"], [data-font="paper"] [data-material]:not([data-font]) {', ...paperFace, "}",
@@ -85,7 +85,7 @@ out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
-const components = ["components.css", "glass.css", "paper.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
+const components = ["components.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
 writeFileSync(join(root, "public/r/goozz.css"), `${css}\n${components}`);
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));

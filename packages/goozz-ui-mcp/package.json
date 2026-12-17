@@ -1,6 +1,6 @@
 {
   "name": "@goozz-ui/mcp",
-  "version": "0.2.20",
+  "version": "0.2.23",
   "mcpName": "io.github.0xtrou/goozz-ui-mcp",
   "description": "MCP server for Goozz UI: component docs, install commands, tokens and palettes as MCP resources and tools. Works with Claude, Cursor, VS Code and mcpfs.",
   "license": "MIT",

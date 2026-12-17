@@ -40,7 +40,7 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   // ---- states: the colour the kit gives them is the colour they are drawn in
   [sel(".gz-toggle[data-state=\"on\"]", ".gz-checkbox[data-state=\"checked\"]", ".gz-switch[data-state=\"checked\"]", ".gz-calendar__day[data-selected]", ".gz-calendar__day[data-today]",
     ".gz-inventory__tab[aria-selected=\"true\"]", ".gz-shop__tab[aria-selected=\"true\"]", ".gz-craft__tab[aria-selected=\"true\"]", ".gz-ranks__tab[aria-selected=\"true\"]", ".gz-radio-card:has([data-state=\"checked\"])"), STRONG],
-  [sel(".gz-menu__item[data-highlighted]", ".gz-accordion__trigger[data-state=\"open\"]"), { lift: 0, pale: true, tint: 0.4, ink: 0.6, pad: 2 }],
+  [".gz-accordion__trigger[data-state=\"open\"]", { lift: 0, pale: true, tint: 0.4, ink: 0.6, pad: 2 }],
   // ---- sheets and containers
   [".gz-card, .gz-dialog, .gz-popover, .gz-toast, .gz-iteminfo, .gz-daily, .gz-menu, .gz-sheet, .gz-alert, .gz-gauge", SHEET],
   [sel(".gz-accordion__item", ".gz-table-wrap", ".gz-inventory", ".gz-character", ".gz-gallery", ".gz-calendar", ".gz-cal", ".gz-dialogue", ".gz-gamemenu__panel", ".gz-map__panel",

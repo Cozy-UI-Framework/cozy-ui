@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useMaterial } from "../site/palette";
+import { resolveMaterial } from "./home/materials-data";
 import * as Icons from "@goozz-ui/icons";
 import { ICON_DATA, type IconData } from "../../../packages/goozz-ui-icons/src/data";
 import { Button } from "@/components/ui/button";
@@ -46,7 +48,7 @@ const PRESETS = {
   mono: { label: "One colour", style: undefined, colors: { primary: mix(BLUE, 0.35), secondary: mix(BLUE, 0.6), accent: mix(BLUE, 0.15), soft: mix(BLUE, 0.8) } },
 } as const;
 type Preset = keyof typeof PRESETS;
-const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" } as const;
+const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" } as const;
 type Material = keyof typeof MATERIALS;
 
 /** Text with `code` spans, as the sentence is written once for Markdown and JSDoc alike. */
@@ -66,7 +68,9 @@ function Gallery() {
   const [size, setSize] = useState("32");
   const [tint, setTint] = useState(true);
   const [preset, setPreset] = useState<Preset>("palette");
-  const [material, setMaterial] = useState<Material>("plastic");
+  const pageMaterial = resolveMaterial(useMaterial()).attr;
+  const [material, setMaterial] = useState<Material>(pageMaterial);
+  useEffect(() => setMaterial(pageMaterial), [pageMaterial]);
   const [copied, setCopied] = useState("");
   /** The icon whose popover is open, how the automatic copy went, and the cell the popover hangs on. */
   const [active, setActive] = useState<{ name: string; result: CopyResult | "pending" } | null>(null);
@@ -165,7 +169,7 @@ function Gallery() {
       <p className="gz-icons-gallery__status" role="status" aria-live="polite">{copied || "Click an icon to copy its import and see its code."}</p>
       <div
         className={material === "glass" ? "gz-icons-gallery__stage gz-glass-backdrop" : "gz-icons-gallery__stage"}
-        data-material={material === "plastic" ? undefined : material}
+        data-material={material}
         style={PRESETS[preset].style}
       >
         {query.trim() ? (
@@ -184,6 +188,7 @@ function Gallery() {
         {open && OpenIcon && (
           <PopoverContent
             className="gz-icons-pop"
+            data-material={material}
             side="bottom"
             align="center"
             sideOffset={10}

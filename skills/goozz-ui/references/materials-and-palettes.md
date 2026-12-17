@@ -10,6 +10,7 @@ Three, one set of components, all working with every palette. A page can mix the
 |---|---|---|
 | Plastic | none (default), or `data-material="plastic"` to go back inside a glass or paper area | soft, tactile, lit from above |
 | Liquid Glass | `data-material="glass"` | clear capsules and frosted boards; give it a colourful backdrop (class `gz-glass-backdrop` on the section) |
+| Business | `data-material="business"` | compact 2D tables, dashboards and forms |
 | Paper | `data-material="paper"` | coloured pencil on paper; CSS skin by itself |
 
 ```

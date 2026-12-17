@@ -227,6 +227,24 @@ for (const palette of ["village", "lantern"]) {
   k.select = { opensOnEnter: listOpen > 0, opensOnSpace: spaceOpens, arrowsAndEnterPick: before !== after, before, after, focusBackOnTrigger: focusBack === "combobox", escapeCloses: escCloses };
   for (const [what, ok] of Object.entries(k.select)) if (ok === false) fail("select", what);
 
+  // A section can use Business while the portal mounts under a Plastic page.
+  await page.locator(".doc-stage").first().evaluate((stage) => {
+    stage.dataset.material = "business";
+    stage.dataset.palette = "river";
+  });
+  const icon = combo.locator(".gz-icon").first();
+  if (await icon.evaluate((el) => getComputedStyle(el).strokeWidth !== "2px" || el.clientWidth !== 16)) {
+    fail("select", "Business chevron should be 16px with a 2-unit stroke");
+  }
+  await combo.press("Enter");
+  const listbox = page.getByRole("listbox");
+  await listbox.waitFor();
+  const followsSection = await listbox.evaluate((el) =>
+    el.dataset.material === "business" && el.dataset.palette === "river" && getComputedStyle(el).borderTopWidth === "1px"
+  );
+  if (!followsSection) fail("select", "Business listbox lost its section theme");
+  await page.keyboard.press("Escape");
+
   // Tabs: arrows move between tabs and select them (automatic activation), Home/End reach the ends.
   await page.goto(`${base}/docs/components/tabs/?material=plastic&palette=village`, { waitUntil: "networkidle" });
   const firstTab = page.locator(".doc-stage [role='tab']").first();

@@ -275,7 +275,7 @@ test("the panel, label and button layouts stay in step with the 2D rules they ta
     "width: 12px;\n    height: 12px;\n    flex-shrink: 0;\n    border: 2px solid var(--gz-outline);",
     // selection and keyboard focus: a 3px --gz-ring band, flush or 3px out
     ".gz-status[data-selected=\"true\"] { box-shadow: 0 0 0 3px var(--gz-ring); }",
-    ".gz-button[data-force=\"focus\"] { outline: 3px solid var(--gz-ring); outline-offset: 3px; }",
+    ".gz-button[data-force=\"focus\"] { outline: 1px solid var(--gz-text); outline-offset: 3px; }",
     // the button: its gap, its padding and its pending ring
     "gap: var(--gz-space-2);\n    min-height: var(--gz-size-control-md);",
     "padding: 0 var(--gz-space-5);",

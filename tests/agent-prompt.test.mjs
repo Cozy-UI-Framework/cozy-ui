@@ -98,7 +98,7 @@ test("one material only: it is listed, the others are 'do not use'", () => {
   for (const m of AGENT_MATERIALS) {
     const text = buildAgentPrompt({ materials: [m] });
     const line = lines(text).find((l) => l.startsWith("- Materials:"));
-    const names = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
+    const names = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" };
     assert.ok(line.startsWith(`- Materials: ${names[m]}. Do not use: `), line);
     for (const other of AGENT_MATERIALS.filter((x) => x !== m)) assert.ok(line.includes(names[other]) && line.indexOf(names[other]) > line.indexOf("Do not use"), line);
     assert.equal((text.match(/no restriction/g) ?? []).length, 3, "the other three groups stay unrestricted");
@@ -121,7 +121,7 @@ test("extras off: sound and the MCP server are 'do not set up'", () => {
 });
 
 test("every ticked option has a label (the selection model covers the configurator)", () => {
-  assert.deepEqual([AGENT_SURFACES.length, AGENT_MATERIALS.length, AGENT_PALETTES.length, AGENT_EXTRAS.length], [5, 3, 5, 2]);
+  assert.deepEqual([AGENT_SURFACES.length, AGENT_MATERIALS.length, AGENT_PALETTES.length, AGENT_EXTRAS.length], [5, 4, 5, 2]);
 });
 
 // ---- the procedure the prompt points to (llms.txt)

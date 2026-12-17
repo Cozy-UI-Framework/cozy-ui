@@ -163,8 +163,8 @@ export function Installation() {
 
       <h2 className="doc-h2" id="palette">Choose a palette, material &amp; theme</h2>
       <p className="doc-p">
-        Every path: set <code className="doc-inline">{'<html data-palette="meadow">'}</code> (or leave it out to follow the system — Village by day, Lantern at night). There are three materials, set with <code className="doc-inline">data-material</code> on the page or on one section: Plastic is the default (no attribute),{" "}
-        <code className="doc-inline">{'data-material="glass"'}</code> is Liquid Glass and <code className="doc-inline">{'data-material="paper"'}</code> is Paper (see <Link to="/docs/materials">Materials</Link>). <code className="doc-inline">goozz.css</code> already includes Paper; with <code className="doc-inline">styles.css</code> also import <code className="doc-inline">@goozz-ui/ui/paper.css</code>. Use <code className="doc-inline">{'data-theme="goozz"'}</code> for custom theme pack extensions.
+        Every path: set <code className="doc-inline">{'<html data-palette="meadow">'}</code> (or leave it out to follow the system — Village by day, Lantern at night). There are four materials, set with <code className="doc-inline">data-material</code> on the page or on one section: Plastic is the default (no attribute),{" "}
+        <code className="doc-inline">{'data-material="glass"'}</code> is Liquid Glass and <code className="doc-inline">{'data-material="paper"'}</code> is Paper and <code className="doc-inline">data-material="business"</code> selects Business (see <Link to="/docs/materials">Materials</Link>). <code className="doc-inline">goozz.css</code> already includes Paper; with <code className="doc-inline">styles.css</code> also import <code className="doc-inline">@goozz-ui/ui/paper.css</code>. Use <code className="doc-inline">{'data-theme="goozz"'}</code> for custom theme pack extensions.
       </p>
     </article>
   );

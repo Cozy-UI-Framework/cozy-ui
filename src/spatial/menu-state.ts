@@ -17,9 +17,6 @@ export const MENU = {
   separatorHeight: 2,
   /** .gz-menu__item[data-disabled]: opacity 0.5. */
   disabledOpacity: 0.5,
-  /** .gz-menu__item[data-highlighted]: box-shadow 0 3px 0 var(--gz-outline) under, translate 0 -2px up. */
-  rowDrop: 3,
-  rowRise: 2,
   /** The chevron of a sub-menu row: the kit's 16px glyphs (the 2D kit has no sub-menu rule; its glyph set gives the marker). */
   chevronSize: 16,
 } as const;
@@ -71,16 +68,6 @@ export function menuMatches(query: string, label: string, keywords?: readonly st
     .filter(Boolean)
     .every((word) => hay.includes(word));
 }
-
-/**
- * What .gz-menu__item[data-highlighted] paints itself with, as its rule writes it: `background:
- * var(--gz-shadow-plastic), var(--gz-secondary)` — the satin dome of the kit over the secondary face the
- * surface already paints. Read by cssGradient, never retyped. Under Liquid Glass the row takes
- * `--gz-glass-fill-hover` instead, which the surface paints as its clear hover veil.
- */
-export const MENU_PAINT = {
-  dome: "var(--gz-shadow-plastic)",
-} as const;
 
 export type MenuState = { open: boolean };
 

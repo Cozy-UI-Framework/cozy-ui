@@ -7,7 +7,7 @@ import { FONT_ATTRS } from "../src/docs/site/font-choice.ts";
 
 const tokens = JSON.parse(readFileSync(new URL("../src/tokens/tokens.json", import.meta.url), "utf8"));
 const PALETTES = Object.keys(tokens.palettes);
-const valid = { palette: (v) => v === "auto" || PALETTES.includes(v), material: (v) => ["plastic", "glass", "paper"].includes(v), motion: (v) => ["off", "draw", "pencil"].includes(v), font: (v) => ["auto", "sans", "paper"].includes(v) };
+const valid = { palette: (v) => v === "auto" || PALETTES.includes(v), material: (v) => ["plastic", "glass", "paper", "business"].includes(v), motion: (v) => ["off", "draw", "pencil"].includes(v), font: (v) => ["auto", "sans", "paper"].includes(v) };
 
 test("a link's look is read, unknown values are dropped", () => {
   assert.deepEqual(readThemeQuery("?palette=lantern&material=paper&motion=pencil", valid), { palette: "lantern", material: "paper", motion: "pencil" });
@@ -34,13 +34,14 @@ test("an in-site link carries only the look's parameters", () => {
 
 test("index.html applies the link's look (else the saved one) before the first paint, only for known values", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(html.includes(`<script>${themeBootScript(PALETTES, ["glass", "paper"], FONT_ATTRS)}</script>`), "index.html's boot script drifted from themeBootScript");
+  assert.ok(html.includes(`<script>${themeBootScript(PALETTES, ["glass", "paper", "business"], FONT_ATTRS)}</script>`), "index.html's boot script drifted from themeBootScript");
   const run = (search, saved = {}) => {
     const attrs = {};
-    const fn = new Function("location", "localStorage", "document", "URLSearchParams", themeBootScript(PALETTES, ["glass", "paper"], FONT_ATTRS));
+    const fn = new Function("location", "localStorage", "document", "URLSearchParams", themeBootScript(PALETTES, ["glass", "paper", "business"], FONT_ATTRS));
     fn({ search }, { getItem: (k) => saved[k] ?? null }, { documentElement: { setAttribute: (k, v) => { attrs[k] = v; } } }, URLSearchParams);
     return attrs;
   };
+  assert.deepEqual(run("?material=business"), { "data-material": "business" });
   assert.deepEqual(run("?palette=lantern&material=paper"), { "data-palette": "lantern", "data-material": "paper" });
   assert.deepEqual(run("?palette=auto&material=plastic", { "gz-palette": "river", "gz-material": "glass" }), {}, "an explicit default in the link wins over the saved look");
   assert.deepEqual(run("", { "gz-palette": "river", "gz-material": "glass" }), { "data-palette": "river", "data-material": "glass" });

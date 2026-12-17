@@ -143,8 +143,8 @@ export const MAP_MARK = {
     selectLift: 6,
     /** [data-selected] .gz-map__pin: 0 0 0 3px var(--gz-reward) round it. */
     selectRing: 3,
-    /** :focus-visible: outline 3px solid var(--gz-ring), offset 2px. */
-    focusRing: 3,
+    /** :focus-visible: outline 1px solid var(--gz-text), offset 2px. */
+    focusRing: 1,
     focusOffset: 2,
     /** .gz-map__alert: a 12px disc of --gz-danger on a 2px outline, at right -5px top -5px. */
     alert: 12,

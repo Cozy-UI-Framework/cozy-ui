@@ -22,7 +22,7 @@ export type QuestStep = { id: string; title: string; text: string; samples: Code
 export const SAMPLES = {
   install: { title: "Terminal", code: "npm install @goozz-ui/ui" },
   styles: { title: "src/main.tsx", code: `import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/styles.css"; // Tailwind CSS v4: import "@goozz-ui/ui/goozz.css" instead` },
-  look: { title: "index.html", code: `<!-- Plastic is the default: no attribute. Materials: glass, paper. Palettes: village, meadow, lotus, river, lantern (dark). -->\n<html data-material="glass" data-palette="lantern">` },
+  look: { title: "index.html", code: `<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->\n<html data-material="glass" data-palette="lantern">` },
   component: { title: "Harvest.tsx", code: `import { Button, Progress } from "@goozz-ui/ui";\n\nexport function Harvest() {\n  return (\n    <>\n      <Button variant="reward">Harvest</Button>\n      <Progress value={60} tone="success" aria-label="Harvest progress" />\n    </>\n  );\n}` },
   icon: { title: "Terminal and Icon.tsx", code: `npm install @goozz-ui/icons\n\nimport { Sparkles } from "@goozz-ui/icons";\n\n<Sparkles size={24} />                // tint on, in your palette's colours\n<Sparkles size={24} tint={false} />   // a plain line icon` },
   gamekit: { title: "Card.tsx", code: `import { ItemCard, type CardData } from "@goozz-ui/ui";\n\nconst carp: CardData = {\n  id: "carp", name: "River Carp", rarity: "rare", type: "Fish · River",\n  footer: { number: "012/120", set: "Village Set" },\n};\n\nexport const Card = () => <ItemCard card={carp} flipOnClick />;` },
