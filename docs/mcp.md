@@ -54,13 +54,7 @@ fusermount3 -u -- /tmp/goozz
 
 ## Tools
 
-| Tool | Input | Returns |
-|---|---|---|
-| `list_components` | `–` | Every component grouped by section (game kit first), with a one-line description and its exports |
-| `get_component` | `name` | The full docs of one component |
-| `get_guide` | `name` | One guide, e.g. spatial, sound, materials, game-ui, installation |
-| `search_docs` | `query, limit?` | Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt |
-| `get_install_command` | `components[], method? (npm \| shadcn)` | The exact install command and import |
+`list_components``detail?, surface?, category?, cursor?, limit?`All sections by default. Use compact for pages of 12 components.`get_component``name, target?, detail?, fields?, prop?, cursor?`Full docs by default. Use compact for setup and required props, usage for a snippet or reference for paged props.`get_recipe``intent or surface, target?, budget?`One npm scene with setup, peers and bindings. Request usage for a React example.`validate_scene``scene, repair?`Check a scene offline. Opt in to receive a corrected copy for safe timing fixes.`get_guide``name`One guide, e.g. spatial, sound, materials, game-ui, installation`search_docs``query, limit?, surface?, locale?, detail?`Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt`get_install_command``components[], method?, detail?`The exact install command and import
 
 Prefer plain text? The same content is at [llms.txt](https://www.goozz.io/llms.txt) and [llms-full.txt](https://www.goozz.io/llms-full.txt).
 

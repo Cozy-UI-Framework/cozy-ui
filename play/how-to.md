@@ -177,7 +177,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 - [/llms.txt](https://www.goozz.io/llms.txt): the index, with a Markdown twin (`<page>.md`) for every docs page, and this store.
 - [/llms-full.txt](https://www.goozz.io/llms-full.txt): every component with usage, props, an example and source.
 - [catalog.json](https://www.goozz.io/play/catalog.json) and [catalog.md](https://www.goozz.io/play/catalog.md): every item of this store, machine-readable.
-- [@goozz-ui/mcp](https://www.goozz.io/docs/mcp/): `list_components`, `get_component`, `get_guide`, `search_docs`, `get_install_command`.
+- [@goozz-ui/mcp](https://www.goozz.io/docs/mcp/): `list_components`, `get_component`, `get_guide`, `search_docs`, `get_install_command`, `get_recipe`, `validate_scene`.
 - [skills/goozz-ui](https://github.com/goozz-ui/goozz-ui/tree/main/skills/goozz-ui): a skill file with the rules and the install steps.
 
 ## Go deeper

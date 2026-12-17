@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.29.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.23 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.30.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.24 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 15 guide pages, 12 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -2370,13 +2370,7 @@ fusermount3 -u -- /tmp/goozz
 
 ### Tools
 
-| Tool | Input | Returns |
-|---|---|---|
-| `list_components` | `–` | Every component grouped by section (game kit first), with a one-line description and its exports |
-| `get_component` | `name` | The full docs of one component |
-| `get_guide` | `name` | One guide, e.g. spatial, sound, materials, game-ui, installation |
-| `search_docs` | `query, limit?` | Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt |
-| `get_install_command` | `components[], method? (npm \| shadcn)` | The exact install command and import |
+`list_components``detail?, surface?, category?, cursor?, limit?`All sections by default. Use compact for pages of 12 components.`get_component``name, target?, detail?, fields?, prop?, cursor?`Full docs by default. Use compact for setup and required props, usage for a snippet or reference for paged props.`get_recipe``intent or surface, target?, budget?`One npm scene with setup, peers and bindings. Request usage for a React example.`validate_scene``scene, repair?`Check a scene offline. Opt in to receive a corrected copy for safe timing fixes.`get_guide``name`One guide, e.g. spatial, sound, materials, game-ui, installation`search_docs``query, limit?, surface?, locale?, detail?`Full-text search (BM25) over components and guides: the best pages, the matching section and an excerpt`get_install_command``components[], method?, detail?`The exact install command and import
 
 Prefer plain text? The same content is at [llms.txt](https://www.goozz.io/llms.txt) and [llms-full.txt](https://www.goozz.io/llms-full.txt).
 
